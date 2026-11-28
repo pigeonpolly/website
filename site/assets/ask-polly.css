@@ -1,0 +1,101 @@
+/* /ask-polly/ — рандомайзер «Спроси Полли»: ночная тайга (ели, туман, светлячки, сияние), луна-оракул, 3 режима. JS — ask-polly.js */
+.ap .hd5 { max-width: 760px; }
+.ap-app { --tg0: #08130F; --tg1: #10241D; --tg2: #1B3A30; --moss: #7FA65A; --lich: #C9D8B0; --fire: #F4C451; --berry: #C2393F; --mist: #D7E6E0; --birch: #EDE9DD;
+  max-width: 980px; margin: 0 auto; }
+.ap-wait { opacity: .6; }
+
+/* режимы */
+.ap-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 16px; }
+.ap-tab { font: 700 14px Karla, 'Nunito Sans', sans-serif; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--ink); background: none; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+.ap-tab[aria-selected=true] { background: var(--tg1); border-color: var(--tg1); color: var(--birch); }
+.ap-tab:focus-visible, .ap-go:focus-visible, .ap-orb-w:focus-visible { outline: 3px solid var(--fire); outline-offset: 3px; }
+
+/* сцена */
+.ap-scene { position: relative; height: 540px; border-radius: 22px; overflow: hidden; background: linear-gradient(#061210 0%, #0B1D19 55%, #0F2620 100%);
+  box-shadow: 0 24px 60px rgba(8, 19, 15, .35), inset 0 0 0 1px rgba(215, 230, 224, .08); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.ap-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ap-fx { pointer-events: none; z-index: 4; }
+.ap-orb-w { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: var(--d, 300px); height: var(--d, 300px); border-radius: 50%; cursor: pointer; z-index: 2;
+  -webkit-tap-highlight-color: transparent; transition: filter .4s; }
+.ap-orb-w::before { content: ''; position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(circle, var(--glow, rgba(127, 166, 90, .35)) 0%, transparent 68%);
+  opacity: calc(.55 + var(--e, 0) * .45); transform: scale(calc(1 + var(--e, 0) * .12)); transition: background .6s; pointer-events: none; }
+.ap-orb { position: absolute !important; inset: 0; border-radius: 50%; }
+.ap-ring { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); transform: rotate(-90deg); pointer-events: none; overflow: visible; }
+.ap-ring circle { fill: none; stroke-width: 3; }
+.ap-ring .bg { stroke: rgba(215, 230, 224, .12); }
+.ap-ring .fg { stroke: var(--fire); stroke-linecap: round; filter: drop-shadow(0 0 6px var(--fire)); transition: stroke .4s; }
+.ap-shake { animation: apShake .12s linear infinite; }
+@keyframes apShake { 0%, 100% { translate: 0 0; } 25% { translate: calc(var(--e) * 2px) calc(var(--e) * -1.5px); } 75% { translate: calc(var(--e) * -2px) calc(var(--e) * 1.5px); } }
+
+/* ответ в луне */
+.ap-ans { position: absolute; inset: 14%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; color: var(--birch); z-index: 3; }
+.ap-big { font: 600 clamp(30px, calc(var(--d, 300px) * .15), 50px)/1.02 Fraunces, Lora, serif; letter-spacing: .01em; text-shadow: 0 2px 10px rgba(4, 12, 10, .9), 0 0 22px var(--glow2, rgba(244, 196, 81, .7)); }
+.ap-big.long { font-size: clamp(22px, calc(var(--d, 300px) * .095), 34px); }
+.ap-big em { font-style: normal; white-space: nowrap; display: inline-block; }
+.ap-big span { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(14px) scale(.6); animation: apIn .7s cubic-bezier(.2, 1.4, .4, 1) forwards; animation-delay: calc(var(--i) * 45ms); white-space: pre; }
+@keyframes apIn { to { opacity: 1; filter: blur(0); transform: none; } }
+.ap-sub { margin-top: 10px; font: 700 clamp(17px, calc(var(--d, 300px) * .068), 23px)/1.15 Caveat, cursive; color: var(--lich); opacity: 0; animation: apFade .6s .55s forwards; max-width: 15em; text-shadow: 0 1px 6px rgba(4, 12, 10, .95); }
+.ap-sure { margin-top: 8px; font: 700 10px Karla, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: rgba(237, 233, 221, .6); opacity: 0; animation: apFade .6s .85s forwards; }
+.ap-idle { font: 700 clamp(19px, calc(var(--d, 300px) * .075), 26px)/1.1 Caveat, cursive; color: rgba(237, 233, 221, .72); animation: apBreath 3.2s ease-in-out infinite; }
+@keyframes apFade { to { opacity: 1; } }
+@keyframes apBreath { 50% { opacity: .45; } }
+.ap-ans.out { animation: apOut .35s forwards; }
+@keyframes apOut { to { opacity: 0; filter: blur(6px); transform: scale(.85); } }
+
+/* свои варианты: слова кружатся в луне */
+.ap-chips { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.ap-chip { position: absolute; left: 50%; top: 50%; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13px Karla, sans-serif; color: var(--birch);
+  padding: 4px 10px; border-radius: 999px; background: rgba(16, 36, 29, .72); border: 1px solid rgba(201, 216, 176, .35); box-shadow: 0 0 12px rgba(244, 196, 81, .2); transition: opacity .4s, background .4s; }
+.ap-chip.win { background: var(--fire); color: var(--tg0); border-color: var(--fire); box-shadow: 0 0 22px var(--fire); }
+.ap-chip.lose { opacity: 0; }
+
+/* Полли на ветке */
+.ap-polly { position: absolute; z-index: 3; width: 60px; height: 60px; pointer-events: none; transform-origin: 50% 100%; }
+.ap-polly svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5)); }
+.ap-polly .eye { animation: apBlink 4.6s infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes apBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.ap-polly.charge { animation: apLean .25s ease-in-out infinite alternate; }
+@keyframes apLean { to { transform: rotate(-6deg) translateY(-2px); } }
+.ap-polly.yes { animation: apHop .45s ease-out 3; }
+@keyframes apHop { 40% { transform: translateY(-22px) scaleY(1.05); } 70% { transform: translateY(0) scaleY(.88); } }
+.ap-polly.no { animation: apNo .5s ease-in-out 2; }
+@keyframes apNo { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+.ap-polly.more { animation: apTurn 1s ease-in-out; }
+@keyframes apTurn { 50% { transform: scaleX(-1); } }
+.ap-polly.fun { animation: apWig .3s ease-in-out 4; }
+@keyframes apWig { 33% { transform: rotate(8deg) translateY(-6px); } 66% { transform: rotate(-8deg); } }
+
+/* подсказка и пульт */
+.ap-hint { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 3; text-align: center; font: 700 19px Caveat, cursive; color: rgba(237, 233, 221, .75); padding: 0 16px; pointer-events: none; transition: opacity .3s; }
+.ap-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; justify-content: center; margin: 16px auto 0; max-width: 720px; }
+.ap-q { flex: 1 1 320px; min-width: 0; font: 16px/1.4 Karla, 'Nunito Sans', sans-serif; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--line); border-radius: 16px; padding: 13px 16px; outline: 0; resize: vertical; }
+.ap-q:focus { border-color: var(--tg2); box-shadow: 0 0 0 3px rgba(127, 166, 90, .25); }
+textarea.ap-q { min-height: 96px; }
+.ap-go { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 190px; font: 700 15px Karla, sans-serif; padding: 14px 26px; border-radius: 999px;
+  border: 0; background: var(--tg1); color: var(--birch); cursor: pointer; box-shadow: 0 8px 20px rgba(8, 19, 15, .3); touch-action: none; -webkit-tap-highlight-color: transparent; }
+.ap-go::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--moss), var(--fire)); transform-origin: left; transform: scaleX(var(--e, 0)); opacity: .9; }
+.ap-go > * { position: relative; }
+.ap-go[disabled] { opacity: .6; cursor: default; }
+.ap-snd { width: 50px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--sheet); color: var(--ink); font-size: 19px; cursor: pointer; }
+.ap-snd[aria-pressed=true] { border-color: var(--tg2); background: var(--tg1); }
+.ap-msg { text-align: center; min-height: 1.4em; margin: 10px 0 0; color: var(--mut); font-size: 15px; }
+.ap-msg button { font: 700 14px Karla, sans-serif; color: var(--ink); background: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 14px; margin: 6px 4px 0; cursor: pointer; }
+
+/* история */
+.ap-hist { max-width: 720px; margin: 22px auto 0; }
+.ap-hist h3 { display: flex; justify-content: space-between; align-items: baseline; font: 400 20px Fraunces, Lora, serif; margin-bottom: 10px; }
+.ap-hist h3 button { font: 700 12px Karla, sans-serif; color: var(--mut); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+.ap-hl { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.ap-hl li { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; padding: 7px 13px; border-radius: 999px; background: var(--sheet); border: 1px solid var(--line); font-size: 14px; animation: apFade .4s; }
+.ap-hl li i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
+.ap-hl li small { color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 16em; }
+
+@media (max-width: 640px) {
+  .ap-scene { height: 470px; border-radius: 16px; }
+  .ap-go { flex: 1 1 auto; }
+  .ap-polly { width: 46px; height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-shake, .ap-polly, .ap-idle { animation: none !important; }
+  .ap-big span { animation-duration: .01s; animation-delay: 0s; }
+}

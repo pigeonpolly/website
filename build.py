@@ -97,6 +97,9 @@ PAGES = [
      "Free printable calendars and phone wallpapers with the art of Alina Otkinska and Pigeon Polly: monthly and yearly 2027 calendars, week starting on Monday or Sunday."),
     ("postcards", "Send a gift", "postcards.html",
      "Send an animated postcard with the art of Alina Otkinska and Pigeon Polly to anyone by email: pick a card, write a few words, stay a secret friend if you like."),
+    # рандомайзер в ночной тайге; ссылка только в подвале (Алина, 28.11), в меню и «Играх» нет
+    ("ask-polly", "Ask Polly", "ask-polly.html",
+     "Ask Polly: a magic randomizer in a night taiga forest. Think of a question, hold the forest moon and get an answer — yes, no, try more or something funny. Or let the forest pick from your own options."),
     ("how", "How it works", "how.html",
      "A guide for newcomers to Pigeon Polly Art Lab: what the pixel bird is, what buttons are, what the bird market sells, and how to go from a first visit to your own bird and room."),
     ("learn", "Lessons", "preview-learn.html",
@@ -114,7 +117,7 @@ PAGES = [
 # готовые, но пока не открытые страницы: не попадают в sitemap
 UNLISTED = {"blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop"}
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
-V2 = {"", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent"}
+V2 = {"", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
 # ключ правок «Править страницу» (data-ppb): у новых страниц — прежний, с /preview/, чтобы сохранённые правки не потерялись
 EDIT_KEY = {"": "preview", "learn": "preview-learn", "books": "preview-guides", "sketchbook": "preview-about"}
