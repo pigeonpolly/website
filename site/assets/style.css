@@ -1834,6 +1834,9 @@ details.am-art .am-series { padding: 0 24px 24px; }
 .be-st { padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #69615B; }
 .be-st.published { background: #3E8E5E; }
 .be-star { background: none; border: 0; color: var(--star); font-size: 20px; cursor: pointer; padding: 0 4px 0 0; vertical-align: -2px; }
+.be-pin { font-size: 15px; filter: grayscale(1); opacity: .25; }
+.be-pin[aria-pressed="true"] { filter: none; opacity: 1; }
+.be-pin:hover { opacity: .7; }
 .be-danger { color: #FF8F80 !important; }
 .be-pend ol { margin: 0; padding-left: 20px; display: grid; gap: 14px; }
 .be-pend p { margin: 0 0 6px; }

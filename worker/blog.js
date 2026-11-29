@@ -131,6 +131,9 @@ async function ensureBlogSchemaRun(env) {
   ]);
   try { await env.DB.prepare('ALTER TABLE blog_posts ADD COLUMN featured INTEGER DEFAULT 0').run(); } catch (e) { /* уже есть */ }
   try { await env.DB.prepare('ALTER TABLE blog_posts ADD COLUMN pinned INTEGER DEFAULT 0').run(); } catch (e) { /* уже есть */ }
+  // один раз (29.11.2026): 📌 вернулся на главную — старые забытые отметки сняты, чтобы крупно не встала случайная старая статья
+  if (!(await env.DB.prepare("SELECT value FROM meta WHERE key = 'blog_pin_v2'").first().catch(() => null)))
+    await env.DB.batch([env.DB.prepare('UPDATE blog_posts SET pinned = 0'), env.DB.prepare("INSERT INTO meta (key, value) VALUES ('blog_pin_v2', '1') ON CONFLICT(key) DO UPDATE SET value = '1'")]);
   try { await env.DB.prepare('ALTER TABLE blog_posts ADD COLUMN members INTEGER DEFAULT 0').run(); } catch (e) { /* уже есть */ } // 🔒 статья только для вошедших (10.11.2026)
   try { await env.DB.prepare('ALTER TABLE blog_posts ADD COLUMN src_lang TEXT').run(); } catch (e) { /* уже есть */ }
   try { await env.DB.prepare('ALTER TABLE blog_posts ADD COLUMN client_key TEXT').run(); } catch (e) { /* уже есть */ } // метка новой статьи из редактора: повторное «Сохранить» не создаёт копию
@@ -373,9 +376,10 @@ export async function blogApi(req, env, url, h) {
       cover: x.cover, date: fmtDate(x.published_at, lang), tags: tagsOf(x).slice(0, 3).map(g => tagLabel(g, lang)), likes: x.likes });
     // Art Coo-rier (13.11.2026, решение Алины): крупно — самая новая статья НЕ из раздела Art Coo-rier; справа первой — последний выпуск Art Coo-rier
     // с плашкой (courier: true), под ним ★-избранные (без выпусков Coo-rier и без той, что крупно), недостающие — следующие по дате
+    // 📌 (29.11.2026): статья, отмеченная «крупно на главной» (одна на весь блог), встаёт крупно вместо самой новой
     const cs = await courierSlug(env), isC = x => secsOf(x).includes(cs);
-    const latest = rows.find(x => !isC(x)) || null;
-    const courier = rows.find(isC) || null;
+    const latest = rows.find(x => x.pinned) || rows.find(x => !isC(x)) || null;
+    const courier = rows.find(x => isC(x) && x !== latest) || null;
     const rest = rows.filter(x => x !== latest && !isC(x)), n = courier ? 2 : 3;
     const featured = rest.filter(x => x.featured).slice(0, 3);
     const side = [...featured, ...rest.filter(x => !x.featured)].slice(0, n);
