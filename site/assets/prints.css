@@ -1,0 +1,27 @@
+/* /prints/ — магазин артов для печати (src/pages/prints.html, docs/freebies.md) */
+.pr-hero{padding:76px 0 20px}
+.pr-hero h1{font-size:clamp(44px,6vw,80px);margin:18px 0 20px}
+.pr-lead{font-size:19px;line-height:1.6;color:var(--mut);max-width:34em}
+.pr-proof{margin-top:16px;font-size:13.5px;line-height:1.7;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pr-proof span{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--acc);color:#fff;font:700 10.5px Karla,'Nunito Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.pr-list{padding:30px 0 90px}
+.pr-g{display:grid;gap:28px}
+.pr-c{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:24px;padding:28px}
+.pr-ph{display:block;background:#fff;padding:10px;border:1px solid #E7DFD4;box-shadow:0 14px 30px rgba(31,35,38,.14);transform:rotate(-1.2deg);transition:transform .2s}
+.pr-ph:hover{transform:rotate(0) scale(1.02)}
+.pr-ph img{display:block;width:100%;height:auto}
+.pr-tag{font:700 11px Karla,'Nunito Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.pr-c h2{font-size:clamp(30px,3.4vw,44px);margin:0 0 14px}
+.pr-c p{font-size:16.5px;line-height:1.65;color:var(--mut);max-width:32em}
+.pr-bt{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.pr-soon{grid-template-columns:1fr;border-style:dashed;background:transparent;text-align:center}
+.pr-soon p{margin:0 auto}
+/* календарь — всем с 31.12.2026 00:01 (Рига), до этого только Алине (как пункт меню .nr-cal) */
+.pr-cal{display:none}
+html.is-admin .pr-cal,html.cal27 .pr-cal{display:grid}
+@media (max-width:760px){
+  .pr-hero{padding:40px 0 10px}
+  .pr-c{grid-template-columns:1fr;padding:20px;gap:22px}
+  .pr-ph{max-width:300px;margin:0 auto}
+  .pr-bt .btn{justify-content:center;flex:1 1 auto}
+}
