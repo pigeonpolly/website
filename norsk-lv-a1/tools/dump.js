@@ -1,0 +1,25 @@
+// Izvelk visus norvēģu tekstus no nodarbībām (pareizrakstības pārbaudei): node tools/dump.js > /tmp/no.json
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const R = path.join(__dirname, '..'), ctx = { window: {} }; vm.createContext(ctx);
+vm.runInContext('window.LESSONS=[];function L(o){window.LESSONS.push(o);}', ctx);
+for (const f of fs.readdirSync(path.join(R, 'lessons')).filter(f => /^(\d\d|plan|cheat)\.js$/.test(f)).sort()) vm.runInContext(fs.readFileSync(path.join(R, 'lessons', f), 'utf8'), ctx, { filename: f });
+const out = []; // [lesson, kur, teksts]
+const marked = (n, where, s) => { if (typeof s !== 'string') return; for (const m of s.matchAll(/\*([^*]+)\*/g)) out.push([n, where, m[1]]); for (const m of s.matchAll(/<i class="no">(.*?)<\/i>/g)) out.push([n, where, m[1]]); };
+const walk = (n, where, o) => { if (typeof o === 'string') marked(n, where, o); else if (Array.isArray(o)) o.forEach(x => walk(n, where, x)); else if (o && typeof o === 'object') Object.values(o).forEach(x => walk(n, where, x)); };
+for (const L of ctx.window.LESSONS) {
+  const n = L.n;
+  (L.words || []).forEach(w => out.push([n, 'words', w[0]]));
+  walk(n, 'text', [L.th, L.goals, L.pelle]);
+  for (const e of (L.ex || []).concat(L.story && L.story.q ? [L.story.q] : [])) {
+    walk(n, 'ex', e);
+    (e.items || []).forEach(it => {
+      if (e.type === 'order') [it.w].concat(it.alt || []).forEach(s => out.push([n, 'order', s]));
+      if (e.type === 'gap') { if (!e.lvq) out.push([n, 'gap', it.q.replace('___', [].concat(it.a)[0])]); [].concat(it.a).forEach(s => out.push([n, 'gap-a', s])); }
+      if (e.type === 'sort' && !e.lvItems) out.push([n, 'sort', it[0]]);
+    });
+    if (e.type === 'match' && !e.lvLeft) e.pairs.forEach(p => out.push([n, 'match', p[0]]));
+  }
+  if (L.story) { L.story.p.forEach(p => out.push([n, 'story', p[0]])); (L.story.gl || []).forEach(g => out.push([n, 'gloss', g[0]])); }
+}
+for (const s of ctx.window.CHEAT || []) walk(0, 'cheat', s);
+process.stdout.write(JSON.stringify({ fake: ctx.window.LESSONS.flatMap(L => L.fake || []), texts: out, words: ctx.window.LESSONS.flatMap(L => (L.words || []).map(w => [L.n, w[0]])) }));

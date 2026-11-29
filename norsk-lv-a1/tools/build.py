@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Saliek norsk-lv-a1/dist/norsk-a1-lv.html: shell + style + plan + nodarbības + dzinējs. Viens fails bez ārējiem skriptiem."""
+import glob, os, sys
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+rd = lambda p: open(os.path.join(R, p), encoding='utf-8').read()
+data = ['window.LESSONS=[];function L(o){window.LESSONS.push(o);}']
+for f in ['lessons/plan.js', 'lessons/cheat.js'] + sorted(glob.glob(os.path.join(R, 'lessons', '[0-9][0-9].js'))):
+    p = f if os.path.isabs(f) else os.path.join(R, f)
+    if os.path.exists(p):
+        data.append(open(p, encoding='utf-8').read())
+html = rd('src/shell.html').replace('/*CSS*/', rd('src/style.css')).replace('/*DATA*/', '\n'.join(data).replace('</script', '<\\/script')).replace('/*JS*/', rd('src/engine.js'))
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'dist', 'norsk-a1-lv.html')
+open(out, 'w', encoding='utf-8').write(html)
+print(out, len(html) // 1024, 'KB')

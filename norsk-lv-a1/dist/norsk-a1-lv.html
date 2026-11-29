@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norvēģu valoda A1</title>
+<meta name="description" content="Norvēģu valodas (bokmål) A1 kurss latviski: izruna, gramatika, vingrinājumi ar pašpārbaudi un stāsts par tuklīti Pelli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root {
+  --paper: #fbfaff; --paper-2: #f2effa; --card: #fff; --ink: #1f1832; --muted: #5d5675; --rule: #e1dcef;
+  --accent: #534ab7; --accent-soft: #ecebfb; --on-accent: #fff; --warm: #c4521f; --warm-soft: #fdf0e8;
+  --ok: #1d7a4e; --ok-soft: #e6f5ed; --bad: #b3261e; --bad-soft: #fdecea; --mark: #fff1a8;
+  --g-en: #4f74a8; --g-ei: #c95a6a; --g-et: #4f8c55;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --emoji: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #16132a; --paper-2: #211d3a; --card: #1d1934; --rule: #3a335c; --ink: #ece9f8; --muted: #aaa3c8;
+    --accent: #a49aff; --on-accent: #16132a; --accent-soft: #2c2754; --warm: #ffae7d; --warm-soft: #3b2a28;
+    --ok: #74d6a5; --ok-soft: #1e392f; --bad: #ff9a90; --bad-soft: #3d2023; --mark: #5a5020;
+    --g-en: #8fb4ec; --g-ei: #f29aa6; --g-et: #8fd39a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #16132a; --paper-2: #211d3a; --card: #1d1934; --rule: #3a335c; --ink: #ece9f8; --muted: #aaa3c8;
+  --accent: #a49aff; --on-accent: #16132a; --accent-soft: #2c2754; --warm: #ffae7d; --warm-soft: #3b2a28;
+  --ok: #74d6a5; --ok-soft: #1e392f; --bad: #ff9a90; --bad-soft: #3d2023; --mark: #5a5020;
+  --g-en: #8fb4ec; --g-ei: #f29aa6; --g-et: #8fd39a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--f-body); }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); font-family: var(--f-ui); }
+.top .brand { font-weight: 700; text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 8px; min-width: 0; }
+.top .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top .sp { flex: 1; }
+.top .lk { font-size: 14px; text-decoration: none; color: var(--muted); white-space: nowrap; padding: 4px 6px; border-radius: 8px; }
+.top .lk:hover, .top .lk.on { color: var(--accent); background: var(--accent-soft); }
+.flag { font-family: var(--emoji); }
+main { max-width: 820px; margin: 0 auto; padding: 18px 16px 80px; }
+h1, h2, h3, h4 { font-family: var(--f-ui); line-height: 1.25; }
+h1 { font-size: 30px; margin: 10px 0 6px; } h2 { font-size: 24px; margin: 32px 0 10px; } h3 { font-size: 19px; margin: 24px 0 8px; }
+.sub { color: var(--muted); font-family: var(--f-ui); font-size: 15px; margin: 0 0 14px; }
+.lv-tag { font: 600 12px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+i.no, .no { font-style: normal; color: var(--warm); font-weight: 600; }
+.tr { font: 500 14px var(--f-ui); color: var(--muted); white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 600 13px var(--f-ui); color: var(--muted); }
+.tbl { overflow-x: auto; margin: 10px 0 16px; }
+.scheme { background: var(--accent-soft); border-radius: 12px; padding: 12px 16px 8px; margin: 6px 0 20px; }
+.scheme > h4 { font: 600 13px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px; }
+.scheme b { color: var(--warm); }
+.box { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 16px; margin: 18px 0; background: var(--card); }
+.box h4 { margin: 4px 0 6px; color: var(--accent); }
+.box.lv { background: var(--warm-soft); border-color: transparent; }
+.box.lv h4 { color: var(--warm); }
+.box.warn { background: var(--paper-2); }
+.goals { font-family: var(--f-ui); font-size: 15px; padding-left: 20px; }
+.btn { font: 500 14px var(--f-ui); border: 1px solid var(--rule); background: var(--paper-2); color: var(--ink); border-radius: 99px; padding: 7px 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn:hover { border-color: var(--accent); }
+.btn.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn.small { font-size: 13px; padding: 4px 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* Pelle */
+.crow { display: flex; gap: 12px; align-items: flex-start; margin: 16px 0; font-family: var(--f-ui); }
+.crow-av { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; background: var(--paper-2); border: 2px solid var(--rule); display: grid; place-items: center; }
+.crow-av svg { width: 46px; height: 46px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .crow-av { background: #d9d4ea; } }
+:root[data-theme="dark"] .crow-av { background: #d9d4ea; }
+.crow-say { background: var(--card); border: 1px solid var(--rule); border-radius: 4px 14px 14px 14px; padding: 9px 14px; font-size: 15.5px; line-height: 1.5; box-shadow: 0 2px 8px rgb(31 24 50 / .06); }
+.crow-say > b:first-child { color: var(--accent); }
+.crow.small .crow-av { flex-basis: 40px; width: 40px; height: 40px; } .crow.small .crow-av svg { width: 32px; height: 32px; }
+.crow.small .crow-say { font-size: 14px; padding: 6px 12px; }
+/* home */
+.hero { display: flex; gap: 18px; align-items: center; margin: 8px 0 18px; }
+.hero svg { width: 96px; height: 96px; flex: 0 0 96px; }
+.blockh { display: flex; align-items: baseline; gap: 10px; margin: 28px 0 10px; }
+.blockh h2 { margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.lcard { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 14px 11px 16px 10px; padding: 10px 14px; font-family: var(--f-ui); }
+.lcard:hover { border-color: var(--accent); }
+.lcard .n { font-size: 12px; color: var(--muted); font-weight: 600; }
+.lcard .t { font-weight: 600; display: block; margin: 2px 0; }
+.lcard .e { font-size: 13px; color: var(--warm); }
+.bar { height: 6px; border-radius: 9px; background: var(--paper-2); overflow: hidden; margin-top: 8px; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 9px; }
+.lcard.done .bar i { background: var(--ok); }
+.lcard.soon { opacity: .55; pointer-events: none; }
+/* words */
+.ob-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin: 10px 0 16px; }
+.ob-c { background: var(--card); border: 1px solid var(--rule); border-radius: 14px 11px 16px 10px; padding: 8px 4px 7px; display: flex; flex-direction: column; align-items: center; text-align: center; font-family: var(--f-ui); line-height: 1.15; }
+.ob-p { position: relative; width: 84px; height: 72px; display: grid; place-items: center; }
+.ob-e { font-family: var(--emoji); font-size: 52px; line-height: 1; white-space: nowrap; }
+.ob-e.m2 { font-size: 34px; } .ob-e.m3 { font-size: 25px; }
+.ob-t { font: 700 30px/1 var(--f-ui); color: var(--accent); white-space: nowrap; }
+.ob-st { position: absolute; left: 50%; width: 54px; transform: translate(-50%, -50%) rotate(-3deg); pointer-events: none; }
+.ob-bw { position: absolute; width: 38px; top: -4px; right: 2px; transform: rotate(14deg); pointer-events: none; }
+.ob-h { position: absolute; inset: 0; display: grid; place-items: center; }
+.ob-h.l { clip-path: inset(0 50% 0 0); transform: translateX(-6px) rotate(-6deg); }
+.ob-h.r { clip-path: inset(0 0 0 50%); transform: translateX(6px) rotate(6deg); }
+.ob-w { font-size: 16px; margin-top: 2px; overflow-wrap: anywhere; } .ob-w i { font-style: normal; }
+.ob-tr { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.ob-lv { font-size: 13px; opacity: .85; overflow-wrap: anywhere; }
+.g-en .ob-w i, .gl.g-en { color: var(--g-en); } .g-ei .ob-w i, .gl.g-ei { color: var(--g-ei); } .g-et .ob-w i, .gl.g-et { color: var(--g-et); }
+.ob-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--f-ui); font-size: 15px; margin: 8px 0; }
+.ob-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ob-3 .ob-hd { font: 700 20px var(--f-ui); border-bottom: 2px solid currentColor; margin-bottom: 8px; }
+.ob-3 .ob-g { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); margin-top: 0; }
+.ob-3 .g-en .ob-hd { color: var(--g-en); } .ob-3 .g-ei .ob-hd { color: var(--g-ei); } .ob-3 .g-et .ob-hd { color: var(--g-et); }
+@media (max-width: 560px) { .ob-3 { grid-template-columns: 1fr; } }
+/* exercises */
+.ex { border: 1px solid var(--rule); border-radius: 14px; background: var(--card); padding: 12px 16px 14px; margin: 18px 0; }
+.ex > h3 { margin: 4px 0 2px; font-size: 18px; }
+.ex .h { color: var(--muted); font: 15px/1.45 var(--f-ui); margin: 0 0 10px; }
+.ex ol { margin: 0; padding-left: 26px; }
+.ex li { margin: 0 0 14px; font-size: 17px; }
+.ex li.ok { --st: var(--ok); } .ex li.bad { --st: var(--bad); }
+.ex li.ok::marker, .ex li.bad::marker { color: var(--st); font-weight: 700; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.opt { font: 500 15px var(--f-ui); border: 1.5px solid var(--rule); background: var(--paper); border-radius: 10px; padding: 6px 12px; cursor: pointer; text-align: left; }
+.opt:hover { border-color: var(--accent); }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+input.gap { font: 600 17px var(--f-ui); color: var(--warm); border: none; border-bottom: 2px solid var(--accent); background: var(--paper-2); border-radius: 6px 6px 0 0; padding: 2px 6px; width: 8.5em; max-width: 100%; }
+input.gap.wide { width: 100%; margin-top: 6px; }
+.keys { display: inline-flex; gap: 4px; margin-left: 4px; vertical-align: middle; }
+.keys button { font: 600 14px var(--f-ui); width: 30px; height: 28px; border: 1px solid var(--rule); background: var(--paper-2); border-radius: 7px; cursor: pointer; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-height: 36px; }
+.chips.built { border-bottom: 2px dashed var(--rule); padding-bottom: 6px; }
+.chip { font: 500 15px var(--f-ui); border: 1.5px solid var(--rule); background: var(--paper); border-radius: 99px; padding: 4px 12px; cursor: pointer; }
+.chips.built .chip { background: var(--accent-soft); border-color: var(--accent); }
+.lvh { font: 14px var(--f-ui); color: var(--muted); }
+select.m { font: 500 15px var(--f-ui); padding: 4px 6px; border-radius: 8px; border: 1.5px solid var(--rule); background: var(--paper); color: var(--ink); max-width: 100%; }
+.mrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.mrow .no { min-width: 7em; }
+.fb { font: 14.5px/1.45 var(--f-ui); margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: var(--paper-2); }
+.fb.ok { background: var(--ok-soft); } .fb.bad { background: var(--bad-soft); }
+.fb b { font-weight: 600; }
+.ex .foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-top: 1px solid var(--rule); padding-top: 10px; margin-top: 4px; }
+.score { font: 600 15px var(--f-ui); }
+.model { font: 15px var(--f-ui); background: var(--ok-soft); padding: 6px 10px; border-radius: 8px; margin-top: 6px; }
+textarea.free { width: 100%; min-height: 70px; font: 16px var(--f-ui); border: 1.5px solid var(--rule); border-radius: 10px; padding: 8px; background: var(--paper); color: var(--ink); margin-top: 6px; }
+/* story */
+.story { background: var(--paper-2); border-radius: 16px; padding: 14px 18px 10px; margin: 18px 0; }
+.story h3 { margin-top: 4px; }
+.story p.s { margin: 0 0 10px; font-size: 18px; }
+.story .lvt { display: block; font: 14.5px/1.45 var(--f-ui); color: var(--muted); margin-top: 2px; }
+.story.hide-lv .lvt { display: none; }
+.gloss { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 14px var(--f-ui); margin: 6px 0 12px; }
+.gloss b { color: var(--warm); font-weight: 600; }
+/* progress top of lesson */
+.lnav { display: flex; justify-content: space-between; gap: 10px; margin-top: 34px; flex-wrap: wrap; }
+.lhead .pct { font: 600 14px var(--f-ui); color: var(--muted); }
+.toc { font: 14px var(--f-ui); display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.toc a { text-decoration: none; background: var(--paper-2); padding: 3px 10px; border-radius: 99px; }
+.search { width: 100%; font: 16px var(--f-ui); padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--rule); background: var(--card); color: var(--ink); margin: 6px 0 12px; }
+footer { max-width: 820px; margin: 0 auto; padding: 20px 16px 40px; font: 13px var(--f-ui); color: var(--muted); border-top: 1px solid var(--rule); }
+.say { white-space: nowrap; }
+@media (max-width: 600px) {
+  body { font-size: 16.5px; }
+  h1 { font-size: 25px; }
+  .top .lk .tx { display: none; }
+  .hero svg { width: 70px; height: 70px; flex-basis: 70px; }
+  .ex { padding: 10px 12px 12px; } .ex ol { padding-left: 22px; }
+}
+@media print { .top, .ex .foot, .lnav, .keys { display: none; } }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="flag">🇳🇴</span><span>Norvēģu A1</span></a>
+  <span class="sp"></span>
+  <a class="lk" href="#/izruna">🗣<span class="tx"> Izruna</span></a>
+  <a class="lk" href="#/vardnica">📖<span class="tx"> Vārdnīca</span></a>
+</header>
+<main id="view"></main>
+<footer>Norvēģu valoda A1 latviski · bokmål · <a href="#" data-reset-all>Dzēst progresu</a></footer>
+<script>
+window.LESSONS=[];function L(o){window.LESSONS.push(o);}
+// Kursa plāns: 24 nodarbības, 4 bloki. Gatavā nodarbība — lessons/NN.js (L({n: NN, …})); kamēr tās nav, sākumlapā kartīte «drīzumā».
+window.BLOCKS = [
+  { t: '1. Izruna', d: 'burti, skaņas, uzsvars — pirms vārdiem', from: 1, to: 6 },
+  { t: '2. Pirmie soļi', d: 'sveicieni, «būt», tagadne, lietvārdi', from: 7, to: 12 },
+  { t: '3. Teikums', d: 'skaitļi, vārdu kārtība, jautājumi, noliegums', from: 13, to: 18 },
+  { t: '4. Ikdiena', d: 'laiks, dienas, «varu un gribu», kafejnīca, ceļš', from: 19, to: 24 }
+];
+window.PLAN = [
+  { n: 1, t: 'Burti un patskaņi', no: 'Alfabetet og vokalene' },
+  { n: 2, t: 'Garš un īss patskanis', no: 'Lang og kort vokal' },
+  { n: 3, t: 'Patskaņi ar pārsteigumu un divskaņi', no: 'O, U, E og diftonger' },
+  { n: 4, t: 'Līdzskaņi ar pārsteigumu', no: 'kj, sj, gj, hv, ng' },
+  { n: 5, t: 'Mēmie burti un «r» saplūšana', no: 'Stumme bokstaver' },
+  { n: 6, t: 'Uzsvars, melodija un izrunas tests', no: 'Trykk og tonelag' },
+  { n: 7, t: 'Sveiki! Kā tevi sauc?', no: 'Hei! Hva heter du?' },
+  { n: 8, t: 'Es esmu: vietniekvārdi un «būt»', no: 'Jeg er — pronomen og «å være»' },
+  { n: 9, t: 'Tagadne: viena forma visiem', no: 'Presens: verb + r' },
+  { n: 10, t: 'Lietvārdi: en, ei, et', no: 'Substantiv og kjønn' },
+  { n: 11, t: 'Noteiktā forma: māja → šī māja', no: 'Bestemt form: huset' },
+  { n: 12, t: 'Daudzskaitlis', no: 'Flertall' },
+  { n: 13, t: 'Skaitļi un vecums', no: 'Tall og alder' },
+  { n: 14, t: 'Vārdu kārtība: darbības vārds otrajā vietā', no: 'Ordstilling: V2' },
+  { n: 15, t: 'Jautājumi', no: 'Spørsmål' },
+  { n: 16, t: 'Noliegums: ikke', no: 'Nektelse: ikke' },
+  { n: 17, t: 'Ģimene: mans, tavs, viņa', no: 'Familie og eiendomsord' },
+  { n: 18, t: 'Īpašības vārdi un krāsas', no: 'Adjektiv og farger' },
+  { n: 19, t: 'Cik pulkstenis?', no: 'Hva er klokka?' },
+  { n: 20, t: 'Dienas, mēneši, gadalaiki', no: 'Dager, måneder og årstider' },
+  { n: 21, t: 'Varu, gribu, vajag: modālie verbi', no: 'Modalverb: kan, vil, skal, må' },
+  { n: 22, t: 'Kafejnīcā', no: 'På kafé' },
+  { n: 23, t: 'Kur? Uz kurieni? Laikapstākļi', no: 'i, på, til, fra og været' },
+  { n: 24, t: 'Atkārtojums un noslēguma tests', no: 'Repetisjon og sluttest' }
+];
+
+// Izrunas špikeris (#/izruna): visi lasīšanas likumi no 1.–6. nodarbības vienuviet.
+window.CHEAT = [
+  { h: '1. Patskaņi', html: `<div class="tbl"><table><thead><tr><th>burts</th><th>skan</th><th>piemērs</th></tr></thead><tbody>
+<tr><td><b>a</b></td><td>[a], [ā] — dziļāk rīklē</td><td><i class="no">mat</i> [māt]</td></tr>
+<tr><td><b>e</b></td><td>[e], [ē]; pirms r — [æ]; neuzsvērts — [ə]</td><td><i class="no">se</i> [sē], <i class="no">er</i> [ær], <i class="no">jente</i> [ˈjentə]</td></tr>
+<tr><td><b>i</b></td><td>[i], [ī]</td><td><i class="no">vi</i> [vī]</td></tr>
+<tr><td><b>o</b></td><td>bieži [ū]; īss — bieži [o]; dažreiz [ō], [u]</td><td><i class="no">bok</i> [būk], <i class="no">sokk</i> [sok], <i class="no">sove</i> [sō:və], <i class="no">ost</i> [ust]</td></tr>
+<tr><td><b>u</b></td><td>[ʉ] — starp ū un ī; dažreiz [u]</td><td><i class="no">hus</i> [hʉ:s], <i class="no">ung</i> [uŋ]</td></tr>
+<tr><td><b>y</b></td><td>[y] — ī ar apaļām lūpām</td><td><i class="no">by</i> [by:]</td></tr>
+<tr><td><b>æ</b></td><td>[æ] — plats e, kā «ēst»</td><td><i class="no">være</i> [væ:rə]</td></tr>
+<tr><td><b>ø</b></td><td>[ø] — mēle kā e, lūpas kā o</td><td><i class="no">brød</i> [brø:]</td></tr>
+<tr><td><b>å</b></td><td>[ō], īss — [o]</td><td><i class="no">gå</i> [gō], <i class="no">åtte</i> [ottə]</td></tr>
+<tr><td><b>ei, øy, au</b></td><td>[æi], [øy], [æʉ]</td><td><i class="no">hei, øy, sau</i></td></tr>
+</tbody></table></div>` },
+  { h: '2. Garš vai īss', html: `<div class="tbl"><table><tbody>
+<tr><td>vārda beigās vai + 1 līdzskanis</td><td><b>garš</b></td><td><i class="no">ja</i> [jā], <i class="no">tak</i> [tāk]</td></tr>
+<tr><td>+ dubults līdzskanis</td><td><b>īss</b></td><td><i class="no">takk</i> [tak]</td></tr>
+<tr><td>+ 2 dažādi līdzskaņi</td><td>parasti <b>īss</b></td><td><i class="no">fisk</i> [fisk]</td></tr>
+<tr><td>īsie vārdiņi</td><td><b>īss</b></td><td><i class="no">han, hun, kan, vil, skal, men, til</i></td></tr>
+<tr><td>m vārda beigās</td><td>bieži <b>īss</b></td><td><i class="no">rom</i> [rum], <i class="no">fem</i> [fem], <i class="no">hjem</i> [jem]</td></tr>
+</tbody></table></div><p>Garš var būt tikai uzsvērtās zilbes patskanis.</p>` },
+  { h: '3. Līdzskaņi ar pārsteigumu', html: `<div class="tbl"><table><tbody>
+<tr><td><b>kj, tj</b>; <b>k</b> pirms i, y, ei, øy</td><td>[ç]</td><td><i class="no">kjøtt, tjue, kino</i></td></tr>
+<tr><td><b>sj, skj</b>; <b>sk</b> pirms i, y, ei, øy; <b>rs</b></td><td>[š]</td><td><i class="no">sjø, skje, ski, norsk</i></td></tr>
+<tr><td><b>gj</b>; <b>g</b> pirms i, y, ei, øy</td><td>[j]</td><td><i class="no">gjøre, gi, geit</i></td></tr>
+<tr><td><b>hj, hv</b></td><td>h nav dzirdams</td><td><i class="no">hjem</i> [jem], <i class="no">hva</i> [vā]</td></tr>
+<tr><td><b>ng</b> / <b>nk</b></td><td>[ŋ] / [ŋk]</td><td><i class="no">synge</i> [syŋə], <i class="no">tenke</i> [teŋkə]</td></tr>
+<tr><td><b>s</b></td><td>vienmēr [s]</td><td><i class="no">rose</i> [rū:sə]</td></tr>
+<tr><td><b>rt, rd, rn, rl</b></td><td>r saplūst</td><td><i class="no">kort</i> [ko(r)t], <i class="no">barn</i> [bā(r)n]</td></tr>
+</tbody></table></div>` },
+  { h: '4. Mēmie burti', html: `<div class="tbl"><table><tbody>
+<tr><td><b>d</b> beigās pēc patskaņa (bieži); pēc l, n, r</td><td><i class="no">god</i> [gū], <i class="no">kald</i> [kal], <i class="no">land</i> [lan], <i class="no">bord</i> [būr]</td></tr>
+<tr><td><b>g</b> galotnē -ig, -lig; jeg, meg, deg, seg; fugl</td><td><i class="no">koselig</i> [kū:səli], <i class="no">jeg</i> [jæi], <i class="no">fugl</i> [fʉ:l]</td></tr>
+<tr><td><b>t</b> vārdā det un galotnē -et</td><td><i class="no">det</i> [de], <i class="no">huset</i> [hʉ:sə]</td></tr>
+<tr><td><b>v</b> pēc l</td><td><i class="no">halv</i> [hal], <i class="no">tolv</i> [toll]</td></tr>
+</tbody></table></div><p>Ne katrs d beigās ir mēms: <i class="no">bad</i> [bād]. Īpaši vārdiņi: <i class="no">de</i> (viņi) — [dī], <i class="no">og</i> (un) — [o], <i class="no">regn</i> (lietus) — [ræin].</p>` },
+  { h: '5. Uzsvars un toņi', html: `<p>Uzsvars parasti pirmajā zilbē: <i class="no">jente</i> [ˈjentə]. Svešvārdos bieži beigās: <i class="no">kafé</i> [kaˈfē], <i class="no">student</i> [stʉˈdent]. Priedēkļi be-, for- nav uzsvērti: <i class="no">betale</i> [beˈtā:lə], <i class="no">forstå</i> [foˈštō].</p>
+<p>Divi toņi: 1. — vienkāršs (visi vienzilbes vārdi), 2. — «dubults», balss nolaižas un paceļas (<i class="no">jente, kaffe</i>). Toņus apgūst, klausoties norvēģu runu.</p>` },
+  { h: '6. Kā lasīt izrunu kursā', html: `<p>Izruna kvadrātiekavās ir latviešu burtiem. Garumzīme — garš patskanis: [būk]. Īpašās zīmes: <b>[ø] [y] [ʉ] [æ]</b> — norvēģu skaņas, kols aiz tām — garš skanis [ø:]; <b>[ə]</b> — vājš e; <b>[ç]</b> — kā vācu «ich»; <b>[ŋ]</b> — kā n vārdā «banka»; <b>(r)</b> — r saplūst ar nākamo līdzskani; <b>ˈ</b> — uzsvars nākamajā zilbē.</p>` }
+];
+
+L({
+  fake: ['hys', 'sæ'], // nepareizie varianti uzdevumos
+  n: 1, block: 'Izruna', t: 'Burti un patskaņi', no: 'Alfabetet og vokalene',
+  pelle: 'Hei! Pirms vārdiem un gramatikas — skaņas. Ja no sākuma iemācīsies lasīt pareizi, vēlāk nebūs jāmācās no jauna. Šodien: norvēģu alfabēts un deviņi patskaņi. Trīs no tiem latviešu valodā nemaz nav — būs interesanti!',
+  goals: ['zināt, kas ir *bokmål* un kāpēc mācāmies tieši to', 'pazīt burtus *æ, ø, å* un nosaukt alfabēta burtus', 'izrunāt deviņus norvēģu patskaņus', 'izlasīt pirmos vārdus: *hus, bok, by, gå*'],
+  th: [
+    { h: 'Kāda ir norvēģu valoda', html: `
+<p>Norvēģu valoda ir ziemeļģermāņu valoda — tuva radiniece zviedru un dāņu valodai, tālāka — vācu un angļu valodai. Norvēģijā dzīvo nedaudz vairāk nekā 5,5 miljoni cilvēku.</p>
+<p>Rakstībai ir divas oficiālas normas: <b><i class="no">bokmål</i></b> («grāmatu valoda») un <b><i class="no">nynorsk</i></b> («jaunnorvēģu»). Bokmålā raksta lielākā daļa norvēģu (ap 85–90 %), tāpēc mācāmies to.</p>
+<p>Runātajā valodā vienas «pareizās» izrunas nav: norvēģi runā dialektos un ar tiem lepojas. Mēs mācāmies <b>austrumnorvēģu izrunu</b> (Oslo apkārtne) — to izmanto lielākā daļa mācību grāmatu, un to sapratīs visur.</p>` },
+    { h: 'Alfabēts: 26 latīņu burti + 3 savi', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4><p>29 burti. Beigās trīs norvēģu burti: <b>æ</b>, <b>ø</b>, <b>å</b>. Burti <b>c, q, w, x, z</b> sastopami gandrīz tikai svešvārdos un īpašvārdos.</p></div>
+<p>Burtu nosaukumi noder, kad pa telefonu jāsaka savs vārds pa burtam. Lielākā daļa skan tāpat kā latviski, pārsteigumi iezīmēti:</p>
+<div class="tbl"><table><thead><tr><th>Burts</th><th>Nosaukums</th><th>Burts</th><th>Nosaukums</th><th>Burts</th><th>Nosaukums</th></tr></thead><tbody>
+<tr><td>A a</td><td>[ā]</td><td>K k</td><td><b>[kō]</b></td><td>U u</td><td><b>[ʉ:]</b></td></tr>
+<tr><td>B b</td><td>[bē]</td><td>L l</td><td>[ell]</td><td>V v</td><td>[vē]</td></tr>
+<tr><td>C c</td><td><b>[sē]</b></td><td>M m</td><td>[emm]</td><td>W w</td><td>[dobbelt-vē]</td></tr>
+<tr><td>D d</td><td>[dē]</td><td>N n</td><td>[enn]</td><td>X x</td><td>[eks]</td></tr>
+<tr><td>E e</td><td>[ē]</td><td>O o</td><td><b>[ū]</b></td><td>Y y</td><td><b>[y:]</b></td></tr>
+<tr><td>F f</td><td>[eff]</td><td>P p</td><td>[pē]</td><td>Z z</td><td><b>[sett]</b></td></tr>
+<tr><td>G g</td><td>[gē]</td><td>Q q</td><td><b>[kʉ:]</b></td><td>Æ æ</td><td>[æ:]</td></tr>
+<tr><td>H h</td><td><b>[hō]</b></td><td>R r</td><td><b>[ærr]</b></td><td>Ø ø</td><td>[ø:]</td></tr>
+<tr><td>I i</td><td>[ī]</td><td>S s</td><td>[ess]</td><td>Å å</td><td>[ō]</td></tr>
+<tr><td>J j</td><td><b>[jē]</b></td><td>T t</td><td>[tē]</td><td></td><td></td></tr>
+</tbody></table></div>
+<div class="box"><h4>📝 Kā lasīt izrunu kvadrātiekavās</h4><p>Izrunu šajā kursā rakstām latviešu burtiem: <b>[būk]</b> lasi tieši tā, kā latviski. Garumzīme (ā, ē, ī, ō, ū) — garš patskanis. Skaņām, kuru latviešu valodā nav, ir savas zīmes: <b>[ø] [y] [ʉ] [æ]</b>; kols aiz tām — garš skanis: <b>[ø:]</b>. Zīme <b>[ə]</b> — vājš, neuzsvērts «e» (par to 3. nodarbībā).</p></div>` },
+    { h: 'Deviņi patskaņi', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4><p><b>a e i o u y æ ø å</b> — deviņi patskaņi. Uzmanību trim: <b>o</b> bieži skan kā [ū], <b>u</b> — nav latviešu u, <b>y</b> — nav latviešu i.</p></div>
+<div class="tbl"><table><thead><tr><th>Burts</th><th>Kā izrunāt</th><th>Piemērs</th></tr></thead><tbody>
+<tr><td><b>a</b></td><td>kā latviešu <b>a</b>, tikai dziļāk rīklē</td><td><i class="no">mat</i> [māt] — ēdiens</td></tr>
+<tr><td><b>e</b></td><td>kā latviešu <b>e</b>; neuzsvērtā zilbē — vājš [ə]</td><td><i class="no">se</i> [sē] — redzēt</td></tr>
+<tr><td><b>i</b></td><td>kā latviešu <b>i</b></td><td><i class="no">vi</i> [vī] — mēs</td></tr>
+<tr><td><b>o</b></td><td>bieži kā latviešu <b>ū</b>! (dažreiz kā o — 3. nodarbībā)</td><td><i class="no">bok</i> [būk] — grāmata</td></tr>
+<tr><td><b>u</b></td><td>[ʉ] — starp <b>ū</b> un <b>ī</b>: saki «ū», bet mēli pabīdi uz priekšu, lūpas cieši savilktas</td><td><i class="no">hus</i> [hʉ:s] — māja</td></tr>
+<tr><td><b>y</b></td><td>[y] — saki garu <b>ī</b> un savelc lūpas apaļā trubiņā (kā vācu ü)</td><td><i class="no">by</i> [by:] — pilsēta</td></tr>
+<tr><td><b>æ</b></td><td>[æ] — plats «e», kā latviešu <b>ē</b> vārdā «ēst»</td><td><i class="no">være</i> [væ:rə] — būt</td></tr>
+<tr><td><b>ø</b></td><td>[ø] — mēle kā «e», lūpas apaļas kā «o» (kā vācu ö)</td><td><i class="no">brød</i> [brø:] — maize</td></tr>
+<tr><td><b>å</b></td><td>[ō] — tīrs o, kā vārdā «opera» (nevis «uo» kā vārdā «ola»)</td><td><i class="no">gå</i> [gō] — iet</td></tr>
+</tbody></table></div>
+<div class="box"><h4>👄 Trīs skaņas, kuru latviešu valodā nav — vingrinājums spogulī</h4>
+<p><b>[y]</b>: saki «īīī» un lēnām savelc lūpas uz priekšu, mēli nekustini. Iznāk <i class="no">by</i>.<br>
+<b>[ø]</b>: saki «ēēē» un noapaļo lūpas kā «o». Iznāk <i class="no">ø</i>.<br>
+<b>[ʉ]</b>: saki «ūūū» un pabīdi mēli uz priekšu, līdz skaņa kļūst «gaišāka». Iznāk <i class="no">du</i> [dʉ:].</p></div>
+<div class="box lv"><h4>🇱🇻 Latvietim ir priekšrocība</h4><p>Latviešu valodā patskaņi ir gari un īsi (<i>kaza — kāza</i>), un norvēģu valodā tieši tāpat (<i class="no">tak — takk</i>, 2. nodarbība). Arī latviešu <b>r</b> ir līdzīgs austrumnorvēģu <b>r</b>. Un norvēģu <b>s</b> vienmēr ir [s] — nekad [z].</p></div>
+<div class="box warn"><h4>⚠️ Biežākās kļūdas</h4><p><i class="no">bok</i> nav [bok], bet <b>[būk]</b>. <i class="no">du</i> nav [du], bet <b>[dʉ:]</b>. <i class="no">by</i> nav [bī], bet <b>[by:]</b>. <i class="no">gå</i> nav [ga], bet <b>[gō]</b>.</p></div>` }
+  ],
+  words: [
+    ['hei', 'sveiki, čau', 'hæi', '👋'],
+    ['mat', 'ēdiens', 'māt', '🍲'],
+    ['å se', 'redzēt', 'ō sē', '👀'],
+    ['vi', 'mēs', 'vī', '👫'],
+    ['en is', 'ledus; saldējums', 'īs', '🧊'],
+    ['ei bok', 'grāmata', 'būk', '📕'],
+    ['du', 'tu', 'dʉ:', '🫵'],
+    ['et hus', 'māja', 'hʉ:s', '🏠'],
+    ['en by', 'pilsēta', 'by:', '🏙️'],
+    ['ny', 'jauns', 'ny:', '✨'],
+    ['å være', 'būt', 'ō væ:rə', '🙋'],
+    ['et brød', 'maize', 'brø:', '🍞'],
+    ['søt', 'salds; mīļš', 'sø:t', '🍬'],
+    ['å gå', 'iet', 'ō gō', '🚶'],
+    ['et år', 'gads', 'ōr', '📅']
+  ],
+  ex: [
+    { type: 'choice', t: 'Kā skan burts?', h: 'Izvēlies pareizo izrunu. Pirms atbildes izrunā vārdu skaļi.', items: [
+      { q: '*bok* (grāmata)', o: ['[bok]', '[būk]', '[bʉ:k]'], a: 1, why: 'o norvēģu valodā bieži skan kā [ū].' },
+      { q: '*hus* (māja)', o: ['[hus]', '[hūs]', '[hʉ:s]'], a: 2, why: 'u ir [ʉ] — starp ū un ī.' },
+      { q: '*by* (pilsēta)', o: ['[bī]', '[by:]', '[bai]'], a: 1, why: 'y ir ī ar apaļām lūpām.' },
+      { q: '*gå* (iet)', o: ['[gō]', '[ga]', '[gū]'], a: 0, why: 'å ir tīrs garš o.' },
+      { q: '*brød* (maize)', o: ['[brod]', '[brø:]', '[brēd]'], a: 1, why: 'ø — mēle kā e, lūpas kā o. Burts d beigās šeit nav dzirdams (5. nodarbībā).' },
+      { q: '*være* (būt)', o: ['[væ:rə]', '[vārə]', '[vīrə]'], a: 0, why: 'æ — plats e, kā vārdā «ēst».' },
+      { q: '*vi* (mēs)', o: ['[vai]', '[vī]', '[vy:]'], a: 1, why: 'i skan tāpat kā latviski.' },
+      { q: '*du* (tu)', o: ['[du]', '[dʉ:]', '[dō]'], a: 1, why: 'Nevis latviešu u, bet [ʉ].' }
+    ] },
+    { type: 'sort', t: 'o, u vai y?', h: 'Kura skaņa ir šajā vārdā? Skaties uz burtu, ne uz latviešu ieradumu.', cats: ['[ū] — burts o', '[ʉ] — burts u', '[y] — burts y'], items: [
+      ['bok', 0], ['hus', 1], ['by', 2], ['du', 1], ['ny', 2], ['sol', 0, '*sol* [sūl] — saule.'], ['ku', 1, '*ku* [kʉ:] — govs.'], ['sy', 2, '*sy* [sy:] — šūt.'], ['god', 0, '*god* [gū] — labs.']
+    ] },
+    { type: 'match', t: 'Burts un tā skaņa', h: 'Atrodi katram burtam pareizo aprakstu.', lvLeft: true, pairs: [
+      ['æ', 'plats e, kā vārdā «ēst»'], ['ø', 'mēle kā e, lūpas kā o'], ['å', 'tīrs garš o'], ['y', 'ī ar apaļām lūpām'], ['u', 'starp ū un ī'], ['o', 'bieži kā ū']
+    ] },
+    { type: 'gap', t: 'Ieraksti burtu', h: 'Ieraksti trūkstošo norvēģu burtu (izmanto pogas æ ø å).', lvq: true, items: [
+      { q: 'Burts, ko izrunā kā [ō]: ___', a: 'å' },
+      { q: 'maize — br___d [brø:]', a: 'ø' },
+      { q: 'būt — v___re [væ:rə]', a: 'æ' },
+      { q: 'iet — g___ [gō]', a: 'å' },
+      { q: 'pilsēta — b___ [by:]', a: 'y' },
+      { q: 'salds — s___t [sø:t]', a: 'ø' },
+      { q: 'māja — h___s [hʉ:s]', a: 'u' }
+    ] },
+    { type: 'choice', t: 'Kā tas rakstās?', h: 'Izlasi izrunu — izvēlies pareizo rakstību.', items: [
+      { q: '[hʉ:s] — māja', o: ['*hus*', '*hos*', '*hys*'], a: 0 },
+      { q: '[būk] — grāmata', o: ['*buk*', '*bok*', '*båk*'], a: 1, why: 'Skaņu [ū] bieži raksta ar o.' },
+      { q: '[ōr] — gads', o: ['*or*', '*år*', '*ur*'], a: 1 },
+      { q: '[ny:] — jauns', o: ['*ni*', '*nu*', '*ny*'], a: 2 },
+      { q: '[sø:t] — salds', o: ['*søt*', '*sot*', '*sæt*'], a: 0 },
+      { q: '[sē] — redzēt', o: ['*si*', '*se*', '*sæ*'], a: 1 }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Norvēģu alfabētā ir 29 burti.', a: true, why: '26 latīņu burti un æ, ø, å.' },
+      { q: 'Lielākā daļa norvēģu raksta *nynorsk*.', a: false, why: 'Lielākā daļa raksta bokmålā.' },
+      { q: 'Burtu s norvēģu valodā dažreiz izrunā kā [z].', a: false, why: 's vienmēr ir [s].' },
+      { q: 'Burts y skan tāpat kā latviešu i.', a: false, why: 'y — tas ir ī ar apaļām lūpām.' },
+      { q: 'Burts h alfabētā saucas [hō].', a: true },
+      { q: 'Burti c, q, w, x, z sastopami galvenokārt svešvārdos.', a: true }
+    ] }
+  ],
+  story: {
+    title: '1. nodaļa. Hei, jeg er Pelle!',
+    intro: 'Pirmā nodaļa ir izrunas treniņš: lasi katru teikumu skaļi, skaties izrunu iekavās. Vārdus tu vēl nezini — tulkojums ir zem teikuma.',
+    p: [
+      ['Hei! Jeg er Pelle.', '[hæi! jæi ær pellə] — Sveiki! Es esmu Pelle.'],
+      ['Jeg er en lundefugl.', '[jæi ær ēn lʉndəfʉ:l] — Es esmu tuklītis.'],
+      ['Jeg bor på Røst.', '[jæi būr pō røst] — Es dzīvoju Røst salā.'],
+      ['Røst er en øy.', '[røst ær ēn øy] — Røst ir sala.'],
+      ['Jeg liker fisk og kaffe.', '[jæi lī:kər fisk o kaffə] — Man garšo zivis un kafija.'],
+      ['Ha det!', '[hā de] — Atā!']
+    ],
+    end: 'Pelle — tuklītis (norvēģiski lundefugl, latīniski Fratercula arctica). Tuklīši ligzdo jūras salās. Røst ir mazu salu grupa Lofotenu dienvidrietumu galā, un tur ir slavenas jūras putnu klintis.',
+    q: { type: 'tf', t: 'Jautājumi par stāstu', items: [
+      { q: 'Pelle er en lundefugl. — Pelle ir tuklītis.', a: true },
+      { q: 'Pelle bor i Oslo. — Pelle dzīvo Oslo.', a: false, why: 'Viņš dzīvo Røst salā: *Jeg bor på Røst.*' },
+      { q: 'Røst er en øy. — Røst ir sala.', a: true },
+      { q: 'Pelle liker fisk. — Pellem garšo zivis.', a: true }
+    ] }
+  }
+});
+
+L({
+  fake: [],
+  n: 2, block: 'Izruna', t: 'Garš un īss patskanis', no: 'Lang og kort vokal',
+  pelle: 'Šodien — vissvarīgākais likums norvēģu izrunā. *tak* ir jumts, *takk* ir paldies. Ja sajauksi, pateiksi «jumts!» tur, kur gribēji pateikt «paldies». Labā ziņa: latvieši garos un īsos patskaņus dzird ļoti labi.',
+  goals: ['no rakstības zināt, kur patskanis ir garš un kur īss', 'atšķirt pārus *tak — takk, hat — hatt*', 'zināt izņēmumus: īsie vārdiņi un *m* vārda beigās'],
+  th: [
+    { h: 'Likums: skaties uz līdzskaņiem pēc patskaņa', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4>
+<div class="tbl"><table><thead><tr><th>pēc patskaņa</th><th>patskanis</th><th>piemērs</th></tr></thead><tbody>
+<tr><td>nekas (vārda beigas)</td><td><b>garš</b></td><td><i class="no">ja</i> [jā], <i class="no">by</i> [by:]</td></tr>
+<tr><td>viens līdzskanis</td><td><b>garš</b></td><td><i class="no">tak</i> [tāk] — jumts</td></tr>
+<tr><td>dubults līdzskanis</td><td><b>īss</b></td><td><i class="no">takk</i> [tak] — paldies</td></tr>
+<tr><td>divi dažādi līdzskaņi</td><td>parasti <b>īss</b></td><td><i class="no">fisk</i> [fisk] — zivs</td></tr>
+</tbody></table></div></div>
+<p>Latviešu valodā garumu rāda garumzīme: <i>kaza — kāza</i>. Norvēģu valodā garumzīmes nav, garumu rāda <b>līdzskaņi pēc patskaņa</b>. Dubults līdzskanis ir kā zīme «stop! patskanis īss».</p>
+<p>Garš var būt tikai <b>uzsvērtās</b> zilbes patskanis. Neuzsvērtās zilbes vienmēr ir īsas: <i class="no">lese</i> [lē:sə] — garš ir tikai pirmais e.</p>` },
+    { h: 'Pāri, kur garums maina nozīmi', html: `
+<div class="tbl"><table><thead><tr><th>garš</th><th></th><th>īss</th><th></th></tr></thead><tbody>
+<tr><td><i class="no">tak</i> [tāk]</td><td>jumts</td><td><i class="no">takk</i> [tak]</td><td>paldies</td></tr>
+<tr><td><i class="no">hat</i> [hāt]</td><td>naids</td><td><i class="no">hatt</i> [hat]</td><td>cepure</td></tr>
+<tr><td><i class="no">mat</i> [māt]</td><td>ēdiens</td><td><i class="no">matt</i> [mat]</td><td>blāvs; nespēcīgs</td></tr>
+<tr><td><i class="no">ful</i> [fʉ:l]</td><td>neglīts</td><td><i class="no">full</i> [fʉl]</td><td>pilns</td></tr>
+<tr><td><i class="no">hyle</i> [hy:lə]</td><td>gaudot</td><td><i class="no">hylle</i> [hyllə]</td><td>plaukts</td></tr>
+</tbody></table></div>
+<p>Izrunā pārus skaļi un pārspīlē: garo patskani velc kā latviešu <i>ā</i> vārdā «kāza», īso — nocērt. Īsajā vārdā līdzskanis pēc patskaņa it kā «pieturas» mirkli ilgāk: <i class="no">takk</i>, <i class="no">hatt</i>.</p>` },
+    { h: 'Izņēmumi, kas jāzina jau tagad', html: `
+<div class="box"><h4>1. Īsie bieži lietotie vārdiņi</h4><p>Daudzos īsos vārdiņos raksta vienu līdzskani, bet patskanis ir <b>īss</b>: <i class="no">han</i> [han] — viņš, <i class="no">hun</i> [hʉn] — viņa, <i class="no">kan</i> [kan] — var, <i class="no">vil</i> [vil] — grib, <i class="no">skal</i> [skal] — būs, <i class="no">men</i> [men] — bet, <i class="no">til</i> [til] — uz, līdz. Tie jāiegaumē.</p></div>
+<div class="box"><h4>2. Burts m vārda beigās</h4><p>Vārda beigās <b>m</b> nedubulto, bet patskanis bieži ir īss: <i class="no">rom</i> [rum] — istaba, <i class="no">fem</i> [fem] — pieci, <i class="no">hjem</i> [jem] — mājās. Kad vārdam pievieno galotni, m parādās divreiz: <i class="no">rom — rommet</i> (istaba — šī istaba).</p></div>
+<div class="box"><h4>3. «Parasti» nozīmē «ne vienmēr»</h4><p>Pirms diviem dažādiem līdzskaņiem patskanis parasti ir īss (<i class="no">fisk, gutt, jente</i>), bet ir vārdi, kur tas ir garš, piemēram, <i class="no">barn</i> [bā(r)n] — bērns. Šādus vārdus mācies kopā ar izrunu.</p></div>
+<div class="box warn"><h4>⚠️ Biežākā kļūda</h4><p>Lasīt visus patskaņus īsi. <i class="no">mat</i> nav [mat], bet [māt]; <i class="no">bok</i> nav [bok], bet [būk] — garš!</p></div>` }
+  ],
+  words: [
+    ['et tak', 'jumts', 'tāk', '🛖'],
+    ['takk', 'paldies', 'tak', '🙏'],
+    ['en hatt', 'cepure', 'hat', '🎩'],
+    ['full', 'pilns', 'fʉl', '🫙'],
+    ['ei hylle', 'plaukts', 'hyllə', '📚'],
+    ['en katt', 'kaķis', 'kat', '🐈'],
+    ['en mann', 'vīrietis', 'man', '👨'],
+    ['ei jente', 'meitene', 'jentə', '👧'],
+    ['en gutt', 'puika', 'gʉt', '👦'],
+    ['å lese', 'lasīt', 'ō lē:sə', '📖'],
+    ['en fisk', 'zivs', 'fisk', '🐟'],
+    ['et rom', 'istaba', 'rum', '🛋️'],
+    ['fem', 'pieci', 'fem', 't:5'],
+    ['en sko', 'kurpe', 'skū', '👟'],
+    ['ei dør', 'durvis', 'dø:r', '🚪']
+  ],
+  ex: [
+    { type: 'sort', t: 'Garš vai īss?', h: 'Skaties uz līdzskaņiem pēc uzsvērtā patskaņa.', cats: ['garš', 'īss'], items: [
+      ['tak', 0, 'Viens līdzskanis — garš.'], ['takk', 1, 'Dubults kk — īss.'], ['hatt', 1], ['bok', 0], ['fisk', 1, 'Divi dažādi līdzskaņi — īss.'], ['gutt', 1], ['mat', 0], ['hus', 0], ['mann', 1], ['katt', 1], ['by', 0, 'Vārda beigās — garš.'], ['sko', 0], ['full', 1], ['hyle', 0]
+    ] },
+    { type: 'choice', t: 'Ko tu pateici?', h: 'Izvēlies vārdu ar pareizo nozīmi.', items: [
+      { q: 'Paldies!', o: ['*Tak!*', '*Takk!*'], a: 1, why: 'Ar īsu a: *takk* [tak].' },
+      { q: 'cepure', o: ['*hat*', '*hatt*'], a: 1 },
+      { q: 'ēdiens', o: ['*mat*', '*matt*'], a: 0 },
+      { q: 'pilns', o: ['*ful*', '*full*'], a: 1, why: '*ful* [fʉ:l] nozīmē «neglīts».' },
+      { q: 'plaukts', o: ['*hyle*', '*hylle*'], a: 1 },
+      { q: 'jumts', o: ['*tak*', '*takk*'], a: 0 }
+    ] },
+    { type: 'choice', t: 'Izvēlies izrunu', items: [
+      { q: '*hylle*', o: ['[hy:lə]', '[hyllə]'], a: 1 },
+      { q: '*lese*', o: ['[lē:sə]', '[lessə]'], a: 0, why: 'Viens s — e ir garš.' },
+      { q: '*jente*', o: ['[jē:ntə]', '[jentə]'], a: 1, why: 'Divi līdzskaņi nt — e ir īss.' },
+      { q: '*hun*', o: ['[hʉ:n]', '[hʉn]'], a: 1, why: 'Īsais vārdiņš — izņēmums.' },
+      { q: '*rom*', o: ['[rūm]', '[rum]'], a: 1, why: 'm vārda beigās — patskanis īss.' },
+      { q: '*dør*', o: ['[dø:r]', '[dørr]'], a: 0 }
+    ] },
+    { type: 'gap', t: 'Uzraksti vārdu', h: 'Pēc izrunas un tulkojuma uzraksti norvēģu vārdu. Domā: viens vai divi līdzskaņi?', lvq: true, items: [
+      { q: '[tak] — paldies: ___', a: 'takk' },
+      { q: '[hat] — cepure: ___', a: 'hatt' },
+      { q: '[fʉl] — pilns: ___', a: 'full' },
+      { q: '[kat] — kaķis: ___', a: 'katt' },
+      { q: '[man] — vīrietis: ___', a: 'mann' },
+      { q: '[tāk] — jumts: ___', a: 'tak' },
+      { q: '[fem] — pieci: ___', a: 'fem', why: 'm vārda beigās nedubulto.' }
+    ] },
+    { type: 'choice', t: 'Kāpēc patskanis ir īss?', items: [
+      { q: '*fisk*', o: ['dubults līdzskanis', 'divi dažādi līdzskaņi', 'īsais vārdiņš'], a: 1 },
+      { q: '*takk*', o: ['dubults līdzskanis', 'm vārda beigās', 'īsais vārdiņš'], a: 0 },
+      { q: '*rom*', o: ['divi dažādi līdzskaņi', 'm vārda beigās', 'dubults līdzskanis'], a: 1 },
+      { q: '*han*', o: ['īsais vārdiņš', 'dubults līdzskanis', 'm vārda beigās'], a: 0 }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Norvēģu valodā garumu rāda garumzīme, kā latviešu.', a: false, why: 'Garumu rāda līdzskaņi pēc patskaņa.' },
+      { q: 'Pirms dubulta līdzskaņa patskanis ir īss.', a: true },
+      { q: 'Vārda beigās patskanis parasti ir garš: *ja, by, sko*.', a: true },
+      { q: 'Neuzsvērtās zilbes patskanis var būt garš.', a: false, why: 'Garš var būt tikai uzsvērtās zilbes patskanis.' },
+      { q: 'Vārdā *kan* patskanis ir garš, jo pēc tā ir viens līdzskanis.', a: false, why: '*kan* ir īsais vārdiņš — izņēmums.' }
+    ] }
+  ],
+  story: {
+    title: '2. nodaļa. Øya og havet',
+    intro: 'Lasi skaļi. Pievērs uzmanību garajiem un īsajiem patskaņiem.',
+    p: [
+      ['Pelle bor på Røst.', '[pellə būr pō røst] — Pelle dzīvo Røst salā.'],
+      ['Øya er liten, men havet er stort.', '[øya ær lī:tən, men hā:və ær stū(r)t] — Sala ir maza, bet jūra ir liela.'],
+      ['Pelle bor i ei hule ved havet.', '[pellə būr ī æi hʉ:lə vē hā:və] — Pelle dzīvo alā pie jūras.'],
+      ['Det blåser mye.', '[de blō:sər my:ə] — Tur ir daudz vēja.'],
+      ['Hver dag ser Pelle på havet.', '[vær dāg sēr pellə pō hā:və] — Katru dienu Pelle skatās uz jūru.'],
+      ['«Hva er bak havet?» tenker han.', '[vā ær bāk hā:və? teŋkər han] — «Kas ir aiz jūras?» viņš domā.']
+    ],
+    end: 'Tuklīši tiešām dzīvo alās: tie izrok zemē garu eju un tur izperē olu.',
+    q: { type: 'tf', t: 'Jautājumi par stāstu', items: [
+      { q: 'Øya er stor. — Sala ir liela.', a: false, why: '*Øya er liten* — sala ir maza.' },
+      { q: 'Havet er stort. — Jūra ir liela.', a: true },
+      { q: 'Pelle bor i et hus. — Pelle dzīvo mājā.', a: false, why: 'Viņš dzīvo alā: *i ei hule*.' },
+      { q: 'Pelle tenker: «Hva er bak havet?» — Pelle domā, kas ir aiz jūras.', a: true }
+    ] }
+  }
+});
+
+L({
+  fake: [],
+  n: 3, block: 'Izruna', t: 'Patskaņi ar pārsteigumu un divskaņi', no: 'O, U, E og diftonger',
+  pelle: 'Burts o ir norvēģu valodas lielākais viltnieks: dažreiz [ū], dažreiz [o]. Un e beigās gandrīz pazūd. Šodien noķersim tos abus — un vēl trīs divskaņus.',
+  goals: ['zināt, kad *o* skan [ū] un kad [o]', 'izrunāt vājo [ə] vārda beigās: *jente, kaffe*', 'izrunāt *e* pirms *r* kā [æ]: *er, her*', 'izrunāt divskaņus *ei, øy, au*'],
+  th: [
+    { h: 'Burts o: [ū] vai [o]?', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4><p><b>garš o</b> → visbiežāk [ū]: <i class="no">bok</i> [būk], <i class="no">sol</i> [sūl], <i class="no">to</i> [tū] — divi<br><b>īss o</b> → bieži [o]: <i class="no">sokk</i> [sok] — zeķe, <i class="no">godt</i> [got] — labi; dažreiz [u]: <i class="no">ost</i> [ust] — siers</p></div>
+<p>Garš o dažos vārdos skan kā [ō]: <i class="no">sove</i> [sō:və] — gulēt, <i class="no">over</i> [ō:vər] — pāri. Precīza likuma nav — tāpēc katru jaunu vārdu ar o mācies kopā ar izrunu. Šajā kursā izruna vienmēr ir iekavās.</p>
+<p><b>å</b> ir vienkāršāks: garš — [ō] (<i class="no">gå</i> [gō]), īss — [o] (<i class="no">åtte</i> [ottə] — astoņi).</p>` },
+    { h: 'Burts u: [ʉ] vai [u]?', html: `
+<p>Gandrīz vienmēr <b>u</b> ir [ʉ] — gan garš, gan īss: <i class="no">hus</i> [hʉ:s], <i class="no">du</i> [dʉ:], <i class="no">gutt</i> [gʉt]. Dažos vārdos īss u skan kā latviešu u: <i class="no">ung</i> [uŋ] — jauns, <i class="no">sukker</i> [sukkər] — cukurs.</p>` },
+    { h: 'Burts e: trīs skaņas', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4>
+<div class="tbl"><table><tbody>
+<tr><td>uzsvērtā zilbē</td><td>[ē] / [e]</td><td><i class="no">se</i> [sē], <i class="no">seng</i> [seŋ] — gulta</td></tr>
+<tr><td>pirms <b>r</b></td><td>bieži [æ]</td><td><i class="no">er</i> [ær] — ir, <i class="no">her</i> [hær] — šeit</td></tr>
+<tr><td>neuzsvērtā zilbē</td><td>vājš [ə]</td><td><i class="no">jente</i> [jentə], <i class="no">kaffe</i> [kaffə]</td></tr>
+</tbody></table></div></div>
+<p><b>[ə]</b> ir īss, «slinks» skanis: mute pusvaļā, mēle mierā. Tāds pats e ir angļu <i>the</i> vai vācu <i>bitte</i> beigās. Neizrunā to kā skaidru latviešu e: <i class="no">jente</i> nav [jente], bet [jentə].</p>` },
+    { h: 'Divskaņi: ei, øy, au', html: `
+<div class="tbl"><table><thead><tr><th>raksta</th><th>skan</th><th>kā izrunāt</th><th>piemērs</th></tr></thead><tbody>
+<tr><td><b>ei</b></td><td>[æi]</td><td>starp latviešu «ei» un «ai»</td><td><i class="no">hei</i> [hæi], <i class="no">nei</i> [næi] — nē</td></tr>
+<tr><td><b>øy</b></td><td>[øy]</td><td>sāc ar ø, beidz ar y</td><td><i class="no">øy</i> [øy] — sala, <i class="no">høy</i> [høy] — augsts</td></tr>
+<tr><td><b>au</b></td><td>[æʉ]</td><td>nevis latviešu «au»! Sāc ar plato æ, beidz ar ʉ</td><td><i class="no">sau</i> [sæʉ] — aita</td></tr>
+</tbody></table></div>
+<div class="box warn"><h4>⚠️ Biežākās kļūdas</h4><p><i class="no">sau</i> nav latviešu «sau», bet [sæʉ]. <i class="no">nei</i> nav [nei] ar šauru e, bet [næi]. <i class="no">kaffe</i> beigās nav skaidra e.</p></div>
+<div class="box lv"><h4>🇱🇻 Latviešu palīgs</h4><p>Latviešu valodā arī ir divskaņi (<i>ai, ei, au, ie, uo</i>), tāpēc tos izrunāt ir viegli — tikai norvēģu divskaņi sākas ar «platāku» skaņu.</p></div>` }
+  ],
+  words: [
+    ['to', 'divi', 'tū', 't:2'],
+    ['en ost', 'siers', 'ust', '🧀'],
+    ['en sokk', 'zeķe', 'sok', '🧦'],
+    ['å sove', 'gulēt', 'ō sō:və', '😴'],
+    ['åtte', 'astoņi', 'ottə', 't:8'],
+    ['ung', 'jauns (pēc vecuma)', 'uŋ', '🧒'],
+    ['ei seng', 'gulta', 'seŋ', '🛏️'],
+    ['her', 'šeit', 'hær', '📍'],
+    ['en kaffe', 'kafija', 'kaffə', '☕'],
+    ['nei', 'nē', 'næi', '🙅'],
+    ['ei øy', 'sala', 'øy', '🏝️'],
+    ['høy', 'augsts', 'høy', '🦒'],
+    ['en sau', 'aita', 'sæʉ', '🐑'],
+    ['en stein', 'akmens', 'stæin', '🪨'],
+    ['et tau', 'virve', 'tæʉ', '🪢']
+  ],
+  ex: [
+    { type: 'choice', t: 'Kā skan o un å?', items: [
+      { q: '*sol* (saule)', o: ['[sol]', '[sūl]'], a: 1 },
+      { q: '*sokk* (zeķe)', o: ['[sok]', '[sūk]'], a: 0, why: 'Īss o pirms kk — [o].' },
+      { q: '*to* (divi)', o: ['[to]', '[tū]'], a: 1 },
+      { q: '*åtte* (astoņi)', o: ['[ottə]', '[ātə]'], a: 0, why: 'Īss å — [o].' },
+      { q: '*sove* (gulēt)', o: ['[sō:və]', '[sovə]'], a: 0, why: 'Šeit garš o skan kā [ō] — jāiegaumē.' },
+      { q: '*ost* (siers)', o: ['[ost]', '[ust]'], a: 1 }
+    ] },
+    { type: 'choice', t: 'Kur ir [ə]?', h: 'Kurš e šajā vārdā ir vājais [ə]?', items: [
+      { q: '*jente*', o: ['pirmais e', 'otrais e'], a: 1, why: 'Uzsvars ir uz pirmo zilbi, otrais e ir neuzsvērts.' },
+      { q: '*kaffe*', o: ['a', 'e'], a: 1 },
+      { q: '*lese*', o: ['pirmais e', 'otrais e'], a: 1 },
+      { q: '*hete* (saukties)', o: ['pirmais e', 'otrais e'], a: 1 }
+    ] },
+    { type: 'sort', t: 'Kurš divskanis?', h: 'Sašķiro vārdus pēc divskaņa.', cats: ['[æi] — ei', '[øy] — øy', '[æʉ] — au'], items: [
+      ['hei', 0], ['nei', 0], ['stein', 0], ['øy', 1], ['høy', 1], ['sau', 2], ['tau', 2], ['pause', 2, '*pause* [pæʉsə] — pauze.']
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Norvēģu au skan tāpat kā latviešu au.', a: false, why: 'Tas ir [æʉ].' },
+      { q: 'Vārda beigās neuzsvērts e skan vāji: [ə].', a: true },
+      { q: 'Pirms r burts e bieži skan kā [æ]: *er* [ær].', a: true },
+      { q: 'Garš o vienmēr ir [ū].', a: false, why: 'Visbiežāk, bet ne vienmēr: *sove* [sō:və].' },
+      { q: 'Burts u gandrīz vienmēr ir [ʉ].', a: true }
+    ] },
+    { type: 'match', t: 'Vārds un izruna', pairs: [
+      ['nei', '[næi]'], ['her', '[hær]'], ['sau', '[sæʉ]'], ['høy', '[høy]'], ['ung', '[uŋ]'], ['seng', '[seŋ]'], ['kaffe', '[kaffə]']
+    ] },
+    { type: 'gap', t: 'Uzraksti vārdu', h: 'Pēc izrunas uzraksti norvēģu vārdu.', lvq: true, items: [
+      { q: '[næi] — nē: ___', a: 'nei' },
+      { q: '[øy] — sala: ___', a: 'øy' },
+      { q: '[sæʉ] — aita: ___', a: 'sau' },
+      { q: '[tū] — divi: ___', a: 'to' },
+      { q: '[ottə] — astoņi: ___', a: 'åtte' },
+      { q: '[stæin] — akmens: ___', a: 'stein' }
+    ] }
+  ],
+  story: {
+    title: '3. nodaļa. Familien',
+    intro: 'Pelles ģimene. Uzmanies no burta o un vājā e!',
+    p: [
+      ['Pelle har en stor familie.', '[pellə hār ēn stūr faˈmī:liə] — Pellem ir liela ģimene.'],
+      ['Han har en mamma og en pappa.', '[han hār ēn mamma o ēn pappa] — Viņam ir mamma un tētis.'],
+      ['Han har sju søsken.', '[han hār šʉ: søskən] — Viņam ir septiņi brāļi un māsas.'],
+      ['Mamma er blid, og pappa er snill.', '[mamma ær blī, o pappa ær snill] — Mamma ir jautra, un tētis ir labsirdīgs.'],
+      ['De bor sammen ved havet.', '[dī būr sammən vē hā:və] — Viņi dzīvo kopā pie jūras.'],
+      ['De spiser fisk hver dag.', '[dī spī:sər fisk vær dāg] — Viņi katru dienu ēd zivis.']
+    ],
+    end: 'Vārdam søsken (brāļi un māsas kopā) latviešu valodā nav viena vārda tulkojuma. Ja tev ir «trīs brāļi un māsas», norvēģiski tas būs: Jeg har tre søsken.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hvor mange søsken har Pelle? — Cik brāļu un māsu ir Pellem?', o: ['*to*', '*fem*', '*sju*'], a: 2 },
+      { q: 'Hvordan er mamma? — Kāda ir mamma?', o: ['*blid*', '*høy*', '*ung*'], a: 0 },
+      { q: 'Hvor bor familien? — Kur dzīvo ģimene?', o: ['*ved havet*', '*i Oslo*', '*på et tak*'], a: 0 },
+      { q: 'Hva spiser de? — Ko viņi ēd?', o: ['*ost*', '*fisk*', '*brød*'], a: 1 }
+    ] }
+  }
+});
+
+L({
+  fake: [],
+  n: 4, block: 'Izruna', t: 'Līdzskaņi ar pārsteigumu', no: 'kj, sj, gj, hv, ng',
+  pelle: 'Norvēģi raksta *kjøtt*, bet saka gandrīz «šøt». Raksta *hva*, bet saka «va». Neuztraucies: šiem burtu savienojumiem ir skaidri likumi. Iemācies tabulu — un lasīsi kā vietējais.',
+  goals: ['izrunāt skaņu [ç]: *kjøtt, kino, tjue*', 'izrunāt [š]: *sjø, skje, ski, norsk*', 'zināt, kad *g* skan [j], un ka *h* pirms *v* un *j* nav dzirdams', 'izrunāt *ng* kā vienu skaņu: *synge, lang*'],
+  th: [
+    { h: 'Galvenā tabula', html: `
+<div class="scheme"><h4>🧩 Raksta → skan</h4>
+<div class="tbl"><table><thead><tr><th>raksta</th><th>skan</th><th>piemērs</th></tr></thead><tbody>
+<tr><td><b>kj, tj</b>; <b>k</b> pirms i, y, ei, øy</td><td>[ç]</td><td><i class="no">kjøtt</i> [çøt] — gaļa, <i class="no">kino</i> [çī:nu], <i class="no">tjue</i> [çʉ:ə] — divdesmit</td></tr>
+<tr><td><b>sj, skj</b>; <b>sk</b> pirms i, y, ei, øy; <b>rs</b></td><td>[š]</td><td><i class="no">sjø</i> [šø:] — jūra, <i class="no">skje</i> [šē:] — karote, <i class="no">ski</i> [šī:], <i class="no">norsk</i> [nošk]</td></tr>
+<tr><td><b>gj</b>; <b>g</b> pirms i, y, ei, øy</td><td>[j]</td><td><i class="no">gjøre</i> [jø:rə] — darīt, <i class="no">gi</i> [jī:] — dot, <i class="no">geit</i> [jæit] — kaza</td></tr>
+<tr><td><b>hj, hv</b></td><td>h nav dzirdams</td><td><i class="no">hjem</i> [jem] — mājās, <i class="no">hva</i> [vā] — kas, ko</td></tr>
+<tr><td><b>ng</b></td><td>[ŋ] — bez g!</td><td><i class="no">synge</i> [syŋə] — dziedāt, <i class="no">lang</i> [laŋ] — garš</td></tr>
+<tr><td><b>nk</b></td><td>[ŋk]</td><td><i class="no">tenke</i> [teŋkə] — domāt</td></tr>
+</tbody></table></div></div>
+<p>Ievēro: «mīkstinošie» ir <b>i, y, ei, øy</b>. Pirms citiem patskaņiem k, sk un g skan parasti: <i class="no">kake</i> [kā:kə] — kūka, <i class="no">skole</i> [skū:lə] — skola, <i class="no">god</i> [gū] — labs.</p>` },
+    { h: 'Skaņa [ç] — kā to izrunāt', html: `
+<p>Latviešu valodā tādas skaņas nav. Tā ir kā vācu vārda <i>ich</i> beigās. Saki «jjj» un izpūt gaisu bez balss — iznāks šņācošs [ç]. Mēles vidus ir pie aukslējām, lūpas nav apaļas.</p>
+<div class="box"><h4>💡 Labi zināt</h4><p>Daudzi jaunāki norvēģi [ç] izrunā tuvu [š]: <i class="no">kjøtt</i> skan gandrīz kā «šøt». Tevi sapratīs abos gadījumos, bet mācībām ieteicams atšķirt: <i class="no">kino</i> [çī:nu] un <i class="no">ski</i> [šī:].</p></div>` },
+    { h: 'Vēl par līdzskaņiem', html: `
+<ul>
+<li><b>r</b> austrumnorvēģu izrunā ir īss «uzsitiens» ar mēles galu — gandrīz kā latviešu r. Dienvidu un rietumu Norvēģijā daudzi saka r rīklē, kā franči.</li>
+<li><b>s</b> vienmēr ir [s], nekad [z]: <i class="no">rose</i> [rū:sə] — roze.</li>
+<li><b>v</b> ir [v], <b>j</b> ir [j]: <i class="no">ja</i> [jā].</li>
+<li>Svešvārdos <b>z</b> skan kā [s]: <i class="no">zoo</i> [sū:].</li>
+</ul>
+<div class="box lv"><h4>🇱🇻 Latviešu palīgs</h4><p>Skaņa [ŋ] latviešu valodā ir — vārdos <i>banka, Anglija</i> n pirms k un g izrunā tieši tā. Norvēģu <i class="no">ng</i> ir šī pati skaņa, tikai g pēc tās nav dzirdams: <i class="no">synge</i> [syŋə], nevis [syŋgə].</p></div>
+<div class="box warn"><h4>⚠️ Biežākās kļūdas</h4><p><i class="no">ski</i> nav [skī], bet [šī:]. <i class="no">hvor</i> nav [hvūr], bet [vūr]. <i class="no">synge</i> nav [syŋgə]. <i class="no">gi</i> nav [gī], bet [jī:].</p></div>` }
+  ],
+  words: [
+    ['et kjøtt', 'gaļa', 'çøt', '🥩'],
+    ['en kino', 'kinoteātris', 'çī:nu', '🎬'],
+    ['ei kirke', 'baznīca', 'çirkə', '⛪'],
+    ['tjue', 'divdesmit', 'çʉ:ə', 't:20'],
+    ['et kjøkken', 'virtuve', 'çøkkən', '🍳'],
+    ['en sjø', 'jūra; ezers', 'šø:', '🌊'],
+    ['ei skje', 'karote', 'šē:', '🥄'],
+    ['en ski', 'slēpe', 'šī:', '🎿'],
+    ['ei sky', 'mākonis', 'šy:', '☁️'],
+    ['en skole', 'skola', 'skū:lə', '🏫'],
+    ['å gi', 'dot', 'ō jī:', '🎁'],
+    ['ei geit', 'kaza', 'jæit', '🐐'],
+    ['hjem', 'mājās, uz mājām', 'jem', '🏡'],
+    ['hva', 'kas, ko', 'vā', '❓'],
+    ['å synge', 'dziedāt', 'ō syŋə', '🎤']
+  ],
+  ex: [
+    { type: 'sort', t: '[ç], [š] vai [j]?', h: 'Ar kādu skaņu sākas vārds?', cats: ['[ç]', '[š]', '[j]'], items: [
+      ['kjøtt', 0], ['kino', 0, 'k pirms i — [ç].'], ['tjue', 0], ['sjø', 1], ['ski', 1, 'sk pirms i — [š].'], ['skje', 1], ['gi', 2, 'g pirms i — [j].'], ['gjøre', 2], ['hjem', 2, 'h nav dzirdams: [jem].'], ['kirke', 0], ['sky', 1], ['geit', 2]
+    ] },
+    { type: 'choice', t: 'k, sk, g — parasti vai ar pārsteigumu?', h: 'Pārsteigums ir tikai pirms i, y, ei, øy.', items: [
+      { q: '*kake* (kūka)', o: ['[kā:kə]', '[çā:kə]'], a: 0, why: 'Pēc k ir a — skan parasti.' },
+      { q: '*skole* (skola)', o: ['[skū:lə]', '[šū:lə]'], a: 0, why: 'Pēc sk ir o — skan parasti.' },
+      { q: '*sky* (mākonis)', o: ['[sky:]', '[šy:]'], a: 1 },
+      { q: '*gå* (iet)', o: ['[gō]', '[jō]'], a: 0 },
+      { q: '*gi* (dot)', o: ['[gī:]', '[jī:]'], a: 1 },
+      { q: '*kyss* (skūpsts)', o: ['[kys]', '[çys]'], a: 1 }
+    ] },
+    { type: 'choice', t: 'Mēmais h un ng', items: [
+      { q: '*hva* (ko)', o: ['[hvā]', '[vā]'], a: 1 },
+      { q: '*hvor* (kur)', o: ['[vūr]', '[hūr]'], a: 0 },
+      { q: '*hjelp* (palīdzība)', o: ['[hjelp]', '[jelp]'], a: 1 },
+      { q: '*synge* (dziedāt)', o: ['[syŋə]', '[syŋgə]'], a: 0 },
+      { q: '*lang* (garš)', o: ['[laŋ]', '[laŋg]'], a: 0 },
+      { q: '*tenke* (domāt)', o: ['[tenkə]', '[teŋkə]'], a: 1, why: 'n pirms k skan [ŋ] — tāpat kā latviešu «banka».' }
+    ] },
+    { type: 'match', t: 'Vārds un izruna', pairs: [
+      ['kjøkken', '[çøkkən]'], ['norsk', '[nošk]'], ['geit', '[jæit]'], ['skje', '[šē:]'], ['hvit', '[vīt]'], ['kino', '[çī:nu]']
+    ] },
+    { type: 'gap', t: 'Uzraksti vārdu', h: 'Pēc izrunas un tulkojuma uzraksti norvēģu vārdu.', lvq: true, items: [
+      { q: '[šø:] — jūra: ___', a: 'sjø' },
+      { q: '[jem] — mājās: ___', a: 'hjem' },
+      { q: '[vā] — ko: ___', a: 'hva' },
+      { q: '[çøt] — gaļa: ___', a: 'kjøtt' },
+      { q: '[jī:] — dot: ___', a: 'gi' },
+      { q: '[šī:] — slēpe: ___', a: 'ski' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'sk pirms o skan [š].', a: false, why: 'Tikai pirms i, y, ei, øy. *skole* — [skū:lə].' },
+      { q: 'rs skan [š]: *norsk* [nošk].', a: true },
+      { q: 'Vārdā *hva* h ir dzirdams.', a: false },
+      { q: 'ng skan kā viena skaņa [ŋ].', a: true },
+      { q: 'Norvēģu s dažreiz skan [z].', a: false }
+    ] }
+  ],
+  story: {
+    title: '4. nodaļa. Kaffe og fisk',
+    intro: 'Pelles rīts. Meklē tekstā sk, kj, hv un ng.',
+    p: [
+      ['Hver morgen fisker Pelle.', '[vær mō(r)n fiskər pellə] — Katru rītu Pelle zvejo.'],
+      ['Han spiser fisk, og han drikker kaffe.', '[han spī:sər fisk, o han drikkər kaffə] — Viņš ēd zivis un dzer kafiju.'],
+      ['Kaffen er varm og god.', '[kaffən ær varm o gū] — Kafija ir karsta un laba.'],
+      ['Pelle synger litt.', '[pellə syŋər litt] — Pelle mazliet dzied.'],
+      ['Han liker ikke regn.', '[han lī:kər ikkə ræin] — Viņam nepatīk lietus.'],
+      ['Men på Røst regner det mye.', '[men pō røst ræinər de my:ə] — Bet Røst salā daudz līst.']
+    ],
+    end: 'Vārdā regn burts g skan kā [i]: [ræin]. Tāpat — regner [ræinər]. Tas ir viens no retajiem izņēmumiem, ko vienkārši iegaumē.',
+    q: { type: 'tf', t: 'Jautājumi par stāstu', items: [
+      { q: 'Pelle fisker hver morgen. — Pelle katru rītu zvejo.', a: true },
+      { q: 'Pelle drikker te. — Pelle dzer tēju.', a: false, why: 'Viņš dzer kafiju: *han drikker kaffe*.' },
+      { q: 'Pelle liker regn. — Pellem patīk lietus.', a: false, why: '*Han liker ikke regn* — viņam nepatīk lietus.' },
+      { q: 'Det regner mye på Røst. — Røst salā daudz līst.', a: true }
+    ] }
+  }
+});
+
+L({
+  fake: [],
+  n: 5, block: 'Izruna', t: 'Mēmie burti un «r» saplūšana', no: 'Stumme bokstaver',
+  pelle: 'Norvēģi raksta vairāk burtu, nekā izrunā. *god* — [gū], *jeg* — [jæi], *koselig* — [kū:səli]. Šodien atradīsim visus «mēmos» burtus. Un vēl — kā r saplūst ar nākamo skaņu.',
+  goals: ['zināt, kad nav dzirdams *d, t, g, v*', 'pareizi izrunāt *jeg, meg, deg, det, de, og*', 'izrunāt *koselig, hyggelig*', 'saprast, kā r saplūst ar t, d, n, l, s'],
+  th: [
+    { h: 'Mēmie burti — tabula', html: `
+<div class="scheme"><h4>🧩 Raksta → nav dzirdams</h4>
+<div class="tbl"><table><thead><tr><th>kur</th><th>piemēri</th></tr></thead><tbody>
+<tr><td><b>d</b> vārda beigās pēc patskaņa (bieži)</td><td><i class="no">god</i> [gū] — labs, <i class="no">med</i> [mē] — ar, <i class="no">rød</i> [rø:] — sarkans</td></tr>
+<tr><td><b>d</b> pēc l, n, r</td><td><i class="no">kald</i> [kal] — auksts, <i class="no">land</i> [lan] — zeme, valsts, <i class="no">bord</i> [būr] — galds</td></tr>
+<tr><td><b>g</b> galotnē <b>-ig, -lig</b></td><td><i class="no">koselig</i> [kū:səli] — omulīgs, <i class="no">hyggelig</i> [hyggəli] — patīkams</td></tr>
+<tr><td><b>g</b> vārdos <b>jeg, meg, deg, seg</b></td><td>[jæi, mæi, dæi, sæi] — es, mani, tevi, sevi</td></tr>
+<tr><td><b>t</b> vārdā <b>det</b> un noteiktajā galotnē <b>-et</b></td><td><i class="no">det</i> [de] — tas, <i class="no">huset</i> [hʉ:sə] — šī māja</td></tr>
+<tr><td><b>v</b> pēc l</td><td><i class="no">halv</i> [hal] — puse, <i class="no">tolv</i> [toll] — divpadsmit</td></tr>
+<tr><td><b>h</b> pirms v, j</td><td><i class="no">hva, hjem</i> (4. nodarbība)</td></tr>
+</tbody></table></div></div>
+<p>Vārdā <i class="no">fugl</i> [fʉ:l] — putns — arī g nav dzirdams. Bet uzmanies: ne katrs d beigās ir mēms. <i class="no">bad</i> [bād] — vanna, <i class="no">glad</i> [glā] — priecīgs. Tāpēc izruna kursā vienmēr ir iekavās.</p>` },
+    { h: 'Mazie vārdiņi, kurus lieto visu laiku', html: `
+<div class="tbl"><table><thead><tr><th>raksta</th><th>skan</th><th>nozīme</th></tr></thead><tbody>
+<tr><td><i class="no">jeg</i></td><td>[jæi]</td><td>es</td></tr>
+<tr><td><i class="no">det</i></td><td>[de]</td><td>tas, tā</td></tr>
+<tr><td><i class="no">de</i></td><td><b>[dī]</b></td><td>viņi, viņas</td></tr>
+<tr><td><i class="no">og</i></td><td>[o]</td><td>un</td></tr>
+<tr><td><i class="no">å</i></td><td>[o]</td><td>nenoteiksmes zīme: <i class="no">å lese</i> — lasīt</td></tr>
+<tr><td><i class="no">med</i></td><td>[mē]</td><td>ar</td></tr>
+</tbody></table></div>
+<div class="box warn"><h4>⚠️ Uzmanību</h4><p><i class="no">de</i> (viņi) skan [dī], bet <i class="no">det</i> (tas) — [de]. Un <i class="no">og</i> (un) skan tāpat kā <i class="no">å</i> — [o]. Rakstot tos nedrīkst sajaukt!</p></div>` },
+    { h: 'r saplūst ar t, d, n, l, s', html: `
+<p>Austrumnorvēģu izrunā <b>r</b> pirms <b>t, d, n, l, s</b> neizrunā atsevišķi: abi burti saplūst vienā skaņā. Mēles gals atliecas mazliet atpakaļ, un dzirdi gandrīz tikai otro burtu. Kursā to rakstām ar (r) iekavās:</p>
+<div class="tbl"><table><tbody>
+<tr><td><b>rt</b></td><td><i class="no">kort</i> [ko(r)t] — kartīte</td></tr>
+<tr><td><b>rd</b></td><td><i class="no">ferdig</i> [fæ(r)di] — gatavs</td></tr>
+<tr><td><b>rn</b></td><td><i class="no">barn</i> [bā(r)n] — bērns</td></tr>
+<tr><td><b>rl</b></td><td><i class="no">Karl</i> [kā(r)l] — vārds Kārlis</td></tr>
+<tr><td><b>rs</b></td><td><i class="no">norsk</i> [nošk] — norvēģu</td></tr>
+</tbody></table></div>
+<p>Ja sākumā izrunāsi r un t atsevišķi, tevi tik un tā sapratīs. Šis ir «pulēšanas» likums — klausies norvēģus un atdarini.</p>` }
+  ],
+  words: [
+    ['god', 'labs', 'gū', '👍'],
+    ['glad', 'priecīgs', 'glā', '😄'],
+    ['rød', 'sarkans', 'rø:', '🔴'],
+    ['kald', 'auksts', 'kal', '🥶'],
+    ['et land', 'zeme, valsts', 'lan', '🗺️'],
+    ['et bord', 'galds', 'būr', '🍽️'],
+    ['et ord', 'vārds', 'ūr', '💬'],
+    ['koselig', 'omulīgs', 'kū:səli', '🕯️'],
+    ['hyggelig', 'patīkams, jauks', 'hyggəli', '😊'],
+    ['en fugl', 'putns', 'fʉ:l', '🐦'],
+    ['et barn', 'bērns', 'bā(r)n', '👶'],
+    ['et kort', 'kartīte', 'ko(r)t', '💳'],
+    ['ferdig', 'gatavs', 'fæ(r)di', '✅'],
+    ['halv', 'puse, pus-', 'hal', 't:½'],
+    ['tolv', 'divpadsmit', 'toll', 't:12']
+  ],
+  ex: [
+    { type: 'choice', t: 'Kurš burts nav dzirdams?', items: [
+      { q: '*god*', o: ['g', 'o', 'd'], a: 2 },
+      { q: '*koselig*', o: ['s', 'l', 'g'], a: 2 },
+      { q: '*kald*', o: ['k', 'l', 'd'], a: 2 },
+      { q: '*halv*', o: ['h', 'l', 'v'], a: 2 },
+      { q: '*fugl*', o: ['f', 'g', 'l'], a: 1 },
+      { q: '*hjem*', o: ['h', 'j', 'm'], a: 0 },
+      { q: '*huset* (šī māja)', o: ['h', 's', 't'], a: 2 }
+    ] },
+    { type: 'choice', t: 'Mazie vārdiņi', items: [
+      { q: 'Kā izrunā *jeg*?', o: ['[jeg]', '[jæi]', '[jē]'], a: 1 },
+      { q: 'Kā izrunā *de* (viņi)?', o: ['[de]', '[dī]', '[dē]'], a: 1 },
+      { q: 'Kā izrunā *og* (un)?', o: ['[og]', '[o]', '[ūg]'], a: 1 },
+      { q: 'Kā izrunā *det*?', o: ['[det]', '[de]', '[dī]'], a: 1 },
+      { q: 'Kurš vārds skan [o] un nozīmē «un»?', o: ['*å*', '*og*'], a: 1, why: 'Abi skan [o], bet «un» ir *og*.' },
+      { q: 'Kā izrunā *meg* (mani)?', o: ['[meg]', '[mæi]', '[mē]'], a: 1 }
+    ] },
+    { type: 'sort', t: 'd ir dzirdams vai nav?', cats: ['d nav dzirdams', 'd ir dzirdams'], items: [
+      ['god', 0], ['med', 0], ['rød', 0], ['kald', 0], ['land', 0], ['bord', 0], ['bad', 1, '*bad* [bād] — izņēmums, d dzirdams.'], ['dag', 1, 'd vārda sākumā vienmēr dzirdams.'], ['du', 1]
+    ] },
+    { type: 'match', t: 'Vārds un izruna', pairs: [
+      ['barn', '[bā(r)n]'], ['norsk', '[nošk]'], ['hyggelig', '[hyggəli]'], ['ord', '[ūr]'], ['tolv', '[toll]'], ['glad', '[glā]']
+    ] },
+    { type: 'gap', t: 'Uzraksti vārdu', h: 'Izruna «slēpj» burtus — atceries tos!', lvq: true, items: [
+      { q: '[gū] — labs: ___', a: 'god' },
+      { q: '[kal] — auksts: ___', a: 'kald' },
+      { q: '[jæi] — es: ___', a: 'jeg' },
+      { q: '[kū:səli] — omulīgs: ___', a: 'koselig' },
+      { q: '[fʉ:l] — putns: ___', a: 'fugl' },
+      { q: '[dī] — viņi: ___', a: 'de' },
+      { q: '[o] — un: ___', a: 'og' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Galotnē -lig burts g nav dzirdams.', a: true },
+      { q: '*de* (viņi) un *det* (tas) skan vienādi.', a: false, why: '*de* — [dī], *det* — [de].' },
+      { q: 'Katrs d vārda beigās ir mēms.', a: false, why: 'Bieži, bet ne vienmēr: *bad* [bād].' },
+      { q: 'Austrumnorvēģu izrunā rn saplūst vienā skaņā: *barn*.', a: true }
+    ] }
+  ],
+  story: {
+    title: '5. nodaļa. Bestemor',
+    intro: 'Iepazīsties ar Pelles vecmāmiņu. Atrodi tekstā mēmos burtus.',
+    p: [
+      ['Pelle har en bestemor.', '[pellə hār ēn bestəmūr] — Pellem ir vecmāmiņa.'],
+      ['Hun er gammel og klok.', '[hʉn ær gamməl o klūk] — Viņa ir veca un gudra.'],
+      ['Hun er nitti år!', '[hʉn ær nitti ōr] — Viņai ir deviņdesmit gadu!'],
+      ['Bestemor sitter i sola og strikker.', '[bestəmūr sittər ī sū:la o strikkər] — Vecmāmiņa sēž saulītē un ada.'],
+      ['Hun synger en gammel sang.', '[hʉn syŋər ēn gamməl saŋ] — Viņa dzied vecu dziesmu.'],
+      ['Pelle hører på. Det er koselig.', '[pellə hø:rər pō. de ær kū:səli] — Pelle klausās. Ir omulīgi.']
+    ],
+    end: 'Koselig — viens no mīļākajiem norvēģu vārdiem: siltums, sveces, kafija, labi cilvēki blakus. Tas ir līdzīgs dāņu hygge.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hvordan er bestemor? — Kāda ir vecmāmiņa?', o: ['*ung og glad*', '*gammel og klok*', '*kald og rød*'], a: 1 },
+      { q: 'Hvor gammel er bestemor? — Cik vecmāmiņai gadu?', o: ['*tjue*', '*tolv*', '*nitti*'], a: 2 },
+      { q: 'Hva gjør bestemor? — Ko dara vecmāmiņa?', o: ['*Hun strikker og synger.*', '*Hun fisker.*', '*Hun sover.*'], a: 0 },
+      { q: 'Hvordan er det? — Kā ir?', o: ['*kaldt*', '*koselig*', '*ferdig*'], a: 1 }
+    ] }
+  }
+});
+
+L({
+  fake: [],
+  n: 6, block: 'Izruna', t: 'Uzsvars, melodija un izrunas tests', no: 'Trykk og tonelag',
+  pelle: 'Pēdējā izrunas nodarbība! Norvēģu valoda «dzied» — tai ir melodija. Šodien uzzināsi, kur likt uzsvaru, kā skan divi norvēģu toņi, un nokārtosi lielo izrunas testu. Pēc tam — pirmie īstie teikumi!',
+  goals: ['likt uzsvaru norvēģu vārdos un svešvārdos', 'zināt, kas ir toņi un kāpēc no tiem nav jābaidās', 'nokārtot izrunas testu par visām sešām nodarbībām'],
+  th: [
+    { h: 'Uzsvars', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4><p>Norvēģu vārdos uzsvars parasti ir <b>pirmajā zilbē</b> — tāpat kā latviešu valodā. Izņēmumi: <b>svešvārdi</b> un vārdi ar priedēkļiem <b>be-</b>, <b>for-</b>.</p></div>
+<p>Kursā uzsvaru rādām ar zīmi <b>ˈ</b> pirms uzsvērtās zilbes: [ˈjentə]. Ja zīmes nav — uzsvars ir pirmajā zilbē.</p>
+<div class="tbl"><table><thead><tr><th>grupa</th><th>piemēri</th></tr></thead><tbody>
+<tr><td>norvēģu vārdi — 1. zilbē</td><td><i class="no">jente</i> [ˈjentə], <i class="no">bestemor</i> [ˈbestəmūr], <i class="no">lundefugl</i> [ˈlʉndəfʉ:l]</td></tr>
+<tr><td>salikteņi — pirmajā daļā</td><td><i class="no">sjømann</i> [ˈšø:man] — jūrnieks (<i class="no">sjø</i> + <i class="no">mann</i>)</td></tr>
+<tr><td>svešvārdi — bieži beigās</td><td><i class="no">kafé</i> [kaˈfē], <i class="no">musikk</i> [mʉˈsikk], <i class="no">hotell</i> [hūˈtell], <i class="no">student</i> [stʉˈdent], <i class="no">telefon</i> [teləˈfūn]</td></tr>
+<tr><td>priedēkļi be-, for- nav uzsvērti</td><td><i class="no">betale</i> [beˈtā:lə] — maksāt, <i class="no">forstå</i> [foˈštō] — saprast, <i class="no">besøke</i> [beˈsø:kə] — apmeklēt</td></tr>
+</tbody></table></div>
+<div class="box lv"><h4>🇱🇻 Latviešu palīgs</h4><p>Latviešu valodā uzsvars gandrīz vienmēr ir pirmajā zilbē — arī svešvārdos (<i>ˈstudents, ˈtelefons</i>). Norvēģu svešvārdos tā nedari: <i class="no">kafé</i> ir [kaˈfē], nevis [ˈkafē].</p></div>` },
+    { h: 'Toņi: norvēģu valodas melodija', html: `
+<p>Norvēģu valodā uzsvērtajai zilbei ir viens no diviem <b>toņiem</b> (<i class="no">tonelag</i>) — divām balss melodijām. Tāpēc norvēģu runa izklausās «dziedoša».</p>
+<div class="tbl"><table><thead><tr><th></th><th>kā skan (austrumnorvēģu izrunā)</th><th>piemērs</th></tr></thead><tbody>
+<tr><td><b>1. tonis</b></td><td>vienkāršs: balss paceļas vienā kustībā</td><td>visi vienzilbes vārdi: <i class="no">hus, by, bok</i></td></tr>
+<tr><td><b>2. tonis</b></td><td>«dubults»: balss vispirms nolaižas, tad atkal paceļas</td><td>daudzi divzilbju vārdi: <i class="no">jente, kaffe, gammel</i></td></tr>
+</tbody></table></div>
+<p>Dažreiz tonis maina nozīmi. Klasiskie piemēri: <i class="no">bønder</i> (zemnieki, 1. tonis) — <i class="no">bønner</i> (pupas, 2. tonis); <i class="no">tanken</i> (tvertne, 1. tonis) — <i class="no">tanken</i> (doma, 2. tonis).</p>
+<div class="box"><h4>💡 Kā to apgūt</h4><p>Toņus nevar iemācīties no tabulas — tie jādzird. Labā ziņa: pārpratumi ir reti, jo nozīmi parasti pasaka teikums. Sākumā pietiek ar pareizu uzsvaru un garumu. Melodiju «ķer», klausoties norvēģus — piemēram, NRK raidījumus vai podkāstus — un atdarinot veselus teikumus.</p></div>` },
+    { h: 'Viss par izrunu vienā tabulā', html: `
+<div class="scheme"><h4>🧩 Pirms testa</h4>
+<div class="tbl"><table><tbody>
+<tr><td>patskanis + 1 līdzskanis</td><td>garš: <i class="no">tak</i> [tāk]</td></tr>
+<tr><td>patskanis + 2 līdzskaņi</td><td>īss: <i class="no">takk</i> [tak]</td></tr>
+<tr><td><b>o</b></td><td>bieži [ū]: <i class="no">bok</i></td></tr>
+<tr><td><b>u, y</b></td><td>[ʉ], [y]: <i class="no">hus, by</i></td></tr>
+<tr><td>neuzsvērts <b>e</b></td><td>[ə]: <i class="no">jente</i></td></tr>
+<tr><td><b>ei, øy, au</b></td><td>[æi], [øy], [æʉ]</td></tr>
+<tr><td><b>kj, tj, k</b>+i/y</td><td>[ç]: <i class="no">kino</i></td></tr>
+<tr><td><b>sj, skj, sk</b>+i/y, <b>rs</b></td><td>[š]: <i class="no">ski, norsk</i></td></tr>
+<tr><td><b>gj, g</b>+i/y, <b>hj</b></td><td>[j]: <i class="no">gi, hjem</i></td></tr>
+<tr><td><b>hv</b></td><td>[v]: <i class="no">hva</i></td></tr>
+<tr><td><b>ng</b></td><td>[ŋ]: <i class="no">synge</i></td></tr>
+<tr><td>mēmie</td><td><i class="no">god, kald, koselig, jeg, det, halv</i></td></tr>
+</tbody></table></div></div>
+<p>Visi likumi ir arī <a href="#/izruna">🗣 Izrunas špikerī</a> — tas ir pieejams no jebkuras lapas augšējā izvēlnē.</p>` }
+  ],
+  words: [
+    ['en kafé', 'kafejnīca', 'kaˈfē', '🧁'],
+    ['en musikk', 'mūzika', 'mʉˈsikk', '🎵'],
+    ['et hotell', 'viesnīca', 'hūˈtell', '🏨'],
+    ['en student', 'students', 'stʉˈdent', '🧑‍🎓'],
+    ['en telefon', 'telefons', 'teləˈfūn', '📱'],
+    ['et universitet', 'universitāte', 'ʉnivæšiˈtēt', '🏛️'],
+    ['en restaurant', 'restorāns', 'restæʉˈraŋ', '🍝'],
+    ['å betale', 'maksāt', 'ō beˈtā:lə', '💰'],
+    ['å forstå', 'saprast', 'ō foˈštō', '💡'],
+    ['å besøke', 'apmeklēt, ciemoties', 'ō beˈsø:kə', '🫂'],
+    ['en bestemor', 'vecmāmiņa', 'ˈbestəmūr', '👵'],
+    ['en bestefar', 'vectēvs', 'ˈbestəfār', '👴'],
+    ['en sjømann', 'jūrnieks', 'ˈšø:man', '⚓'],
+    ['ei lue', 'cepure (adīta)', 'lʉ:ə', '🧢'],
+    ['et bilde', 'attēls, bilde', 'bildə', '🖼️']
+  ],
+  ex: [
+    { type: 'choice', t: 'Kur ir uzsvars?', items: [
+      { q: '*kafé*', o: ['[ˈkafē]', '[kaˈfē]'], a: 1, why: 'Svešvārds — uzsvars beigās.' },
+      { q: '*jente*', o: ['[ˈjentə]', '[jenˈtə]'], a: 0 },
+      { q: '*student*', o: ['[ˈstʉdent]', '[stʉˈdent]'], a: 1 },
+      { q: '*betale*', o: ['[ˈbetā:lə]', '[beˈtā:lə]'], a: 1, why: 'Priedēklis be- nav uzsvērts.' },
+      { q: '*bestemor*', o: ['[ˈbestəmūr]', '[bestəˈmūr]'], a: 0, why: 'Norvēģu saliktenis — uzsvars pirmajā daļā.' },
+      { q: '*forstå*', o: ['[ˈfoštō]', '[foˈštō]'], a: 1 },
+      { q: '*telefon*', o: ['[ˈteləfūn]', '[teləˈfūn]'], a: 1 },
+      { q: '*sjømann*', o: ['[ˈšø:man]', '[šø:ˈman]'], a: 0 }
+    ] },
+    { type: 'tf', t: 'Toņi un uzsvars', items: [
+      { q: 'Norvēģu vārdos uzsvars parasti ir pirmajā zilbē.', a: true },
+      { q: 'Vienzilbes vārdiem vienmēr ir 1. tonis.', a: true },
+      { q: 'Ja sajauksi toņus, norvēģi tevi nekad nesapratīs.', a: false, why: 'Pārpratumi ir reti — nozīmi parasti pasaka teikums.' },
+      { q: 'Priedēklis for- vārdā *forstå* ir uzsvērts.', a: false },
+      { q: 'Toņus vislabāk apgūt, klausoties un atdarinot veselus teikumus.', a: true }
+    ] },
+    { type: 'choice', t: '🎓 Lielais izrunas tests', h: 'Visas sešas nodarbības. Izvēlies pareizo izrunu.', items: [
+      { q: '*kjøkken*', o: ['[kjøkkən]', '[çøkkən]', '[šøkən]'], a: 1 },
+      { q: '*skje*', o: ['[skjē]', '[šē:]', '[skē]'], a: 1 },
+      { q: '*hvor*', o: ['[hvūr]', '[vūr]', '[vor]'], a: 1 },
+      { q: '*synge*', o: ['[syŋə]', '[syŋgə]', '[singə]'], a: 0 },
+      { q: '*koselig*', o: ['[kosəlig]', '[kū:səli]', '[kū:səlig]'], a: 1 },
+      { q: '*jeg*', o: ['[jeg]', '[jæi]', '[jē]'], a: 1 },
+      { q: '*de* (viņi)', o: ['[de]', '[dī]', '[dæi]'], a: 1 },
+      { q: '*sau*', o: ['[sau]', '[sæʉ]', '[sō]'], a: 1 },
+      { q: '*takk*', o: ['[tāk]', '[tak]'], a: 1 },
+      { q: '*bok*', o: ['[bok]', '[būk]', '[bʉ:k]'], a: 1 },
+      { q: '*hus*', o: ['[hus]', '[hʉ:s]', '[hys]'], a: 1 },
+      { q: '*barn*', o: ['[bā(r)n]', '[barən]', '[bān]'], a: 0 },
+      { q: '*gjøre*', o: ['[gjø:rə]', '[jø:rə]', '[gø:rə]'], a: 1 },
+      { q: '*skole*', o: ['[šū:lə]', '[skū:lə]', '[skolə]'], a: 1 },
+      { q: '*kald*', o: ['[kald]', '[kal]', '[kalt]'], a: 1 },
+      { q: '*hei*', o: ['[hei]', '[hæi]', '[hī]'], a: 1 }
+    ] },
+    { type: 'gap', t: 'Uzraksti vārdu pēc izrunas', h: 'Pārbaudi sevi otrā virzienā.', lvq: true, items: [
+      { q: '[ˈjentə] — meitene: ___', a: 'jente' },
+      { q: '[çī:nu] — kinoteātris: ___', a: 'kino' },
+      { q: '[šy:] — mākonis: ___', a: 'sky' },
+      { q: '[vūr] — kur: ___', a: 'hvor' },
+      { q: '[hʉ:s] — māja: ___', a: 'hus' },
+      { q: '[ræin] — lietus: ___', a: 'regn' },
+      { q: '[nošk] — norvēģu: ___', a: 'norsk' }
+    ] },
+    { type: 'match', t: 'Likums un piemērs', lvLeft: true, pairs: [
+      ['dubults līdzskanis — īss patskanis', 'takk'], ['h nav dzirdams', 'hva'], ['g skan [j]', 'gi'], ['sk skan [š]', 'ski'], ['g nav dzirdams', 'koselig'], ['uzsvars beigās', 'kafé']
+    ] }
+  ],
+  story: {
+    title: '6. nodaļa. Hvor er bestefar?',
+    intro: 'Pēdējā izrunas nodaļa. Lasi skaļi — un pievērs uzmanību uzsvaram.',
+    p: [
+      ['Pelle har en bestefar også.', '[pellə hār ēn ˈbestəfār ˈoso] — Pellem ir arī vectēvs.'],
+      ['«Hvor er bestefar?» spør Pelle.', '[vūr ær ˈbestəfār? spør pellə] — «Kur ir vectēvs?» jautā Pelle.'],
+      ['«Bestefar er sjømann,» sier bestemor. «Han er langt borte.»', '[ˈbestəfār ær ˈšø:man, ˈsī:ər ˈbestəmūr. han ær laŋt bu(r)tə] — «Vectēvs ir jūrnieks,» saka vecmāmiņa. «Viņš ir tālu prom.»'],
+      ['Pelle er trist.', '[pellə ær trist] — Pelle ir bēdīgs.'],
+      ['Bestemor viser Pelle et gammelt bilde.', '[ˈbestəmūr vī:sər pellə et gamməlt bildə] — Vecmāmiņa parāda Pellem vecu bildi.'],
+      ['På bildet er det en lundefugl med en stor lue.', '[pō bildə ær de ēn ˈlʉndəfʉ:l mē ēn stūr lʉ:ə] — Bildē ir tuklītis ar lielu cepuri.'],
+      ['«Er det bestefar?» spør Pelle. «Ja,» sier bestemor og smiler.', '[ær de ˈbestəfār? spør pellə. jā, ˈsī:ər ˈbestəmūr o smī:lər] — «Vai tas ir vectēvs?» jautā Pelle. «Jā,» saka vecmāmiņa un smaida.']
+    ],
+    end: 'Ievēro: norvēģi par profesiju saka bez artikula — Bestefar er sjømann (nevis «en sjømann»). Par to vēl būs runa.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hva er bestefar? — Kas ir vectēvs?', o: ['*student*', '*sjømann*', '*fisker*'], a: 1 },
+      { q: 'Hvor er bestefar? — Kur ir vectēvs?', o: ['*hjemme*', '*på Røst*', '*langt borte*'], a: 2 },
+      { q: 'Hva viser bestemor? — Ko rāda vecmāmiņa?', o: ['*et kart*', '*et bilde*', '*ei bok*'], a: 1 },
+      { q: 'Hva har lundefuglen på bildet? — Kas ir tuklītim bildē?', o: ['*en stor lue*', '*en kopp*', '*en fisk*'], a: 0 }
+    ] }
+  }
+});
+
+</script>
+<script>
+// Norvēģu valoda A1 latviski — dzinējs. Dati: window.LESSONS (lessons/NN.js → L({...})), window.CHEAT (izrunas špikeris).
+(function () {
+  'use strict';
+  const LESSONS = (window.LESSONS || []).slice().sort((a, b) => a.n - b.n);
+  const BLOCKS = window.BLOCKS || [];
+  const PLAN = window.PLAN || [];
+  const LS = 'nolv-a1-v1';
+  let S = {};
+  try { S = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { S = {}; }
+  S.r = S.r || {}; // r[lessonN][blockKey] = {a: answers, ok, t}
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { /* bez atmiņas */ } };
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // *norvēģiski* → izcelts, **trekns**, [izruna] atstāj kā ir
+  const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i class="no">$1</i>');
+  const view = () => $('#view');
+
+  // ---------- Pelle ----------
+  const PELLE_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="30" cy="42" rx="16" ry="16" fill="#23202e"/><ellipse cx="31" cy="46" rx="10" ry="12" fill="#fff"/><circle cx="32" cy="22" r="13" fill="#23202e"/><ellipse cx="30" cy="23" rx="9" ry="8.5" fill="#f1eee8"/><path d="M38 15 Q52 17 54 26 Q50 32 39 30 Z" fill="#f05a28"/><path d="M38 15 Q41 22 39 30 L36 29 Q37 22 35 16 Z" fill="#7f8aa3"/><path d="M44 17 Q46 23 44 30" stroke="#f7b733" stroke-width="2" fill="none"/><path d="M49 20 Q50 25 48 30" stroke="#c9341a" stroke-width="1.6" fill="none"/><circle cx="31" cy="21" r="3" fill="#1d1a26"/><circle cx="32" cy="20" r="1" fill="#fff"/><path d="M28 18 L30 17.5 M33 18.5 L35 19.5" stroke="#c9341a" stroke-width="1.2" stroke-linecap="round"/><path d="M15 36 Q6 46 12 56 Q18 50 21 45 Z" fill="#35303f"/><path d="M24 57 Q22 62 18 62 L28 62 Z M35 57 Q37 62 41 62 L31 62 Z" fill="#f05a28"/></svg>`;
+  const pelle = (txt, cls = '') => `<div class="crow ${cls}"><div class="crow-av" title="Tuklītis Pelle">${PELLE_SVG}</div><div class="crow-say"><b>Pelle:</b> ${fmt(txt)}</div></div>`;
+  // Pelles repliku krājums (bez dzimtes formām par skolēnu: nevis «tu esi gudrs», bet «lieliski»)
+  const SAY = {
+    p100: ['100 %! *Helt topp!* — pilnīgi izcili. Šito es atzīmēšu ar kafiju.', 'Neviena kļūda! Pat mana vecmāmiņa būtu lepna.', 'Perfekti. Es aiz prieka gandrīz izkritu no klints.'],
+    p80: ['*Bra jobba!* — labs darbs. Ieskaitīts.', 'Labi! Pāris lāses lietus, bet ceļš ir noiets.', 'Ieskaitīts. Kļūdas ir zivtiņas, kas aizpeldēja — nākamreiz noķersim.'],
+    p50: ['Gandrīz. Kā norvēģu vasara: it kā ir, bet gribas vairāk. Paskaties paskaidrojumus un mēģini vēlreiz.', 'Puse ceļa jau ir noieta. Vēl viens mēģinājums!'],
+    p0: ['Nekas, *det går bra* — viss būs labi. Izlasi likumu vēlreiz, un tad uz priekšu.', 'Tā bija migla virs fjorda. Otrajā reizē tā izklīdīs.']
+  };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const sayFor = p => pick(p >= 100 ? SAY.p100 : p >= 80 ? SAY.p80 : p >= 50 ? SAY.p50 : SAY.p0);
+
+  // ---------- dzimtes mnemonika: en — ar ūsām, ei — ar bantīti, et — pārgriezts uz pusēm ----------
+  const MARKS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="ob-stache" viewBox="0 0 100 36"><path d="M50 12C44 4 31 4 23 12C17 18 9 20 3 13C3 25 14 32 27 28C37 25 44 21 50 21C56 21 63 25 73 28C86 32 97 25 97 13C91 20 83 18 77 12C69 4 56 4 50 12Z" fill="#6b4426" stroke="#3f2614" stroke-width="2" stroke-linejoin="round"/><path d="M30 13C36 11 42 12 47 15M70 13C64 11 58 12 53 15" fill="none" stroke="#8b5e3a" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="ob-bow" viewBox="0 0 100 70"><path d="M48 30L36 62L44 60L50 66L52 34Z" fill="#e66f7c" stroke="#b9475a" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 30L64 62L56 60L50 66L48 34Z" fill="#e66f7c" stroke="#b9475a" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 28C38 8 10 4 8 20C6 38 34 42 50 32Z" fill="#f2848f" stroke="#b9475a" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 28C62 8 90 4 92 20C94 38 66 42 50 32Z" fill="#f2848f" stroke="#b9475a" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="30" rx="8" ry="9" fill="#e66f7c" stroke="#b9475a" stroke-width="2.5"/></symbol></defs></svg>`;
+  const glyphs = e => { try { return [...new Intl.Segmenter().segment(e)].length; } catch (x) { return e.length > 3 ? 2 : 1; } };
+  function pic(e, art, y) {
+    if (!e) return '';
+    if (e.startsWith('t:')) return `<span class="ob-t">${esc(e.slice(2))}</span>`;
+    const n = glyphs(e), emo = `<span class="ob-e${n > 1 ? ' m' + Math.min(n, 3) : ''}">${esc(e)}</span>`;
+    if (art === 'et') return `<span class="ob-h l">${emo}</span><span class="ob-h r">${emo}</span>`;
+    const mark = art === 'en' ? `<svg class="ob-st" style="top:${{ f: 66, b: 50 }[y] || 56}%" viewBox="0 0 100 36"><use href="#ob-stache"/></svg>` : art === 'ei' ? '<svg class="ob-bw" viewBox="0 0 100 70"><use href="#ob-bow"/></svg>' : '';
+    return emo + mark;
+  }
+  const artOf = no => { const m = /^(en|ei|et) /.exec(no); return m ? m[1] : ''; };
+  // vārds: [no, lv, izruna, emoji, y]
+  function wordCard(w) {
+    const [no, lv, tr, e, y] = w, art = artOf(no);
+    const name = art ? `<i>${art}</i> ${esc(no.slice(art.length + 1))}` : esc(no);
+    return `<div class="ob-c${art ? ' g-' + art : ''}">${e ? `<div class="ob-p">${pic(e, art, y)}</div>` : ''}<b class="ob-w">${name}</b>${tr ? `<span class="ob-tr">[${esc(tr)}]</span>` : ''}<span class="ob-lv">${esc(lv)}</span></div>`;
+  }
+  const wordGrid = ws => `<div class="ob-g">${ws.map(wordCard).join('')}</div>`;
+  function genderCols(ws) {
+    const g = { en: [], ei: [], et: [] }; ws.forEach(w => { const a = artOf(w[0]); if (g[a]) g[a].push(w); });
+    const hd = { en: 'en — ar ūsām', ei: 'ei — ar bantīti', et: 'et — pārgriezts' };
+    return `<div class="ob-3">${['en', 'ei', 'et'].map(a => `<div class="g-${a}"><div class="ob-hd">${hd[a]}</div><div class="ob-g">${g[a].map(wordCard).join('')}</div></div>`).join('')}</div>`;
+  }
+
+  // ---------- sajaukšana ar sēklu (lai secība nemainās starp apmeklējumiem) ----------
+  function rng(seed) { let h = 1779033703 ^ seed.length; for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+  function shuffle(a, seed) { const r = rng(seed), b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+  const norm = s => String(s || '').toLowerCase().replace(/[«»"“”„.,!?;:¿¡]/g, ' ').replace(/[’`´]/g, "'").replace(/\s+/g, ' ').trim();
+
+  // ---------- vingrinājumi ----------
+  // Tipi: choice {q,o,a,why} · gap {q:'… ___ …', a:'x'|[..], lv, why} · order {w, lv, alt:[..], why} · match {pairs:[[no,lv]]}
+  // tf {q, a:true|false, why} · sort {cats:[..], items:[[vārds, kategorijas nr, why]]} · free {q, model} (bez vērtējuma)
+  function itemsOf(ex) {
+    if (ex.type === 'match') return ex.pairs.map(p => ({ q: p[0], a: p[1] }));
+    if (ex.type === 'sort') return ex.items.map(it => ({ q: it[0], a: it[1], why: it[2] }));
+    return ex.items || [];
+  }
+  function isRight(ex, it, ans) {
+    if (ans == null || ans === '') return false;
+    switch (ex.type) {
+      case 'choice': case 'sort': return ans === it.a;
+      case 'tf': return ans === it.a;
+      case 'match': return ans === it.a;
+      case 'gap': return [].concat(it.a).some(a => norm(a) === norm(ans));
+      case 'order': return [it.w].concat(it.alt || []).some(a => norm(a) === norm(ans));
+    }
+    return false;
+  }
+  const rightText = (ex, it) => ex.type === 'choice' ? it.o[it.a] : ex.type === 'tf' ? (it.a ? 'Patiesi' : 'Nepatiesi') : ex.type === 'sort' ? ex.cats[it.a] : ex.type === 'gap' ? [].concat(it.a)[0] : ex.type === 'order' ? it.w : it.a;
+  const KEYS = `<span class="keys">${['æ', 'ø', 'å'].map(k => `<button type="button" data-key="${k}" tabindex="-1">${k}</button>`).join('')}</span>`;
+
+  function itemHTML(ex, it, i, key, a) {
+    const name = `${key}-${i}`;
+    switch (ex.type) {
+      case 'choice': return `<div>${fmt(it.q)}</div><div class="opts" role="radiogroup">${it.o.map((o, k) => `<button type="button" class="opt${a === k ? ' sel' : ''}" data-v="${k}">${fmt(o)}</button>`).join('')}</div>`;
+      case 'tf': return `<div>${fmt(it.q)}</div><div class="opts">${[[true, 'Patiesi'], [false, 'Nepatiesi']].map(([v, t]) => `<button type="button" class="opt${a === v ? ' sel' : ''}" data-v="${v}">${t}</button>`).join('')}</div>`;
+      case 'sort': return `<div><i class="no">${esc(it.q)}</i></div><div class="opts">${ex.cats.map((c, k) => `<button type="button" class="opt${a === k ? ' sel' : ''}" data-v="${k}">${fmt(c)}</button>`).join('')}</div>`;
+      case 'gap': {
+        const inp = `<input class="gap${it.q.includes('___') ? '' : ' wide'}" name="${name}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(a || '')}" aria-label="atbilde">`;
+        const q = it.q.includes('___') ? fmt(it.q).replace('___', inp) : fmt(it.q) + '<br>' + inp;
+        return `<div>${q}${KEYS}</div>${it.lv ? `<div class="lvh">${fmt(it.lv)}</div>` : ''}`;
+      }
+      case 'order': {
+        const words = it.w.split(' '), built = Array.isArray(a) ? a : [];
+        const pool = shuffle(words.map((w, k) => k), key + i + it.w).filter(k => !built.includes(k));
+        return `${it.lv ? `<div class="lvh">${fmt(it.lv)}</div>` : ''}<div class="chips built" data-built>${built.map(k => `<button type="button" class="chip" data-k="${k}">${esc(words[k])}</button>`).join('')}</div><div class="chips" data-pool>${pool.map(k => `<button type="button" class="chip" data-k="${k}">${esc(words[k])}</button>`).join('')}</div>`;
+      }
+      case 'match': {
+        const opts = shuffle(ex.pairs.map(p => p[1]), key);
+        return `<div class="mrow"><i class="no">${esc(it.q)}</i><select class="m" name="${name}"><option value="">— izvēlies —</option>${opts.map(o => `<option${a === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></div>`;
+      }
+    }
+    return '';
+  }
+  function exHTML(ex, key, title) {
+    const R = (S.r[cur.n] || {})[key];
+    const items = itemsOf(ex);
+    if (ex.type === 'free') {
+      return `<section class="ex" data-key="${key}" data-type="free"><h3>${fmt(title || ex.t || 'Raksti pats')}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}<ol>${items.map((it, i) => `<li>${fmt(it.q)}<textarea class="free" data-i="${i}">${esc((R && R.a && R.a[i]) || '')}</textarea><div class="model" hidden>Paraugs: ${fmt(it.model)}</div></li>`).join('')}</ol><div class="foot"><button type="button" class="btn" data-act="model">Parādīt paraugu</button><span class="score lvh">Šo uzdevumu nevērtē — salīdzini ar paraugu.</span></div></section>`;
+    }
+    return `<section class="ex" data-key="${key}" data-type="${ex.type}"><h3>${fmt(title || ex.t)}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}<ol>${items.map((it, i) => `<li data-i="${i}">${itemHTML(ex, it, i, key, R && R.a ? R.a[i] : undefined)}<div class="fb" hidden></div></li>`).join('')}</ol><div class="foot"><button type="button" class="btn pri" data-act="check">Pārbaudīt</button><button type="button" class="btn" data-act="reset">Mēģināt vēlreiz</button><span class="score"></span></div></section>`;
+  }
+  // nolasa atbildes no lapas
+  function readAnswers(sec, ex) {
+    return itemsOf(ex).map((it, i) => {
+      const li = $(`li[data-i="${i}"]`, sec);
+      if (ex.type === 'gap') return $('input', li).value;
+      if (ex.type === 'match') return $('select', li).value;
+      if (ex.type === 'order') return $$('[data-built] .chip', li).map(b => +b.dataset.k);
+      const s = $('.opt.sel', li); if (!s) return undefined;
+      const v = s.dataset.v; return ex.type === 'tf' ? v === 'true' : +v;
+    });
+  }
+  function showResult(sec, ex, ans) {
+    let ok = 0; const items = itemsOf(ex);
+    items.forEach((it, i) => {
+      const li = $(`li[data-i="${i}"]`, sec), fb = $('.fb', li);
+      let a = ans[i]; if (ex.type === 'order') a = Array.isArray(a) ? a.map(k => it.w.split(' ')[k]).join(' ') : '';
+      const r = isRight(ex, it, a); if (r) ok++;
+      li.classList.toggle('ok', r); li.classList.toggle('bad', !r);
+      $$('.opt', li).forEach(b => { b.classList.remove('right', 'wrong'); const v = ex.type === 'tf' ? b.dataset.v === 'true' : +b.dataset.v; if (v === it.a) b.classList.add('right'); else if (b.classList.contains('sel')) b.classList.add('wrong'); });
+      fb.hidden = false; fb.className = 'fb ' + (r ? 'ok' : 'bad');
+      const rt = rightText(ex, it); fb.innerHTML = (r ? '✓ Pareizi.' : `✗ Pareizi: <b>${fmt(rt)}</b>${/[.!?»]$/.test(String(rt).replace(/\*$/, '')) ? '' : '.'}`) + (it.why ? ' ' + fmt(it.why) : '');
+    });
+    const p = Math.round(ok / items.length * 100);
+    $('.score', sec).innerHTML = `${ok} no ${items.length} · ${p} %`;
+    return { ok, t: items.length, p };
+  }
+  function clearResult(sec) { $$('li', sec).forEach(li => { li.classList.remove('ok', 'bad'); const fb = $('.fb', li); if (fb) fb.hidden = true; $$('.opt', li).forEach(b => b.classList.remove('right', 'wrong')); }); $('.score', sec).textContent = ''; const pf = $('.crow.after', sec); if (pf) pf.remove(); }
+
+  // ---------- lappuses ----------
+  let cur = null;
+  const exList = L => { const out = []; (L.ex || []).forEach((e, k) => out.push(['e' + k, e])); if (L.story && L.story.q) out.push(['s', L.story.q]); return out; };
+  function lessonPct(L) {
+    const r = S.r[L.n] || {}; let ok = 0, t = 0;
+    exList(L).forEach(([k, e]) => { if (e.type === 'free') return; const n = itemsOf(e).length; t += n; if (r[k]) ok += r[k].ok; });
+    return t ? Math.round(ok / t * 100) : 0;
+  }
+  function home() {
+    cur = null;
+    const done = LESSONS.filter(L => lessonPct(L) >= 80).length;
+    const card = (p) => { const L = LESSONS.find(x => x.n === p.n); if (!L) return `<div class="lcard soon"><span class="n">${p.n}. nodarbība · drīzumā</span><span class="t">${esc(p.t)}</span><span class="e">${esc(p.no || '')}</span></div>`; const pc = lessonPct(L); return `<a class="lcard${pc >= 80 ? ' done' : ''}" href="#/l/${L.n}"><span class="n">${L.n}. nodarbība${pc ? ' · ' + pc + ' %' : ''}</span><span class="t">${esc(L.t)}</span><span class="e">${esc(L.no)}</span><div class="bar"><i style="width:${pc}%"></i></div></a>`; };
+    view().innerHTML = `<div class="hero">${PELLE_SVG}<div><div class="lv-tag">Bokmål · A1 · latviski</div><h1>Norvēģu valoda no nulles</h1><p class="sub">${PLAN.length} nodarbības: vispirms izruna, tad gramatika un ikdienas tēmas. Katrā — skaidrs likums, vārdi bildēs, vingrinājumi ar pašpārbaudi un nodaļa par tuklīti Pelli.</p></div></div>
+      ${pelle(S.seen ? 'Prieks tevi atkal redzēt! Kafija jau vārās. Turpinām tur, kur palikām?' : 'Hei! Es esmu Pelle — tuklītis (norvēģiski *lundefugl*) no Røst salas. Es mācīšu tev norvēģu valodu. Sāksim ar skaņām: kas labi izrunā, tas drosmīgi runā. *Skal vi begynne?* — Sāksim?')}
+      <div class="box"><h4>Kā mācīties</h4><p>Ej pēc kārtas. Izlasi likumu, apskati vārdus, izpildi vingrinājumus un spied <b>«Pārbaudīt»</b>. Nodarbība ir apgūta, kad ir vismaz <b>80 %</b>. Norvēģu vārdus izrunā skaļi — arī tad, ja neviens nedzird. Izrunu kvadrātiekavās lasi kā latviski: garumzīme — garš patskanis.</p><p class="row"><span>Apgūtas: <b>${done}</b> no ${PLAN.length}</span> <a class="btn small" href="#/izruna">🗣 Izrunas špikeris</a> <a class="btn small" href="#/vardnica">📖 Vārdnīca</a></p></div>
+      ${BLOCKS.map(b => `<div class="blockh"><h2>${esc(b.t)}</h2><span class="sub">${esc(b.d || '')}</span></div><div class="cards">${PLAN.filter(p => p.n >= b.from && p.n <= b.to).map(card).join('')}</div>`).join('')}`;
+    S.seen = 1; save();
+  }
+  function lesson(n) {
+    const L = LESSONS.find(x => x.n === n); if (!L) return home();
+    cur = L;
+    const prev = LESSONS.find(x => x.n === n - 1), next = LESSONS.find(x => x.n === n + 1);
+    const exs = exList(L);
+    let h = `${MARKS}<div class="lhead"><div class="lv-tag">${n}. nodarbība · ${esc(L.block || '')}</div><h1>${esc(L.t)}</h1><p class="sub"><i class="no">${esc(L.no)}</i> · <span class="pct">${lessonPct(L)} %</span></p></div>`;
+    if (L.pelle) h += pelle(L.pelle);
+    if (L.goals) h += `<div class="box"><h4>Pēc šīs nodarbības tu varēsi</h4><ul class="goals">${L.goals.map(g => `<li>${fmt(g)}</li>`).join('')}</ul></div>`;
+    h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}</nav>`;
+    h += `<div id="t-th">${(L.th || []).map(s => (s.h ? `<h2>${fmt(s.h)}</h2>` : '') + s.html).join('')}</div>`;
+    if (L.words) h += `<h2 id="t-w">🖍 Nodarbības vārdi</h2><p class="sub">Izrunā katru vārdu skaļi. Lietvārdiem krāsa un zīme rāda dzimti: ūsas — <b class="gl g-en">en</b>, bantīte — <b class="gl g-ei">ei</b>, pārgriezts — <b class="gl g-et">et</b>.</p>${wordGrid(L.words)}`;
+    h += `<h2 id="t-ex">✏️ Vingrinājumi</h2><p class="sub">Atbildes saglabājas šajā pārlūkā. Norvēģu burtus æ, ø, å vari ielikt ar pogām blakus laukam.</p>`;
+    exs.forEach(([k, e], i) => { if (k === 's') return; h += exHTML(e, k, `${i + 1}. ${e.t}`); });
+    if (L.story) {
+      const st = L.story;
+      h += `<h2 id="t-st">📖 Pelles stāsts</h2><div class="story" data-story><div class="row" style="justify-content:space-between"><h3>${esc(st.title)}</h3><button type="button" class="btn small" data-act="lv">Paslēpt tulkojumu</button></div>${st.intro ? `<p class="sub">${fmt(st.intro)}</p>` : ''}${st.gl ? `<div class="gloss">${st.gl.map(g => `<span><b>${esc(g[0])}</b> — ${esc(g[1])}</span>`).join('')}</div>` : ''}${st.p.map(p => `<p class="s">${fmt(p[0])}<span class="lvt">${fmt(p[1])}</span></p>`).join('')}${st.end ? `<p class="sub"><b>${fmt(st.end)}</b></p>` : ''}</div>`;
+      if (st.q) h += exHTML(st.q, 's', st.q.t || 'Jautājumi par stāstu');
+    }
+    h += `<div class="lnav">${prev ? `<a class="btn" href="#/l/${prev.n}">← ${prev.n}. ${esc(prev.t)}</a>` : '<a class="btn" href="#/">← Uz sākumu</a>'}${next ? `<a class="btn pri" href="#/l/${next.n}">${next.n}. ${esc(next.t)} →</a>` : '<a class="btn" href="#/">Uz sākumu</a>'}</div>`;
+    view().innerHTML = h;
+    // atjauno pārbaudītos blokus
+    exs.forEach(([k, e]) => { const R = (S.r[n] || {})[k]; const sec = $(`section.ex[data-key="${k}"]`); if (R && R.done && sec && e.type !== 'free') showResult(sec, e, R.a); });
+  }
+  function dict() {
+    cur = null;
+    const all = []; LESSONS.forEach(L => (L.words || []).forEach(w => all.push([w, L.n])));
+    view().innerHTML = `${MARKS}<div class="lv-tag">Uzziņas</div><h1>📖 Vārdnīca</h1><p class="sub">${all.length} vārdi no gatavajām nodarbībām. Meklē norvēģiski vai latviski.</p><input class="search" id="q" placeholder="Meklēt: hus, māja…" autocomplete="off"><div class="ob-g" id="dl">${all.map(([w, n]) => wordCard(w).replace('<div class="ob-c', `<div data-s="${esc(norm(w[0] + ' ' + w[1]))}" title="${n}. nodarbība" class="ob-c`)).join('')}</div>`;
+    $('#q').addEventListener('input', e => { const q = norm(e.target.value); $$('#dl .ob-c').forEach(c => { c.hidden = q && !c.dataset.s.includes(q); }); });
+  }
+  function cheat() {
+    cur = null;
+    const C = window.CHEAT || [];
+    view().innerHTML = `<div class="lv-tag">Uzziņas</div><h1>🗣 Izrunas špikeris</h1><p class="sub">Visi lasīšanas likumi vienuviet. Izruna kvadrātiekavās — latviešu burtiem, garumzīme vai kols (:) — garš skanis.</p>${C.map(s => `<h2>${fmt(s.h)}</h2>${s.html}`).join('')}`;
+  }
+  function route() {
+    const h = location.hash;
+    let m;
+    if ((m = /^#\/l\/(\d+)/.exec(h))) lesson(+m[1]);
+    else if (h === '#/vardnica') dict();
+    else if (h === '#/izruna') cheat();
+    else home();
+    $$('.top .lk').forEach(a => a.classList.toggle('on', a.getAttribute('href') === h));
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- notikumi ----------
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    const sec = t.closest('section.ex');
+    if (t.dataset.key) { const inp = $('input', t.closest('li')); if (inp) { const s = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0, s) + t.dataset.key + inp.value.slice(inp.selectionEnd ?? s); inp.focus(); inp.setSelectionRange(s + 1, s + 1); } return; }
+    if (t.classList.contains('opt')) { $$('.opt', t.parentNode).forEach(b => b.classList.remove('sel')); t.classList.add('sel'); return; }
+    if (t.classList.contains('chip') && sec) { const li = t.closest('li'); const to = t.parentNode.hasAttribute('data-built') ? $('[data-pool]', li) : $('[data-built]', li); to.appendChild(t); return; }
+    if (t.dataset.act === 'lv') { const st = t.closest('[data-story]'); st.classList.toggle('hide-lv'); t.textContent = st.classList.contains('hide-lv') ? 'Rādīt tulkojumu' : 'Paslēpt tulkojumu'; return; }
+    if (!sec || !cur) return;
+    const key = sec.dataset.key, ex = exList(cur).find(x => x[0] === key)[1];
+    if (t.dataset.act === 'model') { $$('.model', sec).forEach(m => { m.hidden = false; }); const a = $$('textarea', sec).map(x => x.value); (S.r[cur.n] = S.r[cur.n] || {})[key] = { a, ok: 0, t: 0 }; save(); return; }
+    if (t.dataset.act === 'check') {
+      const a = readAnswers(sec, ex), res = showResult(sec, ex, a);
+      (S.r[cur.n] = S.r[cur.n] || {})[key] = { a, ok: res.ok, t: res.t, done: 1 }; save();
+      const old = $('.crow.after', sec); if (old) old.remove();
+      sec.insertAdjacentHTML('beforeend', pelle(sayFor(res.p), 'small after'));
+      const pc = $('.lhead .pct'); if (pc) pc.textContent = lessonPct(cur) + ' %';
+    }
+    if (t.dataset.act === 'reset') {
+      if (S.r[cur.n]) delete S.r[cur.n][key]; save();
+      sec.outerHTML = exHTML(ex, key, $('h3', sec).textContent);
+      const pc = $('.lhead .pct'); if (pc) pc.textContent = lessonPct(cur) + ' %';
+    }
+  });
+  document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) { e.preventDefault(); const el = document.getElementById(g.dataset.goto); if (el) el.scrollIntoView({ behavior: 'smooth' }); } });
+  document.addEventListener('click', e => { const r = e.target.closest('[data-reset-all]'); if (!r) return; if (confirm('Dzēst visu progresu šajā pārlūkā?')) { S = { r: {} }; save(); route(); } });
+  window.addEventListener('hashchange', route);
+  route();
+  window.__NOLV = { LESSONS, itemsOf, rightText, isRight, exList, lessonPct, norm }; // pārbaudes skriptam
+})();
+
+</script>
+</body>
+</html>
