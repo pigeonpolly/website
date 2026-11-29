@@ -28,7 +28,7 @@
 .c27-g .c27-wide{grid-column:span 2}
 .c27-g a{display:block;cursor:zoom-in}
 .c27-g img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block}
-.c27-g .c27-wide img{aspect-ratio:4/3}
+.c27-g .c27-wide img{aspect-ratio:auto}
 .c27-g figcaption{font-size:14px;line-height:1.5;color:#4b423c;padding:10px 4px 14px}
 .c27-g figcaption b{font:700 19px Caveat,cursive;color:var(--acc);margin-right:4px}
 
