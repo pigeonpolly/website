@@ -5,7 +5,8 @@
 ## Где что
 - `norsk-lv-a1/lessons/plan.js` — 24 урока в 4 блоках (BLOCKS, PLAN); готовый урок — `lessons/NN.js` → `L({...})`, пока нет — карточка «drīzumā».
 - `lessons/cheat.js` — «🗣 Izrunas špikeris» (#/izruna). Словарь #/vardnica собирается из words уроков.
-- `src/viz.js` — схемы в теории: `<div class="viz" data-viz="mouth" data-k="y|oe|uu|ae|aa|schwa|c|sh|ng|rt">` (анимация рта A→B, SMIL), `vowels` (карта гласных, data-k — подсветка), `diph`, `len` (data-rows), `flow` (data-k k|sk|g|o), `ghost` (data-w «go(d)=gū;…»), `stress` (data-w «jen·te:0»), `tone`, `build` (data-w «lese+r=leser|lv;jent(e)+a=jenta»), `chat` (data-a, data-b, data-c «A|no|lv;B|…»), `day`. Раздел теории может иметь `cols` (три колонки рода) и `cards` (сетка карточек).
+- `src/viz.js` — схемы в теории: `<div class="viz" data-viz="mouth" data-k="y|oe|uu|ae|aa|schwa|c|sh|ng|rt">` (анимация рта A→B, SMIL), `vowels` (карта гласных, data-k — подсветка), `diph`, `len` (data-rows), `flow` (data-k k|sk|g|o), `ghost` (data-w «go(d)=gū;…»), `stress` (data-w «jen·te:0»), `tone`, `build` (data-w «lese+r=leser|lv;jent(e)+a=jenta»), `v2` (data-rows «1|2|остальное|lv;…», data-h — свои заголовки; ikke/aldri подсвечены), `tree` (data-k «bestefar|bestemor;far|mor;jeg|…», data-l — подписи рядов), `chat` (data-a, data-b, data-c «A|no|lv;B|…»), `day`. Раздел теории может иметь `cols` (три колонки рода) и `cards` (сетка карточек).
+- В ordcheck: имена и города — список OK; составные числа 21–99 пропускаются (в словаре их нет, пишутся слитно).
 - `tools/forms.py слово…` — все формы слова из Bokmålsordboka (для проверки определённой формы и мн. числа). Там же `LVT` — перевод транскрипции в латышские буквы.
 - `src/engine.js` (движок), `src/style.css` (цвета/шрифты учебника, тёмная тема), `src/shell.html`.
 - Сборка: `python3 norsk-lv-a1/tools/build.py` → `norsk-lv-a1/dist/norsk-a1-lv.html` (≈100 КБ, всё внутри; шрифты Google — с запасными).

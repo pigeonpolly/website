@@ -156,6 +156,21 @@
     el.innerHTML = `<div class="vz-card"><div class="vz-day">${D.map(([e, no, lv]) => `<div><span class="vz-de">${e}</span><b>${no}</b><span>${lv}</span></div>`).join('')}</div><p class="vz-say">Visu dienu der vienkāršais <b>Hei!</b> — tas ir kā latviešu «sveiki» un «čau» reizē.</p></div>`;
   }
 
-  const ALL = { mouth, vowels, diph, len, flow, ghost, stress, tone, build, chat, day };
+  // ---------- vārdu kārtība: data-rows="Jeg|spiser|fisk i dag;I dag|spiser|jeg fisk" (1. vieta | 2. — darbības vārds | pārējais); «?» pirmajā laukā = tukšs ----------
+  function v2(el) {
+    const H = (el.dataset.h || '1. vieta|2. vieta — darbības vārds|pārējais').split('|');
+    const rows = el.dataset.rows.split(';').map(r => r.split('|'));
+    const cell = (t, k) => `<span class="vz-slot s${k}${t === '' ? ' empty' : ''}">${t === '' ? '—' : esc(t).replace(/\b(ikke|aldri)\b/g, '<em>$1</em>')}</span>`;
+    el.innerHTML = `<div class="vz-card vz-v2"><div class="vz-v2h">${H.map((h, k) => `<span class="s${k}">${esc(h)}</span>`).join('')}</div>${rows.map((r, i) => `<div class="vz-v2r" style="--d:${i * 0.25}s">${r.slice(0, 3).map(cell).join('')}${r[3] ? `<span class="vz-v2lv">${esc(r[3])}</span>` : ''}</div>`).join('')}</div>`;
+  }
+  // ---------- ģimenes koks: data-k="bestefar|bestemor;far|mor;jeg|bror|søster" (emoji pēc vārda) ----------
+  const FAM = { bestefar: ['👴', 'vectēvs'], bestemor: ['👵', 'vecmāmiņa'], far: ['👨', 'tēvs'], mor: ['👩', 'māte'], jeg: ['🙋', 'es'], bror: ['👦', 'brālis'], søster: ['👧', 'māsa'], onkel: ['🧔', 'tēvocis'], tante: ['👩‍🦰', 'tante'], fetter: ['🧒', 'brālēns'], kusine: ['👧', 'māsīca'], sønn: ['👶', 'dēls'], datter: ['👶', 'meita'] };
+  function tree(el) {
+    const rows = el.dataset.k.split(';').map(r => r.split('|'));
+    const lab = el.dataset.l ? el.dataset.l.split(';') : [];
+    el.innerHTML = `<div class="vz-card vz-tree">${rows.map((r, i) => `${lab[i] ? `<div class="vz-tl">${esc(lab[i])}</div>` : ''}<div class="vz-tr">${r.map(w => { const [e, lv] = FAM[w] || ['🙂', '']; return `<div class="vz-tp${w === 'jeg' ? ' me' : ''}"><span class="e">${e}</span><b>${esc(w)}</b><span>${esc(lv)}</span></div>`; }).join('')}</div>`).join('<div class="vz-tline"></div>')}</div>`;
+  }
+
+  const ALL = { mouth, vowels, diph, len, flow, ghost, stress, tone, build, chat, day, v2, tree };
   window.VIZ = { mount(root) { root.querySelectorAll('.viz[data-viz]').forEach(el => { const f = ALL[el.dataset.viz]; if (f) try { f(el); } catch (e) { el.textContent = ''; } }); } };
 })();

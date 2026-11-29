@@ -6,7 +6,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(R, 'tools', 'ord-cache.json')
 c = json.load(open(CACHE)) if os.path.exists(CACHE) else {'w': {}, 'a': {}}
 # vārdi, kas vārdnīcā nav, bet ir pareizi: īpašvārdi, izsauksmes
-OK = set('kj tj sj skj sk gj hj hv ng nk rs rt rd rn rl ld nd lv ig lig karl pelle røst lofoten bodø oslo norge riga latvia mari ola kari bestemor bestefar mamma pappa hurtigruten nora lise jonas anna'.split())
+OK = set('juris inga anna bergen trondheim stavanger tromsø kj tj sj skj sk gj hj hv ng nk rs rt rd rn rl ld nd lv ig lig karl pelle røst lofoten bodø oslo norge riga latvia mari ola kari bestemor bestefar mamma pappa hurtigruten nora lise jonas anna'.split())
 def get(url):
     for k in range(4):
         try:
@@ -34,6 +34,7 @@ for n, where, s in data['texts']:
         tokens.setdefault(t.lower(), set()).add(f'{n}:{where}')
 FAKE = set(x.lower() for x in data.get('fake', []))  # apzināti nepareizi varianti uzdevumos (L.fake)
 for t in sorted(tokens):
+    if re.fullmatch(r'(tjue|tretti|førti|femti|seksti|sytti|åtti|nitti)(en|ett|to|tre|fire|fem|seks|sju|syv|åtte|ni)', t): continue  # salikti skaitļa vārdi (21–99) — vienā vārdā, vārdnīcā nav
     if t in OK or t in FAKE or len(t) == 1 and t in 'iåe': continue
     if not look(t):
         bad += 1; print(f'✗ nav vārdnīcā: {t}  ({", ".join(sorted(tokens[t]))[:80]})')
