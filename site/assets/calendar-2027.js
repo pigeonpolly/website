@@ -1,7 +1,7 @@
 // /calendar-2027/ — увеличение фото процесса и кнопка Ko-fi (src/pages/calendar-2027.html, docs/freebies.md)
 (function () {
   // ссылка на товар Ko-fi (файл календаря для печати): вставить, когда Алина создаст товар; пусто — кнопка серая и «скоро»
-  var KOFI = '';
+  var KOFI = 'https://ko-fi.com/s/24813f78ea';
   var b = document.querySelector('.c27-kofi');
   if (b) {
     if (KOFI) b.href = KOFI;
