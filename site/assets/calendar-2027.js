@@ -1,8 +1,7 @@
-// /calendar-2027/ — увеличение фото процесса и кнопка Ko-fi (src/pages/calendar-2027.html, docs/freebies.md)
+// страницы работ магазина (/calendar-2027/, /rolleicord/): увеличение фото процесса и кнопка Ko-fi (docs/freebies.md «Магазин артов»)
 (function () {
-  // ссылка на товар Ko-fi (файл календаря для печати): вставить, когда Алина создаст товар; пусто — кнопка серая и «скоро»
-  var KOFI = 'https://ko-fi.com/s/24813f78ea';
-  var b = document.querySelector('.c27-kofi');
+  // страница работы из магазина /prints/ (календарь 2027, Rolleicord…): ссылка на товар Ko-fi — в data-kofi у кнопки .c27-kofi; пусто — кнопка серая и «скоро»
+  var b = document.querySelector('.c27-kofi'), KOFI = b ? b.getAttribute('data-kofi') : '';
   if (b) {
     if (KOFI) b.href = KOFI;
     else { b.setAttribute('aria-disabled', 'true'); b.removeAttribute('target'); var s = document.querySelector('.c27-soon'); if (s) s.hidden = false; }
