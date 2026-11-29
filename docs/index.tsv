@@ -76,14 +76,14 @@ file	docs/ink.md	docs/ink.md	0	52 строк, 29 КБ
 file	docs/map.md	docs/map.md	0	414 строк, 82 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	249 строк, 69 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	250 строк, 69 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
 file	docs/retired.md	docs/retired.md	0	43 строк, 9 КБ
 file	docs/rooms.md	docs/rooms.md	0	34 строк, 12 КБ
 file	docs/shop.md	docs/shop.md	0	67 строк, 36 КБ
-file	docs/site.md	docs/site.md	0	233 строк, 99 КБ
+file	docs/site.md	docs/site.md	0	234 строк, 99 КБ
 file	docs/titos-cast.md	docs/titos-cast.md	0	48 строк, 7 КБ
 file	docs/titos.md	docs/titos.md	0	153 строк, 25 КБ
 file	docs/wobbleland.md	docs/wobbleland.md	0	42 строк, 13 КБ
@@ -204,7 +204,7 @@ file	site/assets/train.js	site/assets/train.js	0	401 строк, 41 КБ
 file	site/assets/translate-btn.js	site/assets/translate-btn.js	0	31 строк, 3 КБ
 file	site/assets/v2-acct.css	site/assets/v2-acct.css	0	532 строк, 43 КБ
 file	site/assets/v2-shell.css	site/assets/v2-shell.css	0	221 строк, 28 КБ
-file	site/assets/v2.css	site/assets/v2.css	0	702 строк, 75 КБ
+file	site/assets/v2.css	site/assets/v2.css	0	713 строк, 76 КБ
 file	site/assets/v2.js	site/assets/v2.js	0	430 строк, 47 КБ
 file	site/assets/wl-town.js	site/assets/wl-town.js	0	716 строк, 68 КБ
 file	site/assets/wobbleland-data.en.js	site/assets/wobbleland-data.en.js	0	2 строк, 43 КБ · СОБРАН, руками не править
@@ -7566,9 +7566,9 @@ doc	Редизайн 2.0 (/preview/)	docs/site.md	162	h2
 doc	Комнаты в шапке (16.11.2026)	docs/site.md	192	h2
 doc	Скетчбук /sketchbook/ (11.11.2026, была «Обо мне» /about/)	docs/site.md	198	h2
 doc	Главная: принты вместо бесплатных уроков (29.11.2026)	docs/site.md	206	h2
-doc	/learn/: курсы, шпаргалки, «для своих» (13.11.2026)	docs/site.md	211	h2
-doc	Нарисованные эмодзи	docs/site.md	225	h2
-doc	Подвал: отзыв Google	docs/site.md	232	h2
+doc	/learn/: курсы, шпаргалки, «для своих» (13.11.2026)	docs/site.md	212	h2
+doc	Нарисованные эмодзи	docs/site.md	226	h2
+doc	Подвал: отзыв Google	docs/site.md	233	h2
 doc	Жители Воббленда для дел Титоса	docs/titos-cast.md	1	h1
 doc	Детектив Титос (этап 8)	docs/titos.md	1	h1
 doc	ТЗ (от Алины, этап 8)	docs/titos.md	3	h2
