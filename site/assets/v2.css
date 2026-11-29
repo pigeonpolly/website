@@ -121,6 +121,17 @@ html[data-season=summer] .pano img{-webkit-mask-image:linear-gradient(to bottom,
 @media(max-width:700px){.cr-tag{right:-8px;top:0;transform:rotate(14deg)}}
 .jr a:hover h3{color:var(--acc)}
 .jr .sk{background:var(--line);border-radius:4px;animation:sk 1.2s ease-in-out infinite alternate}
+/* главная: журнал — тёмная контрастная полоса (как был опрос; Алина 29.11.2026), цвета — сезонные --gr/--acc2 */
+#journal.jr{background:var(--gr);color:#EFE9E0}
+#journal .k,#journal h2 em,#journal .doodle,#journal .meta i{color:var(--acc2)}
+#journal h2,#journal .post h3{color:#F4EFE7}
+#journal .post p,#journal .meta{color:#B8AEA4}
+#journal .post{border-bottom-color:rgba(255,255,255,.12)}
+#journal .feat .card{color:var(--ink)}#journal .feat .card h3{color:var(--ink)}#journal .feat .card p{color:var(--mut)}#journal .feat .card .meta{color:var(--mut)}#journal .feat .card .meta i{color:var(--acc)}
+#journal a:hover h3,#journal .post a:hover h3{color:var(--acc2)}
+#journal .hd3 .btn{border-color:#EFE9E0;color:#EFE9E0}#journal .hd3 .btn:hover{background:#EFE9E0;color:var(--gr)}
+#journal .sk{background:rgba(255,255,255,.1)}
+#journal .cr-tag{box-shadow:0 4px 12px rgba(0,0,0,.3)}
 @keyframes sk{to{opacity:.5}}
 
 /* клуб */
