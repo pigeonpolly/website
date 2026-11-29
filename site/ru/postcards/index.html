@@ -31,7 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Caveat:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/v2.css?v=1cb6e811">
 <link rel="stylesheet" href="/assets/v2-acct.css?v=f9f748a5">
-<link rel="stylesheet" href="/assets/v2-shell.css?v=03881878">
+<link rel="stylesheet" href="/assets/v2-shell.css?v=9f3c056e">
 <link rel="stylesheet" href="/assets/mailbox.css?v=6e66acb4">
 <!-- шапка как на остальных страницах: вход, меню аватара, пуговки, корзина, колокольчик, поиск (стили — v2-acct.css из tools/v2_acct_css.py) -->
 <script>/* вход: /api/whoami сразу, параллельно с загрузкой скриптов — account.js возьмёт ответ (PPWhoP) */try{if(!/devdate=/.test(location.search)&&!sessionStorage.getItem('pp-devdate'))window.PPWhoP=fetch('/api/whoami',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){}</script>
@@ -45,7 +45,7 @@
 <script src="/assets/news.js?v=77ed546d" defer></script>
 <script src="/assets/search.js?v=fd80358d" defer></script>
 <script src="/assets/emoji-art.js?v=6375cb5b" defer></script>
-<script src="/assets/v2.js?v=cc8a542a" defer></script>
+<script src="/assets/v2.js?v=02ecdc22" defer></script>
 <script src="/assets/mailbox.js?v=273c163b" defer></script>
 <script src="/assets/polly.js?v=9e485c1b" defer></script>
 </head>
@@ -97,7 +97,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <a class="lg" href="/ru/"><span class="lg-m" aria-hidden="true"></span><span>Pigeon Polly <i>Art Lab</i></span></a>
   <div class="pmb" id="pmb" hidden></div>
   <nav class="nv" aria-label="Main">
-    <div class="nr"><button type="button" class="nr-b" aria-expanded="false"><small>Кабинет 511</small><span>Арт</span></button><div class="nr-d"><p class="nr-h"><em>Кабинет 511</em> — Арт</p><a class="nr-a" href="/ru/blog/">Арт-заметки</a><a class="nr-a" href="/ru/learn/">Уроки</a><a class="nr-a" href="/ru/challenge/">Челлендж</a><a class="nr-a" href="/ru/books/">Книги</a><a class="nr-a" href="/ru/freebies/">Бесплатно</a><a class="nr-a" href="/ru/palettes/">Палитры</a><a class="nr-a" href="/ru/color-mixing/">Смешивание цветов</a><a class="nr-a" href="/ru/sketchbook/">Скетчбук</a></div></div>
+    <div class="nr"><button type="button" class="nr-b" aria-expanded="false"><small>Кабинет 511</small><span>Арт</span></button><div class="nr-d"><p class="nr-h"><em>Кабинет 511</em> — Арт</p><a class="nr-a" href="/ru/blog/">Арт-заметки</a><a class="nr-a" href="/ru/learn/">Уроки</a><a class="nr-a" href="/ru/challenge/">Челлендж</a><a class="nr-a" href="/ru/books/">Книги</a><a class="nr-a nr-cal" href="/ru/calendar-2027/">Календарь 2027</a><a class="nr-a" href="/ru/freebies/">Бесплатно</a><a class="nr-a" href="/ru/palettes/">Палитры</a><a class="nr-a" href="/ru/color-mixing/">Смешивание цветов</a><a class="nr-a" href="/ru/sketchbook/">Скетчбук</a></div></div>
     <div class="nr"><button type="button" class="nr-b" aria-expanded="false"><small>Кабинет 781</small><span>Игры</span></button><div class="nr-d"><p class="nr-h"><em>Кабинет 781</em> — Игры</p><a class="nr-a" href="/ru/games/">Все игры</a><a class="nr-a" href="/ru/shop/">Птичий рынок</a><a class="nr-a" href="/ru/titos/">Детектив Титос</a><a class="nr-a" href="/ru/wobbleland/">Воббленд</a></div></div>
     <a class="nr-b" href="/ru/norway/"><small>Кабинет 811</small><span>Полли в Норвегии</span></a>
     <div class="nr"><button type="button" class="nr-b" aria-expanded="false"><small>Кабинет 101</small><span>Директор</span></button><div class="nr-d"><p class="nr-h"><em>Кабинет 101</em> — Директор</p><a class="nr-a" href="/ru/about-me/">Обо мне</a><a class="nr-a" href="/ru/work-with-me/">Связаться</a><a class="nr-a" href="/ru/about-me/#am-desk">Поболтать</a></div></div>
@@ -116,7 +116,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div>
 <div class="drawer" id="drawer" hidden><div class="w">
   <a class="dr-help" href="/ru/how/"><b aria-hidden="true">?</b>Как тут всё устроено</a>
-  <details class="dr-nr"><summary><small>Кабинет 511</small>Арт</summary><div><a class="nr-a" href="/ru/blog/">Арт-заметки</a><a class="nr-a" href="/ru/learn/">Уроки</a><a class="nr-a" href="/ru/challenge/">Челлендж</a><a class="nr-a" href="/ru/books/">Книги</a><a class="nr-a" href="/ru/freebies/">Бесплатно</a><a class="nr-a" href="/ru/palettes/">Палитры</a><a class="nr-a" href="/ru/color-mixing/">Смешивание цветов</a><a class="nr-a" href="/ru/sketchbook/">Скетчбук</a></div></details>
+  <details class="dr-nr"><summary><small>Кабинет 511</small>Арт</summary><div><a class="nr-a" href="/ru/blog/">Арт-заметки</a><a class="nr-a" href="/ru/learn/">Уроки</a><a class="nr-a" href="/ru/challenge/">Челлендж</a><a class="nr-a" href="/ru/books/">Книги</a><a class="nr-a nr-cal" href="/ru/calendar-2027/">Календарь 2027</a><a class="nr-a" href="/ru/freebies/">Бесплатно</a><a class="nr-a" href="/ru/palettes/">Палитры</a><a class="nr-a" href="/ru/color-mixing/">Смешивание цветов</a><a class="nr-a" href="/ru/sketchbook/">Скетчбук</a></div></details>
   <details class="dr-nr"><summary><small>Кабинет 781</small>Игры</summary><div><a class="nr-a" href="/ru/games/">Все игры</a><a class="nr-a" href="/ru/shop/">Птичий рынок</a><a class="nr-a" href="/ru/titos/">Детектив Титос</a><a class="nr-a" href="/ru/wobbleland/">Воббленд</a></div></details>
   <a class="dr-nr dr-l" href="/ru/norway/"><small>Кабинет 811</small>Полли в Норвегии</a>
   <details class="dr-nr"><summary><small>Кабинет 101</small>Директор</summary><div><a class="nr-a" href="/ru/about-me/">Обо мне</a><a class="nr-a" href="/ru/work-with-me/">Связаться</a><a class="nr-a" href="/ru/about-me/#am-desk">Поболтать</a></div></details>
@@ -155,7 +155,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/" data-f>Челлендж дня</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="223">v223 · 29.11 10:28</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="224">v224 · 29.11 10:41</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>

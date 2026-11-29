@@ -93,6 +93,9 @@ PAGES = [
     # личная «Мастерская» Room 811: пустая комната для черновиков, открывается только Алине (worker/index.js, pageFetch)
     ("norway/workshop", "Workshop · Room 811", "norway-workshop.html",
      "A private workshop in Room 811: new things being made for Polly in Norway."),
+    # как сделан календарь 2027, который Алина дарит; до 31.12.2026 00:01 (Рига) открыт только ей — worker/index.js CAL27_OPEN, ссылка в меню — v2.js
+    ("calendar-2027", "Calendar 2027 · how it was made", "calendar-2027.html",
+     "How the 2027 wall calendar by Alina Otkinska was made: a hand-drawn ink and watercolour painting, photographed step by step from the first sketch to the print shop. Not AI, not stock."),
     ("freebies", "Freebies", "freebies.html",
      "Free printable calendars and phone wallpapers with the art of Alina Otkinska and Pigeon Polly: monthly and yearly 2027 calendars, week starting on Monday or Sunday."),
     ("postcards", "Send a gift", "postcards.html",
@@ -115,9 +118,9 @@ PAGES = [
      "Wobbleland: an island of eleven towns drawn in pixels. Explore the interactive map and meet every town with Polly as your guide."),
 ]
 # готовые, но пока не открытые страницы: не попадают в sitemap
-UNLISTED = {"blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop"}
+UNLISTED = {"blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop", "calendar-2027"}  # calendar-2027 — убрать отсюда после 1.01.2027 (тогда в sitemap и поиск)
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
-V2 = {"", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly"}
+V2 = {"", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
 # ключ правок «Править страницу» (data-ppb): у новых страниц — прежний, с /preview/, чтобы сохранённые правки не потерялись
 EDIT_KEY = {"": "preview", "learn": "preview-learn", "books": "preview-guides", "sketchbook": "preview-about"}

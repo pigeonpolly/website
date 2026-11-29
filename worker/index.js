@@ -24,6 +24,7 @@ import { shiftApi, SHIFT_TABLES, SHIFT_ALTER, SHIFT_RULES, SHIFT_RANGE, SHIFT_IN
 import { studyApi, studyOk, STUDY_TABLES } from './study.js'; // личный учебник /study/ для Mr.Pepe и Алины (docs/site.md «Учебник»)
 import { englishApi, englishOk, ENGLISH_TABLES } from './english.js'; // личный учебник английского /english/ (docs/site.md «Учебник английского»)
 import { norskApi, norskOk, NORSK_TABLES } from './norsk.js'; // личный учебник норвежского /norsk/ (docs/site.md «Учебник норвежского»)
+export const CAL27_OPEN = Date.UTC(2026, 11, 30, 22, 1); // календарь 2027 открывается всем 31.12.2026 00:01 по Риге (страница и пункт меню, v2.js)
 import { avisApi, avisCron, AVIS_TABLES, AVIS_RULES, AVIS_RANGE, AVIS_INT, AVIS_CRON, LOCKED } from './avis.js'; // «Morgenavis» — утренняя газета на норвежском для Алины /norsk/avis/ (docs/site.md «Morgenavis»)
 import { nederlandsApi, nederlandsOk, NEDERLANDS_TABLES } from './nederlands.js'; // личный учебник нидерландского /nederlands/ (docs/site.md «Учебник нидерландского»)
 import { postcardsApi, postcardCron, postcardNews, POSTCARD_TABLES, POSTCARD_RULES, POSTCARD_RANGE, POSTCARD_INT } from './postcards.js'; // 💌 открытки /postcards/ (docs/postcards.md)
@@ -230,6 +231,13 @@ async function pageFetch(req, env, url, p) {
   if (wv) {
     const u2 = new URL((wv[1] || '') + '/learn/watch/', url);
     return await sitePage(new Request(u2, req), env, u2);
+  }
+  // /calendar-2027/ — как сделан календарь 2027: до 31.12.2026 00:01 по Риге (= 30.12 22:01 UTC) открыт только Алине (docs/freebies.md)
+  if (/^\/(?:ru\/|lv\/)?calendar-2027(?:\/index\.html)?\/?$/.test(p) && Date.now() < CAL27_OPEN) {
+    const u = env.DB ? await currentUser(req, env).catch(() => null) : null;
+    if (!(u && await isAdmin(u, env).catch(() => false))) {
+      return new Response(LOCKED, { status: 403, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } });
+    }
   }
   // /norway/workshop/ — личная «Мастерская» Room 811 (пустая комната для черновиков): открыта только Алине (как /norsk/avis)
   if (/^\/(?:ru\/|lv\/)?norway\/workshop(?:\/index\.html)?\/?$/.test(p)) {

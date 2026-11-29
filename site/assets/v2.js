@@ -2,6 +2,7 @@
 (function () {
   const html = document.documentElement, lang = html.lang || 'en', L = { en: 0, ru: 1, lv: 2 }[lang] ?? 0;
   const pre = lang === 'en' ? '' : '/' + lang;
+  if (Date.now() >= Date.UTC(2026, 11, 30, 22, 1)) html.classList.add('cal27'); // пункт «Calendar 2027» всем с 31.12.2026 00:01 по Риге (как CAL27_OPEN в worker/index.js)
   const T = {
     winter: { tag: ['winter edition', 'зимний выпуск', 'ziemas izdevums'], note: ['rooftops and towers ❄', 'крыши и башни ❄', 'jumti un torņi ❄'] },
     spring: { tag: ['spring edition', 'весенний выпуск', 'pavasara izdevums'], note: ['on my desk: strawberries ❀', 'на моём столе: земляника ❀', 'uz mana galda: zemenes ❀'] },
