@@ -25,6 +25,10 @@
 .pr-soon{border-style:dashed;background:transparent;justify-content:center;text-align:center;min-height:200px}
 .pr-soon .pr-tx{flex:0;justify-content:center}
 .pr-soon h2{color:var(--mut)}
+/* фильтр: выпадающий размер + «только бесплатное» (prints.js) */
+.pr-flt{margin:0 0 22px}
+.pr-sel{appearance:none;-webkit-appearance:none;border:1.5px solid var(--ink);border-radius:999px;background:var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);padding:8px 36px 8px 16px;font:700 13px Karla,'Nunito Sans',sans-serif;cursor:pointer}
+.pr-g .pr-c.pr-off{display:none!important}
 /* календарь — всем с 31.12.2026 00:01 (Рига), до этого только Алине (как сама страница /calendar-2027/) */
 .pr-cal{display:none}
 html.is-admin .pr-cal,html.cal27 .pr-cal{display:flex}

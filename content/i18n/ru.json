@@ -1156,5 +1156,10 @@
   "Paintings to print <a href=\"/prints/\">are in the Art Shop</a>.": "Картины для печати — <a href=\"/prints/\">в магазине</a>.",
   ">Coloring book · PDF<": ">Раскраска · PDF<",
   ">See the book →<": ">Смотреть книгу →<",
-  "<span class=\"pr-free\">Free</span>": "<span class=\"pr-free\">Бесплатно</span>"
+  "<span class=\"pr-free\">Free</span>": "<span class=\"pr-free\">Бесплатно</span>",
+  "<label class=\"flt-l\" for=\"pr-size\">Size</label>": "<label class=\"flt-l\" for=\"pr-size\">Размер</label>",
+  "<option value=\"\">All sizes</option>": "<option value=\"\">Все размеры</option>",
+  "<option value=\"5x7\">5×7 in</option><option value=\"8x10\">8×10 in</option>": "<option value=\"5x7\">5×7 дюймов</option><option value=\"8x10\">8×10 дюймов</option>",
+  "aria-pressed=\"false\">Free only</button>": "aria-pressed=\"false\">Только бесплатное</button>",
+  "Nothing in this size yet — <a href=\"#\" id=\"pr-reset\">show all</a>.": "В этом размере пока ничего нет — <a href=\"#\" id=\"pr-reset\">показать всё</a>."
 }

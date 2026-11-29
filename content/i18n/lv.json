@@ -1156,5 +1156,10 @@
   "Paintings to print <a href=\"/prints/\">are in the Art Shop</a>.": "Gleznas drukāšanai — <a href=\"/prints/\">veikalā</a>.",
   ">Coloring book · PDF<": ">Krāsojamā grāmata · PDF<",
   ">See the book →<": ">Skatīt grāmatu →<",
-  "<span class=\"pr-free\">Free</span>": "<span class=\"pr-free\">Bez maksas</span>"
+  "<span class=\"pr-free\">Free</span>": "<span class=\"pr-free\">Bez maksas</span>",
+  "<label class=\"flt-l\" for=\"pr-size\">Size</label>": "<label class=\"flt-l\" for=\"pr-size\">Izmērs</label>",
+  "<option value=\"\">All sizes</option>": "<option value=\"\">Visi izmēri</option>",
+  "<option value=\"5x7\">5×7 in</option><option value=\"8x10\">8×10 in</option>": "<option value=\"5x7\">5×7 collas</option><option value=\"8x10\">8×10 collas</option>",
+  "aria-pressed=\"false\">Free only</button>": "aria-pressed=\"false\">Tikai bez maksas</button>",
+  "Nothing in this size yet — <a href=\"#\" id=\"pr-reset\">show all</a>.": "Šajā izmērā pagaidām nekā nav — <a href=\"#\" id=\"pr-reset\">rādīt visu</a>."
 }

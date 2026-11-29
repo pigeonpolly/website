@@ -9,8 +9,14 @@
 </div></section>
 
 <section class="pr-list"><div class="w">
+  <div class="flt pr-flt">
+    <div class="flt-g"><label class="flt-l" for="pr-size">Size</label>
+      <select id="pr-size" class="pr-sel"><option value="">All sizes</option><option value="a5">A5</option><option value="a3">A3</option><option value="5x7">5×7 in</option><option value="8x10">8×10 in</option><option value="letter">US Letter</option></select></div>
+    <div class="flt-g"><button type="button" id="pr-free" aria-pressed="false">Free only</button></div>
+    <p class="flt-st pr-none" hidden>Nothing in this size yet — <a href="#" id="pr-reset">show all</a>.</p>
+  </div>
   <div class="pr-g">
-    <article class="pr-c pr-cal">
+    <article class="pr-c pr-cal" data-sizes="a3">
       <a class="pr-ph" href="/calendar-2027/"><img src="/images/calendar-2027/t/11.jpg" alt="Hand-painted watercolour town for the 2027 calendar" width="480" height="640" loading="lazy"></a>
       <div class="pr-tx">
         <p class="pr-tag">Calendar 2027 · A3 PDF</p>
@@ -18,7 +24,7 @@
         <div class="pr-ft"><span class="pr-more">How it was made →</span></div>
       </div>
     </article>
-    <article class="pr-c">
+    <article class="pr-c" data-sizes="a5 5x7 8x10 letter">
       <a class="pr-ph" href="/rolleicord/"><img src="/images/rolleicord/t/print.jpg" alt="Watercolour and ink painting of a vintage Rolleicord camera" width="456" height="640" loading="lazy"></a>
       <div class="pr-tx">
         <p class="pr-tag">Art print · A5 + US sizes</p>
@@ -26,7 +32,7 @@
         <div class="pr-ft"><span class="pr-more">See the painting →</span></div>
       </div>
     </article>
-    <article class="pr-c">
+    <article class="pr-c" data-sizes="a5 5x7">
       <a class="pr-ph" href="/autumn-leaves/"><img src="/images/autumn-leaves/t/print.jpg" alt="Watercolour painting of Pigeon Polly with a mug of tea on an autumn train" width="640" height="453" loading="lazy"></a>
       <div class="pr-tx">
         <p class="pr-tag">Art print · A5 + 7×5 in</p>
@@ -34,7 +40,7 @@
         <div class="pr-ft"><span class="pr-more">See the painting →</span></div>
       </div>
     </article>
-    <article class="pr-c">
+    <article class="pr-c" data-sizes="" data-free="1">
       <a class="pr-ph" href="/world-breakfasts/"><span class="pr-free">Free</span><img src="/images/world-breakfasts/t/01.jpg" alt="Watercolour cover of the World Breakfasts coloring book" width="480" height="640" loading="lazy"></a>
       <div class="pr-tx">
         <p class="pr-tag">Coloring book · PDF</p>
@@ -50,3 +56,4 @@
     </article>
   </div>
 </div></section>
+<script src="/assets/prints.js" defer></script>

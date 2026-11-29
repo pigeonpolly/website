@@ -125,7 +125,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/prints.css?v=d197bb8f">
+<link rel="stylesheet" href="/assets/prints.css?v=e7d8a794">
 <!-- /prints/ — магазин артов Алины для печати: карточка ведёт на страницу проекта работы (процесс + кнопка Ko-fi там) (Room 811 в меню вместо «Polly in Norway», Алина 29.11.2026). Товары — на Ko-fi.
      Карточка календаря 2027 видна всем с 31.12.2026 00:01 по Риге (как /calendar-2027/): .pr-cal + html.cal27 / html.is-admin. docs/freebies.md -->
 <section data-ppb="prints.1" class="pr-hero"><div class="w">
@@ -136,8 +136,14 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></section>
 
 <section data-ppb="prints.2" class="pr-list"><div class="w">
+  <div class="flt pr-flt">
+    <div class="flt-g"><label class="flt-l" for="pr-size">Izmērs</label>
+      <select id="pr-size" class="pr-sel"><option value="">Visi izmēri</option><option value="a5">A5</option><option value="a3">A3</option><option value="5x7">5×7 collas</option><option value="8x10">8×10 collas</option><option value="letter">US Letter</option></select></div>
+    <div class="flt-g"><button type="button" id="pr-free" aria-pressed="false">Tikai bez maksas</button></div>
+    <p class="flt-st pr-none" hidden>Šajā izmērā pagaidām nekā nav — <a href="#" id="pr-reset">rādīt visu</a>.</p>
+  </div>
   <div class="pr-g">
-    <article class="pr-c pr-cal">
+    <article class="pr-c pr-cal" data-sizes="a3">
       <a class="pr-ph" href="/lv/calendar-2027/"><img src="/images/calendar-2027/t/11.jpg" alt="Hand-painted watercolour town for the 2027 calendar" width="480" height="640" loading="lazy"></a>
       <div class="pr-tx">
         <p class="pr-tag">Kalendārs 2027 · A3 PDF</p>
@@ -145,7 +151,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
         <div class="pr-ft"><span class="pr-more">Kā tas tapa →</span></div>
       </div>
     </article>
-    <article class="pr-c">
+    <article class="pr-c" data-sizes="a5 5x7 8x10 letter">
       <a class="pr-ph" href="/lv/rolleicord/"><img src="/images/rolleicord/t/print.jpg" alt="Watercolour and ink painting of a vintage Rolleicord camera" width="456" height="640" loading="lazy"></a>
       <div class="pr-tx">
         <p class="pr-tag">Izdruka · A5 + ASV izmēri</p>
@@ -153,7 +159,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
         <div class="pr-ft"><span class="pr-more">Skatīt gleznu →</span></div>
       </div>
     </article>
-    <article class="pr-c">
+    <article class="pr-c" data-sizes="a5 5x7">
       <a class="pr-ph" href="/lv/autumn-leaves/"><img src="/images/autumn-leaves/t/print.jpg" alt="Watercolour painting of Pigeon Polly with a mug of tea on an autumn train" width="640" height="453" loading="lazy"></a>
       <div class="pr-tx">
         <p class="pr-tag">Izdruka · A5 + 7×5 collas</p>
@@ -161,7 +167,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
         <div class="pr-ft"><span class="pr-more">Skatīt gleznu →</span></div>
       </div>
     </article>
-    <article class="pr-c">
+    <article class="pr-c" data-sizes="" data-free="1">
       <a class="pr-ph" href="/lv/world-breakfasts/"><span class="pr-free">Bez maksas</span><img src="/images/world-breakfasts/t/01.jpg" alt="Watercolour cover of the World Breakfasts coloring book" width="480" height="640" loading="lazy"></a>
       <div class="pr-tx">
         <p class="pr-tag">Krāsojamā grāmata · PDF</p>
@@ -177,6 +183,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     </article>
   </div>
 </div></section>
+<script src="/assets/prints.js?v=9d15c882" defer></script>
 
 </main>
 <footer class="ft2"><div class="w">
@@ -192,7 +199,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Bars</h4><a href="/lv/flock/" data-f>Visi putniņi</a><a href="/lv/flock/news/" data-f>Bara ziņas</a><a href="/lv/challenge/" data-f>Dienas izaicinājums</a><a href="/lv/challenge/#sw-wall" data-f>Bara zīmējumi</a><a href="/lv/requests/" data-f>Uzzīmē man</a><a href="/lv/garden/" data-f>Putniņa dārzs</a></div>
     <div><h4 data-f>Alīna</h4><a href="/lv/sketchbook/" data-f>Skiču burtnīca</a><a href="/lv/about-me/" data-f>Par mani</a><a href="/lv/on-walls-and-pages/" data-f>Uz sienām un lapām</a><a href="/lv/projects/" data-f>Mācības un MI</a><a href="/lv/work-with-me/" data-f>Sadarbība</a><a href="/lv/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="243">v243 · 29.11 12:13</span><span><a href="/lv/privacy/">Privātums</a></span></div>
+  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="244">v244 · 29.11 12:14</span><span><a href="/lv/privacy/">Privātums</a></span></div>
 </div></footer>
 </body>
 </html>
