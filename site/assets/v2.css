@@ -154,7 +154,8 @@ html[data-season=summer] .pano img{-webkit-mask-image:linear-gradient(to bottom,
 .stamp{position:absolute;right:26px;top:20px;width:100px;height:100px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);display:grid;place-items:center;text-align:center;font:700 10px/1.4 Karla,'Nunito Sans',sans-serif;letter-spacing:.16em;transform:rotate(12deg)}
 
 /* обо мне */
-.ab2{padding:110px 0;background:var(--sheet)} /* 13.11.2026: свой фон, как у «Гайдов», — после журнала не кажется, что съехало */
+.ab2{position:relative;padding:130px 0 110px;margin-top:22px;background:color-mix(in srgb,var(--line) 60%,var(--sheet))} /* 29.11.2026: своя тонированная полоса с волной сверху — не сливается с «Книгами» */
+.ab2::before{content:"";position:absolute;left:0;right:0;top:-22px;height:22px;background:radial-gradient(circle at 16px 22px,color-mix(in srgb,var(--line) 60%,var(--sheet)) 15px,transparent 16px) 0 0/32px 22px repeat-x}
 .ab2 .w{display:grid;grid-template-columns:400px 1fr;gap:80px;align-items:center}
 .ab2 .ph{position:relative;background:#fff;padding:14px 14px 50px;transform:rotate(-2deg);box-shadow:0 20px 40px rgba(31,35,38,.15)}
 .ab2 .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
