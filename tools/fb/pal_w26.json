@@ -1,0 +1,68 @@
+[
+ {
+  "key": "w26-polly-snow",
+  "img": "images/social/src/w26-polly-snow.jpg",
+  "title": {
+   "en": "Christmas before the snow"
+  },
+  "colors": [
+   {
+    "hex": "#CC3211",
+    "en": "Santa Hat Red"
+   },
+   {
+    "hex": "#698013",
+    "en": "Ugly Sweater Green"
+   },
+   {
+    "hex": "#6E5769",
+    "en": "Fence at Dusk"
+   },
+   {
+    "hex": "#C0662D",
+    "en": "Stubborn Oak Leaf"
+   },
+   {
+    "hex": "#FCB12B",
+    "en": "Rubber Boot Yellow"
+   },
+   {
+    "hex": "#F5EFE3",
+    "en": "Painted-On Snow"
+   }
+  ]
+ },
+ {
+  "key": "w26-rooster",
+  "img": "images/social/src/w26-rooster-page.jpg",
+  "title": {
+   "en": "Candy on a winter night"
+  },
+  "colors": [
+   {
+    "hex": "#702020",
+    "en": "Candy Rooster Red"
+   },
+   {
+    "hex": "#410E0D",
+    "en": "Burnt Sugar"
+   },
+   {
+    "hex": "#256C60",
+    "en": "Night Teal"
+   },
+   {
+    "hex": "#456B75",
+    "en": "Winter Sky"
+   },
+   {
+    "hex": "#8E95AB",
+    "en": "Lilac Snowfall"
+   },
+   {
+    "hex": "#DCC1B0",
+    "en": "Sugar Stick"
+   }
+  ]
+ }
+]
