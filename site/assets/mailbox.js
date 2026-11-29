@@ -3,6 +3,8 @@
 // Рядом с ящиком — полоска для почты (Алина 28.11), если в шапке хватает места до меню (fit); нет места — только ящик и окно.
 // Ссылка с #polly-post (например, из пина) открывает окно сразу. Подписались — localStorage pp_mb = 'sub', полоска не показывается.
 (function () {
+  // Пока выключено (Алина 29.11.2026: «ящик и полоску пока вообще убери»). Вернуть — MAILBOX_ON = true.
+  const MAILBOX_ON = false; if (!MAILBOX_ON) return;
   const box = document.getElementById('pmb'); if (!box) return;
   const L = ({ ru: 1, lv: 2 })[document.documentElement.lang] || 0;
   const T = {
