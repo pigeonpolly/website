@@ -1,6 +1,6 @@
 // Izrunas špikeris (#/izruna): visi lasīšanas likumi no 1.–6. nodarbības vienuviet.
 window.CHEAT = [
-  { h: '1. Patskaņi', html: `<div class="tbl"><table><thead><tr><th>burts</th><th>skan</th><th>piemērs</th></tr></thead><tbody>
+  { h: '1. Patskaņi', html: `<div class="viz" data-viz="vowels"></div><div class="tbl"><table><thead><tr><th>burts</th><th>skan</th><th>piemērs</th></tr></thead><tbody>
 <tr><td><b>a</b></td><td>[a], [ā] — dziļāk rīklē</td><td><i class="no">mat</i> [māt]</td></tr>
 <tr><td><b>e</b></td><td>[e], [ē]; pirms r — [æ]; neuzsvērts — [ə]</td><td><i class="no">se</i> [sē], <i class="no">er</i> [ær], <i class="no">jente</i> [ˈjentə]</td></tr>
 <tr><td><b>i</b></td><td>[i], [ī]</td><td><i class="no">vi</i> [vī]</td></tr>
@@ -36,5 +36,10 @@ window.CHEAT = [
 </tbody></table></div><p>Ne katrs d beigās ir mēms: <i class="no">bad</i> [bād]. Īpaši vārdiņi: <i class="no">de</i> (viņi) — [dī], <i class="no">og</i> (un) — [o], <i class="no">regn</i> (lietus) — [ræin].</p>` },
   { h: '5. Uzsvars un toņi', html: `<p>Uzsvars parasti pirmajā zilbē: <i class="no">jente</i> [ˈjentə]. Svešvārdos bieži beigās: <i class="no">kafé</i> [kaˈfē], <i class="no">student</i> [stʉˈdent]. Priedēkļi be-, for- nav uzsvērti: <i class="no">betale</i> [beˈtā:lə], <i class="no">forstå</i> [foˈštō].</p>
 <p>Divi toņi: 1. — vienkāršs (visi vienzilbes vārdi), 2. — «dubults», balss nolaižas un paceļas (<i class="no">jente, kaffe</i>). Toņus apgūst, klausoties norvēģu runu.</p>` },
-  { h: '6. Kā lasīt izrunu kursā', html: `<p>Izruna kvadrātiekavās ir latviešu burtiem. Garumzīme — garš patskanis: [būk]. Īpašās zīmes: <b>[ø] [y] [ʉ] [æ]</b> — norvēģu skaņas, kols aiz tām — garš skanis [ø:]; <b>[ə]</b> — vājš e; <b>[ç]</b> — kā vācu «ich»; <b>[ŋ]</b> — kā n vārdā «banka»; <b>(r)</b> — r saplūst ar nākamo līdzskani; <b>ˈ</b> — uzsvars nākamajā zilbē.</p>` }
+  { h: '6. Kā lasīt izrunu kursā', html: `<p>Izruna kvadrātiekavās ir <b>latviešu burtiem</b>. Garumzīme — garš patskanis: [būk].</p><ul>
+<li>Iekrāsoti [ø], [y], [æ], [ʉ] — norvēģu skaņas, kuru latviešu valodā nav; dubults burts — garš: [brø:], [by:], [hʉ:s].</li>
+<li>[ç] — šņācoša skaņa kā h un j kopā (vācu «ich»): <i class="no">kino</i> [çī:nu].</li>
+<li>[ŋ] — viena skaņa, kā n vārdā «banka»: <i class="no">synge</i> [syŋə].</li>
+<li>Pelēks [ə] — vājš, gandrīz neizrunāts e: <i class="no">jente</i> [jentə].</li>
+<li>(r) — r saplūst ar nākamo līdzskani: <i class="no">barn</i> [bā(r)n]. ˈ — uzsvars nākamajā zilbē: <i class="no">kafé</i> [kaˈfē].</li></ul>` }
 ];

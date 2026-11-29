@@ -23,7 +23,7 @@ L({
 <tr><td>I i</td><td>[ī]</td><td>S s</td><td>[ess]</td><td>Å å</td><td>[ō]</td></tr>
 <tr><td>J j</td><td><b>[jē]</b></td><td>T t</td><td>[tē]</td><td></td><td></td></tr>
 </tbody></table></div>
-<div class="box"><h4>📝 Kā lasīt izrunu kvadrātiekavās</h4><p>Izrunu šajā kursā rakstām latviešu burtiem: <b>[būk]</b> lasi tieši tā, kā latviski. Garumzīme (ā, ē, ī, ō, ū) — garš patskanis. Skaņām, kuru latviešu valodā nav, ir savas zīmes: <b>[ø] [y] [ʉ] [æ]</b>; kols aiz tām — garš skanis: <b>[ø:]</b>. Zīme <b>[ə]</b> — vājš, neuzsvērts «e» (par to 3. nodarbībā).</p></div>` },
+<div class="box"><h4>📝 Kā lasīt izrunu kvadrātiekavās</h4><p>Izrunu šajā kursā rakstām <b>latviešu burtiem</b>: [būk] lasi tieši tā, kā latviski. Garumzīme (ā, ē, ī, ō, ū) — garš patskanis.</p><p>Četru skaņu latviešu valodā nav, tāpēc tās rakstām ar norvēģu burtu un <b>iekrāsojam</b>: [ø], [y], [æ] un norvēģu [ʉ]. Ja tāds burts ir dubults — skaņa ir gara: [by:]. Kā tās izrunāt, rāda animācijas zemāk.</p></div>` },
     { h: 'Deviņi patskaņi', html: `
 <div class="scheme"><h4>🧩 Galvenais</h4><p><b>a e i o u y æ ø å</b> — deviņi patskaņi. Uzmanību trim: <b>o</b> bieži skan kā [ū], <b>u</b> — nav latviešu u, <b>y</b> — nav latviešu i.</p></div>
 <div class="tbl"><table><thead><tr><th>Burts</th><th>Kā izrunāt</th><th>Piemērs</th></tr></thead><tbody>
@@ -37,7 +37,9 @@ L({
 <tr><td><b>ø</b></td><td>[ø] — mēle kā «e», lūpas apaļas kā «o» (kā vācu ö)</td><td><i class="no">brød</i> [brø:] — maize</td></tr>
 <tr><td><b>å</b></td><td>[ō] — tīrs o, kā vārdā «opera» (nevis «uo» kā vārdā «ola»)</td><td><i class="no">gå</i> [gō] — iet</td></tr>
 </tbody></table></div>
-<div class="box"><h4>👄 Trīs skaņas, kuru latviešu valodā nav — vingrinājums spogulī</h4>
+<div class="viz" data-viz="vowels"></div>
+<h3>👄 Kā izrunāt skaņas, kuru latviešu valodā nav</h3><p>Animācijā — vienkāršots mutes griezums no sāniem (mēle, aukslējas, lūpas) un lūpas no priekšas. Skaties, kas mainās, un atkārto spogulī.</p><div class="viz" data-viz="mouth" data-k="y"></div><div class="viz" data-viz="mouth" data-k="oe"></div><div class="viz" data-viz="mouth" data-k="uu"></div><div class="viz" data-viz="mouth" data-k="ae"></div><div class="viz" data-viz="mouth" data-k="aa"></div>
+<div class="box"><h4>🪞 Vingrinājums spogulī</h4>
 <p><b>[y]</b>: saki «īīī» un lēnām savelc lūpas uz priekšu, mēli nekustini. Iznāk <i class="no">by</i>.<br>
 <b>[ø]</b>: saki «ēēē» un noapaļo lūpas kā «o». Iznāk <i class="no">ø</i>.<br>
 <b>[ʉ]</b>: saki «ūūū» un pabīdi mēli uz priekšu, līdz skaņa kļūst «gaišāka». Iznāk <i class="no">du</i> [dʉ:].</p></div>
@@ -60,6 +62,13 @@ L({
     ['søt', 'salds; mīļš', 'sø:t', '🍬'],
     ['å gå', 'iet', 'ō gō', '🚶'],
     ['et år', 'gads', 'ōr', '📅']
+  ],
+  read: [
+    ['Hei, du!', 'hæi, dʉ:', 'Čau, tu!', '👋'],
+    ['Vi ser et hus.', 'vī sēr et hʉ:s', 'Mēs redzam māju.', '👀🏠'],
+    ['Brød og is', 'brø: o īs', 'Maize un saldējums', '🍞🍦'],
+    ['Godt nytt år!', 'got nyt ōr', 'Laimīgu Jauno gadu!', '🎆'],
+    ['Ha det!', 'hā de', 'Atā!', '🚶']
   ],
   ex: [
     { type: 'choice', t: 'Kā skan burts?', h: 'Izvēlies pareizo izrunu. Pirms atbildes izrunā vārdu skaļi.', items: [

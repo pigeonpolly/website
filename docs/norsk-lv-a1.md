@@ -5,18 +5,21 @@
 ## Где что
 - `norsk-lv-a1/lessons/plan.js` — 24 урока в 4 блоках (BLOCKS, PLAN); готовый урок — `lessons/NN.js` → `L({...})`, пока нет — карточка «drīzumā».
 - `lessons/cheat.js` — «🗣 Izrunas špikeris» (#/izruna). Словарь #/vardnica собирается из words уроков.
+- `src/viz.js` — схемы в теории: `<div class="viz" data-viz="mouth" data-k="y|oe|uu|ae|aa|schwa|c|sh|ng|rt">` (анимация рта A→B, SMIL), `vowels` (карта гласных, data-k — подсветка), `diph`, `len` (data-rows), `flow` (data-k k|sk|g|o), `ghost` (data-w «go(d)=gū;…»), `stress` (data-w «jen·te:0»), `tone`. Там же `LVT` — перевод транскрипции в латышские буквы.
 - `src/engine.js` (движок), `src/style.css` (цвета/шрифты учебника, тёмная тема), `src/shell.html`.
 - Сборка: `python3 norsk-lv-a1/tools/build.py` → `norsk-lv-a1/dist/norsk-a1-lv.html` (≈100 КБ, всё внутри; шрифты Google — с запасными).
 - Проверки: `python3 norsk-lv-a1/tools/ordcheck.py` — каждое норвежское слово есть в Bokmålsordboka (ord.uib.no, любая форма) и род существительных в words верный; кэш `tools/ord-cache.json`. Ложные варианты в заданиях — в `fake: [...]` урока. `node norsk-lv-a1/tools/check.js [html] [папка-скриншотов]` — формат данных, все верные ответы = 100 %, пустые ≠ 100 %, прогресс после перезагрузки, 390 px без прокрутки вбок.
 
 ## Формат урока
-`L({ n, block, t (LV), no (NO), fake, pelle, goals, th:[{h, html}], words:[[no, lv, izruna, emoji|'t:текст', y]], ex:[…], story:{title, intro, p:[[no, '[izruna] — lv']], gl, end, q} })`.
+`L({ n, block, t (LV), no (NO), fake, pelle, goals, th:[{h, html}], words:[[no, lv, izruna, emoji|'t:текст', y]], read:[[фраза, izruna, lv, emoji]] (👀 Izlasi pats — транскрипция размыта до нажатия), ex:[…], story:{title, intro, p:[[no, '[izruna] — lv']], gl, end, q} })`.
 Задания: choice {q,o,a,why} · gap {q с ___, a, lv, why} (`lvq: true` — вопрос по-латышски, не проверять как норвежский) · order {w, lv, alt} · match {pairs} (`lvLeft`) · tf · sort {cats, items:[[слово, №, why]]} · free {q, model} (без оценки). В тексте `*…*` и `<i class="no">` — норвежский (его проверяет ordcheck).
 
 ## Правила текста
 - Латышский — на «tu», с garumzīmes; о ученике — без рода (не «tu esi gudrs», «sveiks»).
 - Пелле — *tuklītis* (Atlantijas tuklītis, Fratercula arctica — HBW, GBIF). Røst в латышском не склоняем: «Røst salā».
-- Транскрипция латышскими буквами: ā ē ī ō ū — долгие; [ø] [y] [ʉ] [æ] (+ «:» долгий), [ə], [ç], [ŋ], (r) — слияние r, ˈ — ударение. Произношение — восточнонорвежское.
+- Транскрипция (Алина: «по-латышски»): в данных пишем точно (ç ʉ ø y æ ə ŋ, «:» — долгий), на странице LVT показывает латышскими буквами: ç → «hj», ŋ → «ng», ə → серое e, ø y æ ʉ → норвежская буква цветом (u — для ʉ), долгий — двойная буква; ā ē ī ō ū — долгие; (r) — слияние r, ˈ — ударение. Произношение — восточнонорвежское.
+- В начале (главная и урок 1) — блок «Kā lasīt vārdu kartītes»: почему усы/бантик/пополам, цвета артиклей, как читать транскрипцию.
+- В каждом уроке: анимации рта для трудных звуков, схемы для правил (если можно показать — показывать), 5 карточек «Izlasi pats».
 - Род — мнемоника Алины, как в «Словах в картинках»: en — эмодзи с усами, ei — с бантиком, et — разрезано пополам.
 
 ## Повесть «Pelle — del 1» (A1), глава = урок

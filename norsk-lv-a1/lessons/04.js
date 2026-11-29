@@ -14,9 +14,11 @@ L({
 <tr><td><b>ng</b></td><td>[ŋ] — bez g!</td><td><i class="no">synge</i> [syŋə] — dziedāt, <i class="no">lang</i> [laŋ] — garš</td></tr>
 <tr><td><b>nk</b></td><td>[ŋk]</td><td><i class="no">tenke</i> [teŋkə] — domāt</td></tr>
 </tbody></table></div></div>
+<div class="viz" data-viz="flow" data-k="k"></div><div class="viz" data-viz="flow" data-k="sk"></div><div class="viz" data-viz="flow" data-k="g"></div>
 <p>Ievēro: «mīkstinošie» ir <b>i, y, ei, øy</b>. Pirms citiem patskaņiem k, sk un g skan parasti: <i class="no">kake</i> [kā:kə] — kūka, <i class="no">skole</i> [skū:lə] — skola, <i class="no">god</i> [gū] — labs.</p>` },
     { h: 'Skaņa [ç] — kā to izrunāt', html: `
-<p>Latviešu valodā tādas skaņas nav. Tā ir kā vācu vārda <i>ich</i> beigās. Saki «jjj» un izpūt gaisu bez balss — iznāks šņācošs [ç]. Mēles vidus ir pie aukslējām, lūpas nav apaļas.</p>
+<p>Transkripcijā šo skaņu rakstām [ç] — «hj», jo tā tiešām ir kā h un j kopā. Latviešu valodā tādas skaņas nav. Tā ir kā vācu vārda <i>ich</i> beigās. Saki «jjj» un izpūt gaisu bez balss — iznāks šņācošs [ç]. Mēles vidus ir pie aukslējām, lūpas nav apaļas.</p>
+<p>Salīdzini ar š — tās jaunpienācēji jauc visbiežāk:</p><div class="viz" data-viz="mouth" data-k="c"></div><div class="viz" data-viz="mouth" data-k="sh"></div>
 <div class="box"><h4>💡 Labi zināt</h4><p>Daudzi jaunāki norvēģi [ç] izrunā tuvu [š]: <i class="no">kjøtt</i> skan gandrīz kā «šøt». Tevi sapratīs abos gadījumos, bet mācībām ieteicams atšķirt: <i class="no">kino</i> [çī:nu] un <i class="no">ski</i> [šī:].</p></div>` },
     { h: 'Vēl par līdzskaņiem', html: `
 <ul>
@@ -25,7 +27,7 @@ L({
 <li><b>v</b> ir [v], <b>j</b> ir [j]: <i class="no">ja</i> [jā].</li>
 <li>Svešvārdos <b>z</b> skan kā [s]: <i class="no">zoo</i> [sū:].</li>
 </ul>
-<div class="box lv"><h4>🇱🇻 Latviešu palīgs</h4><p>Skaņa [ŋ] latviešu valodā ir — vārdos <i>banka, Anglija</i> n pirms k un g izrunā tieši tā. Norvēģu <i class="no">ng</i> ir šī pati skaņa, tikai g pēc tās nav dzirdams: <i class="no">synge</i> [syŋə], nevis [syŋgə].</p></div>
+<div class="box lv"><h4>🇱🇻 Latviešu palīgs</h4><p>Skaņa [ŋ] (transkripcijā — iekrāsots «ng») latviešu valodā ir — vārdos <i>banka, Anglija</i> n pirms k un g izrunā tieši tā. Norvēģu <i class="no">ng</i> ir šī pati skaņa, tikai g pēc tās nav dzirdams: <i class="no">synge</i> [syŋə], nevis [syŋgə].</p></div><div class="viz" data-viz="mouth" data-k="ng"></div>
 <div class="box warn"><h4>⚠️ Biežākās kļūdas</h4><p><i class="no">ski</i> nav [skī], bet [šī:]. <i class="no">hvor</i> nav [hvūr], bet [vūr]. <i class="no">synge</i> nav [syŋgə]. <i class="no">gi</i> nav [gī], bet [jī:].</p></div>` }
   ],
   words: [
@@ -44,6 +46,13 @@ L({
     ['hjem', 'mājās, uz mājām', 'jem', '🏡'],
     ['hva', 'kas, ko', 'vā', '❓'],
     ['å synge', 'dziedāt', 'ō syŋə', '🎤']
+  ],
+  read: [
+    ['Hva er det?', 'vā ær de', 'Kas tas ir?', '❓'],
+    ['Sjø og sky', 'šø: o šy:', 'Jūra un mākonis', '🌊☁️'],
+    ['Jeg går på kino.', 'jæi gōr pō çī:nu', 'Es eju uz kino.', '🎬'],
+    ['Gi meg en skje!', 'jī: mæi ēn šē:', 'Iedod man karoti!', '🥄'],
+    ['Hjem, kjære hjem', 'jem, çæ:rə jem', 'Mājas, mīļās mājas', '🏡']
   ],
   ex: [
     { type: 'sort', t: '[ç], [š] vai [j]?', h: 'Ar kādu skaņu sākas vārds?', cats: ['[ç]', '[š]', '[j]'], items: [

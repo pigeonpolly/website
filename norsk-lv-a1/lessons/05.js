@@ -15,6 +15,7 @@ L({
 <tr><td><b>v</b> pēc l</td><td><i class="no">halv</i> [hal] — puse, <i class="no">tolv</i> [toll] — divpadsmit</td></tr>
 <tr><td><b>h</b> pirms v, j</td><td><i class="no">hva, hjem</i> (4. nodarbība)</td></tr>
 </tbody></table></div></div>
+<div class="viz" data-viz="ghost" data-w="go(d)=gū;kal(d)=kal;bor(d)=būr;koseli(g)=kū:səli;je(g)=jæi;de(t)=de;huse(t)=hʉ:sə;hal(v)=hal;fu(g)l=fʉ:l;(h)va=vā"></div>
 <p>Vārdā <i class="no">fugl</i> [fʉ:l] — putns — arī g nav dzirdams. Bet uzmanies: ne katrs d beigās ir mēms. <i class="no">bad</i> [bād] — vanna, <i class="no">glad</i> [glā] — priecīgs. Tāpēc izruna kursā vienmēr ir iekavās.</p>` },
     { h: 'Mazie vārdiņi, kurus lieto visu laiku', html: `
 <div class="tbl"><table><thead><tr><th>raksta</th><th>skan</th><th>nozīme</th></tr></thead><tbody>
@@ -35,6 +36,7 @@ L({
 <tr><td><b>rl</b></td><td><i class="no">Karl</i> [kā(r)l] — vārds Kārlis</td></tr>
 <tr><td><b>rs</b></td><td><i class="no">norsk</i> [nošk] — norvēģu</td></tr>
 </tbody></table></div>
+<div class="viz" data-viz="mouth" data-k="rt"></div>
 <p>Ja sākumā izrunāsi r un t atsevišķi, tevi tik un tā sapratīs. Šis ir «pulēšanas» likums — klausies norvēģus un atdarini.</p>` }
   ],
   words: [
@@ -53,6 +55,13 @@ L({
     ['ferdig', 'gatavs', 'fæ(r)di', '✅'],
     ['halv', 'puse, pus-', 'hal', 't:½'],
     ['tolv', 'divpadsmit', 'toll', 't:12']
+  ],
+  read: [
+    ['God morgen!', 'gū mō(r)n', 'Labrīt!', '🌅'],
+    ['God dag!', 'gū dāg', 'Labdien!', '☀️'],
+    ['Det er kaldt.', 'de ær kalt', 'Ir auksti.', '🥶'],
+    ['Så koselig!', 'sō kū:səli', 'Cik omulīgi!', '🕯️'],
+    ['Hyggelig å hilse på deg!', 'hyggəli o hilsə pō dæi', 'Prieks iepazīties!', '🤝']
   ],
   ex: [
     { type: 'choice', t: 'Kurš burts nav dzirdams?', items: [

@@ -12,6 +12,7 @@ L({
 <tr><td>dubults līdzskanis</td><td><b>īss</b></td><td><i class="no">takk</i> [tak] — paldies</td></tr>
 <tr><td>divi dažādi līdzskaņi</td><td>parasti <b>īss</b></td><td><i class="no">fisk</i> [fisk] — zivs</td></tr>
 </tbody></table></div></div>
+<div class="viz" data-viz="len" data-rows="tak|jumts|t:1|ā:3:v|k:1;takk|paldies|t:1|a:1:v|kk:2.4;hat|naids|h:1|ā:3:v|t:1;hatt|cepure|h:1|a:1:v|tt:2.4;kāza|latviski|k:1|ā:3:v|z:1|a:1:v;kaza|latviski|k:1|a:1:v|z:1|a:1:v"></div>
 <p>Latviešu valodā garumu rāda garumzīme: <i>kaza — kāza</i>. Norvēģu valodā garumzīmes nav, garumu rāda <b>līdzskaņi pēc patskaņa</b>. Dubults līdzskanis ir kā zīme «stop! patskanis īss».</p>
 <p>Garš var būt tikai <b>uzsvērtās</b> zilbes patskanis. Neuzsvērtās zilbes vienmēr ir īsas: <i class="no">lese</i> [lē:sə] — garš ir tikai pirmais e.</p>` },
     { h: 'Pāri, kur garums maina nozīmi', html: `
@@ -45,6 +46,13 @@ L({
     ['fem', 'pieci', 'fem', 't:5'],
     ['en sko', 'kurpe', 'skū', '👟'],
     ['ei dør', 'durvis', 'dø:r', '🚪']
+  ],
+  read: [
+    ['Takk for maten!', 'tak for mā:tən', 'Paldies par ēdienu!', '🍽️'],
+    ['En katt og en mann', 'ēn kat o ēn man', 'Kaķis un vīrietis', '🐈👨'],
+    ['Jenta har en hatt.', 'jenta hār ēn hat', 'Meitenei ir cepure.', '👧🎩'],
+    ['Hylla er full.', 'hylla ær fʉl', 'Plaukts ir pilns.', '📚'],
+    ['Fem sko', 'fem skū', 'Piecas kurpes', '👟']
   ],
   ex: [
     { type: 'sort', t: 'Garš vai īss?', h: 'Skaties uz līdzskaņiem pēc uzsvērtā patskaņa.', cats: ['garš', 'īss'], items: [

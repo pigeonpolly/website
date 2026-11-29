@@ -19,6 +19,7 @@ for (const L of ctx.window.LESSONS) {
     });
     if (e.type === 'match' && !e.lvLeft) e.pairs.forEach(p => out.push([n, 'match', p[0]]));
   }
+  (L.read || []).forEach(r => out.push([n, 'read', r[0]]));
   if (L.story) { L.story.p.forEach(p => out.push([n, 'story', p[0]])); (L.story.gl || []).forEach(g => out.push([n, 'gloss', g[0]])); }
 }
 for (const s of ctx.window.CHEAT || []) walk(0, 'cheat', s);

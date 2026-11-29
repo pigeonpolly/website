@@ -13,7 +13,10 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // *norvēģiski* → izcelts, **trekns**, [izruna] atstāj kā ir
-  const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i class="no">$1</i>');
+  // izruna [..] → latviešu burtiem (LVT — viz.js); jāsauc pēc esc()
+  const trx = h => window.LVT ? h.replace(/\[([^\]<>]*)\]/g, (m, t) => '[' + window.LVT(t) + ']') : h;
+  const trHTML = h => h.replace(/(^|>)([^<]*)/g, (m, a, t) => a + trx(t)); // tikai teksts starp tagiem
+  const fmt = s => trx(esc(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i class="no">$1</i>');
   const view = () => $('#view');
 
   // ---------- Pelle ----------
@@ -26,6 +29,7 @@
     p50: ['Gandrīz. Kā norvēģu vasara: it kā ir, bet gribas vairāk. Paskaties paskaidrojumus un mēģini vēlreiz.', 'Puse ceļa jau ir noieta. Vēl viens mēģinājums!'],
     p0: ['Nekas, *det går bra* — viss būs labi. Izlasi likumu vēlreiz, un tad uz priekšu.', 'Tā bija migla virs fjorda. Otrajā reizē tā izklīdīs.']
   };
+  const RDC = ['#ecebfb', '#fdf0e8', '#e6f5ed', '#e6f3fa', '#fbe2eb', '#f7eec4'];
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const sayFor = p => pick(p >= 100 ? SAY.p100 : p >= 80 ? SAY.p80 : p >= 50 ? SAY.p50 : SAY.p0);
 
@@ -47,7 +51,7 @@
   function wordCard(w) {
     const [no, lv, tr, e, y] = w, art = artOf(no);
     const name = art ? `<i>${art}</i> ${esc(no.slice(art.length + 1))}` : esc(no);
-    return `<div class="ob-c${art ? ' g-' + art : ''}">${e ? `<div class="ob-p">${pic(e, art, y)}</div>` : ''}<b class="ob-w">${name}</b>${tr ? `<span class="ob-tr">[${esc(tr)}]</span>` : ''}<span class="ob-lv">${esc(lv)}</span></div>`;
+    return `<div class="ob-c${art ? ' g-' + art : ''}">${e ? `<div class="ob-p">${pic(e, art, y)}</div>` : ''}<b class="ob-w">${name}</b>${tr ? `<span class="ob-tr">${trx('[' + esc(tr) + ']')}</span>` : ''}<span class="ob-lv">${esc(lv)}</span></div>`;
   }
   const wordGrid = ws => `<div class="ob-g">${ws.map(wordCard).join('')}</div>`;
   function genderCols(ws) {
@@ -55,6 +59,12 @@
     const hd = { en: 'en — ar ūsām', ei: 'ei — ar bantīti', et: 'et — pārgriezts' };
     return `<div class="ob-3">${['en', 'ei', 'et'].map(a => `<div class="g-${a}"><div class="ob-hd">${hd[a]}</div><div class="ob-g">${g[a].map(wordCard).join('')}</div></div>`).join('')}</div>`;
   }
+
+  // «Kā lasīt vārdu kartītes» — sākumlapā un 1. nodarbībā
+  const CARDKEY = () => `<div class="box"><h4>🖍 Kā lasīt vārdu kartītes</h4>
+    <div class="cardkey">${[['en fisk', 'zivs', 'fisk', '🐟', '<b class="gl g-en">en</b> — vīriešu dzimte: bildei <b>ūsas</b>, artikuls zils.'], ['ei bok', 'grāmata', 'būk', '📕', '<b class="gl g-ei">ei</b> — sieviešu dzimte: bildei <b>bantīte</b>, artikuls sarkans.'], ['et hus', 'māja', 'hʉ:s', '🏠', '<b class="gl g-et">et</b> — nekatrā dzimte: bilde <b>pārgriezta uz pusēm</b>, artikuls zaļš.']].map(w => wordCard(w).replace(/<\/div>$/, `<p>${w[4]}</p></div>`)).join('')}</div>
+    <p><b>Kāpēc tā?</b> Norvēģu lietvārdiem ir trīs dzimtes, un tās nesakrīt ar latviešu: «māja» latviski ir sieviešu dzimtē, bet norvēģu <i class="no">et hus</i> — nekatrā. Tāpēc dzimti mācās kopā ar vārdu, un bilde palīdz to atcerēties: ieraugi ūsas — saki <i class="no">en</i>, bantīti — <i class="no">ei</i>, pārgrieztu — <i class="no">et</i>. Vārdiem bez zīmes (darbības vārdiem, īpašības vārdiem u. c.) dzimtes nav. Sīkāk par dzimtēm — 10. nodarbībā.</p>
+    <p><b>Zem vārda</b> — izruna latviešu burtiem, apakšā — tulkojums. Garumzīme — garš patskanis: ${trx('[būk]')}. Iekrāsotie burti ${trx('[ø] [y] [æ] [ʉ]')} — norvēģu skaņas, kuru latviešu valodā nav (1. nodarbība); dubults iekrāsots burts — garš: ${trx('[by:]')}. ${trx('[ç]')} — šņācoša skaņa kā vācu «ich» beigās, ${trx('[ŋ]')} — viena skaņa, kā n vārdā «banka», pelēks ${trx('[ə]')} — vājš, gandrīz neizrunāts e.</p></div>`;
 
   // ---------- sajaukšana ar sēklu (lai secība nemainās starp apmeklējumiem) ----------
   function rng(seed) { let h = 1779033703 ^ seed.length; for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
@@ -156,7 +166,8 @@
     const card = (p) => { const L = LESSONS.find(x => x.n === p.n); if (!L) return `<div class="lcard soon"><span class="n">${p.n}. nodarbība · drīzumā</span><span class="t">${esc(p.t)}</span><span class="e">${esc(p.no || '')}</span></div>`; const pc = lessonPct(L); return `<a class="lcard${pc >= 80 ? ' done' : ''}" href="#/l/${L.n}"><span class="n">${L.n}. nodarbība${pc ? ' · ' + pc + ' %' : ''}</span><span class="t">${esc(L.t)}</span><span class="e">${esc(L.no)}</span><div class="bar"><i style="width:${pc}%"></i></div></a>`; };
     view().innerHTML = `<div class="hero">${PELLE_SVG}<div><div class="lv-tag">Bokmål · A1 · latviski</div><h1>Norvēģu valoda no nulles</h1><p class="sub">${PLAN.length} nodarbības: vispirms izruna, tad gramatika un ikdienas tēmas. Katrā — skaidrs likums, vārdi bildēs, vingrinājumi ar pašpārbaudi un nodaļa par tuklīti Pelli.</p></div></div>
       ${pelle(S.seen ? 'Prieks tevi atkal redzēt! Kafija jau vārās. Turpinām tur, kur palikām?' : 'Hei! Es esmu Pelle — tuklītis (norvēģiski *lundefugl*) no Røst salas. Es mācīšu tev norvēģu valodu. Sāksim ar skaņām: kas labi izrunā, tas drosmīgi runā. *Skal vi begynne?* — Sāksim?')}
-      <div class="box"><h4>Kā mācīties</h4><p>Ej pēc kārtas. Izlasi likumu, apskati vārdus, izpildi vingrinājumus un spied <b>«Pārbaudīt»</b>. Nodarbība ir apgūta, kad ir vismaz <b>80 %</b>. Norvēģu vārdus izrunā skaļi — arī tad, ja neviens nedzird. Izrunu kvadrātiekavās lasi kā latviski: garumzīme — garš patskanis.</p><p class="row"><span>Apgūtas: <b>${done}</b> no ${PLAN.length}</span> <a class="btn small" href="#/izruna">🗣 Izrunas špikeris</a> <a class="btn small" href="#/vardnica">📖 Vārdnīca</a></p></div>
+      <div class="box"><h4>Kā mācīties</h4><p>Ej pēc kārtas. Izlasi likumu, apskati vārdus, izpildi vingrinājumus un spied <b>«Pārbaudīt»</b>. Nodarbība ir apgūta, kad ir vismaz <b>80 %</b>. Norvēģu vārdus izrunā skaļi — arī tad, ja neviens nedzird.</p><p class="row"><span>Apgūtas: <b>${done}</b> no ${PLAN.length}</span> <a class="btn small" href="#/izruna">🗣 Izrunas špikeris</a> <a class="btn small" href="#/vardnica">📖 Vārdnīca</a></p></div>
+      ${MARKS}${CARDKEY()}
       ${BLOCKS.map(b => `<div class="blockh"><h2>${esc(b.t)}</h2><span class="sub">${esc(b.d || '')}</span></div><div class="cards">${PLAN.filter(p => p.n >= b.from && p.n <= b.to).map(card).join('')}</div>`).join('')}`;
     S.seen = 1; save();
   }
@@ -168,9 +179,11 @@
     let h = `${MARKS}<div class="lhead"><div class="lv-tag">${n}. nodarbība · ${esc(L.block || '')}</div><h1>${esc(L.t)}</h1><p class="sub"><i class="no">${esc(L.no)}</i> · <span class="pct">${lessonPct(L)} %</span></p></div>`;
     if (L.pelle) h += pelle(L.pelle);
     if (L.goals) h += `<div class="box"><h4>Pēc šīs nodarbības tu varēsi</h4><ul class="goals">${L.goals.map(g => `<li>${fmt(g)}</li>`).join('')}</ul></div>`;
-    h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}</nav>`;
-    h += `<div id="t-th">${(L.th || []).map(s => (s.h ? `<h2>${fmt(s.h)}</h2>` : '') + s.html).join('')}</div>`;
-    if (L.words) h += `<h2 id="t-w">🖍 Nodarbības vārdi</h2><p class="sub">Izrunā katru vārdu skaļi. Lietvārdiem krāsa un zīme rāda dzimti: ūsas — <b class="gl g-en">en</b>, bantīte — <b class="gl g-ei">ei</b>, pārgriezts — <b class="gl g-et">et</b>.</p>${wordGrid(L.words)}`;
+    h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}${L.read ? '<a href="#" data-goto="t-rd">👀 Izlasi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}</nav>`;
+    h += `<div id="t-th">${(L.th || []).map(s => (s.h ? `<h2>${fmt(s.h)}</h2>` : '') + trHTML(s.html)).join('')}</div>`;
+    if (L.words && L.n === 1) h += `<h2 id="t-w">🖍 Nodarbības vārdi</h2>${CARDKEY()}`;
+    if (L.words) h += `${L.n === 1 ? '' : '<h2 id="t-w">🖍 Nodarbības vārdi</h2>'}<p class="sub">Izrunā katru vārdu skaļi. Lietvārdiem krāsa un zīme rāda dzimti: ūsas — <b class="gl g-en">en</b>, bantīte — <b class="gl g-ei">ei</b>, pārgriezts — <b class="gl g-et">et</b>.</p>${wordGrid(L.words)}`;
+    if (L.read) h += `<h2 id="t-rd">👀 Izlasi pats</h2><p class="sub">Vispirms izlasi frāzi skaļi bez palīdzības. Tad pieskaries kartītei — parādīsies izruna un tulkojums.</p><div class="rd-g">${L.read.map((r, i) => `<button type="button" class="rd" style="--rd:${RDC[i % RDC.length]}"><span class="rd-e">${esc(r[3] || '')}</span><span class="rd-no">${esc(r[0])}</span><span class="rd-tr">${trx('[' + esc(r[1]) + ']')}</span><span class="rd-lv">${esc(r[2])}</span><span class="rd-hint">👆 pieskaries, lai pārbaudītu</span></button>`).join('')}</div>`;
     h += `<h2 id="t-ex">✏️ Vingrinājumi</h2><p class="sub">Atbildes saglabājas šajā pārlūkā. Norvēģu burtus æ, ø, å vari ielikt ar pogām blakus laukam.</p>`;
     exs.forEach(([k, e], i) => { if (k === 's') return; h += exHTML(e, k, `${i + 1}. ${e.t}`); });
     if (L.story) {
@@ -180,6 +193,7 @@
     }
     h += `<div class="lnav">${prev ? `<a class="btn" href="#/l/${prev.n}">← ${prev.n}. ${esc(prev.t)}</a>` : '<a class="btn" href="#/">← Uz sākumu</a>'}${next ? `<a class="btn pri" href="#/l/${next.n}">${next.n}. ${esc(next.t)} →</a>` : '<a class="btn" href="#/">Uz sākumu</a>'}</div>`;
     view().innerHTML = h;
+    if (window.VIZ) window.VIZ.mount(view());
     // atjauno pārbaudītos blokus
     exs.forEach(([k, e]) => { const R = (S.r[n] || {})[k]; const sec = $(`section.ex[data-key="${k}"]`); if (R && R.done && sec && e.type !== 'free') showResult(sec, e, R.a); });
   }
@@ -192,7 +206,8 @@
   function cheat() {
     cur = null;
     const C = window.CHEAT || [];
-    view().innerHTML = `<div class="lv-tag">Uzziņas</div><h1>🗣 Izrunas špikeris</h1><p class="sub">Visi lasīšanas likumi vienuviet. Izruna kvadrātiekavās — latviešu burtiem, garumzīme vai kols (:) — garš skanis.</p>${C.map(s => `<h2>${fmt(s.h)}</h2>${s.html}`).join('')}`;
+    view().innerHTML = `<div class="lv-tag">Uzziņas</div><h1>🗣 Izrunas špikeris</h1><p class="sub">Visi lasīšanas likumi vienuviet. Izruna kvadrātiekavās — latviešu burtiem; kā to lasīt — 6. sadaļā.</p>${C.map(s => `<h2>${fmt(s.h)}</h2>${trHTML(s.html)}`).join('')}`;
+    if (window.VIZ) window.VIZ.mount(view());
   }
   function route() {
     const h = location.hash;
@@ -212,6 +227,7 @@
     if (t.dataset.key) { const inp = $('input', t.closest('li')); if (inp) { const s = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0, s) + t.dataset.key + inp.value.slice(inp.selectionEnd ?? s); inp.focus(); inp.setSelectionRange(s + 1, s + 1); } return; }
     if (t.classList.contains('opt')) { $$('.opt', t.parentNode).forEach(b => b.classList.remove('sel')); t.classList.add('sel'); return; }
     if (t.classList.contains('chip') && sec) { const li = t.closest('li'); const to = t.parentNode.hasAttribute('data-built') ? $('[data-pool]', li) : $('[data-built]', li); to.appendChild(t); return; }
+    if (t.classList.contains('rd')) { t.classList.toggle('open'); return; }
     if (t.dataset.act === 'lv') { const st = t.closest('[data-story]'); st.classList.toggle('hide-lv'); t.textContent = st.classList.contains('hide-lv') ? 'Rādīt tulkojumu' : 'Paslēpt tulkojumu'; return; }
     if (!sec || !cur) return;
     const key = sec.dataset.key, ex = exList(cur).find(x => x[0] === key)[1];

@@ -6,6 +6,7 @@ L({
   th: [
     { h: 'Uzsvars', html: `
 <div class="scheme"><h4>🧩 Galvenais</h4><p>Norvēģu vārdos uzsvars parasti ir <b>pirmajā zilbē</b> — tāpat kā latviešu valodā. Izņēmumi: <b>svešvārdi</b> un vārdi ar priedēkļiem <b>be-</b>, <b>for-</b>.</p></div>
+<div class="viz" data-viz="stress" data-w="jen·te:0;bes·te·mor:0;ka·fé:1;mu·sikk:1;stu·dent:1;be·ta·le:1;for·stå:1"></div>
 <p>Kursā uzsvaru rādām ar zīmi <b>ˈ</b> pirms uzsvērtās zilbes: [ˈjentə]. Ja zīmes nav — uzsvars ir pirmajā zilbē.</p>
 <div class="tbl"><table><thead><tr><th>grupa</th><th>piemēri</th></tr></thead><tbody>
 <tr><td>norvēģu vārdi — 1. zilbē</td><td><i class="no">jente</i> [ˈjentə], <i class="no">bestemor</i> [ˈbestəmūr], <i class="no">lundefugl</i> [ˈlʉndəfʉ:l]</td></tr>
@@ -20,6 +21,7 @@ L({
 <tr><td><b>1. tonis</b></td><td>vienkāršs: balss paceļas vienā kustībā</td><td>visi vienzilbes vārdi: <i class="no">hus, by, bok</i></td></tr>
 <tr><td><b>2. tonis</b></td><td>«dubults»: balss vispirms nolaižas, tad atkal paceļas</td><td>daudzi divzilbju vārdi: <i class="no">jente, kaffe, gammel</i></td></tr>
 </tbody></table></div>
+<div class="viz" data-viz="tone"></div>
 <p>Dažreiz tonis maina nozīmi. Klasiskie piemēri: <i class="no">bønder</i> (zemnieki, 1. tonis) — <i class="no">bønner</i> (pupas, 2. tonis); <i class="no">tanken</i> (tvertne, 1. tonis) — <i class="no">tanken</i> (doma, 2. tonis).</p>
 <div class="box"><h4>💡 Kā to apgūt</h4><p>Toņus nevar iemācīties no tabulas — tie jādzird. Labā ziņa: pārpratumi ir reti, jo nozīmi parasti pasaka teikums. Sākumā pietiek ar pareizu uzsvaru un garumu. Melodiju «ķer», klausoties norvēģus — piemēram, NRK raidījumus vai podkāstus — un atdarinot veselus teikumus.</p></div>` },
     { h: 'Viss par izrunu vienā tabulā', html: `
@@ -56,6 +58,13 @@ L({
     ['en sjømann', 'jūrnieks', 'ˈšø:man', '⚓'],
     ['ei lue', 'cepure (adīta)', 'lʉ:ə', '🧢'],
     ['et bilde', 'attēls, bilde', 'bildə', '🖼️']
+  ],
+  read: [
+    ['Velkommen!', 'velˈkommən', 'Laipni lūdzam!', '🎉'],
+    ['Jeg forstår ikke.', 'jæi foˈštōr ikkə', 'Es nesaprotu.', '🤷'],
+    ['Kan jeg betale?', 'kan jæi beˈtā:lə', 'Vai varu samaksāt?', '💳'],
+    ['Vi ses på kafé!', 'vī sēs pō kaˈfē', 'Tiekamies kafejnīcā!', '☕'],
+    ['Unnskyld!', 'ˈʉnšyl', 'Atvainojiet!', '🙇']
   ],
   ex: [
     { type: 'choice', t: 'Kur ir uzsvars?', items: [
