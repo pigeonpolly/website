@@ -48,7 +48,7 @@ const cards = [
     cap: 'the paper towel is the second painting',
     path: SK, ntype: LS, season: W, hol: NO, board: 'Artist Studio & Aesthetic', ru: 'Стол художника: петушок, палитра, салфетка, ноутбук',
     title: 'Messy Watercolor Desk Aesthetic: Sketchbook, Paint Box and the Famous Paper Towel',
-    desc: 'My desk right after a sketchbook painting: the rooster lollipop still drying, a metal paint box with half-empty pans, a yellow double water cup, a laptop and a paper towel that soaked up every colour of the evening. Not staged, just tidied a little. ' + STAIL,
+    desc: 'My desk right after a sketchbook painting: the rooster lollipop still drying, a metal paint box with half-empty pans, a yellow double water cup, a laptop and a paper towel that soaked up every colour of the evening. Nothing staged. ' + STAIL,
     alt: 'Top-down photo of an artist desk with an open watercolour sketchbook, metal paint box, yellow water cup, paper towel with paint stains and a laptop.' },
 
   { th: 'sage', type: 'list', art: 's/w26-rooster-page.jpg', crop: [0, .12, 1, .36], ah: 360, two: 1, kick: 'Winter sketchbook prompts', h: '20 winter sweets <em>to paint</em>',
