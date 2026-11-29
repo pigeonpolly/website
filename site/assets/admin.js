@@ -36,7 +36,6 @@
     { id: 'posts', ic: '🖼', name: 'Пины', group: 'pub', about: 'Генератор пинов для Pinterest: тип → дизайн (10 вариантов) → ваше фото или из базы сайта → ✨ тексты. Скачать JPG и скопировать поля для Pinterest.' },
     { id: 'cheats', ic: '🧩', name: 'Конструктор шпаргалок', group: 'pub', about: 'Собрать шпаргалку из блоков: картинки, шаги, текст, советы. Переставлять, делать широкими или в полстроки, перевести на EN/RU/LV и выложить в «Шпаргалки» на «Уроках» — для всех или для своих.' },
     { id: 'guides', ic: '🎬', name: 'Видео и книги', group: 'pub', about: 'Новые видеоуроки с YouTube (бесплатные или VIP — только тем, кто вошёл) и книги со ссылкой и обложкой. Добавили — сразу на сайте: «Уроки», «Книги», главная, кабинет ученика.' },
-    { id: 'polls', ic: '🗳', name: 'Опросы', group: 'pub', about: 'Опрос на главной: какую тему следующего видео хотят посетители. Создать, открыть, завершить, статистика; блок на главной можно скрыть.' },
     { id: 'ideas', ic: '💡', name: 'Темы для блога', group: 'pub', about: 'Кнопка: что сейчас ищут в Google и обсуждают на Reddit по вашим темам — и 10 тем статей с ключевыми словами.' },
     { id: 'notes', ic: '📌', name: 'Объявления', group: 'pub', about: 'Объявления в «Новостях стаи» (/flock/news/): закреплены сверху до выбранной даты, потом — обычной строкой «от Полли».' },
     { id: 'birds', ic: '🐦', name: 'Птицы', group: 'birds', about: 'Все птички стаи: пуговки, подарки, зарплата. Нажмите на ник — откроется профиль.' },
@@ -78,7 +77,6 @@
     guides: () => window.PPGuidesAdmin ? window.PPGuidesAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился guides-admin.js</p>'), // 🎬 Видео и книги (guides-admin.js)
     runes: () => window.PPRunesAdmin ? window.PPRunesAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился runes-admin.js</p>'), // 🔮 Руны (runes-admin.js)
     tarot: () => window.PPTarotAdmin ? window.PPTarotAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился tarot-admin.js</p>'), // 🃏 Таро (tarot-admin.js)
-    polls: () => window.PPPollsAdmin ? window.PPPollsAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился polls-admin.js</p>'), // 🗳 Опросы (polls-admin.js)
     ideas: () => window.PPIdeasAdmin ? window.PPIdeasAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился ideas-admin.js</p>'), // 💡 Темы для блога (ideas-admin.js)
     broadcast: () => window.PPBroadcast ? window.PPBroadcast.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился broadcast-admin.js</p>'), // 📢 Рассылка (broadcast-admin.js)
     mail: () => window.PPMailAdmin ? window.PPMailAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился mail-admin.js</p>'), // ✉️ Письма (mail-admin.js)

@@ -75,6 +75,8 @@ html[data-season=summer] .pano img{-webkit-mask-image:linear-gradient(to bottom,
 .cl .t b{position:absolute;left:12px;bottom:10px;font:400 16px Fraunces,Lora,serif}
 .cl .t .pl{position:absolute;right:20px;bottom:54px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;font-size:15px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .cl .t img{aspect-ratio:16/9;height:auto}
+/* главная: блок «Принты» (бывш. «Бесплатные уроки», Алина 29.11.2026) — картины целиком, не 16:9; билетик — ссылка в магазин */
+.fl-shop .cl .t img{aspect-ratio:4/3;object-fit:cover}.fl-shop .cl .b img{aspect-ratio:3/4}.fl-shop .cl{height:640px}.fl-shop .cl .b{width:280px;top:190px}.fl-shop .ticket{color:#fff;text-decoration:none;top:470px;left:30px}
 .cl .a{width:400px;left:0;top:10px;transform:rotate(-3deg)}
 .cl .b{width:380px;right:0;top:262px;transform:rotate(3deg)}
 .tp{position:absolute;width:100px;height:26px;background:color-mix(in srgb,var(--acc) 16%,transparent);z-index:3}
@@ -213,6 +215,7 @@ html[data-season=summer] .pano img{-webkit-mask-image:linear-gradient(to bottom,
  .pano,html[data-season=summer] .pano{height:300px}.cap2{right:18px;font-size:19px}
  .fl{padding:70px 0}.fl .w{gap:30px}.fl h2{font-size:48px}
  .cl{height:500px}.cl .a{width:80%;top:10px}.cl .b{width:78%;right:0;top:250px}.cl .t b{font-size:14px;right:10px;line-height:1.15}.cl .t .pl{width:38px;height:38px;bottom:48px}.ticket{left:0;right:auto;top:212px;bottom:auto;padding:7px 10px;z-index:6}.ticket b{font-size:17px}
+ .fl-shop .cl{height:640px}.fl-shop .cl .a{width:82%}.fl-shop .cl .b{width:56%;top:285px}.fl-shop .ticket{top:400px;left:0}
  .desk{padding:80px 0}.desk .w{gap:28px}.desk h2{font-size:40px}.books{height:300px}.books a{width:130px}.books .b1{left:105px}.books .b2{left:210px}.lbl{font-size:9px;padding:5px 8px}.books .hand{left:0;bottom:-10px;font-size:22px}
  .jr{padding:70px 0}.hd3{flex-direction:column;align-items:start;gap:14px}.hd3 h2{font-size:40px}.doodle{display:none}.jg{gap:30px}.feat .im{height:250px}.feat .card{width:auto;margin:-60px 12px 0}.feat h3{font-size:24px}.post{grid-template-columns:1fr 90px}.post img{width:90px;height:72px}.post h3{font-size:20px}
  .dark{padding:70px 0}.club .ph{height:420px}.club .ph h2{font-size:40px}.tk{top:-16px;margin:0 10px;padding:28px 22px}.tk p{margin-right:70px}.tk .row{font-size:18px}.stamp{width:74px;height:74px;font-size:8px;right:14px;top:14px}
@@ -664,40 +667,6 @@ a.vc:hover{transform:translateY(-4px)}a.vc:nth-child(1){transform:rotate(-1deg)}
 /* подвал: «Наши друзья» — Libertas.study (партнёр, игра /train/) */
 .ft2 .cols a.ft-friend{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:var(--mut)}.ft2 .ft-friend img{width:86px;height:auto;display:block}.ft2 .cols a.ft-friend:hover{color:var(--acc)}
 
-/* опрос на главной (site/assets/poll.js): бюллетень на бумаге, итоги — акварельные полоски */
-.poll{padding:100px 0 110px;background:var(--gr);color:#EFE9E0}
-.poll .pl-l .k,.poll .pl-l em,.poll .pl-l .hand{color:var(--acc2)}.poll .pl-l p{color:#BDB4AA !important}
-.poll .ballot{color:var(--ink);box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
-.poll .w{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
-.poll h2{font-size:60px;line-height:.95}.poll .hand{display:inline-block;transform:rotate(-3deg);margin-bottom:10px}
-.poll .pl-l p{color:var(--mut);font-size:17px;margin:20px 0 0;max-width:24em}
-.ballot{position:relative;background:var(--sheet);border:1px solid var(--line);padding:34px 36px 26px;transform:rotate(.8deg);box-shadow:0 1px 0 var(--line),0 24px 50px -28px rgba(40,30,20,.35);
- background-image:repeating-linear-gradient(to bottom,transparent 0 33px,color-mix(in srgb,var(--line) 55%,transparent) 33px 34px)}
-.ballot .tp{position:absolute;left:50%;top:-12px;width:110px;height:26px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--acc2) 45%,#fff 30%);opacity:.75}
-.ballot .bh{display:flex;justify-content:space-between;align-items:flex-start;font:700 10px Karla,'Nunito Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);border-bottom:1.5px dashed var(--line);padding-bottom:12px}
-.ballot h3{font-size:28px;margin:18px 0 14px;line-height:1.15}
-.stamp2{display:inline-block;margin:-12px -10px 0 10px;border:2px solid var(--acc);color:var(--acc);border-radius:50%;width:74px;height:74px;display:flex;align-items:center;justify-content:center;flex-direction:column;
- font:700 11px/1.2 Karla,'Nunito Sans',sans-serif;letter-spacing:.14em;text-align:center;transform:rotate(-14deg);opacity:.85;flex:none}
-.pls{list-style:none;display:grid;gap:6px}
-.po{display:flex;align-items:center;gap:14px;padding:10px 4px;cursor:pointer;font-size:17px;border-radius:6px}
-.po:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}
-.po input{position:absolute;opacity:0;pointer-events:none}
-.po .bx{flex:none;width:22px;height:22px;border:1.5px solid var(--ink);border-radius:4px;position:relative;transform:rotate(-2deg)}
-.po input:checked+.bx::after{content:'✓';position:absolute;left:2px;top:-12px;font:700 30px Caveat,cursive;color:var(--acc)}
-.po input:focus-visible+.bx{outline:2px solid var(--acc);outline-offset:3px}
-.pi{display:block;width:100%;margin:2px 0 6px 36px;max-width:calc(100% - 36px);font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-.ballot .pv{margin-top:18px}.ballot .hp{position:absolute;left:-9999px;width:1px;height:1px}
-.ballot .psh{margin-top:16px;padding:11px 20px;font-size:13px}
-.pf{font-size:13px;color:var(--mut);margin-top:14px}.pm{font:700 22px Caveat,cursive;color:var(--acc);min-height:1.2em;margin-top:4px}
-.pr{position:relative;display:flex;align-items:center;gap:12px;padding:11px 14px;font-size:16px;border-radius:8px;overflow:hidden}
-.pr .pb{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:3px 14px 6px 10px;background:color-mix(in srgb,var(--acc2) 38%,transparent);transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.pr::before{content:'';position:absolute;left:0;right:0;top:4px;bottom:4px;border-radius:3px 14px 6px 10px;background:color-mix(in srgb,var(--line) 35%,transparent)}
-.pr .pb.on{width:var(--w)}
-.pr.me .pb,.pr.win .pb{background:color-mix(in srgb,var(--acc) 30%,transparent)}
-.pr .pt,.pr b{position:relative}.pr .pt{flex:1}.pr small{font:700 18px Caveat,cursive;color:var(--acc);margin-left:6px;white-space:nowrap}
-.pr b{font:400 22px Fraunces,Lora,serif}
-@media (prefers-reduced-motion:reduce){.pr .pb{transition:none}}
-@media (max-width:900px){.poll{padding:64px 0 70px}.poll .w{grid-template-columns:1fr;gap:34px}.poll h2{font-size:44px}.ballot{padding:30px 20px 20px;transform:none}.ballot h3{font-size:23px}.po{font-size:16px}.stamp2{width:60px;height:60px;font-size:9px}}
 /* /learn/: пусто в «Курсы» / «Как нарисовать»; карточка курса */
 .flt-empty{margin:0;padding:28px;border:1.5px dashed var(--line,#ccc);border-radius:14px;color:var(--mut);font-size:16px;max-width:640px}
 .vc.crs .cd{display:block;font-size:15px;line-height:1.45;margin:8px 0 0}

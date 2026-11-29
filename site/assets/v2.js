@@ -294,14 +294,6 @@
       if (op && k) k.textContent = ['You are signed in', 'Вход выполнен', 'Laipni lūdzam'][L];
       if (op && pp) pp.innerHTML = [`All insider lessons are open for you, right here. Want to support my work? <a href="${pre}/books/">Get one of my books</a>.`, `Все уроки для своих открыты, смотрите прямо здесь. Хотите поддержать меня? <a href="${pre}/books/">Купите одну из моих книг</a>.`, `Visas nodarbības saviem ir atvērtas, skaties tepat. Gribi atbalstīt manu darbu? <a href="${pre}/books/">Iegādājies kādu no manām grāmatām</a>.`][L];
     }
-    // главная: две плитки бесплатных уроков — самые новые
-    const tiles = [...document.querySelectorAll('#lessons .t.yt')];
-    free.filter(x => !x.soon).slice(0, tiles.length).forEach((x, i) => {
-      const a = tiles[i]; a.href = vurl(x); delete a.dataset.yt; a.removeAttribute('target'); a.dataset.ytn = x.yt;
-      const im = a.querySelector('img'); if (im) { im.src = x.cover; im.alt = tOf(x); }
-      const b = a.querySelector('b'); if (b) b.textContent = tOf(x) || G.vidT[L];
-      if (tOf(x)) a.dataset.own = 1; else ytName(a);
-    });
     // страница одного видео /learn/v/<id>/ (src/pages/watch.html): плеер, название, описание, «просмотрено», ещё видео
     const wm = document.querySelector('.wv-main');
     if (wm) {

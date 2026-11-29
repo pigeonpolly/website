@@ -39,7 +39,6 @@ import { gardenApi, gardenDrop, gardenNews, GARDEN_TABLES, GARDEN_ALTER, GARDEN_
 import { pauseGate, pauseApi } from './pause.js'; // ⏸ пауза сайта: «Ведутся работы» для всех, кроме админа (docs/admin.md)
 import { runesApi } from './runes.js'; // 🔮 Руны в кабинете — только админ (docs/admin.md «Руны»)
 import { tarotApi } from './tarot.js'; // 🃏 Таро в кабинете — только админ (docs/admin.md «Таро»)
-import { pollsApi, pollPage, POLL_TABLES, POLL_ALTER } from './polls.js'; // 🗳 Опросы: главная и кабинет (docs/admin.md «Опросы»)
 import { weekApi, outClick, WEEK_TABLES } from './week.js';
 import { tableApi, readHit, ANALYTICS_TABLES, ANALYTICS_ALTER } from './analytics.js'; // кабинет → «📊 Аналитика» одной таблицей + чтение статей (docs/admin.md) // кабинет → «🗓 Неделя» и переходы на Amazon (docs/admin.md)
 import { ideasApi } from './ideas.js';
@@ -62,8 +61,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname;
-    const pollGo = p.match(/^\/(ru\/|lv\/)?poll\/?$/); // короткая ссылка на опрос главной (worker/polls.js)
-    if (pollGo) return pollPage(env, url, pollGo[1] ? pollGo[1].slice(0, 2) : 'en'); // страница-превью с картинкой опроса → /#poll
+    if (/^\/(ru\/|lv\/)?poll\/?$/.test(p)) return Response.redirect(url.origin + '/', 301); // опрос убран 29.11.2026 (docs/retired.md) — старые ссылки /poll/ ведут на главную
     if (p.startsWith('/members/')) return membersFile(req, env, url); // файлы «для своих» (раскраски vip): только вошедшим
     if (!p.startsWith('/api/')) { // страницы: при сбое — своя страница «500 · что-то сломалось» вместо голой ошибки Cloudflare
       try {
@@ -708,7 +706,6 @@ async function ensureSchemaRun(env) {
     ...GARDEN_TABLES.map(sql => prep(sql)), // огород: garden (worker/garden.js)
     ...BREW_TABLES.map(sql => prep(sql)), // кабинет зельевара: brew_state, brew_book, brew_shelf, brew_market (worker/brew.js)
     ...ABOUT_CHAT_TABLES.map(sql => prep(sql)), // чат на /about-me/: about_chat (worker/about-chat.js)
-    ...POLL_TABLES.map(sql => prep(sql)), // опросы: polls, poll_votes, poll_ideas (worker/polls.js)
     ...WEEK_TABLES.map(sql => prep(sql)), // переходы на Amazon: out_clicks (worker/week.js)
     ...ANALYTICS_TABLES.map(sql => prep(sql)), // чтение статей: reads (worker/analytics.js)
     ...KITCHEN_TABLES.map(sql => prep(sql)), // кухня: kitchen (worker/kitchen.js)
@@ -738,7 +735,7 @@ async function ensureSchemaRun(env) {
     "ALTER TABLE users ADD COLUMN mcount TEXT DEFAULT ''", 'ALTER TABLE posts ADD COLUMN bytes INTEGER', 'ALTER TABLE users ADD COLUMN last_seen INTEGER',
     // перенос картинок в R2: store = 'r2' — картинка уже в R2; kv = 1 — копия ещё лежит в KV
     'ALTER TABLE posts ADD COLUMN store TEXT', 'ALTER TABLE posts ADD COLUMN ai INTEGER DEFAULT 0', 'ALTER TABLE shop ADD COLUMN added_at INTEGER', 'ALTER TABLE button_log ADD COLUMN seen INTEGER DEFAULT 1', 'ALTER TABLE users ADD COLUMN game_best INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN game_best_at INTEGER', 'ALTER TABLE users ADD COLUMN maze_level INTEGER DEFAULT 1', "ALTER TABLE users ADD COLUMN inv TEXT DEFAULT ''", 'ALTER TABLE users ADD COLUMN pot_fails INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN pot_days INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN pot_last TEXT', 'ALTER TABLE users ADD COLUMN cats_alive INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN eyes INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN eye_next INTEGER DEFAULT 0', 'ALTER TABLE maze_runs ADD COLUMN eye INTEGER DEFAULT 0', 'ALTER TABLE maze_runs ADD COLUMN safe INTEGER DEFAULT 0', 'ALTER TABLE maze_runs ADD COLUMN hint INTEGER DEFAULT 0', 'ALTER TABLE cards ADD COLUMN game TEXT', 'ALTER TABLE draw_requests ADD COLUMN text_en TEXT', 'ALTER TABLE draw_requests ADD COLUMN ip TEXT', 'ALTER TABLE sessions ADD COLUMN pin_ok INTEGER DEFAULT 0', 'ALTER TABLE draw_requests ADD COLUMN text_ru TEXT', 'ALTER TABLE draw_requests ADD COLUMN text_lv TEXT', 'ALTER TABLE users ADD COLUMN room_at INTEGER', 'ALTER TABLE users ADD COLUMN req_n INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN req_mid INTEGER DEFAULT 0', 'ALTER TABLE posts ADD COLUMN kv INTEGER DEFAULT 1',
-    'ALTER TABLE users ADD COLUMN buttons INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN referrer INTEGER', ...ANALYTICS_ALTER, ...TITOS_ALTER, ...NOTE_ALTER, ...POLL_ALTER,
+    'ALTER TABLE users ADD COLUMN buttons INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN referrer INTEGER', ...ANALYTICS_ALTER, ...TITOS_ALTER, ...NOTE_ALTER,
     "ALTER TABLE users ADD COLUMN box0 TEXT DEFAULT ''", 'ALTER TABLE users ADD COLUMN box_mail INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN office_task INTEGER DEFAULT 0', "ALTER TABLE users ADD COLUMN atags TEXT DEFAULT ''", ...AUTH_ALTER, ...FLOCK_ALTER, ...FLOCK_NEWS_ALTER, ...CARD_ALTER, ...PAN_ALTER, ...TRAIN_ALTER, ...SHIFT_ALTER, ...SCHOOL_ALTER, ...ABOUT_CHAT_ALTER, ...CHALLENGE_ALTER, ...GARDEN_ALTER, ...WL_ALTER, ...MAIL_ALTER, ...GUIDES_ALTER, ...KIT_ALTER];
   const ver = strHash(ensureSchemaRun.toString() + '\n' + sig.join('\n') + '\n' + alters.join('\n'));
   try { if (((await env.DB.prepare("SELECT value FROM meta WHERE key = 'schema_ver'").first()) || {}).value === ver) { schemaReady = true; return; } } catch (e) { /* новой базы ещё нет — создать */ }
@@ -1822,9 +1819,6 @@ async function route(req, env, url) {
   if (p === '/api/garden' || p.startsWith('/api/garden/')) { const r = await gardenApi(req, env, url, { ...cardHelpers(env), unit: () => gameUnit(env), btnOf, avatarOf, randomHex, now, award: (uid, kind, ref, n) => award(env, uid, kind, ref, n) }); if (r) return r; }
   if (p === '/api/admin/runes') { const r = await runesApi(req, env, url, { json, fail, currentUser, isAdmin }); if (r) return r; }
   if (p === '/api/admin/tarot') { const r = await tarotApi(req, env, url, { json, fail, currentUser, isAdmin }); if (r) return r; }
-  if (p === '/api/poll' || p === '/api/poll/vote' || p === '/api/admin/polls') { const r = await pollsApi(req, env, url, { json, fail, currentUser, needUser, isAdmin, now, randomHex, db: env.DB, getMeta: k => getMeta(env, k), setMeta: (k, v) => setMeta(env, k, v),
-    ipKey: async r => { let salt = await getMeta(env, 'blog_salt'); if (!salt) { salt = randomHex(16); await setMeta(env, 'blog_salt', salt); } return (await sha256(salt + (r.headers.get('cf-connecting-ip') || '0'))).slice(0, 24); },
-    translate: (texts, from, langs) => translateTo(env, texts, from, langs, 'The strings are a poll question and its answer options on an artist\'s website: which topic should the next video lesson or "paint along with me" video be about. Keep them short, warm and natural.') }); if (r) return r; }
   if (p === '/api/admin/guides' || p === '/api/v2/guides' || p === '/api/v2/seen' || p.startsWith('/api/v2/howto/')) { const r = await guidesApi(req, env, url, guidesHelpers(env)); if (r) return r; }
   if (p === '/api/admin/ideas' || p === '/api/admin/ideas/write') { const r = await ideasApi(req, env, url, authHelpers(env)); if (r) return r; }
   if (p.startsWith('/api/note/') || p.startsWith('/api/admin/notes')) { const r = await notesApi(req, env, url, helpers(env)); if (r) { if (p === '/api/admin/notes/send') await mailCron(env, authHelpers(env)).catch(() => {}); return r; } }
