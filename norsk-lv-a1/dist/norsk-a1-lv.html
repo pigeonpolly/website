@@ -261,6 +261,33 @@ b.sp { font-weight: 700; color: var(--accent); text-decoration: underline dotted
 .cardkey .ob-c { padding-bottom: 10px; } .cardkey p { font: 13px/1.35 var(--f-ui); margin: 4px 0 0; color: var(--muted); }
 @media (max-width: 600px) { .vz-side { width: 64%; } .vz-front { width: 76px; } .vz-tones { grid-template-columns: 1fr; } .cardkey { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .vz-air, .vz-head, .vz-curve { animation: none; } .vz-curve { stroke-dashoffset: 0; } }
+/* būvēšana, dialogs, diena */
+.vz-build { display: flex; flex-direction: column; gap: 10px; }
+.vz-bw { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 600 20px var(--f-body); }
+.vz-stem, .vz-suf, .vz-res { border-radius: 8px; padding: 2px 10px; border: 1px solid var(--rule); background: var(--paper-2); }
+.vz-stem s { opacity: .4; text-decoration-thickness: 2px; color: var(--bad); }
+.vz-suf { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); animation: vz-in .9s calc(var(--d, 0s) + .3s) ease-out both; }
+.vz-res { background: var(--warm-soft); border-color: var(--warm); color: var(--warm); } .vz-res b { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.vz-plus, .vz-eq { color: var(--muted); font-family: var(--f-ui); font-weight: 400; }
+.vz-blv { flex-basis: 100%; font: 13.5px var(--f-ui); color: var(--muted); margin-top: -4px; }
+@keyframes vz-in { from { transform: translateX(14px); opacity: 0; } }
+.vz-chat { display: flex; flex-direction: column; gap: 8px; }
+.vz-msg { display: flex; align-items: flex-end; gap: 8px; animation: vz-pop .5s var(--d, 0s) both; }
+.vz-msg.r { flex-direction: row-reverse; }
+.vz-who { font: 600 12px var(--f-ui); color: var(--muted); min-width: 40px; text-align: center; }
+.vz-bub { display: flex; flex-direction: column; max-width: 78%; background: var(--paper-2); border-radius: 14px 14px 14px 4px; padding: 6px 12px; }
+.vz-msg.r .vz-bub { background: var(--accent-soft); border-radius: 14px 14px 4px 14px; }
+.vz-mno { font: 600 17px var(--f-body); color: var(--warm); } .vz-mlv { font: 13px var(--f-ui); color: var(--muted); }
+@keyframes vz-pop { from { opacity: 0; transform: translateY(6px); } }
+.vz-day { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 12px; overflow: hidden; background: linear-gradient(90deg, #ffe3b8, #fff6c9 30%, #f9c79a 62%, #2d2a5a 88%); }
+.vz-day div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 4px; gap: 2px; color: #1f1832; }
+.vz-day div:last-child { color: #fff; }
+.vz-de { font-family: var(--emoji); font-size: 28px; } .vz-day b { font: 600 15px var(--f-body); } .vz-day span:last-child { font-size: 12px; }
+@media (max-width: 600px) { .vz-day { grid-template-columns: 1fr 1fr; background: linear-gradient(180deg, #ffe3b8, #fff6c9 30%, #f9c79a 62%, #2d2a5a 92%); } .vz-day div:nth-child(3) { color: #1f1832; } }
+@media (prefers-reduced-motion: reduce) { .vz-suf, .vz-msg { animation: none; } }
+.pron { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0 16px; }
+.pron div { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 8px 10px; font-family: var(--f-ui); display: flex; flex-direction: column; }
+.pron .e { font-family: var(--emoji); font-size: 26px; } .pron b { color: var(--warm); font: 600 19px var(--f-body); } .pron span { font-size: 13.5px; color: var(--muted); }
 
 </style>
 </head>
@@ -1105,6 +1132,767 @@ L({
   }
 });
 
+L({
+  fake: [],
+  n: 7, block: 'Pirmie soļi', t: 'Sveiki! Kā tevi sauc?', no: 'Hei! Hva heter du?',
+  pelle: 'Izrunu tu jau proti — tagad runāsim! Šodien: kā sasveicināties, iepazīties, pateikt paldies un atvadīties. Ar šīm frāzēm vari iztikt pirmajā dienā Norvēģijā. Nu, vismaz pirmās piecas minūtes.',
+  goals: ['sasveicināties dažādos dienas laikos un atvadīties', 'pajautāt vārdu un pastāstīt savu: *Hva heter du? — Jeg heter …*', 'pajautāt, kā klājas, un atbildēt', 'pateikt paldies, atvainoties un zināt, kā norvēģi iztiek bez «lūdzu»'],
+  th: [
+    { h: 'Sveicieni un atvadas', html: `
+<div class="viz" data-viz="day"></div>
+<div class="tbl"><table><thead><tr><th>norvēģiski</th><th>izruna</th><th>nozīme</th></tr></thead><tbody>
+<tr><td><i class="no">Hei!</i> / <i class="no">Hallo!</i></td><td>[hæi] / [haˈlō]</td><td>Sveiki! Čau! (<i class="no">Hallo</i> — arī pa telefonu)</td></tr>
+<tr><td><i class="no">Ha det!</i> / <i class="no">Ha det bra!</i></td><td>[hā de brā]</td><td>Atā! Visu labu!</td></tr>
+<tr><td><i class="no">Vi ses!</i></td><td>[vī sēs]</td><td>Uz redzēšanos! Tiekamies!</td></tr>
+<tr><td><i class="no">Snakkes!</i></td><td>[snakkəs]</td><td>Sazināsimies! (sarunvalodā)</td></tr>
+</tbody></table></div>` },
+    { h: 'Iepazīšanās', html: `
+<div class="viz" data-viz="chat" data-a="Pelle" data-b="Ola" data-c="A|Hei! Jeg heter Pelle. Hva heter du?|Sveiki! Mani sauc Pelle. Kā tevi sauc?;B|Hei, Pelle! Jeg heter Ola.|Sveiks, Pelle! Mani sauc Ola.;A|Hyggelig å hilse på deg!|Prieks iepazīties!;B|I like måte!|Man tāpat!;A|Hvordan har du det?|Kā tev klājas?;B|Bare bra, takk! Og du?|Labi, paldies! Un tev?;A|Takk, bra.|Paldies, labi."></div>
+<div class="scheme"><h4>🧩 Formulas</h4><p><b>Jeg heter</b> + vārds. — Mani sauc …<br><b>Hva heter du?</b> — Kā tevi sauc? (burtiski: «Ko tu saucies?»)<br><b>Hvordan har du det?</b> — Kā tev klājas? → <b>Bare bra, takk!</b></p></div>
+<div class="box warn"><h4>⚠️ Biežākā kļūda</h4><p>Latviski jautājam «<b>Kā</b> tevi sauc?», tāpēc gribas teikt <i class="no">Hvordan heter du?</i> Tā nesaka! Norvēģi jautā ar <i class="no">hva</i> — «ko»: <i class="no">Hva heter du?</i></p></div>` },
+    { h: 'Paldies, atvainojiet un… kur ir «lūdzu»?', html: `
+<div class="tbl"><table><tbody>
+<tr><td><i class="no">Takk!</i> · <i class="no">Tusen takk!</i> · <i class="no">Takk skal du ha!</i></td><td>Paldies! · Liels paldies! (burtiski: «tūkstoš paldies») · Paldies tev!</td></tr>
+<tr><td><i class="no">Bare hyggelig!</i> · <i class="no">Ingen årsak!</i></td><td>Nav par ko! (atbilde uz paldies)</td></tr>
+<tr><td><i class="no">Unnskyld!</i></td><td>Atvainojiet! Piedodiet!</td></tr>
+<tr><td><i class="no">Vær så god!</i></td><td>Lūdzu! — kad kaut ko pasniedz vai aicina pie galda</td></tr>
+<tr><td><i class="no">Takk for maten!</i></td><td>Paldies par ēdienu! — pēc ēšanas saka vienmēr</td></tr>
+</tbody></table></div>
+<div class="box lv"><h4>🇱🇻 Pārsteigums latvietim</h4><p>Norvēģu valodā nav viena vārda, kas atbilstu latviešu «lūdzu» lūgumā. Lūgumu padara pieklājīgu jautājums un paldies beigās: <i class="no">Kan jeg få en kaffe, takk?</i> — «Vai es varu dabūt kafiju, paldies?» Tas skan pilnīgi pieklājīgi.</p></div>
+<div class="box"><h4>💡 Du vai De?</h4><p>Norvēģi gandrīz vienmēr saka <i class="no">du</i> — arī svešiniekam, ārstam un priekšniekam. Pieklājīgais <i class="no">De</i> («Jūs») tagad ir ļoti rets. Tāpēc droši saki <i class="no">du</i>.</p></div>` }
+  ],
+  words: [
+    ['god morgen', 'labrīt', 'gū mō(r)n', '🌅'],
+    ['god dag', 'labdien', 'gū dāg', '☀️'],
+    ['god kveld', 'labvakar', 'gū kvel', '🌇'],
+    ['god natt', 'ar labu nakti', 'gū nat', '🌙'],
+    ['ha det', 'atā', 'hā de', '👋'],
+    ['vi ses', 'uz redzēšanos', 'vī sēs', '🔜'],
+    ['tusen takk', 'liels paldies', 'tʉ:sən tak', '💐'],
+    ['bare hyggelig', 'nav par ko', 'bā:rə hyggəli', '😊'],
+    ['unnskyld', 'atvainojiet', 'ˈʉnšyl', '🙇'],
+    ['vær så god', 'lūdzu (pasniedzot)', 'ˈvæ:šo gū', '🤲'],
+    ['hva heter du?', 'kā tevi sauc?', 'vā hē:tər dʉ:', '❓'],
+    ['jeg heter …', 'mani sauc …', 'jæi hē:tər', '📛'],
+    ['hyggelig å hilse på deg', 'prieks iepazīties', 'hyggəli o hilsə pō dæi', '🤝'],
+    ['hvordan har du det?', 'kā tev klājas?', 'vu(r)dan hār dʉ: de', '🙂'],
+    ['bare bra', 'labi (burtiski: tikai labi)', 'bā:rə brā', '👍']
+  ],
+  read: [
+    ['God morgen, Pelle!', 'gū mō(r)n, pellə', 'Labrīt, Pelle!', '🌅'],
+    ['Hva heter du?', 'vā hē:tər dʉ:', 'Kā tevi sauc?', '❓'],
+    ['Jeg heter Mari.', 'jæi hē:tər mā:ri', 'Mani sauc Mari.', '📛'],
+    ['Bare bra, takk!', 'bā:rə brā, tak', 'Labi, paldies!', '👍'],
+    ['Vær så god!', 'ˈvæ:šo gū', 'Lūdzu! (pasniedzot)', '🍰'],
+    ['Ha det bra!', 'hā de brā', 'Visu labu!', '👋']
+  ],
+  ex: [
+    { type: 'choice', t: 'Ko teikt?', h: 'Izvēlies frāzi, kas der situācijai.', items: [
+      { q: 'Ir 8 no rīta, tu satiec kaimiņu.', o: ['*God morgen!*', '*God natt!*', '*Ha det!*'], a: 0 },
+      { q: 'Ir vakars, tu ienāc kafejnīcā.', o: ['*God morgen!*', '*God kveld!*', '*Vi ses!*'], a: 1 },
+      { q: 'Tu ej gulēt un novēli labu nakti.', o: ['*God dag!*', '*God natt!*', '*Hei!*'], a: 1 },
+      { q: 'Tu aizej no draugiem.', o: ['*Hei!*', '*Ha det!*', '*Unnskyld!*'], a: 1 },
+      { q: 'Kāds tev pateica paldies.', o: ['*Bare hyggelig!*', '*Takk for maten!*', '*Hva heter du?*'], a: 0, why: '*Bare hyggelig!* vai *Ingen årsak!* — «Nav par ko».' },
+      { q: 'Tu uzkāp kādam uz kājas.', o: ['*Vær så god!*', '*Unnskyld!*', '*Tusen takk!*'], a: 1 },
+      { q: 'Tu pasniedz draugam kafijas krūzi.', o: ['*Vær så god!*', '*Takk for maten!*', '*Hallo!*'], a: 0 },
+      { q: 'Vakariņas pie norvēģiem ir beigušās.', o: ['*God natt!*', '*Takk for maten!*', '*Vi ses!*'], a: 1, why: 'Pēc ēšanas norvēģi vienmēr saka *Takk for maten!*' }
+    ] },
+    { type: 'match', t: 'Frāze un nozīme', pairs: [
+      ['Hva heter du?', 'Kā tevi sauc?'], ['Hvordan har du det?', 'Kā tev klājas?'], ['Hyggelig å hilse på deg!', 'Prieks iepazīties!'], ['I like måte!', 'Man tāpat!'], ['Tusen takk!', 'Liels paldies!'], ['Vi ses!', 'Uz redzēšanos!'], ['Unnskyld!', 'Atvainojiet!']
+    ] },
+    { type: 'gap', t: 'Pabeidz frāzi', h: 'Ieraksti trūkstošo vārdu.', items: [
+      { q: 'Hva ___ du?', a: 'heter', lv: 'Kā tevi sauc?' },
+      { q: 'Jeg ___ Pelle.', a: 'heter', lv: 'Mani sauc Pelle.' },
+      { q: 'Hvordan har du ___?', a: 'det', lv: 'Kā tev klājas?' },
+      { q: 'Bare ___, takk!', a: 'bra', lv: 'Labi, paldies!' },
+      { q: '___ takk!', a: 'Tusen', lv: 'Liels paldies!' },
+      { q: 'Ha ___ bra!', a: 'det', lv: 'Visu labu!' },
+      { q: 'Takk for ___!', a: 'maten', lv: 'Paldies par ēdienu!' }
+    ] },
+    { type: 'order', t: 'Saliec frāzi', h: 'Spied uz vārdiem pareizā secībā. Ja kļūdījies — spied uz vārda augšējā rindā, un tas atgriezīsies.', items: [
+      { w: 'Hva heter du?', lv: 'Kā tevi sauc?' },
+      { w: 'Jeg heter Mari.', lv: 'Mani sauc Mari.' },
+      { w: 'Hvordan har du det?', lv: 'Kā tev klājas?' },
+      { w: 'Hyggelig å hilse på deg!', lv: 'Prieks iepazīties!' },
+      { w: 'Takk skal du ha!', lv: 'Paldies tev!' }
+    ] },
+    { type: 'choice', t: 'Atrodi kļūdu', h: 'Kurš teikums ir pareizs?', items: [
+      { q: 'Kā tevi sauc?', o: ['*Hvordan heter du?*', '*Hva heter du?*'], a: 1, why: 'Norvēģi jautā ar *hva* — «ko».' },
+      { q: 'Mani sauc Ola.', o: ['*Jeg heter Ola.*', '*Meg heter Ola.*'], a: 0 },
+      { q: 'Labi, paldies!', o: ['*Bare bra, takk!*', '*Bare god, takk!*'], a: 0, why: 'Par pašsajūtu saka *bra*.' },
+      { q: 'Paldies par ēdienu!', o: ['*Takk for maten!*', '*Takk på maten!*'], a: 0 }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Norvēģi gandrīz vienmēr saka *du* — arī svešiniekiem.', a: true },
+      { q: 'Norvēģu valodā ir vārds, kas tieši nozīmē «lūdzu» lūgumā.', a: false, why: 'Pieklājību rāda jautājums un *takk*.' },
+      { q: '*Vær så god!* saka, kad kaut ko pasniedz.', a: true },
+      { q: '*God natt!* saka, satiekoties no rīta.', a: false },
+      { q: '*Hei!* der jebkurā dienas laikā.', a: true }
+    ] },
+    { type: 'free', t: 'Raksti pats', h: 'Iepazīsties ar Pelli. Uzraksti 2–3 teikumus. Salīdzini ar paraugu.', items: [
+      { q: 'Sasveicinies, pasaki savu vārdu un pajautā Pelles vārdu.', model: '*Hei! Jeg heter Anna. Hva heter du?*' },
+      { q: 'Pelle jautā: *Hvordan har du det?* Atbildi un pajautā viņam to pašu.', model: '*Bare bra, takk! Og du?*' }
+    ] }
+  ],
+  story: {
+    title: '7. nodaļa. God morgen, Ola!',
+    intro: 'No šīs nodaļas izruna ir paslēpta — mēģini izlasīt pats. Tulkojums joprojām ir zem teikuma.',
+    p: [
+      ['Det er morgen på Røst. Pelle flyr over øya.', 'Røst salā ir rīts. Pelle lido pāri salai.'],
+      ['På en stein sitter en gammel ærfugl.', 'Uz akmens sēž veca gāga.'],
+      ['«God morgen!» sier Pelle. «Jeg heter Pelle. Hva heter du?»', '«Labrīt!» saka Pelle. «Mani sauc Pelle. Kā tevi sauc?»'],
+      ['«Hei, Pelle! Jeg heter Ola,» sier ærfuglen.', '«Sveiks, Pelle! Mani sauc Ola,» saka gāga.'],
+      ['«Hyggelig å hilse på deg, Ola!» — «I like måte!»', '«Prieks iepazīties, Ola!» — «Man tāpat!»'],
+      ['«Hvordan har du det?» spør Pelle. «Bare bra, takk. Og du?»', '«Kā tev klājas?» jautā Pelle. «Labi, paldies. Un tev?»'],
+      ['«Takk, bra! Ha det, Ola!» — «Ha det bra, Pelle! Vi ses!»', '«Paldies, labi! Atā, Ola!» — «Visu labu, Pelle! Tiekamies!»']
+    ],
+    gl: [['ærfugl', 'gāga (pīļu putns)'], ['flyr', 'lido'], ['over', 'pāri'], ['sitter', 'sēž'], ['sier', 'saka'], ['spør', 'jautā']],
+    end: 'Gāgas — lieli jūras pīļu putni. Norvēģijas Vegas salās cilvēki tām gadsimtiem ilgi būvē mazas ligzdu mājiņas.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hva heter ærfuglen? — Kā sauc gāgu?', o: ['*Mari*', '*Ola*', '*Pelle*'], a: 1 },
+      { q: 'Hvor sitter Ola? — Kur sēž Ola?', o: ['*på en stein*', '*på et tak*', '*i en båt*'], a: 0 },
+      { q: 'Hvordan har Ola det? — Kā Olam klājas?', o: ['*bare bra*', '*ikke bra*', '*kaldt*'], a: 0 },
+      { q: 'Når møtes de? — Kad viņi satiekas?', o: ['*om kvelden*', '*om morgenen*', '*om natta*'], a: 1 }
+    ] }
+  }
+});
+
+L({
+  fake: [],
+  n: 8, block: 'Pirmie soļi', t: 'Es esmu: vietniekvārdi un «būt»', no: 'Jeg er — pronomen og «å være»',
+  pelle: 'Lieliska ziņa: latviešu valodā «es esmu, tu esi, viņš ir, mēs esam…» — sešas formas. Norvēģu valodā — viena: *er*. Jā, tiešām. Es gaidīšu, kamēr tu nomierināsies no prieka.',
+  goals: ['lietot personu vietniekvārdus *jeg, du, han, hun, vi, dere, de*', 'teikt *er* — «esmu, esi, ir, esam…»', 'pastāstīt, no kurienes esi un kur dzīvo: *Jeg kommer fra Latvia. Jeg bor i Riga.*', 'nosaukt valodas: *Jeg snakker latvisk og litt norsk.*'],
+  th: [
+    { h: 'Personu vietniekvārdi', html: `
+<div class="pron">
+<div><span class="e">🙋</span><b>jeg</b><span>[jæi] — es</span></div>
+<div><span class="e">🫵</span><b>du</b><span>[dʉ:] — tu</span></div>
+<div><span class="e">👨</span><b>han</b><span>[han] — viņš</span></div>
+<div><span class="e">👩</span><b>hun</b><span>[hʉn] — viņa</span></div>
+<div><span class="e">📦</span><b>den / det</b><span>[den] / [de] — tas, tā (lietas)</span></div>
+<div><span class="e">👫</span><b>vi</b><span>[vī] — mēs</span></div>
+<div><span class="e">👥</span><b>dere</b><span>[dē:rə] — jūs (vairāki)</span></div>
+<div><span class="e">👨‍👩‍👧</span><b>de</b><span>[dī] — viņi, viņas</span></div>
+</div>
+<p><i class="no">han</i> un <i class="no">hun</i> — tikai cilvēkiem (un dzīvniekiem ar vārdu, kā Pelle). Par lietām saka <i class="no">den</i> vai <i class="no">det</i> — kuru, uzzināsi 10. nodarbībā.</p>
+<div class="box warn"><h4>⚠️ Neapjūc</h4><p><i class="no">de</i> [dī] — viņi; <i class="no">dere</i> [dē:rə] — jūs; <i class="no">De</i> ar lielo burtu — pieklājīgais «Jūs», mūsdienās rets.</p></div>` },
+    { h: 'Viena forma visiem: er', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4><p><b>å være</b> (būt) → tagadnē vienmēr <b>er</b> [ær] — visām personām.</p></div>
+<div class="tbl"><table><thead><tr><th>latviski — 6 formas</th><th>norvēģiski — 1 forma</th></tr></thead><tbody>
+<tr><td>es <b>esmu</b></td><td><i class="no">jeg</i> <b>er</b></td></tr>
+<tr><td>tu <b>esi</b></td><td><i class="no">du</i> <b>er</b></td></tr>
+<tr><td>viņš, viņa <b>ir</b></td><td><i class="no">han, hun</i> <b>er</b></td></tr>
+<tr><td>mēs <b>esam</b></td><td><i class="no">vi</i> <b>er</b></td></tr>
+<tr><td>jūs <b>esat</b></td><td><i class="no">dere</i> <b>er</b></td></tr>
+<tr><td>viņi <b>ir</b></td><td><i class="no">de</i> <b>er</b></td></tr>
+</tbody></table></div>
+<p>Tāpēc norvēģu teikumā <b>vietniekvārds ir obligāts</b>. Latviski var teikt tikai «Esmu students», jo forma «esmu» jau rāda, kas. Norvēģiski <i class="no">er</i> neko nerāda, tāpēc: <i class="no">Jeg er student.</i></p>` },
+    { h: 'Profesija un tautība — bez artikula', html: `
+<p>Kad stāsti, kas tu esi pēc profesijas vai tautības, artikulu <i class="no">en</i> neliek:</p>
+<div class="tbl"><table><tbody>
+<tr><td><i class="no">Jeg er student.</i></td><td>Es esmu students / studente.</td></tr>
+<tr><td><i class="no">Hun er lærer.</i></td><td>Viņa ir skolotāja.</td></tr>
+<tr><td><i class="no">Bestefar er sjømann.</i></td><td>Vectēvs ir jūrnieks.</td></tr>
+<tr><td><i class="no">Jeg er latvier.</i></td><td>Es esmu latvietis / latviete.</td></tr>
+</tbody></table></div>
+<p>Ievēro: norvēģu vārdam nav atsevišķas formas vīrietim un sievietei — <i class="no">student, lærer, latvier</i> der abiem.</p>` },
+    { h: 'No kurienes tu esi?', html: `
+<div class="viz" data-viz="chat" data-a="Ola" data-b="Anna" data-c="A|Hvor kommer du fra?|No kurienes tu esi?;B|Jeg kommer fra Latvia.|Es esmu no Latvijas.;A|Hvor bor du?|Kur tu dzīvo?;B|Jeg bor i Riga.|Es dzīvoju Rīgā.;A|Snakker du norsk?|Vai tu runā norvēģiski?;B|Litt! Jeg snakker latvisk og engelsk.|Mazliet! Es runāju latviski un angliski."></div>
+<div class="box lv"><h4>🇱🇻 Lielie un mazie burti</h4><p>Valstis — ar lielo burtu: <i class="no">Norge, Latvia, England</i>. Valodas un īpašības vārdi — ar mazo: <i class="no">norsk, latvisk, engelsk</i>. Tāpat kā latviešu valodā.</p></div>` }
+  ],
+  words: [
+    ['jeg', 'es', 'jæi', '🙋'],
+    ['du', 'tu', 'dʉ:', '🫵'],
+    ['han', 'viņš', 'han', '👨'],
+    ['hun', 'viņa', 'hʉn', '👩'],
+    ['vi', 'mēs', 'vī', '👫'],
+    ['dere', 'jūs', 'dē:rə', '👥'],
+    ['de', 'viņi, viņas', 'dī', '👨‍👩‍👧'],
+    ['å komme fra', 'nākt no, būt no', 'ō kommə frā', '🧳'],
+    ['å bo', 'dzīvot', 'ō bū', '🏡'],
+    ['å snakke', 'runāt', 'ō snakkə', '🗣️'],
+    ['norsk', 'norvēģu; norvēģiski', 'nošk', 't:NO'],
+    ['latvisk', 'latviešu; latviski', 'latvisk', 't:LV'],
+    ['engelsk', 'angļu; angliski', 'eŋəlsk', 't:EN'],
+    ['en lærer', 'skolotājs, skolotāja', 'læ:rər', '🧑‍🏫'],
+    ['litt', 'mazliet', 'litt', '🤏']
+  ],
+  read: [
+    ['Hvor kommer du fra?', 'vūr kommər dʉ: frā', 'No kurienes tu esi?', '🧭'],
+    ['Jeg kommer fra Latvia.', 'jæi kommər frā latvia', 'Es esmu no Latvijas.', '🌲'],
+    ['Vi er venner.', 'vī ær vennər', 'Mēs esam draugi.', '🤝'],
+    ['Hun snakker litt norsk.', 'hʉn snakkər litt nošk', 'Viņa mazliet runā norvēģiski.', '🗣️'],
+    ['De bor i Oslo.', 'dī būr ī ūslu', 'Viņi dzīvo Oslo.', '🏙️']
+  ],
+  ex: [
+    { type: 'choice', t: 'Kurš vietniekvārds?', h: 'Kā par šo teikt norvēģiski?', items: [
+      { q: 'Mari (meitene)', o: ['*han*', '*hun*', '*den*'], a: 1 },
+      { q: 'Ola (vīrietis)', o: ['*han*', '*hun*', '*de*'], a: 0 },
+      { q: 'Pelle un Mari', o: ['*vi*', '*dere*', '*de*'], a: 2 },
+      { q: 'es un Ola', o: ['*vi*', '*de*', '*dere*'], a: 0 },
+      { q: 'tu un Ola (uzrunājot abus)', o: ['*du*', '*dere*', '*de*'], a: 1 },
+      { q: 'es', o: ['*jeg*', '*meg*', '*hun*'], a: 0 },
+      { q: 'tu', o: ['*de*', '*du*', '*dere*'], a: 1 }
+    ] },
+    { type: 'match', t: 'Vietniekvārds un nozīme', pairs: [
+      ['jeg', 'es'], ['du', 'tu'], ['han', 'viņš'], ['hun', 'viņa'], ['vi', 'mēs'], ['dere', 'jūs'], ['de', 'viņi']
+    ] },
+    { type: 'gap', t: 'Ieraksti vietniekvārdu', h: 'Latviskais vārds iekavās palīdzēs.', items: [
+      { q: '___ er Pelle.', a: 'Jeg', lv: '(es) Es esmu Pelle.' },
+      { q: '___ er fra Bodø.', a: 'Hun', lv: '(viņa) Viņa ir no Bodø.' },
+      { q: '___ bor på Røst.', a: 'Vi', lv: '(mēs) Mēs dzīvojam Røst salā.' },
+      { q: 'Hvor kommer ___ fra?', a: 'du', lv: '(tu) No kurienes tu esi?' },
+      { q: '___ snakker norsk.', a: 'De', lv: '(viņi) Viņi runā norvēģiski.' },
+      { q: 'Er ___ studenter?', a: 'dere', lv: '(jūs) Vai jūs esat studenti?' },
+      { q: '___ er sjømann.', a: 'Han', lv: '(viņš) Viņš ir jūrnieks.' }
+    ] },
+    { type: 'order', t: 'Saliec teikumu', items: [
+      { w: 'Jeg kommer fra Latvia.', lv: 'Es esmu no Latvijas.' },
+      { w: 'Hvor bor du?', lv: 'Kur tu dzīvo?' },
+      { w: 'Vi er fra Røst.', lv: 'Mēs esam no Røst salas.' },
+      { w: 'Hun snakker norsk og engelsk.', lv: 'Viņa runā norvēģiski un angliski.' },
+      { w: 'Bestefar er sjømann.', lv: 'Vectēvs ir jūrnieks.' }
+    ] },
+    { type: 'choice', t: 'Atrodi pareizo', h: 'Viens variants ir pareizs, otrs — ar tipisku kļūdu.', items: [
+      { q: 'Es esmu students.', o: ['*Jeg er student.*', '*Jeg er en student.*'], a: 0, why: 'Profesija — bez artikula.' },
+      { q: 'Es esmu no Latvijas.', o: ['*Er fra Latvia.*', '*Jeg er fra Latvia.*'], a: 1, why: 'Vietniekvārds ir obligāts.' },
+      { q: 'Viņa runā norvēģiski.', o: ['*Hun snakker Norsk.*', '*Hun snakker norsk.*'], a: 1, why: 'Valodas — ar mazo burtu.' },
+      { q: 'Mēs esam no Norvēģijas.', o: ['*Vi er fra norge.*', '*Vi er fra Norge.*'], a: 1, why: 'Valstis — ar lielo burtu.' },
+      { q: 'Viņi dzīvo Oslo.', o: ['*Dere bor i Oslo.*', '*De bor i Oslo.*'], a: 1, why: '*de* — viņi, *dere* — jūs.' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Tagadnē «būt» visām personām ir *er*.', a: true },
+      { q: 'Norvēģu teikumā vietniekvārdu var izlaist, kā latviski «Esmu no Rīgas».', a: false },
+      { q: '*de* nozīmē «jūs».', a: false, why: '*de* — viņi, *dere* — jūs.' },
+      { q: 'Valodu nosaukumus norvēģi raksta ar mazo burtu.', a: true },
+      { q: '*Jeg er lærer* — artikula nav, jo tā ir profesija.', a: true }
+    ] },
+    { type: 'free', t: 'Raksti pats', h: 'Pastāsti par sevi 3–4 teikumos. Izmanto: *Jeg heter … Jeg kommer fra … Jeg bor i … Jeg snakker …*', items: [
+      { q: 'Tavs stāsts:', model: '*Hei! Jeg heter Anna. Jeg kommer fra Latvia. Jeg bor i Riga. Jeg snakker latvisk, engelsk og litt norsk.*' }
+    ] }
+  ],
+  story: {
+    title: '8. nodaļa. Bestefar tegner kart',
+    intro: 'Pelle un vecmāmiņa runā par vectēvu.',
+    p: [
+      ['Om kvelden sitter Pelle og bestemor i hula.', 'Vakarā Pelle un vecmāmiņa sēž alā.'],
+      ['«Hvor er bestefar nå?» spør Pelle.', '«Kur vectēvs ir tagad?» jautā Pelle.'],
+      ['«Han er på et skip, langt borte,» sier bestemor.', '«Viņš ir uz kuģa, tālu prom,» saka vecmāmiņa.'],
+      ['«Bestefar er sjømann. Men han er også kunstner. Han synger, og han tegner kart.»', '«Vectēvs ir jūrnieks. Bet viņš ir arī mākslinieks. Viņš dzied un zīmē kartes.»'],
+      ['«Er kartene fine?» spør Pelle. «Ja, de er veldig fine,» sier bestemor.', '«Vai kartes ir skaistas?» jautā Pelle. «Jā, tās ir ļoti skaistas,» saka vecmāmiņa.'],
+      ['Pelle ser på bildet av bestefar. «Vi er like,» tenker han.', 'Pelle skatās uz vectēva bildi. «Mēs esam līdzīgi,» viņš domā.'],
+      ['«Jeg er liten,» sier han, «men jeg er modig. Akkurat som bestefar!»', '«Es esmu mazs,» viņš saka, «bet es esmu drosmīgs. Gluži kā vectēvs!»']
+    ],
+    gl: [['om kvelden', 'vakarā'], ['hula', 'ala'], ['et skip', 'kuģis'], ['langt borte', 'tālu prom'], ['kunstner', 'mākslinieks'], ['tegner', 'zīmē'], ['like', 'līdzīgi'], ['modig', 'drosmīgs'], ['akkurat som', 'gluži kā']],
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hvor er bestefar? — Kur ir vectēvs?', o: ['*på et skip*', '*i hula*', '*på Røst*'], a: 0 },
+      { q: 'Hva er bestefar? — Kas ir vectēvs?', o: ['*lærer*', '*sjømann og kunstner*', '*student*'], a: 1 },
+      { q: 'Hva tegner bestefar? — Ko zīmē vectēvs?', o: ['*fisk*', '*kart*', '*hus*'], a: 1 },
+      { q: 'Hvordan er Pelle? — Kāds ir Pelle?', o: ['*stor og trist*', '*liten og modig*', '*gammel og klok*'], a: 1 }
+    ] }
+  }
+});
+
+L({
+  fake: ['spiseer', 'viter', 'spørrer'],
+  n: 9, block: 'Pirmie soļi', t: 'Tagadne: viena forma visiem', no: 'Presens: verb + r',
+  pelle: 'Atceries, kā *er* der visām personām? Ar citiem darbības vārdiem ir tieši tāpat: viena forma — un viss. Latviešu valodā ir «runāju, runā, runājam, runājat»… Norvēģiski: *snakker*. Visiem. Nopietni.',
+  goals: ['atpazīt nenoteiksmi ar *å*: *å snakke, å bo*', 'veidot tagadni: nenoteiksme + *r* → *snakker, bor*', 'zināt piecus izņēmumus: *er, gjør, vet, sier, spør*', 'pastāstīt, ko tu dari: *Jeg bor i Riga og lærer norsk.*'],
+  th: [
+    { h: 'Nenoteiksme: å + darbības vārds', html: `
+<p>Vārdnīcā darbības vārdi ir <b>nenoteiksmē</b> (latviski «runāt, dzīvot»). Norvēģi priekšā liek mazu vārdiņu <b>å</b> [o] — tas ir kā zīme «šis ir darbības vārds»: <i class="no">å snakke</i> — runāt, <i class="no">å bo</i> — dzīvot.</p>
+<p>Lielākā daļa nenoteiksmju beidzas ar <b>-e</b>: <i class="no">snakke, spise, lese</i>. Daži ir īsi, ar vienu zilbi: <i class="no">bo, gå, se, ha</i>.</p>` },
+    { h: 'Tagadne: pieliec r', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4><p>tagadne = nenoteiksme + <b>r</b> — visām personām vienāda</p></div>
+<div class="viz" data-viz="build" data-w="snakke+r=snakker|runāt → runā;spise+r=spiser|ēst → ēd;lese+r=leser|lasīt → lasa;bo+r=bor|dzīvot → dzīvo;gå+r=går|iet → iet;se+r=ser|redzēt → redz;ha+r=har|būt (kam) → ir"></div>
+<div class="tbl"><table><thead><tr><th>latviski</th><th>norvēģiski</th></tr></thead><tbody>
+<tr><td>es runā<b>ju</b>, tu runā, viņš runā</td><td><i class="no">jeg snakker, du snakker, han snakker</i></td></tr>
+<tr><td>mēs runā<b>jam</b>, jūs runā<b>jat</b>, viņi runā</td><td><i class="no">vi snakker, dere snakker, de snakker</i></td></tr>
+</tbody></table></div>
+<div class="box lv"><h4>🇱🇻 «Man ir» norvēģiski</h4><p>Latviski sakām «<b>man ir</b> kaķis», norvēģiski — «<b>es turu</b> kaķi»: <i class="no">Jeg har en katt.</i> Darbības vārds <i class="no">å ha</i> — «būt kam, piederēt».</p></div>` },
+    { h: 'Pieci izņēmumi', html: `
+<div class="tbl"><table><thead><tr><th>nenoteiksme</th><th>tagadne</th><th>nozīme</th></tr></thead><tbody>
+<tr><td><i class="no">å være</i></td><td><b>er</b></td><td>būt</td></tr>
+<tr><td><i class="no">å gjøre</i></td><td><b>gjør</b> [jør]</td><td>darīt</td></tr>
+<tr><td><i class="no">å vite</i></td><td><b>vet</b> [vēt]</td><td>zināt</td></tr>
+<tr><td><i class="no">å si</i></td><td><b>sier</b> [sī:ər]</td><td>teikt</td></tr>
+<tr><td><i class="no">å spørre</i></td><td><b>spør</b> [spør]</td><td>jautāt</td></tr>
+</tbody></table></div>
+<p>Vēl daži īpaši darbības vārdi (<i class="no">kan, vil, skal, må</i>) būs 21. nodarbībā. Visi pārējie A1 darbības vārdi tagadnē vienkārši iegūst <b>-r</b>.</p>
+<div class="box"><h4>💡 Ja zini angļu valodu</h4><p>Norvēģu valodā nav formas ar «-ing». <i class="no">Jeg spiser</i> nozīmē gan «es ēdu (parasti)», gan «es ēdu (tagad)». Tāpat kā latviski.</p></div>
+<div class="box warn"><h4>⚠️ Biežākā kļūda</h4><p>Neliec <i class="no">er</i> pirms cita darbības vārda! «Es lasu» ir <i class="no">Jeg leser</i>, nevis <i class="no">Jeg er leser</i>. Teikumā tagadnē parasti ir tikai viens darbības vārds.</p></div>` }
+  ],
+  words: [
+    ['å spise', 'ēst', 'ō spī:sə', '🍽️'],
+    ['å drikke', 'dzert', 'ō drikkə', '🥤'],
+    ['å skrive', 'rakstīt', 'ō skrī:və', '✍️'],
+    ['å jobbe', 'strādāt', 'ō jobbə', '💼'],
+    ['å lære', 'mācīties; mācīt', 'ō læ:rə', '🎓'],
+    ['å like', 'patikt', 'ō lī:kə', '❤️'],
+    ['å lage', 'gatavot, taisīt', 'ō lā:gə', '🍳'],
+    ['å høre', 'dzirdēt; klausīties', 'ō hø:rə', '👂'],
+    ['å ha', 'būt kam (man ir)', 'ō hā', '🤲'],
+    ['å gjøre', 'darīt', 'ō jø:rə', '🛠️'],
+    ['å vite', 'zināt', 'ō vī:tə', '🧠'],
+    ['å si', 'teikt', 'ō sī:', '💬'],
+    ['å spørre', 'jautāt', 'ō spørrə', '🙋'],
+    ['å tenke', 'domāt', 'ō teŋkə', '💭'],
+    ['å reise', 'ceļot, braukt', 'ō ræisə', '🧳']
+  ],
+  read: [
+    ['Jeg lærer norsk.', 'jæi læ:rər nošk', 'Es mācos norvēģu valodu.', '📚'],
+    ['Hun drikker kaffe.', 'hʉn drikkər kaffə', 'Viņa dzer kafiju.', '☕'],
+    ['Vi har en katt.', 'vī hār ēn kat', 'Mums ir kaķis.', '🐈'],
+    ['Hva gjør du?', 'vā jør dʉ:', 'Ko tu dari?', '🤔'],
+    ['Jeg vet ikke.', 'jæi vēt ikkə', 'Es nezinu.', '🤷']
+  ],
+  ex: [
+    { type: 'gap', t: 'Tagadnes forma', h: 'Uzraksti tagadni.', lvq: true, items: [
+      { q: 'å snakke → ___', a: 'snakker' },
+      { q: 'å bo → ___', a: 'bor' },
+      { q: 'å drikke → ___', a: 'drikker' },
+      { q: 'å gå → ___', a: 'går' },
+      { q: 'å skrive → ___', a: 'skriver' },
+      { q: 'å være → ___', a: 'er', why: 'Izņēmums.' },
+      { q: 'å vite → ___', a: 'vet', why: 'Izņēmums.' },
+      { q: 'å si → ___', a: 'sier', why: 'Izņēmums: *si* + *er*.' },
+      { q: 'å gjøre → ___', a: 'gjør', why: 'Izņēmums.' }
+    ] },
+    { type: 'gap', t: 'Pabeidz teikumu', h: 'Ieraksti darbības vārdu tagadnē. Nenoteiksme ir iekavās.', items: [
+      { q: 'Jeg ___ fisk.', a: 'spiser', lv: '(å spise) Es ēdu zivi.' },
+      { q: 'Pelle ___ kaffe.', a: 'drikker', lv: '(å drikke) Pelle dzer kafiju.' },
+      { q: 'Vi ___ på Røst.', a: 'bor', lv: '(å bo) Mēs dzīvojam Røst salā.' },
+      { q: 'Hun ___ norsk.', a: 'lærer', lv: '(å lære) Viņa mācās norvēģu valodu.' },
+      { q: 'Hva ___ du?', a: 'gjør', lv: '(å gjøre) Ko tu dari?' },
+      { q: 'De ___ en hund.', a: 'har', lv: '(å ha) Viņiem ir suns.' },
+      { q: 'Bestemor ___ «Hei!».', a: 'sier', lv: '(å si) Vecmāmiņa saka «Sveiki!».' },
+      { q: 'Jeg ___ ikke.', a: 'vet', lv: '(å vite) Es nezinu.' }
+    ] },
+    { type: 'choice', t: 'Atrodi pareizo', items: [
+      { q: 'Es lasu.', o: ['*Jeg er leser.*', '*Jeg leser.*'], a: 1, why: 'Bez *er* — tikai viens darbības vārds.' },
+      { q: 'Mēs runājam norvēģiski.', o: ['*Vi snakke norsk.*', '*Vi snakker norsk.*'], a: 1, why: 'Tagadnē vajag -r.' },
+      { q: 'Viņš zina.', o: ['*Han vet.*', '*Han viter.*'], a: 0 },
+      { q: 'Es ēdu.', o: ['*Jeg spiser.*', '*Jeg spiseer.*'], a: 0, why: 'Pievieno tikai *r*.' },
+      { q: 'Mums ir māja.', o: ['*Vi er et hus.*', '*Vi har et hus.*'], a: 1, why: '«Man ir» = *jeg har*.' },
+      { q: 'Viņa jautā.', o: ['*Hun spør.*', '*Hun spørrer.*'], a: 0, why: 'Izņēmums: *spør*.' }
+    ] },
+    { type: 'match', t: 'Darbības vārds un nozīme', pairs: [
+      ['spiser', 'ēd'], ['drikker', 'dzer'], ['skriver', 'raksta'], ['jobber', 'strādā'], ['hører', 'dzird'], ['lager', 'gatavo'], ['tenker', 'domā'], ['reiser', 'ceļo']
+    ] },
+    { type: 'order', t: 'Saliec teikumu', items: [
+      { w: 'Jeg bor i Riga.', lv: 'Es dzīvoju Rīgā.' },
+      { w: 'Vi lærer norsk.', lv: 'Mēs mācāmies norvēģu valodu.' },
+      { w: 'Hun liker kaffe.', lv: 'Viņai garšo kafija.' },
+      { w: 'Hva gjør du?', lv: 'Ko tu dari?' },
+      { w: 'Pelle har en stor familie.', lv: 'Pellem ir liela ģimene.' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Tagadnē *jeg, du, han, vi, de* lieto vienu un to pašu darbības vārda formu.', a: true },
+      { q: '*å* pirms darbības vārda ir nenoteiksmes zīme.', a: true },
+      { q: 'Norvēģu valodā tāpat kā angļu valodā ir forma ar «-ing».', a: false },
+      { q: '«Es esmu lasītājs» un «Es lasu» norvēģiski ir viens un tas pats: *Jeg er leser.*', a: false, why: '«Es lasu» — *Jeg leser*.' },
+      { q: '«Man ir» norvēģiski saka ar *ha*: *Jeg har*.', a: true }
+    ] },
+    { type: 'free', t: 'Raksti pats', h: 'Uzraksti 3–4 teikumus par savu dienu. Izmanto: *Jeg bor … Jeg jobber … Jeg drikker … Jeg lærer …*', items: [
+      { q: 'Tava diena:', model: '*Jeg bor i Riga. Jeg jobber mye. Om morgenen drikker jeg kaffe. Om kvelden lærer jeg norsk.*' }
+    ] }
+  ],
+  story: {
+    title: '9. nodaļa. Jeg reiser!',
+    intro: 'Pelle pieņem lēmumu. Atrodi tekstā visus darbības vārdus tagadnē.',
+    p: [
+      ['Hver dag tenker Pelle på bestefar.', 'Katru dienu Pelle domā par vectēvu.'],
+      ['Han fisker, han spiser, og han ser på havet.', 'Viņš zvejo, viņš ēd un skatās uz jūru.'],
+      ['Om kvelden leser han ei gammel bok om sjømenn.', 'Vakaros viņš lasa vecu grāmatu par jūrniekiem.'],
+      ['En kveld sier han: «Bestemor, jeg reiser. Jeg finner bestefar!»', 'Kādu vakaru viņš saka: «Vecmāmiņ, es dodos ceļā. Es atradīšu vectēvu!»'],
+      ['Bestemor ser lenge på ham. «Det er langt,» sier hun.', 'Vecmāmiņa ilgi skatās uz viņu. «Tas ir tālu,» viņa saka.'],
+      ['«Jeg vet,» sier Pelle. «Men jeg er modig.»', '«Es zinu,» saka Pelle. «Bet es esmu drosmīgs.»'],
+      ['Bestemor smiler. «Ja, det er du. Akkurat som bestefar.»', 'Vecmāmiņa smaida. «Jā, tāds tu esi. Gluži kā vectēvs.»']
+    ],
+    gl: [['tenker på', 'domā par'], ['ei gammel bok', 'veca grāmata'], ['om', 'par'], ['sjømenn', 'jūrnieki'], ['finner', 'atrod'], ['lenge', 'ilgi'], ['ham', 'viņu'], ['langt', 'tālu']],
+    end: 'Ievēro: norvēģi tagadni lieto arī nākotnei — Jeg finner bestefar! nozīmē «Es atradīšu vectēvu!».',
+    q: { type: 'tf', t: 'Jautājumi par stāstu', items: [
+      { q: 'Pelle tenker på bestefar hver dag. — Pelle katru dienu domā par vectēvu.', a: true },
+      { q: 'Pelle leser ei bok om fisk. — Pelle lasa grāmatu par zivīm.', a: false, why: 'Grāmata ir par jūrniekiem: *om sjømenn*.' },
+      { q: 'Pelle sier: «Jeg reiser.» — Pelle saka: «Es dodos ceļā.»', a: true },
+      { q: 'Bestemor er sint. — Vecmāmiņa ir dusmīga.', a: false, why: 'Viņa smaida: *Bestemor smiler.*' }
+    ] }
+  }
+});
+
+L({
+  fake: [],
+  n: 10, block: 'Pirmie soļi', t: 'Lietvārdi: en, ei, et', no: 'Substantiv og kjønn',
+  pelle: 'Šodien — ūsas, bantītes un šķēres. Norvēģu lietvārdiem ir trīs dzimtes, un tās gandrīz nekad nesakrīt ar latviešu. Tāpēc mums ir bildes: ieraugi ūsas — saki *en*. Vienkārši. Nu, gandrīz.',
+  goals: ['zināt trīs dzimtes un to artikulus *en, ei, et*', 'atcerēties dzimti pēc bildes: ūsas, bantīte, pārgriezts', 'aizstāt lietvārdu ar *den* vai *det*', 'zināt, ka *ei* vietā var teikt arī *en*'],
+  th: [
+    { h: 'Trīs dzimtes un trīs artikuli', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4>
+<div class="tbl"><table><thead><tr><th>artikuls</th><th>dzimte</th><th>bildē</th><th>piemērs</th></tr></thead><tbody>
+<tr><td><b class="gl g-en">en</b> [ēn]</td><td>vīriešu</td><td>ūsas</td><td><i class="no">en bil</i> — mašīna</td></tr>
+<tr><td><b class="gl g-ei">ei</b> [æi]</td><td>sieviešu</td><td>bantīte</td><td><i class="no">ei bok</i> — grāmata</td></tr>
+<tr><td><b class="gl g-et">et</b> [et]</td><td>nekatrā</td><td>pārgriezts uz pusēm</td><td><i class="no">et hus</i> — māja</td></tr>
+</tbody></table></div></div>
+<p>Artikuls nozīmē apmēram «viens, kāds»: <i class="no">en bil</i> — (kāda) mašīna. Latviešu valodā artikulu nav, tāpēc sākumā tie šķiet lieki. Bet norvēģiem tie ir svarīgi: no dzimtes atkarīgas vēlāk citas formas (<i class="no">bilen, huset</i>, <i class="no">et stort hus</i>).</p>
+<div class="box lv"><h4>🇱🇻 Dzimtes nesakrīt ar latviešu</h4><p>«Māja» latviski ir sieviešu dzimtē, norvēģiski — <i class="no">et hus</i>, nekatrā. «Galds» — vīriešu, norvēģiski <i class="no">et bord</i>. «Grāmata» — sieviešu, un <i class="no">ei bok</i> arī. Tāpēc nemini pēc latviešu valodas — mācies vārdu <b>kopā ar artikulu</b>: nevis <i class="no">bil</i>, bet <i class="no">en bil</i>.</p></div>` },
+    { h: 'Mnemonika: ūsas, bantīte, šķēres', html: `
+<p>Katram lietvārdam šajā kursā ir bilde ar zīmi. Paskaties uz bildi un pasaki vārdu ar artikulu skaļi. Smadzenes atcerēsies bildi ātrāk nekā tabulu: <b>ūsas</b> — <i class="no">en</i>, <b>bantīte</b> — <i class="no">ei</i>, <b>pārgriezts</b> — <i class="no">et</i>.</p>`,
+      cols: [
+        ['en bil', 'mašīna', 'bīl', '🚗'], ['en stol', 'krēsls', 'stūl', '🪑'], ['en kopp', 'krūze', 'kop', '☕'], ['en hund', 'suns', 'hʉn', '🐕'], ['en båt', 'laiva', 'bōt', '⛵'], ['en sykkel', 'velosipēds', 'sykkəl', '🚲'],
+        ['ei bok', 'grāmata', 'būk', '📕'], ['ei klokke', 'pulkstenis', 'klokkə', '⏰'], ['ei avis', 'avīze', 'aˈvīs', '📰'], ['ei hytte', 'vasarnīca, būda', 'hyttə', '🛖'], ['ei veske', 'soma', 'veskə', '👜'], ['ei skjorte', 'krekls', 'šu(r)tə', '👕'],
+        ['et hus', 'māja', 'hʉ:s', '🏠'], ['et eple', 'ābols', 'eplə', '🍎'], ['et egg', 'ola', 'eg', '🥚'], ['et vindu', 'logs', 'vindʉ', '🪟'], ['et glass', 'glāze', 'glas', '🥛'], ['et tog', 'vilciens', 'tōg', '🚆']
+      ] },
+    { h: 'Vai var uzminēt?', html: `
+<ul>
+<li>Visvairāk ir <b>en</b> vārdu. Ja nezini — <i class="no">en</i> ir labākais minējums.</li>
+<li>Vīrieši — gandrīz vienmēr <b>en</b>: <i class="no">en mann, en gutt</i>.</li>
+<li>Sievietes bieži <b>ei</b>: <i class="no">ei jente, ei mor</i>. Bet ne vienmēr: <i class="no">en dame</i> — dāma.</li>
+<li>Bērns — <b>et</b>: <i class="no">et barn</i>.</li>
+</ul>
+<div class="box"><h4>💡 ei vai en — abi pareizi</h4><p>Bokmålā visus <i class="no">ei</i> vārdus drīkst lietot arī ar <i class="no">en</i>: <i class="no">ei bok</i> = <i class="no">en bok</i>, <i class="no">ei jente</i> = <i class="no">en jente</i>. Abi varianti ir pareizi, un tu dzirdēsi abus. Mēs mācāmies ar <i class="no">ei</i>, jo tā vieglāk atcerēties, kuri vārdi ir šajā grupā. Bet <i class="no">et</i> vārdi vienmēr paliek <i class="no">et</i>!</p></div>` },
+    { h: 'den un det — «tas, tā» lietām', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4><p><b>en</b>, <b>ei</b> vārds → <b>den</b> &nbsp;·&nbsp; <b>et</b> vārds → <b>det</b></p></div>
+<div class="tbl"><table><tbody>
+<tr><td><i class="no">Jeg har en bil. <b>Den</b> er rød.</i></td><td>Man ir mašīna. Tā ir sarkana.</td></tr>
+<tr><td><i class="no">Jeg har ei bok. <b>Den</b> er ny.</i></td><td>Man ir grāmata. Tā ir jauna.</td></tr>
+<tr><td><i class="no">Jeg har et hus. <b>Det</b> er gammelt.</i></td><td>Man ir māja. Tā ir veca.</td></tr>
+</tbody></table></div>
+<p>Cilvēkiem — <i class="no">han</i> un <i class="no">hun</i> (8. nodarbība). Lietām un dzīvniekiem bez vārda — <i class="no">den</i> vai <i class="no">det</i>.</p>` }
+  ],
+  words: [
+    ['en mann', 'vīrietis', 'man', '👨'],
+    ['ei mor', 'māte', 'mūr', '👩'],
+    ['en far', 'tēvs', 'fār', '👨‍🍼'],
+    ['en dame', 'dāma, kundze', 'dā:mə', '👒'],
+    ['et barn', 'bērns', 'bā(r)n', '👶'],
+    ['en venn', 'draugs', 'ven', '🫂'],
+    ['ei kake', 'kūka', 'kā:kə', '🍰'],
+    ['ei lampe', 'lampa', 'lampə', '💡'],
+    ['et fly', 'lidmašīna', 'fly:', '✈️'],
+    ['et kart', 'karte', 'ka(r)t', '🗺️'],
+    ['et bord', 'galds', 'būr', '🍽️'],
+    ['et bilde', 'attēls', 'bildə', '🖼️'],
+    ['den', 'tas, tā (en, ei)', 'den', 't:den'],
+    ['det', 'tas, tā (et)', 'de', 't:det']
+  ],
+  read: [
+    ['en bil, ei bok, et hus', 'ēn bīl, æi būk, et hʉ:s', 'mašīna, grāmata, māja', '🚗📕🏠'],
+    ['Jeg har en hund.', 'jæi hār ēn hʉn', 'Man ir suns.', '🐕'],
+    ['Hun har ei veske.', 'hʉn hār æi veskə', 'Viņai ir soma.', '👜'],
+    ['Vi har et kart.', 'vī hār et ka(r)t', 'Mums ir karte.', '🗺️'],
+    ['Den er ny.', 'den ær ny:', 'Tā ir jauna.', '✨']
+  ],
+  ex: [
+    { type: 'sort', t: 'en, ei vai et?', h: 'Iedomājies bildi: ūsas, bantīte vai pārgriezts? Pārbaudi sevi.', cats: ['en', 'ei', 'et'], items: [
+      ['bil', 0], ['bok', 1], ['hus', 2], ['stol', 0], ['klokke', 1], ['eple', 2], ['hund', 0], ['avis', 1], ['egg', 2], ['båt', 0], ['veske', 1], ['vindu', 2], ['kopp', 0], ['hytte', 1], ['glass', 2], ['sykkel', 0], ['skjorte', 1], ['tog', 2], ['venn', 0], ['barn', 2, 'Bērns — *et barn*.']
+    ] },
+    { type: 'gap', t: 'Ieraksti artikulu', h: 'en, ei vai et?', items: [
+      { q: '___ mann', a: 'en', lv: 'vīrietis' },
+      { q: '___ jente', a: ['ei', 'en'], lv: 'meitene', why: 'Pareizi arī *en jente*.' },
+      { q: '___ bord', a: 'et', lv: 'galds' },
+      { q: '___ fly', a: 'et', lv: 'lidmašīna' },
+      { q: '___ kake', a: ['ei', 'en'], lv: 'kūka' },
+      { q: '___ dame', a: 'en', lv: 'dāma', why: 'Lai gan dāma ir sieviete — *en dame*.' },
+      { q: '___ kart', a: 'et', lv: 'karte' },
+      { q: '___ lampe', a: ['ei', 'en'], lv: 'lampa' }
+    ] },
+    { type: 'choice', t: 'den vai det?', items: [
+      { q: 'Jeg har en kopp. ___ er blå.', o: ['*Den*', '*Det*'], a: 0, why: '*en kopp* → *den*.' },
+      { q: 'Vi har et hus. ___ er lite.', o: ['*Den*', '*Det*'], a: 1, why: '*et hus* → *det*.' },
+      { q: 'Hun har ei bok. ___ er gammel.', o: ['*Den*', '*Det*'], a: 0, why: '*ei* vārds → *den*.' },
+      { q: 'Han har et glass. ___ er fullt.', o: ['*Den*', '*Det*'], a: 1 },
+      { q: 'Jeg ser en båt. ___ er stor.', o: ['*Den*', '*Det*'], a: 0 },
+      { q: 'Jeg har en venn. ___ heter Ola.', o: ['*Den*', '*Han*'], a: 1, why: 'Cilvēks — *han* vai *hun*.' }
+    ] },
+    { type: 'match', t: 'Vārds un nozīme', pairs: [
+      ['en stol', 'krēsls'], ['ei klokke', 'pulkstenis'], ['et vindu', 'logs'], ['en sykkel', 'velosipēds'], ['ei avis', 'avīze'], ['et tog', 'vilciens'], ['en venn', 'draugs']
+    ] },
+    { type: 'order', t: 'Saliec teikumu', items: [
+      { w: 'Jeg har en bil.', lv: 'Man ir mašīna.' },
+      { w: 'Pelle har et kart.', lv: 'Pellem ir karte.' },
+      { w: 'Det er et eple.', lv: 'Tas ir ābols.' },
+      { w: 'Den er ny.', lv: 'Tā ir jauna (par mašīnu).' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Norvēģu lietvārda dzimte vienmēr sakrīt ar latviešu.', a: false, why: '«māja» — sieviešu, *et hus* — nekatrā.' },
+      { q: '*ei bok* un *en bok* — abi varianti ir pareizi.', a: true },
+      { q: '*et hus* var teikt arī *en hus*.', a: false, why: '*et* vārdi vienmēr paliek *et*.' },
+      { q: '*en* un *ei* vārdus aizstāj ar *den*.', a: true },
+      { q: 'Ja nezini dzimti, labākais minējums ir *en*.', a: true }
+    ] }
+  ],
+  story: {
+    title: '10. nodaļa. Pelle flyr ikke langt',
+    intro: 'Pelle grib ceļot. Bet ir viena problēma…',
+    p: [
+      ['Pelle har to vinger, et nebb og en stor drøm.', 'Pellem ir divi spārni, knābis un liels sapnis.'],
+      ['Men Pelle er ikke en god flyger.', 'Bet Pelle nav labs lidotājs.'],
+      ['Han flyr til en stein. Så flyr han til ei hytte. Så flyr han til et hus.', 'Viņš aizlido līdz akmenim. Tad līdz būdai. Tad līdz mājai.'],
+      ['Så er han trøtt. Han sitter på taket og puster.', 'Tad viņš ir noguris. Viņš sēž uz jumta un elpo.'],
+      ['Søsknene ler. «Pelle flyr som ei høne!»', 'Brāļi un māsas smejas. «Pelle lido kā vista!»'],
+      ['Pelle er lei seg. Oslo er langt borte. Og han flyr bare til et hus!', 'Pellem ir skumji. Oslo ir tālu prom. Bet viņš aizlido tikai līdz mājai!']
+    ],
+    gl: [['en vinge', 'spārns'], ['et nebb', 'knābis'], ['en drøm', 'sapnis'], ['ikke', 'ne'], ['en flyger', 'lidotājs'], ['så', 'tad'], ['trøtt', 'noguris'], ['puster', 'elpo'], ['ler', 'smejas'], ['ei høne', 'vista'], ['er lei seg', 'ir skumji'], ['bare', 'tikai']],
+    end: 'Tuklīši tiešām lido daudz labāk, nekā izskatās: tie vēcina spārnus ļoti ātri. Bet jaunam putnam vispirms jātrenējas.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hva har Pelle? — Kas ir Pellem?', o: ['*en stor drøm*', '*en bil*', '*ei bok*'], a: 0 },
+      { q: 'Hvor sitter Pelle? — Kur sēž Pelle?', o: ['*på en stein*', '*på taket*', '*i hytta*'], a: 1 },
+      { q: 'Hva sier søsknene? — Ko saka brāļi un māsas?', o: ['*Pelle flyr som ei høne!*', '*Bra, Pelle!*', '*God natt!*'], a: 0 },
+      { q: 'Hvordan har Pelle det? — Kā Pellem ir?', o: ['*Han er glad.*', '*Han er lei seg.*'], a: 1 }
+    ] }
+  }
+});
+
+L({
+  fake: ['eplen', 'husen', 'jentea', 'bilet'],
+  n: 11, block: 'Pirmie soļi', t: 'Noteiktā forma: māja → šī māja', no: 'Bestemt form: huset',
+  pelle: 'Norvēģi artikulu dažreiz liek vārda priekšā (*en bil*), bet dažreiz — vārda beigās (*bilen*). Izklausās dīvaini? Latviešiem nav ne viena, ne otra. Bet šodien redzēsi: tas ir loģiski un pat ērti.',
+  goals: ['veidot noteikto formu: *bilen, boka, huset*', 'zināt, kad lietot *en bil* un kad *bilen*', 'pareizi izrunāt *huset* [hʉ:sə]'],
+  th: [
+    { h: 'Artikuls vārda beigās', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4>
+<div class="tbl"><table><thead><tr><th></th><th>nenoteikta — «kāda»</th><th>noteikta — «tā, šī»</th></tr></thead><tbody>
+<tr><td class="g-en"><b class="gl g-en">en</b></td><td><i class="no">en bil</i></td><td><i class="no">bil<b>en</b></i></td></tr>
+<tr><td><b class="gl g-ei">ei</b></td><td><i class="no">ei bok</i></td><td><i class="no">bok<b>a</b></i></td></tr>
+<tr><td><b class="gl g-et">et</b></td><td><i class="no">et hus</i></td><td><i class="no">hus<b>et</b></i></td></tr>
+</tbody></table></div></div>
+<div class="viz" data-viz="build" data-w="bil+en=bilen|mašīna → tā mašīna;bok+a=boka|grāmata → tā grāmata;hus+et=huset|māja → tā māja;gutt+en=gutten|puika → tas puika;øy+a=øya|sala → tā sala;hav+et=havet|jūra → tā jūra"></div>
+<p>Atceries: <i class="no">en</i> paliek <i class="no">-en</i>, <i class="no">et</i> paliek <i class="no">-et</i>, bet <i class="no">ei</i> kļūst par <i class="no">-a</i>. Un tā kā <i class="no">ei</i> vārdus drīkst lietot ar <i class="no">en</i>, ir pareizi arī <i class="no">boken, jenten</i>.</p>` },
+    { h: 'Ja vārds beidzas ar -e', html: `
+<p>Ja lietvārds beidzas ar <b>-e</b>, otru e nepievieno:</p>
+<div class="viz" data-viz="build" data-w="jent(e)+a=jenta|meitene → tā meitene;eple+t=eplet|ābols → tas ābols;kaffe+n=kaffen|kafija → tā kafija;hytt(e)+a=hytta|būda → tā būda"></div>
+<p><i class="no">ei</i> vārdiem beigu <b>e</b> pazūd un tā vietā nāk <b>a</b>: <i class="no">jente → jenta</i>, <i class="no">hytte → hytta</i>.</p>` },
+    { h: 'Kā izrunāt', html: `
+<p>Noteiktajā galotnē <b>-et</b> burts t nav dzirdams: <i class="no">huset</i> [hʉ:sə], <i class="no">havet</i> [hā:və], <i class="no">eplet</i> [eplə]. Galotne <b>-en</b> skan vāji: <i class="no">bilen</i> [bī:lən].</p>
+<div class="viz" data-viz="ghost" data-w="huse(t)=hʉ:sə;have(t)=hā:və;eple(t)=eplə;bilde(t)=bildə"></div>` },
+    { h: 'Kad «kāda», kad «tā»?', html: `
+<p>Latviski sakām «māja» abos gadījumos, un konteksts pasaka, par kuru māju runa. Norvēģi to parāda formā:</p>
+<div class="tbl"><table><tbody>
+<tr><td>1. Pirmo reizi, kaut kas jauns</td><td><i class="no">Jeg har <b>en katt</b>.</i> — Man ir (kāds) kaķis.</td></tr>
+<tr><td>2. Jau zināms, par to jau runājām</td><td><i class="no"><b>Katten</b> heter Pus.</i> — Kaķi sauc Puss.</td></tr>
+<tr><td>3. Ir tikai viens tāds</td><td><i class="no"><b>Sola</b> skinner. <b>Havet</b> er blått.</i> — Saule spīd. Jūra ir zila.</td></tr>
+<tr><td>4. Abi zina, par ko runa</td><td><i class="no">Hvor er <b>bilen</b>?</i> — Kur ir (mūsu) mašīna?</td></tr>
+</tbody></table></div>
+<div class="box lv"><h4>🇱🇻 Padoms latvietim</h4><p>Ja latviski var pateikt «<b>tā</b> māja», «<b>šī</b> grāmata» vai «<b>mūsu</b> mašīna» — norvēģiski būs noteiktā forma. Ja var pateikt «<b>kāda</b> māja» — nenoteiktā.</p></div>` }
+  ],
+  words: [
+    ['bilen', 'tā mašīna', 'bī:lən', '🚗'],
+    ['boka', 'tā grāmata', 'bū:ka', '📕'],
+    ['huset', 'tā māja', 'hʉ:sə', '🏠'],
+    ['sola', 'saule', 'sū:la', '☀️'],
+    ['månen', 'mēness', 'mō:nən', '🌙'],
+    ['havet', 'jūra', 'hā:və', '🌊'],
+    ['øya', 'sala', 'øya', '🏝️'],
+    ['vinden', 'vējš', 'vinnən', '🌬️'],
+    ['katten', 'tas kaķis', 'kattən', '🐈'],
+    ['jenta', 'tā meitene', 'jenta', '👧'],
+    ['eplet', 'tas ābols', 'eplə', '🍎'],
+    ['å skinne', 'spīdēt', 'ō šinnə', '✨']
+  ],
+  read: [
+    ['Sola skinner.', 'sū:la šinnər', 'Saule spīd.', '☀️'],
+    ['Havet er blått.', 'hā:və ær blot', 'Jūra ir zila.', '🌊'],
+    ['Hvor er bilen?', 'vūr ær bī:lən', 'Kur ir mašīna?', '🚗'],
+    ['Katten heter Pus.', 'kattən hē:tər pʉs', 'Kaķi sauc Puss.', '🐈'],
+    ['Huset er lite.', 'hʉ:sə ær lī:tə', 'Māja ir maza.', '🏠']
+  ],
+  ex: [
+    { type: 'gap', t: 'Noteiktā forma', h: 'Uzraksti noteikto formu.', lvq: true, items: [
+      { q: 'en bil → ___', a: 'bilen' },
+      { q: 'et hus → ___', a: 'huset' },
+      { q: 'ei bok → ___', a: ['boka', 'boken'] },
+      { q: 'en gutt → ___', a: 'gutten' },
+      { q: 'et kart → ___', a: 'kartet' },
+      { q: 'ei jente → ___', a: ['jenta', 'jenten'], why: 'Beigu e pazūd, un nāk a.' },
+      { q: 'et eple → ___', a: 'eplet', why: 'Vārds jau beidzas ar e — pievieno tikai *t*.' },
+      { q: 'en stol → ___', a: 'stolen' },
+      { q: 'ei øy → ___', a: ['øya', 'øyen'] },
+      { q: 'et tog → ___', a: 'toget' }
+    ] },
+    { type: 'sort', t: 'Kura galotne?', h: 'Sašķiro pēc noteiktās formas galotnes (ei vārdiem izvēlies -a).', cats: ['-en / -n', '-a', '-et / -t'], items: [
+      ['katt', 0], ['avis', 1], ['glass', 2], ['hund', 0], ['klokke', 1], ['vindu', 2], ['venn', 0], ['skjorte', 1], ['bilde', 2], ['kopp', 0]
+    ] },
+    { type: 'choice', t: 'Kāda vai tā?', h: 'Izvēlies formu, kas der teikumam.', items: [
+      { q: 'Jeg har ___. (Man ir kāds kaķis.)', o: ['*en katt*', '*katten*'], a: 0, why: 'Pirmo reizi — nenoteiktā forma.' },
+      { q: 'Jeg har en katt. ___ heter Pus.', o: ['*En katt*', '*Katten*'], a: 1, why: 'Jau zināms kaķis — noteiktā.' },
+      { q: '___ skinner i dag. (Saule spīd šodien.)', o: ['*Ei sol*', '*Sola*'], a: 1, why: 'Saule ir tikai viena.' },
+      { q: 'Hvor er ___? (Kur ir mūsu mašīna?)', o: ['*en bil*', '*bilen*'], a: 1 },
+      { q: 'Pelle ser ___. (Pelle redz kādu laivu.)', o: ['*en båt*', '*båten*'], a: 0 },
+      { q: '___ er stort. (Jūra ir liela.)', o: ['*Et hav*', '*Havet*'], a: 1 }
+    ] },
+    { type: 'choice', t: 'Izruna', items: [
+      { q: '*huset*', o: ['[hʉ:sət]', '[hʉ:sə]'], a: 1, why: 't galotnē -et nav dzirdams.' },
+      { q: '*eplet*', o: ['[eplə]', '[eplet]'], a: 0 },
+      { q: '*havet*', o: ['[hā:və]', '[havet]'], a: 0 }
+    ] },
+    { type: 'order', t: 'Saliec teikumu', items: [
+      { w: 'Huset er lite.', lv: 'Māja ir maza.' },
+      { w: 'Jenta heter Mari.', lv: 'Meiteni sauc Mari.' },
+      { w: 'Hvor er boka?', lv: 'Kur ir grāmata?' },
+      { w: 'Jeg har en hund. Hunden er snill.', lv: 'Man ir suns. Suns ir labs.' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Noteiktajā formā artikuls ir vārda beigās: *bilen*.', a: true },
+      { q: '*ei* vārdu noteiktā forma beidzas ar *-a*: *boka*.', a: true },
+      { q: 'Vārdā *huset* burts t ir skaidri dzirdams.', a: false },
+      { q: 'Kad par kaut ko runā pirmo reizi, parasti lieto noteikto formu.', a: false, why: 'Pirmo reizi — nenoteikto: *en katt*.' },
+      { q: '*et eple* → *eplet*: otru e nepievieno.', a: true }
+    ] }
+  ],
+  story: {
+    title: '11. nodaļa. Pelle øver',
+    intro: 'Pelle sāk trenēties. Meklē tekstā noteiktās formas!',
+    p: [
+      ['Hver morgen øver Pelle. Han flyr over øya.', 'Katru rītu Pelle trenējas. Viņš lido pāri salai.'],
+      ['Så flyr han over havet. Vinden er sterk og kald.', 'Tad viņš lido pāri jūrai. Vējš ir stiprs un auksts.'],
+      ['Pelle er trøtt, men han gir ikke opp.', 'Pelle ir noguris, bet viņš nepadodas.'],
+      ['En fisk ser på ham fra havet. Fisken tenker: «For en rar fugl!»', 'Kāda zivs skatās uz viņu no jūras. Zivs domā: «Cik dīvains putns!»'],
+      ['Bestemor står ved hula og ser på Pelle. Hun smiler.', 'Vecmāmiņa stāv pie alas un skatās uz Pelli. Viņa smaida.'],
+      ['Om kvelden skinner sola fortsatt. Pelle flyr og flyr.', 'Vakarā saule joprojām spīd. Pelle lido un lido.']
+    ],
+    gl: [['øver', 'trenējas'], ['sterk', 'stiprs'], ['gir ikke opp', 'nepadodas'], ['For en rar fugl!', 'Cik dīvains putns!'], ['står', 'stāv'], ['ved', 'pie'], ['fortsatt', 'joprojām']],
+    end: 'Vasarā Røst salā saule nenoriet: no maija beigām līdz jūlija vidum ir polārā diena. Tāpēc Pelle var trenēties arī «naktī».',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Når øver Pelle? — Kad Pelle trenējas?', o: ['*hver morgen*', '*hver natt*', '*aldri*'], a: 0 },
+      { q: 'Hvordan er vinden? — Kāds ir vējš?', o: ['*varm*', '*sterk og kald*', '*liten*'], a: 1 },
+      { q: 'Hva tenker fisken? — Ko domā zivs?', o: ['*For en rar fugl!*', '*For en stor fisk!*'], a: 0 },
+      { q: 'Hvor står bestemor? — Kur stāv vecmāmiņa?', o: ['*ved hula*', '*på taket*', '*i båten*'], a: 0 }
+    ] }
+  }
+});
+
+L({
+  fake: ['manner', 'huser', 'barner', 'bøkker', 'boker', 'brorer'],
+  n: 12, block: 'Pirmie soļi', t: 'Daudzskaitlis', no: 'Flertall',
+  pelle: 'Viens tuklītis — *en lundefugl*. Daudz tuklīšu — *lundefugler*. Røst salā mūsu ir ļoti daudz, tāpēc daudzskaitli es lietoju katru dienu. Šodien — galvenais likums, viens slinks izņēmums un daži vārdi, kas dzīvo pēc saviem noteikumiem.',
+  goals: ['veidot daudzskaitli: *biler, jenter, hus*', 'veidot noteikto daudzskaitli: *bilene, husene*', 'zināt biežākos izņēmumus: *menn, barn, bøker*', 'teikt *mange* + daudzskaitlis: *mange øyer*'],
+  th: [
+    { h: 'Galvenais likums: -er', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4><p>daudzskaitlis = vārds + <b>er</b> &nbsp;·&nbsp; ja vārds beidzas ar e — tikai + <b>r</b></p></div>
+<div class="viz" data-viz="build" data-w="bil+er=biler|mašīna → mašīnas;bøk+er=bøker|bok: grāmata → grāmatas (o → ø!);jente+r=jenter|meitene → meitenes;eple+r=epler|ābols → āboli;stol+er=stoler|krēsls → krēsli"></div>
+<p>Tas der visām trim dzimtēm: <i class="no">en bil → biler</i>, <i class="no">ei jente → jenter</i>, <i class="no">et eple → epler</i>.</p>` },
+    { h: 'Slinkais izņēmums: īsie et vārdi', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4><p><b>et</b> vārds ar <b>vienu zilbi</b> → daudzskaitlī <b>bez galotnes</b></p></div>
+<div class="viz" data-viz="build" data-w="hus+=hus|māja → mājas;barn+=barn|bērns → bērni;egg+=egg|ola → olas;glass+=glass|glāze → glāzes;kart+=kart|karte → kartes"></div>
+<p>Atceries ar bildi: <i class="no">et</i> vārds ir «pārgriezts uz pusēm», un īsajam vārdam galotnei vairs nepietiek vietas. 😉 Konteksts parāda, ka to ir daudz: <i class="no">et hus</i> — viena māja, <i class="no">to hus</i> — divas mājas, <i class="no">mange hus</i> — daudz māju.</p>` },
+    { h: 'Visas četras formas', html: `
+<p>Noteiktajā daudzskaitlī («tās mašīnas») pievieno <b>-ene</b>:</p>
+<div class="tbl"><table><thead><tr><th>vienskaitlis</th><th>«tā»</th><th>daudzskaitlis</th><th>«tās»</th></tr></thead><tbody>
+<tr><td><i class="no">en bil</i></td><td><i class="no">bilen</i></td><td><i class="no">biler</i></td><td><i class="no">bil<b>ene</b></i></td></tr>
+<tr><td><i class="no">ei jente</i></td><td><i class="no">jenta</i></td><td><i class="no">jenter</i></td><td><i class="no">jent<b>ene</b></i></td></tr>
+<tr><td><i class="no">et eple</i></td><td><i class="no">eplet</i></td><td><i class="no">epler</i></td><td><i class="no">epl<b>ene</b></i></td></tr>
+<tr><td><i class="no">et hus</i></td><td><i class="no">huset</i></td><td><i class="no">hus</i></td><td><i class="no">hus<b>ene</b></i></td></tr>
+</tbody></table></div>
+<p>Kad mācies jaunu lietvārdu, vislabāk iegaumēt visas četras formas — kā dziesmiņu: <i class="no">en bil, bilen, biler, bilene</i>.</p>` },
+    { h: 'Vārdi ar saviem noteikumiem', html: `
+<div class="tbl"><table><thead><tr><th>vienskaitlis</th><th>daudzskaitlis</th><th>«tie, tās»</th><th>nozīme</th></tr></thead><tbody>
+<tr><td><i class="no">en mann</i></td><td><i class="no"><b>menn</b></i></td><td><i class="no">mennene</i></td><td>vīrietis → vīrieši</td></tr>
+<tr><td><i class="no">et barn</i></td><td><i class="no">barn</i></td><td><i class="no"><b>barna</b></i></td><td>bērns → bērni</td></tr>
+<tr><td><i class="no">ei bok</i></td><td><i class="no"><b>bøker</b></i></td><td><i class="no">bøkene</i></td><td>grāmata → grāmatas</td></tr>
+<tr><td><i class="no">en bror</i></td><td><i class="no"><b>brødre</b></i></td><td><i class="no">brødrene</i></td><td>brālis → brāļi</td></tr>
+<tr><td><i class="no">en far</i></td><td><i class="no"><b>fedre</b></i></td><td><i class="no">fedrene</i></td><td>tēvs → tēvi</td></tr>
+<tr><td><i class="no">ei mor</i></td><td><i class="no"><b>mødre</b></i></td><td><i class="no">mødrene</i></td><td>māte → mātes</td></tr>
+<tr><td><i class="no">en fot</i></td><td><i class="no"><b>føtter</b></i></td><td><i class="no">føttene</i></td><td>pēda → pēdas</td></tr>
+<tr><td><i class="no">en sko</i></td><td><i class="no"><b>sko</b></i></td><td><i class="no">skoene</i></td><td>kurpe → kurpes</td></tr>
+<tr><td><i class="no">en lærer</i></td><td><i class="no">lærer<b>e</b></i></td><td><i class="no">lærer<b>ne</b></i></td><td>skolotājs → skolotāji</td></tr>
+</tbody></table></div>
+<div class="box lv"><h4>🇱🇻 Latvietim tas ir pazīstami</h4><p>Arī latviešu valodā ir vārdi, kur mainās sakne, — piemēram, «brālis → brāļi». Norvēģu <i class="no">mann → menn</i>, <i class="no">bok → bøker</i>, <i class="no">fot → føtter</i> ir līdzīgi: mainās patskanis vārda vidū. Šos vārdus vienkārši iegaumē.</p></div>
+<div class="box"><h4>💡 mange — daudz</h4><p>Pēc skaitļa (izņemot «viens») un pēc <i class="no">mange</i> (daudz) — daudzskaitlis: <i class="no">to biler</i>, <i class="no">sju søsken</i>, <i class="no">mange øyer</i>.</p></div>` }
+  ],
+  words: [
+    ['biler', 'mašīnas', 'bī:lər', '🚗🚙'],
+    ['jenter', 'meitenes', 'jentər', '👧👧'],
+    ['epler', 'āboli', 'eplər', '🍎🍏'],
+    ['hus', 'mājas', 'hʉ:s', '🏠🏡'],
+    ['barn', 'bērni', 'bā(r)n', '👶👧'],
+    ['menn', 'vīrieši', 'men', '👨👨'],
+    ['bøker', 'grāmatas', 'bø:kər', '📚'],
+    ['en bror', 'brālis', 'brūr', '👦'],
+    ['brødre', 'brāļi', 'brødrə', '👦👦'],
+    ['en fot', 'pēda, kāja', 'fūt', '🦶'],
+    ['føtter', 'pēdas', 'føttər', '👣'],
+    ['ei søster', 'māsa', 'søstər', '👧'],
+    ['mange', 'daudz (skaitāmu)', 'maŋə', '🔢'],
+    ['en fugl', 'putns', 'fʉ:l', '🐦'],
+    ['fugler', 'putni', 'fʉ:lər', '🐦🐦']
+  ],
+  read: [
+    ['to biler og tre hus', 'tū bī:lər o trē hʉ:s', 'divas mašīnas un trīs mājas', '🚗🚗🏠'],
+    ['Barna leker.', 'bā(r)na lē:kər', 'Bērni rotaļājas.', '🧸'],
+    ['mange øyer', 'maŋə øyər', 'daudz salu', '🏝️🏝️'],
+    ['Jeg har to brødre.', 'jæi hār tū brødrə', 'Man ir divi brāļi.', '👦👦'],
+    ['Bøkene er gamle.', 'bø:kənə ær gamlə', 'Grāmatas ir vecas.', '📚']
+  ],
+  ex: [
+    { type: 'gap', t: 'Daudzskaitlis', h: 'Uzraksti daudzskaitli (bez artikula).', lvq: true, items: [
+      { q: 'en bil → to ___', a: 'biler' },
+      { q: 'ei jente → to ___', a: 'jenter' },
+      { q: 'et eple → to ___', a: 'epler' },
+      { q: 'et hus → to ___', a: 'hus', why: 'Īss et vārds — bez galotnes.' },
+      { q: 'en stol → to ___', a: 'stoler' },
+      { q: 'et barn → to ___', a: 'barn' },
+      { q: 'en mann → to ___', a: 'menn', why: 'Izņēmums.' },
+      { q: 'ei bok → to ___', a: 'bøker', why: 'Izņēmums: o → ø.' },
+      { q: 'en hund → to ___', a: 'hunder' },
+      { q: 'et glass → to ___', a: 'glass' }
+    ] },
+    { type: 'sort', t: 'Kāds daudzskaitlis?', cats: ['+ er', '+ r', 'bez galotnes', 'izņēmums'], items: [
+      ['bil', 0], ['katt', 0], ['jente', 1], ['eple', 1], ['hus', 2], ['egg', 2], ['mann', 3, '*menn*.'], ['bok', 3, '*bøker*.'], ['kake', 1], ['kart', 2], ['venn', 0], ['bror', 3, '*brødre*.']
+    ] },
+    { type: 'gap', t: '«Tie, tās» — noteiktais daudzskaitlis', h: 'Pievieno *-ene*.', lvq: true, items: [
+      { q: 'biler → ___', a: 'bilene' },
+      { q: 'jenter → ___', a: 'jentene' },
+      { q: 'hus → ___', a: 'husene' },
+      { q: 'epler → ___', a: 'eplene' },
+      { q: 'barn → ___', a: 'barna', why: 'Izņēmums: *barna*.' }
+    ] },
+    { type: 'match', t: 'Vienskaitlis un daudzskaitlis', pairs: [
+      ['en mann', 'menn'], ['ei bok', 'bøker'], ['en fot', 'føtter'], ['en bror', 'brødre'], ['en far', 'fedre'], ['ei mor', 'mødre'], ['en sko', 'sko']
+    ] },
+    { type: 'choice', t: 'Atrodi pareizo', items: [
+      { q: 'divi bērni', o: ['*to barner*', '*to barn*'], a: 1 },
+      { q: 'trīs vīrieši', o: ['*tre menn*', '*tre manner*'], a: 0 },
+      { q: 'daudz mašīnu', o: ['*mange bil*', '*mange biler*'], a: 1, why: 'Pēc *mange* — daudzskaitlis.' },
+      { q: 'divas mājas', o: ['*to huser*', '*to hus*'], a: 1 },
+      { q: 'tās grāmatas', o: ['*bøkene*', '*bokene*'], a: 0 }
+    ] },
+    { type: 'order', t: 'Saliec teikumu', items: [
+      { w: 'Pelle har sju søsken.', lv: 'Pellem ir septiņi brāļi un māsas.' },
+      { w: 'Vi har to katter.', lv: 'Mums ir divi kaķi.' },
+      { w: 'Det er mange øyer på Røst.', lv: 'Røst ir daudz salu.' },
+      { w: 'Barna spiser epler.', lv: 'Bērni ēd ābolus.' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Galvenā daudzskaitļa galotne ir *-er*.', a: true },
+      { q: '*et hus* daudzskaitlī ir *huser*.', a: false, why: 'Īss et vārds — *hus*.' },
+      { q: 'Noteiktā daudzskaitļa galotne ir *-ene*.', a: true },
+      { q: 'Pēc *mange* lieto vienskaitli.', a: false },
+      { q: '*en sko* daudzskaitlī ir *sko*.', a: true }
+    ] }
+  ],
+  story: {
+    title: '12. nodaļa. Søsknene ler ikke mer',
+    intro: 'Pelle turpina trenēties. Meklē daudzskaitļa formas.',
+    p: [
+      ['Pelle har sju søsken. De er store, og de flyr langt.', 'Pellem ir septiņi brāļi un māsas. Viņi ir lieli un lido tālu.'],
+      ['Hver dag ler søsknene: «Se på Pelle! Han flyr som ei høne!»', 'Katru dienu brāļi un māsas smejas: «Paskat uz Pelli! Viņš lido kā vista!»'],
+      ['Men Pelle øver og øver. Først flyr han over to øyer.', 'Bet Pelle trenējas un trenējas. Vispirms viņš pārlido divas salas.'],
+      ['Så flyr han over fem øyer. Så over ti!', 'Tad piecas salas. Tad desmit!'],
+      ['En dag flyr han rundt mange øyer og over mange båter.', 'Kādu dienu viņš aplido daudzas salas un lido pāri daudzām laivām.'],
+      ['Søsknene ser på ham. De ler ikke mer. «Bra, Pelle!» roper de.', 'Brāļi un māsas skatās uz viņu. Viņi vairs nesmejas. «Malacis, Pelle!» viņi sauc.'],
+      ['Pelle er glad. Vingene er sterke nå.', 'Pelle ir priecīgs. Spārni tagad ir stipri.']
+    ],
+    gl: [['søsknene', 'brāļi un māsas (tie)'], ['store', 'lieli'], ['først', 'vispirms'], ['rundt', 'apkārt'], ['ikke mer', 'vairs ne'], ['roper', 'sauc, kliedz'], ['vingene', 'spārni (tie)'], ['sterke', 'stipri']],
+    end: 'Røst nav viena sala, bet simtiem mazu saliņu un klinšu jūrā. Lidot pāri tām — labs treniņš jaunam tuklītim.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hvor mange søsken har Pelle? — Cik brāļu un māsu ir Pellem?', o: ['*fem*', '*sju*', '*ti*'], a: 1 },
+      { q: 'Hva gjør søsknene hver dag? — Ko brāļi un māsas dara katru dienu?', o: ['*De ler.*', '*De sover.*', '*De leser.*'], a: 0 },
+      { q: 'Hvor mange øyer flyr Pelle over først? — Cik salas Pelle pārlido vispirms?', o: ['*to*', '*fem*', '*ti*'], a: 0 },
+      { q: 'Hvordan er vingene nå? — Kādi tagad ir spārni?', o: ['*små*', '*sterke*', '*trøtte*'], a: 1 }
+    ] }
+  }
+});
+
 </script>
 <script>
 // Vizualizācijas kursa teorijā. Teorijas HTML ieliek tukšu <div class="viz" data-viz="…" …></div>, dzinējs izsauc VIZ.mount(el).
@@ -1247,7 +2035,25 @@ L({
     el.innerHTML = `<div class="vz-card"><div class="vz-tones">${curve(c1, '1. tonis', '<i class="no">bønder</i> — zemnieki')}${curve(c2, '2. tonis', '<i class="no">bønner</i> — pupas')}</div><p class="vz-say">Līnija — balss augstums vārda laikā (austrumnorvēģu izruna, vienkāršoti).</p></div>`;
   }
 
-  const ALL = { mouth, vowels, diph, len, flow, ghost, stress, tone };
+  // ---------- vārda «būvēšana»: data-w="lese+r=leser|lasīt → lasa;jent(e)+a=jenta" (iekavās — burti, kas pazūd) ----------
+  function build(el) {
+    el.innerHTML = `<div class="vz-card vz-build">${el.dataset.w.split(';').map((x, i) => {
+      const [f, lv] = x.split('|'), [lhs, res] = f.split('='), [stem, suf] = lhs.split('+');
+      const st = esc(stem).replace(/\(([^)]+)\)/g, '<s>$1</s>'), n = suf ? suf.length : 0;
+      return `<div class="vz-bw" style="--d:${i * 0.35}s"><span class="vz-stem">${st}</span>${suf ? `<span class="vz-plus">+</span><span class="vz-suf">${esc(suf)}</span>` : ''}<span class="vz-eq">→</span><span class="vz-res">${esc(res.slice(0, res.length - n))}<b>${esc(res.slice(res.length - n))}</b></span>${lv ? `<span class="vz-blv">${esc(lv)}</span>` : ''}</div>`; }).join('')}</div>`;
+  }
+  // ---------- dialogs: data-a="Pelle" data-b="Ola" data-c="A|Hei!|Čau!;B|…" ----------
+  function chat(el) {
+    const who = { A: el.dataset.a || 'A', B: el.dataset.b || 'B' };
+    el.innerHTML = `<div class="vz-card vz-chat">${el.dataset.c.split(';').map((x, i) => { const [w, no, lv] = x.split('|'); return `<div class="vz-msg ${w === 'B' ? 'r' : ''}" style="--d:${i * 0.6}s"><span class="vz-who">${esc(who[w])}</span><span class="vz-bub"><span class="vz-mno">${esc(no)}</span><span class="vz-mlv">${esc(lv || '')}</span></span></div>`; }).join('')}</div>`;
+  }
+  // ---------- diennakts josla sveicieniem ----------
+  function day(el) {
+    const D = [['🌅', 'God morgen!', 'labrīt (līdz ~10)'], ['☀️', 'God dag!', 'labdien (oficiāli)'], ['🌇', 'God kveld!', 'labvakar'], ['🌙', 'God natt!', 'ar labu nakti (atvadoties)']];
+    el.innerHTML = `<div class="vz-card"><div class="vz-day">${D.map(([e, no, lv]) => `<div><span class="vz-de">${e}</span><b>${no}</b><span>${lv}</span></div>`).join('')}</div><p class="vz-say">Visu dienu der vienkāršais <b>Hei!</b> — tas ir kā latviešu «sveiki» un «čau» reizē.</p></div>`;
+  }
+
+  const ALL = { mouth, vowels, diph, len, flow, ghost, stress, tone, build, chat, day };
   window.VIZ = { mount(root) { root.querySelectorAll('.viz[data-viz]').forEach(el => { const f = ALL[el.dataset.viz]; if (f) try { f(el); } catch (e) { el.textContent = ''; } }); } };
 })();
 
@@ -1433,7 +2239,7 @@ L({
     if (L.pelle) h += pelle(L.pelle);
     if (L.goals) h += `<div class="box"><h4>Pēc šīs nodarbības tu varēsi</h4><ul class="goals">${L.goals.map(g => `<li>${fmt(g)}</li>`).join('')}</ul></div>`;
     h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}${L.read ? '<a href="#" data-goto="t-rd">👀 Izlasi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}</nav>`;
-    h += `<div id="t-th">${(L.th || []).map(s => (s.h ? `<h2>${fmt(s.h)}</h2>` : '') + trHTML(s.html)).join('')}</div>`;
+    h += `<div id="t-th">${(L.th || []).map(s => (s.h ? `<h2>${fmt(s.h)}</h2>` : '') + trHTML(s.html || '') + (s.cols ? genderCols(s.cols) : '') + (s.cards ? wordGrid(s.cards) : '') + (s.after ? trHTML(s.after) : '')).join('')}</div>`;
     if (L.words && L.n === 1) h += `<h2 id="t-w">🖍 Nodarbības vārdi</h2>${CARDKEY()}`;
     if (L.words) h += `${L.n === 1 ? '' : '<h2 id="t-w">🖍 Nodarbības vārdi</h2>'}<p class="sub">Izrunā katru vārdu skaļi. Lietvārdiem krāsa un zīme rāda dzimti: ūsas — <b class="gl g-en">en</b>, bantīte — <b class="gl g-ei">ei</b>, pārgriezts — <b class="gl g-et">et</b>.</p>${wordGrid(L.words)}`;
     if (L.read) h += `<h2 id="t-rd">👀 Izlasi pats</h2><p class="sub">Vispirms izlasi frāzi skaļi bez palīdzības. Tad pieskaries kartītei — parādīsies izruna un tulkojums.</p><div class="rd-g">${L.read.map((r, i) => `<button type="button" class="rd" style="--rd:${RDC[i % RDC.length]}"><span class="rd-e">${esc(r[3] || '')}</span><span class="rd-no">${esc(r[0])}</span><span class="rd-tr">${trx('[' + esc(r[1]) + ']')}</span><span class="rd-lv">${esc(r[2])}</span><span class="rd-hint">👆 pieskaries, lai pārbaudītu</span></button>`).join('')}</div>`;

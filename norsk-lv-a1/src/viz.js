@@ -138,6 +138,24 @@
     el.innerHTML = `<div class="vz-card"><div class="vz-tones">${curve(c1, '1. tonis', '<i class="no">bønder</i> — zemnieki')}${curve(c2, '2. tonis', '<i class="no">bønner</i> — pupas')}</div><p class="vz-say">Līnija — balss augstums vārda laikā (austrumnorvēģu izruna, vienkāršoti).</p></div>`;
   }
 
-  const ALL = { mouth, vowels, diph, len, flow, ghost, stress, tone };
+  // ---------- vārda «būvēšana»: data-w="lese+r=leser|lasīt → lasa;jent(e)+a=jenta" (iekavās — burti, kas pazūd) ----------
+  function build(el) {
+    el.innerHTML = `<div class="vz-card vz-build">${el.dataset.w.split(';').map((x, i) => {
+      const [f, lv] = x.split('|'), [lhs, res] = f.split('='), [stem, suf] = lhs.split('+');
+      const st = esc(stem).replace(/\(([^)]+)\)/g, '<s>$1</s>'), n = suf ? suf.length : 0;
+      return `<div class="vz-bw" style="--d:${i * 0.35}s"><span class="vz-stem">${st}</span>${suf ? `<span class="vz-plus">+</span><span class="vz-suf">${esc(suf)}</span>` : ''}<span class="vz-eq">→</span><span class="vz-res">${esc(res.slice(0, res.length - n))}<b>${esc(res.slice(res.length - n))}</b></span>${lv ? `<span class="vz-blv">${esc(lv)}</span>` : ''}</div>`; }).join('')}</div>`;
+  }
+  // ---------- dialogs: data-a="Pelle" data-b="Ola" data-c="A|Hei!|Čau!;B|…" ----------
+  function chat(el) {
+    const who = { A: el.dataset.a || 'A', B: el.dataset.b || 'B' };
+    el.innerHTML = `<div class="vz-card vz-chat">${el.dataset.c.split(';').map((x, i) => { const [w, no, lv] = x.split('|'); return `<div class="vz-msg ${w === 'B' ? 'r' : ''}" style="--d:${i * 0.6}s"><span class="vz-who">${esc(who[w])}</span><span class="vz-bub"><span class="vz-mno">${esc(no)}</span><span class="vz-mlv">${esc(lv || '')}</span></span></div>`; }).join('')}</div>`;
+  }
+  // ---------- diennakts josla sveicieniem ----------
+  function day(el) {
+    const D = [['🌅', 'God morgen!', 'labrīt (līdz ~10)'], ['☀️', 'God dag!', 'labdien (oficiāli)'], ['🌇', 'God kveld!', 'labvakar'], ['🌙', 'God natt!', 'ar labu nakti (atvadoties)']];
+    el.innerHTML = `<div class="vz-card"><div class="vz-day">${D.map(([e, no, lv]) => `<div><span class="vz-de">${e}</span><b>${no}</b><span>${lv}</span></div>`).join('')}</div><p class="vz-say">Visu dienu der vienkāršais <b>Hei!</b> — tas ir kā latviešu «sveiki» un «čau» reizē.</p></div>`;
+  }
+
+  const ALL = { mouth, vowels, diph, len, flow, ghost, stress, tone, build, chat, day };
   window.VIZ = { mount(root) { root.querySelectorAll('.viz[data-viz]').forEach(el => { const f = ALL[el.dataset.viz]; if (f) try { f(el); } catch (e) { el.textContent = ''; } }); } };
 })();

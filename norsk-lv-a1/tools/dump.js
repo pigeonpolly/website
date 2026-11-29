@@ -4,7 +4,7 @@ const R = path.join(__dirname, '..'), ctx = { window: {} }; vm.createContext(ctx
 vm.runInContext('window.LESSONS=[];function L(o){window.LESSONS.push(o);}', ctx);
 for (const f of fs.readdirSync(path.join(R, 'lessons')).filter(f => /^(\d\d|plan|cheat)\.js$/.test(f)).sort()) vm.runInContext(fs.readFileSync(path.join(R, 'lessons', f), 'utf8'), ctx, { filename: f });
 const out = []; // [lesson, kur, teksts]
-const marked = (n, where, s) => { if (typeof s !== 'string') return; for (const m of s.matchAll(/\*([^*]+)\*/g)) out.push([n, where, m[1]]); for (const m of s.matchAll(/<i class="no">(.*?)<\/i>/g)) out.push([n, where, m[1]]); };
+const marked = (n, where, s) => { if (typeof s !== 'string') return; for (const m of s.matchAll(/\*([^*]+)\*/g)) out.push([n, where, m[1]]); for (const m of s.matchAll(/<i class="no">(.*?)<\/i>/g)) out.push([n, where, m[1].replace(/<[^>]+>/g, '')]); };
 const walk = (n, where, o) => { if (typeof o === 'string') marked(n, where, o); else if (Array.isArray(o)) o.forEach(x => walk(n, where, x)); else if (o && typeof o === 'object') Object.values(o).forEach(x => walk(n, where, x)); };
 for (const L of ctx.window.LESSONS) {
   const n = L.n;
@@ -23,4 +23,10 @@ for (const L of ctx.window.LESSONS) {
   if (L.story) { L.story.p.forEach(p => out.push([n, 'story', p[0]])); (L.story.gl || []).forEach(g => out.push([n, 'gloss', g[0]])); }
 }
 for (const s of ctx.window.CHEAT || []) walk(0, 'cheat', s);
-process.stdout.write(JSON.stringify({ fake: ctx.window.LESSONS.flatMap(L => L.fake || []), texts: out, words: ctx.window.LESSONS.flatMap(L => (L.words || []).map(w => [L.n, w[0]])) }));
+// dzimtes šķirošana (cats sākas ar en/ei/et) un kartītes teorijā — arī uz dzimtes pārbaudi
+const gw = []; for (const L of ctx.window.LESSONS) {
+  (L.words || []).forEach(w => gw.push([L.n, w[0]]));
+  (L.th || []).forEach(s => (s.cols || []).concat(s.cards || []).forEach(w => { gw.push([L.n, w[0]]); out.push([L.n, 'cards', w[0]]); }));
+  (L.ex || []).forEach(e => { if (e.type === 'sort' && e.cats.every(c => /^(en|ei|et)\b/.test(c))) e.items.forEach(it => gw.push([L.n, e.cats[it[1]].slice(0, 2) + ' ' + it[0]])); });
+}
+process.stdout.write(JSON.stringify({ fake: ctx.window.LESSONS.flatMap(L => L.fake || []), texts: out, words: gw }));
