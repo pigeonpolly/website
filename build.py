@@ -96,6 +96,9 @@ PAGES = [
     # магазин артов для печати (товары на Ko-fi); Room 811 в меню вместо «Polly in Norway» (Алина 29.11.2026)
     ("prints", "Art prints · shop", "prints.html",
      "Buy reproductions of hand-painted ink and watercolour art by Alina Otkinska as high-resolution files: print at home or in any print shop. Not AI, not stock."),
+    # работа из магазина /prints/ с плашкой «Бесплатно»: раскраска World Breakfasts (PDF в Drive, Алина 29.11.2026)
+    ("world-breakfasts", "World Breakfasts · free coloring book", "world-breakfasts.html",
+     "World Breakfasts: a free coloring book by Alina Otkinska with breakfasts from Italy, Cuba, China, England, Spain and more, drawn by hand in ink. Download the PDF and print it at home."),
     # работа из магазина /prints/: «Pigeon Polly — Autumn Leaves» (PP-13), тушь + акварель (Алина 29.11.2026)
     ("autumn-leaves", "Autumn Leaves · art print", "autumn-leaves.html",
      "Pigeon Polly on an autumn train with a mug of tea: an ink and watercolour painting by Alina Otkinska. Buy the high-resolution file and print it at home, A5 or 7x5 in, RGB and CMYK."),
@@ -129,7 +132,7 @@ PAGES = [
 # готовые, но пока не открытые страницы: не попадают в sitemap
 UNLISTED = {"blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop", "calendar-2027"}  # calendar-2027 — убрать отсюда после 1.01.2027 (тогда в sitemap и поиск)
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
-V2 = {"", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves"}
+V2 = {"", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
 # ключ правок «Править страницу» (data-ppb): у новых страниц — прежний, с /preview/, чтобы сохранённые правки не потерялись
 EDIT_KEY = {"": "preview", "learn": "preview-learn", "books": "preview-guides", "sketchbook": "preview-about"}
@@ -750,7 +753,8 @@ def v2_books():
         lbl = '<span class="lbl">Soon</span>' if b in soon else ""
         tiles.append(f'<a class="b{i}" href="{esc(b["url"])}"{ext}>{lbl}<img src="/{esc(b["cover"])}" alt="{esc(title)}" loading="lazy"></a>')
     hand = '<span class="hand">start with this one ↑</span>' if out and out[0] not in soon else ""
-    link = (f'<a class="btn ghost" href="{esc(free[0]["url"])}" target="_blank" rel="noopener">Free colouring book →</a>' if free else "")
+    # раскраска «World Breakfasts» с 29.11.2026 — не в книгах, а в магазине /world-breakfasts/ (Ko-fi, бесплатно)
+    link = '<a class="btn ghost" href="/world-breakfasts/">Free colouring book →</a>'
     return '<div class="books">' + "".join(tiles) + hand + "</div>", link
 
 

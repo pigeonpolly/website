@@ -4,6 +4,7 @@
   var b = document.querySelector('.c27-kofi'), KOFI = b ? b.getAttribute('data-kofi') : '';
   if (b) {
     if (KOFI) b.href = KOFI;
+    else if (b.getAttribute('href').charAt(0) !== '#') { /* нет Ko-fi, но есть запасная ссылка (раскраска — PDF в Drive) */ }
     else { b.setAttribute('aria-disabled', 'true'); b.removeAttribute('target'); var s = document.querySelector('.c27-soon'); if (s) s.hidden = false; }
   }
   var z = document.getElementById('c27-z'); if (!z) return;
