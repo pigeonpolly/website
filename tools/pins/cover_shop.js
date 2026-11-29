@@ -1,4 +1,4 @@
-// Шапки профилей под новую стратегию (Алина 29.11.2026: фокус — репродукции её картин для печати, + бесплатные уроки и письмо раз в неделю).
+// Шапки профилей под новую стратегию (Алина 29.11.2026: фокус — репродукции её картин для печати, + бесплатные уроки и палитры; без календаря и без «weekly letter» — Алина 29.11).
 // Стиль — как tools/pins/cover.js (зима v2), три размера:
 //   pinterest 1920×1080 (16:9; важное — по центру высоты, правый верх свободен — там кнопки),
 //   facebook 1640×624 (на телефоне видна середина x 265–1375; на компьютере низ слева закрывает фото профиля),
@@ -15,13 +15,13 @@ const line = (w, sw) => `<svg width="${w}" height="${sw * 6}" viewBox="0 0 420 4
 // s — масштаб текста, x/y — левый верх текстового блока, art — рамки картин
 const L = {
   pinterest: { W: 1920, H: 1080, s: 1, x: 150, y: 170, sub: 760,
-    arts: [{ src: 'v2/hero-winter.jpg', x: 1010, y: 200, w: 700, h: 560, r: 2, pos: 'center 40%' }, { src: 'calendar-2027/11.jpg', x: 1560, y: 470, w: 250, h: 330, r: -4, pos: 'center 30%' }],
+    arts: [{ src: 'v2/hero-winter.jpg', x: 1010, y: 200, w: 700, h: 560, r: 2, pos: 'center 40%' }, { src: 'v2/hero-autumn.jpg', x: 1560, y: 470, w: 250, h: 330, r: -4, pos: '22% center' }],
     badge: { x: 930, y: 700, w: 180 }, cap: { x: 1180, y: 830, t: 'every window painted by hand' } },
   facebook: { W: 1640, H: 624, s: .62, ss: 1.3, x: 300, y: 50, sub: 540,
-    arts: [{ src: 'v2/hero-winter.jpg', x: 900, y: 70, w: 430, h: 340, r: 2, pos: 'center 40%' }, { src: 'calendar-2027/11.jpg', x: 1250, y: 250, w: 170, h: 225, r: -4, pos: 'center 30%' }],
+    arts: [{ src: 'v2/hero-winter.jpg', x: 900, y: 70, w: 430, h: 340, r: 2, pos: 'center 40%' }, { src: 'v2/hero-autumn.jpg', x: 1250, y: 250, w: 170, h: 225, r: -4, pos: '22% center' }],
     badge: { x: 840, y: 400, w: 120 }, cap: { x: 990, y: 470, t: 'painted by hand' } },
   kofi: { W: 1500, H: 500, s: .5, ss: 1.4, x: 250, y: 44, sub: 500,
-    arts: [{ src: 'v2/hero-winter.jpg', x: 820, y: 60, w: 360, h: 290, r: 2, pos: 'center 40%' }, { src: 'calendar-2027/11.jpg', x: 1110, y: 200, w: 150, h: 200, r: -4, pos: 'center 30%' }],
+    arts: [{ src: 'v2/hero-winter.jpg', x: 820, y: 60, w: 360, h: 290, r: 2, pos: 'center 40%' }, { src: 'v2/hero-autumn.jpg', x: 1110, y: 200, w: 150, h: 200, r: -4, pos: '22% center' }],
     badge: { x: 770, y: 330, w: 100 }, cap: { x: 900, y: 400, t: 'painted by hand' } },
 };
 
@@ -49,7 +49,7 @@ h1 em svg{position:absolute;left:-4px;bottom:-${px(10)};width:100%}
 <div class="tx"><div class="ed">Pigeon Polly Art Lab</div>
 <div class="pill">HAND-PAINTED ART PRINTS · INK &amp; WATERCOLOUR</div>
 <h1>Paintings for<br><em>your walls${line(10, 1)}</em></h1>
-<div class="sub">Reproductions of my paintings to print at home — plus free lessons and a weekly letter from the studio.</div>
+<div class="sub">Reproductions of my paintings to print at home — plus free drawing lessons and colour palettes.</div>
 <div class="btn">▶&nbsp; pigeonpolly.com/prints</div></div>
 ${o.arts.map((a, i) => `<div class="art" style="left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px;transform:rotate(${a.r}deg)"><img src="${U(a.src)}" style="object-position:${a.pos}"></div>${i ? '' : `<div class="tape" style="left:${a.x + a.w / 2 - 80 * s}px;top:${a.y - 20 * s}px"></div>`}`).join('')}
 <img class="badge" src="${U('logo/v3/pigeon-polly-color-winter-transparent-4000.png')}" style="left:${o.badge.x}px;top:${o.badge.y}px;width:${o.badge.w}px">
