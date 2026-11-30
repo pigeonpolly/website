@@ -2,6 +2,12 @@
 
 Задача Алины 29.11.2026: полный курс A1 (букмол) на латышском, один HTML-файл без озвучки — Алина сама разместит на другом сайте. Основа — учебник /norsk/ (тупик Пелле, повесть). Важно: фактчекинг, ноль ошибок в грамматике, сначала произношение, много самопроверки, повесть Пелле с законченной частью A1 без спойлеров.
 
+## На сайте (30.11, на проверке у Алины)
+- `/norsk-lv/` — build.py собирает курс (`norsk-lv-a1/tools/build.py`) в `site/norsk-lv/index.html` + `noindex`, не в sitemap. worker/index.js перед `sitePage`: открыт только админу (как /norway/workshop/), остальным 403.
+- Кабинет «📘 Мои учебники» (site/assets/cabinet.js `BOOK.norsklv`, обложка `site/images/books/textbook-norsk-lv.webp`) — книжечка видна только админу (`u.admin`).
+- Когда Алина разместит курс у себя: убрать замок или книжечку — и строку в docs/retired.md, если страница уходит с сайта.
+- Локальная проверка: wrangler dev через обёртку `export default` (новый wrangler не принимает `export const CAL27_OPEN` из worker/index.js).
+
 ## Где что
 - `norsk-lv-a1/lessons/plan.js` — 24 урока в 4 блоках (BLOCKS, PLAN); готовый урок — `lessons/NN.js` → `L({...})`, пока нет — карточка «drīzumā».
 - `lessons/cheat.js` — «🗣 Izrunas špikeris» (#/izruna). Словарь #/vardnica собирается из words уроков.

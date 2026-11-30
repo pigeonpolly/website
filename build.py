@@ -11,6 +11,8 @@ import json
 import runpy
 import pathlib
 import re
+import subprocess
+import sys
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
@@ -906,8 +908,16 @@ def build():
             d = OUT / prefix if prefix else OUT
             d.mkdir(parents=True, exist_ok=True)
             (d / f"{code}.html").write_text(bust(nf))
+    # курс «Norsk A1 latviski» (norsk-lv-a1/, docs/norsk-lv-a1.md) → /norsk-lv/: собирается своим build.py, на сайте только Алине (worker), не в sitemap
+    nlv = ROOT / "norsk-lv-a1" / "tools" / "build.py"
+    if nlv.exists():
+        nlv_out = OUT / "norsk-lv" / "index.html"
+        nlv_out.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run([sys.executable, str(nlv), str(nlv_out)], check=True, stdout=subprocess.DEVNULL)
+        nlv_html = nlv_out.read_text(encoding="utf-8").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
+        nlv_out.write_text(nlv_html, encoding="utf-8")
     # sitemap
-    urls = "".join(f"<url><loc>{SITE_URL}/{(v + '/') if v else ''}{(p + '/') if p else ''}</loc></url>"
+    urls ="".join(f"<url><loc>{SITE_URL}/{(v + '/') if v else ''}{(p + '/') if p else ''}</loc></url>"
                    for p, *_ in PAGES if p not in UNLISTED for v in LANGS.values())
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')

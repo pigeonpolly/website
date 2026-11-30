@@ -244,6 +244,13 @@ async function pageFetch(req, env, url, p) {
       return new Response(LOCKED, { status: 403, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } });
     }
   }
+  // /norsk-lv/ — курс «Norsk A1 latviski» (norsk-lv-a1/, docs/norsk-lv-a1.md): на проверке у Алины, открыт только ей
+  if (/^\/(?:ru\/|lv\/)?norsk-lv(?:\/index\.html)?\/?$/.test(p)) {
+    const u = env.DB ? await currentUser(req, env).catch(() => null) : null;
+    if (!(u && await isAdmin(u, env).catch(() => false))) {
+      return new Response(LOCKED, { status: 403, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } });
+    }
+  }
   return await sitePage(req, env, url);
 }
 // страница ошибки на языке адреса: site/(ru|lv/)404.html, 500.html, 503.html (build.py, src/pages/404.html и др.)
