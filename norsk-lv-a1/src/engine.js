@@ -191,6 +191,7 @@
       h += `<h2 id="t-st">📖 Pelles stāsts</h2><div class="story" data-story><div class="row" style="justify-content:space-between"><h3>${esc(st.title)}</h3><button type="button" class="btn small" data-act="lv">Paslēpt tulkojumu</button></div>${st.intro ? `<p class="sub">${fmt(st.intro)}</p>` : ''}${st.gl ? `<div class="gloss">${st.gl.map(g => `<span><b>${esc(g[0])}</b> — ${esc(g[1])}</span>`).join('')}</div>` : ''}${st.p.map(p => `<p class="s">${fmt(p[0])}<span class="lvt">${fmt(p[1])}</span></p>`).join('')}${st.end ? `<p class="sub"><b>${fmt(st.end)}</b></p>` : ''}</div>`;
       if (st.q) h += exHTML(st.q, 's', st.q.t || 'Jautājumi par stāstu');
     }
+    if (L.finale) h += trHTML(L.finale.replace('{pelle}', PELLE_SVG).replace('{done}', LESSONS.filter(x => lessonPct(x) >= 80).length).replace('{all}', PLAN.length || LESSONS.length));
     h += `<div class="lnav">${prev ? `<a class="btn" href="#/l/${prev.n}">← ${prev.n}. ${esc(prev.t)}</a>` : '<a class="btn" href="#/">← Uz sākumu</a>'}${next ? `<a class="btn pri" href="#/l/${next.n}">${next.n}. ${esc(next.t)} →</a>` : '<a class="btn" href="#/">Uz sākumu</a>'}</div>`;
     view().innerHTML = h;
     if (window.VIZ) window.VIZ.mount(view());

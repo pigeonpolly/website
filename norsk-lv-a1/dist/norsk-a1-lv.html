@@ -310,6 +310,33 @@ b.sp { font-weight: 700; color: var(--accent); text-decoration: underline dotted
 .numgrid div { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 5px 9px; display: flex; gap: 8px; align-items: baseline; }
 .numgrid b { font: 700 18px var(--f-ui); color: var(--accent); min-width: 26px; } .numgrid i { font-style: normal; color: var(--warm); font-weight: 600; } .numgrid span { font-size: 12.5px; color: var(--muted); }
 .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid #0002; vertical-align: -2px; margin-right: 6px; }
+/* pulkstenis, prievārdi */
+.vz-clocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+.vz-ck { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.vz-clk { width: 92px; height: 92px; }
+.vz-clk .fc { fill: var(--paper-2); stroke: var(--rule); stroke-width: 2; }
+.vz-clk .tk { stroke: var(--muted); stroke-width: 1.5; } .vz-clk .tk.b { stroke-width: 3; }
+.vz-clk .hh { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; } .vz-clk .mh { stroke: var(--warm); stroke-width: 3; stroke-linecap: round; }
+.vz-clk .ct { fill: var(--warm); }
+.vz-ck b { font: 600 16px var(--f-body); color: var(--warm); margin-top: 4px; } .vz-ck span { font-size: 12.5px; color: var(--muted); }
+.vz-preps { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.vz-pp { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.vz-pp b { font: 600 17px var(--f-body); color: var(--warm); } .vz-pp > span:last-child { font-size: 12.5px; color: var(--muted); }
+.vz-sc { position: relative; width: 80px; height: 70px; display: block; }
+.vz-sc i { position: absolute; font-style: normal; font-family: var(--emoji); line-height: 1; }
+.vz-sc .bx { font-size: 38px; left: 21px; top: 30px; } .vz-sc .ct { font-size: 28px; left: 26px; top: 2px; z-index: 2; }
+.vz-sc.i .bx { z-index: 3; top: 28px; } .vz-sc.i .ct { top: 16px; left: 29px; font-size: 24px; }
+.vz-sc.under .bx { top: 0; } .vz-sc.under .ct { top: 40px; }
+.vz-sc.ved .bx { left: 2px; } .vz-sc.ved .ct { left: 46px; top: 36px; }
+.vz-sc.bak .bx { z-index: 3; left: 18px; } .vz-sc.bak .ct { top: 20px; left: 38px; font-size: 26px; z-index: 1; }
+.vz-sc.foran .bx { top: 16px; left: 30px; font-size: 32px; } .vz-sc.foran .ct { top: 36px; left: 14px; font-size: 32px; z-index: 3; }
+.vz-sc.mellom .bx { left: -2px; top: 34px; font-size: 30px; } .vz-sc.mellom .b2 { left: 52px; } .vz-sc.mellom .ct { left: 27px; top: 38px; font-size: 26px; }
+.vz-sc.over .ct { top: -6px; } .vz-sc.over .bx { top: 34px; }
+/* diploms */
+.diploma { text-align: center; border: 3px double var(--accent); border-radius: 20px; padding: 22px 18px; margin: 28px 0 10px; background: linear-gradient(160deg, var(--accent-soft), var(--card) 70%); font-family: var(--f-ui); }
+.diploma svg { width: 90px; height: 90px; }
+.diploma h2 { margin: 6px 0; font-size: 26px; } .diploma .big { font: 700 18px var(--f-body); color: var(--warm); }
+.diploma p { margin: 8px auto; max-width: 560px; }
 
 </style>
 </head>
@@ -2669,6 +2696,726 @@ L({
   }
 });
 
+L({
+  fake: [],
+  n: 19, block: 'Ikdiena', t: 'Cik pulkstenis?', no: 'Hva er klokka?',
+  pelle: 'Mans kuģis atiet tieši trijos. Ja to nokavēšu — nākamais būs tikai rīt. Tāpēc šodien mācāmies pulksteni. Labā ziņa latviešiem: norvēģi saka «pus četri» tieši tāpat kā jūs!',
+  goals: ['pajautāt laiku: *Hva er klokka?*', 'pateikt pilnas stundas, *kvart over, halv, kvart på*', 'saprast *ti på halv fire* un *fem over halv fire*', 'pateikt, kad kaut kas notiek: *klokka tre, om morgenen*'],
+  th: [
+    { h: 'Pilnas stundas', html: `
+<div class="viz" data-viz="chat" data-a="Pelle" data-b="Mari" data-c="A|Unnskyld, hva er klokka?|Atvainojiet, cik pulkstenis?;B|Klokka er tre.|Pulkstenis ir trīs.;A|Takk!|Paldies!"></div>
+<p><i class="no">Klokka er</i> + skaitlis: <i class="no">Klokka er ett</i> (1:00 — ar <i class="no">ett</i>!), <i class="no">Klokka er to, tre, fire …</i> Var teikt arī <i class="no">klokken</i> — abi pareizi. Jautājums ir arī <i class="no">Hvor mye er klokka?</i></p>` },
+    { h: 'Ceturkšņi un puse', html: `
+<div class="viz" data-viz="clock" data-t="3:00|klokka tre;3:15|kvart over tre|ceturksnis pāri trijiem;3:30|halv fire|pusčetri;3:45|kvart på fire|bez ceturkšņa četri"></div>
+<div class="box lv"><h4>🇱🇻 Tāpat kā latviski!</h4><p><i class="no">halv fire</i> — burtiski «pus četri» — ir <b>3:30</b>, nevis 4:30. Tieši tā, kā latviski «pusčetri». Angliski runājošie te bieži kļūdās, latvieši — nē. 😉</p></div>
+<div class="scheme"><h4>🧩 Vārdi</h4><p><b>over</b> — pāri &nbsp;·&nbsp; <b>på</b> — bez (līdz) &nbsp;·&nbsp; <b>kvart</b> — ceturksnis &nbsp;·&nbsp; <b>halv</b> — puse</p></div>` },
+    { h: 'Minūtes: viss ap «pusi»', html: `
+<p>Minūtes no :20 līdz :40 norvēģi skaita no <b>puses</b>:</p>
+<div class="viz" data-viz="clock" data-t="3:05|fem over tre;3:10|ti over tre;3:20|ti på halv fire|10 min līdz pusei;3:25|fem på halv fire;3:35|fem over halv fire|5 min pēc puses;3:40|ti over halv fire;3:50|ti på fire;3:55|fem på fire"></div>
+<p><i class="no">ti på halv fire</i> = desmit minūtes līdz «pus četriem» = <b>3:20</b>. Sākumā izklausās sarežģīti, bet tā ir tikai iemaņa: atrodi «pusi» un skaiti no tās.</p>
+<div class="box"><h4>💡 Oficiāli — 24 stundas</h4><p>Vilcienu un kuģu sarakstos, ziņās un darbā lieto 24 stundu laiku: <i class="no">klokka femten tretti</i> — 15:30. Sarunā biežāk — <i class="no">halv fire</i>.</p></div>` },
+    { h: 'Kad?', html: `
+<div class="tbl"><table><tbody>
+<tr><td><i class="no">Når går båten?</i></td><td><i class="no">Klokka tre.</i></td><td>Kad atiet kuģis? Trijos.</td></tr>
+<tr><td><i class="no">om morgenen</i></td><td>no rīta</td><td><i class="no">om ettermiddagen</i> — pēcpusdienā</td></tr>
+<tr><td><i class="no">om kvelden</i></td><td>vakarā</td><td><i class="no">om natta</i> — naktī</td></tr>
+<tr><td><i class="no">tidlig</i></td><td>agri</td><td><i class="no">sent</i> — vēlu</td></tr>
+</tbody></table></div>` }
+  ],
+  words: [
+    ['ei klokke', 'pulkstenis', 'klokkə', '⏰'],
+    ['en time', 'stunda', 'tī:mə', '⏳'],
+    ['et minutt', 'minūte', 'miˈnʉtt', '⏱️'],
+    ['kvart', 'ceturksnis', 'kva(r)t', 't:¼'],
+    ['halv', 'puse, pus-', 'hal', 't:½'],
+    ['over', 'pāri', 'ō:vər', '➡️'],
+    ['på', 'bez (laikā), uz', 'pō', '⬅️'],
+    ['tidlig', 'agri', 'tī:li', '🐓'],
+    ['sent', 'vēlu', 'sēnt', '🦉'],
+    ['om ettermiddagen', 'pēcpusdienā', 'om ettərmiddān', '🌤️'],
+    ['å komme for sent', 'nokavēt', 'ō kommə for sēnt', '🏃'],
+    ['å gå (om båt, buss)', 'atiet', 'ō gō', '⛴️']
+  ],
+  read: [
+    ['Hva er klokka?', 'vā ær klokka', 'Cik pulkstenis?', '⏰'],
+    ['Klokka er halv fire.', 'klokka ær hal fī:rə', 'Pulkstenis ir pusčetri (3:30).', '🕞'],
+    ['Båten går kvart over to.', 'bō:tən gōr kva(r)t ō:vər tū', 'Kuģis atiet ceturksni pāri diviem.', '⛴️'],
+    ['Jeg står opp tidlig.', 'jæi stōr op tī:li', 'Es ceļos agri.', '🐓'],
+    ['Det er sent. God natt!', 'de ær sēnt. gū nat', 'Ir vēls. Ar labu nakti!', '🌙']
+  ],
+  ex: [
+    { type: 'choice', t: 'Cik pulkstenis?', items: [
+      { q: '3:30', o: ['*halv tre*', '*halv fire*'], a: 1, why: '«Pusčetri» — tāpat kā latviski.' },
+      { q: '7:15', o: ['*kvart over sju*', '*kvart på sju*'], a: 0 },
+      { q: '9:45', o: ['*kvart over ti*', '*kvart på ti*'], a: 1 },
+      { q: '1:00', o: ['*Klokka er en.*', '*Klokka er ett.*'], a: 1 },
+      { q: '4:20', o: ['*ti på halv fem*', '*ti over halv fem*'], a: 0, why: '10 minūtes līdz «pus pieciem» (4:30).' },
+      { q: '6:35', o: ['*fem over halv sju*', '*fem på halv sju*'], a: 0 },
+      { q: '11:50', o: ['*ti på tolv*', '*ti over elleve*'], a: 0 },
+      { q: '2:05', o: ['*fem over to*', '*fem på to*'], a: 0 }
+    ] },
+    { type: 'match', t: 'Laiks un vārdi', pairs: [
+      ['halv åtte', '7:30'], ['kvart over åtte', '8:15'], ['kvart på åtte', '7:45'], ['ti på halv åtte', '7:20'], ['fem over halv åtte', '7:35'], ['ti på åtte', '7:50']
+    ] },
+    { type: 'gap', t: 'Uzraksti laiku', h: 'Ieraksti trūkstošo vārdu.', items: [
+      { q: 'Klokka er ___ seks.', a: 'halv', lv: '5:30' },
+      { q: 'Klokka er kvart ___ ni.', a: 'over', lv: '9:15' },
+      { q: 'Klokka er kvart ___ ni.', a: 'på', lv: '8:45' },
+      { q: 'Klokka er ___ på halv tre.', a: 'ti', lv: '2:20' },
+      { q: 'Hva er ___?', a: 'klokka', lv: 'Cik pulkstenis?' }
+    ] },
+    { type: 'order', t: 'Saliec teikumu', items: [
+      { w: 'Når går båten?', lv: 'Kad atiet kuģis?' },
+      { w: 'Båten går klokka tre.', lv: 'Kuģis atiet trijos.' },
+      { w: 'Om morgenen drikker jeg kaffe.', lv: 'No rīta es dzeru kafiju.' },
+      { w: 'Klokka er kvart på fem.', lv: 'Pulkstenis ir bez ceturkšņa pieci.' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: '*halv fem* ir 4:30.', a: true },
+      { q: '*kvart på tre* ir 3:15.', a: false, why: 'Tas ir 2:45.' },
+      { q: '*ti på halv sju* ir 6:20.', a: true },
+      { q: 'Kuģu sarakstos norvēģi lieto 24 stundu laiku.', a: true }
+    ] },
+    { type: 'free', t: 'Raksti pats', h: 'Uzraksti, cikos tu parasti ceļies, ēd pusdienas un ej gulēt.', items: [
+      { q: 'Tava diena:', model: '*Jeg står opp klokka sju. Jeg spiser lunsj klokka tolv. Jeg legger meg klokka halv elleve.*' }
+    ] }
+  ],
+  story: {
+    title: '19. nodaļa. Klokka fem',
+    intro: 'Ceļojuma rīts.',
+    p: [
+      ['Klokka er fem. Familien sover, men Pelle er våken.', 'Pulkstenis ir pieci. Ģimene guļ, bet Pelle ir nomodā.'],
+      ['Han tar sekken og går ut av hula. Sola skinner allerede.', 'Viņš paņem mugursomu un iziet no alas. Saule jau spīd.'],
+      ['Bestemor sitter på steinen. «God morgen, Pelle. Jeg sover ikke heller.»', 'Vecmāmiņa sēž uz akmens. «Labrīt, Pelle. Es arī neguļu.»'],
+      ['De drikker kaffe sammen. Klokka er kvart over fem. Så er den halv seks.', 'Viņi kopā dzer kafiju. Pulkstenis ir ceturksnis pāri pieciem. Tad pusseši.'],
+      ['«Nå må jeg fly,» sier Pelle. Bestemor gir ham en klem. «Lykke til, gutten min.»', '«Tagad man jālido,» saka Pelle. Vecmāmiņa viņu apskauj. «Lai veicas, mans puika.»'],
+      ['Pelle flyr. Han ser ned: hula, steinen, bestemor. De blir mindre og mindre.', 'Pelle lido. Viņš skatās lejā: ala, akmens, vecmāmiņa. Tie kļūst arvien mazāki.']
+    ],
+    gl: [['våken', 'nomodā'], ['går ut av', 'iziet no'], ['ikke heller', 'arī ne'], ['må', 'jā- (man jālido)'], ['lykke til', 'lai veicas'], ['ser ned', 'skatās lejā'], ['blir mindre', 'kļūst mazāki']],
+    end: 'Sāk Pelles lielais ceļojums. No Røst līdz Bodø pāri jūrai ir ap 100 kilometru.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hva er klokka når Pelle står opp? — Cik pulkstenis, kad Pelle pamostas?', o: ['*fem*', '*sju*', '*tolv*'], a: 0 },
+      { q: 'Hvem er også våken? — Kas vēl ir nomodā?', o: ['*mamma*', '*bestemor*', '*Ola*'], a: 1 },
+      { q: 'Når flyr Pelle? — Kad Pelle aizlido?', o: ['*kvart over fem*', '*halv seks*', '*halv fem*'], a: 1 },
+      { q: 'Hva sier bestemor? — Ko saka vecmāmiņa?', o: ['*Lykke til!*', '*Nei, Pelle!*', '*God natt!*'], a: 0 }
+    ] }
+  }
+});
+
+L({
+  fake: ['Mandag', 'Januar'],
+  n: 20, block: 'Ikdiena', t: 'Dienas, mēneši, gadalaiki', no: 'Dager, måneder og årstider',
+  pelle: 'Røst salā ir divi gadalaiki: «gaišs» un «tumšs». Vasarā saule nenoriet, ziemā tā gandrīz neparādās. Bet norvēģiem, protams, ir četri gadalaiki, septiņas dienas un divpadsmit mēneši — un visi ar mazo burtu!',
+  goals: ['nosaukt nedēļas dienas un mēnešus', 'teikt *på mandag, i januar, om sommeren*', 'lietot *i går, i dag, i morgen, i helga*', 'zināt, kas ir *17. mai*'],
+  th: [
+    { h: 'Nedēļas dienas', html: `
+<div class="tbl"><table><thead><tr><th>norvēģiski</th><th>izruna</th><th>latviski</th></tr></thead><tbody>
+<tr><td><i class="no">mandag</i></td><td>[manda]</td><td>pirmdiena</td></tr>
+<tr><td><i class="no">tirsdag</i></td><td>[tī:šda]</td><td>otrdiena</td></tr>
+<tr><td><i class="no">onsdag</i></td><td>[unsda]</td><td>trešdiena</td></tr>
+<tr><td><i class="no">torsdag</i></td><td>[tō:šda]</td><td>ceturtdiena</td></tr>
+<tr><td><i class="no">fredag</i></td><td>[frē:da]</td><td>piektdiena</td></tr>
+<tr><td><i class="no">lørdag</i></td><td>[lø:(r)da]</td><td>sestdiena</td></tr>
+<tr><td><i class="no">søndag</i></td><td>[sønda]</td><td>svētdiena</td></tr>
+</tbody></table></div>
+<p>Sarunā dienu nosaukumu beigās <b>g</b> parasti nav dzirdams: [manda]. Un tāpat kā latviski — ar <b>mazo burtu</b>.</p>
+<div class="box"><h4>💡 Kāpēc tā?</h4><p>Dienu nosaukumi nāk no senajiem ziemeļu dieviem: <i class="no">onsdag</i> — Odina diena, <i class="no">torsdag</i> — Tora diena, <i class="no">fredag</i> — dievietes Frigas (Frejas) diena. <i class="no">lørdag</i> nozīmē «mazgāšanās diena» — sestdienās vikingi mazgājās!</p></div>` },
+    { h: 'Mēneši un gadalaiki', html: `
+<div class="tbl"><table><tbody>
+<tr><td>❄️ <i class="no">vinter</i> — ziema</td><td><i class="no">desember, januar, februar</i></td></tr>
+<tr><td>🌱 <i class="no">vår</i> — pavasaris</td><td><i class="no">mars, april, mai</i></td></tr>
+<tr><td>☀️ <i class="no">sommer</i> — vasara</td><td><i class="no">juni, juli, august</i></td></tr>
+<tr><td>🍂 <i class="no">høst</i> — rudens</td><td><i class="no">september, oktober, november</i></td></tr>
+</tbody></table></div>
+<p>Mēnešu nosaukumi ir līdzīgi latviešu: <i class="no">januar</i> [janʉˈār], <i class="no">mars</i> [maš], <i class="no">august</i> [æʉˈgʉst]. Arī tie — ar mazo burtu.</p>
+<div class="box warn"><h4>⚠️ Neapjūc</h4><p><i class="no">vår</i> nozīmē gan «pavasaris», gan «mūsu» (17. nodarbība). Konteksts palīdz: <i class="no">om våren</i> — pavasarī, <i class="no">huset vårt</i> — mūsu māja.</p></div>` },
+    { h: 'Kurš prievārds?', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4>
+<div class="tbl"><table><tbody>
+<tr><td>dienas</td><td><b>på</b> + diena</td><td><i class="no">på mandag</i> — pirmdien</td></tr>
+<tr><td>katru (dienu)</td><td><b>om</b> + diena<b>en</b></td><td><i class="no">om mandagen</i> — pirmdienās</td></tr>
+<tr><td>mēneši</td><td><b>i</b> + mēnesis</td><td><i class="no">i januar</i> — janvārī</td></tr>
+<tr><td>gadalaiki (parasti)</td><td><b>om</b> + gadalaiks<b>en</b></td><td><i class="no">om sommeren</i> — vasarā (katru vasaru)</td></tr>
+<tr><td>šis gadalaiks</td><td><b>i</b> + gadalaiks</td><td><i class="no">i sommer</i> — šovasar</td></tr>
+</tbody></table></div></div>
+<div class="tbl"><table><tbody>
+<tr><td><i class="no">i går</i></td><td>vakar</td><td><i class="no">i dag</i></td><td>šodien</td><td><i class="no">i morgen</i></td><td>rīt</td></tr>
+<tr><td><i class="no">ei uke</i></td><td>nedēļa</td><td><i class="no">en måned</i></td><td>mēnesis</td><td><i class="no">ei helg</i></td><td>nedēļas nogale</td></tr>
+</tbody></table></div>` },
+    { h: '17. mai', html: `
+<p><b>17. maijs</b> (<i class="no">syttende mai</i>) — Norvēģijas nacionālie svētki, Konstitūcijas diena (1814). Bērni iet gājienos ar karodziņiem, visi ģērbjas tautastērpos (<i class="no">bunad</i>) un ēd daudz saldējuma un hotdogu. Tā ir lielākā svētku diena gadā.</p>` }
+  ],
+  words: [
+    ['mandag', 'pirmdiena', 'manda', 't:1'],
+    ['tirsdag', 'otrdiena', 'tī:šda', 't:2'],
+    ['onsdag', 'trešdiena', 'unsda', 't:3'],
+    ['torsdag', 'ceturtdiena', 'tō:šda', 't:4'],
+    ['fredag', 'piektdiena', 'frē:da', 't:5'],
+    ['lørdag', 'sestdiena', 'lø:(r)da', 't:6'],
+    ['søndag', 'svētdiena', 'sønda', 't:7'],
+    ['en vinter', 'ziema', 'vintər', '❄️'],
+    ['en vår', 'pavasaris', 'vōr', '🌱'],
+    ['en sommer', 'vasara', 'sommər', '☀️'],
+    ['en høst', 'rudens', 'høst', '🍂'],
+    ['i går', 'vakar', 'ī gōr', '⏮️'],
+    ['ei uke', 'nedēļa', 'ʉ:kə', '📅'],
+    ['en måned', 'mēnesis', 'mō:nət', '🗓️'],
+    ['ei helg', 'nedēļas nogale', 'helg', '🛋️']
+  ],
+  read: [
+    ['I dag er det mandag.', 'ī dāg ær de manda', 'Šodien ir pirmdiena.', '📅'],
+    ['På fredag reiser vi.', 'pō frē:da ræisər vī', 'Piektdien mēs braucam.', '🧳'],
+    ['Om sommeren er det varmt.', 'om sommərən ær de varmt', 'Vasarā ir silti.', '☀️'],
+    ['Jeg har bursdag i mars.', 'jæi hār bʉ:šda ī maš', 'Man ir dzimšanas diena martā.', '🎂'],
+    ['God helg!', 'gū helg', 'Jauku nedēļas nogali!', '🛋️']
+  ],
+  ex: [
+    { type: 'match', t: 'Dienas', pairs: [
+      ['mandag', 'pirmdiena'], ['tirsdag', 'otrdiena'], ['onsdag', 'trešdiena'], ['torsdag', 'ceturtdiena'], ['fredag', 'piektdiena'], ['lørdag', 'sestdiena'], ['søndag', 'svētdiena']
+    ] },
+    { type: 'sort', t: 'Kurš gadalaiks?', cats: ['vinter', 'vår', 'sommer', 'høst'], items: [
+      ['januar', 0], ['april', 1], ['juli', 2], ['oktober', 3], ['desember', 0], ['mai', 1], ['august', 2], ['november', 3], ['februar', 0], ['juni', 2]
+    ] },
+    { type: 'choice', t: 'på, i vai om?', items: [
+      { q: '___ mandag (pirmdien)', o: ['*på*', '*i*'], a: 0 },
+      { q: '___ januar (janvārī)', o: ['*på*', '*i*'], a: 1 },
+      { q: '___ sommeren (vasarā, katru vasaru)', o: ['*om*', '*på*'], a: 0 },
+      { q: '___ sommer (šovasar)', o: ['*i*', '*om*'], a: 0 },
+      { q: '___ lørdagen (sestdienās)', o: ['*om*', '*i*'], a: 0 },
+      { q: '___ går (vakar)', o: ['*i*', '*på*'], a: 0 }
+    ] },
+    { type: 'gap', t: 'Kas nāk pēc?', h: 'Ieraksti nākamo dienu vai mēnesi.', lvq: true, items: [
+      { q: 'mandag → ___', a: 'tirsdag' },
+      { q: 'onsdag → ___', a: 'torsdag' },
+      { q: 'lørdag → ___', a: 'søndag' },
+      { q: 'mars → ___', a: 'april' },
+      { q: 'juli → ___', a: 'august' },
+      { q: 'november → ___', a: 'desember' }
+    ] },
+    { type: 'choice', t: 'Atrodi pareizo', items: [
+      { q: 'Pirmdien es strādāju.', o: ['*På Mandag jobber jeg.*', '*På mandag jobber jeg.*'], a: 1, why: 'Dienas — ar mazo burtu.' },
+      { q: 'Janvārī ir auksti.', o: ['*I januar er det kaldt.*', '*I Januar det er kaldt.*'], a: 0 },
+      { q: 'Vakar bija svētdiena — kā pateikt «vakar»?', o: ['*i morgen*', '*i går*'], a: 1 }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Norvēģi dienas un mēnešus raksta ar mazo burtu.', a: true },
+      { q: '*på mandag* nozīmē «pirmdien», *om mandagen* — «pirmdienās».', a: true },
+      { q: '17. maijs ir Norvēģijas nacionālie svētki.', a: true },
+      { q: '*vår* nozīmē tikai «mūsu».', a: false, why: 'Arī «pavasaris».' },
+      { q: 'Vārdā *mandag* sarunā parasti nav dzirdams beigu g.', a: true }
+    ] },
+    { type: 'free', t: 'Raksti pats', h: 'Kāds ir tavs mīļākais gadalaiks un kāpēc? Kad tev ir dzimšanas diena?', items: [
+      { q: 'Tava atbilde:', model: '*Jeg liker høsten. Om høsten er det fine farger. Jeg har bursdag i oktober.*' }
+    ] }
+  ],
+  story: {
+    title: '20. nodaļa. Mandag i Bodø',
+    intro: 'Pelle lido pāri jūrai visu dienu.',
+    p: [
+      ['Det er mandag, og det er juni. Pelle flyr over havet hele dagen.', 'Ir pirmdiena, un ir jūnijs. Pelle visu dienu lido pāri jūrai.'],
+      ['Han flyr og flyr. Vingene er trøtte, men han gir ikke opp.', 'Viņš lido un lido. Spārni ir noguruši, bet viņš nepadodas.'],
+      ['Han tenker på søsknene. «Pelle flyr som ei høne!» Han smiler.', 'Viņš domā par brāļiem un māsām. «Pelle lido kā vista!» Viņš smaida.'],
+      ['Om kvelden ser han land. Hus, biler, båter og mange, mange måker.', 'Vakarā viņš ierauga zemi. Mājas, mašīnas, laivas un daudz, daudz kaiju.'],
+      ['Det er Bodø! Pelle lander på et tak ved havna.', 'Tā ir Bodø! Pelle nolaižas uz jumta pie ostas.'],
+      ['«Jeg klarte det!» roper han. «Jeg flyr ikke som ei høne. Jeg flyr som en lundefugl!»', '«Man izdevās!» viņš sauc. «Es nelidoju kā vista. Es lidoju kā tuklītis!»']
+    ],
+    gl: [['hele dagen', 'visu dienu'], ['gir ikke opp', 'nepadodas'], ['land', 'zeme, krasts'], ['ei måke', 'kaija'], ['havna', 'osta'], ['Jeg klarte det!', 'Man izdevās!']],
+    end: 'Bodø — pilsēta Norvēģijas ziemeļos, aiz polārā loka. 2024. gadā tā bija Eiropas kultūras galvaspilsēta.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hvilken dag er det? — Kāda ir diena?', o: ['*mandag*', '*fredag*', '*søndag*'], a: 0 },
+      { q: 'Hvilken måned er det? — Kurš mēnesis?', o: ['*januar*', '*juni*', '*oktober*'], a: 1 },
+      { q: 'Hvor lander Pelle? — Kur Pelle nolaižas?', o: ['*på en båt*', '*på et tak*', '*på en stein*'], a: 1 },
+      { q: 'Hva roper Pelle? — Ko sauc Pelle?', o: ['*Jeg klarte det!*', '*Hjelp!*', '*God natt!*'], a: 0 }
+    ] }
+  }
+});
+
+L({
+  fake: ['kanr', 'vilr'],
+  n: 21, block: 'Ikdiena', t: 'Varu, gribu, vajag: modālie verbi', no: 'Modalverb: kan, vil, skal, må',
+  pelle: 'Atceries likumu «tagadne = + r»? Šodien — pieci dumpinieki, kas šo likumu neievēro: *kan, vil, skal, må, bør*. Bez tiem nevar ne pasūtīt kafiju, ne lūgt palīdzību, ne plānot ceļojumu uz Oslo.',
+  goals: ['lietot *kan, vil, skal, må, bør*', 'pēc tiem likt nenoteiksmi bez *å*: *Jeg kan svømme.*', 'teikt *Jeg vil ha …* un *Skal vi …?*', 'atšķirt *må ikke* (nedrīkst) un *trenger ikke* (nav jā-)'],
+  th: [
+    { h: 'Pieci modālie verbi', html: `
+<div class="tbl"><table><thead><tr><th>tagadne</th><th>nozīme</th><th>piemērs</th></tr></thead><tbody>
+<tr><td><b><i class="no">kan</i></b></td><td>varu, protu</td><td><i class="no">Jeg kan svømme.</i> — Es protu peldēt.</td></tr>
+<tr><td><b><i class="no">vil</i></b></td><td>gribu</td><td><i class="no">Jeg vil reise.</i> — Es gribu ceļot.</td></tr>
+<tr><td><b><i class="no">skal</i></b></td><td>taisos, būs (plāns)</td><td><i class="no">Jeg skal reise i morgen.</i> — Rīt es braukšu.</td></tr>
+<tr><td><b><i class="no">må</i></b></td><td>man jā-, vajag</td><td><i class="no">Jeg må gå nå.</i> — Man tagad jāiet.</td></tr>
+<tr><td><b><i class="no">bør</i></b></td><td>vajadzētu</td><td><i class="no">Du bør sove.</i> — Tev vajadzētu gulēt.</td></tr>
+</tbody></table></div>
+<div class="scheme"><h4>🧩 Divi likumi</h4><p>1. Modālajam verbam <b>nav -r</b>: <i class="no">kan</i>, nevis <i class="no">kanr</i>. Visām personām vienāds.<br>2. Pēc tā — otrs darbības vārds nenoteiksmē <b>bez å</b>: <i class="no">Jeg kan <b>svømme</b></i>, nevis <i class="no">kan å svømme</i>.</p></div>
+<div class="viz" data-viz="v2" data-rows="Jeg|kan|svømme.|Es protu peldēt.;Pelle|vil|finne bestefar.|Pelle grib atrast vectēvu.;I morgen|skal|vi reise.|Rīt mēs brauksim.;Nå|må|jeg gå.|Tagad man jāiet."></div>
+<p>Salīdzini ar parastu darbības vārdu: <i class="no">Jeg liker <b>å</b> lese.</i> — Man patīk lasīt. Pēc <i class="no">liker</i> — ar <i class="no">å</i>, pēc <i class="no">kan, vil, skal, må, bør</i> — bez.</p>` },
+    { h: 'vil ha un Skal vi …?', html: `
+<p><i class="no">vil</i> grib otru darbības vārdu. Ja gribi lietu — saki <b><i class="no">vil ha</i></b> («gribu turēt»): <i class="no">Jeg vil ha en kaffe.</i> — Es gribu kafiju. Nevis <i class="no">Jeg vil en kaffe</i>.</p>
+<p><i class="no">Skal vi …?</i> — draudzīgs aicinājums: <i class="no">Skal vi gå?</i> — Iesim? <i class="no">Skal vi spise?</i> — Paēdīsim?</p>
+<p><i class="no">skal</i> var lietot arī bez otra darbības vārda, ja runa par virzienu: <i class="no">Hvor skal du?</i> — Kurp tu dodies? <i class="no">Jeg skal til Oslo.</i> — Es braucu uz Oslo.</p>` },
+    { h: 'Slazds: må ikke ≠ «nav jā-»', html: `
+<div class="tbl"><table><tbody>
+<tr><td><i class="no">Du <b>må ikke</b> røyke her.</i></td><td>Tu <b>nedrīksti</b> šeit smēķēt.</td></tr>
+<tr><td><i class="no">Du <b>trenger ikke å</b> betale.</i></td><td>Tev <b>nav jā</b>maksā.</td></tr>
+</tbody></table></div>
+<div class="box lv"><h4>🇱🇻 Uzmanies!</h4><p>Latviski «man nav jāmaksā» izklausās kā «må ikke». Bet <i class="no">må ikke</i> ir aizliegums! Ja gribi pateikt «nav vajadzības», saki <i class="no">trenger ikke å</i> (ar <i class="no">å</i>, jo <i class="no">trenger</i> nav modālais verbs).</p></div>
+<p>Noliegumā <i class="no">ikke</i> stāv aiz modālā verba: <i class="no">Jeg kan <b>ikke</b> svømme.</i> Jautājumā modālais verbs ir pirmais: <i class="no">Kan du hjelpe meg?</i> — Vai vari man palīdzēt?</p>` }
+  ],
+  words: [
+    ['kan (å kunne)', 'varu, protu', 'kan', '💪'],
+    ['vil (å ville)', 'gribu', 'vil', '🤩'],
+    ['skal (å skulle)', 'taisos, būs', 'skal', '🗓️'],
+    ['må (å måtte)', 'man jā-, vajag', 'mō', '❗'],
+    ['bør', 'vajadzētu', 'bør', '☝️'],
+    ['å svømme', 'peldēt', 'ō svømmə', '🏊'],
+    ['å hjelpe', 'palīdzēt', 'ō jelpə', '🆘'],
+    ['å kjøre', 'braukt (ar mašīnu), vadīt', 'ō çø:rə', '🚗'],
+    ['å trenge', 'vajadzēt (kaut ko)', 'ō treŋə', '🧰'],
+    ['gjerne', 'labprāt', 'jæ(r)nə', '😊'],
+    ['å komme med', 'nākt līdzi', 'ō kommə mē', '👫'],
+    ['selvfølgelig', 'protams', 'selˈføləli', '👌']
+  ],
+  read: [
+    ['Kan du hjelpe meg?', 'kan dʉ: jelpə mæi', 'Vai vari man palīdzēt?', '🆘'],
+    ['Jeg vil ha en kaffe.', 'jæi vil hā ēn kaffə', 'Es gribu kafiju.', '☕'],
+    ['Skal vi gå?', 'skal vī gō', 'Iesim?', '🚶'],
+    ['Jeg må sove nå.', 'jæi mō sō:və nō', 'Man tagad jāguļ.', '😴'],
+    ['Du må ikke røyke her!', 'dʉ: mō ikkə røykə hær', 'Šeit nedrīkst smēķēt!', '🚭']
+  ],
+  ex: [
+    { type: 'choice', t: 'Kurš modālais verbs?', items: [
+      { q: 'Es protu peldēt. — Jeg ___ svømme.', o: ['*kan*', '*vil*', '*må*'], a: 0 },
+      { q: 'Es gribu ceļot. — Jeg ___ reise.', o: ['*skal*', '*vil*', '*bør*'], a: 1 },
+      { q: 'Man tagad jāiet. — Jeg ___ gå nå.', o: ['*kan*', '*må*', '*vil*'], a: 1 },
+      { q: 'Rīt es braukšu uz Bergenu (plāns). — I morgen ___ jeg reise til Bergen.', o: ['*skal*', '*kan*', '*bør*'], a: 0 },
+      { q: 'Tev vajadzētu gulēt. — Du ___ sove.', o: ['*må*', '*bør*', '*vil*'], a: 1 },
+      { q: 'Iesim? — ___ vi gå?', o: ['*Skal*', '*Må*', '*Kan*'], a: 0 }
+    ] },
+    { type: 'choice', t: 'Ar å vai bez?', items: [
+      { q: 'Jeg kan ___ svømme.', o: ['*å*', '— (nekas)'], a: 1, why: 'Pēc modālā verba — bez *å*.' },
+      { q: 'Jeg liker ___ lese.', o: ['*å*', '— (nekas)'], a: 0, why: '*liker* nav modālais verbs.' },
+      { q: 'Vi skal ___ reise.', o: ['*å*', '— (nekas)'], a: 1 },
+      { q: 'Du trenger ikke ___ betale.', o: ['*å*', '— (nekas)'], a: 0 },
+      { q: 'Hun vil ___ ha te.', o: ['*å*', '— (nekas)'], a: 1 },
+      { q: 'Jeg lærer ___ snakke norsk.', o: ['*å*', '— (nekas)'], a: 0 }
+    ] },
+    { type: 'choice', t: 'Atrodi pareizo', items: [
+      { q: 'Es gribu kafiju.', o: ['*Jeg vil en kaffe.*', '*Jeg vil ha en kaffe.*'], a: 1 },
+      { q: 'Viņš prot peldēt.', o: ['*Han kanr svømme.*', '*Han kan svømme.*'], a: 1 },
+      { q: 'Tev nav jāmaksā.', o: ['*Du må ikke betale.*', '*Du trenger ikke å betale.*'], a: 1, why: '*må ikke* — nedrīkst!' },
+      { q: 'Es neprotu peldēt.', o: ['*Jeg kan ikke svømme.*', '*Jeg ikke kan svømme.*'], a: 0 },
+      { q: 'Vai vari man palīdzēt?', o: ['*Kan du hjelpe meg?*', '*Du kan hjelpe meg?*'], a: 0 }
+    ] },
+    { type: 'order', t: 'Saliec teikumu', items: [
+      { w: 'Jeg kan snakke litt norsk.', lv: 'Es protu mazliet runāt norvēģiski.' },
+      { w: 'Vi skal reise til Oslo.', lv: 'Mēs brauksim uz Oslo.' },
+      { w: 'Kan jeg komme med?', lv: 'Vai es varu nākt līdzi?' },
+      { w: 'Du må ikke gå alene.', lv: 'Tu nedrīksti iet vienatnē.' },
+      { w: 'Hva vil du ha?', lv: 'Ko tu gribi?' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Modālajiem verbiem tagadnē nav *-r*.', a: true },
+      { q: 'Pēc *kan* liek *å*: *Jeg kan å svømme.*', a: false },
+      { q: '*Du må ikke* nozīmē «tev nav jā-».', a: false, why: 'Tas nozīmē «tu nedrīksti».' },
+      { q: '*Skal vi spise?* nozīmē «Paēdīsim?».', a: true },
+      { q: '«Es gribu kafiju» — *Jeg vil ha en kaffe.*', a: true }
+    ] },
+    { type: 'free', t: 'Raksti pats', h: 'Ko tu proti, ko gribi un kas tev jādara šonedēļ? (3 teikumi)', items: [
+      { q: 'Tavi teikumi:', model: '*Jeg kan svømme. Jeg vil lære norsk. I helga må jeg vaske huset.*' }
+    ] }
+  ],
+  story: {
+    title: '21. nodaļa. Kan jeg komme med?',
+    intro: 'Bodø ostā Pelle satiek kādu ļoti zinātkāru putnu.',
+    p: [
+      ['På taket sitter ei måke. Hun ser på Pelle med store øyne.', 'Uz jumta sēž kaija. Viņa skatās uz Pelli ar lielām acīm.'],
+      ['«Hvem er du? Hvor kommer du fra? Hvor skal du?» spør hun.', '«Kas tu esi? No kurienes tu esi? Kurp tu dodies?» viņa jautā.'],
+      ['«Jeg heter Pelle. Jeg kommer fra Røst. Jeg skal til Oslo. Jeg vil finne bestefar.»', '«Mani sauc Pelle. Es esmu no Røst salas. Es dodos uz Oslo. Es gribu atrast vectēvu.»'],
+      ['«Oslo! Jeg vil også se Oslo! Kan jeg komme med?»', '«Oslo! Es arī gribu redzēt Oslo! Vai es varu nākt līdzi?»'],
+      ['«Kan du fly langt?» spør Pelle. «Selvfølgelig! Jeg er ei måke!» sier hun. «Jeg heter Mari, forresten.»', '«Vai tu proti lidot tālu?» jautā Pelle. «Protams! Es taču esmu kaija!» viņa saka. «Starp citu, mani sauc Mari.»'],
+      ['Pelle smiler. «Greit, Mari. Men nå må vi sove. I morgen skal vi ta båten.»', 'Pelle smaida. «Labi, Mari. Bet tagad mums jāguļ. Rīt mēs brauksim ar kuģi.»']
+    ],
+    gl: [['ei måke', 'kaija'], ['øyne', 'acis'], ['Hvor skal du?', 'Kurp tu dodies?'], ['selvfølgelig', 'protams'], ['forresten', 'starp citu'], ['ta båten', 'braukt ar kuģi']],
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hvem sitter på taket? — Kas sēž uz jumta?', o: ['*ei måke*', '*en ærfugl*', '*en katt*'], a: 0 },
+      { q: 'Hva heter måka? — Kā sauc kaiju?', o: ['*Ola*', '*Mari*', '*Kari*'], a: 1 },
+      { q: 'Hva vil Mari? — Ko grib Mari?', o: ['*sove*', '*komme med til Oslo*', '*spise fisk*'], a: 1 },
+      { q: 'Hva skal de gjøre i morgen? — Ko viņi darīs rīt?', o: ['*ta båten*', '*fly hjem*', '*fiske*'], a: 0 }
+    ] }
+  }
+});
+
+L({
+  fake: [],
+  n: 22, block: 'Ikdiena', t: 'Kafejnīcā', no: 'På kafé',
+  pelle: 'Mana mīļākā vieta pēc alas — kafejnīca. Šodien iemācīsimies pasūtīt kafiju un vafeles, pajautāt cenu un samaksāt. Un vēl — kā teikt «mani», «tevi», «viņu». Bez tiem nevar palūgt: «Vai vari man palīdzēt?»',
+  goals: ['pasūtīt: *Jeg vil gjerne ha …*, *Kan jeg få …?*', 'pajautāt cenu un samaksāt: *Hva koster det? Kan jeg betale med kort?*', 'lietot *meg, deg, ham, henne, oss, dem*', 'zināt, kas ir *brunost* un *Vipps*'],
+  th: [
+    { h: 'Dialogs kafejnīcā', html: `
+<div class="viz" data-viz="chat" data-a="Viesmīle" data-b="Tu" data-c="A|Hei! Hva skal det være?|Sveiki! Ko vēlaties?;B|Jeg vil gjerne ha en kaffe og en vaffel, takk.|Es labprāt gribētu kafiju un vafeli, paldies.;A|Noe mer?|Vēl kaut ko?;B|Nei takk, det var alt. Hva koster det?|Nē, paldies, tas ir viss. Cik tas maksā?;A|Det blir nittifem kroner.|Būs deviņdesmit piecas kronas.;B|Kan jeg betale med kort?|Vai varu maksāt ar karti?;A|Ja, selvfølgelig.|Jā, protams."></div>
+<div class="scheme"><h4>🧩 Kā pieklājīgi pasūtīt</h4><p><b>Jeg vil gjerne ha …</b> — Es labprāt gribētu … <br><b>Kan jeg få …, takk?</b> — Vai varu dabūt …, paldies? <br><b>… , takk.</b> — vienkārši: <i class="no">En kaffe, takk.</i></p></div>
+<p>Atceries 7. nodarbību: norvēģiem nav «lūdzu» lūgumā. Pieklājību rāda <i class="no">gjerne</i> (labprāt), jautājums <i class="no">Kan jeg få …?</i> un <i class="no">takk</i>.</p>` },
+    { h: 'Mani, tevi, viņu', html: `
+<div class="scheme"><h4>🧩 Kurš dara → kuru</h4>
+<div class="tbl"><table><thead><tr><th>kurš (priekšmets)</th><th>kuru, kam (papildinātājs)</th><th>piemērs</th></tr></thead><tbody>
+<tr><td><i class="no">jeg</i></td><td><b>meg</b> [mæi]</td><td><i class="no">Kan du hjelpe <b>meg</b>?</i> — Vai vari man palīdzēt?</td></tr>
+<tr><td><i class="no">du</i></td><td><b>deg</b> [dæi]</td><td><i class="no">Jeg ser <b>deg</b>.</i> — Es tevi redzu.</td></tr>
+<tr><td><i class="no">han</i></td><td><b>ham</b> (arī <i class="no">han</i>)</td><td><i class="no">Vi kjenner <b>ham</b>.</i> — Mēs viņu pazīstam.</td></tr>
+<tr><td><i class="no">hun</i></td><td><b>henne</b></td><td><i class="no">Jeg liker <b>henne</b>.</i> — Viņa man patīk.</td></tr>
+<tr><td><i class="no">den / det</i></td><td><b>den / det</b></td><td><i class="no">Jeg tar <b>den</b>.</i> — Es ņemšu to.</td></tr>
+<tr><td><i class="no">vi</i></td><td><b>oss</b> [os]</td><td><i class="no">Hun ringer <b>oss</b>.</i> — Viņa mums zvana.</td></tr>
+<tr><td><i class="no">dere</i></td><td><b>dere</b></td><td><i class="no">Vi savner <b>dere</b>.</i> — Mēs pēc jums skumstam.</td></tr>
+<tr><td><i class="no">de</i></td><td><b>dem</b> [dem]</td><td><i class="no">Jeg ser <b>dem</b>.</i> — Es viņus redzu.</td></tr>
+</tbody></table></div></div>
+<div class="box lv"><h4>🇱🇻 Viena forma, nevis locījumi</h4><p>Latviski «mani, man, manis…» — vairākas formas. Norvēģiski — tikai <b>divas</b>: <i class="no">jeg</i> (kas dara) un <i class="no">meg</i> (visas pārējās): <i class="no">Hjelp meg!</i> — Palīdzi man! <i class="no">Hun ser meg.</i> — Viņa redz mani. <i class="no">med meg</i> — ar mani.</p></div>
+<div class="box warn"><h4>⚠️ Neapjūc</h4><p><i class="no">de</i> [dī] — viņi (dara), <i class="no">dem</i> [dem] — viņus (kuru). Abus bieži jauc arī paši norvēģi rakstot!</p></div>` },
+    { h: 'Norvēģu kafejnīcā', html: `
+<ul>
+<li><b><i class="no">brunost</i></b> — brūnais siers: saldens, karamelīgs, ražots no sūkalām. Norvēģi to griež plānās šķēlēs ar īpašu nazi (<i class="no">ostehøvel</i>) un liek uz maizes vai vafelēm.</li>
+<li><b>Vafeles</b> Norvēģijā ir sirsniņu formā — ar ievārījumu, skābo krējumu vai brūno sieru.</li>
+<li><b><i class="no">Vipps</i></b> — norvēģu mobilā maksājumu lietotne. Daudzviet maksā tikai ar karti vai telefonu; skaidra nauda kļūst reta.</li>
+<li>Dzeramnauda Norvēģijā nav obligāta — apkalpošana jau ir cenā.</li>
+</ul>` }
+  ],
+  words: [
+    ['en kaffe', 'kafija', 'kaffə', '☕'],
+    ['en te', 'tēja', 'tē', '🍵'],
+    ['et vann', 'ūdens', 'van', '💧'],
+    ['ei melk', 'piens', 'melk', '🥛'],
+    ['en brus', 'limonāde', 'brʉ:s', '🥤'],
+    ['en vaffel', 'vafele', 'vaffəl', '🧇'],
+    ['en kanelbolle', 'kanēļmaizīte', 'kaˈnē:lbollə', '🥐'],
+    ['et smørbrød', 'sviestmaize', 'smørbrø:', '🥪'],
+    ['en brunost', 'brūnais siers', 'brʉ:nust', '🧀'],
+    ['ei suppe', 'zupa', 'suppə', '🍲'],
+    ['ei regning', 'rēķins', 'ræiniŋ', '🧾'],
+    ['et kort', 'karte (maksājumu)', 'ko(r)t', '💳'],
+    ['å koste', 'maksāt (par cenu)', 'ō kostə', '🏷️'],
+    ['meg, deg', 'mani, tevi', 'mæi, dæi', '👉'],
+    ['oss, dem', 'mūs, viņus', 'os, dem', '👥']
+  ],
+  read: [
+    ['En kaffe, takk.', 'ēn kaffə, tak', 'Kafiju, paldies.', '☕'],
+    ['Kan jeg få regninga?', 'kan jæi fō ræiniŋa', 'Vai varu dabūt rēķinu?', '🧾'],
+    ['Hva koster vaflene?', 'vā kostər vaflənə', 'Cik maksā vafeles?', '🧇'],
+    ['Kan du hjelpe meg?', 'kan dʉ: jelpə mæi', 'Vai vari man palīdzēt?', '🙋'],
+    ['Det var alt, takk.', 'de var alt, tak', 'Tas ir viss, paldies.', '✅']
+  ],
+  ex: [
+    { type: 'choice', t: 'Ko teikt kafejnīcā?', items: [
+      { q: 'Tu gribi pieklājīgi pasūtīt tēju.', o: ['*Jeg vil gjerne ha en te, takk.*', '*Gi meg te!*'], a: 0 },
+      { q: 'Viesmīle jautā: *Noe mer?* Tev neko vairs nevajag.', o: ['*Ja, takk.*', '*Nei takk, det var alt.*'], a: 1 },
+      { q: 'Tu gribi zināt cenu.', o: ['*Hva koster det?*', '*Hvor mange er det?*'], a: 0 },
+      { q: 'Tu gribi maksāt ar karti.', o: ['*Kan jeg betale med kort?*', '*Kan jeg kort?*'], a: 0 },
+      { q: 'Tu gribi rēķinu.', o: ['*Kan jeg få regninga?*', '*Kan jeg få kortet?*'], a: 0 },
+      { q: 'Viesmīle saka: *Hva skal det være?* Ko viņa jautā?', o: ['Ko vēlaties?', 'Cik pulkstenis?', 'Kā jums klājas?'], a: 0 }
+    ] },
+    { type: 'gap', t: 'meg, deg, ham, henne, oss, dem', h: 'Ieraksti vietniekvārdu pareizajā formā.', items: [
+      { q: 'Kan du hjelpe ___?', a: 'meg', lv: '(jeg) Vai vari man palīdzēt?' },
+      { q: 'Jeg ser ___!', a: 'deg', lv: '(du) Es tevi redzu!' },
+      { q: 'Vi kjenner ___.', a: ['ham', 'han'], lv: '(han) Mēs viņu pazīstam.' },
+      { q: 'Pelle liker ___.', a: 'henne', lv: '(hun) Pellem viņa patīk.' },
+      { q: 'Mamma ringer ___.', a: 'oss', lv: '(vi) Mamma mums zvana.' },
+      { q: 'Jeg savner ___.', a: 'dem', lv: '(de) Es pēc viņiem skumstu.' },
+      { q: 'Vil du komme med ___?', a: 'meg', lv: '(jeg) Vai gribi nākt ar mani?' }
+    ] },
+    { type: 'choice', t: 'de vai dem? jeg vai meg?', items: [
+      { q: '___ bor i Bodø. (Viņi dzīvo Bodø.)', o: ['*De*', '*Dem*'], a: 0 },
+      { q: 'Jeg ser ___. (Es viņus redzu.)', o: ['*de*', '*dem*'], a: 1 },
+      { q: '___ heter Pelle.', o: ['*Jeg*', '*Meg*'], a: 0 },
+      { q: 'Hun gir ___ en vaffel.', o: ['*jeg*', '*meg*'], a: 1 }
+    ] },
+    { type: 'match', t: 'Ēdiens un dzērieni', pairs: [
+      ['en vaffel', 'vafele'], ['et smørbrød', 'sviestmaize'], ['ei melk', 'piens'], ['et vann', 'ūdens'], ['en brunost', 'brūnais siers'], ['ei regning', 'rēķins'], ['en kanelbolle', 'kanēļmaizīte']
+    ] },
+    { type: 'order', t: 'Saliec teikumu', items: [
+      { w: 'Jeg vil gjerne ha en kaffe.', lv: 'Es labprāt gribētu kafiju.' },
+      { w: 'Kan jeg få en vaffel, takk?', lv: 'Vai varu dabūt vafeli, paldies?' },
+      { w: 'Hva koster det?', lv: 'Cik tas maksā?' },
+      { w: 'Kan du hjelpe oss?', lv: 'Vai vari mums palīdzēt?' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: '*brunost* ir saldens brūnais siers.', a: true },
+      { q: 'Norvēģijā dzeramnauda ir obligāta.', a: false },
+      { q: '*dem* nozīmē «viņus», *de* — «viņi».', a: true },
+      { q: '*Jeg vil gjerne ha …* ir pieklājīgs veids, kā pasūtīt.', a: true },
+      { q: 'Vārdā *regning* g skan kā [g].', a: false, why: 'Tāpat kā *regn*: [ræiniŋ].' }
+    ] },
+    { type: 'free', t: 'Raksti pats', h: 'Tu esi kafejnīcā Oslo. Pasūti divas lietas, pajautā cenu un pasaki, ka maksāsi ar karti.', items: [
+      { q: 'Tavs dialogs:', model: '*Hei! Jeg vil gjerne ha en te og en kanelbolle, takk. Hva koster det? Kan jeg betale med kort?*' }
+    ] }
+  ],
+  story: {
+    title: '22. nodaļa. På kafé',
+    intro: 'Rīts Bodø ostā. Pelle un Mari ir izsalkuši.',
+    p: [
+      ['Om morgenen er Pelle og Mari sultne.', 'No rīta Pelle un Mari ir izsalkuši.'],
+      ['Ved kaia ligger en liten kafé. Det lukter kaffe og vafler.', 'Pie krastmalas ir maza kafejnīca. Smaržo pēc kafijas un vafelēm.'],
+      ['Ei dame sitter ute og spiser en vaffel. Mari ser på vaffelen. Hun ser på den lenge.', 'Kāda kundze sēž ārā un ēd vafeli. Mari skatās uz vafeli. Viņa skatās uz to ilgi.'],
+      ['Damen ler. «Vil dere ha litt?» Hun gir dem en stor bit.', 'Kundze smejas. «Vai gribat mazliet?» Viņa iedod viņiem lielu gabalu.'],
+      ['«Tusen takk!» sier Pelle. Mari sier ingenting. Hun spiser.', '«Liels paldies!» saka Pelle. Mari neko nesaka. Viņa ēd.'],
+      ['«Når går båten til Trondheim?» spør Pelle. «Klokka tre,» sier damen. «Den går fra kaia der borte.»', '«Kad atiet kuģis uz Trondheimu?» jautā Pelle. «Trijos,» saka kundze. «Tas atiet no tās piestātnes tur tālāk.»']
+    ],
+    gl: [['sultne', 'izsalkuši'], ['kaia', 'krastmala, piestātne'], ['det lukter', 'smaržo'], ['ute', 'ārā'], ['damen', 'kundze (tā)'], ['en bit', 'gabals'], ['der borte', 'tur tālāk']],
+    end: 'Norvēģu vafeles ir sirsniņu formā — un tuklīšiem un kaijām tās garšo ne mazāk kā cilvēkiem.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hva lukter det ved kafeen? — Pēc kā smaržo pie kafejnīcas?', o: ['*fisk*', '*kaffe og vafler*', '*regn*'], a: 1 },
+      { q: 'Hva gir damen dem? — Ko kundze viņiem dod?', o: ['*en bit vaffel*', '*en kopp kaffe*', '*et kart*'], a: 0 },
+      { q: 'Hva sier Mari? — Ko saka Mari?', o: ['*Tusen takk!*', '*Ingenting — hun spiser.*'], a: 1 },
+      { q: 'Når går båten? — Kad atiet kuģis?', o: ['*klokka tre*', '*klokka ti*', '*i morgen*'], a: 0 }
+    ] }
+  }
+});
+
+L({
+  fake: [],
+  n: 23, block: 'Ikdiena', t: 'Kur? Uz kurieni? Laikapstākļi', no: 'i, på, til, fra og været',
+  pelle: 'Es dzīvoju *på Røst*, bet Lofotenu salās — *i Lofoten*. Mari dzīvo *i Bodø*. Mēs ceļojam *til Oslo*, *fra Bodø*. Mazie vārdiņi, bet ar tiem var noklīst. Un vēl šodien — laikapstākļi. Norvēģiem tas ir sarunu temats numur viens.',
+  goals: ['teikt, kur kaut kas atrodas: *i, på, under, ved, bak, foran*', 'teikt, uz kurieni un no kurienes: *til, fra*', 'atšķirt *hjem* un *hjemme*', 'pastāstīt par laiku: *Det regner. Det er kaldt.*'],
+  th: [
+    { h: 'Kur? — kaķis un kaste', html: `
+<div class="viz" data-viz="prep" data-k="i|kastē;på|uz kastes;under|zem kastes;over|virs kastes;ved|pie kastes;bak|aiz kastes;foran|kastes priekšā;mellom|starp kastēm"></div>
+<p>Latviski vietu bieži rāda galotne: «kast<b>ē</b>». Norvēģi galotnes nemaina — viņi liek prievārdu: <i class="no">i eska</i>, <i class="no">på bordet</i>.</p>` },
+    { h: 'i vai på?', html: `
+<div class="scheme"><h4>🧩 Galvenais</h4>
+<div class="tbl"><table><tbody>
+<tr><td><b>i</b> — iekšā; pilsētas, valstis</td><td><i class="no">i huset, i Riga, i Norge, i byen</i></td></tr>
+<tr><td><b>på</b> — uz virsmas; salas; daudzas «iestādes»</td><td><i class="no">på bordet, på Røst, på kafé, på skolen, på jobb, på kino</i></td></tr>
+</tbody></table></div></div>
+<p>Pārējās vietas (<i class="no">på kafé, på butikken</i> — veikalā, <i class="no">på stasjonen</i> — stacijā) — vienkārši jāiegaumē kopā ar <i class="no">på</i>. Viltīgs izņēmums: salas parasti ar <i class="no">på</i> (<i class="no">på Røst</i>), bet Lofotenu salu grupai — <i class="no">i Lofoten</i>.</p>` },
+    { h: 'Uz kurieni un no kurienes', html: `
+<div class="tbl"><table><tbody>
+<tr><td><b><i class="no">til</i></b> — uz (virziens)</td><td><i class="no">Jeg reiser til Oslo. Vi går til kafeen.</i></td></tr>
+<tr><td><b><i class="no">fra</i></b> — no</td><td><i class="no">Båten går fra Bodø. Jeg kommer fra Latvia.</i></td></tr>
+</tbody></table></div>
+<div class="box lv"><h4>🇱🇻 hjem vai hjemme?</h4><p>Latviski «mājās» un «uz mājām» — divi dažādi vārdi, un norvēģiski arī: <i class="no">Jeg er <b>hjemme</b>.</i> — Es esmu mājās (kur?). <i class="no">Jeg går <b>hjem</b>.</i> — Es eju uz mājām (uz kurieni?).</p></div>` },
+    { h: 'Laikapstākļi', html: `
+<div class="tbl"><table><thead><tr><th></th><th>norvēģiski</th><th>latviski</th></tr></thead><tbody>
+<tr><td>🌧️</td><td><i class="no">Det regner.</i></td><td>Līst.</td></tr>
+<tr><td>🌨️</td><td><i class="no">Det snør.</i></td><td>Snieg.</td></tr>
+<tr><td>🌬️</td><td><i class="no">Det blåser.</i></td><td>Pūš vējš.</td></tr>
+<tr><td>☀️</td><td><i class="no">Sola skinner.</i> / <i class="no">Det er sol.</i></td><td>Spīd saule.</td></tr>
+<tr><td>☁️</td><td><i class="no">Det er overskyet.</i></td><td>Ir apmācies.</td></tr>
+<tr><td>🌫️</td><td><i class="no">Det er tåke.</i></td><td>Ir migla.</td></tr>
+<tr><td>🥶 / 🥵</td><td><i class="no">Det er kaldt / varmt.</i></td><td>Ir auksti / silti.</td></tr>
+<tr><td>🌡️</td><td><i class="no">Det er minus fem grader.</i></td><td>Ir mīnus pieci grādi.</td></tr>
+</tbody></table></div>
+<p>Ievēro tukšo <i class="no">det</i>: latviski «Līst.», norvēģiski <i class="no"><b>Det</b> regner.</i> Teikumā vienmēr vajag priekšmetu — pat ja tas ir «tas».</p>
+<div class="box"><h4>💬 Norvēģu sakāmvārds</h4><p><i class="no">Det finnes ikke dårlig vær, bare dårlige klær.</i> — Nav slikta laika, ir tikai slikts apģērbs. To tev pateiks katrs norvēģis, kad ārā gāž kā ar spaiņiem.</p></div>` }
+  ],
+  words: [
+    ['i', 'iekšā, -ā (pilsētā, valstī)', 'ī', '📦'],
+    ['på', 'uz; salā', 'pō', '⬆️'],
+    ['under', 'zem', 'ʉnnər', '⬇️'],
+    ['ved', 'pie', 'vē', '↔️'],
+    ['bak', 'aiz', 'bāk', '🔙'],
+    ['foran', 'priekšā', 'foran', '🔜'],
+    ['til', 'uz (virziens)', 'til', '➡️'],
+    ['hjemme', 'mājās', 'jemmə', '🏠'],
+    ['en butikk', 'veikals', 'bʉˈtikk', '🛒'],
+    ['et vær', 'laiks, laikapstākļi', 'vær', '🌦️'],
+    ['å regne', 'līt', 'ō ræinə', '🌧️'],
+    ['å snø', 'snigt', 'ō snø:', '🌨️'],
+    ['å blåse', 'pūst', 'ō blō:sə', '🌬️'],
+    ['ei tåke', 'migla', 'tō:kə', '🌫️'],
+    ['en grad', 'grāds', 'grād', '🌡️']
+  ],
+  read: [
+    ['Hvordan er været?', 'vu(r)dan ær væ:rə', 'Kāds ir laiks?', '🌦️'],
+    ['Det snør i Bergen.', 'de snør ī bærgən', 'Bergenā snieg.', '🌨️'],
+    ['Katten sitter på bordet.', 'kattən sittər pō būrə', 'Kaķis sēž uz galda.', '🐈'],
+    ['Jeg er hjemme i kveld.', 'jæi ær jemmə ī kvel', 'Šovakar es esmu mājās.', '🏠'],
+    ['Det finnes ikke dårlig vær!', 'de finnəs ikkə dō(r)li vær', 'Nav slikta laika!', '☔']
+  ],
+  ex: [
+    { type: 'choice', t: 'Kur ir kaķis?', items: [
+      { q: '🐱 kastē', o: ['*i eska*', '*på eska*'], a: 0 },
+      { q: '🐱 uz galda', o: ['*i bordet*', '*på bordet*'], a: 1 },
+      { q: '🐱 zem krēsla', o: ['*under stolen*', '*over stolen*'], a: 0 },
+      { q: '🐱 aiz mājas', o: ['*foran huset*', '*bak huset*'], a: 1 },
+      { q: '🐱 pie loga', o: ['*ved vinduet*', '*mellom vinduet*'], a: 0 }
+    ] },
+    { type: 'gap', t: 'i, på, til vai fra?', items: [
+      { q: 'Jeg bor ___ Riga.', a: 'i', lv: 'Es dzīvoju Rīgā.' },
+      { q: 'Pelle bor ___ Røst.', a: 'på', lv: 'Pelle dzīvo Røst salā.' },
+      { q: 'Vi reiser ___ Oslo.', a: 'til', lv: 'Mēs braucam uz Oslo.' },
+      { q: 'Båten går ___ Bodø.', a: 'fra', lv: 'Kuģis atiet no Bodø.' },
+      { q: 'Hun er ___ jobb.', a: 'på', lv: 'Viņa ir darbā.' },
+      { q: 'Vi drikker kaffe ___ kafé.', a: 'på', lv: 'Mēs dzeram kafiju kafejnīcā.' },
+      { q: 'Han bor ___ Norge.', a: 'i', lv: 'Viņš dzīvo Norvēģijā.' }
+    ] },
+    { type: 'choice', t: 'hjem vai hjemme?', items: [
+      { q: 'Es esmu mājās. — Jeg er ___.', o: ['*hjem*', '*hjemme*'], a: 1 },
+      { q: 'Es eju uz mājām. — Jeg går ___.', o: ['*hjem*', '*hjemme*'], a: 0 },
+      { q: 'Pelle lido mājās (uz mājām). — Pelle flyr ___.', o: ['*hjem*', '*hjemme*'], a: 0 }
+    ] },
+    { type: 'match', t: 'Laikapstākļi', pairs: [
+      ['Det regner.', 'Līst.'], ['Det snør.', 'Snieg.'], ['Det blåser.', 'Pūš vējš.'], ['Sola skinner.', 'Spīd saule.'], ['Det er tåke.', 'Ir migla.'], ['Det er overskyet.', 'Ir apmācies.']
+    ] },
+    { type: 'choice', t: 'Atrodi pareizo', items: [
+      { q: 'Līst.', o: ['*Regner.*', '*Det regner.*'], a: 1, why: 'Vajag priekšmetu *det*.' },
+      { q: 'Ir auksti.', o: ['*Det er kaldt.*', '*Det er kald.*'], a: 0, why: 'Ar *det* īpašības vārds ir *et* formā: *kaldt*.' },
+      { q: 'Mēs esam Røst salā.', o: ['*Vi er i Røst.*', '*Vi er på Røst.*'], a: 1 }
+    ] },
+    { type: 'order', t: 'Saliec teikumu', items: [
+      { w: 'Hvordan er været i dag?', lv: 'Kāds šodien ir laiks?' },
+      { w: 'Det regner og blåser.', lv: 'Līst un pūš vējš.' },
+      { w: 'Jeg går hjem nå.', lv: 'Tagad es eju uz mājām.' },
+      { w: 'Boka ligger på bordet.', lv: 'Grāmata guļ uz galda.' }
+    ] },
+    { type: 'tf', t: 'Patiesi vai nepatiesi?', items: [
+      { q: 'Pilsētām un valstīm saka *i*: *i Riga, i Norge*.', a: true },
+      { q: 'Salām parasti saka *på*: *på Røst*.', a: true },
+      { q: '*hjemme* nozīmē «uz mājām».', a: false, why: '*hjemme* — mājās (kur?), *hjem* — uz mājām.' },
+      { q: '«Līst» norvēģiski ir vienkārši *Regner.*', a: false },
+      { q: 'Norvēģi saka: nav slikta laika, ir tikai slikts apģērbs.', a: true }
+    ] },
+    { type: 'free', t: 'Raksti pats', h: 'Kāds šodien ir laiks tur, kur tu esi? Kur tu esi un kurp dosies vakarā?', items: [
+      { q: 'Tava atbilde:', model: '*I dag regner det i Riga. Det er kaldt. Jeg er på jobb. I kveld går jeg hjem.*' }
+    ] }
+  ],
+  story: {
+    title: '23. nodaļa. Hurtigruten',
+    intro: 'Pelle un Mari kāpj uz kuģa.',
+    p: [
+      ['Klokka tre står Pelle og Mari på kaia. Båten er stor og hvit.', 'Trijos Pelle un Mari stāv uz krastmalas. Kuģis ir liels un balts.'],
+      ['«Hvor mye koster det?» spør Pelle. Kapteinen ler. «For fugler er det gratis!»', '«Cik tas maksā?» jautā Pelle. Kapteinis smejas. «Putniem — bez maksas!»'],
+      ['Pelle og Mari sitter på dekket. Båten går fra Bodø mot sør.', 'Pelle un Mari sēž uz klāja. Kuģis atiet no Bodø uz dienvidiem.'],
+      ['Det blåser, og det regner litt. Mari er sjøsyk. «Jeg liker ikke båter,» sier hun.', 'Pūš vējš un mazliet līst. Mari ir jūras slimība. «Man nepatīk kuģi,» viņa saka.'],
+      ['Men Pelle er ikke redd. Han ser på havet, på øyene og på de høye fjellene.', 'Bet Pellem nav bail. Viņš skatās uz jūru, uz salām un uz augstajiem kalniem.'],
+      ['«Oslo er langt borte,» tenker han. «Men nå er vi på vei.»', '«Oslo ir tālu,» viņš domā. «Bet tagad mēs esam ceļā.»']
+    ],
+    gl: [['kaia', 'krastmala'], ['kapteinen', 'kapteinis'], ['gratis', 'bez maksas'], ['dekket', 'klājs'], ['mot sør', 'uz dienvidiem'], ['sjøsyk', 'ar jūras slimību'], ['de høye fjellene', 'augstie kalni'], ['på vei', 'ceļā']],
+    end: 'Hurtigruten — kuģu līnija gar Norvēģijas krastu no Bergenas līdz Kirkenesai, kas kursē kopš 1893. gada. Kādreiz tā veda pastu un pasažierus uz ziemeļu ciematiem, kur nebija ceļu.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hvordan er båten? — Kāds ir kuģis?', o: ['*liten og rød*', '*stor og hvit*', '*gammel og grå*'], a: 1 },
+      { q: 'Hva koster det for fugler? — Cik tas maksā putniem?', o: ['*hundre kroner*', '*Det er gratis.*'], a: 1 },
+      { q: 'Hvordan er været? — Kāds ir laiks?', o: ['*Sola skinner.*', '*Det blåser og regner litt.*', '*Det snør.*'], a: 1 },
+      { q: 'Hvem er sjøsyk? — Kam ir jūras slimība?', o: ['*Pelle*', '*Mari*', '*kapteinen*'], a: 1 }
+    ] }
+  }
+});
+
+L({
+  fake: ['hjemmes'],
+  n: 24, block: 'Ikdiena', t: 'Atkārtojums un noslēguma tests', no: 'Repetisjon og sluttest',
+  pelle: 'Pēdējā A1 nodarbība! Atkārtosim visu svarīgāko vienā lapā, un tad — noslēguma tests. Nesatraucies: ja kaut kas aizmirsies, katrs uzdevums pasaka, kurā nodarbībā to meklēt. Un beigās — mana vēstule vecmāmiņai.',
+  goals: ['atkārtot visu A1 gramatiku vienā lapā', 'nokārtot noslēguma testu', 'izlasīt Pelles stāsta pirmās daļas beigas'],
+  th: [
+    { h: 'A1 vienā lapā', html: `
+<div class="tbl"><table><thead><tr><th>tēma</th><th>likums</th><th>piemērs</th><th>nod.</th></tr></thead><tbody>
+<tr><td>izruna</td><td>1 līdzskanis — garš, 2 — īss; kj [ç], sj [š], hv [v]</td><td><i class="no">tak — takk, kino, hva</i></td><td>1–6</td></tr>
+<tr><td>«būt», tagadne</td><td>viena forma visiem; + r</td><td><i class="no">jeg er, du snakker</i></td><td>8–9</td></tr>
+<tr><td>dzimte</td><td>en (ūsas), ei (bantīte), et (pārgriezts)</td><td><i class="no">en bil, ei bok, et hus</i></td><td>10</td></tr>
+<tr><td>noteiktā forma</td><td>artikuls beigās</td><td><i class="no">bilen, boka, huset</i></td><td>11</td></tr>
+<tr><td>daudzskaitlis</td><td>+ er; īsie et — bez galotnes</td><td><i class="no">biler, hus, bilene</i></td><td>12</td></tr>
+<tr><td>skaitļi, vecums</td><td>«es esmu … gadus»</td><td><i class="no">Jeg er 30 år.</i></td><td>13</td></tr>
+<tr><td>vārdu kārtība</td><td>darbības vārds 2. vietā</td><td><i class="no">I dag spiser jeg fisk.</i></td><td>14</td></tr>
+<tr><td>jautājumi</td><td>darbības vārds pirmais; jo</td><td><i class="no">Snakker du norsk? Hvor bor du?</i></td><td>15</td></tr>
+<tr><td>noliegums</td><td>ikke aiz darbības vārda; viens noliegums</td><td><i class="no">Jeg snakker ikke norsk.</i></td><td>16</td></tr>
+<tr><td>piederība</td><td>aiz lietvārda noteiktajā formā</td><td><i class="no">bilen min, huset mitt</i></td><td>17</td></tr>
+<tr><td>īpašības vārdi</td><td>et + t, daudzsk. + e</td><td><i class="no">et stort hus, store biler</i></td><td>18</td></tr>
+<tr><td>pulkstenis</td><td>halv fire = 3:30</td><td><i class="no">kvart over tre</i></td><td>19</td></tr>
+<tr><td>modālie verbi</td><td>bez -r, pēc tiem bez å</td><td><i class="no">Jeg kan svømme.</i></td><td>21</td></tr>
+<tr><td>vietniekvārdi</td><td>jeg → meg, de → dem</td><td><i class="no">Kan du hjelpe meg?</i></td><td>22</td></tr>
+<tr><td>vieta</td><td>i pilsētā, på salā; til, fra</td><td><i class="no">i Riga, på Røst</i></td><td>23</td></tr>
+</tbody></table></div>` },
+    { h: 'Kā mācīties tālāk', html: `
+<ul>
+<li><b>Atkārto</b> nodarbības, kurās ir mazāk par 80 % — sākumlapā tās redzamas uzreiz.</li>
+<li><b>Klausies</b> norvēģu valodu katru dienu: NRK raidījumi bērniem, norvēģu mūzika, seriāli ar norvēģu subtitriem.</li>
+<li><b>Lasi skaļi</b> Pelles stāstu no sākuma — tagad tu sapratīsi gandrīz visu bez tulkojuma.</li>
+<li><b>Raksti</b> mazas vēstules norvēģiski — kā Pelle šajā nodarbībā.</li>
+<li>A2 līmenī tevi gaida pagātne (<i class="no">jeg snakket</i> — es runāju), nākotne, salikti teikumi un daudz jaunu vārdu.</li>
+</ul>` }
+  ],
+  read: [
+    ['Jeg snakker litt norsk!', 'jæi snakkər litt nošk', 'Es mazliet runāju norvēģiski!', '🎉'],
+    ['Kjære bestemor!', 'çæ:rə ˈbestəmūr', 'Mīļā vecmāmiņ!', '💌'],
+    ['Hilsen fra båten.', 'hilsən frā bō:tən', 'Sveiciens no kuģa.', '⛴️'],
+    ['Jeg savner dere.', 'jæi savnər dē:rə', 'Es pēc jums skumstu.', '🥺'],
+    ['Klem fra Pelle', 'klem frā pellə', 'Apskāviens no Pelles', '🤗']
+  ],
+  ex: [
+    { type: 'choice', t: '🎓 Tests. 1. Izruna', items: [
+      { q: '*kjøkken*', o: ['[kjøkkən]', '[çøkkən]', '[šøkkən]'], a: 1, why: '4. nodarbība.' },
+      { q: '*takk* — garš vai īss a?', o: ['garš', 'īss'], a: 1, why: '2. nodarbība.' },
+      { q: '*koselig*', o: ['[kū:səli]', '[kosəlig]'], a: 0, why: '5. nodarbība.' },
+      { q: '*de* (viņi)', o: ['[de]', '[dī]'], a: 1, why: '5. nodarbība.' },
+      { q: 'Kur uzsvars vārdā *kafé*?', o: ['[ˈkafē]', '[kaˈfē]'], a: 1, why: '6. nodarbība.' }
+    ] },
+    { type: 'match', t: '2. Vārdi', pairs: [
+      ['en sykkel', 'velosipēds'], ['ei avis', 'avīze'], ['et vindu', 'logs'], ['å reise', 'ceļot'], ['tidlig', 'agri'], ['alltid', 'vienmēr'], ['sterk', 'stiprs'], ['i går', 'vakar']
+    ] },
+    { type: 'choice', t: '3. Gramatika', h: 'Izvēlies pareizo variantu.', items: [
+      { q: 'Es esmu no Latvijas.', o: ['*Jeg er fra Latvia.*', '*Er fra Latvia.*', '*Jeg har fra Latvia.*'], a: 0, why: '8. nodarbība.' },
+      { q: 'Viņa lasa grāmatu.', o: ['*Hun lese ei bok.*', '*Hun leser ei bok.*', '*Hun er leser ei bok.*'], a: 1, why: '9. nodarbība.' },
+      { q: '___ hus (māja)', o: ['*en*', '*ei*', '*et*'], a: 2, why: '10. nodarbība.' },
+      { q: 'Kaķis (tas) ir melns.', o: ['*Katt er svart.*', '*Katten er svart.*'], a: 1, why: '11. nodarbība.' },
+      { q: 'divi bērni', o: ['*to barner*', '*to barn*'], a: 1, why: '12. nodarbība.' },
+      { q: 'Man ir 40 gadu.', o: ['*Jeg har førti år.*', '*Jeg er førti år.*'], a: 1, why: '13. nodarbība.' },
+      { q: 'Šodien līst.', o: ['*I dag det regner.*', '*I dag regner det.*'], a: 1, why: '14. nodarbība.' },
+      { q: 'Vai tu nerunā norvēģiski? — Runāju gan!', o: ['*Ja!*', '*Jo!*'], a: 1, why: '15. nodarbība.' },
+      { q: 'Es nezinu.', o: ['*Jeg ikke vet.*', '*Jeg vet ikke.*'], a: 1, why: '16. nodarbība.' },
+      { q: 'mana māja', o: ['*min huset*', '*huset mitt*'], a: 1, why: '17. nodarbība.' },
+      { q: 'liela māja', o: ['*et stor hus*', '*et stort hus*'], a: 1, why: '18. nodarbība.' },
+      { q: 'Es protu peldēt.', o: ['*Jeg kan å svømme.*', '*Jeg kan svømme.*'], a: 1, why: '21. nodarbība.' }
+    ] },
+    { type: 'gap', t: '4. Ieraksti vārdu', items: [
+      { q: 'Klokka er ___ fire.', a: 'halv', lv: '3:30', why: '19. nodarbība.' },
+      { q: 'Jeg bor ___ Riga.', a: 'i', lv: 'Es dzīvoju Rīgā.', why: '23. nodarbība.' },
+      { q: 'Kan du hjelpe ___?', a: 'meg', lv: 'Vai vari man palīdzēt?', why: '22. nodarbība.' },
+      { q: 'På ___ jobber jeg ikke.', a: 'søndag', lv: 'Svētdien es nestrādāju.', why: '20. nodarbība.' },
+      { q: 'en bil → mange ___', a: 'biler', lv: 'daudz mašīnu', why: '12. nodarbība.' },
+      { q: 'Hva ___ du?', a: 'heter', lv: 'Kā tevi sauc?', why: '7. nodarbība.' },
+      { q: 'Jeg vil ___ en kaffe.', a: 'ha', lv: 'Es gribu kafiju.', why: '21. nodarbība.' },
+      { q: 'Det ___ ofte i Bergen.', a: 'regner', lv: 'Bergenā bieži līst.', why: '23. nodarbība.' }
+    ] },
+    { type: 'order', t: '5. Saliec teikumu', items: [
+      { w: 'I morgen skal vi reise til Oslo.', lv: 'Rīt mēs brauksim uz Oslo.' },
+      { w: 'Hvor mange søsken har du?', lv: 'Cik tev ir brāļu un māsu?' },
+      { w: 'Huset vårt er gammelt.', lv: 'Mūsu māja ir veca.' },
+      { w: 'Jeg snakker ikke norsk ennå.', lv: 'Es vēl nerunāju norvēģiski.' },
+      { w: 'Kan jeg få regninga, takk?', lv: 'Vai varu dabūt rēķinu, paldies?' }
+    ] },
+    { type: 'tf', t: '6. Lasīšana', h: 'Izlasi tekstu un atbildi. *Hei! Jeg heter Kari. Jeg er tjuefem år og bor i Bergen. Jeg jobber på en kafé. Om morgenen drikker jeg kaffe og spiser en vaffel. Jeg har en bror. Han heter Lars og bor i Oslo. På lørdag skal jeg besøke ham. Det regner ofte i Bergen, men jeg liker byen min.*', items: [
+      { q: 'Kari er tjuefem år.', a: true },
+      { q: 'Kari bor i Oslo.', a: false, why: 'Viņa dzīvo Bergenā.' },
+      { q: 'Kari jobber på en skole.', a: false, why: 'Viņa strādā kafejnīcā.' },
+      { q: 'Broren til Kari heter Lars.', a: true },
+      { q: 'På lørdag skal Kari besøke broren.', a: true },
+      { q: 'Kari liker ikke Bergen.', a: false, why: '*jeg liker byen min*' }
+    ] },
+    { type: 'free', t: '7. Vēstule', h: 'Uzraksti īsu vēstuli draugam norvēģiski (5–6 teikumi): kas tu esi, kur tu esi, kāds ir laiks, ko tu dari un ko darīsi rīt.', items: [
+      { q: 'Tava vēstule:', model: '*Hei, Ola! Hilsen fra Riga. Jeg er hjemme i dag. Det snør, og det er kaldt. Jeg drikker te og lærer norsk. I morgen skal jeg på kino. Klem fra Anna*' }
+    ] }
+  ],
+  story: {
+    title: '24. nodaļa. Kjære bestemor',
+    intro: 'Kuģis iet uz dienvidiem. Vakarā Pelle raksta vēstuli.',
+    p: [
+      ['Om kvelden sitter Pelle på dekket. Han skriver et brev.', 'Vakarā Pelle sēž uz klāja. Viņš raksta vēstuli.'],
+      ['«Kjære bestemor! Hilsen fra båten! Jeg er på Hurtigruten. Mari er med meg. Hun er ei snill måke, men hun er sjøsyk og liker ikke båter.', '«Mīļā vecmāmiņ! Sveiciens no kuģa! Es esmu uz Hurtigruten. Mari ir ar mani. Viņa ir laba kaija, bet viņai ir jūras slimība, un viņai nepatīk kuģi.'],
+      ['Nå kan jeg fly langt. Jeg flyr ikke som ei høne lenger! Si det til søsknene mine.', 'Tagad es protu lidot tālu. Es vairs nelidoju kā vista! Pasaki to maniem brāļiem un māsām.'],
+      ['Det regner og blåser, men jeg er ikke redd. Kartet til bestefar ligger i sekken min. Hver kveld ser jeg på krysset i Oslo.', 'Līst un pūš vējš, bet man nav bail. Vectēva karte guļ manā mugursomā. Katru vakaru es skatos uz krustiņu Oslo.'],
+      ['Jeg savner dere. Jeg savner kaffen din og sangene dine. Hils mamma og pappa!', 'Es pēc jums skumstu. Es skumstu pēc tavas kafijas un tavām dziesmām. Sveicini mammu un tēti!'],
+      ['Klem fra Pelle»', 'Apskāviens no Pelles»'],
+      ['Pelle legger brevet i sekken. Mari sover. Båten går mot sør, og Pelle ser på stjernene. Han smiler. Eventyret har bare begynt.', 'Pelle ieliek vēstuli mugursomā. Mari guļ. Kuģis iet uz dienvidiem, un Pelle skatās zvaigznēs. Viņš smaida. Piedzīvojums ir tikai sācies.']
+    ],
+    gl: [['et brev', 'vēstule'], ['kjære', 'mīļais, mīļā'], ['hilsen', 'sveiciens'], ['si det til', 'pasaki to'], ['sangene dine', 'tavas dziesmas'], ['hils', 'sveicini'], ['stjernene', 'zvaigznes'], ['eventyret', 'piedzīvojums'], ['har bare begynt', 'ir tikai sācies']],
+    end: 'Te beidzas Pelles stāsta pirmā daļa. Pelle ir atstājis mājas, iemācījies lidot tālu un atradis draudzeni. Kas gaida Oslo un ko nozīmē sarkanais krustiņš — to uzzināsi nākamajā līmenī.',
+    q: { type: 'choice', t: 'Jautājumi par stāstu', items: [
+      { q: 'Hvem skriver Pelle til? — Kam Pelle raksta?', o: ['*til mamma*', '*til bestemor*', '*til Mari*'], a: 1 },
+      { q: 'Hvor er Pelle? — Kur ir Pelle?', o: ['*på Røst*', '*på båten*', '*i Oslo*'], a: 1 },
+      { q: 'Hvor ligger kartet? — Kur guļ karte?', o: ['*i sekken*', '*på bordet*', '*hos bestemor*'], a: 0 },
+      { q: 'Hva savner Pelle? — Pēc kā Pelle skumst?', o: ['*kaffen og sangene til bestemor*', '*regnet*', '*båten*'], a: 0 }
+    ] }
+  },
+  finale: `<div class="diploma">{pelle}<div class="lv-tag">Bokmål · A1</div><h2>A1 līmenis — pabeigts!</h2>
+<p class="big">Gratulerer! — Apsveicam!</p>
+<p>Apgūtas nodarbības: <b>{done}</b> no <b>{all}</b> (vismaz 80 %).</p>
+<p>Tagad tu proti lasīt norvēģu vārdus, iepazīties, pastāstīt par sevi un ģimeni, pajautāt, cik pulkstenis, pasūtīt kafiju un uzrakstīt īsu vēstuli. <i class="no">Bra jobba!</i></p>
+<p>Pelle saka: «<i class="no">Tusen takk for reisen!</i> — Liels paldies par ceļojumu kopā. Uz tikšanos A2 līmenī!»</p></div>`
+});
+
 </script>
 <script>
 // Vizualizācijas kursa teorijā. Teorijas HTML ieliek tukšu <div class="viz" data-viz="…" …></div>, dzinējs izsauc VIZ.mount(el).
@@ -2844,7 +3591,21 @@ L({
     el.innerHTML = `<div class="vz-card vz-tree">${rows.map((r, i) => `${lab[i] ? `<div class="vz-tl">${esc(lab[i])}</div>` : ''}<div class="vz-tr">${r.map(w => { const [e, lv] = FAM[w] || ['🙂', '']; return `<div class="vz-tp${w === 'jeg' ? ' me' : ''}"><span class="e">${e}</span><b>${esc(w)}</b><span>${esc(lv)}</span></div>`; }).join('')}</div>`).join('<div class="vz-tline"></div>')}</div>`;
   }
 
-  const ALL = { mouth, vowels, diph, len, flow, ghost, stress, tone, build, chat, day, v2, tree };
+  // ---------- pulkstenis: data-t="3:00|klokka tre;3:30|halv fire" ----------
+  function clock(el) {
+    const face = (h, m) => { const a = (m / 60) * 360, b = ((h % 12) + m / 60) * 30;
+      const tick = [...Array(12)].map((_, i) => { const r = i * 30 * Math.PI / 180; return `<line x1="${50 + 38 * Math.sin(r)}" y1="${50 - 38 * Math.cos(r)}" x2="${50 + 43 * Math.sin(r)}" y2="${50 - 43 * Math.cos(r)}" class="${i % 3 ? 'tk' : 'tk b'}"/>`; }).join('');
+      return `<svg viewBox="0 0 100 100" class="vz-clk" aria-hidden="true"><circle cx="50" cy="50" r="47" class="fc"/>${tick}<line x1="50" y1="50" x2="50" y2="24" class="hh" transform="rotate(${b} 50 50)"/><line x1="50" y1="50" x2="50" y2="12" class="mh" transform="rotate(${a} 50 50)"/><circle cx="50" cy="50" r="3.5" class="ct"/></svg>`; };
+    el.innerHTML = `<div class="vz-card vz-clocks">${el.dataset.t.split(';').map(x => { const [t, no, lv] = x.split('|'), [h, m] = t.split(':').map(Number);
+      return `<div class="vz-ck">${face(h, m)}<b>${esc(no)}</b><span>${esc(t)}${lv ? ' · ' + esc(lv) : ''}</span></div>`; }).join('')}</div>`;
+  }
+  // ---------- prievārdi: kaķis un kaste. data-k="i|kastē;på|uz kastes" ----------
+  function prep(el) {
+    el.innerHTML = `<div class="vz-card vz-preps">${el.dataset.k.split(';').map(x => { const [k, lv] = x.split('|');
+      return `<div class="vz-pp"><span class="vz-sc ${k.replace(/\s/g, '')}"><i class="bx">📦</i>${k === 'mellom' ? '<i class="bx b2">📦</i>' : ''}<i class="ct">🐱</i></span><b>${esc(k)}</b><span>${esc(lv)}</span></div>`; }).join('')}</div>`;
+  }
+
+  const ALL = { mouth, vowels, diph, len, flow, ghost, stress, tone, build, chat, day, v2, tree, clock, prep };
   window.VIZ = { mount(root) { root.querySelectorAll('.viz[data-viz]').forEach(el => { const f = ALL[el.dataset.viz]; if (f) try { f(el); } catch (e) { el.textContent = ''; } }); } };
 })();
 
@@ -3041,6 +3802,7 @@ L({
       h += `<h2 id="t-st">📖 Pelles stāsts</h2><div class="story" data-story><div class="row" style="justify-content:space-between"><h3>${esc(st.title)}</h3><button type="button" class="btn small" data-act="lv">Paslēpt tulkojumu</button></div>${st.intro ? `<p class="sub">${fmt(st.intro)}</p>` : ''}${st.gl ? `<div class="gloss">${st.gl.map(g => `<span><b>${esc(g[0])}</b> — ${esc(g[1])}</span>`).join('')}</div>` : ''}${st.p.map(p => `<p class="s">${fmt(p[0])}<span class="lvt">${fmt(p[1])}</span></p>`).join('')}${st.end ? `<p class="sub"><b>${fmt(st.end)}</b></p>` : ''}</div>`;
       if (st.q) h += exHTML(st.q, 's', st.q.t || 'Jautājumi par stāstu');
     }
+    if (L.finale) h += trHTML(L.finale.replace('{pelle}', PELLE_SVG).replace('{done}', LESSONS.filter(x => lessonPct(x) >= 80).length).replace('{all}', PLAN.length || LESSONS.length));
     h += `<div class="lnav">${prev ? `<a class="btn" href="#/l/${prev.n}">← ${prev.n}. ${esc(prev.t)}</a>` : '<a class="btn" href="#/">← Uz sākumu</a>'}${next ? `<a class="btn pri" href="#/l/${next.n}">${next.n}. ${esc(next.t)} →</a>` : '<a class="btn" href="#/">Uz sākumu</a>'}</div>`;
     view().innerHTML = h;
     if (window.VIZ) window.VIZ.mount(view());

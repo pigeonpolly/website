@@ -299,3 +299,30 @@ b.sp { font-weight: 700; color: var(--accent); text-decoration: underline dotted
 .numgrid div { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 5px 9px; display: flex; gap: 8px; align-items: baseline; }
 .numgrid b { font: 700 18px var(--f-ui); color: var(--accent); min-width: 26px; } .numgrid i { font-style: normal; color: var(--warm); font-weight: 600; } .numgrid span { font-size: 12.5px; color: var(--muted); }
 .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid #0002; vertical-align: -2px; margin-right: 6px; }
+/* pulkstenis, prievārdi */
+.vz-clocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+.vz-ck { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.vz-clk { width: 92px; height: 92px; }
+.vz-clk .fc { fill: var(--paper-2); stroke: var(--rule); stroke-width: 2; }
+.vz-clk .tk { stroke: var(--muted); stroke-width: 1.5; } .vz-clk .tk.b { stroke-width: 3; }
+.vz-clk .hh { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; } .vz-clk .mh { stroke: var(--warm); stroke-width: 3; stroke-linecap: round; }
+.vz-clk .ct { fill: var(--warm); }
+.vz-ck b { font: 600 16px var(--f-body); color: var(--warm); margin-top: 4px; } .vz-ck span { font-size: 12.5px; color: var(--muted); }
+.vz-preps { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.vz-pp { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.vz-pp b { font: 600 17px var(--f-body); color: var(--warm); } .vz-pp > span:last-child { font-size: 12.5px; color: var(--muted); }
+.vz-sc { position: relative; width: 80px; height: 70px; display: block; }
+.vz-sc i { position: absolute; font-style: normal; font-family: var(--emoji); line-height: 1; }
+.vz-sc .bx { font-size: 38px; left: 21px; top: 30px; } .vz-sc .ct { font-size: 28px; left: 26px; top: 2px; z-index: 2; }
+.vz-sc.i .bx { z-index: 3; top: 28px; } .vz-sc.i .ct { top: 16px; left: 29px; font-size: 24px; }
+.vz-sc.under .bx { top: 0; } .vz-sc.under .ct { top: 40px; }
+.vz-sc.ved .bx { left: 2px; } .vz-sc.ved .ct { left: 46px; top: 36px; }
+.vz-sc.bak .bx { z-index: 3; left: 18px; } .vz-sc.bak .ct { top: 20px; left: 38px; font-size: 26px; z-index: 1; }
+.vz-sc.foran .bx { top: 16px; left: 30px; font-size: 32px; } .vz-sc.foran .ct { top: 36px; left: 14px; font-size: 32px; z-index: 3; }
+.vz-sc.mellom .bx { left: -2px; top: 34px; font-size: 30px; } .vz-sc.mellom .b2 { left: 52px; } .vz-sc.mellom .ct { left: 27px; top: 38px; font-size: 26px; }
+.vz-sc.over .ct { top: -6px; } .vz-sc.over .bx { top: 34px; }
+/* diploms */
+.diploma { text-align: center; border: 3px double var(--accent); border-radius: 20px; padding: 22px 18px; margin: 28px 0 10px; background: linear-gradient(160deg, var(--accent-soft), var(--card) 70%); font-family: var(--f-ui); }
+.diploma svg { width: 90px; height: 90px; }
+.diploma h2 { margin: 6px 0; font-size: 26px; } .diploma .big { font: 700 18px var(--f-body); color: var(--warm); }
+.diploma p { margin: 8px auto; max-width: 560px; }

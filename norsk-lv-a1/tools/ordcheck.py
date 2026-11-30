@@ -6,7 +6,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(R, 'tools', 'ord-cache.json')
 c = json.load(open(CACHE)) if os.path.exists(CACHE) else {'w': {}, 'a': {}}
 # vārdi, kas vārdnīcā nav, bet ir pareizi: īpašvārdi, izsauksmes
-OK = set('juris inga anna bergen trondheim stavanger tromsø kj tj sj skj sk gj hj hv ng nk rs rt rd rn rl ld nd lv ig lig karl pelle røst lofoten bodø oslo norge riga latvia mari ola kari bestemor bestefar mamma pappa hurtigruten nora lise jonas anna'.split())
+OK = set('lars vipps kirkenes juris inga anna bergen trondheim stavanger tromsø kj tj sj skj sk gj hj hv ng nk rs rt rd rn rl ld nd lv ig lig karl pelle røst lofoten bodø oslo norge riga latvia mari ola kari bestemor bestefar mamma pappa hurtigruten nora lise jonas anna'.split())
 def get(url):
     for k in range(4):
         try:

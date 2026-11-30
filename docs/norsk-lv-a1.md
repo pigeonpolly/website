@@ -5,7 +5,7 @@
 ## Где что
 - `norsk-lv-a1/lessons/plan.js` — 24 урока в 4 блоках (BLOCKS, PLAN); готовый урок — `lessons/NN.js` → `L({...})`, пока нет — карточка «drīzumā».
 - `lessons/cheat.js` — «🗣 Izrunas špikeris» (#/izruna). Словарь #/vardnica собирается из words уроков.
-- `src/viz.js` — схемы в теории: `<div class="viz" data-viz="mouth" data-k="y|oe|uu|ae|aa|schwa|c|sh|ng|rt">` (анимация рта A→B, SMIL), `vowels` (карта гласных, data-k — подсветка), `diph`, `len` (data-rows), `flow` (data-k k|sk|g|o), `ghost` (data-w «go(d)=gū;…»), `stress` (data-w «jen·te:0»), `tone`, `build` (data-w «lese+r=leser|lv;jent(e)+a=jenta»), `v2` (data-rows «1|2|остальное|lv;…», data-h — свои заголовки; ikke/aldri подсвечены), `tree` (data-k «bestefar|bestemor;far|mor;jeg|…», data-l — подписи рядов), `chat` (data-a, data-b, data-c «A|no|lv;B|…»), `day`. Раздел теории может иметь `cols` (три колонки рода) и `cards` (сетка карточек).
+- `src/viz.js` — схемы в теории: `<div class="viz" data-viz="mouth" data-k="y|oe|uu|ae|aa|schwa|c|sh|ng|rt">` (анимация рта A→B, SMIL), `vowels` (карта гласных, data-k — подсветка), `diph`, `len` (data-rows), `flow` (data-k k|sk|g|o), `ghost` (data-w «go(d)=gū;…»), `stress` (data-w «jen·te:0»), `tone`, `build` (data-w «lese+r=leser|lv;jent(e)+a=jenta»), `v2` (data-rows «1|2|остальное|lv;…», data-h — свои заголовки; ikke/aldri подсвечены), `clock` (data-t «3:30|halv fire|lv;…»), `prep` (data-k «i|kastē;på|…» — кот и коробка), `tree` (data-k «bestefar|bestemor;far|mor;jeg|…», data-l — подписи рядов), `chat` (data-a, data-b, data-c «A|no|lv;B|…»), `day`. Раздел теории может иметь `cols` (три колонки рода) и `cards` (сетка карточек).
 - В ordcheck: имена и города — список OK; составные числа 21–99 пропускаются (в словаре их нет, пишутся слитно).
 - `tools/forms.py слово…` — все формы слова из Bokmålsordboka (для проверки определённой формы и мн. числа). Там же `LVT` — перевод транскрипции в латышские буквы.
 - `src/engine.js` (движок), `src/style.css` (цвета/шрифты учебника, тёмная тема), `src/shell.html`.
@@ -13,6 +13,7 @@
 - Проверки: `python3 norsk-lv-a1/tools/ordcheck.py` — каждое норвежское слово есть в Bokmålsordboka (ord.uib.no, любая форма) и род существительных в words верный; кэш `tools/ord-cache.json`. Ложные варианты в заданиях — в `fake: [...]` урока. `node norsk-lv-a1/tools/check.js [html] [папка-скриншотов]` — формат данных, все верные ответы = 100 %, пустые ≠ 100 %, прогресс после перезагрузки, 390 px без прокрутки вбок.
 
 ## Формат урока
+`finale` — HTML после главы (урок 24, диплом; {pelle}, {done}, {all}).
 `L({ n, block, t (LV), no (NO), fake, pelle, goals, th:[{h, html}], words:[[no, lv, izruna, emoji|'t:текст', y]], read:[[фраза, izruna, lv, emoji]] (👀 Izlasi pats — транскрипция размыта до нажатия), ex:[…], story:{title, intro, p:[[no, '[izruna] — lv']], gl, end, q} })`.
 Задания: choice {q,o,a,why} · gap {q с ___, a, lv, why} (`lvq: true` — вопрос по-латышски, не проверять как норвежский) · order {w, lv, alt} · match {pairs} (`lvLeft`) · tf · sort {cats, items:[[слово, №, why]]} · free {q, model} (без оценки). В тексте `*…*` и `<i class="no">` — норвежский (его проверяет ordcheck).
 

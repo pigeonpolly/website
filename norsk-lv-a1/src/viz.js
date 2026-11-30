@@ -171,6 +171,20 @@
     el.innerHTML = `<div class="vz-card vz-tree">${rows.map((r, i) => `${lab[i] ? `<div class="vz-tl">${esc(lab[i])}</div>` : ''}<div class="vz-tr">${r.map(w => { const [e, lv] = FAM[w] || ['🙂', '']; return `<div class="vz-tp${w === 'jeg' ? ' me' : ''}"><span class="e">${e}</span><b>${esc(w)}</b><span>${esc(lv)}</span></div>`; }).join('')}</div>`).join('<div class="vz-tline"></div>')}</div>`;
   }
 
-  const ALL = { mouth, vowels, diph, len, flow, ghost, stress, tone, build, chat, day, v2, tree };
+  // ---------- pulkstenis: data-t="3:00|klokka tre;3:30|halv fire" ----------
+  function clock(el) {
+    const face = (h, m) => { const a = (m / 60) * 360, b = ((h % 12) + m / 60) * 30;
+      const tick = [...Array(12)].map((_, i) => { const r = i * 30 * Math.PI / 180; return `<line x1="${50 + 38 * Math.sin(r)}" y1="${50 - 38 * Math.cos(r)}" x2="${50 + 43 * Math.sin(r)}" y2="${50 - 43 * Math.cos(r)}" class="${i % 3 ? 'tk' : 'tk b'}"/>`; }).join('');
+      return `<svg viewBox="0 0 100 100" class="vz-clk" aria-hidden="true"><circle cx="50" cy="50" r="47" class="fc"/>${tick}<line x1="50" y1="50" x2="50" y2="24" class="hh" transform="rotate(${b} 50 50)"/><line x1="50" y1="50" x2="50" y2="12" class="mh" transform="rotate(${a} 50 50)"/><circle cx="50" cy="50" r="3.5" class="ct"/></svg>`; };
+    el.innerHTML = `<div class="vz-card vz-clocks">${el.dataset.t.split(';').map(x => { const [t, no, lv] = x.split('|'), [h, m] = t.split(':').map(Number);
+      return `<div class="vz-ck">${face(h, m)}<b>${esc(no)}</b><span>${esc(t)}${lv ? ' · ' + esc(lv) : ''}</span></div>`; }).join('')}</div>`;
+  }
+  // ---------- prievārdi: kaķis un kaste. data-k="i|kastē;på|uz kastes" ----------
+  function prep(el) {
+    el.innerHTML = `<div class="vz-card vz-preps">${el.dataset.k.split(';').map(x => { const [k, lv] = x.split('|');
+      return `<div class="vz-pp"><span class="vz-sc ${k.replace(/\s/g, '')}"><i class="bx">📦</i>${k === 'mellom' ? '<i class="bx b2">📦</i>' : ''}<i class="ct">🐱</i></span><b>${esc(k)}</b><span>${esc(lv)}</span></div>`; }).join('')}</div>`;
+  }
+
+  const ALL = { mouth, vowels, diph, len, flow, ghost, stress, tone, build, chat, day, v2, tree, clock, prep };
   window.VIZ = { mount(root) { root.querySelectorAll('.viz[data-viz]').forEach(el => { const f = ALL[el.dataset.viz]; if (f) try { f(el); } catch (e) { el.textContent = ''; } }); } };
 })();
