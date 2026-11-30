@@ -1,8 +1,8 @@
 L({
   fake: ['hjemmes'],
   n: 24, block: 'Ikdiena', t: 'Atkārtojums un noslēguma tests', no: 'Repetisjon og sluttest',
-  pelle: 'Pēdējā A1 nodarbība! Atkārtosim visu svarīgāko vienā lapā, un tad — noslēguma tests. Nesatraucies: ja kaut kas aizmirsies, katrs uzdevums pasaka, kurā nodarbībā to meklēt. Un beigās — mana vēstule vecmāmiņai.',
-  goals: ['atkārtot visu A1 gramatiku vienā lapā', 'nokārtot noslēguma testu', 'izlasīt Pelles stāsta pirmās daļas beigas'],
+  pelle: 'Pēdējā A1 nodarbība! Atkārtosim visu svarīgāko vienā lapā un izpildīsim atkārtojuma uzdevumus. Ja kaut kas aizmirsies, katrs uzdevums pasaka, kurā nodarbībā to meklēt. Pēc tam — noslēguma eksāmens. Un beigās — mana vēstule vecmāmiņai.',
+  goals: ['atkārtot visu A1 gramatiku vienā lapā', 'sagatavoties noslēguma eksāmenam', 'izlasīt Pelles stāsta pirmās daļas beigas'],
   th: [
     { h: 'A1 vienā lapā', html: `
 <div class="tbl"><table><thead><tr><th>tēma</th><th>likums</th><th>piemērs</th><th>nod.</th></tr></thead><tbody>
@@ -22,6 +22,8 @@ L({
 <tr><td>vietniekvārdi</td><td>jeg → meg, de → dem</td><td><i class="no">Kan du hjelpe meg?</i></td><td>22</td></tr>
 <tr><td>vieta</td><td>i pilsētā, på salā; til, fra</td><td><i class="no">i Riga, på Røst</i></td><td>23</td></tr>
 </tbody></table></div>` },
+    { h: '🎓 Noslēguma eksāmens', html: `
+<div class="box"><p>Kad atkārtojuma uzdevumi ir izpildīti, kārto <b>noslēguma eksāmenu</b>: 50 uzdevumi par visām kursa tēmām, pārbaude automātiska, nokārtots — ar 80 % un vairāk. Rezultātu un to, ko atkārtot, redzēsi uzreiz.</p><p><a class="btn pri" href="#/eksamens">Uz eksāmenu →</a></p></div>` },
     { h: 'Kā mācīties tālāk', html: `
 <ul>
 <li><b>Atkārto</b> nodarbības, kurās ir mazāk par 80 % — sākumlapā tās redzamas uzreiz.</li>
@@ -39,7 +41,7 @@ L({
     ['Klem fra Pelle', 'klem frā pellə', 'Apskāviens no Pelles', '🤗']
   ],
   ex: [
-    { type: 'choice', t: '🎓 Tests. 1. Izruna', items: [
+    { type: 'choice', t: 'Atkārtojums. 1. Izruna', items: [
       { q: '*kjøkken*', o: ['[kjøkkən]', '[çøkkən]', '[šøkkən]'], a: 1, why: '4. nodarbība.' },
       { q: '*takk* — garš vai īss a?', o: ['garš', 'īss'], a: 1, why: '2. nodarbība.' },
       { q: '*koselig*', o: ['[kū:səli]', '[kosəlig]'], a: 0, why: '5. nodarbība.' },
@@ -116,6 +118,7 @@ L({
   finale: `<div class="diploma">{pelle}<div class="lv-tag">Bokmål · A1</div><h2>A1 līmenis — pabeigts!</h2>
 <p class="big">Gratulerer! — Apsveicam!</p>
 <p>Apgūtas nodarbības: <b>{done}</b> no <b>{all}</b> (vismaz 80 %).</p>
+<p>Noslēguma eksāmens: <b>{exam}</b></p>
 <p>Tagad tu proti lasīt norvēģu vārdus, iepazīties, pastāstīt par sevi un ģimeni, pajautāt, cik pulkstenis, pasūtīt kafiju un uzrakstīt īsu vēstuli. <i class="no">Bra jobba!</i></p>
 <p>Pelle saka: «<i class="no">Tusen takk for reisen!</i> — Liels paldies par ceļojumu kopā. Uz tikšanos A2 līmenī!»</p></div>`
 });

@@ -65,17 +65,41 @@ let fails = 0; const fail = m => { fails++; console.log('✗ ' + m); };
     const pct = await p.textContent('.lhead .pct');
     if (pct.trim() !== '100 %') fail(`${n}: pēc pārlādes ${pct}`);
   }
+
+  // eksāmens
+  p.on('dialog', d => d.accept());
+  const ei = await p.evaluate(() => { const E = window.__NOLV.EXAM, bad = []; if (!E) return { bad: ['nav EXAM'] };
+    if (E.items.length !== 50) bad.push('eksāmenā ' + E.items.length + ' uzdevumi, vajag 50');
+    E.items.forEach((x, i) => { if (!['choice', 'gap', 'order', 'tf'].includes(x.type)) bad.push(`eksāmens #${i + 1}: tips ${x.type} nav automātisks`);
+      if (x.type === 'choice' && x.o[x.a] == null) bad.push(`eksāmens #${i + 1}: a`); });
+    for (let n = 1; n <= 23; n++) if (!E.items.some(x => x.n === n)) bad.push('eksāmenā nav tēmas ' + n);
+    return { bad }; });
+  ei.bad.forEach(fail);
+  await p.goto('file://' + file + '#/eksamens'); await p.waitForSelector('section.exam');
+  await p.click('[data-act="exam-submit"]'); await p.waitForSelector('#exam-res');
+  if (!/vēl nav nokārtots/.test(await p.textContent('#exam-res'))) fail('eksāmens: tukšs iesniegums nav «nenokārtots»');
+  await p.click('[data-act="exam-retry"]'); await p.waitForSelector('[data-act="exam-submit"]');
+  await p.evaluate(() => { const E = window.__NOLV.EXAM, root = document.querySelector('section.exam');
+    E.items.forEach((it, i) => { const li = root.querySelector(`li[data-i="${i}"]`);
+      if (it.type === 'gap') li.querySelector('input').value = [].concat(it.a)[0];
+      else if (it.type === 'order') { const used = new Set(); it.w.split(' ').forEach(w => { const c = [...li.querySelectorAll('[data-pool] .chip')].find(b => b.textContent === w && !used.has(b)); used.add(c); c.click(); }); }
+      else [...li.querySelectorAll('.opt')].find(b => b.dataset.v === String(it.a)).click(); }); });
+  await p.click('[data-act="exam-submit"]'); await p.waitForSelector('#exam-res');
+  const er = await p.textContent('#exam-res');
+  if (!/100 %/.test(er) || !/nokārtots/.test(er) || /vēl nav/.test(er)) fail('eksāmens: pareizās atbildes → ' + er.trim().slice(0, 60));
+  await p.reload(); await p.waitForSelector('#exam-res');
+  if (!/100 %/.test(await p.textContent('#exam-res'))) fail('eksāmens: rezultāts nesaglabājas');
   // telefons
   const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   await m.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
-  for (const h of ['#/', '#/izruna', '#/vardnica'].concat(info.n.map(n => '#/l/' + n))) {
+  for (const h of ['#/', '#/izruna', '#/vardnica', '#/eksamens'].concat(info.n.map(n => '#/l/' + n))) {
     await m.goto('file://' + file + h); await m.waitForTimeout(150);
     const w = await m.evaluate(() => document.documentElement.scrollWidth);
     if (w > 390) fail(`390 px: ${h} platums ${w}`);
   }
   if (shots) {
     fs.mkdirSync(shots, { recursive: true });
-    for (const [h, name] of [['#/', 'home'], ['#/l/' + info.n[info.n.length - 1], 'lesson']]) {
+    for (const [h, name] of [['#/eksamens', 'exam'], ['#/', 'home'], ['#/l/' + info.n[info.n.length - 1], 'lesson']]) {
       await m.goto('file://' + file + h); await m.waitForTimeout(200); await m.screenshot({ path: path.join(shots, `m-${name}.png`), fullPage: false });
       await p.goto('file://' + file + h); await p.waitForTimeout(200); await p.screenshot({ path: path.join(shots, `d-${name}.png`), fullPage: false });
     }

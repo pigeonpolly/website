@@ -12,6 +12,11 @@
 - Сборка: `python3 norsk-lv-a1/tools/build.py` → `norsk-lv-a1/dist/norsk-a1-lv.html` (≈100 КБ, всё внутри; шрифты Google — с запасными).
 - Проверки: `python3 norsk-lv-a1/tools/ordcheck.py` — каждое норвежское слово есть в Bokmålsordboka (ord.uib.no, любая форма) и род существительных в words верный; кэш `tools/ord-cache.json`. Ложные варианты в заданиях — в `fake: [...]` урока. `node norsk-lv-a1/tools/check.js [html] [папка-скриншотов]` — формат данных, все верные ответы = 100 %, пустые ≠ 100 %, прогресс после перезагрузки, 390 px без прокрутки вбок.
 
+## Экзамен #/eksamens
+- `lessons/exam.js` — window.EXAM {pass 80, minutes 45, text (чтение), parts, items[50]}: только авто-типы choice/gap/order/tf, у каждого n — урок темы (1–23, 24 — чтение). Алина: «полностью автоматически, как Coursera, 50 заданий по всем темам».
+- Одна кнопка «Iesniegt», пустые — с подтверждением; результат: %, сдан/не сдан, «Ko atkārtot» со ссылками на уроки, разбор каждого задания; «Kārtot vēlreiz». S.exam {best, tries, last, view}. Лучший результат — на главной и в дипломе ({exam}).
+- check.js проверяет: 50 заданий, все темы 1–23, пусто → не сдан, верно → 100 % и сдан, сохранение.
+
 ## Формат урока
 `finale` — HTML после главы (урок 24, диплом; {pelle}, {done}, {all}).
 `L({ n, block, t (LV), no (NO), fake, pelle, goals, th:[{h, html}], words:[[no, lv, izruna, emoji|'t:текст', y]], read:[[фраза, izruna, lv, emoji]] (👀 Izlasi pats — транскрипция размыта до нажатия), ex:[…], story:{title, intro, p:[[no, '[izruna] — lv']], gl, end, q} })`.

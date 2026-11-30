@@ -337,6 +337,20 @@ b.sp { font-weight: 700; color: var(--accent); text-decoration: underline dotted
 .diploma svg { width: 90px; height: 90px; }
 .diploma h2 { margin: 6px 0; font-size: 26px; } .diploma .big { font: 700 18px var(--f-body); color: var(--warm); }
 .diploma p { margin: 8px auto; max-width: 560px; }
+/* eksāmens */
+.exam-clock { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: inline-block; box-shadow: 0 4px 14px rgb(0 0 0 / .12); font: 600 14px var(--f-ui); background: var(--card); border: 1px solid var(--rule); border-radius: 99px; padding: 4px 12px; margin: 6px 0; }
+.exam-part { margin-top: 26px; }
+.exam .foot { margin-top: 10px; }
+.exam-res { display: flex; gap: 16px; align-items: center; border-radius: 16px; padding: 14px 18px; margin: 16px 0; font-family: var(--f-ui); border: 2px solid; }
+.exam-res.pass { background: var(--ok-soft); border-color: var(--ok); }
+.exam-res.fail { background: var(--bad-soft); border-color: var(--bad); }
+.exam-res .big { font: 700 38px var(--f-ui); white-space: nowrap; }
+.exam-res.pass .big { color: var(--ok); }
+.exam-res.fail .big { color: var(--bad); }
+.exam-rep { font-family: var(--f-ui); }
+b.pass { color: var(--ok); }
+.exam-card { border: 2px solid var(--accent); }
+.exam li button:disabled, .exam li input:disabled { cursor: default; opacity: 1; }
 
 </style>
 </head>
@@ -430,6 +444,77 @@ window.CHEAT = [
 <li>Pelēks [ə] — vājš, gandrīz neizrunāts e: <i class="no">jente</i> [jentə].</li>
 <li>(r) — r saplūst ar nākamo līdzskani: <i class="no">barn</i> [bā(r)n]. ˈ — uzsvars nākamajā zilbē: <i class="no">kafé</i> [kaˈfē].</li></ul>` }
 ];
+
+// Noslēguma eksāmens (#/eksamens): 50 uzdevumi, tikai automātiski pārbaudāmi tipi (choice, gap, order, tf).
+// n — nodarbība, no kuras tēma (rezultātos — «ko atkārtot»). lvq: true — jautājums latviski (ordcheck to nepārbauda kā norvēģu).
+window.EXAM = {
+  pass: 80, minutes: 45,
+  text: '*Hei! Jeg heter Nils, og jeg bor på ei lita øy i Nord-Norge. Jeg er sytti år. Om morgenen fisker jeg, og om kvelden leser jeg avisa. Kona mi heter Kari. Vi har tre barn. På søndag skal vi besøke dattera vår i Tromsø. Det regner ofte her, men vi liker øya vår.*',
+  parts: [
+    { t: '1. daļa. Izruna', from: 1, to: 6 },
+    { t: '2. daļa. Pirmie soļi', from: 7, to: 12 },
+    { t: '3. daļa. Teikums', from: 13, to: 18 },
+    { t: '4. daļa. Ikdiena', from: 19, to: 23 },
+    { t: '5. daļa. Lasīšana', from: 24, to: 24 }
+  ],
+  items: [
+    // 1. izruna
+    { n: 1, type: 'choice', q: 'Kā izrunā *hus* (māja)?', o: ['[hus]', '[hʉ:s]', '[hy:s]'], a: 1 },
+    { n: 1, type: 'gap', lvq: true, q: 'Ieraksti trūkstošo burtu: maize — br___d [brø:]', a: 'ø' },
+    { n: 2, type: 'choice', q: 'Kurā vārdā patskanis ir **garš**?', o: ['*takk*', '*tak*', '*hatt*'], a: 1 },
+    { n: 2, type: 'gap', lvq: true, q: '[hat] — cepure. Uzraksti vārdu: ___', a: 'hatt' },
+    { n: 3, type: 'choice', q: 'Kā izrunā *sau* (aita)?', o: ['[sau]', '[sæʉ]', '[sō]'], a: 1 },
+    { n: 3, type: 'tf', q: 'Vārdā *jente* pēdējais e ir vājš, neuzsvērts.', a: true },
+    { n: 4, type: 'choice', q: 'Ar kādu skaņu sākas *kino*?', o: ['[k]', '[ç]', '[š]'], a: 1 },
+    { n: 4, type: 'choice', q: 'Kurā vārdā *sk* skan kā [š]?', o: ['*skole*', '*ski*', '*skal*'], a: 1 },
+    { n: 5, type: 'choice', q: 'Kurš burts nav dzirdams vārdā *kald*?', o: ['k', 'l', 'd'], a: 2 },
+    { n: 5, type: 'choice', q: 'Kā izrunā *de* (viņi)?', o: ['[de]', '[dī]', '[dæi]'], a: 1 },
+    { n: 6, type: 'choice', q: 'Kur ir uzsvars vārdā *student*?', o: ['[ˈstʉdent]', '[stʉˈdent]'], a: 1 },
+    // 2. pirmie soļi
+    { n: 7, type: 'choice', q: 'Kā pajautāt «Kā tevi sauc?»', o: ['*Hvordan heter du?*', '*Hva heter du?*', '*Hvem heter du?*'], a: 1 },
+    { n: 7, type: 'choice', q: 'Ko norvēģi saka pēc ēšanas?', o: ['*Takk for maten!*', '*Vær så god!*', '*God natt!*'], a: 0 },
+    { n: 8, type: 'gap', q: '___ bor i Riga.', lv: '(mēs) Mēs dzīvojam Rīgā.', a: 'Vi' },
+    { n: 8, type: 'choice', q: 'Es esmu skolotājs.', o: ['*Jeg er en lærer.*', '*Jeg er lærer.*', '*Er lærer.*'], a: 1 },
+    { n: 9, type: 'gap', q: 'Hun ___ kaffe hver dag.', lv: '(å drikke) Viņa katru dienu dzer kafiju.', a: 'drikker' },
+    { n: 9, type: 'choice', q: 'Es zinu.', o: ['*Jeg viter.*', '*Jeg vet.*', '*Jeg er vet.*'], a: 1 },
+    { n: 10, type: 'choice', q: '___ eple (ābols)', o: ['*en*', '*ei*', '*et*'], a: 2 },
+    { n: 10, type: 'choice', q: '*Jeg har en hund. ___ er snill.*', o: ['*Den*', '*Det*'], a: 0 },
+    { n: 11, type: 'gap', lvq: true, q: 'ei jente → ___ (tā meitene)', a: ['jenta', 'jenten'] },
+    { n: 11, type: 'choice', q: '*Jeg har en katt. ___ heter Pus.*', o: ['*En katt*', '*Katten*', '*Katt*'], a: 1 },
+    { n: 12, type: 'gap', lvq: true, q: 'et barn → to ___', a: 'barn' },
+    { n: 12, type: 'choice', q: 'daudz grāmatu', o: ['*mange bøker*', '*mange bok*', '*mange bøkene*'], a: 0 },
+    // 3. teikums
+    { n: 13, type: 'gap', lvq: true, q: '47 = ___ (vienā vārdā)', a: ['førtisju', 'førtisyv'] },
+    { n: 13, type: 'choice', q: 'Man ir 30 gadu.', o: ['*Jeg har tretti år.*', '*Jeg er tretti år.*'], a: 1 },
+    { n: 14, type: 'order', w: 'I dag spiser jeg fisk.', lv: 'Šodien es ēdu zivi.' },
+    { n: 14, type: 'choice', q: 'Tagad mēs braucam.', o: ['*Nå vi reiser.*', '*Nå reiser vi.*'], a: 1 },
+    { n: 14, type: 'gap', q: 'Om kvelden ___ ei bok.', lv: 'Vakarā Pelle lasa grāmatu. (Divi vārdi: darbības vārds + Pelle.)', a: 'leser Pelle' },
+    { n: 15, type: 'order', w: 'Hvor kommer du fra?', lv: 'No kurienes tu esi?' },
+    { n: 15, type: 'choice', q: '*Snakker du ikke norsk?* Tu runā. Kāda ir atbilde?', o: ['*Ja!*', '*Jo!*', '*Nei!*'], a: 1 },
+    { n: 16, type: 'choice', q: 'Es nesaprotu.', o: ['*Jeg ikke forstår.*', '*Jeg forstår ikke.*'], a: 1 },
+    { n: 16, type: 'gap', q: 'I dag regner det ___.', lv: 'Šodien nelīst.', a: 'ikke' },
+    { n: 17, type: 'choice', q: 'mana māja', o: ['*min huset*', '*huset mitt*', '*huset min*'], a: 1 },
+    { n: 17, type: 'gap', q: 'Hva heter søstera ___?', lv: '(tavs) Kā sauc tavu māsu?', a: 'di' },
+    { n: 18, type: 'gap', q: 'Vi har et ___ hus.', lv: '(stor) Mums ir liela māja.', a: 'stort' },
+    { n: 18, type: 'choice', q: '*Bilene er ___.* (Mašīnas ir jaunas.)', o: ['*ny*', '*nytt*', '*nye*'], a: 2 },
+    { n: 18, type: 'choice', q: 'et ___ rom (jauka istaba)', o: ['*hyggelig*', '*hyggeligt*'], a: 0 },
+    // 4. ikdiena
+    { n: 19, type: 'choice', q: 'Pulkstenis ir 7:30.', o: ['*Klokka er halv sju.*', '*Klokka er halv åtte.*'], a: 1 },
+    { n: 19, type: 'choice', q: '*kvart på ti* ir…', o: ['9:45', '10:15', '9:15'], a: 0 },
+    { n: 20, type: 'gap', lvq: true, q: 'fredag → ___ (nākamā diena)', a: 'lørdag' },
+    { n: 20, type: 'choice', q: 'janvārī', o: ['*på januar*', '*i januar*', '*om januar*'], a: 1 },
+    { n: 21, type: 'choice', q: 'Es protu peldēt.', o: ['*Jeg kan å svømme.*', '*Jeg kan svømme.*', '*Jeg kanr svømme.*'], a: 1 },
+    { n: 21, type: 'choice', q: 'Tu nedrīksti šeit smēķēt.', o: ['*Du må ikke røyke her.*', '*Du trenger ikke å røyke her.*'], a: 0 },
+    { n: 22, type: 'gap', q: 'Kan du hjelpe ___?', lv: 'Vai vari man palīdzēt?', a: 'meg' },
+    { n: 22, type: 'order', w: 'Jeg vil gjerne ha en kaffe.', lv: 'Es labprāt gribētu kafiju.' },
+    { n: 23, type: 'choice', q: 'Pelle dzīvo Røst salā.', o: ['*Pelle bor i Røst.*', '*Pelle bor på Røst.*'], a: 1 },
+    { n: 23, type: 'choice', q: 'Es esmu mājās.', o: ['*Jeg er hjem.*', '*Jeg er hjemme.*'], a: 1 },
+    // 5. lasīšana (teksts — EXAM.text)
+    { n: 24, type: 'tf', read: true, q: '*Nils bor i Tromsø.*', a: false },
+    { n: 24, type: 'tf', read: true, q: '*Nils er sytti år.*', a: true },
+    { n: 24, type: 'tf', read: true, q: '*Om kvelden fisker Nils.*', a: false }
+  ]
+};
 
 L({
   fake: ['hys', 'sæ'], // nepareizie varianti uzdevumos
@@ -3297,8 +3382,8 @@ L({
 L({
   fake: ['hjemmes'],
   n: 24, block: 'Ikdiena', t: 'Atkārtojums un noslēguma tests', no: 'Repetisjon og sluttest',
-  pelle: 'Pēdējā A1 nodarbība! Atkārtosim visu svarīgāko vienā lapā, un tad — noslēguma tests. Nesatraucies: ja kaut kas aizmirsies, katrs uzdevums pasaka, kurā nodarbībā to meklēt. Un beigās — mana vēstule vecmāmiņai.',
-  goals: ['atkārtot visu A1 gramatiku vienā lapā', 'nokārtot noslēguma testu', 'izlasīt Pelles stāsta pirmās daļas beigas'],
+  pelle: 'Pēdējā A1 nodarbība! Atkārtosim visu svarīgāko vienā lapā un izpildīsim atkārtojuma uzdevumus. Ja kaut kas aizmirsies, katrs uzdevums pasaka, kurā nodarbībā to meklēt. Pēc tam — noslēguma eksāmens. Un beigās — mana vēstule vecmāmiņai.',
+  goals: ['atkārtot visu A1 gramatiku vienā lapā', 'sagatavoties noslēguma eksāmenam', 'izlasīt Pelles stāsta pirmās daļas beigas'],
   th: [
     { h: 'A1 vienā lapā', html: `
 <div class="tbl"><table><thead><tr><th>tēma</th><th>likums</th><th>piemērs</th><th>nod.</th></tr></thead><tbody>
@@ -3318,6 +3403,8 @@ L({
 <tr><td>vietniekvārdi</td><td>jeg → meg, de → dem</td><td><i class="no">Kan du hjelpe meg?</i></td><td>22</td></tr>
 <tr><td>vieta</td><td>i pilsētā, på salā; til, fra</td><td><i class="no">i Riga, på Røst</i></td><td>23</td></tr>
 </tbody></table></div>` },
+    { h: '🎓 Noslēguma eksāmens', html: `
+<div class="box"><p>Kad atkārtojuma uzdevumi ir izpildīti, kārto <b>noslēguma eksāmenu</b>: 50 uzdevumi par visām kursa tēmām, pārbaude automātiska, nokārtots — ar 80 % un vairāk. Rezultātu un to, ko atkārtot, redzēsi uzreiz.</p><p><a class="btn pri" href="#/eksamens">Uz eksāmenu →</a></p></div>` },
     { h: 'Kā mācīties tālāk', html: `
 <ul>
 <li><b>Atkārto</b> nodarbības, kurās ir mazāk par 80 % — sākumlapā tās redzamas uzreiz.</li>
@@ -3335,7 +3422,7 @@ L({
     ['Klem fra Pelle', 'klem frā pellə', 'Apskāviens no Pelles', '🤗']
   ],
   ex: [
-    { type: 'choice', t: '🎓 Tests. 1. Izruna', items: [
+    { type: 'choice', t: 'Atkārtojums. 1. Izruna', items: [
       { q: '*kjøkken*', o: ['[kjøkkən]', '[çøkkən]', '[šøkkən]'], a: 1, why: '4. nodarbība.' },
       { q: '*takk* — garš vai īss a?', o: ['garš', 'īss'], a: 1, why: '2. nodarbība.' },
       { q: '*koselig*', o: ['[kū:səli]', '[kosəlig]'], a: 0, why: '5. nodarbība.' },
@@ -3412,6 +3499,7 @@ L({
   finale: `<div class="diploma">{pelle}<div class="lv-tag">Bokmål · A1</div><h2>A1 līmenis — pabeigts!</h2>
 <p class="big">Gratulerer! — Apsveicam!</p>
 <p>Apgūtas nodarbības: <b>{done}</b> no <b>{all}</b> (vismaz 80 %).</p>
+<p>Noslēguma eksāmens: <b>{exam}</b></p>
 <p>Tagad tu proti lasīt norvēģu vārdus, iepazīties, pastāstīt par sevi un ģimeni, pajautāt, cik pulkstenis, pasūtīt kafiju un uzrakstīt īsu vēstuli. <i class="no">Bra jobba!</i></p>
 <p>Pelle saka: «<i class="no">Tusen takk for reisen!</i> — Liels paldies par ceļojumu kopā. Uz tikšanos A2 līmenī!»</p></div>`
 });
@@ -3779,7 +3867,8 @@ L({
       ${pelle(S.seen ? 'Prieks tevi atkal redzēt! Kafija jau vārās. Turpinām tur, kur palikām?' : 'Hei! Es esmu Pelle — tuklītis (norvēģiski *lundefugl*) no Røst salas. Es mācīšu tev norvēģu valodu. Sāksim ar skaņām: kas labi izrunā, tas drosmīgi runā. *Skal vi begynne?* — Sāksim?')}
       <div class="box"><h4>Kā mācīties</h4><p>Ej pēc kārtas. Izlasi likumu, apskati vārdus, izpildi vingrinājumus un spied <b>«Pārbaudīt»</b>. Nodarbība ir apgūta, kad ir vismaz <b>80 %</b>. Norvēģu vārdus izrunā skaļi — arī tad, ja neviens nedzird.</p><p class="row"><span>Apgūtas: <b>${done}</b> no ${PLAN.length}</span> <a class="btn small" href="#/izruna">🗣 Izrunas špikeris</a> <a class="btn small" href="#/vardnica">📖 Vārdnīca</a></p></div>
       ${MARKS}${CARDKEY()}
-      ${BLOCKS.map(b => `<div class="blockh"><h2>${esc(b.t)}</h2><span class="sub">${esc(b.d || '')}</span></div><div class="cards">${PLAN.filter(p => p.n >= b.from && p.n <= b.to).map(card).join('')}</div>`).join('')}`;
+      ${BLOCKS.map(b => `<div class="blockh"><h2>${esc(b.t)}</h2><span class="sub">${esc(b.d || '')}</span></div><div class="cards">${PLAN.filter(p => p.n >= b.from && p.n <= b.to).map(card).join('')}</div>`).join('')}
+      ${EX ? `<div class="blockh"><h2>🎓 Noslēguma eksāmens</h2><span class="sub">${EX.items.length} uzdevumi · automātiska pārbaude · ${EX.pass} %</span></div><a class="lcard exam-card${(S.exam && S.exam.best >= EX.pass) ? ' done' : ''}" href="#/eksamens"><span class="n">${S.exam && S.exam.best != null ? 'Labākais rezultāts: ' + S.exam.best + ' %' : 'Vēl nav kārtots'}</span><span class="t">Pārbaudi visu A1 kursu</span><span class="e">Sluttest</span><div class="bar"><i style="width:${(S.exam && S.exam.best) || 0}%"></i></div></a>` : ''}`;
     S.seen = 1; save();
   }
   function lesson(n) {
@@ -3802,7 +3891,7 @@ L({
       h += `<h2 id="t-st">📖 Pelles stāsts</h2><div class="story" data-story><div class="row" style="justify-content:space-between"><h3>${esc(st.title)}</h3><button type="button" class="btn small" data-act="lv">Paslēpt tulkojumu</button></div>${st.intro ? `<p class="sub">${fmt(st.intro)}</p>` : ''}${st.gl ? `<div class="gloss">${st.gl.map(g => `<span><b>${esc(g[0])}</b> — ${esc(g[1])}</span>`).join('')}</div>` : ''}${st.p.map(p => `<p class="s">${fmt(p[0])}<span class="lvt">${fmt(p[1])}</span></p>`).join('')}${st.end ? `<p class="sub"><b>${fmt(st.end)}</b></p>` : ''}</div>`;
       if (st.q) h += exHTML(st.q, 's', st.q.t || 'Jautājumi par stāstu');
     }
-    if (L.finale) h += trHTML(L.finale.replace('{pelle}', PELLE_SVG).replace('{done}', LESSONS.filter(x => lessonPct(x) >= 80).length).replace('{all}', PLAN.length || LESSONS.length));
+    if (L.finale) h += trHTML(L.finale.replace('{pelle}', PELLE_SVG).replace('{exam}', S.exam && S.exam.best != null ? S.exam.best + ' %' + (S.exam.best >= (EX ? EX.pass : 80) ? ' — nokārtots ✓' : ' — vēl nav nokārtots') : 'vēl nav kārtots').replace('{done}', LESSONS.filter(x => lessonPct(x) >= 80).length).replace('{all}', PLAN.length || LESSONS.length));
     h += `<div class="lnav">${prev ? `<a class="btn" href="#/l/${prev.n}">← ${prev.n}. ${esc(prev.t)}</a>` : '<a class="btn" href="#/">← Uz sākumu</a>'}${next ? `<a class="btn pri" href="#/l/${next.n}">${next.n}. ${esc(next.t)} →</a>` : '<a class="btn" href="#/">Uz sākumu</a>'}</div>`;
     view().innerHTML = h;
     if (window.VIZ) window.VIZ.mount(view());
@@ -3821,12 +3910,82 @@ L({
     view().innerHTML = `<div class="lv-tag">Uzziņas</div><h1>🗣 Izrunas špikeris</h1><p class="sub">Visi lasīšanas likumi vienuviet. Izruna kvadrātiekavās — latviešu burtiem; kā to lasīt — 6. sadaļā.</p>${C.map(s => `<h2>${fmt(s.h)}</h2>${trHTML(s.html)}`).join('')}`;
     if (window.VIZ) window.VIZ.mount(view());
   }
+  // ---------- 🎓 noslēguma eksāmens: viss pārbaudās automātiski, vienā iesniegšanā ----------
+  const EX = window.EXAM || null;
+  let examT0 = 0, examTimer = 0;
+  const exPart = it => ({ type: it.type });
+  function examAnswers(root) {
+    return EX.items.map((it, i) => {
+      const li = $(`li[data-i="${i}"]`, root);
+      if (it.type === 'gap') return $('input', li).value;
+      if (it.type === 'order') return $$('[data-built] .chip', li).map(b => +b.dataset.k);
+      const s = $('.opt.sel', li); if (!s) return undefined;
+      return it.type === 'tf' ? s.dataset.v === 'true' : +s.dataset.v;
+    });
+  }
+  const examRight = (it, a) => isRight(exPart(it), it, it.type === 'order' ? (Array.isArray(a) ? a.map(k => it.w.split(' ')[k]).join(' ') : '') : a);
+  function exam() {
+    cur = null; clearInterval(examTimer);
+    if (!EX) return home();
+    const R = S.exam || {}, last = R.view ? R.last : null, N = EX.items.length;
+    let h = `<div class="lv-tag">Bokmål · A1</div><h1>🎓 Noslēguma eksāmens</h1>
+      <div class="box exam-info"><p><b>${N} uzdevumi</b> par visām kursa tēmām: izruna, gramatika, vārdi, ikdienas situācijas un lasīšana. Viss tiek pārbaudīts automātiski — rezultātu redzēsi uzreiz pēc iesniegšanas.</p>
+      <p>Lai nokārtotu, vajag vismaz <b>${EX.pass} %</b> (${Math.ceil(N * EX.pass / 100)} pareizas atbildes no ${N}). Ieteicamais laiks — ap ${EX.minutes} minūtēm, bet laiks nav ierobežots. Eksāmenu var kārtot atkārtoti; saglabājas labākais rezultāts.</p>
+      ${R.best != null ? `<p>Tavs labākais rezultāts: <b>${R.best} %</b>${R.best >= EX.pass ? ' — <b class="pass">nokārtots ✓</b>' : ''} · mēģinājumi: ${R.tries || 0}</p>` : ''}</div>`;
+    if (last) {
+      const ok = last.ok, p = Math.round(ok / N * 100), pass = p >= EX.pass;
+      const bad = {}; EX.items.forEach((it, i) => { if (!examRight(it, last.a[i])) bad[it.n] = (bad[it.n] || 0) + 1; });
+      const rep = Object.keys(bad).map(Number).sort((a, b) => a - b);
+      h += `<div class="exam-res ${pass ? 'pass' : 'fail'}" id="exam-res"><div class="big">${p} %</div><div><b>${pass ? 'Eksāmens nokārtots! 🎉' : 'Eksāmens vēl nav nokārtots'}</b><br>${ok} pareizi no ${N} · vajadzīgi ${EX.pass} %</div></div>
+        ${pelle(pass ? (p === 100 ? 'Visi piecdesmit — bez nevienas kļūdas! *Helt rått!* Es dejoju uz klints.' : '*Gratulerer!* A1 ir tavs. Pārskati kļūdas zemāk — un uz priekšu, uz A2!') : 'Nekas, *det går bra*. Zemāk ir saraksts, ko atkārtot. Atkārto šīs nodarbības un mēģini vēlreiz — es gaidīšu ar kafiju.')}
+        ${rep.length ? `<div class="box"><h4>📌 Ko atkārtot</h4><ul class="exam-rep">${rep.filter(n => n < 24).map(n => { const L = LESSONS.find(x => x.n === n); return `<li><a href="#/l/${n}">${n}. ${esc(L ? L.t : '')}</a> — ${bad[n]} ${bad[n] === 1 ? 'kļūda' : 'kļūdas'}</li>`; }).join('')}${bad[24] ? `<li>Lasīšana — ${bad[24]} ${bad[24] === 1 ? 'kļūda' : 'kļūdas'}: lasi Pelles stāstus bez tulkojuma.</li>` : ''}</ul></div>` : ''}
+        <p class="row"><button type="button" class="btn pri" data-act="exam-retry">Kārtot vēlreiz</button><a class="btn" href="#/">Uz sākumu</a></p>`;
+    } else {
+      h += `<div class="exam-clock" id="exam-clock">⏱ 0:00</div>`;
+    }
+    h += `<section class="ex exam" data-type="exam"><ol>`;
+    let part = -1;
+    EX.items.forEach((it, i) => {
+      const pi = EX.parts.findIndex(p => it.n >= p.from && it.n <= p.to);
+      if (pi !== part) { part = pi; h += `</ol><h2 class="exam-part">${esc(EX.parts[pi].t)}</h2>${it.read ? `<div class="story exam-text"><p class="s">${fmt(EX.text)}</p></div>` : ''}<ol start="${i + 1}">`; }
+      h += `<li data-i="${i}">${itemHTML(exPart(it), it, i, 'exam', last ? last.a[i] : undefined)}<div class="fb" hidden></div></li>`;
+    });
+    h += `</ol>${last ? '' : `<div class="foot"><button type="button" class="btn pri" data-act="exam-submit">Iesniegt eksāmenu</button></div>`}</section>`;
+    view().innerHTML = h;
+    const root = $('section.exam');
+    if (last) {
+      EX.items.forEach((it, i) => {
+        const li = $(`li[data-i="${i}"]`, root), fb = $('.fb', li), r = examRight(it, last.a[i]);
+        li.classList.add(r ? 'ok' : 'bad');
+        $$('.opt', li).forEach(b => { const v = it.type === 'tf' ? b.dataset.v === 'true' : +b.dataset.v; if (v === it.a) b.classList.add('right'); else if (b.classList.contains('sel')) b.classList.add('wrong'); });
+        const rt = rightText(exPart(it), it);
+        fb.hidden = false; fb.className = 'fb ' + (r ? 'ok' : 'bad');
+        fb.innerHTML = (r ? '✓ Pareizi.' : `✗ Pareizi: <b>${fmt(rt)}</b>.`) + (it.why ? ' ' + fmt(it.why) : '') + (it.n < 24 ? ` <a href="#/l/${it.n}">${it.n}. nodarbība</a>` : '');
+      });
+      $$('button, input', root).forEach(b => { b.disabled = true; });
+    } else {
+      examT0 = Date.now();
+      examTimer = setInterval(() => { const c = $('#exam-clock'); if (!c) return clearInterval(examTimer); const sec = Math.floor((Date.now() - examT0) / 1000); c.textContent = `⏱ ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; }, 1000);
+    }
+  }
+  function examSubmit() {
+    const root = $('section.exam'), a = examAnswers(root);
+    const empty = a.filter(x => x == null || x === '' || (Array.isArray(x) && !x.length)).length;
+    if (empty && !confirm(`Neatbildēti uzdevumi: ${empty}. Tie tiks ieskaitīti kā nepareizi. Iesniegt?`)) return;
+    const ok = EX.items.filter((it, i) => examRight(it, a[i])).length, p = Math.round(ok / EX.items.length * 100);
+    const R = S.exam = S.exam || {};
+    R.tries = (R.tries || 0) + 1; R.last = { a, ok, at: Date.now() }; R.view = 1;
+    if (R.best == null || p > R.best) R.best = p;
+    save(); exam(); const r = $('#exam-res'); if (r) r.scrollIntoView();
+  }
+
   function route() {
     const h = location.hash;
     let m;
     if ((m = /^#\/l\/(\d+)/.exec(h))) lesson(+m[1]);
     else if (h === '#/vardnica') dict();
     else if (h === '#/izruna') cheat();
+    else if (h === '#/eksamens') exam();
     else home();
     $$('.top .lk').forEach(a => a.classList.toggle('on', a.getAttribute('href') === h));
     window.scrollTo(0, 0);
@@ -3841,6 +4000,8 @@ L({
     if (t.classList.contains('chip') && sec) { const li = t.closest('li'); const to = t.parentNode.hasAttribute('data-built') ? $('[data-pool]', li) : $('[data-built]', li); to.appendChild(t); return; }
     if (t.classList.contains('rd')) { t.classList.toggle('open'); return; }
     if (t.dataset.act === 'lv') { const st = t.closest('[data-story]'); st.classList.toggle('hide-lv'); t.textContent = st.classList.contains('hide-lv') ? 'Rādīt tulkojumu' : 'Paslēpt tulkojumu'; return; }
+    if (t.dataset.act === 'exam-submit') return examSubmit();
+    if (t.dataset.act === 'exam-retry') { if (S.exam) S.exam.view = 0; save(); exam(); return; }
     if (!sec || !cur) return;
     const key = sec.dataset.key, ex = exList(cur).find(x => x[0] === key)[1];
     if (t.dataset.act === 'model') { $$('.model', sec).forEach(m => { m.hidden = false; }); const a = $$('textarea', sec).map(x => x.value); (S.r[cur.n] = S.r[cur.n] || {})[key] = { a, ok: 0, t: 0 }; save(); return; }
@@ -3861,7 +4022,7 @@ L({
   document.addEventListener('click', e => { const r = e.target.closest('[data-reset-all]'); if (!r) return; if (confirm('Dzēst visu progresu šajā pārlūkā?')) { S = { r: {} }; save(); route(); } });
   window.addEventListener('hashchange', route);
   route();
-  window.__NOLV = { LESSONS, itemsOf, rightText, isRight, exList, lessonPct, norm }; // pārbaudes skriptam
+  window.__NOLV = { EXAM: EX, examRight, LESSONS, itemsOf, rightText, isRight, exList, lessonPct, norm }; // pārbaudes skriptam
 })();
 
 </script>

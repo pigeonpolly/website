@@ -2,9 +2,9 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const R = path.join(__dirname, '..'), ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext('window.LESSONS=[];function L(o){window.LESSONS.push(o);}', ctx);
-for (const f of fs.readdirSync(path.join(R, 'lessons')).filter(f => /^(\d\d|plan|cheat)\.js$/.test(f)).sort()) vm.runInContext(fs.readFileSync(path.join(R, 'lessons', f), 'utf8'), ctx, { filename: f });
+for (const f of fs.readdirSync(path.join(R, 'lessons')).filter(f => /^(\d\d|plan|cheat|exam)\.js$/.test(f)).sort()) vm.runInContext(fs.readFileSync(path.join(R, 'lessons', f), 'utf8'), ctx, { filename: f });
 const out = []; // [lesson, kur, teksts]
-const marked = (n, where, s) => { if (typeof s !== 'string') return; for (const m of s.matchAll(/\*([^*]+)\*/g)) out.push([n, where, m[1]]); for (const m of s.matchAll(/<i class="no">(.*?)<\/i>/g)) out.push([n, where, m[1].replace(/<br>/g, ' ').replace(/<[^>]+>/g, '')]); };
+const marked = (n, where, s) => { if (typeof s !== 'string') return; for (const m of s.matchAll(/(?<!\*)\*([^*]+)\*(?!\*)/g)) out.push([n, where, m[1]]); for (const m of s.matchAll(/<i class="no">(.*?)<\/i>/g)) out.push([n, where, m[1].replace(/<br>/g, ' ').replace(/<[^>]+>/g, '')]); };
 const walk = (n, where, o) => { if (typeof o === 'string') marked(n, where, o); else if (Array.isArray(o)) o.forEach(x => walk(n, where, x)); else if (o && typeof o === 'object') Object.values(o).forEach(x => walk(n, where, x)); };
 for (const L of ctx.window.LESSONS) {
   const n = L.n;
@@ -23,6 +23,15 @@ for (const L of ctx.window.LESSONS) {
   if (L.story) { L.story.p.forEach(p => out.push([n, 'story', p[0]])); (L.story.gl || []).forEach(g => out.push([n, 'gloss', g[0]])); }
 }
 for (const s of ctx.window.CHEAT || []) walk(0, 'cheat', s);
+const EXM = ctx.window.EXAM;
+if (EXM) {
+  marked(99, 'exam', EXM.text);
+  EXM.items.forEach(it => {
+    walk(99, 'exam', it);
+    if (it.type === 'order') out.push([99, 'exam-order', it.w]);
+    if (it.type === 'gap') { if (!it.lvq) out.push([99, 'exam-gap', it.q.replace('___', [].concat(it.a)[0])]); [].concat(it.a).forEach(x => out.push([99, 'exam-gap-a', x])); }
+  });
+}
 // dzimtes šķirošana (cats sākas ar en/ei/et) un kartītes teorijā — arī uz dzimtes pārbaudi
 const gw = []; for (const L of ctx.window.LESSONS) {
   (L.words || []).forEach(w => gw.push([L.n, w[0]]));

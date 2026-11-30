@@ -326,3 +326,17 @@ b.sp { font-weight: 700; color: var(--accent); text-decoration: underline dotted
 .diploma svg { width: 90px; height: 90px; }
 .diploma h2 { margin: 6px 0; font-size: 26px; } .diploma .big { font: 700 18px var(--f-body); color: var(--warm); }
 .diploma p { margin: 8px auto; max-width: 560px; }
+/* eksāmens */
+.exam-clock { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: inline-block; box-shadow: 0 4px 14px rgb(0 0 0 / .12); font: 600 14px var(--f-ui); background: var(--card); border: 1px solid var(--rule); border-radius: 99px; padding: 4px 12px; margin: 6px 0; }
+.exam-part { margin-top: 26px; }
+.exam .foot { margin-top: 10px; }
+.exam-res { display: flex; gap: 16px; align-items: center; border-radius: 16px; padding: 14px 18px; margin: 16px 0; font-family: var(--f-ui); border: 2px solid; }
+.exam-res.pass { background: var(--ok-soft); border-color: var(--ok); }
+.exam-res.fail { background: var(--bad-soft); border-color: var(--bad); }
+.exam-res .big { font: 700 38px var(--f-ui); white-space: nowrap; }
+.exam-res.pass .big { color: var(--ok); }
+.exam-res.fail .big { color: var(--bad); }
+.exam-rep { font-family: var(--f-ui); }
+b.pass { color: var(--ok); }
+.exam-card { border: 2px solid var(--accent); }
+.exam li button:disabled, .exam li input:disabled { cursor: default; opacity: 1; }
