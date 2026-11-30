@@ -10,27 +10,25 @@
   window.LVT = t => t.replace(/ŋk|ŋ|ç|ʉ:|ʉ|ø:|ø|y:|y|æ:|æ|ə|([āēīōū]):/g, (m, v) => v ? v : ({ 'ŋk': SP('n') + 'k', 'ŋ': SP('ng'), 'ç': SP('hj'), 'ʉ:': SP('uu'), 'ʉ': SP('u'), 'ø:': SP('øø'), 'ø': SP('ø'), 'y:': SP('yy'), 'y': SP('y'), 'æ:': SP('ææ'), 'æ': SP('æ'), 'ə': '<span class="w">e</span>' })[m]);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // ---------- mute ----------
-  // mēle: gals (tx, ty) un augstākais punkts (hx, hy). Visām formām viena komandu struktūra — tāpēc var morfēt.
-  const T = { // vienkāršots attēls, ne anatomijas atlants
-    rest: [50, 86, 100, 74], i: [48, 84, 80, 55], e: [48, 85, 82, 64], ae: [50, 90, 90, 77], a: [51, 92, 112, 82],
-    u: [50, 88, 120, 58], uu: [48, 86, 100, 55], o: [50, 89, 118, 67], schwa: [50, 86, 100, 72],
-    c: [49, 84, 88, 49.5], j: [49, 84, 88, 52.5], sh: [57, 58, 92, 64], s: [50, 66, 86, 66], n: [50, 58, 90, 64],
-    ng: [50, 88, 134, 58], k: [50, 88, 132, 54], r: [56, 56, 92, 66], rt: [63, 52, 96, 66]
+  // ---------- mute sānskatā (zīmējums kā mācību grāmatā: seja pa labi, tumša mutes dobums, sarkana mēle, balti zobi) ----------
+  // mēle: gals (tx, ty) un mugura — augstākais punkts (hx, hy). Visām formām viena komandu struktūra — tāpēc var morfēt.
+  const T = {
+    rest: [150, 90, 108, 72], i: [152, 89, 126, 59], e: [152, 90, 124, 65], ae: [150, 94, 118, 77], a: [149, 96, 100, 82],
+    u: [148, 92, 86, 59], uu: [151, 90, 110, 59], o: [148, 93, 88, 66], schwa: [150, 90, 106, 70],
+    c: [151, 89, 122, 55], j: [151, 89, 122, 57], sh: [146, 59, 116, 72], s: [150, 66, 120, 70], n: [151, 57, 114, 72],
+    ng: [150, 92, 80, 52], k: [150, 92, 82, 51], r: [147, 57, 112, 72], rt: [141, 53, 106, 74]
   };
-  // mēle sānskatā: noapaļots gals, izliekta mugura, sakne aiziet rīklē; apakšā — mēles saitīte un mutes grīda
-  const tongue = k => { const [tx, ty, hx, hy] = T[k], bx = Math.max(130, hx + 6); return `M${tx} ${ty}C${tx + 2} ${ty - 7} ${hx - 28} ${hy} ${hx} ${hy}C${hx + 16} ${hy} ${bx - 2} ${hy + 8} ${bx} ${hy + 24}C${bx + 3} 102 ${bx + 2} 113 126 121C116 127 98 122 82 116C74 112 ${tx - 2} ${ty + 7} ${tx} ${ty}Z`; };
-  const tongueHi = k => { const [tx, ty, hx, hy] = T[k], bx = Math.max(130, hx + 6); return `M${tx + 5} ${ty + 1}C${tx + 9} ${ty - 3} ${hx - 26} ${hy + 5} ${hx} ${hy + 5}C${hx + 12} ${hy + 5} ${bx - 8} ${hy + 10} ${bx - 6} ${hy + 20}`; };
-  const tongueMid = k => { const [tx, ty, hx, hy] = T[k]; return `M${tx + 10} ${ty + 8}C${hx - 30} ${hy + 18} ${hx} ${hy + 16} 122 ${hy + 34}`; };
+  const tongue = k => { const [tx, ty, hx, hy] = T[k], bx = Math.min(70, hx - 22); return `M${tx} ${ty}C${tx - 2} ${ty - 7} ${hx + 26} ${hy} ${hx} ${hy}C${hx - 20} ${hy} ${bx} ${hy + 6} ${bx} ${hy + 24}C${bx - 1} 116 70 132 72 152L90 152C90 130 102 114 124 ${Math.max(hy + 30, 104)}C136 ${Math.max(hy + 28, 100)} ${tx + 3} ${ty + 7} ${tx} ${ty}Z`; };
+  const tongueHi = k => { const [tx, ty, hx, hy] = T[k]; return `M${hx - 10} ${hy + 9}C${hx - 2} ${hy + 5} ${hx + 12} ${hy + 5} ${hx + 22} ${hy + 10}`; };
   const LIPS = { // [augšlūpa, apakšlūpa] sānskatā; priekšskats: [ārējais rx, ry, iekšējais rx, ry]
-    spread: ['M44 57C38 57 31 59 30 63C31 66 38 67 44 66Z', 'M44 80C38 79 31 80 30 84C32 89 39 90 45 89Z', [30, 15, 26, 3.5]],
-    round: ['M44 57C35 57 25 60 23 66C26 69 35 70 44 69Z', 'M44 79C35 78 25 76 23 73C26 81 37 88 45 89Z', [17, 17, 7, 7]],
-    tight: ['M44 57C34 57 22 61 21 67C24 70 34 70 44 69Z', 'M44 79C34 78 23 75 21 72C24 80 36 88 45 89Z', [15, 16, 4, 4]],
-    open: ['M44 57C38 57 31 59 30 63C31 66 38 67 44 66Z', 'M44 86C38 86 31 88 30 92C32 97 39 98 45 97Z', [27, 21, 21, 14]],
-    neutral: ['M44 57C38 57 32 59 31 63C32 66 38 67 44 66Z', 'M44 81C38 80 32 81 31 85C33 89 39 90 45 89Z', [27, 16, 20, 6]]
+    spread: ['M163 50C172 47 179 51 180 57C177 61 170 62 162 61Z', 'M162 66C171 65 178 68 179 73C176 79 169 81 162 79Z', [30, 15, 26, 3.5]],
+    round: ['M163 49C175 45 186 50 187 57C183 62 172 63 162 61Z', 'M162 66C174 64 185 67 186 73C182 79 171 82 162 79Z', [17, 17, 7, 7]],
+    tight: ['M163 49C176 44 189 50 190 57C186 62 173 62 162 60Z', 'M162 67C175 65 188 67 189 73C185 79 172 81 162 79Z', [15, 16, 4, 4]],
+    open: ['M163 50C172 47 179 51 180 57C177 61 170 62 162 61Z', 'M162 72C171 71 178 74 179 79C176 85 169 87 162 85Z', [27, 21, 21, 14]],
+    neutral: ['M163 50C171 48 178 51 179 57C176 61 170 62 162 61Z', 'M162 66C170 65 177 68 178 73C175 78 169 80 162 79Z', [27, 16, 20, 6]]
   };
-  const VEL = { up: 'M128 47C142 47 152 50 159 56', down: 'M128 47C138 53 143 63 145 75' };
-  const AIR = { mouth: 'M150 128C152 96 140 70 112 62C86 56 62 62 14 66', nose: 'M150 128C154 92 158 60 146 44C122 32 82 30 34 34' };
+  const VEL = { up: 'M80 44C70 46 64 52 62 60C61 66 64 68 67 64C69 58 73 54 82 50Z', down: 'M80 44C75 50 72 58 72 68C72 73 75 74 77 70C78 62 80 56 84 50Z' };
+  const AIR = { mouth: 'M52 160C50 110 54 72 80 58C110 48 150 56 196 60', nose: 'M52 160C48 110 46 70 56 46C70 28 120 22 160 26C176 28 186 34 196 40' };
   // ≈ 2 stāvokļi: A → B → A
   const MOUTH = {
     y: { a: ['ī', 'i', 'spread'], b: ['y', 'i', 'round'], say: 'Saki garu «ī», mēli nekustini, tikai savelc lūpas uz priekšu.' },
@@ -47,27 +45,32 @@
   const spl = '0 0 1 1;.45 0 .2 1;0 0 1 1;.45 0 .2 1', kt = '0;0.3;0.45;0.85;1';
   const anim = (attr, A, B, dur) => A === B ? '' : `<animate attributeName="${attr}" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keySplines="${spl}" keyTimes="${kt}" values="${A};${A};${B};${B};${A}"/>`;
   const show = (inA, inB, dur) => `<animate attributeName="opacity" dur="${dur}s" repeatCount="indefinite" keyTimes="${kt}" values="${+inA};${+inA};${+inB};${+inB};${+inA}"/>`;
+  let mouthN = 0;
   function mouth(el) {
     const m = MOUTH[el.dataset.k]; if (!m) return;
-    const [la, ta, pa, aa, va] = m.a, [lb, tb, pb, ab, vb] = m.b, d = 5;
+    const [la, ta, pa, aa, va] = m.a, [lb, tb, pb, ab, vb] = m.b, d = 5, id = 'vzm' + (++mouthN);
     const LA = LIPS[pa], LB = LIPS[pb];
     const air = k => `<path d="${AIR[k]}" class="vz-air" opacity="0">${show(aa === k, ab === k, d)}</path>`;
-    const side = `<svg class="vz-side" viewBox="0 0 175 150" role="img" aria-label="Mutes griezums: ${esc(la)} → ${esc(lb)}">
-      <path class="vz-skin" d="M74 0C66 10 60 18 56 24L34 40C29 44 31 49 37 50L44 52L44 57L44 89C42 100 40 110 48 120C60 132 70 140 74 150L175 150L175 0Z"/>
-      <path class="vz-oral" d="M44 60C50 50 58 47 70 46C90 42 110 42 128 47C142 47 152 50 159 56C163 62 164 70 164 80L165 150L140 150C138 140 134 130 128 122C112 128 92 122 72 114C58 108 49 100 45 89Z"/>
-      <path class="vz-nas" d="M54 27C90 24 128 26 150 36C158 42 160 48 159 56C150 50 140 47 128 47C110 42 90 42 70 46C62 47 57 44 54 38Z"/>
-      <path class="vz-face" d="M74 0C66 10 60 18 56 24L34 40C29 44 31 49 37 50L44 52L44 57M45 89C42 100 40 110 48 120C60 132 70 140 74 150"/>
-      <path class="vz-cav" d="M54 27C90 24 128 26 150 36C160 44 163 54 162 64L164 150"/>
-      <path class="vz-pal" d="M44 60C50 50 58 47 70 46C90 42 110 42 128 47"/>
+    // apakšlūpa un zobi kopā ar žokli: «open» nolaiž žokli
+    const jawA = pa === 'open' ? 6 : 0, jawB = pb === 'open' ? 6 : 0;
+    const side = `<svg class="vz-side" viewBox="20 0 180 160" role="img" aria-label="Mutes griezums: ${esc(la)} → ${esc(lb)}">
+      <defs><radialGradient id="${id}t" cx=".55" cy=".3" r=".75"><stop offset="0" stop-color="#ff8b86"/><stop offset=".55" stop-color="#e8434f"/><stop offset="1" stop-color="#c22f3f"/></radialGradient>
+      <clipPath id="${id}c"><rect x="20" y="0" width="180" height="160" rx="14"/></clipPath></defs>
+      <g clip-path="url(#${id}c)">
+      <rect x="20" y="0" width="180" height="160" class="vz-bg"/>
+      <path class="vz-skin" d="M20 0L168 0C170 10 172 18 182 30C188 36 192 38 191 42C190 45 184 46 176 47L170 48L170 84C172 92 174 102 172 110C170 118 160 124 148 128C138 132 132 140 130 160L20 160Z"/>
+      <path class="vz-cav" d="M162 58C158 50 152 46 140 44C120 40 96 40 76 44C62 46 52 52 48 64L46 160L96 160C96 136 104 122 124 116C138 112 150 104 156 94L160 82L162 64Z"/>
       <path class="vz-vel" d="${VEL[va || 'up']}">${anim('d', VEL[va || 'up'], VEL[vb || 'up'], d)}</path>
-      <path class="vz-teeth" d="M41 58h6v9h-6zM41 80h6v9h-6z"/>
-      <path class="vz-tongue" d="${tongue(ta)}">${anim('d', tongue(ta), tongue(tb), d)}</path>
-      <path class="vz-tmid" d="${tongueMid(ta)}">${anim('d', tongueMid(ta), tongueMid(tb), d)}</path>
+      <path class="vz-palate" d="M162 52C156 46 148 44 140 43C120 39 96 39 80 43"/>
+      <path class="vz-tongue" fill="url(#${id}t)" d="${tongue(ta)}">${anim('d', tongue(ta), tongue(tb), d)}</path>
       <path class="vz-thi" d="${tongueHi(ta)}">${anim('d', tongueHi(ta), tongueHi(tb), d)}</path>
+      <path class="vz-tooth" d="M154 46L163 47L162 60C160 63 157 63 155 61Z"/>
+      <g transform="translate(0 ${jawA})">${jawA !== jawB ? `<animateTransform attributeName="transform" type="translate" dur="${d}s" repeatCount="indefinite" calcMode="spline" keySplines="${spl}" keyTimes="${kt}" values="0 ${jawA};0 ${jawA};0 ${jawB};0 ${jawB};0 ${jawA}"/>` : ''}<path class="vz-tooth" d="M154 82L162 81L161 69C159 66 156 66 155 68Z"/></g>
       <path class="vz-lip" d="${LA[0]}">${anim('d', LA[0], LB[0], d)}</path>
       <path class="vz-lip" d="${LA[1]}">${anim('d', LA[1], LB[1], d)}</path>
+      <path class="vz-prof" d="M168 0C170 10 172 18 182 30C188 36 192 38 191 42C190 45 184 46 176 47L166 48M164 82C170 92 174 102 172 110C170 118 160 124 148 128C138 132 132 140 130 160"/>
       ${air('mouth')}${air('nose')}
-      <text x="86" y="38" class="vz-tag">aukslējas</text><text x="92" y="100" class="vz-tag">mēle</text><text x="150" y="140" class="vz-tag" text-anchor="middle">rīkle</text><text x="104" y="20" class="vz-tag" text-anchor="middle">deguna dobums</text>
+      <text x="104" y="36" class="vz-tag">aukslējas</text><text x="100" y="${Math.max(T[ta][3], T[tb][3]) + 18}" class="vz-tag w">mēle</text><text x="55" y="140" class="vz-tag w" text-anchor="middle">rīkle</text></g>
     </svg>`;
     const fr = (k, n) => LIPS[k][2][n];
     const front = `<svg class="vz-front" viewBox="0 0 80 60" role="img" aria-label="Lūpas no priekšas">
