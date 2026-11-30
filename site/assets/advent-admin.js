@@ -36,7 +36,7 @@
     errAdmin: ['You need to be signed in as the admin.', 'Нужен вход админа.', 'Jāienāk kā administratoram.'],
     confirmDel: ['Remove the file from this window? If nobody has opened it yet, the file itself is deleted too.', 'Убрать файл из этого окошка? Если его ещё никто не открывал, файл удалится совсем.', 'Noņemt failu no šī lodziņa? Ja to vēl neviens nav atvēris, fails tiks izdzēsts.'],
   };
-  var ADV_SP = [6, 12, 19, 24, 31], plan = null; // особые окошки — как ADVENT_SPECIAL в worker/index.js
+  var ADV_SP = [6, 12, 19, 24, 30, 31], plan = null; // особые окошки — как ADVENT_SPECIAL в worker/index.js
   var FILE_MAX = 20 * 1024 * 1024, PREV_MAX = 6 * 1024 * 1024, IMG = /^image\/(jpeg|png|webp|gif)$/;
   function advSet(day, k, v, on) {
     return fetch('/api/admin/advent', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ day: day, kind: k, item: v, on: on }) })

@@ -6,7 +6,7 @@ const path = require('path');
 const fs = require('fs');
 const DATA = require('./fb_advent-data.js');
 const OUT = path.join(__dirname, '..', '..', 'site', 'images', 'fb');
-const SPECIAL = [6, 12, 19, 24, 31];
+const SPECIAL = [6, 12, 19, 24, 30, 31];
 const WIDE = [1, 2, 8, 11, 15, 18, 22, 28]; // posts about the whole street: the street, not one house
 const days = process.argv.slice(2).map(Number).filter(Boolean);
 const list = days.length ? days : DATA.map((_, i) => i + 1);

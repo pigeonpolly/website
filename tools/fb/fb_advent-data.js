@@ -1,14 +1,14 @@
 // FB EN: 31 posts, one per advent day (1–31 Dec 2026) → Notion «ENG Facebook Posts», Дата = день.
 // h — headline on the picture, s — small line under it, t — post text (link is added by fb_advent.js).
 module.exports = [
-  { h: 'The advent is open!', s: 'Grand opening · 1 December', chips: ['31 windows', 'a file to keep every day', '62 winter things for your bird', '5 golden windows', 'free'], foot: 'Come and open window <em>1</em> with me', t: `The advent is open! Today, on the 1st of December, my little winter street lights up for the first time.
+  { h: 'The advent is open!', s: 'Grand opening · 1 December', chips: ['31 windows', 'a file to keep every day', '62 winter things for your bird', '6 golden windows', 'free'], foot: 'Come and open window <em>1</em> with me', t: `The advent is open! Today, on the 1st of December, my little winter street lights up for the first time.
 
 I'm so excited to finally show it to you. It's a whole street of 31 windows: a red house with a stepped roof, a cream one, a tall green one, a yellow one, a blue one, and a church in the middle with a golden bird on top. Snow on the sills, smoke from the chimneys, a garland of lights above the roofs.
 
 Here's how it works. Every day one window lights up. You tap it, the shutters swing open, and a little pigeon flies out with what was inside:
 🎁 a file to keep: wallpapers, calendars, palettes, pages to print
 🪑 a thing for your bird's room: 62 winter things that exist only in this advent, not in the shop
-⭐ five golden windows: the 6th, 12th, 19th, the big red door on the 24th, and the legendary one on New Year's Eve
+⭐ six golden windows: the 6th, 12th, 19th, the big red door on the 24th, the 30th, and the legendary one on New Year's Eve
 🏅 open all 31, and your bird gets the Collector badge and 50 buttons
 
 It's free. Pick a nickname, and your bird gets a room to fill all December. Missed a day? Missed windows wait for you until the 23rd of January.
@@ -45,14 +45,14 @@ Window 4 is open today, on the red house, ground floor.
 What do you like more as a gift: a phone wallpaper or something to print and hang on the wall?` },
   { h: 'Tomorrow is a golden one', s: 'Day 5 of 31', t: `Day 5. Look up at the red house. See the round window under the roof?
 
-That's window 6, and it's one of the five special golden windows on my advent street: the 6th, 12th, 19th, 24th and 31st. They are round, framed in gold, and if a golden window ever turns out empty, it gives more buttons than a normal one.
+That's window 6, and it's one of the six special golden windows on my advent street: the 6th, 12th, 19th, 24th, 30th and 31st. They are round, framed in gold, and if a golden window ever turns out empty, it gives more buttons than a normal one.
 
 But today is still window 5, the last arched window at the bottom of the red house. Open it today, and tomorrow you'll be right on time for the first golden one.
 
 Which number do you think is the luckiest in December?` },
   { h: 'The first golden window', s: 'Day 6 · special', t: `Day 6, and today the window is golden.
 
-This is the first special window on my advent street: the round one in the attic of the red house, with a golden frame. There are five of them this month, and each one feels a bit like a small holiday inside the holiday.
+This is the first special window on my advent street: the round one in the attic of the red house, with a golden frame. There are six of them this month, and each one feels a bit like a small holiday inside the holiday.
 
 Today is also St Nicholas Day in many countries, when children find little presents in their boots in the morning. I like the idea that the whole street got a present too.
 
@@ -169,7 +169,7 @@ Window 18 is on the green house, bottom row.
 What's your favourite small detail in winter: snow on lamps, frost on windows, or smoke from chimneys?` },
   { h: 'The third golden window', s: 'Day 19 · special', t: `Day 19, and the third golden window is open.
 
-It's the round one at the very top of the green house, under the white stepped roof. Three golden windows done, two left: the church door on the 24th and the legendary one on the 31st.
+It's the round one at the very top of the green house, under the white stepped roof. Three golden windows done, three left: the church door on the 24th, the round one on the blue house on the 30th, and the legendary one on the 31st.
 
 If you've been opening every day, the green house is now fully lit. Three houses glowing, the garland more than half full, and your bird's room is probably looking very festive.
 
@@ -266,11 +266,13 @@ And if you've missed some windows, they're still open until the 23rd of January.
 Window 29 is on the blue house.
 
 Do you make plans for the new year, or do you let it surprise you?` },
-  { h: 'The last ordinary window', s: 'Day 30 of 31', t: `Day 30. The last ordinary window.
+  { h: 'One more golden window', s: 'Day 30 · special', t: `Day 30, and the window is golden again.
+
+It's the round one under the green roof of the blue house, the last window of the house. I hid one more useful thing for the new year in it, so take a look before the holidays get busy.
 
 Tomorrow is the legendary one: the round window in the church tower, dark blue and gold. Like the 24th, it opens only on its own day, on New Year's Eve, and not later.
 
-But today it's window 30, the last window of the blue house. If you've been here every day, your whole street is glowing now, except for one round window at the top.
+If you've been here every day, your whole street is glowing now, except for one round window at the top.
 
 Thank you for opening these windows with me. Come back tomorrow for the last one.
 

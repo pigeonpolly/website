@@ -37,7 +37,7 @@
     { church: 1, c: '#EDE6DA', w: 250 },
     { c: '#3E6B5A', w: 200, roof: 'step', attic: 19, rows: [[13, 14], [15, 16], [17, 18]] },
     { c: '#E3B95A', w: 184, roof: 'tri', rows: [[20, 21], [22, 23]], rc: '#8E1A22', chim: 1 },
-    { c: '#5B7FA3', w: 200, roof: 'round', rows: [[25, 26], [27, 28], [29, 30]], rc: '#2C5F4B' },
+    { c: '#5B7FA3', w: 200, roof: 'round', attic: 30, rows: [[25, 26], [27, 28], [29]], rc: '#2C5F4B' },
   ];
   const FIR = `<svg viewBox="0 0 70 120"><rect x="31" y="104" width="8" height="16" fill="#5A3420"/><path d="M35 4 L58 44 H46 L64 76 H50 L68 106 H2 L20 76 H6 L24 44 H12Z" fill="#23503F"/><path d="M35 4 L46 24 H24Z M24 44 h22 l-6-8 h-10z M20 76 h30 l-5-7 h-20z M2 106 h66 l-4-6 h-58z" fill="#fff" opacity=".9"/><circle cx="30" cy="60" r="3" fill="#E9C46A"/><circle cx="44" cy="88" r="3" fill="#C8463C"/></svg>`;
   const ROOSTER = `<svg viewBox="0 0 80 110" width="66" height="90" style="position:absolute;left:50%;top:-112px;transform:translateX(-50%);overflow:visible;filter:drop-shadow(0 0 8px rgba(233,196,106,.7))"><g style="transform-origin:40px 104px;animation:aw-swing 5s ease-in-out infinite"><path d="M40 104 V58" stroke="#C9A227" stroke-width="3"/><circle cx="40" cy="74" r="5" fill="#E9C46A" stroke="#8C6A12" stroke-width="1.5"/><path d="M14 66 H66 M58 61 L68 66 L58 71 M14 62 L20 66 L14 70" stroke="#C9A227" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M30 56 C24 50 20 40 22 30 C24 22 30 18 36 20 C38 14 42 10 48 10 C54 10 56 16 54 20 L60 22 L54 26 C56 32 54 40 50 46 C56 44 60 38 60 30 C66 34 66 44 62 50 C58 56 50 58 42 58 Z" fill="#E9C46A" stroke="#8C6A12" stroke-width="2" stroke-linejoin="round"/><circle cx="49" cy="16" r="1.8" fill="#2A211C"/></g></svg>`;
