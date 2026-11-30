@@ -114,13 +114,13 @@ L({
     title: '13. nodaļa. Pelle teller',
     intro: 'Pelle mēra, cik tālu var aizlidot. Vecmāmiņa skaita.',
     p: [
-      ['Bestemor sitter på en stein. Hun teller.', 'Vecmāmiņa sēž uz akmens. Viņa skaita.'],
-      ['Pelle flyr ti meter. «Ti!» roper bestemor.', 'Pelle aizlido desmit metrus. «Desmit!» sauc vecmāmiņa.'],
-      ['Så flyr han tjue meter. Så femti meter!', 'Tad viņš aizlido divdesmit metrus. Tad piecdesmit metrus!'],
-      ['Bestemor er nitti år, men hun ser godt. «Seksti, sytti, åtti …»', 'Vecmāmiņai ir deviņdesmit gadu, bet viņa labi redz. «Sešdesmit, septiņdesmit, astoņdesmit…»'],
-      ['«Hundre meter! Bra, Pelle!»', '«Simts metri! Malacis, Pelle!»'],
-      ['Pelle lander ved bestemor. Han er trøtt, men han er glad.', 'Pelle nolaižas pie vecmāmiņas. Viņš ir noguris, bet priecīgs.'],
-      ['«Hvor mange meter er det til Oslo?» spør han. Bestemor ler. «Mange, Pelle. Veldig mange.»', '«Cik metru ir līdz Oslo?» viņš jautā. Vecmāmiņa smejas. «Daudz, Pelle. Ļoti daudz.»']
+      ['Bestemor sitter på en stein. Hun teller.', '[bestəmūr sittər pō ēn stæin. hʉn tellər] — Vecmāmiņa sēž uz akmens. Viņa skaita.'],
+      ['Pelle flyr ti meter. «Ti!» roper bestemor.', '[pellə fly:r tī mētər. tī! rūpər bestəmūr] — Pelle aizlido desmit metrus. «Desmit!» sauc vecmāmiņa.'],
+      ['Så flyr han tjue meter. Så femti meter!', '[sō fly:r han çʉ:ə mētər. sō femti mētər!] — Tad viņš aizlido divdesmit metrus. Tad piecdesmit metrus!'],
+      ['Bestemor er nitti år, men hun ser godt. «Seksti, sytti, åtti …»', '[bestəmūr ær nitti ōr, men hʉn sēr gott. seksti, sytti, otti …] — Vecmāmiņai ir deviņdesmit gadu, bet viņa labi redz. «Sešdesmit, septiņdesmit, astoņdesmit…»'],
+      ['«Hundre meter! Bra, Pelle!»', '[hʉndrə mētər! brā, pellə!] — «Simts metri! Malacis, Pelle!»'],
+      ['Pelle lander ved bestemor. Han er trøtt, men han er glad.', '[pellə landər vē bestəmūr. han ær trøtt, men han ær glā] — Pelle nolaižas pie vecmāmiņas. Viņš ir noguris, bet priecīgs.'],
+      ['«Hvor mange meter er det til Oslo?» spør han. Bestemor ler. «Mange, Pelle. Veldig mange.»', '[vūr maŋə mētər ær de til uslu? spø:r han. bestəmūr lēr. maŋə, pellə. veldi maŋə] — «Cik metru ir līdz Oslo?» viņš jautā. Vecmāmiņa smejas. «Daudz, Pelle. Ļoti daudz.»']
     ],
     gl: [['teller', 'skaita'], ['meter', 'metrs, metri'], ['roper', 'sauc'], ['ser godt', 'labi redz'], ['lander', 'nolaižas'], ['til', 'līdz'], ['veldig', 'ļoti']],
     end: 'No Røst līdz Oslo taisnā līnijā ir gandrīz 850 kilometru. Pellem priekšā garš ceļš!',

@@ -116,13 +116,13 @@ L({
     title: '8. nodaļa. Bestefar tegner kart',
     intro: 'Pelle un vecmāmiņa runā par vectēvu.',
     p: [
-      ['Om kvelden sitter Pelle og bestemor i hula.', 'Vakarā Pelle un vecmāmiņa sēž alā.'],
-      ['«Hvor er bestefar nå?» spør Pelle.', '«Kur vectēvs ir tagad?» jautā Pelle.'],
-      ['«Han er på et skip, langt borte,» sier bestemor.', '«Viņš ir uz kuģa, tālu prom,» saka vecmāmiņa.'],
-      ['«Bestefar er sjømann. Men han er også kunstner. Han synger, og han tegner kart.»', '«Vectēvs ir jūrnieks. Bet viņš ir arī mākslinieks. Viņš dzied un zīmē kartes.»'],
-      ['«Er kartene fine?» spør Pelle. «Ja, de er veldig fine,» sier bestemor.', '«Vai kartes ir skaistas?» jautā Pelle. «Jā, tās ir ļoti skaistas,» saka vecmāmiņa.'],
-      ['Pelle ser på bildet av bestefar. «Vi er like,» tenker han.', 'Pelle skatās uz vectēva bildi. «Mēs esam līdzīgi,» viņš domā.'],
-      ['«Jeg er liten,» sier han, «men jeg er modig. Akkurat som bestefar!»', '«Es esmu mazs,» viņš saka, «bet es esmu drosmīgs. Gluži kā vectēvs!»']
+      ['Om kvelden sitter Pelle og bestemor i hula.', '[om kvellən sittər pellə o bestəmūr ī hʉ:la] — Vakarā Pelle un vecmāmiņa sēž alā.'],
+      ['«Hvor er bestefar nå?» spør Pelle.', '[vūr ær bestəfār nō? spø:r pellə] — «Kur vectēvs ir tagad?» jautā Pelle.'],
+      ['«Han er på et skip, langt borte,» sier bestemor.', '[han ær pō et šīp, laŋt bu(r)tə, sīər bestəmūr] — «Viņš ir uz kuģa, tālu prom,» saka vecmāmiņa.'],
+      ['«Bestefar er sjømann. Men han er også kunstner. Han synger, og han tegner kart.»', '[bestəfār ær šø:man. men han ær oso kʉnstnər. han syŋər, o han tæinər ka(r)t] — «Vectēvs ir jūrnieks. Bet viņš ir arī mākslinieks. Viņš dzied un zīmē kartes.»'],
+      ['«Er kartene fine?» spør Pelle. «Ja, de er veldig fine,» sier bestemor.', '[ær ka(r)tənə fīnə? spø:r pellə. jā, dī ær veldi fīnə, sīər bestəmūr] — «Vai kartes ir skaistas?» jautā Pelle. «Jā, tās ir ļoti skaistas,» saka vecmāmiņa.'],
+      ['Pelle ser på bildet av bestefar. «Vi er like,» tenker han.', '[pellə sēr pō bildə av bestəfār. vī ær līkə, teŋkər han] — Pelle skatās uz vectēva bildi. «Mēs esam līdzīgi,» viņš domā.'],
+      ['«Jeg er liten,» sier han, «men jeg er modig. Akkurat som bestefar!»', '[jæi ær lītən, sīər han, men jæi ær mūdi. akkʉrāt som bestəfār!] — «Es esmu mazs,» viņš saka, «bet es esmu drosmīgs. Gluži kā vectēvs!»']
     ],
     gl: [['om kvelden', 'vakarā'], ['hula', 'ala'], ['et skip', 'kuģis'], ['langt borte', 'tālu prom'], ['kunstner', 'mākslinieks'], ['tegner', 'zīmē'], ['like', 'līdzīgi'], ['modig', 'drosmīgs'], ['akkurat som', 'gluži kā']],
     q: { type: 'choice', t: 'Jautājumi par stāstu', items: [

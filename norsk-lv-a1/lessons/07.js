@@ -104,13 +104,13 @@ L({
     title: '7. nodaļa. God morgen, Ola!',
     intro: 'No šīs nodaļas izruna ir paslēpta — mēģini izlasīt pats. Tulkojums joprojām ir zem teikuma.',
     p: [
-      ['Det er morgen på Røst. Pelle flyr over øya.', 'Røst salā ir rīts. Pelle lido pāri salai.'],
-      ['På en stein sitter en gammel ærfugl.', 'Uz akmens sēž veca gāga.'],
-      ['«God morgen!» sier Pelle. «Jeg heter Pelle. Hva heter du?»', '«Labrīt!» saka Pelle. «Mani sauc Pelle. Kā tevi sauc?»'],
-      ['«Hei, Pelle! Jeg heter Ola,» sier ærfuglen.', '«Sveiks, Pelle! Mani sauc Ola,» saka gāga.'],
-      ['«Hyggelig å hilse på deg, Ola!» — «I like måte!»', '«Prieks iepazīties, Ola!» — «Man tāpat!»'],
-      ['«Hvordan har du det?» spør Pelle. «Bare bra, takk. Og du?»', '«Kā tev klājas?» jautā Pelle. «Labi, paldies. Un tev?»'],
-      ['«Takk, bra! Ha det, Ola!» — «Ha det bra, Pelle! Vi ses!»', '«Paldies, labi! Atā, Ola!» — «Visu labu, Pelle! Tiekamies!»']
+      ['Det er morgen på Røst. Pelle flyr over øya.', '[de ær mōrn pō røst. pellə fly:r ōvər øya] — Røst salā ir rīts. Pelle lido pāri salai.'],
+      ['På en stein sitter en gammel ærfugl.', '[pō ēn stæin sittər ēn gamməl ærfʉ:l] — Uz akmens sēž veca gāga.'],
+      ['«God morgen!» sier Pelle. «Jeg heter Pelle. Hva heter du?»', '[gū mōrn! sīər pellə. jæi hētər pellə. va hētər dʉ:?] — «Labrīt!» saka Pelle. «Mani sauc Pelle. Kā tevi sauc?»'],
+      ['«Hei, Pelle! Jeg heter Ola,» sier ærfuglen.', '[hæi, pellə! jæi hētər ūla, sīər ærfʉ:lən] — «Sveiks, Pelle! Mani sauc Ola,» saka gāga.'],
+      ['«Hyggelig å hilse på deg, Ola!» — «I like måte!»', '[hyggəli o hilsə pō dæi, ūla! — ī līkə mōtə!] — «Prieks iepazīties, Ola!» — «Man tāpat!»'],
+      ['«Hvordan har du det?» spør Pelle. «Bare bra, takk. Og du?»', '[vū(r)dan hār dʉ: de? spø:r pellə. bārə brā, tak. o dʉ:?] — «Kā tev klājas?» jautā Pelle. «Labi, paldies. Un tev?»'],
+      ['«Takk, bra! Ha det, Ola!» — «Ha det bra, Pelle! Vi ses!»', '[tak, brā! hā de, ūla! — hā de brā, pellə! vī sēs!] — «Paldies, labi! Atā, Ola!» — «Visu labu, Pelle! Tiekamies!»']
     ],
     gl: [['ærfugl', 'gāga (pīļu putns)'], ['flyr', 'lido'], ['over', 'pāri'], ['sitter', 'sēž'], ['sier', 'saka'], ['spør', 'jautā']],
     end: 'Gāgas — lieli jūras pīļu putni. Norvēģijas Vegas salās cilvēki tām gadsimtiem ilgi būvē mazas ligzdu mājiņas.',

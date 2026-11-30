@@ -96,13 +96,13 @@ L({
     title: '16. nodaļa. Nei, Pelle!',
     intro: 'Pelle pastāsta mammai par savu plānu. Skaiti, cik reizes atradīsi ikke!',
     p: [
-      ['Pelle forteller mamma om kartet og om Oslo.', 'Pelle stāsta mammai par karti un par Oslo.'],
-      ['«Nei!» sier mamma. «Du reiser ikke! Du er ikke stor nok.»', '«Nē!» saka mamma. «Tu nekur nebrauksi! Tu neesi pietiekami liels.»'],
-      ['«Men jeg flyr godt nå,» sier Pelle. «Og jeg er ikke redd.»', '«Bet es tagad labi lidoju,» saka Pelle. «Un man nav bail.»'],
-      ['Pappa ser på Pelle. «Han er ikke liten lenger,» sier han.', 'Tētis skatās uz Pelli. «Viņš vairs nav mazs,» viņš saka.'],
-      ['Mamma sier ingenting. Lenge.', 'Mamma neko nesaka. Ilgi.'],
-      ['Så sukker hun. «Greit. Men du flyr aldri alene over havet om natta!»', 'Tad viņa nopūšas. «Labi. Bet tu nekad nelido viens pāri jūrai naktī!»'],
-      ['«Aldri,» lover Pelle.', '«Nekad,» apsola Pelle.']
+      ['Pelle forteller mamma om kartet og om Oslo.', '[pellə fu(r)tellər mamma om ka(r)tə o om uslu] — Pelle stāsta mammai par karti un par Oslo.'],
+      ['«Nei!» sier mamma. «Du reiser ikke! Du er ikke stor nok.»', '[næi! sīər mamma. dʉ: ræisər ikkə! dʉ: ær ikkə stūr nokk] — «Nē!» saka mamma. «Tu nekur nebrauksi! Tu neesi pietiekami liels.»'],
+      ['«Men jeg flyr godt nå,» sier Pelle. «Og jeg er ikke redd.»', '[men jæi fly:r gott nō, sīər pellə. o jæi ær ikkə redd] — «Bet es tagad labi lidoju,» saka Pelle. «Un man nav bail.»'],
+      ['Pappa ser på Pelle. «Han er ikke liten lenger,» sier han.', '[pappa sēr pō pellə. han ær ikkə lītən leŋər, sīər han] — Tētis skatās uz Pelli. «Viņš vairs nav mazs,» viņš saka.'],
+      ['Mamma sier ingenting. Lenge.', '[mamma sīər iŋəntiŋ. leŋə] — Mamma neko nesaka. Ilgi.'],
+      ['Så sukker hun. «Greit. Men du flyr aldri alene over havet om natta!»', '[sō sʉkkər hʉn. græit. men dʉ: fly:r aldri alēnə ōvər hāvə om natta!] — Tad viņa nopūšas. «Labi. Bet tu nekad nelido viens pāri jūrai naktī!»'],
+      ['«Aldri,» lover Pelle.', '[aldri, lōvər pellə] — «Nekad,» apsola Pelle.']
     ],
     gl: [['forteller', 'stāsta'], ['stor nok', 'pietiekami liels'], ['godt', 'labi'], ['lenger', 'vairs'], ['sukker', 'nopūšas'], ['greit', 'labi, norunāts'], ['alene', 'viens pats'], ['om natta', 'naktī'], ['lover', 'apsola']],
     q: { type: 'choice', t: 'Jautājumi par stāstu', items: [

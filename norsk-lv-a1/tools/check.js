@@ -52,7 +52,8 @@ let fails = 0; const fail = m => { fails++; console.log('✗ ' + m); };
         N.itemsOf(e).forEach((it, i) => {
           const li = sec.querySelector(`li[data-i="${i}"]`);
           if (e.type === 'gap') li.querySelector('input').value = [].concat(it.a)[0];
-          else if (e.type === 'match') li.querySelector('select').value = it.a;
+          else if (e.type === 'match') { li.querySelector('.cn-a').click(); [...sec.querySelectorAll('.cn-b')].find(b => b.dataset.v === it.a).click(); }
+          else if (e.type === 'sort') { sec.querySelector(`.bk-c[data-i="${i}"]`).click(); sec.querySelector(`.bk-col[data-c="${it.a}"]`).click(); }
           else if (e.type === 'order') { const words = it.w.split(' '); const used = new Set(); words.forEach(w => { const c = [...li.querySelectorAll('[data-pool] .chip')].find(b => b.textContent === w && !used.has(b)); used.add(c); c.click(); }); }
           else { const v = String(it.a); [...li.querySelectorAll('.opt')].find(b => b.dataset.v === v).click(); }
         });

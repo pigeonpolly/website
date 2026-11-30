@@ -37,6 +37,11 @@
   const MARKS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="ob-stache" viewBox="0 0 100 36"><path d="M50 12C44 4 31 4 23 12C17 18 9 20 3 13C3 25 14 32 27 28C37 25 44 21 50 21C56 21 63 25 73 28C86 32 97 25 97 13C91 20 83 18 77 12C69 4 56 4 50 12Z" fill="#6b4426" stroke="#3f2614" stroke-width="2" stroke-linejoin="round"/><path d="M30 13C36 11 42 12 47 15M70 13C64 11 58 12 53 15" fill="none" stroke="#8b5e3a" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="ob-bow" viewBox="0 0 100 70"><path d="M48 30L36 62L44 60L50 66L52 34Z" fill="#e66f7c" stroke="#b9475a" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 30L64 62L56 60L50 66L48 34Z" fill="#e66f7c" stroke="#b9475a" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 28C38 8 10 4 8 20C6 38 34 42 50 32Z" fill="#f2848f" stroke="#b9475a" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 28C62 8 90 4 92 20C94 38 66 42 50 32Z" fill="#f2848f" stroke="#b9475a" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="30" rx="8" ry="9" fill="#e66f7c" stroke="#b9475a" stroke-width="2.5"/></symbol></defs></svg>`;
+  // emoji → iebūvēta Fluent bilde (src/pix.js); ja bildes nav — pats emoji
+  const SEG = (() => { try { const g = new Intl.Segmenter(); return e => [...g.segment(e)].map(x => x.segment); } catch (x) { return e => [...e]; } })();
+  const PX = e => SEG((window.PIXALT || {})[e] || e).map(c => { const b = (window.PIX || {})[c.replace(/️/g, '')]; return b ? `<svg class="px" viewBox="0 0 32 32" aria-hidden="true">${b}</svg>` : c.trim() ? `<span class="pxe">${esc(c)}</span>` : ''; }).join('');
+  const PXSEL = '.ob-e, .rd-e, .vz-de, .pron .e, .vz-tp .e, .vz-sc i, .fc-e';
+  const pxify = root => $$(PXSEL, root).forEach(el => { if (el.dataset.px || el.children.length) return; const t = el.textContent.trim(); if (t) { el.innerHTML = PX(t); el.dataset.px = 1; } });
   const glyphs = e => { try { return [...new Intl.Segmenter().segment(e)].length; } catch (x) { return e.length > 3 ? 2 : 1; } };
   function pic(e, art, y) {
     if (!e) return '';
@@ -54,6 +59,34 @@
     return `<div class="ob-c${art ? ' g-' + art : ''}">${e ? `<div class="ob-p">${pic(e, art, y)}</div>` : ''}<b class="ob-w">${name}</b>${tr ? `<span class="ob-tr">${trx('[' + esc(tr) + ']')}</span>` : ''}<span class="ob-lv">${esc(lv)}</span></div>`;
   }
   const wordGrid = ws => `<div class="ob-g">${ws.map(wordCard).join('')}</div>`;
+  // vārdi pa grupām (Alina: ne visi kopā jūklī)
+  const POS = {
+    a: 'ny søt full ung høy god glad rød kald koselig hyggelig ferdig gammel stor liten fin varm tung lett dårlig grønn gul svart redd norsk latvisk engelsk',
+    num: 'fem to åtte tjue tolv null tre fire seks sju ni ti elleve seksten tretti femti hundre halv kvart',
+    p: 'jeg du han hun vi dere de den det hans hennes hva hvem hvor når hvorfor hvordan hvilken ingen ingenting',
+    n: 'mat bilen boka huset sola månen havet øya vinden katten jenta eplet biler jenter epler hus barn menn bøker brødre føtter fugler foreldre mandag tirsdag onsdag torsdag fredag lørdag søndag',
+    f: 'hei takk ja nei jo greit unnskyld'
+  };
+  const POSW = {}; Object.entries(POS).forEach(([k, v]) => v.split(' ').forEach(w => { POSW[w] = POSW[w] || k; }));
+  const GRP = [['n', '🏷 Lietvārdi'], ['v', '🏃 Darbības vārdi'], ['a', '🎨 Īpašības vārdi'], ['num', '🔢 Skaitļi'], ['p', '👤 Vietniekvārdi un jautājumi'], ['f', '💬 Frāzes un sveicieni'], ['o', '🧩 Citi vārdi']];
+  function posOf(w) {
+    const no = w[0];
+    if (w[5]) return w[5];
+    if (artOf(no)) return 'n';
+    if (/^å /.test(no) || /\(å /.test(no) || no === 'bør') return 'v';
+    if (/^(min|din|vår|meg|oss)\b/.test(no)) return 'p';
+    if (POSW[no]) return POSW[no];
+    if (/ /.test(no) && !/^(i|om|hver) /.test(no)) return 'f';
+    return 'o';
+  }
+  function wordGroups(ws) {
+    const g = {}; ws.forEach(w => { const k = posOf(w); (g[k] = g[k] || []).push(w); });
+    const order = { en: 0, ei: 1, et: 2 };
+    if (g.n) g.n.sort((x, y) => (order[artOf(x[0])] ?? 3) - (order[artOf(y[0])] ?? 3));
+    const used = GRP.filter(([k]) => g[k]);
+    if (used.length < 2) return wordGrid(ws);
+    return `<div class="wg">${used.map(([k, t]) => `<div class="wg-i${g[k].length > 5 ? ' big' : ''}"><h4 class="wg-h">${t} <span>${g[k].length}</span></h4>${wordGrid(g[k])}</div>`).join('')}</div>`;
+  }
   function genderCols(ws) {
     const g = { en: [], ei: [], et: [] }; ws.forEach(w => { const a = artOf(w[0]); if (g[a]) g[a].push(w); });
     const hd = { en: 'en — ar ūsām', ei: 'ei — ar bantīti', et: 'et — pārgriezts' };
@@ -61,14 +94,14 @@
   }
 
   // «Kā lasīt vārdu kartītes» — sākumlapā un 1. nodarbībā
-  const CARDKEY = () => `<div class="box"><h4>🖍 Kā lasīt vārdu kartītes</h4>
+  const CARDKEY = (fold) => `${fold ? '<details class="box fold"><summary>🖍 Kā lasīt vārdu kartītes <span class="sub">— tas pats, kas sākumlapā; atver, ja vajag atgādināt</span></summary>' : '<div class="box"><h4>🖍 Kā lasīt vārdu kartītes</h4>'}
     <div class="cardkey">${[['en fisk', 'zivs', 'fisk', '🐟', '<b class="gl g-en">en</b> — vīriešu dzimte: bildei <b>ūsas</b>.'], ['ei bok', 'grāmata', 'būk', '📕', '<b class="gl g-ei">ei</b> — sieviešu dzimte: bildei <b>bantīte</b>.'], ['et hus', 'māja', 'hʉ:s', '🏠', '<b class="gl g-et">et</b> — nekatrā dzimte: bilde <b>pārgriezta uz pusēm</b>.']].map(w => wordCard(w).replace(/<\/div>$/, `<p>${w[4]}</p></div>`)).join('')}</div>
     <p><b>Kam vispār vajadzīga dzimte?</b> No lietvārda dzimtes atkarīgas citu vārdu formas blakus tam — tāpat kā latviski: «liel<b>s</b> galds», bet «liel<b>a</b> māja», «man<b>s</b>», bet «man<b>a</b>». Norvēģu valodā dzimte nosaka artikulu (<i class="no">en bil, ei bok, et hus</i>), galotni «tā, šī» (<i class="no">bilen, boka, huset</i>), īpašības vārdu (<i class="no">en stor bil</i>, bet <i class="no">et stort hus</i>), vārdu «mans» (<i class="no">bilen min</i>, bet <i class="no">huset mitt</i>) un to, vai teikt <i class="no">den</i> vai <i class="no">det</i>. Ja sajauksi dzimti, tevi sapratīs, bet tas skanēs kā latviski «liels māja».</p>
     <p><b>Kāpēc tieši tādas zīmes?</b> Norvēģu lietvārdiem ir trīs dzimtes. <b>Ūsas</b> — vīriešu dzimte, artikuls <i class="no">en</i>. <b>Bantīte</b> — sieviešu dzimte, artikuls <i class="no">ei</i>. Bet <i class="no">et</i> ir <b>nekatrā</b> dzimte — «ne viena, ne otra»: šie vārdi it kā nevarēja izlemt, pie kuras no divām lielajām dzimtēm piederēt, tāpēc bilde ir <b>pārgriezta uz pusēm</b>. To saka arī pats nosaukums: latīņu <i>neutrum</i> un latviešu «nekatrs» nozīmē «neviens no abiem».</p>
     <p>Ieraugi ūsas — saki <i class="no">en</i>, bantīti — <i class="no">ei</i>, pārgrieztu — <i class="no">et</i>. Vārdiem bez zīmes (darbības vārdiem, īpašības vārdiem u. c.) dzimtes nav. Sīkāk par dzimtēm — 10. nodarbībā.</p>
     <p><b>Kāpēc dzimtes nesakrīt ar latviešu?</b> Dzimte ir vārda, nevis lietas īpašība: māja pati par sevi nav ne «viņš», ne «viņa». Senajā pirmvalodā, no kuras cēlušās gan norvēģu, gan latviešu valoda, bija trīs dzimtes. Norvēģu valoda tās saglabāja, bet latviešu valoda nekatro dzimti zaudēja — tās vārdi pārgāja vīriešu vai sieviešu dzimtē. Abas valodas tūkstošiem gadu attīstījās atsevišķi, un vārdi nonāca dzimtēs pēc savas formas, nevis pēc nozīmes. Tāpēc «māja» latviski ir sieviešu dzimtē, bet norvēģiski — <i class="no">et hus</i>, nekatrā.</p>
     <p>Un vēl: ap 400 gadu Norvēģija bija vienā valstī ar Dāniju, un dāņu valodā vīriešu un sieviešu dzimte saplūda vienā. Bokmål izauga no dāņu rakstu valodas — tāpēc tajā <i class="no">ei</i> vārdus drīkst lietot arī ar <i class="no">en</i>: <i class="no">ei bok</i> un <i class="no">en bok</i> — abi pareizi.</p>
-    <p><b>Zem vārda</b> — izruna latviešu burtiem, apakšā — tulkojums. Garumzīme — garš patskanis: ${trx('[būk]')}. Iekrāsotie burti ${trx('[ø] [y] [æ] [ʉ]')} — norvēģu skaņas, kuru latviešu valodā nav (1. nodarbība); dubults iekrāsots burts — garš: ${trx('[by:]')}. ${trx('[ç]')} — šņācoša skaņa kā vācu «ich» beigās, ${trx('[ŋ]')} — viena skaņa, kā n vārdā «banka», pelēks ${trx('[ə]')} — vājš, gandrīz neizrunāts e.</p></div>`;
+    <p><b>Zem vārda</b> — izruna latviešu burtiem, apakšā — tulkojums. Garumzīme — garš patskanis: ${trx('[būk]')}. Iekrāsotie burti ${trx('[ø] [y] [æ] [ʉ]')} — norvēģu skaņas, kuru latviešu valodā nav (1. nodarbība); dubults iekrāsots burts — garš: ${trx('[by:]')}. ${trx('[ç]')} — šņācoša skaņa kā vācu «ich» beigās, ${trx('[ŋ]')} — viena skaņa, kā n vārdā «banka», pelēks ${trx('[ə]')} — vājš, gandrīz neizrunāts e.</p>${fold ? '</details>' : '</div>'}`;
 
   // ---------- sajaukšana ar sēklu (lai secība nemainās starp apmeklējumiem) ----------
   function rng(seed) { let h = 1779033703 ^ seed.length; for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
@@ -124,16 +157,63 @@
     const R = (S.r[cur.n] || {})[key];
     const items = itemsOf(ex);
     if (ex.type === 'free') {
-      return `<section class="ex" data-key="${key}" data-type="free"><h3>${fmt(title || ex.t || 'Raksti pats')}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}<ol>${items.map((it, i) => `<li>${fmt(it.q)}<textarea class="free" data-i="${i}">${esc((R && R.a && R.a[i]) || '')}</textarea><div class="model" hidden>Paraugs: ${fmt(it.model)}</div></li>`).join('')}</ol><div class="foot"><button type="button" class="btn" data-act="model">Parādīt paraugu</button><span class="score lvh">Šo uzdevumu nevērtē — salīdzini ar paraugu.</span></div></section>`;
+      return `<section class="ex" data-key="${key}" data-type="free"><h3>${fmt(title || ex.t || 'Raksti pats')}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}<ol>${items.map((it, i) => `<li>${fmt(it.q)}<textarea class="free" data-i="${i}">${esc((R && R.a && R.a[i]) || '')}</textarea>${KEYS}<div class="model" hidden>Paraugs: ${fmt(it.model)}</div></li>`).join('')}</ol><div class="foot"><button type="button" class="btn" data-act="model">Parādīt paraugu</button><span class="score lvh">Šo uzdevumu nevērtē — salīdzini ar paraugu.</span></div></section>`;
     }
+    const A = R && R.a ? R.a : [];
+    const head = `<section class="ex" data-key="${key}" data-type="${ex.type}"><h3>${fmt(title || ex.t)}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}`;
+    const foot = `<div class="foot"><button type="button" class="btn pri" data-act="check">Pārbaudīt</button><button type="button" class="btn" data-act="reset">Mēģināt vēlreiz</button><span class="score"></span></div></section>`;
+    if (ex.type === 'match') return head + matchHTML(ex, key, A) + foot;
+    if (ex.type === 'sort') return head + sortHTML(ex, key, A) + foot;
     return `<section class="ex" data-key="${key}" data-type="${ex.type}"><h3>${fmt(title || ex.t)}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}<ol>${items.map((it, i) => `<li data-i="${i}">${itemHTML(ex, it, i, key, R && R.a ? R.a[i] : undefined)}<div class="fb" hidden></div></li>`).join('')}</ol><div class="foot"><button type="button" class="btn pri" data-act="check">Pārbaudīt</button><button type="button" class="btn" data-act="reset">Mēģināt vēlreiz</button><span class="score"></span></div></section>`;
+  }
+  // 🔗 savieno pārus: pieskaries kreisajam, tad labajam (vai otrādi); pāri iekrāsojas vienā krāsā
+  const isNo = (ex, side) => side === 'l' ? !ex.lvLeft : !!ex.noRight;
+  const cell = (t, no) => no ? `<i class="no">${esc(t)}</i>` : fmt(t);
+  function matchHTML(ex, key, A) {
+    const right = shuffle(ex.pairs.map(p => p[1]), key + 'm');
+    const pairOf = {}; ex.pairs.forEach((p, i) => { if (A[i]) pairOf[A[i]] = i; });
+    return `<p class="cn-tip">👆 Pieskaries vārdam kreisajā pusē, tad tā pārim labajā. Lai atvienotu — pieskaries vēlreiz.</p><div class="cn"><ol class="cn-l">${ex.pairs.map((p, i) => `<li data-i="${i}"${A[i] ? ` data-ans="${esc(A[i])}"` : ''}><button type="button" class="cn-a${A[i] ? ' pc' + (i % 8) : ''}">${p[2] ? `<span class="fc-e">${esc(p[2])}</span>` : ''}${cell(p[0], isNo(ex, 'l'))}${A[i] ? `<b class="cn-n">${i + 1}</b>` : ''}</button><div class="fb" hidden></div></li>`).join('')}</ol><div class="cn-r">${right.map(r => { const i = pairOf[r]; return `<button type="button" class="cn-b${i != null ? ' pc' + (i % 8) : ''}" data-v="${esc(r)}"${i != null ? ` data-p="${i}"` : ''}>${cell(r, isNo(ex, 'r'))}${i != null ? `<b class="cn-n">${i + 1}</b>` : ''}</button>`; }).join('')}</div></div>`;
+  }
+  function cnUnpair(sec, li) { const v = li.dataset.ans; if (v == null) return; const b = $$('.cn-b', sec).find(x => x.dataset.v === v); if (b) { b.className = 'cn-b'; delete b.dataset.p; const n = $('.cn-n', b); if (n) n.remove(); } delete li.dataset.ans; const a = $('.cn-a', li); a.className = 'cn-a'; const n = $('.cn-n', a); if (n) n.remove(); }
+  function cnPair(sec, li, b) {
+    const i = +li.dataset.i; cnUnpair(sec, li);
+    if (b.dataset.p != null) cnUnpair(sec, $(`li[data-i="${b.dataset.p}"]`, sec));
+    li.dataset.ans = b.dataset.v; b.dataset.p = i;
+    const a = $('.cn-a', li); a.className = 'cn-a pc' + (i % 8); a.insertAdjacentHTML('beforeend', `<b class="cn-n">${i + 1}</b>`);
+    b.className = 'cn-b pc' + (i % 8); b.insertAdjacentHTML('beforeend', `<b class="cn-n">${i + 1}</b>`);
+  }
+  function cnClick(t, sec) {
+    clearMarks(sec);
+    const selA = $('.cn-a.pick', sec), selB = $('.cn-b.pick', sec);
+    if (t.classList.contains('cn-a')) {
+      const li = t.closest('li');
+      if (li.dataset.ans != null && !selB) { cnUnpair(sec, li); return; }
+      if (selB) { selB.classList.remove('pick'); cnPair(sec, li, selB); return; }
+      $$('.cn-a.pick', sec).forEach(x => x.classList.remove('pick')); if (selA !== t) t.classList.add('pick'); return;
+    }
+    if (t.dataset.p != null && !selA) { cnUnpair(sec, $(`li[data-i="${t.dataset.p}"]`, sec)); return; }
+    if (selA) { selA.classList.remove('pick'); cnPair(sec, selA.closest('li'), t); return; }
+    $$('.cn-b.pick', sec).forEach(x => x.classList.remove('pick')); if (selB !== t) t.classList.add('pick');
+  }
+  // 🗂 sašķiro stabiņos: pieskaries vārdam, tad stabiņam (datorā var arī vilkt)
+  function sortHTML(ex, key, A) {
+    const items = itemsOf(ex), chip = i => `<button type="button" class="bk-c" data-i="${i}" draggable="true">${ex.lvItems ? fmt(items[i].q) : `<i class="no">${esc(items[i].q)}</i>`}</button>`;
+    const order = shuffle(items.map((x, i) => i), key + 's');
+    return `<p class="cn-tip">👆 Pieskaries vārdam, tad stabiņam, kurā tas jāieliek. Datorā vārdu var arī aizvilkt.</p><div class="bk"><div class="bk-pool" data-c="">${order.filter(i => A[i] == null).map(chip).join('')}</div><div class="bk-cols" style="--n:${ex.cats.length}">${ex.cats.map((c, k) => `<div class="bk-col" data-c="${k}"><div class="bk-h">${fmt(c)}</div><div class="bk-in">${order.filter(i => A[i] === k).map(chip).join('')}</div></div>`).join('')}</div><ol class="bk-fb" hidden></ol></div>`;
+  }
+  function bkMove(sec, chip, c) { const to = c === '' ? $('.bk-pool', sec) : $(`.bk-col[data-c="${c}"] .bk-in`, sec); to.appendChild(chip); chip.classList.remove('pick'); }
+  function bkClick(t, sec) {
+    clearMarks(sec);
+    if (t.classList.contains('bk-c')) { const was = t.classList.contains('pick'); $$('.bk-c.pick', sec).forEach(x => x.classList.remove('pick')); if (!was) t.classList.add('pick'); return; }
+    const sel = $('.bk-c.pick', sec), tgt = t.closest('.bk-col, .bk-pool'); if (sel && tgt) bkMove(sec, sel, tgt.dataset.c);
   }
   // nolasa atbildes no lapas
   function readAnswers(sec, ex) {
     return itemsOf(ex).map((it, i) => {
       const li = $(`li[data-i="${i}"]`, sec);
+      if (ex.type === 'sort') { const ch = $(`.bk-c[data-i="${i}"]`, sec), col = ch && ch.closest('.bk-col'); return col ? +col.dataset.c : undefined; }
       if (ex.type === 'gap') return $('input', li).value;
-      if (ex.type === 'match') return $('select', li).value;
+      if (ex.type === 'match') return li.dataset.ans || '';
       if (ex.type === 'order') return $$('[data-built] .chip', li).map(b => +b.dataset.k);
       const s = $('.opt.sel', li); if (!s) return undefined;
       const v = s.dataset.v; return ex.type === 'tf' ? v === 'true' : +v;
@@ -141,6 +221,13 @@
   }
   function showResult(sec, ex, ans) {
     let ok = 0; const items = itemsOf(ex);
+    if (ex.type === 'sort') {
+      const fb = [];
+      items.forEach((it, i) => { const r = isRight(ex, it, ans[i]); if (r) ok++; const ch = $(`.bk-c[data-i="${i}"]`, sec); if (ch) { ch.classList.toggle('ok', r); ch.classList.toggle('bad', !r); }
+        if (!r || it.why) fb.push(`<li class="${r ? 'ok' : 'bad'}">${ex.lvItems ? fmt(it.q) : `<i class="no">${esc(it.q)}</i>`} → ${r ? '✓' : '✗ pareizi:'} <b>${fmt(ex.cats[it.a])}</b>${it.why ? '. ' + fmt(it.why) : ''}</li>`); });
+      const ol = $('.bk-fb', sec); ol.innerHTML = fb.join(''); ol.hidden = !fb.length;
+      const p = Math.round(ok / items.length * 100); $('.score', sec).innerHTML = `${ok} no ${items.length} · ${p} %`; return { ok, t: items.length, p };
+    }
     items.forEach((it, i) => {
       const li = $(`li[data-i="${i}"]`, sec), fb = $('.fb', li);
       let a = ans[i]; if (ex.type === 'order') a = Array.isArray(a) ? a.map(k => it.w.split(' ')[k]).join(' ') : '';
@@ -154,7 +241,17 @@
     $('.score', sec).innerHTML = `${ok} no ${items.length} · ${p} %`;
     return { ok, t: items.length, p };
   }
+  function clearMarks(sec) { $$('.ok, .bad', sec).forEach(x => { if (!x.classList.contains('fb')) x.classList.remove('ok', 'bad'); }); $$('.fb', sec).forEach(f => { f.hidden = true; }); const o = $('.bk-fb', sec); if (o) o.hidden = true; }
   function clearResult(sec) { $$('li', sec).forEach(li => { li.classList.remove('ok', 'bad'); const fb = $('.fb', li); if (fb) fb.hidden = true; $$('.opt', li).forEach(b => b.classList.remove('right', 'wrong')); }); $('.score', sec).textContent = ''; const pf = $('.crow.after', sec); if (pf) pf.remove(); }
+
+  // stāsts: pēc noklusējuma viss redzams; trīs pogas paslēpj/parāda
+  const STTG = [['lv', 'tulkojumu'], ['tr', 'izrunu'], ['all', 'visu']].map(([k, t]) => `<button type="button" class="btn small" data-tg="${k}" data-t="${t}">Paslēpt ${t}</button>`).join('');
+  function storyTg(st, k) {
+    const has = c => st.classList.contains(c);
+    if (k === 'all') { const hide = !(has('hide-lv') && has('hide-tr')); st.classList.toggle('hide-lv', hide); st.classList.toggle('hide-tr', hide); }
+    else st.classList.toggle('hide-' + k);
+    $$('[data-tg]', st).forEach(b => { const k2 = b.dataset.tg, hidden = k2 === 'all' ? has('hide-lv') && has('hide-tr') : has('hide-' + k2); b.textContent = (hidden ? 'Rādīt ' : 'Paslēpt ') + b.dataset.t; b.classList.toggle('on', hidden); });
+  }
 
   // ---------- lappuses ----------
   let cur = null;
@@ -186,15 +283,15 @@
     if (L.goals) h += `<div class="box"><h4>Pēc šīs nodarbības tu varēsi</h4><ul class="goals">${L.goals.map(g => `<li>${fmt(g)}</li>`).join('')}</ul></div>`;
     h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}${L.read ? '<a href="#" data-goto="t-rd">👀 Izlasi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}</nav>`;
     h += `<div id="t-th">${(L.th || []).map(s => (s.h ? `<h2>${fmt(s.h)}</h2>` : '') + trHTML(s.html || '') + (s.cols ? genderCols(s.cols) : '') + (s.cards ? wordGrid(s.cards) : '') + (s.after ? trHTML(s.after) : '')).join('')}</div>`;
-    if (L.words && L.n === 1) h += `<h2 id="t-w">🖍 Nodarbības vārdi</h2>${CARDKEY()}`;
-    if (L.words) h += `${L.n === 1 ? '' : '<h2 id="t-w">🖍 Nodarbības vārdi</h2>'}<p class="sub">Izrunā katru vārdu skaļi. Lietvārdiem zīme uz bildes rāda dzimti: ūsas — <b class="gl g-en">en</b>, bantīte — <b class="gl g-ei">ei</b>, pārgriezts — <b class="gl g-et">et</b>.</p>${wordGrid(L.words)}`;
+    if (L.words && L.n === 1) h += `<h2 id="t-w">🖍 Nodarbības vārdi</h2>${CARDKEY(true)}`;
+    if (L.words) h += `${L.n === 1 ? '' : '<h2 id="t-w">🖍 Nodarbības vārdi</h2>'}<p class="sub">Izrunā katru vārdu skaļi. Lietvārdiem zīme uz bildes rāda dzimti: ūsas — <b class="gl g-en">en</b>, bantīte — <b class="gl g-ei">ei</b>, pārgriezts — <b class="gl g-et">et</b>.</p>${wordGroups(L.words)}`;
     if (L.read) h += `<h2 id="t-rd">👀 Izlasi pats</h2><p class="sub">Vispirms izlasi frāzi skaļi bez palīdzības. Tad pieskaries kartītei — parādīsies izruna un tulkojums.</p><div class="rd-g">${L.read.map((r, i) => `<button type="button" class="rd" style="--rd:${RDC[i % RDC.length]}"><span class="rd-e">${esc(r[3] || '')}</span><span class="rd-no">${esc(r[0])}</span><span class="rd-tr">${trx('[' + esc(r[1]) + ']')}</span><span class="rd-lv">${esc(r[2])}</span><span class="rd-hint">👆 pieskaries, lai pārbaudītu</span></button>`).join('')}</div>`;
     h += `<h2 id="t-ex">✏️ Vingrinājumi</h2><p class="sub">Atbildes saglabājas šajā pārlūkā. Norvēģu burtus æ, ø, å vari ielikt ar pogām blakus laukam.</p>`;
-    exs.forEach(([k, e], i) => { if (k === 's') return; h += exHTML(e, k, `${i + 1}. ${e.t}`); });
+    exs.forEach(([k, e], i) => { if (k === 's') return; h += exHTML(e, k, `${n}.${i + 1}. ${e.t}`); });
     if (L.story) {
       const st = L.story;
-      h += `<h2 id="t-st">📖 Pelles stāsts</h2><div class="story" data-story><div class="row" style="justify-content:space-between"><h3>${esc(st.title)}</h3><button type="button" class="btn small" data-act="lv">Paslēpt tulkojumu</button></div>${st.intro ? `<p class="sub">${fmt(st.intro)}</p>` : ''}${st.gl ? `<div class="gloss">${st.gl.map(g => `<span><b>${esc(g[0])}</b> — ${esc(g[1])}</span>`).join('')}</div>` : ''}${st.p.map(p => `<p class="s">${fmt(p[0])}<span class="lvt">${fmt(p[1])}</span></p>`).join('')}${st.end ? `<p class="sub"><b>${fmt(st.end)}</b></p>` : ''}</div>`;
-      if (st.q) h += exHTML(st.q, 's', st.q.t || 'Jautājumi par stāstu');
+      h += `<h2 id="t-st">📖 Pelles stāsts</h2><div class="story" data-story><h3>${esc(st.title)}</h3><div class="st-tg">${STTG}</div>${st.intro ? `<p class="sub">${fmt(st.intro)}</p>` : ''}${st.gl ? `<div class="gloss">${st.gl.map(g => `<span><b>${esc(g[0])}</b> — ${esc(g[1])}</span>`).join('')}</div>` : ''}${st.p.map(p => { const m = /^\[([^\]]*)\]\s*—\s*([\s\S]*)$/.exec(p[1]); return `<p class="s">${fmt(p[0])}${m ? `<span class="trt">${trx('[' + esc(m[1]) + ']')}</span><span class="lvt">${fmt(m[2])}</span>` : `<span class="lvt">${fmt(p[1])}</span>`}</p>`; }).join('')}${st.end ? `<p class="sub"><b>${fmt(st.end)}</b></p>` : ''}</div>`;
+      if (st.q) h += exHTML(st.q, 's', `${n}.${exs.length}. ${st.q.t || 'Jautājumi par stāstu'}`);
     }
     if (L.finale) h += trHTML(L.finale.replace('{pelle}', PELLE_SVG).replace('{exam}', S.exam && S.exam.best != null ? S.exam.best + ' %' + (S.exam.best >= (EX ? EX.pass : 80) ? ' — nokārtots ✓' : ' — vēl nav nokārtots') : 'vēl nav kārtots').replace('{done}', LESSONS.filter(x => lessonPct(x) >= 80).length).replace('{all}', PLAN.length || LESSONS.length));
     h += `<div class="lnav">${prev ? `<a class="btn" href="#/l/${prev.n}">← ${prev.n}. ${esc(prev.t)}</a>` : '<a class="btn" href="#/">← Uz sākumu</a>'}${next ? `<a class="btn pri" href="#/l/${next.n}">${next.n}. ${esc(next.t)} →</a>` : '<a class="btn" href="#/">Uz sākumu</a>'}</div>`;
@@ -292,7 +389,9 @@
     else if (h === '#/izruna') cheat();
     else if (h === '#/eksamens') exam();
     else home();
-    $$('.top .lk').forEach(a => a.classList.toggle('on', a.getAttribute('href') === h));
+    pxify(view());
+    $$('.top .lk, .navm a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === h));
+    const nm = $('.navm'); if (nm) nm.open = false;
     window.scrollTo(0, 0);
   }
 
@@ -300,11 +399,13 @@
   document.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
     const sec = t.closest('section.ex');
-    if (t.dataset.key) { const inp = $('input', t.closest('li')); if (inp) { const s = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0, s) + t.dataset.key + inp.value.slice(inp.selectionEnd ?? s); inp.focus(); inp.setSelectionRange(s + 1, s + 1); } return; }
+    if (t.dataset.key) { const inp = $('input.gap, textarea, input.search', t.closest('li, .keyhost')); if (inp) { const s = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0, s) + t.dataset.key + inp.value.slice(inp.selectionEnd ?? s); inp.focus(); inp.setSelectionRange(s + 1, s + 1); } return; }
+    if (sec && (t.classList.contains('cn-a') || t.classList.contains('cn-b'))) return cnClick(t, sec);
+    if (sec && t.classList.contains('bk-c')) return bkClick(t, sec);
     if (t.classList.contains('opt')) { $$('.opt', t.parentNode).forEach(b => b.classList.remove('sel')); t.classList.add('sel'); return; }
     if (t.classList.contains('chip') && sec) { const li = t.closest('li'); const to = t.parentNode.hasAttribute('data-built') ? $('[data-pool]', li) : $('[data-built]', li); to.appendChild(t); return; }
     if (t.classList.contains('rd')) { t.classList.toggle('open'); return; }
-    if (t.dataset.act === 'lv') { const st = t.closest('[data-story]'); st.classList.toggle('hide-lv'); t.textContent = st.classList.contains('hide-lv') ? 'Rādīt tulkojumu' : 'Paslēpt tulkojumu'; return; }
+    if (t.dataset.tg) { storyTg(t.closest('[data-story]'), t.dataset.tg); return; }
     if (t.dataset.act === 'exam-submit') return examSubmit();
     if (t.dataset.act === 'exam-retry') { if (S.exam) S.exam.view = 0; save(); exam(); return; }
     if (!sec || !cur) return;
@@ -319,12 +420,23 @@
     }
     if (t.dataset.act === 'reset') {
       if (S.r[cur.n]) delete S.r[cur.n][key]; save();
-      sec.outerHTML = exHTML(ex, key, $('h3', sec).textContent);
+      sec.outerHTML = exHTML(ex, key, $('h3', sec).textContent); pxify(view());
       const pc = $('.lhead .pct'); if (pc) pc.textContent = lessonPct(cur) + ' %';
     }
   });
+  document.addEventListener('click', e => { if (e.target.closest('button')) return; const c = e.target.closest('.bk-col, .bk-pool'); if (c) bkClick(c, c.closest('section.ex')); });
+  document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.bk-c'); if (c) { e.dataTransfer.setData('text/plain', c.dataset.i); e.dataTransfer.effectAllowed = 'move'; } });
+  document.addEventListener('dragover', e => { if (e.target.closest && e.target.closest('.bk-col, .bk-pool')) e.preventDefault(); });
+  document.addEventListener('drop', e => { const c = e.target.closest && e.target.closest('.bk-col, .bk-pool'); if (!c) return; e.preventDefault(); const sec = c.closest('section.ex'), ch = $(`.bk-c[data-i="${e.dataTransfer.getData('text/plain')}"]`, sec); if (ch) { clearMarks(sec); bkMove(sec, ch, c.dataset.c); } });
   document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) { e.preventDefault(); const el = document.getElementById(g.dataset.goto); if (el) el.scrollIntoView({ behavior: 'smooth' }); } });
   document.addEventListener('click', e => { const r = e.target.closest('[data-reset-all]'); if (!r) return; if (confirm('Dzēst visu progresu šajā pārlūkā?')) { S = { r: {} }; save(); route(); } });
+  // 📚 Tēmas — navigācija augšējā joslā
+  (function navMenu() {
+    const top = $('.top'), sp = $('.top .sp'); if (!top || !sp) return;
+    const lessonLink = p => { const L = LESSONS.find(x => x.n === p.n); return L ? `<a href="#/l/${p.n}"><b>${p.n}.</b> ${esc(L.t)}</a>` : `<span class="soon"><b>${p.n}.</b> ${esc(p.t)}</span>`; };
+    sp.insertAdjacentHTML('afterend', `<details class="navm"><summary class="lk">📚<span class="tx"> Tēmas</span></summary><div class="navm-p">${BLOCKS.map(b => `<div class="navm-b"><div class="navm-h">${esc(b.t)}</div>${PLAN.filter(p => p.n >= b.from && p.n <= b.to).map(lessonLink).join('')}</div>`).join('')}${EX ? '<div class="navm-b"><a href="#/eksamens">🎓 Noslēguma eksāmens</a></div>' : ''}</div></details>`);
+    document.addEventListener('click', e => { const m = $('.navm'); if (m && m.open && !e.target.closest('.navm')) m.open = false; });
+  })();
   window.addEventListener('hashchange', route);
   route();
   window.__NOLV = { EXAM: EX, examRight, LESSONS, itemsOf, rightText, isRight, exList, lessonPct, norm }; // pārbaudes skriptam

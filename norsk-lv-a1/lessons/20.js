@@ -108,12 +108,12 @@ L({
     title: '20. nodaļa. Mandag i Bodø',
     intro: 'Pelle lido pāri jūrai visu dienu.',
     p: [
-      ['Det er mandag, og det er juni. Pelle flyr over havet hele dagen.', 'Ir pirmdiena, un ir jūnijs. Pelle visu dienu lido pāri jūrai.'],
-      ['Han flyr og flyr. Vingene er trøtte, men han gir ikke opp.', 'Viņš lido un lido. Spārni ir noguruši, bet viņš nepadodas.'],
-      ['Han tenker på søsknene. «Pelle flyr som ei høne!» Han smiler.', 'Viņš domā par brāļiem un māsām. «Pelle lido kā vista!» Viņš smaida.'],
-      ['Om kvelden ser han land. Hus, biler, båter og mange, mange måker.', 'Vakarā viņš ierauga zemi. Mājas, mašīnas, laivas un daudz, daudz kaiju.'],
-      ['Det er Bodø! Pelle lander på et tak ved havna.', 'Tā ir Bodø! Pelle nolaižas uz jumta pie ostas.'],
-      ['«Jeg klarte det!» roper han. «Jeg flyr ikke som ei høne. Jeg flyr som en lundefugl!»', '«Man izdevās!» viņš sauc. «Es nelidoju kā vista. Es lidoju kā tuklītis!»']
+      ['Det er mandag, og det er juni. Pelle flyr over havet hele dagen.', '[de ær manda, o de ær jʉ:ni. pellə fly:r ōvər hāvə hēlə dāgən] — Ir pirmdiena, un ir jūnijs. Pelle visu dienu lido pāri jūrai.'],
+      ['Han flyr og flyr. Vingene er trøtte, men han gir ikke opp.', '[han fly:r o fly:r. viŋənə ær trøttə, men han jīr ikkə opp] — Viņš lido un lido. Spārni ir noguruši, bet viņš nepadodas.'],
+      ['Han tenker på søsknene. «Pelle flyr som ei høne!» Han smiler.', '[han teŋkər pō søskənə. pellə fly:r som æi hø:nə! han smīlər] — Viņš domā par brāļiem un māsām. «Pelle lido kā vista!» Viņš smaida.'],
+      ['Om kvelden ser han land. Hus, biler, båter og mange, mange måker.', '[om kvellən sēr han lann. hʉ:s, bīlər, bōtər o maŋə, maŋə mōkər] — Vakarā viņš ierauga zemi. Mājas, mašīnas, laivas un daudz, daudz kaiju.'],
+      ['Det er Bodø! Pelle lander på et tak ved havna.', '[de ær būdø:! pellə landər pō et tāk vē havna] — Tā ir Bodø! Pelle nolaižas uz jumta pie ostas.'],
+      ['«Jeg klarte det!» roper han. «Jeg flyr ikke som ei høne. Jeg flyr som en lundefugl!»', '[jæi kla(r)tə de! rūpər han. jæi fly:r ikkə som æi hø:nə. jæi fly:r som ēn lʉndəfʉ:l!] — «Man izdevās!» viņš sauc. «Es nelidoju kā vista. Es lidoju kā tuklītis!»']
     ],
     gl: [['hele dagen', 'visu dienu'], ['gir ikke opp', 'nepadodas'], ['land', 'zeme, krasts'], ['ei måke', 'kaija'], ['havna', 'osta'], ['Jeg klarte det!', 'Man izdevās!']],
     end: 'Bodø — pilsēta Norvēģijas ziemeļos, aiz polārā loka. 2024. gadā tā bija Eiropas kultūras galvaspilsēta.',

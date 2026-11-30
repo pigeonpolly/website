@@ -98,12 +98,12 @@ L({
     title: '11. nodaļa. Pelle øver',
     intro: 'Pelle sāk trenēties. Meklē tekstā noteiktās formas!',
     p: [
-      ['Hver morgen øver Pelle. Han flyr over øya.', 'Katru rītu Pelle trenējas. Viņš lido pāri salai.'],
-      ['Så flyr han over havet. Vinden er sterk og kald.', 'Tad viņš lido pāri jūrai. Vējš ir stiprs un auksts.'],
-      ['Pelle er trøtt, men han gir ikke opp.', 'Pelle ir noguris, bet viņš nepadodas.'],
-      ['En fisk ser på ham fra havet. Fisken tenker: «For en rar fugl!»', 'Kāda zivs skatās uz viņu no jūras. Zivs domā: «Cik dīvains putns!»'],
-      ['Bestemor står ved hula og ser på Pelle. Hun smiler.', 'Vecmāmiņa stāv pie alas un skatās uz Pelli. Viņa smaida.'],
-      ['Om kvelden skinner sola fortsatt. Pelle flyr og flyr.', 'Vakarā saule joprojām spīd. Pelle lido un lido.']
+      ['Hver morgen øver Pelle. Han flyr over øya.', '[vær mōrn ø:vər pellə. han fly:r ōvər øya] — Katru rītu Pelle trenējas. Viņš lido pāri salai.'],
+      ['Så flyr han over havet. Vinden er sterk og kald.', '[sō fly:r han ōvər hāvə. vinnən ær stærk o kall] — Tad viņš lido pāri jūrai. Vējš ir stiprs un auksts.'],
+      ['Pelle er trøtt, men han gir ikke opp.', '[pellə ær trøtt, men han jīr ikkə opp] — Pelle ir noguris, bet viņš nepadodas.'],
+      ['En fisk ser på ham fra havet. Fisken tenker: «For en rar fugl!»', '[ēn fisk sēr pō ham frā hāvə. fiskən teŋkər: for ēn rār fʉ:l!] — Kāda zivs skatās uz viņu no jūras. Zivs domā: «Cik dīvains putns!»'],
+      ['Bestemor står ved hula og ser på Pelle. Hun smiler.', '[bestəmūr stōr vē hʉ:la o sēr pō pellə. hʉn smīlər] — Vecmāmiņa stāv pie alas un skatās uz Pelli. Viņa smaida.'],
+      ['Om kvelden skinner sola fortsatt. Pelle flyr og flyr.', '[om kvellən šinnər sūla fu(r)tsatt. pellə fly:r o fly:r] — Vakarā saule joprojām spīd. Pelle lido un lido.']
     ],
     gl: [['øver', 'trenējas'], ['sterk', 'stiprs'], ['gir ikke opp', 'nepadodas'], ['For en rar fugl!', 'Cik dīvains putns!'], ['står', 'stāv'], ['ved', 'pie'], ['fortsatt', 'joprojām']],
     end: 'Vasarā Røst salā saule nenoriet: no maija beigām līdz jūlija vidum ir polārā diena. Tāpēc Pelle var trenēties arī «naktī».',

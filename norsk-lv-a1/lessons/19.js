@@ -86,12 +86,12 @@ L({
     title: '19. nodaļa. Klokka fem',
     intro: 'Ceļojuma rīts.',
     p: [
-      ['Klokka er fem. Familien sover, men Pelle er våken.', 'Pulkstenis ir pieci. Ģimene guļ, bet Pelle ir nomodā.'],
-      ['Han tar sekken og går ut av hula. Sola skinner allerede.', 'Viņš paņem mugursomu un iziet no alas. Saule jau spīd.'],
-      ['Bestemor sitter på steinen. «God morgen, Pelle. Jeg sover ikke heller.»', 'Vecmāmiņa sēž uz akmens. «Labrīt, Pelle. Es arī neguļu.»'],
-      ['De drikker kaffe sammen. Klokka er kvart over fem. Så er den halv seks.', 'Viņi kopā dzer kafiju. Pulkstenis ir ceturksnis pāri pieciem. Tad pusseši.'],
-      ['«Nå må jeg fly,» sier Pelle. Bestemor gir ham en klem. «Lykke til, gutten min.»', '«Tagad man jālido,» saka Pelle. Vecmāmiņa viņu apskauj. «Lai veicas, mans puika.»'],
-      ['Pelle flyr. Han ser ned: hula, steinen, bestemor. De blir mindre og mindre.', 'Pelle lido. Viņš skatās lejā: ala, akmens, vecmāmiņa. Tie kļūst arvien mazāki.']
+      ['Klokka er fem. Familien sover, men Pelle er våken.', '[klokka ær fem. famīliən sōvər, men pellə ær vōkən] — Pulkstenis ir pieci. Ģimene guļ, bet Pelle ir nomodā.'],
+      ['Han tar sekken og går ut av hula. Sola skinner allerede.', '[han tār sekkən o gōr ʉ:t av hʉ:la. sūla šinnər allerēdə] — Viņš paņem mugursomu un iziet no alas. Saule jau spīd.'],
+      ['Bestemor sitter på steinen. «God morgen, Pelle. Jeg sover ikke heller.»', '[bestəmūr sittər pō stæinən. gū mōrn, pellə. jæi sōvər ikkə hellər] — Vecmāmiņa sēž uz akmens. «Labrīt, Pelle. Es arī neguļu.»'],
+      ['De drikker kaffe sammen. Klokka er kvart over fem. Så er den halv seks.', '[dī drikkər kaffə sammən. klokka ær kva(r)t ōvər fem. sō ær denn hal seks] — Viņi kopā dzer kafiju. Pulkstenis ir ceturksnis pāri pieciem. Tad pusseši.'],
+      ['«Nå må jeg fly,» sier Pelle. Bestemor gir ham en klem. «Lykke til, gutten min.»', '[nō mō jæi fly:, sīər pellə. bestəmūr jīr ham ēn klemm. lykkə til, gʉttən mīn] — «Tagad man jālido,» saka Pelle. Vecmāmiņa viņu apskauj. «Lai veicas, mans puika.»'],
+      ['Pelle flyr. Han ser ned: hula, steinen, bestemor. De blir mindre og mindre.', '[pellə fly:r. han sēr nē: hʉ:la, stæinən, bestəmūr. dī blīr mindrə o mindrə] — Pelle lido. Viņš skatās lejā: ala, akmens, vecmāmiņa. Tie kļūst arvien mazāki.']
     ],
     gl: [['våken', 'nomodā'], ['går ut av', 'iziet no'], ['ikke heller', 'arī ne'], ['må', 'jā- (man jālido)'], ['lykke til', 'lai veicas'], ['ser ned', 'skatās lejā'], ['blir mindre', 'kļūst mazāki']],
     end: 'Sāk Pelles lielais ceļojums. No Røst līdz Bodø pāri jūrai ir ap 100 kilometru.',

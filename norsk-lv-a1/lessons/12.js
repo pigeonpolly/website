@@ -111,13 +111,13 @@ L({
     title: '12. nodaļa. Søsknene ler ikke mer',
     intro: 'Pelle turpina trenēties. Meklē daudzskaitļa formas.',
     p: [
-      ['Pelle har sju søsken. De er store, og de flyr langt.', 'Pellem ir septiņi brāļi un māsas. Viņi ir lieli un lido tālu.'],
-      ['Hver dag ler søsknene: «Se på Pelle! Han flyr som ei høne!»', 'Katru dienu brāļi un māsas smejas: «Paskat uz Pelli! Viņš lido kā vista!»'],
-      ['Men Pelle øver og øver. Først flyr han over to øyer.', 'Bet Pelle trenējas un trenējas. Vispirms viņš pārlido divas salas.'],
-      ['Så flyr han over fem øyer. Så over ti!', 'Tad piecas salas. Tad desmit!'],
-      ['En dag flyr han rundt mange øyer og over mange båter.', 'Kādu dienu viņš aplido daudzas salas un lido pāri daudzām laivām.'],
-      ['Søsknene ser på ham. De ler ikke mer. «Bra, Pelle!» roper de.', 'Brāļi un māsas skatās uz viņu. Viņi vairs nesmejas. «Malacis, Pelle!» viņi sauc.'],
-      ['Pelle er glad. Vingene er sterke nå.', 'Pelle ir priecīgs. Spārni tagad ir stipri.']
+      ['Pelle har sju søsken. De er store, og de flyr langt.', '[pellə hār šʉ: søskən. dī ær stūrə, o dī fly:r laŋt] — Pellem ir septiņi brāļi un māsas. Viņi ir lieli un lido tālu.'],
+      ['Hver dag ler søsknene: «Se på Pelle! Han flyr som ei høne!»', '[vær dāg lēr søskənə: sē pō pellə! han fly:r som æi hø:nə!] — Katru dienu brāļi un māsas smejas: «Paskat uz Pelli! Viņš lido kā vista!»'],
+      ['Men Pelle øver og øver. Først flyr han over to øyer.', '[men pellə ø:vər o ø:vər. fø(r)st fly:r han ōvər tū øyər] — Bet Pelle trenējas un trenējas. Vispirms viņš pārlido divas salas.'],
+      ['Så flyr han over fem øyer. Så over ti!', '[sō fly:r han ōvər fem øyər. sō ōvər tī!] — Tad piecas salas. Tad desmit!'],
+      ['En dag flyr han rundt mange øyer og over mange båter.', '[ēn dāg fly:r han rʉnt maŋə øyər o ōvər maŋə bōtər] — Kādu dienu viņš aplido daudzas salas un lido pāri daudzām laivām.'],
+      ['Søsknene ser på ham. De ler ikke mer. «Bra, Pelle!» roper de.', '[søskənə sēr pō ham. dī lēr ikkə mēr. brā, pellə! rūpər dī] — Brāļi un māsas skatās uz viņu. Viņi vairs nesmejas. «Malacis, Pelle!» viņi sauc.'],
+      ['Pelle er glad. Vingene er sterke nå.', '[pellə ær glā. viŋənə ær stærkə nō] — Pelle ir priecīgs. Spārni tagad ir stipri.']
     ],
     gl: [['søsknene', 'brāļi un māsas (tie)'], ['store', 'lieli'], ['først', 'vispirms'], ['rundt', 'apkārt'], ['ikke mer', 'vairs ne'], ['roper', 'sauc, kliedz'], ['vingene', 'spārni (tie)'], ['sterke', 'stipri']],
     end: 'Røst nav viena sala, bet simtiem mazu saliņu un klinšu jūrā. Lidot pāri tām — labs treniņš jaunam tuklītim.',

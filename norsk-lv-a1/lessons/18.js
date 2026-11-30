@@ -117,12 +117,12 @@ L({
     title: '18. nodaļa. Sekken',
     intro: 'Pelle kravā mugursomu. Kādās krāsās ir viņa mantas?',
     p: [
-      ['Pelle pakker en liten, blå sekk.', 'Pelle kravā mazu, zilu mugursomu.'],
-      ['Han tar med boka til bestemor, en rød kopp og et lite brød.', 'Viņš paņem līdzi vecmāmiņas grāmatu, sarkanu krūzīti un mazu maizes klaipiņu.'],
-      ['Kartet er gammelt og gult. Han legger det øverst i sekken.', 'Karte ir veca un dzeltena. Viņš to noliek mugursomā pašā augšā.'],
-      ['Mamma kommer med et varmt, grønt skjerf. «Det er kaldt over havet,» sier hun.', 'Mamma atnes siltu, zaļu šalli. «Pāri jūrai ir auksti,» viņa saka.'],
-      ['Sekken er tung, men Pelle er sterk nå.', 'Mugursoma ir smaga, bet Pelle tagad ir stiprs.'],
-      ['«Nå er jeg klar,» sier han. «I morgen tidlig reiser jeg.»', '«Tagad es esmu gatavs,» viņš saka. «Rīt agri no rīta es došos ceļā.»']
+      ['Pelle pakker en liten, blå sekk.', '[pellə pakkər ēn lītən, blō sekk] — Pelle kravā mazu, zilu mugursomu.'],
+      ['Han tar med boka til bestemor, en rød kopp og et lite brød.', '[han tār mē būka til bestəmūr, ēn rø: kopp o et lītə brø:] — Viņš paņem līdzi vecmāmiņas grāmatu, sarkanu krūzīti un mazu maizes klaipiņu.'],
+      ['Kartet er gammelt og gult. Han legger det øverst i sekken.', '[ka(r)tə ær gamməlt o gʉlt. han leggər de ø:və(r)st ī sekkən] — Karte ir veca un dzeltena. Viņš to noliek mugursomā pašā augšā.'],
+      ['Mamma kommer med et varmt, grønt skjerf. «Det er kaldt over havet,» sier hun.', '[mamma kommər mē et varmt, grønt šærf. de ær kalt ōvər hāvə, sīər hʉn] — Mamma atnes siltu, zaļu šalli. «Pāri jūrai ir auksti,» viņa saka.'],
+      ['Sekken er tung, men Pelle er sterk nå.', '[sekkən ær tʉŋ, men pellə ær stærk nō] — Mugursoma ir smaga, bet Pelle tagad ir stiprs.'],
+      ['«Nå er jeg klar,» sier han. «I morgen tidlig reiser jeg.»', '[nō ær jæi klār, sīər han. ī mōrn tīli ræisər jæi] — «Tagad es esmu gatavs,» viņš saka. «Rīt agri no rīta es došos ceļā.»']
     ],
     gl: [['pakker', 'kravā'], ['en sekk', 'mugursoma'], ['boka til bestemor', 'vecmāmiņas grāmata'], ['legger', 'noliek'], ['øverst', 'pašā augšā'], ['et skjerf', 'šalle'], ['klar', 'gatavs'], ['i morgen tidlig', 'rīt agri']],
     end: 'Ievēro: boka til bestemor — «vecmāmiņas grāmata». Tā norvēģi bieži izsaka piederību: kartet til bestefar — vectēva karte.',

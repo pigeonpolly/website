@@ -106,13 +106,13 @@ L({
     title: '9. nodaļa. Jeg reiser!',
     intro: 'Pelle pieņem lēmumu. Atrodi tekstā visus darbības vārdus tagadnē.',
     p: [
-      ['Hver dag tenker Pelle på bestefar.', 'Katru dienu Pelle domā par vectēvu.'],
-      ['Han fisker, han spiser, og han ser på havet.', 'Viņš zvejo, viņš ēd un skatās uz jūru.'],
-      ['Om kvelden leser han ei gammel bok om sjømenn.', 'Vakaros viņš lasa vecu grāmatu par jūrniekiem.'],
-      ['En kveld sier han: «Bestemor, jeg reiser. Jeg finner bestefar!»', 'Kādu vakaru viņš saka: «Vecmāmiņ, es dodos ceļā. Es atradīšu vectēvu!»'],
-      ['Bestemor ser lenge på ham. «Det er langt,» sier hun.', 'Vecmāmiņa ilgi skatās uz viņu. «Tas ir tālu,» viņa saka.'],
-      ['«Jeg vet,» sier Pelle. «Men jeg er modig.»', '«Es zinu,» saka Pelle. «Bet es esmu drosmīgs.»'],
-      ['Bestemor smiler. «Ja, det er du. Akkurat som bestefar.»', 'Vecmāmiņa smaida. «Jā, tāds tu esi. Gluži kā vectēvs.»']
+      ['Hver dag tenker Pelle på bestefar.', '[vær dāg teŋkər pellə pō bestəfār] — Katru dienu Pelle domā par vectēvu.'],
+      ['Han fisker, han spiser, og han ser på havet.', '[han fiskər, han spīsər, o han sēr pō hāvə] — Viņš zvejo, viņš ēd un skatās uz jūru.'],
+      ['Om kvelden leser han ei gammel bok om sjømenn.', '[om kvellən lēsər han æi gamməl būk om šø:men] — Vakaros viņš lasa vecu grāmatu par jūrniekiem.'],
+      ['En kveld sier han: «Bestemor, jeg reiser. Jeg finner bestefar!»', '[ēn kvell sīər han: bestəmūr, jæi ræisər. jæi finnər bestəfār!] — Kādu vakaru viņš saka: «Vecmāmiņ, es dodos ceļā. Es atradīšu vectēvu!»'],
+      ['Bestemor ser lenge på ham. «Det er langt,» sier hun.', '[bestəmūr sēr leŋə pō ham. de ær laŋt, sīər hʉn] — Vecmāmiņa ilgi skatās uz viņu. «Tas ir tālu,» viņa saka.'],
+      ['«Jeg vet,» sier Pelle. «Men jeg er modig.»', '[jæi vēt, sīər pellə. men jæi ær mūdi] — «Es zinu,» saka Pelle. «Bet es esmu drosmīgs.»'],
+      ['Bestemor smiler. «Ja, det er du. Akkurat som bestefar.»', '[bestəmūr smīlər. jā, de ær dʉ:. akkʉrāt som bestəfār] — Vecmāmiņa smaida. «Jā, tāds tu esi. Gluži kā vectēvs.»']
     ],
     gl: [['tenker på', 'domā par'], ['ei gammel bok', 'veca grāmata'], ['om', 'par'], ['sjømenn', 'jūrnieki'], ['finner', 'atrod'], ['lenge', 'ilgi'], ['ham', 'viņu'], ['langt', 'tālu']],
     end: 'Ievēro: norvēģi tagadni lieto arī nākotnei — Jeg finner bestefar! nozīmē «Es atradīšu vectēvu!».',

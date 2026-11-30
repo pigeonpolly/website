@@ -102,12 +102,12 @@ L({
     title: '22. nodaļa. På kafé',
     intro: 'Rīts Bodø ostā. Pelle un Mari ir izsalkuši.',
     p: [
-      ['Om morgenen er Pelle og Mari sultne.', 'No rīta Pelle un Mari ir izsalkuši.'],
-      ['Ved kaia ligger en liten kafé. Det lukter kaffe og vafler.', 'Pie krastmalas ir maza kafejnīca. Smaržo pēc kafijas un vafelēm.'],
-      ['Ei dame sitter ute og spiser en vaffel. Mari ser på vaffelen. Hun ser på den lenge.', 'Kāda kundze sēž ārā un ēd vafeli. Mari skatās uz vafeli. Viņa skatās uz to ilgi.'],
-      ['Damen ler. «Vil dere ha litt?» Hun gir dem en stor bit.', 'Kundze smejas. «Vai gribat mazliet?» Viņa iedod viņiem lielu gabalu.'],
-      ['«Tusen takk!» sier Pelle. Mari sier ingenting. Hun spiser.', '«Liels paldies!» saka Pelle. Mari neko nesaka. Viņa ēd.'],
-      ['«Når går båten til Trondheim?» spør Pelle. «Klokka tre,» sier damen. «Den går fra kaia der borte.»', '«Kad atiet kuģis uz Trondheimu?» jautā Pelle. «Trijos,» saka kundze. «Tas atiet no tās piestātnes tur tālāk.»']
+      ['Om morgenen er Pelle og Mari sultne.', '[om mōrnən ær pellə o māri sʉltnə] — No rīta Pelle un Mari ir izsalkuši.'],
+      ['Ved kaia ligger en liten kafé. Det lukter kaffe og vafler.', '[vē kaia liggər ēn lītən kafē. de lʉktər kaffə o vaflər] — Pie krastmalas ir maza kafejnīca. Smaržo pēc kafijas un vafelēm.'],
+      ['Ei dame sitter ute og spiser en vaffel. Mari ser på vaffelen. Hun ser på den lenge.', '[æi dāmə sittər ʉ:tə o spīsər ēn vaffəl. māri sēr pō vaffələn. hʉn sēr pō denn leŋə] — Kāda kundze sēž ārā un ēd vafeli. Mari skatās uz vafeli. Viņa skatās uz to ilgi.'],
+      ['Damen ler. «Vil dere ha litt?» Hun gir dem en stor bit.', '[dāmən lēr. vil dērə hā litt? hʉn jīr dem ēn stūr bit] — Kundze smejas. «Vai gribat mazliet?» Viņa iedod viņiem lielu gabalu.'],
+      ['«Tusen takk!» sier Pelle. Mari sier ingenting. Hun spiser.', '[tʉ:sən tak! sīər pellə. māri sīər iŋəntiŋ. hʉn spīsər] — «Liels paldies!» saka Pelle. Mari neko nesaka. Viņa ēd.'],
+      ['«Når går båten til Trondheim?» spør Pelle. «Klokka tre,» sier damen. «Den går fra kaia der borte.»', '[nōr gōr bōtən til tronhæim? spø:r pellə. klokka trē, sīər dāmən. denn gōr frā kaia dær bu(r)tə] — «Kad atiet kuģis uz Trondheimu?» jautā Pelle. «Trijos,» saka kundze. «Tas atiet no tās piestātnes tur tālāk.»']
     ],
     gl: [['sultne', 'izsalkuši'], ['kaia', 'krastmala, piestātne'], ['det lukter', 'smaržo'], ['ute', 'ārā'], ['damen', 'kundze (tā)'], ['en bit', 'gabals'], ['der borte', 'tur tālāk']],
     end: 'Norvēģu vafeles ir sirsniņu formā — un tuklīšiem un kaijām tās garšo ne mazāk kā cilvēkiem.',

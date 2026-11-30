@@ -110,13 +110,13 @@ L({
     title: '15. nodaļa. Hvorfor et kryss?',
     intro: 'Pellem ir daudz jautājumu par karti.',
     p: [
-      ['Pelle har mange spørsmål.', 'Pellem ir daudz jautājumu.'],
-      ['«Hva er krysset? Hvorfor er det rødt? Hvem tegner det?»', '«Kas ir krustiņš? Kāpēc tas ir sarkans? Kas to zīmē?»'],
-      ['«Bestefar tegner det,» sier bestemor. «Men hvorfor? Det vet jeg ikke.»', '«Vectēvs to zīmē,» saka vecmāmiņa. «Bet kāpēc? To es nezinu.»'],
-      ['«Når reiser du, Pelle?» spør hun.', '«Kad tu dosies ceļā, Pelle?» viņa jautā.'],
-      ['«Snart,» sier Pelle.', '«Drīz,» saka Pelle.'],
-      ['«Er du ikke redd?» spør bestemor.', '«Vai tev nav bail?» jautā vecmāmiņa.'],
-      ['«Jo, litt,» sier Pelle. «Men jeg reiser likevel.»', '«Ir gan, mazliet,» saka Pelle. «Bet es tik un tā došos ceļā.»']
+      ['Pelle har mange spørsmål.', '[pellə hār maŋə spø(r)smōl] — Pellem ir daudz jautājumu.'],
+      ['«Hva er krysset? Hvorfor er det rødt? Hvem tegner det?»', '[va ær kryssə? vurfur ær de røtt? vemm tæinər de?] — «Kas ir krustiņš? Kāpēc tas ir sarkans? Kas to zīmē?»'],
+      ['«Bestefar tegner det,» sier bestemor. «Men hvorfor? Det vet jeg ikke.»', '[bestəfār tæinər de, sīər bestəmūr. men vurfur? de vēt jæi ikkə] — «Vectēvs to zīmē,» saka vecmāmiņa. «Bet kāpēc? To es nezinu.»'],
+      ['«Når reiser du, Pelle?» spør hun.', '[nōr ræisər dʉ:, pellə? spø:r hʉn] — «Kad tu dosies ceļā, Pelle?» viņa jautā.'],
+      ['«Snart,» sier Pelle.', '[snā(r)t, sīər pellə] — «Drīz,» saka Pelle.'],
+      ['«Er du ikke redd?» spør bestemor.', '[ær dʉ: ikkə redd? spø:r bestəmūr] — «Vai tev nav bail?» jautā vecmāmiņa.'],
+      ['«Jo, litt,» sier Pelle. «Men jeg reiser likevel.»', '[jū, litt, sīər pellə. men jæi ræisər līkəvēl] — «Ir gan, mazliet,» saka Pelle. «Bet es tik un tā došos ceļā.»']
     ],
     gl: [['spørsmål', 'jautājumi'], ['krysset', 'krustiņš (tas)'], ['tegner', 'zīmē'], ['vet', 'zina'], ['snart', 'drīz'], ['redd', 'nobijies'], ['likevel', 'tik un tā']],
     q: { type: 'choice', t: 'Jautājumi par stāstu', items: [

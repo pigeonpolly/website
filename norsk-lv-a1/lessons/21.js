@@ -94,12 +94,12 @@ L({
     title: '21. nodaļa. Kan jeg komme med?',
     intro: 'Bodø ostā Pelle satiek kādu ļoti zinātkāru putnu.',
     p: [
-      ['På taket sitter ei måke. Hun ser på Pelle med store øyne.', 'Uz jumta sēž kaija. Viņa skatās uz Pelli ar lielām acīm.'],
-      ['«Hvem er du? Hvor kommer du fra? Hvor skal du?» spør hun.', '«Kas tu esi? No kurienes tu esi? Kurp tu dodies?» viņa jautā.'],
-      ['«Jeg heter Pelle. Jeg kommer fra Røst. Jeg skal til Oslo. Jeg vil finne bestefar.»', '«Mani sauc Pelle. Es esmu no Røst salas. Es dodos uz Oslo. Es gribu atrast vectēvu.»'],
-      ['«Oslo! Jeg vil også se Oslo! Kan jeg komme med?»', '«Oslo! Es arī gribu redzēt Oslo! Vai es varu nākt līdzi?»'],
-      ['«Kan du fly langt?» spør Pelle. «Selvfølgelig! Jeg er ei måke!» sier hun. «Jeg heter Mari, forresten.»', '«Vai tu proti lidot tālu?» jautā Pelle. «Protams! Es taču esmu kaija!» viņa saka. «Starp citu, mani sauc Mari.»'],
-      ['Pelle smiler. «Greit, Mari. Men nå må vi sove. I morgen skal vi ta båten.»', 'Pelle smaida. «Labi, Mari. Bet tagad mums jāguļ. Rīt mēs brauksim ar kuģi.»']
+      ['På taket sitter ei måke. Hun ser på Pelle med store øyne.', '[pō tākə sittər æi mōkə. hʉn sēr pō pellə mē stūrə øynə] — Uz jumta sēž kaija. Viņa skatās uz Pelli ar lielām acīm.'],
+      ['«Hvem er du? Hvor kommer du fra? Hvor skal du?» spør hun.', '[vemm ær dʉ:? vūr kommər dʉ: frā? vūr skal dʉ:? spø:r hʉn] — «Kas tu esi? No kurienes tu esi? Kurp tu dodies?» viņa jautā.'],
+      ['«Jeg heter Pelle. Jeg kommer fra Røst. Jeg skal til Oslo. Jeg vil finne bestefar.»', '[jæi hētər pellə. jæi kommər frā røst. jæi skal til uslu. jæi vil finnə bestəfār] — «Mani sauc Pelle. Es esmu no Røst salas. Es dodos uz Oslo. Es gribu atrast vectēvu.»'],
+      ['«Oslo! Jeg vil også se Oslo! Kan jeg komme med?»', '[uslu! jæi vil oso sē uslu! kan jæi kommə mē?] — «Oslo! Es arī gribu redzēt Oslo! Vai es varu nākt līdzi?»'],
+      ['«Kan du fly langt?» spør Pelle. «Selvfølgelig! Jeg er ei måke!» sier hun. «Jeg heter Mari, forresten.»', '[kan dʉ: fly: laŋt? spø:r pellə. selfølgəli! jæi ær æi mōkə! sīər hʉn. jæi hētər māri, furrestən] — «Vai tu proti lidot tālu?» jautā Pelle. «Protams! Es taču esmu kaija!» viņa saka. «Starp citu, mani sauc Mari.»'],
+      ['Pelle smiler. «Greit, Mari. Men nå må vi sove. I morgen skal vi ta båten.»', '[pellə smīlər. græit, māri. men nō mō vī sōvə. ī mōrn skal vī tā bōtən] — Pelle smaida. «Labi, Mari. Bet tagad mums jāguļ. Rīt mēs brauksim ar kuģi.»']
     ],
     gl: [['ei måke', 'kaija'], ['øyne', 'acis'], ['Hvor skal du?', 'Kurp tu dodies?'], ['selvfølgelig', 'protams'], ['forresten', 'starp citu'], ['ta båten', 'braukt ar kuģi']],
     q: { type: 'choice', t: 'Jautājumi par stāstu', items: [

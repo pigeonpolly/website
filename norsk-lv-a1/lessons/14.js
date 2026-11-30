@@ -90,12 +90,12 @@ L({
     title: '14. nodaļa. Kartet',
     intro: 'Vecmāmiņai ir pārsteigums. Ievēro, kur stāv darbības vārdi.',
     p: [
-      ['I kveld er bestemor stille. Så tar hun fram ei gammel eske.', 'Šovakar vecmāmiņa ir klusa. Tad viņa izņem vecu kārbu.'],
-      ['I eska ligger et kart. Det er gult og gammelt.', 'Kārbā guļ karte. Tā ir dzeltena un veca.'],
-      ['«Kartet er fra bestefar,» sier hun. «Nå er det ditt.»', '«Karte ir no vectēva,» viņa saka. «Tagad tā ir tava.»'],
-      ['På kartet ser Pelle fjell, øyer og byer.', 'Kartē Pelle redz kalnus, salas un pilsētas.'],
-      ['Langt i sør, i Oslo, er det et lite, rødt kryss.', 'Tālu dienvidos, Oslo, ir mazs sarkans krustiņš.'],
-      ['Lenge ser Pelle på krysset. Så sier han: «Kanskje er bestefar der!»', 'Ilgi Pelle skatās uz krustiņu. Tad viņš saka: «Varbūt vectēvs ir tur!»']
+      ['I kveld er bestemor stille. Så tar hun fram ei gammel eske.', '[ī kvell ær bestəmūr stillə. sō tār hʉn fram æi gamməl eskə] — Šovakar vecmāmiņa ir klusa. Tad viņa izņem vecu kārbu.'],
+      ['I eska ligger et kart. Det er gult og gammelt.', '[ī eska liggər et ka(r)t. de ær gʉlt o gamməlt] — Kārbā guļ karte. Tā ir dzeltena un veca.'],
+      ['«Kartet er fra bestefar,» sier hun. «Nå er det ditt.»', '[ka(r)tə ær frā bestəfār, sīər hʉn. nō ær de ditt] — «Karte ir no vectēva,» viņa saka. «Tagad tā ir tava.»'],
+      ['På kartet ser Pelle fjell, øyer og byer.', '[pō ka(r)tə sēr pellə fjell, øyər o by:ər] — Kartē Pelle redz kalnus, salas un pilsētas.'],
+      ['Langt i sør, i Oslo, er det et lite, rødt kryss.', '[laŋt ī sø:r, ī uslu, ær de et lītə, røtt kryss] — Tālu dienvidos, Oslo, ir mazs sarkans krustiņš.'],
+      ['Lenge ser Pelle på krysset. Så sier han: «Kanskje er bestefar der!»', '[leŋə sēr pellə pō kryssə. sō sīər han: kanskə ær bestəfār dær!] — Ilgi Pelle skatās uz krustiņu. Tad viņš saka: «Varbūt vectēvs ir tur!»']
     ],
     gl: [['stille', 'kluss, klusa'], ['tar fram', 'izņem'], ['ei eske', 'kārba'], ['ligger', 'guļ'], ['gult', 'dzeltens'], ['ditt', 'tavs, tava'], ['fjell', 'kalni'], ['i sør', 'dienvidos'], ['et kryss', 'krustiņš'], ['lenge', 'ilgi']],
     end: 'Norvēģija no dienvidiem līdz ziemeļiem ir ap 1750 kilometru gara, bet tās krasta līnija ar visiem fjordiem ir vairāk nekā 25 000 kilometru — un ar salām vēl daudz garāka.',

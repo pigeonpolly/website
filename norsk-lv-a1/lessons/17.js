@@ -106,13 +106,13 @@ L({
     title: '17. nodaļa. Familien min',
     intro: 'Pēdējais vakars Røst salā.',
     p: [
-      ['Det er siste kveld på Røst. Hele familien sitter sammen i hula.', 'Ir pēdējais vakars Røst salā. Visa ģimene sēž kopā alā.'],
-      ['Pelle ser på mamma, pappa og søsknene. «Jeg savner dere allerede,» sier han.', 'Pelle skatās uz mammu, tēti, brāļiem un māsām. «Es jau tagad pēc jums skumstu,» viņš saka.'],
-      ['Mamma gir ham en klem. «Gutten min,» sier hun.', 'Mamma viņu apskauj. «Mans puika,» viņa saka.'],
-      ['Pappa smiler. «Vi er stolte av deg, Pelle.»', 'Tētis smaida. «Mēs lepojamies ar tevi, Pelle.»'],
-      ['Bestemor sier: «Ta med boka mi. Den er om sjømenn, akkurat som bestefaren din.»', 'Vecmāmiņa saka: «Paņem līdzi manu grāmatu. Tā ir par jūrniekiem — tādiem kā tavs vectēvs.»'],
-      ['Lillebroren hans sover allerede. Han snorker.', 'Viņa mazais brālis jau guļ. Viņš krāc.'],
-      ['Pelle ler. «Familien min er den beste i hele Norge,» tenker han.', 'Pelle smejas. «Mana ģimene ir labākā visā Norvēģijā,» viņš domā.']
+      ['Det er siste kveld på Røst. Hele familien sitter sammen i hula.', '[de ær sistə kvell pō røst. hēlə famīliən sittər sammən ī hʉ:la] — Ir pēdējais vakars Røst salā. Visa ģimene sēž kopā alā.'],
+      ['Pelle ser på mamma, pappa og søsknene. «Jeg savner dere allerede,» sier han.', '[pellə sēr pō mamma, pappa o søskənə. jæi savnər dērə allerēdə, sīər han] — Pelle skatās uz mammu, tēti, brāļiem un māsām. «Es jau tagad pēc jums skumstu,» viņš saka.'],
+      ['Mamma gir ham en klem. «Gutten min,» sier hun.', '[mamma jīr ham ēn klemm. gʉttən mīn, sīər hʉn] — Mamma viņu apskauj. «Mans puika,» viņa saka.'],
+      ['Pappa smiler. «Vi er stolte av deg, Pelle.»', '[pappa smīlər. vī ær stoltə av dæi, pellə] — Tētis smaida. «Mēs lepojamies ar tevi, Pelle.»'],
+      ['Bestemor sier: «Ta med boka mi. Den er om sjømenn, akkurat som bestefaren din.»', '[bestəmūr sīər: tā mē būka mī. denn ær om šø:men, akkʉrāt som bestəfārən dīn] — Vecmāmiņa saka: «Paņem līdzi manu grāmatu. Tā ir par jūrniekiem — tādiem kā tavs vectēvs.»'],
+      ['Lillebroren hans sover allerede. Han snorker.', '[lillebrūrən hans sōvər allerēdə. han snorkər] — Viņa mazais brālis jau guļ. Viņš krāc.'],
+      ['Pelle ler. «Familien min er den beste i hele Norge,» tenker han.', '[pellə lēr. famīliən mīn ær denn bestə ī hēlə norgə, teŋkər han] — Pelle smejas. «Mana ģimene ir labākā visā Norvēģijā,» viņš domā.']
     ],
     gl: [['siste', 'pēdējais'], ['hele', 'visa'], ['savner', 'skumst pēc'], ['allerede', 'jau'], ['en klem', 'apskāviens'], ['stolte av', 'lepojas ar'], ['ta med', 'paņem līdzi'], ['lillebroren', 'mazais brālis'], ['snorker', 'krāc'], ['den beste', 'labākā']],
     q: { type: 'choice', t: 'Jautājumi par stāstu', items: [

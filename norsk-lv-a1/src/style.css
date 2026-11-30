@@ -340,3 +340,63 @@ b.sp { font-weight: 700; color: var(--accent); text-decoration: underline dotted
 b.pass { color: var(--ok); }
 .exam-card { border: 2px solid var(--accent); }
 .exam li button:disabled, .exam li input:disabled { cursor: default; opacity: 1; }
+/* bildes (Fluent Flat, iebūvētas) */
+svg.px { width: 1em; height: 1em; display: inline-block; vertical-align: -.12em; }
+.ob-e svg.px + svg.px, .rd-e svg.px + svg.px { margin-left: .04em; }
+.pxe { font-family: var(--emoji); }
+/* vārdu grupas */
+.wg-h { font: 600 15px var(--f-ui); color: var(--accent); margin: 18px 0 0; }
+.wg-h span { font-weight: 500; color: var(--muted); font-size: 13px; }
+details.fold > summary { cursor: pointer; font: 600 16px var(--f-ui); color: var(--accent); padding: 4px 0; }
+details.fold > summary .sub { font-weight: 400; font-size: 14px; }
+/* augšējā izvēlne */
+.navm { position: relative; }
+.navm > summary { list-style: none; cursor: pointer; }
+.navm > summary::-webkit-details-marker { display: none; }
+.navm[open] > summary { color: var(--accent); background: var(--accent-soft); }
+.navm-p { position: absolute; right: 0; top: calc(100% + 8px); width: min(360px, calc(100vw - 32px)); max-height: 75vh; overflow-y: auto; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: 0 12px 30px rgba(20, 12, 50, .18); padding: 8px 6px; }
+.navm-b { padding: 4px 6px 6px; }
+.navm-b + .navm-b { border-top: 1px solid var(--rule); }
+.navm-h { font: 600 11.5px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 4px 8px; }
+.navm-p a, .navm-p .soon { display: block; font: 14.5px/1.3 var(--f-ui); color: var(--ink); text-decoration: none; padding: 6px 8px; border-radius: 8px; }
+.navm-p a b, .navm-p .soon b { color: var(--accent); font-weight: 600; }
+.navm-p a:hover, .navm-p a.on { background: var(--accent-soft); }
+.navm-p .soon { opacity: .5; }
+/* stāsts: trīs pogas */
+.st-tg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.st-tg .btn.on { background: var(--accent-soft); border-color: var(--accent); }
+.story .trt { display: block; font: 14px/1.45 var(--f-ui); color: var(--accent); margin-top: 2px; }
+.story.hide-tr .trt { display: none; }
+/* 🔗 savieno pārus */
+.cn-tip { font: 13.5px var(--f-ui); color: var(--muted); margin: -4px 0 10px; }
+.cn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 14px; align-items: start; }
+.ex .cn-l { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.ex .cn-l li { margin: 0; }
+.cn-r { display: flex; flex-direction: column; gap: 8px; }
+.cn-a, .cn-b { position: relative; width: 100%; min-height: 44px; text-align: left; font: 500 15px/1.3 var(--f-ui); border: 1.5px solid var(--rule); background: var(--paper); border-radius: 12px; padding: 8px 30px 8px 10px; cursor: pointer; display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.cn-a:hover, .cn-b:hover { border-color: var(--accent); }
+.cn-a.pick, .cn-b.pick { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--accent-soft); }
+.cn-a .fc-e { font-size: 26px; line-height: 1; flex: none; }
+.cn-n { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; font: 700 11.5px/20px var(--f-ui); text-align: center; color: #fff; background: var(--pc); }
+.pc0 { --pc: #534ab7; } .pc1 { --pc: #c4521f; } .pc2 { --pc: #1d7a4e; } .pc3 { --pc: #b9475a; } .pc4 { --pc: #2f7fa8; } .pc5 { --pc: #8a6d12; } .pc6 { --pc: #7b3fa8; } .pc7 { --pc: #4f6d2a; }
+.cn-a[class*="pc"], .cn-b[class*="pc"] { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 10%, var(--paper)); }
+.ex .cn-l li.ok .cn-a { box-shadow: 0 0 0 2px var(--ok); } .ex .cn-l li.bad .cn-a { box-shadow: 0 0 0 2px var(--bad); }
+/* 🗂 stabiņi */
+.bk-pool { display: flex; flex-wrap: wrap; gap: 6px; min-height: 48px; padding: 8px; border: 2px dashed var(--rule); border-radius: 12px; margin-bottom: 10px; }
+.bk-pool:empty::after { content: 'Visi vārdi ir sašķiroti — spied «Pārbaudīt».'; font: 13.5px var(--f-ui); color: var(--muted); align-self: center; }
+.bk-cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .bk-cols[style*="--n:3"], .bk-cols[style*="--n:4"] { grid-template-columns: 1fr; } }
+.bk-col { border: 1.5px solid var(--rule); border-radius: 12px; background: var(--paper-2); min-height: 110px; cursor: pointer; display: flex; flex-direction: column; }
+.bk-col:hover { border-color: var(--accent); }
+.bk-h { font: 600 14px/1.3 var(--f-ui); text-align: center; padding: 7px 6px; border-bottom: 1px solid var(--rule); }
+.bk-in { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; align-content: flex-start; flex: 1; }
+.bk-c { font: 500 15px var(--f-ui); border: 1.5px solid var(--rule); background: var(--card); border-radius: 99px; padding: 5px 12px; cursor: grab; }
+.bk-c i.no { color: var(--warm); }
+.bk-c.pick { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.bk-c.ok { border-color: var(--ok); background: var(--ok-soft); } .bk-c.bad { border-color: var(--bad); background: var(--bad-soft); }
+.bk-fb { font: 14px/1.45 var(--f-ui); margin: 10px 0 0; padding-left: 20px; }
+.bk-fb li { margin: 0 0 4px; font-size: 14px; } .bk-fb li.bad::marker { color: var(--bad); }
+.wg { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: flex-start; }
+.wg-i { flex: 0 1 auto; max-width: 100%; } .wg-i.big { flex-basis: 100%; }
+.wg .ob-g { display: flex; flex-wrap: wrap; } .wg .ob-c { width: 112px; }
+@media (max-width: 420px) { .wg .ob-c { width: calc(33.3% - 6px); } .wg-i { flex-basis: 100%; } }

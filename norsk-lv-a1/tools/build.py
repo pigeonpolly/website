@@ -8,7 +8,7 @@ for f in ['lessons/plan.js', 'lessons/cheat.js', 'lessons/exam.js'] + sorted(glo
     p = f if os.path.isabs(f) else os.path.join(R, f)
     if os.path.exists(p):
         data.append(open(p, encoding='utf-8').read())
-html = rd('src/shell.html').replace('/*CSS*/', rd('src/style.css')).replace('/*DATA*/', '\n'.join(data).replace('</script', '<\\/script')).replace('/*JS*/', rd('src/viz.js') + '\n' + rd('src/engine.js'))
+html = rd('src/shell.html').replace('/*CSS*/', rd('src/style.css')).replace('/*DATA*/', '\n'.join(data).replace('</script', '<\\/script')).replace('/*JS*/', rd('src/pix.js') + '\n' + rd('src/viz.js') + '\n' + rd('src/engine.js'))
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'dist', 'norsk-a1-lv.html')
 open(out, 'w', encoding='utf-8').write(html)
 print(out, len(html) // 1024, 'KB')

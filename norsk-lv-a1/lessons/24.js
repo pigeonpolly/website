@@ -98,13 +98,13 @@ L({
     title: '24. nodaļa. Kjære bestemor',
     intro: 'Kuģis iet uz dienvidiem. Vakarā Pelle raksta vēstuli.',
     p: [
-      ['Om kvelden sitter Pelle på dekket. Han skriver et brev.', 'Vakarā Pelle sēž uz klāja. Viņš raksta vēstuli.'],
-      ['«Kjære bestemor! Hilsen fra båten! Jeg er på Hurtigruten. Mari er med meg. Hun er ei snill måke, men hun er sjøsyk og liker ikke båter.', '«Mīļā vecmāmiņ! Sveiciens no kuģa! Es esmu uz Hurtigruten. Mari ir ar mani. Viņa ir laba kaija, bet viņai ir jūras slimība, un viņai nepatīk kuģi.'],
-      ['Nå kan jeg fly langt. Jeg flyr ikke som ei høne lenger! Si det til søsknene mine.', 'Tagad es protu lidot tālu. Es vairs nelidoju kā vista! Pasaki to maniem brāļiem un māsām.'],
-      ['Det regner og blåser, men jeg er ikke redd. Kartet til bestefar ligger i sekken min. Hver kveld ser jeg på krysset i Oslo.', 'Līst un pūš vējš, bet man nav bail. Vectēva karte guļ manā mugursomā. Katru vakaru es skatos uz krustiņu Oslo.'],
-      ['Jeg savner dere. Jeg savner kaffen din og sangene dine. Hils mamma og pappa!', 'Es pēc jums skumstu. Es skumstu pēc tavas kafijas un tavām dziesmām. Sveicini mammu un tēti!'],
-      ['Klem fra Pelle»', 'Apskāviens no Pelles»'],
-      ['Pelle legger brevet i sekken. Mari sover. Båten går mot sør, og Pelle ser på stjernene. Han smiler. Eventyret har bare begynt.', 'Pelle ieliek vēstuli mugursomā. Mari guļ. Kuģis iet uz dienvidiem, un Pelle skatās zvaigznēs. Viņš smaida. Piedzīvojums ir tikai sācies.']
+      ['Om kvelden sitter Pelle på dekket. Han skriver et brev.', '[om kvellən sittər pellə pō dekkə. han skrīvər et brēv] — Vakarā Pelle sēž uz klāja. Viņš raksta vēstuli.'],
+      ['«Kjære bestemor! Hilsen fra båten! Jeg er på Hurtigruten. Mari er med meg. Hun er ei snill måke, men hun er sjøsyk og liker ikke båter.', '[çæ:rə bestəmūr! hilsən frā bōtən! jæi ær pō hʉ(r)tigrʉ:tən. māri ær mē mæi. hʉn ær æi snill mōkə, men hʉn ær šø:sy:k o līkər ikkə bōtər] — «Mīļā vecmāmiņ! Sveiciens no kuģa! Es esmu uz Hurtigruten. Mari ir ar mani. Viņa ir laba kaija, bet viņai ir jūras slimība, un viņai nepatīk kuģi.'],
+      ['Nå kan jeg fly langt. Jeg flyr ikke som ei høne lenger! Si det til søsknene mine.', '[nō kan jæi fly: laŋt. jæi fly:r ikkə som æi hø:nə leŋər! sī de til søskənə mīnə] — Tagad es protu lidot tālu. Es vairs nelidoju kā vista! Pasaki to maniem brāļiem un māsām.'],
+      ['Det regner og blåser, men jeg er ikke redd. Kartet til bestefar ligger i sekken min. Hver kveld ser jeg på krysset i Oslo.', '[de ræinər o blōsər, men jæi ær ikkə redd. ka(r)tə til bestəfār liggər ī sekkən mīn. vær kvell sēr jæi pō kryssə ī uslu] — Līst un pūš vējš, bet man nav bail. Vectēva karte guļ manā mugursomā. Katru vakaru es skatos uz krustiņu Oslo.'],
+      ['Jeg savner dere. Jeg savner kaffen din og sangene dine. Hils mamma og pappa!', '[jæi savnər dērə. jæi savnər kaffən dīn o saŋənə dīnə. hils mamma o pappa!] — Es pēc jums skumstu. Es skumstu pēc tavas kafijas un tavām dziesmām. Sveicini mammu un tēti!'],
+      ['Klem fra Pelle»', '[klemm frā pellə] — Apskāviens no Pelles»'],
+      ['Pelle legger brevet i sekken. Mari sover. Båten går mot sør, og Pelle ser på stjernene. Han smiler. Eventyret har bare begynt.', '[pellə leggər brēvə ī sekkən. māri sōvər. bōtən gōr mūt sø:r, o pellə sēr pō stjæ(r)nənə. han smīlər. ēvəntyrə hār bārə bejynt] — Pelle ieliek vēstuli mugursomā. Mari guļ. Kuģis iet uz dienvidiem, un Pelle skatās zvaigznēs. Viņš smaida. Piedzīvojums ir tikai sācies.']
     ],
     gl: [['et brev', 'vēstule'], ['kjære', 'mīļais, mīļā'], ['hilsen', 'sveiciens'], ['si det til', 'pasaki to'], ['sangene dine', 'tavas dziesmas'], ['hils', 'sveicini'], ['stjernene', 'zvaigznes'], ['eventyret', 'piedzīvojums'], ['har bare begynt', 'ir tikai sācies']],
     end: 'Te beidzas Pelles stāsta pirmā daļa. Pelle ir atstājis mājas, iemācījies lidot tālu un atradis draudzeni. Kas gaida Oslo un ko nozīmē sarkanais krustiņš — to uzzināsi nākamajā līmenī.',

@@ -103,12 +103,12 @@ L({
     title: '10. nodaļa. Pelle flyr ikke langt',
     intro: 'Pelle grib ceļot. Bet ir viena problēma…',
     p: [
-      ['Pelle har to vinger, et nebb og en stor drøm.', 'Pellem ir divi spārni, knābis un liels sapnis.'],
-      ['Men Pelle er ikke en god flyger.', 'Bet Pelle nav labs lidotājs.'],
-      ['Han flyr til en stein. Så flyr han til ei hytte. Så flyr han til et hus.', 'Viņš aizlido līdz akmenim. Tad līdz būdai. Tad līdz mājai.'],
-      ['Så er han trøtt. Han sitter på taket og puster.', 'Tad viņš ir noguris. Viņš sēž uz jumta un elpo.'],
-      ['Søsknene ler. «Pelle flyr som ei høne!»', 'Brāļi un māsas smejas. «Pelle lido kā vista!»'],
-      ['Pelle er lei seg. Oslo er langt borte. Og han flyr bare til et hus!', 'Pellem ir skumji. Oslo ir tālu prom. Bet viņš aizlido tikai līdz mājai!']
+      ['Pelle har to vinger, et nebb og en stor drøm.', '[pellə hār tū viŋər, et nebb o ēn stūr drøm] — Pellem ir divi spārni, knābis un liels sapnis.'],
+      ['Men Pelle er ikke en god flyger.', '[men pellə ær ikkə ēn gū fly:gər] — Bet Pelle nav labs lidotājs.'],
+      ['Han flyr til en stein. Så flyr han til ei hytte. Så flyr han til et hus.', '[han fly:r til ēn stæin. sō fly:r han til æi hyttə. sō fly:r han til et hʉ:s] — Viņš aizlido līdz akmenim. Tad līdz būdai. Tad līdz mājai.'],
+      ['Så er han trøtt. Han sitter på taket og puster.', '[sō ær han trøtt. han sittər pō tākə o pʉstər] — Tad viņš ir noguris. Viņš sēž uz jumta un elpo.'],
+      ['Søsknene ler. «Pelle flyr som ei høne!»', '[søskənə lēr. pellə fly:r som æi hø:nə!] — Brāļi un māsas smejas. «Pelle lido kā vista!»'],
+      ['Pelle er lei seg. Oslo er langt borte. Og han flyr bare til et hus!', '[pellə ær læi sæi. uslu ær laŋt bu(r)tə. o han fly:r bārə til et hʉ:s!] — Pellem ir skumji. Oslo ir tālu prom. Bet viņš aizlido tikai līdz mājai!']
     ],
     gl: [['en vinge', 'spārns'], ['et nebb', 'knābis'], ['en drøm', 'sapnis'], ['ikke', 'ne'], ['en flyger', 'lidotājs'], ['så', 'tad'], ['trøtt', 'noguris'], ['puster', 'elpo'], ['ler', 'smejas'], ['ei høne', 'vista'], ['er lei seg', 'ir skumji'], ['bare', 'tikai']],
     end: 'Tuklīši tiešām lido daudz labāk, nekā izskatās: tie vēcina spārnus ļoti ātri. Bet jaunam putnam vispirms jātrenējas.',

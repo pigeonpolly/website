@@ -58,13 +58,8 @@ L({
     { type: 'sort', t: 'Garš vai īss?', h: 'Skaties uz līdzskaņiem pēc uzsvērtā patskaņa.', cats: ['garš', 'īss'], items: [
       ['tak', 0, 'Viens līdzskanis — garš.'], ['takk', 1, 'Dubults kk — īss.'], ['hatt', 1], ['bok', 0], ['fisk', 1, 'Divi dažādi līdzskaņi — īss.'], ['gutt', 1], ['mat', 0], ['hus', 0], ['mann', 1], ['katt', 1], ['by', 0, 'Vārda beigās — garš.'], ['sko', 0], ['full', 1], ['hyle', 0]
     ] },
-    { type: 'choice', t: 'Ko tu pateici?', h: 'Izvēlies vārdu ar pareizo nozīmi.', items: [
-      { q: 'Paldies!', o: ['*Tak!*', '*Takk!*'], a: 1, why: 'Ar īsu a: *takk* [tak].' },
-      { q: 'cepure', o: ['*hat*', '*hatt*'], a: 1 },
-      { q: 'ēdiens', o: ['*mat*', '*matt*'], a: 0 },
-      { q: 'pilns', o: ['*ful*', '*full*'], a: 1, why: '*ful* [fʉ:l] nozīmē «neglīts».' },
-      { q: 'plaukts', o: ['*hyle*', '*hylle*'], a: 1 },
-      { q: 'jumts', o: ['*tak*', '*takk*'], a: 0 }
+    { type: 'match', t: 'Ko tu pateici?', h: 'Savieno vārdu ar tulkojumu. Uzmanies: viens vai divi līdzskaņi maina nozīmi!', pairs: [
+      ['takk', 'paldies'], ['tak', 'jumts'], ['hatt', 'cepure'], ['full', 'pilns'], ['ful', 'neglīts'], ['hylle', 'plaukts'], ['å hyle', 'gaudot, kaukt']
     ] },
     { type: 'choice', t: 'Izvēlies izrunu', items: [
       { q: '*hylle*', o: ['[hy:lə]', '[hyllə]'], a: 1 },

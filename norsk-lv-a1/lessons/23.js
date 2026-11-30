@@ -109,12 +109,12 @@ L({
     title: '23. nodaļa. Hurtigruten',
     intro: 'Pelle un Mari kāpj uz kuģa.',
     p: [
-      ['Klokka tre står Pelle og Mari på kaia. Båten er stor og hvit.', 'Trijos Pelle un Mari stāv uz krastmalas. Kuģis ir liels un balts.'],
-      ['«Hvor mye koster det?» spør Pelle. Kapteinen ler. «For fugler er det gratis!»', '«Cik tas maksā?» jautā Pelle. Kapteinis smejas. «Putniem — bez maksas!»'],
-      ['Pelle og Mari sitter på dekket. Båten går fra Bodø mot sør.', 'Pelle un Mari sēž uz klāja. Kuģis atiet no Bodø uz dienvidiem.'],
-      ['Det blåser, og det regner litt. Mari er sjøsyk. «Jeg liker ikke båter,» sier hun.', 'Pūš vējš un mazliet līst. Mari ir jūras slimība. «Man nepatīk kuģi,» viņa saka.'],
-      ['Men Pelle er ikke redd. Han ser på havet, på øyene og på de høye fjellene.', 'Bet Pellem nav bail. Viņš skatās uz jūru, uz salām un uz augstajiem kalniem.'],
-      ['«Oslo er langt borte,» tenker han. «Men nå er vi på vei.»', '«Oslo ir tālu,» viņš domā. «Bet tagad mēs esam ceļā.»']
+      ['Klokka tre står Pelle og Mari på kaia. Båten er stor og hvit.', '[klokka trē stōr pellə o māri pō kaia. bōtən ær stūr o vīt] — Trijos Pelle un Mari stāv uz krastmalas. Kuģis ir liels un balts.'],
+      ['«Hvor mye koster det?» spør Pelle. Kapteinen ler. «For fugler er det gratis!»', '[vūr my:ə kostər de? spø:r pellə. kaptæinən lēr. for fʉ:lər ær de gratis!] — «Cik tas maksā?» jautā Pelle. Kapteinis smejas. «Putniem — bez maksas!»'],
+      ['Pelle og Mari sitter på dekket. Båten går fra Bodø mot sør.', '[pellə o māri sittər pō dekkə. bōtən gōr frā būdø: mūt sø:r] — Pelle un Mari sēž uz klāja. Kuģis atiet no Bodø uz dienvidiem.'],
+      ['Det blåser, og det regner litt. Mari er sjøsyk. «Jeg liker ikke båter,» sier hun.', '[de blōsər, o de ræinər litt. māri ær šø:sy:k. jæi līkər ikkə bōtər, sīər hʉn] — Pūš vējš un mazliet līst. Mari ir jūras slimība. «Man nepatīk kuģi,» viņa saka.'],
+      ['Men Pelle er ikke redd. Han ser på havet, på øyene og på de høye fjellene.', '[men pellə ær ikkə redd. han sēr pō hāvə, pō øyənə o pō dī høyə fjellənə] — Bet Pellem nav bail. Viņš skatās uz jūru, uz salām un uz augstajiem kalniem.'],
+      ['«Oslo er langt borte,» tenker han. «Men nå er vi på vei.»', '[uslu ær laŋt bu(r)tə, teŋkər han. men nō ær vī pō væi] — «Oslo ir tālu,» viņš domā. «Bet tagad mēs esam ceļā.»']
     ],
     gl: [['kaia', 'krastmala'], ['kapteinen', 'kapteinis'], ['gratis', 'bez maksas'], ['dekket', 'klājs'], ['mot sør', 'uz dienvidiem'], ['sjøsyk', 'ar jūras slimību'], ['de høye fjellene', 'augstie kalni'], ['på vei', 'ceļā']],
     end: 'Hurtigruten — kuģu līnija gar Norvēģijas krastu no Bergenas līdz Kirkenesai, kas kursē kopš 1893. gada. Kādreiz tā veda pastu un pasažierus uz ziemeļu ciematiem, kur nebija ceļu.',
