@@ -12,7 +12,7 @@ L({
 <tr><td><b class="gl g-et">et</b> [et]</td><td>nekatrā</td><td>pārgriezts uz pusēm</td><td><i class="no">et hus</i> — māja</td></tr>
 </tbody></table></div></div>
 <p>Artikuls nozīmē apmēram «viens, kāds»: <i class="no">en bil</i> — (kāda) mašīna. Latviešu valodā artikulu nav, tāpēc sākumā tie šķiet lieki. Bet norvēģiem tie ir svarīgi: no dzimtes atkarīgas vēlāk citas formas (<i class="no">bilen, huset</i>, <i class="no">et stort hus</i>).</p>
-<div class="box lv"><h4>🇱🇻 Dzimtes nesakrīt ar latviešu</h4><p>«Māja» latviski ir sieviešu dzimtē, norvēģiski — <i class="no">et hus</i>, nekatrā. «Galds» — vīriešu, norvēģiski <i class="no">et bord</i>. «Grāmata» — sieviešu, un <i class="no">ei bok</i> arī. Tāpēc nemini pēc latviešu valodas — mācies vārdu <b>kopā ar artikulu</b>: nevis <i class="no">bil</i>, bet <i class="no">en bil</i>.</p></div>` },
+<div class="box lv"><h4>🇱🇻 Dzimtes nesakrīt ar latviešu</h4><p>«Māja» latviski ir sieviešu dzimtē, norvēģiski — <i class="no">et hus</i>, nekatrā. «Galds» — vīriešu, norvēģiski <i class="no">et bord</i>. «Grāmata» — sieviešu, un <i class="no">ei bok</i> arī. Tāpēc nemini pēc latviešu valodas — mācies vārdu <b>kopā ar artikulu</b>: nevis <i class="no">bil</i>, bet <i class="no">en bil</i>. Kāpēc tā notika vēsturiski — lasi sākumlapā, blokā «Kā lasīt vārdu kartītes».</p></div>` },
     { h: 'Mnemonika: ūsas, bantīte, šķēres', html: `
 <p>Katram lietvārdam šajā kursā ir bilde ar zīmi. Paskaties uz bildi un pasaki vārdu ar artikulu skaļi. Smadzenes atcerēsies bildi ātrāk nekā tabulu: <b>ūsas</b> — <i class="no">en</i>, <b>bantīte</b> — <i class="no">ei</i>, <b>pārgriezts</b> — <i class="no">et</i>.</p>`,
       cols: [
