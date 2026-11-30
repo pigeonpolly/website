@@ -24,22 +24,69 @@
   const sayKey = t => String(t).replace(/<[^>]+>/g, '').replace(/[«»"“”„]/g, '').replace(/\s+/g, ' ').trim();
   const sayNo = no => String(no).replace(/ \(å .*\)$/, '');
   const hasAud = t => !!AUD[sayKey(t)];
-  let player = null, chain = null;
-  function play(t, slow, done) {
-    const b64 = AUD[sayKey(t)]; if (!b64) { if (done) done(); return; }
-    if (player) { player.onended = null; player.pause(); }
-    player = new Audio('data:audio/mpeg;base64,' + b64);
-    player.playbackRate = slow || S.slow ? 0.7 : 1; try { player.preservesPitch = true; } catch (e) { /* vecs pārlūks */ }
-    player.onended = () => { if (done) done(); };
-    player.play().catch(() => { if (done) done(); });
+  // atskaņotājs: otrreiz nospiežot — apstājas; gariem ierakstiem un visam stāstam — josla apakšā ar pauzi un slīdni
+  let player = null, chain = null, curKey = null, dragging = false;
+  const fmtT = x => { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
+  function markPlaying(k) {
+    $$('.say-b.on, .sayable.on, .sayable-c.on').forEach(x => { x.classList.remove('on'); if (x.dataset.o != null) { x.textContent = x.dataset.o; delete x.dataset.o; } });
+    if (!k) return;
+    $$('[data-say]').filter(x => x.dataset.say === k && x.matches('.say-b, .sayable, .sayable-c')).forEach(x => { x.classList.add('on'); if (x.matches('.say-b') && !x.dataset.slow1 && x.textContent.trim() === '🔊') { x.dataset.o = x.textContent; x.textContent = '⏹'; } });
   }
-  function stopAll() { if (player) { player.onended = null; player.pause(); } chain = null; $$('.s.playing').forEach(x => x.classList.remove('playing')); $$('[data-act="story-play"]').forEach(b => { b.textContent = '▶ Klausīties visu stāstu'; }); }
+  function bar() {
+    let b = $('#aubar'); if (b) return b;
+    document.body.insertAdjacentHTML('beforeend', `<div id="aubar" class="aubar" hidden><button type="button" class="ab-pp" aria-label="Pauze">⏸</button><div class="ab-m"><div class="ab-t"></div><input type="range" class="ab-r" min="0" max="1000" step="1" value="0" aria-label="Pozīcija"></div><span class="ab-time">0:00</span><button type="button" class="ab-x" aria-label="Apturēt">✕</button></div>`);
+    b = $('#aubar'); const r = $('.ab-r', b);
+    $('.ab-pp', b).addEventListener('click', () => { if (!player) return; if (player.paused) { player.play(); } else player.pause(); updBar(); });
+    $('.ab-x', b).addEventListener('click', stopAll);
+    r.addEventListener('input', () => { dragging = true; });
+    r.addEventListener('change', () => {
+      dragging = false; const v = +r.value / 1000;
+      if (chain) { const pos = Math.min(v * chain.n, chain.n - 0.001), idx = Math.floor(pos), frac = pos - idx; if (idx !== chain.i - 1) chain.jump(idx, frac); else if (player && player.duration) player.currentTime = frac * player.duration; }
+      else if (player && player.duration) player.currentTime = v * player.duration;
+    });
+    return b;
+  }
+  function showBar() { const b = bar(); b.hidden = false; document.body.classList.add('has-aubar'); updBar(); }
+  function hideBar() { const b = $('#aubar'); if (b) b.hidden = true; document.body.classList.remove('has-aubar'); }
+  function updBar() {
+    const b = $('#aubar'); if (!b || b.hidden || !player) return;
+    const d = player.duration || 0, t = player.currentTime || 0;
+    $('.ab-pp', b).textContent = player.paused ? '▶' : '⏸'; $('.ab-pp', b).setAttribute('aria-label', player.paused ? 'Atskaņot' : 'Pauze');
+    $('.ab-t', b).textContent = chain ? `📖 ${chain.title} · ${chain.i}/${chain.n}` : (curKey || '');
+    if (!dragging) $('.ab-r', b).value = Math.round(chain ? ((chain.i - 1) + (d ? t / d : 0)) / chain.n * 1000 : (d ? t / d * 1000 : 0));
+    $('.ab-time', b).textContent = chain ? `${chain.i}/${chain.n}` : `${fmtT(t)} / ${fmtT(d)}`;
+  }
+  function play(t, slow, done) {
+    const k = sayKey(t), b64 = AUD[k]; if (!b64) { if (done) done(); return; }
+    if (player) { player.onended = null; player.ontimeupdate = null; player.pause(); }
+    curKey = k; markPlaying(k);
+    const a = player = new Audio('data:audio/mpeg;base64,' + b64);
+    a.playbackRate = slow || S.slow ? 0.7 : 1; try { a.preservesPitch = true; } catch (e) { /* vecs pārlūks */ }
+    a.onended = () => { if (player !== a) return; if (done) return done(); curKey = null; markPlaying(null); hideBar(); };
+    a.ontimeupdate = updBar; a.onpause = updBar; a.onplay = updBar;
+    a.onloadedmetadata = () => { if (player === a && (chain || a.duration / a.playbackRate > 2.5)) showBar(); };
+    a.play().catch(() => { if (done) done(); });
+  }
+  function stopAll() {
+    if (player) { player.onended = null; player.ontimeupdate = null; player.pause(); }
+    player = null; chain = null; curKey = null; markPlaying(null); hideBar();
+    $$('.s.playing').forEach(x => x.classList.remove('playing')); $$('[data-act="story-play"]').forEach(b => { b.textContent = '▶ Klausīties visu stāstu'; });
+  }
+  // atskaņo, vai aptur, ja tas pats jau skan
+  function toggle(t, slow) { if (curKey === sayKey(t) && player && !chain) return stopAll(); if (chain) stopAll(); play(t, slow); }
   function storyPlay(btn) {
     const st = btn.closest('[data-story]'), ps = $$('p.s[data-say]', st);
     if (chain) return stopAll();
-    let i = 0; const my = chain = {}; btn.textContent = '⏹ Apturēt';
-    const next = () => { if (chain !== my) return; $$('.s.playing', st).forEach(x => x.classList.remove('playing')); if (i >= ps.length) return stopAll(); const el = ps[i++]; el.classList.add('playing'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); play(el.dataset.say, false, () => setTimeout(next, 500)); };
-    next();
+    const my = chain = { n: ps.length, i: 0, title: $('h3', st).textContent }; btn.textContent = '⏹ Apturēt';
+    const go = (idx, frac) => {
+      if (chain !== my) return; $$('.s.playing', st).forEach(x => x.classList.remove('playing'));
+      if (idx >= ps.length) return stopAll();
+      my.i = idx + 1; const el = ps[idx]; el.classList.add('playing'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      play(el.dataset.say, false, () => setTimeout(() => go(my.i, 0), 450));
+      if (frac && player) player.addEventListener('loadedmetadata', () => { player.currentTime = frac * player.duration; }, { once: true });
+      showBar();
+    };
+    my.jump = go; go(0, 0);
   }
   // teorijā un špikerī: norvēģu piemērus var noklausīties
   function voiceify(root) {
@@ -313,7 +360,7 @@
     pxify(root);
   }
   function deckAct(a, t) {
-    if (a === 'say') { const c = DECK.cards[DECK.i]; if (c && c.say) play(c.say); return; }
+    if (a === 'say') { const c = DECK.cards[DECK.i]; if (c && c.say) toggle(c.say); return; }
     if (a === 'flip') { if (DECK.cards[DECK.i]) { DECK.back = !DECK.back; deckShow(); } return; }
     if (a === 'mix') return deckStart(DECK.set, true);
     if (a === 'rev') { DECK.rev = !DECK.rev; t.classList.toggle('on', DECK.rev); DECK.back = false; return deckShow(); }
@@ -502,10 +549,10 @@
 
   // ---------- notikumi ----------
   document.addEventListener('click', e => {
-    const sb = e.target.closest('.say-b, .sayable'); if (sb) { e.preventDefault(); e.stopPropagation(); play(sb.dataset.say, !!sb.dataset.slow1); return; }
-    const sc = e.target.closest('.sayable-c'); if (sc) play(sc.dataset.say);
+    const sb = e.target.closest('.say-b, .sayable'); if (sb) { e.preventDefault(); e.stopPropagation(); toggle(sb.dataset.say, !!sb.dataset.slow1); return; }
+    const sc = e.target.closest('.sayable-c'); if (sc) toggle(sc.dataset.say);
   }, true);
-  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.say-b, .sayable')) { e.preventDefault(); play(e.target.dataset.say, !!e.target.dataset.slow1); } });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.say-b, .sayable')) { e.preventDefault(); toggle(e.target.dataset.say, !!e.target.dataset.slow1); } });
   document.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.act === 'story-play') return storyPlay(t);
