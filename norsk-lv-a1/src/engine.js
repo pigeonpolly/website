@@ -19,6 +19,36 @@
   const fmt = s => trx(esc(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i class="no">$1</i>');
   const view = () => $('#view');
 
+  // ---------- 🔊 ieraksti (neironu balss, iebūvēta failā: window.AUD = {teksts: mp3 base64}; tools/tts.py) ----------
+  const AUD = window.AUD || {};
+  const sayKey = t => String(t).replace(/<[^>]+>/g, '').replace(/[«»"“”„]/g, '').replace(/\s+/g, ' ').trim();
+  const sayNo = no => String(no).replace(/ \(å .*\)$/, '');
+  const hasAud = t => !!AUD[sayKey(t)];
+  let player = null, chain = null;
+  function play(t, slow, done) {
+    const b64 = AUD[sayKey(t)]; if (!b64) { if (done) done(); return; }
+    if (player) { player.onended = null; player.pause(); }
+    player = new Audio('data:audio/mpeg;base64,' + b64);
+    player.playbackRate = slow || S.slow ? 0.7 : 1; try { player.preservesPitch = true; } catch (e) { /* vecs pārlūks */ }
+    player.onended = () => { if (done) done(); };
+    player.play().catch(() => { if (done) done(); });
+  }
+  function stopAll() { if (player) { player.onended = null; player.pause(); } chain = null; $$('.s.playing').forEach(x => x.classList.remove('playing')); $$('[data-act="story-play"]').forEach(b => { b.textContent = '▶ Klausīties visu stāstu'; }); }
+  function storyPlay(btn) {
+    const st = btn.closest('[data-story]'), ps = $$('p.s[data-say]', st);
+    if (chain) return stopAll();
+    let i = 0; const my = chain = {}; btn.textContent = '⏹ Apturēt';
+    const next = () => { if (chain !== my) return; $$('.s.playing', st).forEach(x => x.classList.remove('playing')); if (i >= ps.length) return stopAll(); const el = ps[i++]; el.classList.add('playing'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); play(el.dataset.say, false, () => setTimeout(next, 500)); };
+    next();
+  }
+  // teorijā un špikerī: norvēģu piemērus var noklausīties
+  function voiceify(root) {
+    if (!Object.keys(AUD).length) return;
+    $$('i.no, .no:not(.ob-w)', root).forEach(el => { if (el.closest('button, [data-say], .ex, .fc')) return; const t = el.textContent; if (hasAud(t)) { el.dataset.say = sayKey(t); el.classList.add('sayable'); el.title = '🔊 Noklausīties'; } else { const parts = t.split(/\s*[\/;]\s*/); if (parts.length > 1 && parts.every(hasAud)) { el.innerHTML = parts.map(x => `<span class="sayable" data-say="${esc(sayKey(x))}" title="🔊 Noklausīties">${esc(x)}</span>`).join(' / '); } } });
+  }
+  const SAYB = (t, cls = '') => hasAud(t) ? `<span role="button" tabindex="0" class="say-b ${cls}" data-say="${esc(sayKey(t))}" title="Noklausīties" aria-label="Noklausīties">🔊</span>` : '';
+  const SLOWB = () => Object.keys(AUD).length ? `<button type="button" class="btn small slow-t${S.slow ? ' on' : ''}" data-act="slow" title="Lēnāka runa">🐢 Lēnāk</button>` : '';
+
   // ---------- Pelle ----------
   const PELLE_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="30" cy="42" rx="16" ry="16" fill="#23202e"/><ellipse cx="31" cy="46" rx="10" ry="12" fill="#fff"/><circle cx="32" cy="22" r="13" fill="#23202e"/><ellipse cx="30" cy="23" rx="9" ry="8.5" fill="#f1eee8"/><path d="M38 15 Q52 17 54 26 Q50 32 39 30 Z" fill="#f05a28"/><path d="M38 15 Q41 22 39 30 L36 29 Q37 22 35 16 Z" fill="#7f8aa3"/><path d="M44 17 Q46 23 44 30" stroke="#f7b733" stroke-width="2" fill="none"/><path d="M49 20 Q50 25 48 30" stroke="#c9341a" stroke-width="1.6" fill="none"/><circle cx="31" cy="21" r="3" fill="#1d1a26"/><circle cx="32" cy="20" r="1" fill="#fff"/><path d="M28 18 L30 17.5 M33 18.5 L35 19.5" stroke="#c9341a" stroke-width="1.2" stroke-linecap="round"/><path d="M15 36 Q6 46 12 56 Q18 50 21 45 Z" fill="#35303f"/><path d="M24 57 Q22 62 18 62 L28 62 Z M35 57 Q37 62 41 62 L31 62 Z" fill="#f05a28"/></svg>`;
   const pelle = (txt, cls = '') => `<div class="crow ${cls}"><div class="crow-av" title="Tuklītis Pelle">${PELLE_SVG}</div><div class="crow-say"><b>Pelle:</b> ${fmt(txt)}</div></div>`;
@@ -56,7 +86,8 @@
   function wordCard(w) {
     const [no, lv, tr, e, y] = w, art = artOf(no);
     const name = art ? `<i>${art}</i> ${esc(no.slice(art.length + 1))}` : esc(no);
-    return `<div class="ob-c${art ? ' g-' + art : ''}">${e ? `<div class="ob-p">${pic(e, art, y)}</div>` : ''}<b class="ob-w">${name}</b>${tr ? `<span class="ob-tr">${trx('[' + esc(tr) + ']')}</span>` : ''}<span class="ob-lv">${esc(lv)}</span></div>`;
+    const au = hasAud(sayNo(no)) ? ` data-say="${esc(sayKey(sayNo(no)))}" title="🔊 Noklausīties"` : '';
+    return `<div class="ob-c${art ? ' g-' + art : ''}${au ? ' sayable-c' : ''}"${au}>${au ? '<span class="say-ic" aria-hidden="true">🔊</span>' : ''}${e ? `<div class="ob-p">${pic(e, art, y)}</div>` : ''}<b class="ob-w">${name}</b>${tr ? `<span class="ob-tr">${trx('[' + esc(tr) + ']')}</span>` : ''}<span class="ob-lv">${esc(lv)}</span></div>`;
   }
   const wordGrid = ws => `<div class="ob-g">${ws.map(wordCard).join('')}</div>`;
   // vārdi pa grupām (Alina: ne visi kopā jūklī)
@@ -132,6 +163,7 @@
 
   function itemHTML(ex, it, i, key, a) {
     const name = `${key}-${i}`;
+    if (it.au) return `<div class="au-row"><span role="button" tabindex="0" class="say-b big" data-say="${esc(sayKey(it.au))}">🔊 Klausīties</span><span role="button" tabindex="0" class="say-b big slow1" data-say="${esc(sayKey(it.au))}" data-slow1="1" title="Lēni">🐢</span></div>` + itemHTML(ex, Object.assign({}, it, { au: null }), i, key, a);
     switch (ex.type) {
       case 'choice': return `<div>${fmt(it.q)}</div><div class="opts" role="radiogroup">${it.o.map((o, k) => `<button type="button" class="opt${a === k ? ' sel' : ''}" data-v="${k}">${fmt(o)}</button>`).join('')}</div>`;
       case 'tf': return `<div>${fmt(it.q)}</div><div class="opts">${[[true, 'Patiesi'], [false, 'Nepatiesi']].map(([v, t]) => `<button type="button" class="opt${a === v ? ' sel' : ''}" data-v="${v}">${t}</button>`).join('')}</div>`;
@@ -257,7 +289,7 @@
   const DECK = { cards: [], all: [], i: 0, back: false, set: 'w', n: 0 };
   function deckCards(L, set) {
     if (set === 'r') return (((window.EXTRA || {})[L.n] || {}).rules || []).map(r => ({ f: `<div class="fc-q">${fmt(r[0])}</div>`, b: `<div class="fc-a">${fmt(r[1])}</div>` }));
-    return (L.words || []).map(w => { const art = artOf(w[0]); return { f: `${w[3] ? `<div class="ob-p fc-p">${pic(w[3], art, w[4])}</div>` : ''}<div class="fc-w${art ? ' g-' + art : ''}">${art ? `<i>${art}</i> ` + esc(w[0].slice(art.length + 1)) : esc(w[0])}</div>`, b: `<div class="fc-w">${esc(w[0])}</div>${w[2] ? `<div class="fc-tr">${trx('[' + esc(w[2]) + ']')}</div>` : ''}<div class="fc-a">${esc(w[1])}</div>` }; });
+    return (L.words || []).map(w => { const art = artOf(w[0]); return { say: sayNo(w[0]), f: `${w[3] ? `<div class="ob-p fc-p">${pic(w[3], art, w[4])}</div>` : ''}<div class="fc-w${art ? ' g-' + art : ''}">${art ? `<i>${art}</i> ` + esc(w[0].slice(art.length + 1)) : esc(w[0])}</div>`, b: `<div class="fc-w">${esc(w[0])}</div>${w[2] ? `<div class="fc-tr">${trx('[' + esc(w[2]) + ']')}</div>` : ''}<div class="fc-a">${esc(w[1])}</div>` }; });
   }
   function deckHTML(L) {
     const nw = (L.words || []).length, nr = ((((window.EXTRA || {})[L.n]) || {}).rules || []).length;
@@ -265,7 +297,7 @@
     return `<h2 id="t-fc">🃏 Kartītes atkārtošanai</h2><p class="sub">Paskaties uz kartīti, atceries atbildi un pieskaries, lai apgrieztu. «Zinu» — kartīte aiziet, «Vēl» — tā atgriezīsies kaudzes beigās.</p>
       <section class="fc" data-fc><div class="fc-tabs">${nw ? `<button type="button" class="btn small on" data-fcset="w">🖍 Vārdi · ${nw}</button>` : ''}${nr ? `<button type="button" class="btn small${nw ? '' : ' on'}" data-fcset="r">📘 Likumi · ${nr}</button>` : ''}<button type="button" class="btn small" data-fcact="mix">🔀 Sajaukt</button><button type="button" class="btn small" data-fcact="rev">⇄ Otrādi</button></div>
       <button type="button" class="fc-card" data-fcact="flip"><span class="fc-in"></span></button>
-      <div class="fc-nav"><button type="button" class="btn" data-fcact="prev" aria-label="Iepriekšējā">←</button><button type="button" class="btn fc-no" data-fcact="again">↻ Vēl</button><span class="fc-n"></span><button type="button" class="btn pri fc-yes" data-fcact="know">✓ Zinu</button><button type="button" class="btn" data-fcact="next" aria-label="Nākamā">→</button></div></section>`;
+      <div class="fc-nav"><button type="button" class="btn" data-fcact="prev" aria-label="Iepriekšējā">←</button><button type="button" class="btn fc-no" data-fcact="again">↻ Vēl</button><span class="fc-n"></span><button type="button" class="btn pri fc-yes" data-fcact="know">✓ Zinu</button>${Object.keys(AUD).length && nw ? '<button type="button" class="btn" data-fcact="say" title="Noklausīties">🔊</button>' : ''}<button type="button" class="btn" data-fcact="next" aria-label="Nākamā">→</button></div></section>`;
   }
   function deckStart(set, mix) {
     if (!cur) return; DECK.set = set; DECK.all = deckCards(cur, set); DECK.cards = mix ? shuffle(DECK.all, 'm' + Date.now()) : DECK.all.slice(); DECK.i = 0; DECK.back = false; DECK.n = DECK.all.length; deckShow();
@@ -281,6 +313,7 @@
     pxify(root);
   }
   function deckAct(a, t) {
+    if (a === 'say') { const c = DECK.cards[DECK.i]; if (c && c.say) play(c.say); return; }
     if (a === 'flip') { if (DECK.cards[DECK.i]) { DECK.back = !DECK.back; deckShow(); } return; }
     if (a === 'mix') return deckStart(DECK.set, true);
     if (a === 'rev') { DECK.rev = !DECK.rev; t.classList.toggle('on', DECK.rev); DECK.back = false; return deckShow(); }
@@ -303,7 +336,23 @@
     const pairs = shuffle(pool, 'auto' + L.n).slice(0, 8);
     return (AUTO[L.n] = pairs.length >= 4 ? { type: 'match', t: 'Savieno vārdu ar tulkojumu', h: 'Vārdi no šīs nodarbības. Paskaties uz bildi, izrunā vārdu skaļi un atrodi tulkojumu.', pairs, auto: 1 } : null);
   }
-  const exList = L => { const out = []; (L.ex || []).forEach((e, k) => out.push(['e' + k, e])); const a = autoMatch(L); if (a) out.push(['w', a]); if (L.story && L.story.q) out.push(['s', L.story.q]); return out; };
+  const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (x, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+  const LISTEN = {};
+  function autoListen(L) {
+    if (LISTEN[L.n]) return LISTEN[L.n];
+    const out = [], base = w => sayNo(w[0]).replace(/^(en|ei|et|å) /, '');
+    const ws = (L.words || []).filter(w => hasAud(sayNo(w[0])) && !/[,(]/.test(w[0]));
+    const uniq = [...new Map(ws.map(w => [sayNo(w[0]), w])).values()];
+    if (uniq.length >= 4) {
+      const pick = shuffle(uniq, 'lw' + L.n).slice(0, 6);
+      out.push(['lw', { type: 'choice', t: '🎧 Kuru vārdu tu dzirdi?', h: 'Noklausies (var vairākas reizes, arī lēni 🐢) un izvēlies vārdu, ko dzirdi.', items: pick.map(w => { const t = sayNo(w[0]); const others = uniq.filter(x => x !== w).map(x => sayNo(x[0])).sort((a, b) => lev(base([a]), base([t])) - lev(base([b]), base([t]))).slice(0, 2); const o = shuffle([t].concat(others), 'o' + t); return { au: t, q: '', o: o.map(x => '*' + x + '*'), a: o.indexOf(t), why: `*${t}* — ${w[1]}.` }; }) }]);
+    }
+    const rs = (L.read || []).filter(r => hasAud(r[0]));
+    if (rs.length >= 2) out.push(['ld', { type: 'gap', t: '🎧 Diktāts: uzraksti, ko dzirdi', h: 'Noklausies frāzi un uzraksti to norvēģiski. Lielie burti un pieturzīmes nav svarīgi. Norvēģu burti — ar pogām æ ø å.', items: rs.slice(0, 5).map(r => ({ au: r[0], q: '', a: r[0], lv: '', why: `${r[2]}` })) }]);
+    if (L.story && L.story.p.filter(p => hasAud(p[0])).length >= 3 && L.listenQ) out.push(['lq', L.listenQ]);
+    return (LISTEN[L.n] = out);
+  }
+  const exList = L => { const out = []; (L.ex || []).forEach((e, k) => out.push(['e' + k, e])); const a = autoMatch(L); if (a) out.push(['w', a]); autoListen(L).forEach(x => out.push(x)); if (L.story && L.story.q) out.push(['s', L.story.q]); return out; };
   function lessonPct(L) {
     const r = S.r[L.n] || {}; let ok = 0, t = 0;
     exList(L).forEach(([k, e]) => { if (e.type === 'free') return; const n = itemsOf(e).length; t += n; if (r[k]) ok += r[k].ok; });
@@ -329,16 +378,16 @@
     let h = `${MARKS}<div class="lhead"><div class="lv-tag">${n}. nodarbība · ${esc(L.block || '')}</div><h1>${esc(L.t)}</h1><p class="sub"><i class="no">${esc(L.no)}</i> · <span class="pct">${lessonPct(L)} %</span></p></div>`;
     if (L.pelle) h += pelle(L.pelle);
     if (L.goals) h += `<div class="box"><h4>Pēc šīs nodarbības tu varēsi</h4><ul class="goals">${L.goals.map(g => `<li>${fmt(g)}</li>`).join('')}</ul></div>`;
-    h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}${L.read ? '<a href="#" data-goto="t-rd">👀 Izlasi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}${(window.EXTRA || {})[n] ? '<a href="#" data-goto="t-fx">💡 Fakti</a><a href="#" data-goto="t-yt">📺 Video</a>' : ''}<a href="#" data-goto="t-fc">🃏 Kartītes</a></nav>`;
+    h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}${L.read ? '<a href="#" data-goto="t-rd">👀 Izlasi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}${(window.EXTRA || {})[n] ? '<a href="#" data-goto="t-fx">💡 Fakti</a><a href="#" data-goto="t-yt">📺 Video</a>' : ''}<a href="#" data-goto="t-fc">🃏 Kartītes</a>${SLOWB()}</nav>${Object.keys(AUD).length ? '<p class="sub au-tip">🔊 Pieskaries jebkuram norvēģu vārdam vai teikumam ar 🔊, lai to noklausītos. 🐢 — lēnāk.</p>' : ''}`;
     h += `<div id="t-th">${(L.th || []).map(s => (s.h ? `<h2>${fmt(s.h)}</h2>` : '') + trHTML(s.html || '') + (s.cols ? genderCols(s.cols) : '') + (s.cards ? wordGrid(s.cards) : '') + (s.after ? trHTML(s.after) : '')).join('')}</div>`;
     if (L.words && L.n === 1) h += `<h2 id="t-w">🖍 Nodarbības vārdi</h2>${CARDKEY(true)}`;
     if (L.words) h += `${L.n === 1 ? '' : '<h2 id="t-w">🖍 Nodarbības vārdi</h2>'}<p class="sub">Izrunā katru vārdu skaļi. Lietvārdiem zīme uz bildes rāda dzimti: ūsas — <b class="gl g-en">en</b>, bantīte — <b class="gl g-ei">ei</b>, pārgriezts — <b class="gl g-et">et</b>.</p>${wordGroups(L.words)}`;
-    if (L.read) h += `<h2 id="t-rd">👀 Izlasi pats</h2><p class="sub">Vispirms izlasi frāzi skaļi bez palīdzības. Tad pieskaries kartītei — parādīsies izruna un tulkojums.</p><div class="rd-g">${L.read.map((r, i) => `<button type="button" class="rd" style="--rd:${RDC[i % RDC.length]}"><span class="rd-e">${esc(r[3] || '')}</span><span class="rd-no">${esc(r[0])}</span><span class="rd-tr">${trx('[' + esc(r[1]) + ']')}</span><span class="rd-lv">${esc(r[2])}</span><span class="rd-hint">👆 pieskaries, lai pārbaudītu</span></button>`).join('')}</div>`;
+    if (L.read) h += `<h2 id="t-rd">👀 Izlasi pats</h2><p class="sub">Vispirms izlasi frāzi skaļi bez palīdzības. Tad pieskaries kartītei — parādīsies izruna un tulkojums.</p><div class="rd-g">${L.read.map((r, i) => `<button type="button" class="rd" style="--rd:${RDC[i % RDC.length]}"><span class="rd-e">${esc(r[3] || '')}</span><span class="rd-no">${esc(r[0])}</span><span class="rd-tr">${trx('[' + esc(r[1]) + ']')}</span><span class="rd-lv">${esc(r[2])}</span><span class="rd-hint">👆 pieskaries, lai pārbaudītu</span>${SAYB(r[0], 'rd-say')}</button>`).join('')}</div>`;
     h += `<h2 id="t-ex">✏️ Vingrinājumi</h2><p class="sub">Atbildes saglabājas šajā pārlūkā. Norvēģu burtus æ, ø, å vari ielikt ar pogām blakus laukam.</p>`;
     exs.forEach(([k, e], i) => { if (k === 's') return; h += exHTML(e, k, `${n}.${i + 1}. ${e.t}`); });
     if (L.story) {
       const st = L.story;
-      h += `<h2 id="t-st">📖 Pelles stāsts</h2><div class="story" data-story><h3>${esc(st.title)}</h3><div class="st-tg">${STTG}</div>${st.intro ? `<p class="sub">${fmt(st.intro)}</p>` : ''}${st.gl ? `<div class="gloss">${st.gl.map(g => `<span><b>${esc(g[0])}</b> — ${esc(g[1])}</span>`).join('')}</div>` : ''}${st.p.map(p => { const m = /^\[([^\]]*)\]\s*—\s*([\s\S]*)$/.exec(p[1]); return `<p class="s">${fmt(p[0])}${m ? `<span class="trt">${trx('[' + esc(m[1]) + ']')}</span><span class="lvt">${fmt(m[2])}</span>` : `<span class="lvt">${fmt(p[1])}</span>`}</p>`; }).join('')}${st.end ? `<p class="sub"><b>${fmt(st.end)}</b></p>` : ''}</div>`;
+      h += `<h2 id="t-st">📖 Pelles stāsts</h2><div class="story" data-story><h3>${esc(st.title)}</h3><div class="st-tg">${STTG}${st.p.some(p => hasAud(p[0])) ? `<button type="button" class="btn small pri" data-act="story-play">▶ Klausīties visu stāstu</button>${SLOWB()}` : ''}</div>${st.intro ? `<p class="sub">${fmt(st.intro)}</p>` : ''}${st.gl ? `<div class="gloss">${st.gl.map(g => `<span><b>${esc(g[0])}</b> — ${esc(g[1])}</span>`).join('')}</div>` : ''}${st.p.map(p => { const m = /^\[([^\]]*)\]\s*—\s*([\s\S]*)$/.exec(p[1]); return `<p class="s"${hasAud(p[0]) ? ` data-say="${esc(sayKey(p[0]))}"` : ''}>${SAYB(p[0])}${fmt(p[0])}${m ? `<span class="trt">${trx('[' + esc(m[1]) + ']')}</span><span class="lvt">${fmt(m[2])}</span>` : `<span class="lvt">${fmt(p[1])}</span>`}</p>`; }).join('')}${st.end ? `<p class="sub"><b>${fmt(st.end)}</b></p>` : ''}</div>`;
       if (st.q) h += exHTML(st.q, 's', `${n}.${exs.length}. ${st.q.t || 'Jautājumi par stāstu'}`);
     }
     const X = (window.EXTRA || {})[n] || {};
@@ -349,6 +398,7 @@
     h += `<div class="lnav">${prev ? `<a class="btn" href="#/l/${prev.n}">← ${prev.n}. ${esc(prev.t)}</a>` : '<a class="btn" href="#/">← Uz sākumu</a>'}${next ? `<a class="btn pri" href="#/l/${next.n}">${next.n}. ${esc(next.t)} →</a>` : '<a class="btn" href="#/">Uz sākumu</a>'}</div>`;
     view().innerHTML = h;
     if (window.VIZ) window.VIZ.mount(view());
+    voiceify($('#t-th'));
     if ($('[data-fc]')) { DECK.rev = false; deckStart((L.words || []).length ? 'w' : 'r', false); }
     // atjauno pārbaudītos blokus
     exs.forEach(([k, e]) => { const R = (S.r[n] || {})[k]; const sec = $(`section.ex[data-key="${k}"]`); if (R && R.done && sec && e.type !== 'free') showResult(sec, e, R.a); });
@@ -362,8 +412,10 @@
   function cheat() {
     cur = null;
     const C = window.CHEAT || [];
+    stopAll();
     view().innerHTML = `<div class="lv-tag">Uzziņas</div><h1>🗣 Izrunas špikeris</h1><p class="sub">Visi lasīšanas likumi vienuviet. Izruna kvadrātiekavās — latviešu burtiem; kā to lasīt — 6. sadaļā.</p>${C.map(s => `<h2>${fmt(s.h)}</h2>${trHTML(s.html)}`).join('')}`;
     if (window.VIZ) window.VIZ.mount(view());
+    voiceify(view());
   }
   // ---------- 🎓 noslēguma eksāmens: viss pārbaudās automātiski, vienā iesniegšanā ----------
   const EX = window.EXAM || null;
@@ -435,7 +487,7 @@
   }
 
   function route() {
-    const h = location.hash;
+    const h = location.hash; stopAll();
     let m;
     if ((m = /^#\/l\/(\d+)/.exec(h))) lesson(+m[1]);
     else if (h === '#/vardnica') dict();
@@ -450,7 +502,14 @@
 
   // ---------- notikumi ----------
   document.addEventListener('click', e => {
+    const sb = e.target.closest('.say-b, .sayable'); if (sb) { e.preventDefault(); e.stopPropagation(); play(sb.dataset.say, !!sb.dataset.slow1); return; }
+    const sc = e.target.closest('.sayable-c'); if (sc) play(sc.dataset.say);
+  }, true);
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.say-b, .sayable')) { e.preventDefault(); play(e.target.dataset.say, !!e.target.dataset.slow1); } });
+  document.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.act === 'story-play') return storyPlay(t);
+    if (t.dataset.act === 'slow') { S.slow = !S.slow; save(); $$('.slow-t').forEach(b => b.classList.toggle('on', !!S.slow)); return; }
     const sec = t.closest('section.ex');
     if (t.dataset.key) { const inp = $('input.gap, textarea, input.search', t.closest('li, .keyhost')); if (inp) { const s = inp.selectionStart ?? inp.value.length; inp.value = inp.value.slice(0, s) + t.dataset.key + inp.value.slice(inp.selectionEnd ?? s); inp.focus(); inp.setSelectionRange(s + 1, s + 1); } return; }
     if (sec && (t.classList.contains('cn-a') || t.classList.contains('cn-b'))) return cnClick(t, sec);

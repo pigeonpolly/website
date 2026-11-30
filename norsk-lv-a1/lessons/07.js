@@ -102,7 +102,7 @@ L({
   ],
   story: {
     title: '7. nodaļa. God morgen, Ola!',
-    intro: 'No šīs nodaļas izruna ir paslēpta — mēģini izlasīt pats. Tulkojums joprojām ir zem teikuma.',
+    intro: 'Mēģini vispirms izlasīt pats: spied «Paslēpt izrunu» vai «Paslēpt visu», bet pēc tam pārbaudi sevi.',
     p: [
       ['Det er morgen på Røst. Pelle flyr over øya.', '[de ær mōrn pō røst. pellə fly:r ōvər øya] — Røst salā ir rīts. Pelle lido pāri salai.'],
       ['På en stein sitter en gammel ærfugl.', '[pō ēn stæin sittər ēn gamməl ærfʉ:l] — Uz akmens sēž veca gāga.'],

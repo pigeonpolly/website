@@ -437,3 +437,18 @@ details.fold > summary .sub { font-weight: 400; font-size: 14px; }
 .fc-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 10px; }
 .fc-n { font: 600 14px var(--f-ui); color: var(--muted); min-width: 4.5em; text-align: center; }
 .fc-tabs .btn[data-fcact="rev"].on { background: var(--accent-soft); border-color: var(--accent); }
+/* 🔊 ieraksti */
+.sayable { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.sayable:hover { background: var(--accent-soft); border-radius: 4px; }
+.sayable-c { cursor: pointer; position: relative; } .sayable-c:hover { border-color: var(--accent); }
+.say-ic { position: absolute; top: 4px; right: 6px; font-size: 11px; opacity: .45; }
+.say-b { display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; font: 500 14px var(--f-ui); border: 1px solid var(--rule); background: var(--card); border-radius: 99px; min-width: 30px; height: 28px; padding: 0 8px; margin-right: 6px; vertical-align: 2px; user-select: none; }
+.say-b:hover { border-color: var(--accent); background: var(--accent-soft); }
+.say-b.big { height: 40px; font-size: 16px; padding: 0 16px; border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.say-b.big.slow1 { padding: 0 12px; }
+.au-row { display: flex; gap: 6px; margin: 2px 0 6px; }
+.rd-say { position: absolute; top: 8px; right: 8px; margin: 0; }
+.story p.s.playing { background: var(--mark); border-radius: 8px; box-shadow: 0 0 0 6px var(--mark); }
+.btn.slow-t.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.toc .btn.slow-t { margin-left: auto; }
+.au-tip { margin-top: 6px; }
