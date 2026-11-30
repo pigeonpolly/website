@@ -65,6 +65,7 @@ T = {
 'sketchbook-19': ('One paint tube', 'Один тюбик краски', 'Viena krāsas tūbiņa'),
 'sketchbook-20': ('Tram and lighthouse', 'Трамвай и маяк', 'Tramvajs un bāka'),
 'sketchbook-21': ('Brushes in a mug', 'Кисти в кружке', 'Otas krūzē'),
+'sketchbook-22': ('Rooster lollipop', 'Петушок на палочке', 'Gailītis uz kociņa'),
 'anxiety-1': ('Sprouts of anxiety', 'Ростки тревоги', 'Trauksmes asni'),
 'anxiety-2': ('It arrives', 'Она приходит', 'Tā atnāk'),
 'anxiety-3': ('Seethes', 'Кипит', 'Vārās'),
