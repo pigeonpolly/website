@@ -13,15 +13,15 @@
   // ---------- mute ----------
   // mēle: gals (tx, ty) un augstākais punkts (hx, hy). Visām formām viena komandu struktūra — tāpēc var morfēt.
   const T = { // vienkāršots attēls, ne anatomijas atlants
-    rest: [50, 86, 100, 70], i: [48, 84, 80, 52], e: [48, 85, 82, 61], ae: [50, 90, 90, 72], a: [51, 92, 118, 76],
-    u: [50, 88, 126, 55], uu: [48, 86, 100, 51], o: [50, 89, 124, 63], schwa: [50, 86, 102, 68],
+    rest: [50, 86, 100, 74], i: [48, 84, 80, 55], e: [48, 85, 82, 64], ae: [50, 90, 90, 77], a: [51, 92, 112, 82],
+    u: [50, 88, 120, 58], uu: [48, 86, 100, 55], o: [50, 89, 118, 67], schwa: [50, 86, 100, 72],
     c: [49, 84, 88, 49.5], j: [49, 84, 88, 52.5], sh: [57, 58, 92, 64], s: [50, 66, 86, 66], n: [50, 58, 90, 64],
     ng: [50, 88, 134, 58], k: [50, 88, 132, 54], r: [56, 56, 92, 66], rt: [63, 52, 96, 66]
   };
   // mēle sānskatā: noapaļots gals, izliekta mugura, sakne aiziet rīklē; apakšā — mēles saitīte un mutes grīda
-  const tongue = k => { const [tx, ty, hx, hy] = T[k]; return `M${tx} ${ty}C${tx + 2} ${ty - 7} ${hx - 30} ${hy} ${hx} ${hy}C${hx + 24} ${hy} 147 ${hy + 10} 149 ${hy + 32}C151 116 150 128 144 138C134 147 114 141 100 131C88 122 76 112 70 104C64 98 ${tx - 2} ${ty + 7} ${tx} ${ty}Z`; };
-  const tongueHi = k => { const [tx, ty, hx, hy] = T[k]; return `M${tx + 5} ${ty + 1}C${tx + 9} ${ty - 3} ${hx - 28} ${hy + 5} ${hx} ${hy + 5}C${hx + 18} ${hy + 5} 136 ${hy + 11} 140 ${hy + 24}`; };
-  const tongueMid = k => { const [tx, ty, hx, hy] = T[k]; return `M${tx + 10} ${ty + 9}C${hx - 30} ${hy + 22} ${hx + 10} ${hy + 20} 140 ${hy + 46}`; };
+  const tongue = k => { const [tx, ty, hx, hy] = T[k], bx = Math.max(130, hx + 6); return `M${tx} ${ty}C${tx + 2} ${ty - 7} ${hx - 28} ${hy} ${hx} ${hy}C${hx + 16} ${hy} ${bx - 2} ${hy + 8} ${bx} ${hy + 24}C${bx + 3} 102 ${bx + 2} 113 126 121C116 127 98 122 82 116C74 112 ${tx - 2} ${ty + 7} ${tx} ${ty}Z`; };
+  const tongueHi = k => { const [tx, ty, hx, hy] = T[k], bx = Math.max(130, hx + 6); return `M${tx + 5} ${ty + 1}C${tx + 9} ${ty - 3} ${hx - 26} ${hy + 5} ${hx} ${hy + 5}C${hx + 12} ${hy + 5} ${bx - 8} ${hy + 10} ${bx - 6} ${hy + 20}`; };
+  const tongueMid = k => { const [tx, ty, hx, hy] = T[k]; return `M${tx + 10} ${ty + 8}C${hx - 30} ${hy + 18} ${hx} ${hy + 16} 122 ${hy + 34}`; };
   const LIPS = { // [augšlūpa, apakšlūpa] sānskatā; priekšskats: [ārējais rx, ry, iekšējais rx, ry]
     spread: ['M44 57C38 57 31 59 30 63C31 66 38 67 44 66Z', 'M44 80C38 79 31 80 30 84C32 89 39 90 45 89Z', [30, 15, 26, 3.5]],
     round: ['M44 57C35 57 25 60 23 66C26 69 35 70 44 69Z', 'M44 79C35 78 25 76 23 73C26 81 37 88 45 89Z', [17, 17, 7, 7]],
@@ -54,7 +54,7 @@
     const air = k => `<path d="${AIR[k]}" class="vz-air" opacity="0">${show(aa === k, ab === k, d)}</path>`;
     const side = `<svg class="vz-side" viewBox="0 0 175 150" role="img" aria-label="Mutes griezums: ${esc(la)} → ${esc(lb)}">
       <path class="vz-skin" d="M74 0C66 10 60 18 56 24L34 40C29 44 31 49 37 50L44 52L44 57L44 89C42 100 40 110 48 120C60 132 70 140 74 150L175 150L175 0Z"/>
-      <path class="vz-oral" d="M44 60C50 50 58 47 70 46C90 42 110 42 128 47C142 47 152 50 159 56C163 62 164 70 164 80L165 150L140 150C120 140 90 126 62 112C52 106 47 98 45 89Z"/>
+      <path class="vz-oral" d="M44 60C50 50 58 47 70 46C90 42 110 42 128 47C142 47 152 50 159 56C163 62 164 70 164 80L165 150L140 150C138 140 134 130 128 122C112 128 92 122 72 114C58 108 49 100 45 89Z"/>
       <path class="vz-nas" d="M54 27C90 24 128 26 150 36C158 42 160 48 159 56C150 50 140 47 128 47C110 42 90 42 70 46C62 47 57 44 54 38Z"/>
       <path class="vz-face" d="M74 0C66 10 60 18 56 24L34 40C29 44 31 49 37 50L44 52L44 57M45 89C42 100 40 110 48 120C60 132 70 140 74 150"/>
       <path class="vz-cav" d="M54 27C90 24 128 26 150 36C160 44 163 54 162 64L164 150"/>
@@ -67,7 +67,7 @@
       <path class="vz-lip" d="${LA[0]}">${anim('d', LA[0], LB[0], d)}</path>
       <path class="vz-lip" d="${LA[1]}">${anim('d', LA[1], LB[1], d)}</path>
       ${air('mouth')}${air('nose')}
-      <text x="86" y="38" class="vz-tag">aukslējas</text><text x="104" y="104" class="vz-tag">mēle</text><text x="104" y="20" class="vz-tag" text-anchor="middle">deguna dobums</text>
+      <text x="86" y="38" class="vz-tag">aukslējas</text><text x="92" y="100" class="vz-tag">mēle</text><text x="150" y="140" class="vz-tag" text-anchor="middle">rīkle</text><text x="104" y="20" class="vz-tag" text-anchor="middle">deguna dobums</text>
     </svg>`;
     const fr = (k, n) => LIPS[k][2][n];
     const front = `<svg class="vz-front" viewBox="0 0 80 60" role="img" aria-label="Lūpas no priekšas">
