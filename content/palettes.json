@@ -1989,6 +1989,57 @@
 ]
 },
 {
+"key": "sketchbook-22",
+"gallery": "sketchbook",
+"img": "images/sketchbook/sketchbook-22.jpg",
+"thumb": "images/sketchbook/sketchbook-22-800.jpg",
+"w": 600,
+"h": 800,
+"title": {
+"en": "Rooster lollipop",
+"ru": "Петушок на палочке",
+"lv": "Gailītis uz kociņa"
+},
+"colors": [
+{
+"hex": "#A0463F",
+"en": "Lollipop Red",
+"ru": "Леденцовый красный",
+"lv": "Konfekšu sarkanais"
+},
+{
+"hex": "#6E2E2E",
+"en": "Burnt Sugar",
+"ru": "Жжёный сахар",
+"lv": "Dedzināts cukurs"
+},
+{
+"hex": "#548B8C",
+"en": "Starry Teal",
+"ru": "Звёздная бирюза",
+"lv": "Zvaigžņu tirkīzs"
+},
+{
+"hex": "#3D626C",
+"en": "Night Sky",
+"ru": "Ночное небо",
+"lv": "Nakts debesis"
+},
+{
+"hex": "#81B3B0",
+"en": "Mint Mist",
+"ru": "Мятный туман",
+"lv": "Piparmētru migla"
+},
+{
+"hex": "#7B84A3",
+"en": "Violet Dusk",
+"ru": "Фиолетовые сумерки",
+"lv": "Violetā krēsla"
+}
+]
+},
+{
 "key": "sketchbook-1",
 "gallery": "sketchbook",
 "img": "images/sketchbook/sketchbook-1.jpg",
