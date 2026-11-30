@@ -9,7 +9,7 @@ let fails = 0; const fail = m => { fails++; console.log('✗ ' + m); };
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED/.test(m.text())) errs.push(m.text()); });
-  await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  await p.route(/fonts\.(googleapis|gstatic)|ytimg|youtube/, r => r.abort());
   await p.goto('file://' + file);
   const info = await p.evaluate(() => {
     const N = window.__NOLV, bad = [];
@@ -92,7 +92,7 @@ let fails = 0; const fail = m => { fails++; console.log('✗ ' + m); };
   if (!/100 %/.test(await p.textContent('#exam-res'))) fail('eksāmens: rezultāts nesaglabājas');
   // telefons
   const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-  await m.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  await m.route(/fonts\.(googleapis|gstatic)|ytimg|youtube/, r => r.abort());
   for (const h of ['#/', '#/izruna', '#/vardnica', '#/eksamens'].concat(info.n.map(n => '#/l/' + n))) {
     await m.goto('file://' + file + h); await m.waitForTimeout(150);
     const w = await m.evaluate(() => document.documentElement.scrollWidth);

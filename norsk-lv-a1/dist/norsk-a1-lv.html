@@ -413,6 +413,41 @@ details.fold > summary .sub { font-weight: 400; font-size: 14px; }
 .wg-i { flex: 0 1 auto; max-width: 100%; } .wg-i.big { flex-basis: 100%; }
 .wg .ob-g { display: flex; flex-wrap: wrap; } .wg .ob-c { width: 112px; }
 @media (max-width: 420px) { .wg .ob-c { width: calc(33.3% - 6px); } .wg-i { flex-basis: 100%; } }
+/* 💡 fakti */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0 18px; }
+.fact { position: relative; border-radius: 16px 12px 18px 12px; padding: 14px 14px 10px 46px; background: linear-gradient(160deg, var(--rd), var(--card) 85%); border: 1px solid var(--rule); font: 15px/1.5 var(--f-ui); }
+.fact p { margin: 0; }
+.fact-n { position: absolute; left: 12px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 14px/26px var(--f-ui); text-align: center; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fact { background: var(--card); } }
+:root[data-theme="dark"] .fact { background: var(--card); }
+/* 📺 video */
+.yt-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin: 10px 0 18px; }
+.yt-c { font-family: var(--f-ui); }
+.yt, .yt-f { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; overflow: hidden; background: #1d1a26; padding: 0; cursor: pointer; }
+.yt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt-p { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 58px; height: 40px; border-radius: 12px; background: rgba(220, 30, 40, .92); color: #fff; font-size: 20px; line-height: 40px; }
+.yt:hover .yt-p { background: #e01e28; }
+.yt-t { font-size: 14px; margin: 6px 0 2px; line-height: 1.35; }
+.yt-k { font-size: 12px; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 1px 8px; white-space: nowrap; } .yt-k.kid { color: var(--warm); background: var(--warm-soft); }
+.yt-l { font-size: 13px; }
+/* 🃏 kartītes */
+.fc { border: 1px solid var(--rule); border-radius: 16px; background: var(--paper-2); padding: 12px; margin: 10px 0 20px; }
+.fc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.fc-tabs .btn.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.fc-card { display: grid; place-items: center; width: 100%; min-height: 210px; border: 1.5px solid var(--rule); border-radius: 18px 14px 20px 14px; background: var(--card); color: var(--ink); cursor: pointer; padding: 18px; text-align: center; font-family: var(--f-ui); box-shadow: 0 6px 18px rgba(40, 30, 80, .08); transition: transform .25s; }
+.fc-card.back { background: var(--accent-soft); border-color: var(--accent); }
+.fc-card:active { transform: scale(.98); }
+.fc-in { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.fc-p { margin-bottom: 4px; } .fc-p .ob-e { font-size: 64px; }
+.fc-w { font: 700 26px var(--f-body); color: var(--warm); } .fc-w i { font-style: normal; }
+.fc-w.g-en i { color: var(--g-en); } .fc-w.g-ei i { color: var(--g-ei); } .fc-w.g-et i { color: var(--g-et); }
+.fc-tr { font-size: 16px; color: var(--muted); }
+.fc-a { font-size: 20px; font-weight: 600; } .fc-q { font-size: 19px; font-weight: 600; max-width: 30em; }
+.fc-a i.no { font-size: 20px; }
+.fc-done { font-size: 20px; font-weight: 600; } .fc-done span { font-size: 14px; font-weight: 400; color: var(--muted); }
+.fc-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 10px; }
+.fc-n { font: 600 14px var(--f-ui); color: var(--muted); min-width: 4.5em; text-align: center; }
+.fc-tabs .btn[data-fcact="rev"].on { background: var(--accent-soft); border-color: var(--accent); }
 
 </style>
 </head>
@@ -576,6 +611,131 @@ window.EXAM = {
     { n: 24, type: 'tf', read: true, q: '*Nils er sytti år.*', a: true },
     { n: 24, type: 'tf', read: true, q: '*Om kvelden fisker Nils.*', a: false }
   ]
+};
+
+// Katrai nodarbībai: 💡 fakti, 📺 video (YouTube, publiski; atrasti 30.11.2026), 🃏 likumu kartītes (vārdu kartītes ņem no words).
+// video: [YouTube ID, nosaukums, 'b' — bērniem (dziesma, multfilma) | 'm' — mācību video]
+window.EXTRA = {
+  1: {
+    facts: ['Burts *å* norvēģu rakstībā oficiāli ieviests tikai **1917. gadā** — pirms tam rakstīja *aa*. Tāpēc vecos vārdos un uzvārdos vēl redzams *aa*.', 'Lofotos ir ciems ar vienu burtu nosaukumā: **Å**. Un *å* ir arī vārds — maza upe.', 'No 29 burtiem **c, q, w, x, z** sastopami gandrīz tikai svešvārdos un vārdos: *pizza*, *taxi*, *zoo*.'],
+    video: [['XzmX2klN3Ec', 'ABC-sangen — Lær det norske alfabetet', 'b'], ['J89dBXhrFpc', 'How to Pronounce Æ, Ø, and Å (Norwegian Vowels Song)', 'm']],
+    rules: [['Cik burtu ir norvēģu alfabētā?', '29: latīņu 26 + *æ, ø, å*'], ['Kā parasti skan *o*?', 'Bieži kā [ū]: *bok* [būk]'], ['Kā skan *u*?', '[ʉ] — starp ū un ī: *hus* [hʉ:s]'], ['Kā izrunāt *y*?', 'Saki «ī» un savelc lūpas apaļas: *by* [by:]']]
+  },
+  2: {
+    facts: ['Norvēģu *takk* un angļu *thank* cēlušies no viena un tā paša sena vārda.', 'Pēc ēšanas norvēģi saka *Takk for maten!* — «paldies par ēdienu», bet, kad atkal satiekas, — *Takk for sist!*, «paldies par pēdējo reizi».', 'Garums maina nozīmi tāpat kā latviski *kaza — kāza*: *tak* — jumts, *takk* — paldies.'],
+    video: [['wPm3nkbEXz8', 'Norwegian Pronunciation: long and short vowels', 'm'], ['ie-ZDBi0rFA', 'Norwegian vowels — long and short', 'm']],
+    rules: [['Viens līdzskanis aiz patskaņa — patskanis…', 'garš: *tak* [tāk]'], ['Dubults līdzskanis — patskanis…', 'īss: *takk* [tak]'], ['Divi dažādi līdzskaņi — patskanis…', 'parasti īss: *fisk*'], ['Patskanis vārda beigās — …', 'garš: *by, sko*']]
+  },
+  3: {
+    facts: ['Norvēģijai ir ap **240 000** salu un saliņu — *øy* ir viens no svarīgākajiem vārdiem!', 'Biežākais sveiciens *hei* sākas ar divskani [æi].', 'Rakstībā norvēģu valoda ir ļoti līdzīga dāņu, bet izrunā — zviedru valodai.'],
+    video: [['MFc1hL3FwKI', 'Norwegian Diphthongs — Listen and Repeat', 'm'], ['OhCqtW4YxdI', 'Norwegian vowels — norske vokaler', 'm']],
+    rules: [['*ei* skan kā…', '[æi]: *nei, stein*'], ['*øy* skan kā…', '[øy]: *høy, øy*'], ['*au* skan kā…', '[æʉ]: *sau*'], ['Neuzsvērts *e* vārda beigās', 'vājš [ə]: *jente* [jentə]']]
+  },
+  4: {
+    facts: ['*Kino* un *kjøtt* (gaļa) sākas ar to pašu skaņu [ç], lai gan raksta dažādi.', 'Daudzi jaunieši Oslo vairs nešķir *kj* un *skj* skaņas — valodnieki to novēro jau vairākus gadu desmitus.', 'Burtu savienojumā *hv* burts h nav dzirdams: *hva, hvor, hvem* — tāpat kā angļu *what, where, who*.'],
+    video: [['dlf15IzNG7g', 'Norwegian pronunciation: kj-, sj- and ng- sounds', 'm'], ['RllXf0mPM_A', 'The KJ sound: it\'s time to nail it!', 'm']],
+    rules: [['*kj, tj*, k pirms i/y', '[ç] — kā vācu «ich»: *kino*'], ['*sj, skj*, sk pirms i/y', '[š]: *ski, sjø*'], ['*gj, hj*, g pirms i/y', '[j]: *gi, hjem*'], ['*ng*', 'viena skaņa [ŋ]: *seng*']]
+  },
+  5: {
+    facts: ['*Det* izrunā [de], *godt* — [got]: beigu burti klusē, bet rakstā paliek kā senās izrunas pēdas.', 'Austrumos *rt, rs, rn, rd, rl* saplūst vienā skaņā, bet Bergenā un Stavangerā **r** izrunā rīklē — gandrīz kā franču valodā.', 'Bokmål rakstība cēlusies no dāņu rakstu valodas, tāpēc burti un izruna ne vienmēr sakrīt.'],
+    video: [['-bRE0Z7DG_8', 'Norwegian A1 Pronunciation', 'm']],
+    rules: [['*-d* pēc patskaņa vārda beigās', 'bieži klusē: *god* [gū]'], ['*-t* vārdā *det*', 'klusē: [de]'], ['*hv-*, *hj-*', 'h klusē: *hva* [vā]'], ['*r + t*', 'saplūst vienā skaņā: *kart* [ka(r)t]']]
+  },
+  6: {
+    facts: ['Norvēģu valoda «dzied»: divi toņi šķir vārdu pārus, piemēram, *bønder* (zemnieki) un *bønner* (pupas).', 'Toņi ir arī zviedru valodā, bet dāņu valodā to nav.', 'Dažādos dialektos melodija ir ļoti atšķirīga — Oslo un Bergenas norvēģi tos pašus vārdus «nodzied» citādi.'],
+    video: [['VMDaVzNZXyY', 'Norwegian pitch accents in 3 minutes', 'm'], ['MA6zdnfaYbU', '10 tone pairs Norwegian', 'm']],
+    rules: [['Uzsvars parasti ir…', 'pirmajā zilbē: *ˈjente*'], ['Svešvārdos uzsvars…', 'bieži beigās: *kaˈfé*'], ['Cik toņu ir norvēģu valodā?', 'Divi: 1. tonis un 2. tonis'], ['Ja sajauksi toni…', 'tevi sapratīs pēc konteksta']]
+  },
+  7: {
+    facts: ['Norvēģi gandrīz visiem saka *du* — arī skolotājam, ārstam un priekšniekam. Uzruna «Jūs» (*De*) mūsdienās skan vecmodīgi.', '*Ha det!* ir saīsinājums no *Ha det bra!* — «lai tev labi klājas».', 'Iepazīstoties norvēģi spiež roku un pasaka savu vārdu; apskāvieni — draugiem.'],
+    video: [['AV_g0zKICoA', 'Hei på deg (med sang)', 'b'], ['atHH0AEd4v8', 'Hei og velkommen (med sang)', 'b']],
+    rules: [['Labrīt!', '*God morgen!*'], ['Kā tevi sauc?', '*Hva heter du?*'], ['Prieks iepazīties!', '*Hyggelig å hilse på deg!*'], ['Atā! / Tiekamies!', '*Ha det! / Vi ses!*']]
+  },
+  8: {
+    facts: ['Bokmålā «es» ir *jeg*, nynorskā — *eg*, bet dialektos skan arī *æ*, *e* un *i*.', '*Være* (būt) tagadnē ir viena forma visiem: *jeg er, du er, vi er* — vēl vienkāršāk nekā angļu *am, is, are*.', 'Vārds *norsk* nozīmē gan «norvēģu», gan «norvēģiski»: *Jeg snakker norsk*.'],
+    video: [['KO0TSn-PRNU', 'God morgen alle sammen — barnesang med tekst', 'b'], ['1Tdcp7LZiek', 'Norwegian A1 Grammar', 'm']],
+    rules: [['es, tu, viņš, viņa', '*jeg, du, han, hun*'], ['mēs, jūs, viņi', '*vi, dere, de*'], ['būt — visām personām', '*er*: *jeg er, de er*'], ['Valodu nosaukumi raksta…', 'ar mazo burtu: *norsk, latvisk*']]
+  },
+  9: {
+    facts: ['Tagadnē darbības vārdam ir viena forma visām personām: *jeg spiser, hun spiser, de spiser*.', 'Senskandināvu valodā pirms ~800 gadiem darbības vārdi mainījās pēc personām — gluži kā latviski. Mūsdienu norvēģu valoda tās galotnes zaudēja.', 'Infinitīvu ievada *å*: *å spise* — tāpat kā angļu *to eat*.'],
+    video: [['1Tdcp7LZiek', 'Norwegian A1 Grammar', 'm']],
+    rules: [['Tagadnes forma', 'infinitīvs + *r*: *spise → spiser*'], ['Arī vienzilbes vārdiem', '*å gå → går*, *å se → ser*'], ['Izņēmumi', '*er, gjør, sier, vet, spør*'], ['Infinitīva zīme', '*å*: *å lese*']]
+  },
+  10: {
+    facts: ['Bokmålā sieviešu dzimtes vārdus drīkst lietot arī ar *en*: *ei bok* un *en bok* — abi pareizi.', 'Visvairāk ir *en* vārdu — ja nezini dzimti, *en* ir drošākais minējums.', 'Vārdnīcās dzimti raksta ar burtu: *m* (*hankjønn*), *f* (*hunkjønn*), *n* (*intetkjønn*).'],
+    video: [['vjzn0a3BmQU', 'EN, EI and ET — your guide to Norwegian nouns', 'm'], ['HwRuWWqIYgo', 'Learn Norwegian Articles: en, ei, et', 'm']],
+    rules: [['vīriešu dzimte', '*en*: *en bil* (ūsas)'], ['sieviešu dzimte', '*ei*: *ei bok* (bantīte)'], ['nekatrā dzimte', '*et*: *et hus* (pārgriezts)'], ['tas, tā (en/ei) · tas (et)', '*den* · *det*']]
+  },
+  11: {
+    facts: ['Norvēģu noteiktais artikuls pielīp vārda beigās: *huset* — «tā māja». Tāpat ir zviedru, dāņu, islandiešu un rumāņu valodā.', 'Saule ir *ei sol* — sieviešu dzimtē, mēness *en måne* — vīriešu, gluži kā latviski!', 'Ja priekšā ir īpašības vārds, artikuls ir divreiz: *det store huset* — «tā lielā māja».'],
+    video: [['Tw4SJl20A_4', 'Lesson #8 — definite and indefinite nouns', 'm']],
+    rules: [['en bil → …', '*bilen*'], ['ei bok → …', '*boka*'], ['et hus → …', '*huset* (t klusē: [hʉ:sə])'], ['en jente vai ei jente → …', '*jenta*']]
+  },
+  12: {
+    facts: ['Neregulārie daudzskaitļi atgādina angļu valodu: *mann — menn* (man — men), *fot — føtter* (foot — feet).', 'Vienzilbes *et* vārdiem daudzskaitlī galotnes nav: *et hus — to hus*.', '*Barn* ir gan «bērns», gan «bērni»: *et barn — tre barn*.'],
+    video: [['tAngjeoGogo', 'Norwegian Grammar: Nouns and Articles — Singular and Plural', 'm']],
+    rules: [['Parastā daudzskaitļa galotne', '*-er*: *bil → biler*'], ['Vienzilbes et vārdi', 'bez galotnes: *hus → hus*'], ['bok, mann, fot', '*bøker, menn, føtter*'], ['Noteiktais daudzskaitlis', '*-ene*: *bilene*']]
+  },
+  13: {
+    facts: ['1951. gadā Norvēģijā ieviesa «jauno» skaitīšanu: *tjueen* (21). Daudzi vecāki cilvēki joprojām saka pa vecam — *enogtjue*, «viens un divdesmit».', '7 var teikt divējādi: *sju* un *syv*; 20 — *tjue* un vecmodīgi *tyve*.', 'Vecumu saka ar *år*: *Jeg er tjue år (gammel).*'],
+    video: [['mtd1O7qdZtQ', 'Tellesangen — Norske barnesanger', 'b'], ['eKMVH_VbBRw', '1, 2, 3! Sanger med tall — LooLoo Barnesanger', 'b']],
+    rules: [['21, 35, 99', '*tjueen, trettifem, nittini* — kopā'], ['7 un 20', '*sju (syv)*, *tjue*'], ['Cik tev gadu?', '*Hvor gammel er du?*'], ['Man ir 30 gadu.', '*Jeg er tretti år.*']]
+  },
+  14: {
+    facts: ['Likums «darbības vārds otrajā vietā» ir arī vācu, holandiešu, zviedru, dāņu un islandiešu valodā; angļu valodā tas gandrīz pazudis.', 'Latviešu vārdu kārtība ir brīva, norvēģu — stingra.', 'Norvēģi bieži sāk teikumu ar laiku vai vietu: *I dag regner det.* — un darbības vārds tik un tā otrajā vietā.'],
+    video: [['KKrNJCGNcJg', 'Learn Norwegian Grammar: V2 Rule & Word Order', 'm'], ['YYSRAf-fmpY', 'Learning Norwegian — The V2 Rule', 'm']],
+    rules: [['Galvenais likums', 'darbības vārds — 2. vietā'], ['Ja teikums sākas ar *i dag*…', 'tad darbības vārds, tad teicējs: *I dag spiser jeg fisk.*'], ['ikke nostājas…', 'uzreiz aiz darbības vārda'], ['Jautājumā bez jautājuma vārda', 'darbības vārds — 1. vietā']]
+  },
+  15: {
+    facts: ['Jautājuma vārdi sākas ar *hv-*: *hva, hvem, hvor, hvorfor, hvordan* — kā angļu *wh-*.', '*Jo* ir īpašs «jā» atbildei uz noliegtu jautājumu: *Er du ikke sulten? — Jo!* Angļu un latviešu valodā tāda vārda nav.', 'Jautājumā bez jautājuma vārda darbības vārds nāk pirmais: *Snakker du norsk?*'],
+    video: [['kKkUWqUC5KI', 'Normal and Inverted Norwegian Word Order', 'm']],
+    rules: [['kas? ko?', '*hva*'], ['kas? (cilvēks)', '*hvem*'], ['kur? kad? kāpēc? kā?', '*hvor, når, hvorfor, hvordan*'], ['Vai tu neesi…? — Esmu gan!', '*Jo!*']]
+  },
+  16: {
+    facts: ['*Ikke* ir viens no biežākajiem vārdiem norvēģu valodā.', 'Norvēģi runā pieticīgi: *ikke så verst* («ne tik slikti») nozīmē «diezgan labi».', 'Rakstnieks Aksels Sandemūse 1933. gadā aprakstīja *Janteloven* — nerakstītu likumu «nedomā, ka esi kaut kas īpašs».'],
+    video: [['jslS8vCuPUw', 'Lingu forklarer: V2 (verb på plass 2)', 'm']],
+    rules: [['ne', '*ikke* — aiz darbības vārda'], ['nekad · vienmēr · bieži', '*aldri · alltid · ofte*'], ['neviens · nekas', '*ingen · ingenting*'], ['vai ne?', '*ikke sant?*']]
+  },
+  17: {
+    facts: ['Vārds pats pasaka, no kuras puses ir vecvecāki: *morfar* — mātes tēvs, *farfar* — tēva tēvs, *mormor*, *farmor*.', 'Piederības vārds parasti nāk aiz lietvārda: *boka mi* — burtiski «grāmata mana».', '*Søsken* — viens vārds brāļiem un māsām kopā.'],
+    video: [['9fHEF8WX5dY', 'Form familien — Tinyschool Norsk', 'b'], ['zoY_JpmCES4', 'Norwegian Language: Family-words', 'm']],
+    rules: [['mans/mana (en · ei · et · dsk.)', '*min · mi · mitt · mine*'], ['Kur nostājas «mans»?', 'aiz vārda: *bilen min*'], ['viņa · viņas', '*hans · hennes* (nemainās)'], ['mātes māte · tēva tēvs', '*mormor · farfar*']]
+  },
+  18: {
+    facts: ['Īpašības vārds mainās pēc dzimtes un skaita: *en stor bil, et stort hus, store hus*.', 'Daži krāsu vārdi nemainās nekad: *rosa* un *lilla* — *et rosa hus*.', 'Norvēģijas karogā ir trīs krāsas: *rød, hvit og blå*.'],
+    video: [['bsWM4uw3v8s', 'Fargesangen — Lær farger', 'b'], ['UJC8g25WvnU', 'Molly og Mi — Fargene i regnbuen', 'b']],
+    rules: [['en un ei vārdi', 'bez galotnes: *en stor bil*'], ['et vārdi', '+ *t*: *et stort hus*'], ['daudzskaitlis', '+ *e*: *store hus*'], ['liten (mazs) — izņēmums', '*liten, lita, lite, små*']]
+  },
+  19: {
+    facts: ['*Halv fire* nozīmē 3:30 — «puse uz četriem», tieši kā latviski «pus četri».', 'Rakstos norvēģi lieto 24 stundu laiku: *kl. 15.30*.', 'Lofotos un Røst salā vasarā saule nenoriet apmēram no maija beigām līdz jūlija vidum — tā ir pusnakts saule.'],
+    video: [['-rzQGreyW1c', 'Lær klokka på norsk — Liam Barne TV', 'b'], ['C0DVSmNizHM', 'Klokka på norsk', 'm']],
+    rules: [['Cik pulkstenis?', '*Hva er klokka?*'], ['3:30', '*halv fire*'], ['3:15 · 3:45', '*kvart over tre · kvart på fire*'], ['3:25', '*fem på halv fire*']]
+  },
+  20: {
+    facts: ['Nedēļas dienas nosauktas pēc ziemeļu dieviem: *onsdag* — Odina diena, *torsdag* — Tora diena, *fredag* — Frigas diena.', '*Lørdag* senāk nozīmēja «mazgāšanās diena».', 'Dienas un mēnešus raksta ar mazo burtu: *mandag, januar*.'],
+    video: [['wp15SA3L_tw', 'Ukedagene sang — mandag, tirsdag…', 'b'], ['nKkrAhOEzO0', 'Årstider sang — lær om de fire årstider', 'b']],
+    rules: [['pirmdiena… svētdiena', '*mandag, tirsdag, onsdag, torsdag, fredag, lørdag, søndag*'], ['pirmdien', '*på mandag*'], ['ziema, pavasaris, vasara, rudens', '*vinter, vår, sommer, høst*'], ['janvārī', '*i januar*']]
+  },
+  21: {
+    facts: ['Neapjauc *skal* (taisos, būs) un *skål!* — «priekā!» (un arī bļoda).', 'Pēc modālā darbības vārda nāk infinitīvs bez *å*: *Jeg kan svømme.*', 'Norvēģijā darbojas *allemannsretten*: katrs drīkst staigāt pa dabu, arī privātā zemē, un uzcelt telti — ievērojot noteikumus.'],
+    video: [['4pP8n-g6yXQ', 'Lær norske modalverb raskt', 'm'], ['y_fqeqVi9V4', 'Norwegian Language: Modal Help Verbs', 'm']],
+    rules: [['varu, protu', '*kan*'], ['gribu', '*vil*'], ['taisos, būs', '*skal*'], ['vajag, jā-', '*må*']]
+  },
+  22: {
+    facts: ['Norvēģi ir vieni no lielākajiem kafijas dzērājiem pasaulē.', 'Tradicionāli vafeles ēd ar ievārījumu vai brūno sieru *brunost*.', 'Kafejnīcā norvēģi gandrīz vienmēr maksā ar karti vai lietotni *Vipps* — skaidra nauda ir retums.'],
+    video: [['g1Ijy0RUMBU', 'På kafé — dialog', 'm'], ['hYGuYPvC-PE', 'Norwegian Lesson: How to Order at a Café', 'm']],
+    rules: [['Es gribētu kafiju.', '*Jeg vil gjerne ha en kaffe.*'], ['Cik tas maksā?', '*Hva koster det?*'], ['Rēķinu, lūdzu.', '*Kan jeg få regningen?*'], ['Lūdzu (pasniedzot)', '*Vær så god.*']]
+  },
+  23: {
+    facts: ['Salām lieto *på*: *på Røst, på Lofoten*, bet pilsētām un valstīm — *i*: *i Oslo, i Norge*.', 'Norvēģu sakāmvārds: *Det finnes ikke dårlig vær, bare dårlige klær* — «nav slikta laika, ir tikai slikts apģērbs».', 'Bergena ir viena no lietainākajām pilsētām Eiropā.'],
+    video: [['Xl6Pn172cmA', 'Regn, regn — LooLoo Barnesanger på norsk', 'b'], ['KQtsHzjCG7U', 'Se, nå snør det! — og andre vintersanger', 'b']],
+    rules: [['pilsētā, valstī', '*i Oslo, i Norge*'], ['salā, uz', '*på Røst, på bordet*'], ['uz (kurieni) · no', '*til · fra*'], ['Līst. · Snieg.', '*Det regner. · Det snør.*']]
+  },
+  24: {
+    facts: ['*Hurtigruten* kuģi kursē gar Norvēģijas krastu kopš **1893.** gada — no Bergenas līdz Kirkenesai.', 'Røst ilgu laiku bija lielākā tuklīšu kolonija Norvēģijā.', 'Tuklīši ziemu pavada atklātā jūrā un krastā nāk tikai ligzdot.'],
+    video: [['gMF_gRlP6JI', 'Norway — Røst in Lofoten', 'm'], ['lMFaxJA301A', 'Home of the Puffins', 'm']],
+    rules: [['Mīļā vecmāmiņ!', '*Kjære bestemor!*'], ['Sveiciens no…', '*Hilsen fra …*'], ['Es pēc tevis skumstu.', '*Jeg savner deg.*'], ['Apskāviens no Pelles', '*Klem fra Pelle*']]
+  }
 };
 
 L({
@@ -4023,9 +4183,57 @@ window.PIX={"👋":"<g fill=\"none\"><path fill=\"#ffc83d\" d=\"M20.593 7.252c1.
     $$('[data-tg]', st).forEach(b => { const k2 = b.dataset.tg, hidden = k2 === 'all' ? has('hide-lv') && has('hide-tr') : has('hide-' + k2); b.textContent = (hidden ? 'Rādīt ' : 'Paslēpt ') + b.dataset.t; b.classList.toggle('on', hidden); });
   }
 
+  // 🃏 kartītes atkārtošanai: vārdi (no words) un īsi likumi (EXTRA.rules)
+  const DECK = { cards: [], all: [], i: 0, back: false, set: 'w', n: 0 };
+  function deckCards(L, set) {
+    if (set === 'r') return (((window.EXTRA || {})[L.n] || {}).rules || []).map(r => ({ f: `<div class="fc-q">${fmt(r[0])}</div>`, b: `<div class="fc-a">${fmt(r[1])}</div>` }));
+    return (L.words || []).map(w => { const art = artOf(w[0]); return { f: `${w[3] ? `<div class="ob-p fc-p">${pic(w[3], art, w[4])}</div>` : ''}<div class="fc-w${art ? ' g-' + art : ''}">${art ? `<i>${art}</i> ` + esc(w[0].slice(art.length + 1)) : esc(w[0])}</div>`, b: `<div class="fc-w">${esc(w[0])}</div>${w[2] ? `<div class="fc-tr">${trx('[' + esc(w[2]) + ']')}</div>` : ''}<div class="fc-a">${esc(w[1])}</div>` }; });
+  }
+  function deckHTML(L) {
+    const nw = (L.words || []).length, nr = ((((window.EXTRA || {})[L.n]) || {}).rules || []).length;
+    if (!nw && !nr) return '';
+    return `<h2 id="t-fc">🃏 Kartītes atkārtošanai</h2><p class="sub">Paskaties uz kartīti, atceries atbildi un pieskaries, lai apgrieztu. «Zinu» — kartīte aiziet, «Vēl» — tā atgriezīsies kaudzes beigās.</p>
+      <section class="fc" data-fc><div class="fc-tabs">${nw ? `<button type="button" class="btn small on" data-fcset="w">🖍 Vārdi · ${nw}</button>` : ''}${nr ? `<button type="button" class="btn small${nw ? '' : ' on'}" data-fcset="r">📘 Likumi · ${nr}</button>` : ''}<button type="button" class="btn small" data-fcact="mix">🔀 Sajaukt</button><button type="button" class="btn small" data-fcact="rev">⇄ Otrādi</button></div>
+      <button type="button" class="fc-card" data-fcact="flip"><span class="fc-in"></span></button>
+      <div class="fc-nav"><button type="button" class="btn" data-fcact="prev" aria-label="Iepriekšējā">←</button><button type="button" class="btn fc-no" data-fcact="again">↻ Vēl</button><span class="fc-n"></span><button type="button" class="btn pri fc-yes" data-fcact="know">✓ Zinu</button><button type="button" class="btn" data-fcact="next" aria-label="Nākamā">→</button></div></section>`;
+  }
+  function deckStart(set, mix) {
+    if (!cur) return; DECK.set = set; DECK.all = deckCards(cur, set); DECK.cards = mix ? shuffle(DECK.all, 'm' + Date.now()) : DECK.all.slice(); DECK.i = 0; DECK.back = false; DECK.n = DECK.all.length; deckShow();
+  }
+  function deckShow() {
+    const root = $('[data-fc]'); if (!root) return;
+    $$('[data-fcset]', root).forEach(b => b.classList.toggle('on', b.dataset.fcset === DECK.set));
+    const c = DECK.cards[DECK.i], card = $('.fc-card', root), inn = $('.fc-in', root);
+    if (!c) { inn.innerHTML = `<div class="fc-done">🎉 Visas kartītes ir apgūtas!<br><span>Spied «🔀 Sajaukt», lai atkārtotu vēlreiz.</span></div>`; card.classList.remove('back'); $('.fc-n', root).textContent = `0 / ${DECK.n}`; return; }
+    const front = DECK.rev ? c.b : c.f, back = DECK.rev ? c.f : c.b;
+    inn.innerHTML = DECK.back ? back : front; card.classList.toggle('back', DECK.back);
+    $('.fc-n', root).textContent = `${DECK.i + 1} / ${DECK.cards.length}`;
+    pxify(root);
+  }
+  function deckAct(a, t) {
+    if (a === 'flip') { if (DECK.cards[DECK.i]) { DECK.back = !DECK.back; deckShow(); } return; }
+    if (a === 'mix') return deckStart(DECK.set, true);
+    if (a === 'rev') { DECK.rev = !DECK.rev; t.classList.toggle('on', DECK.rev); DECK.back = false; return deckShow(); }
+    if (!DECK.cards.length) return;
+    if (a === 'next') DECK.i = (DECK.i + 1) % DECK.cards.length;
+    if (a === 'prev') DECK.i = (DECK.i - 1 + DECK.cards.length) % DECK.cards.length;
+    if (a === 'know') { DECK.cards.splice(DECK.i, 1); if (DECK.i >= DECK.cards.length) DECK.i = 0; }
+    if (a === 'again') { const [c] = DECK.cards.splice(DECK.i, 1); DECK.cards.push(c); if (DECK.i >= DECK.cards.length) DECK.i = 0; }
+    DECK.back = false; deckShow();
+  }
+
   // ---------- lappuses ----------
   let cur = null;
-  const exList = L => { const out = []; (L.ex || []).forEach((e, k) => out.push(['e' + k, e])); if (L.story && L.story.q) out.push(['s', L.story.q]); return out; };
+  // 🔗 automātisks uzdevums no nodarbības vārdiem: bilde + norvēģu vārds ↔ tulkojums
+  const AUTO = {};
+  function autoMatch(L) {
+    if (AUTO[L.n] !== undefined) return AUTO[L.n];
+    const seenNo = new Set(), seenLv = new Set(), pool = [];
+    (L.words || []).forEach(w => { const lv = String(w[1]).split(/[;,(]/)[0].trim(); if (!w[3] || String(w[3]).startsWith('t:') || seenNo.has(w[0]) || seenLv.has(lv)) return; seenNo.add(w[0]); seenLv.add(lv); pool.push([w[0], lv, w[3]]); });
+    const pairs = shuffle(pool, 'auto' + L.n).slice(0, 8);
+    return (AUTO[L.n] = pairs.length >= 4 ? { type: 'match', t: 'Savieno vārdu ar tulkojumu', h: 'Vārdi no šīs nodarbības. Paskaties uz bildi, izrunā vārdu skaļi un atrodi tulkojumu.', pairs, auto: 1 } : null);
+  }
+  const exList = L => { const out = []; (L.ex || []).forEach((e, k) => out.push(['e' + k, e])); const a = autoMatch(L); if (a) out.push(['w', a]); if (L.story && L.story.q) out.push(['s', L.story.q]); return out; };
   function lessonPct(L) {
     const r = S.r[L.n] || {}; let ok = 0, t = 0;
     exList(L).forEach(([k, e]) => { if (e.type === 'free') return; const n = itemsOf(e).length; t += n; if (r[k]) ok += r[k].ok; });
@@ -4051,7 +4259,7 @@ window.PIX={"👋":"<g fill=\"none\"><path fill=\"#ffc83d\" d=\"M20.593 7.252c1.
     let h = `${MARKS}<div class="lhead"><div class="lv-tag">${n}. nodarbība · ${esc(L.block || '')}</div><h1>${esc(L.t)}</h1><p class="sub"><i class="no">${esc(L.no)}</i> · <span class="pct">${lessonPct(L)} %</span></p></div>`;
     if (L.pelle) h += pelle(L.pelle);
     if (L.goals) h += `<div class="box"><h4>Pēc šīs nodarbības tu varēsi</h4><ul class="goals">${L.goals.map(g => `<li>${fmt(g)}</li>`).join('')}</ul></div>`;
-    h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}${L.read ? '<a href="#" data-goto="t-rd">👀 Izlasi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}</nav>`;
+    h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}${L.read ? '<a href="#" data-goto="t-rd">👀 Izlasi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}${(window.EXTRA || {})[n] ? '<a href="#" data-goto="t-fx">💡 Fakti</a><a href="#" data-goto="t-yt">📺 Video</a>' : ''}<a href="#" data-goto="t-fc">🃏 Kartītes</a></nav>`;
     h += `<div id="t-th">${(L.th || []).map(s => (s.h ? `<h2>${fmt(s.h)}</h2>` : '') + trHTML(s.html || '') + (s.cols ? genderCols(s.cols) : '') + (s.cards ? wordGrid(s.cards) : '') + (s.after ? trHTML(s.after) : '')).join('')}</div>`;
     if (L.words && L.n === 1) h += `<h2 id="t-w">🖍 Nodarbības vārdi</h2>${CARDKEY(true)}`;
     if (L.words) h += `${L.n === 1 ? '' : '<h2 id="t-w">🖍 Nodarbības vārdi</h2>'}<p class="sub">Izrunā katru vārdu skaļi. Lietvārdiem zīme uz bildes rāda dzimti: ūsas — <b class="gl g-en">en</b>, bantīte — <b class="gl g-ei">ei</b>, pārgriezts — <b class="gl g-et">et</b>.</p>${wordGroups(L.words)}`;
@@ -4063,10 +4271,15 @@ window.PIX={"👋":"<g fill=\"none\"><path fill=\"#ffc83d\" d=\"M20.593 7.252c1.
       h += `<h2 id="t-st">📖 Pelles stāsts</h2><div class="story" data-story><h3>${esc(st.title)}</h3><div class="st-tg">${STTG}</div>${st.intro ? `<p class="sub">${fmt(st.intro)}</p>` : ''}${st.gl ? `<div class="gloss">${st.gl.map(g => `<span><b>${esc(g[0])}</b> — ${esc(g[1])}</span>`).join('')}</div>` : ''}${st.p.map(p => { const m = /^\[([^\]]*)\]\s*—\s*([\s\S]*)$/.exec(p[1]); return `<p class="s">${fmt(p[0])}${m ? `<span class="trt">${trx('[' + esc(m[1]) + ']')}</span><span class="lvt">${fmt(m[2])}</span>` : `<span class="lvt">${fmt(p[1])}</span>`}</p>`; }).join('')}${st.end ? `<p class="sub"><b>${fmt(st.end)}</b></p>` : ''}</div>`;
       if (st.q) h += exHTML(st.q, 's', `${n}.${exs.length}. ${st.q.t || 'Jautājumi par stāstu'}`);
     }
+    const X = (window.EXTRA || {})[n] || {};
+    if (X.facts) h += `<h2 id="t-fx">💡 Interesanti fakti</h2><div class="facts">${X.facts.map((f, i) => `<div class="fact" style="--rd:${RDC[i % RDC.length]}"><span class="fact-n">${i + 1}</span><p>${fmt(f)}</p></div>`).join('')}</div>`;
+    if (X.video) h += `<h2 id="t-yt">📺 Noskaties</h2><p class="sub">Video no YouTube — norvēģu dziesmas bērniem un īsas nodarbības. Ieslēdz subtitrus, ja vajag.</p><div class="yt-g">${X.video.map(([id, t, k]) => `<div class="yt-c"><button type="button" class="yt" data-yt="${esc(id)}" aria-label="Skatīties: ${esc(t)}"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt=""><span class="yt-p">▶</span></button><div class="yt-t"><span class="yt-k ${k === 'b' ? 'kid' : ''}">${k === 'b' ? '🧸 bērniem' : '🎓 mācību video'}</span> ${esc(t)}</div><a class="yt-l" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">Atvērt YouTube ↗</a></div>`).join('')}</div>`;
+    h += deckHTML(L, X);
     if (L.finale) h += trHTML(L.finale.replace('{pelle}', PELLE_SVG).replace('{exam}', S.exam && S.exam.best != null ? S.exam.best + ' %' + (S.exam.best >= (EX ? EX.pass : 80) ? ' — nokārtots ✓' : ' — vēl nav nokārtots') : 'vēl nav kārtots').replace('{done}', LESSONS.filter(x => lessonPct(x) >= 80).length).replace('{all}', PLAN.length || LESSONS.length));
     h += `<div class="lnav">${prev ? `<a class="btn" href="#/l/${prev.n}">← ${prev.n}. ${esc(prev.t)}</a>` : '<a class="btn" href="#/">← Uz sākumu</a>'}${next ? `<a class="btn pri" href="#/l/${next.n}">${next.n}. ${esc(next.t)} →</a>` : '<a class="btn" href="#/">Uz sākumu</a>'}</div>`;
     view().innerHTML = h;
     if (window.VIZ) window.VIZ.mount(view());
+    if ($('[data-fc]')) { DECK.rev = false; deckStart((L.words || []).length ? 'w' : 'r', false); }
     // atjauno pārbaudītos blokus
     exs.forEach(([k, e]) => { const R = (S.r[n] || {})[k]; const sec = $(`section.ex[data-key="${k}"]`); if (R && R.done && sec && e.type !== 'free') showResult(sec, e, R.a); });
   }
@@ -4176,6 +4389,9 @@ window.PIX={"👋":"<g fill=\"none\"><path fill=\"#ffc83d\" d=\"M20.593 7.252c1.
     if (t.classList.contains('chip') && sec) { const li = t.closest('li'); const to = t.parentNode.hasAttribute('data-built') ? $('[data-pool]', li) : $('[data-built]', li); to.appendChild(t); return; }
     if (t.classList.contains('rd')) { t.classList.toggle('open'); return; }
     if (t.dataset.tg) { storyTg(t.closest('[data-story]'), t.dataset.tg); return; }
+    if (t.dataset.fcset) return deckStart(t.dataset.fcset, false);
+    if (t.dataset.fcact) return deckAct(t.dataset.fcact, t);
+    if (t.dataset.yt) { t.outerHTML = `<iframe class="yt-f" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(t.dataset.yt)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; return; }
     if (t.dataset.act === 'exam-submit') return examSubmit();
     if (t.dataset.act === 'exam-retry') { if (S.exam) S.exam.view = 0; save(); exam(); return; }
     if (!sec || !cur) return;

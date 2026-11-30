@@ -253,9 +253,57 @@
     $$('[data-tg]', st).forEach(b => { const k2 = b.dataset.tg, hidden = k2 === 'all' ? has('hide-lv') && has('hide-tr') : has('hide-' + k2); b.textContent = (hidden ? 'Rādīt ' : 'Paslēpt ') + b.dataset.t; b.classList.toggle('on', hidden); });
   }
 
+  // 🃏 kartītes atkārtošanai: vārdi (no words) un īsi likumi (EXTRA.rules)
+  const DECK = { cards: [], all: [], i: 0, back: false, set: 'w', n: 0 };
+  function deckCards(L, set) {
+    if (set === 'r') return (((window.EXTRA || {})[L.n] || {}).rules || []).map(r => ({ f: `<div class="fc-q">${fmt(r[0])}</div>`, b: `<div class="fc-a">${fmt(r[1])}</div>` }));
+    return (L.words || []).map(w => { const art = artOf(w[0]); return { f: `${w[3] ? `<div class="ob-p fc-p">${pic(w[3], art, w[4])}</div>` : ''}<div class="fc-w${art ? ' g-' + art : ''}">${art ? `<i>${art}</i> ` + esc(w[0].slice(art.length + 1)) : esc(w[0])}</div>`, b: `<div class="fc-w">${esc(w[0])}</div>${w[2] ? `<div class="fc-tr">${trx('[' + esc(w[2]) + ']')}</div>` : ''}<div class="fc-a">${esc(w[1])}</div>` }; });
+  }
+  function deckHTML(L) {
+    const nw = (L.words || []).length, nr = ((((window.EXTRA || {})[L.n]) || {}).rules || []).length;
+    if (!nw && !nr) return '';
+    return `<h2 id="t-fc">🃏 Kartītes atkārtošanai</h2><p class="sub">Paskaties uz kartīti, atceries atbildi un pieskaries, lai apgrieztu. «Zinu» — kartīte aiziet, «Vēl» — tā atgriezīsies kaudzes beigās.</p>
+      <section class="fc" data-fc><div class="fc-tabs">${nw ? `<button type="button" class="btn small on" data-fcset="w">🖍 Vārdi · ${nw}</button>` : ''}${nr ? `<button type="button" class="btn small${nw ? '' : ' on'}" data-fcset="r">📘 Likumi · ${nr}</button>` : ''}<button type="button" class="btn small" data-fcact="mix">🔀 Sajaukt</button><button type="button" class="btn small" data-fcact="rev">⇄ Otrādi</button></div>
+      <button type="button" class="fc-card" data-fcact="flip"><span class="fc-in"></span></button>
+      <div class="fc-nav"><button type="button" class="btn" data-fcact="prev" aria-label="Iepriekšējā">←</button><button type="button" class="btn fc-no" data-fcact="again">↻ Vēl</button><span class="fc-n"></span><button type="button" class="btn pri fc-yes" data-fcact="know">✓ Zinu</button><button type="button" class="btn" data-fcact="next" aria-label="Nākamā">→</button></div></section>`;
+  }
+  function deckStart(set, mix) {
+    if (!cur) return; DECK.set = set; DECK.all = deckCards(cur, set); DECK.cards = mix ? shuffle(DECK.all, 'm' + Date.now()) : DECK.all.slice(); DECK.i = 0; DECK.back = false; DECK.n = DECK.all.length; deckShow();
+  }
+  function deckShow() {
+    const root = $('[data-fc]'); if (!root) return;
+    $$('[data-fcset]', root).forEach(b => b.classList.toggle('on', b.dataset.fcset === DECK.set));
+    const c = DECK.cards[DECK.i], card = $('.fc-card', root), inn = $('.fc-in', root);
+    if (!c) { inn.innerHTML = `<div class="fc-done">🎉 Visas kartītes ir apgūtas!<br><span>Spied «🔀 Sajaukt», lai atkārtotu vēlreiz.</span></div>`; card.classList.remove('back'); $('.fc-n', root).textContent = `0 / ${DECK.n}`; return; }
+    const front = DECK.rev ? c.b : c.f, back = DECK.rev ? c.f : c.b;
+    inn.innerHTML = DECK.back ? back : front; card.classList.toggle('back', DECK.back);
+    $('.fc-n', root).textContent = `${DECK.i + 1} / ${DECK.cards.length}`;
+    pxify(root);
+  }
+  function deckAct(a, t) {
+    if (a === 'flip') { if (DECK.cards[DECK.i]) { DECK.back = !DECK.back; deckShow(); } return; }
+    if (a === 'mix') return deckStart(DECK.set, true);
+    if (a === 'rev') { DECK.rev = !DECK.rev; t.classList.toggle('on', DECK.rev); DECK.back = false; return deckShow(); }
+    if (!DECK.cards.length) return;
+    if (a === 'next') DECK.i = (DECK.i + 1) % DECK.cards.length;
+    if (a === 'prev') DECK.i = (DECK.i - 1 + DECK.cards.length) % DECK.cards.length;
+    if (a === 'know') { DECK.cards.splice(DECK.i, 1); if (DECK.i >= DECK.cards.length) DECK.i = 0; }
+    if (a === 'again') { const [c] = DECK.cards.splice(DECK.i, 1); DECK.cards.push(c); if (DECK.i >= DECK.cards.length) DECK.i = 0; }
+    DECK.back = false; deckShow();
+  }
+
   // ---------- lappuses ----------
   let cur = null;
-  const exList = L => { const out = []; (L.ex || []).forEach((e, k) => out.push(['e' + k, e])); if (L.story && L.story.q) out.push(['s', L.story.q]); return out; };
+  // 🔗 automātisks uzdevums no nodarbības vārdiem: bilde + norvēģu vārds ↔ tulkojums
+  const AUTO = {};
+  function autoMatch(L) {
+    if (AUTO[L.n] !== undefined) return AUTO[L.n];
+    const seenNo = new Set(), seenLv = new Set(), pool = [];
+    (L.words || []).forEach(w => { const lv = String(w[1]).split(/[;,(]/)[0].trim(); if (!w[3] || String(w[3]).startsWith('t:') || seenNo.has(w[0]) || seenLv.has(lv)) return; seenNo.add(w[0]); seenLv.add(lv); pool.push([w[0], lv, w[3]]); });
+    const pairs = shuffle(pool, 'auto' + L.n).slice(0, 8);
+    return (AUTO[L.n] = pairs.length >= 4 ? { type: 'match', t: 'Savieno vārdu ar tulkojumu', h: 'Vārdi no šīs nodarbības. Paskaties uz bildi, izrunā vārdu skaļi un atrodi tulkojumu.', pairs, auto: 1 } : null);
+  }
+  const exList = L => { const out = []; (L.ex || []).forEach((e, k) => out.push(['e' + k, e])); const a = autoMatch(L); if (a) out.push(['w', a]); if (L.story && L.story.q) out.push(['s', L.story.q]); return out; };
   function lessonPct(L) {
     const r = S.r[L.n] || {}; let ok = 0, t = 0;
     exList(L).forEach(([k, e]) => { if (e.type === 'free') return; const n = itemsOf(e).length; t += n; if (r[k]) ok += r[k].ok; });
@@ -281,7 +329,7 @@
     let h = `${MARKS}<div class="lhead"><div class="lv-tag">${n}. nodarbība · ${esc(L.block || '')}</div><h1>${esc(L.t)}</h1><p class="sub"><i class="no">${esc(L.no)}</i> · <span class="pct">${lessonPct(L)} %</span></p></div>`;
     if (L.pelle) h += pelle(L.pelle);
     if (L.goals) h += `<div class="box"><h4>Pēc šīs nodarbības tu varēsi</h4><ul class="goals">${L.goals.map(g => `<li>${fmt(g)}</li>`).join('')}</ul></div>`;
-    h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}${L.read ? '<a href="#" data-goto="t-rd">👀 Izlasi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}</nav>`;
+    h += `<nav class="toc"><a href="#" data-goto="t-th">📘 Likums</a>${L.words ? '<a href="#" data-goto="t-w">🖍 Vārdi</a>' : ''}${L.read ? '<a href="#" data-goto="t-rd">👀 Izlasi</a>' : ''}<a href="#" data-goto="t-ex">✏️ Vingrinājumi</a>${L.story ? '<a href="#" data-goto="t-st">📖 Pelle</a>' : ''}${(window.EXTRA || {})[n] ? '<a href="#" data-goto="t-fx">💡 Fakti</a><a href="#" data-goto="t-yt">📺 Video</a>' : ''}<a href="#" data-goto="t-fc">🃏 Kartītes</a></nav>`;
     h += `<div id="t-th">${(L.th || []).map(s => (s.h ? `<h2>${fmt(s.h)}</h2>` : '') + trHTML(s.html || '') + (s.cols ? genderCols(s.cols) : '') + (s.cards ? wordGrid(s.cards) : '') + (s.after ? trHTML(s.after) : '')).join('')}</div>`;
     if (L.words && L.n === 1) h += `<h2 id="t-w">🖍 Nodarbības vārdi</h2>${CARDKEY(true)}`;
     if (L.words) h += `${L.n === 1 ? '' : '<h2 id="t-w">🖍 Nodarbības vārdi</h2>'}<p class="sub">Izrunā katru vārdu skaļi. Lietvārdiem zīme uz bildes rāda dzimti: ūsas — <b class="gl g-en">en</b>, bantīte — <b class="gl g-ei">ei</b>, pārgriezts — <b class="gl g-et">et</b>.</p>${wordGroups(L.words)}`;
@@ -293,10 +341,15 @@
       h += `<h2 id="t-st">📖 Pelles stāsts</h2><div class="story" data-story><h3>${esc(st.title)}</h3><div class="st-tg">${STTG}</div>${st.intro ? `<p class="sub">${fmt(st.intro)}</p>` : ''}${st.gl ? `<div class="gloss">${st.gl.map(g => `<span><b>${esc(g[0])}</b> — ${esc(g[1])}</span>`).join('')}</div>` : ''}${st.p.map(p => { const m = /^\[([^\]]*)\]\s*—\s*([\s\S]*)$/.exec(p[1]); return `<p class="s">${fmt(p[0])}${m ? `<span class="trt">${trx('[' + esc(m[1]) + ']')}</span><span class="lvt">${fmt(m[2])}</span>` : `<span class="lvt">${fmt(p[1])}</span>`}</p>`; }).join('')}${st.end ? `<p class="sub"><b>${fmt(st.end)}</b></p>` : ''}</div>`;
       if (st.q) h += exHTML(st.q, 's', `${n}.${exs.length}. ${st.q.t || 'Jautājumi par stāstu'}`);
     }
+    const X = (window.EXTRA || {})[n] || {};
+    if (X.facts) h += `<h2 id="t-fx">💡 Interesanti fakti</h2><div class="facts">${X.facts.map((f, i) => `<div class="fact" style="--rd:${RDC[i % RDC.length]}"><span class="fact-n">${i + 1}</span><p>${fmt(f)}</p></div>`).join('')}</div>`;
+    if (X.video) h += `<h2 id="t-yt">📺 Noskaties</h2><p class="sub">Video no YouTube — norvēģu dziesmas bērniem un īsas nodarbības. Ieslēdz subtitrus, ja vajag.</p><div class="yt-g">${X.video.map(([id, t, k]) => `<div class="yt-c"><button type="button" class="yt" data-yt="${esc(id)}" aria-label="Skatīties: ${esc(t)}"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt=""><span class="yt-p">▶</span></button><div class="yt-t"><span class="yt-k ${k === 'b' ? 'kid' : ''}">${k === 'b' ? '🧸 bērniem' : '🎓 mācību video'}</span> ${esc(t)}</div><a class="yt-l" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">Atvērt YouTube ↗</a></div>`).join('')}</div>`;
+    h += deckHTML(L, X);
     if (L.finale) h += trHTML(L.finale.replace('{pelle}', PELLE_SVG).replace('{exam}', S.exam && S.exam.best != null ? S.exam.best + ' %' + (S.exam.best >= (EX ? EX.pass : 80) ? ' — nokārtots ✓' : ' — vēl nav nokārtots') : 'vēl nav kārtots').replace('{done}', LESSONS.filter(x => lessonPct(x) >= 80).length).replace('{all}', PLAN.length || LESSONS.length));
     h += `<div class="lnav">${prev ? `<a class="btn" href="#/l/${prev.n}">← ${prev.n}. ${esc(prev.t)}</a>` : '<a class="btn" href="#/">← Uz sākumu</a>'}${next ? `<a class="btn pri" href="#/l/${next.n}">${next.n}. ${esc(next.t)} →</a>` : '<a class="btn" href="#/">Uz sākumu</a>'}</div>`;
     view().innerHTML = h;
     if (window.VIZ) window.VIZ.mount(view());
+    if ($('[data-fc]')) { DECK.rev = false; deckStart((L.words || []).length ? 'w' : 'r', false); }
     // atjauno pārbaudītos blokus
     exs.forEach(([k, e]) => { const R = (S.r[n] || {})[k]; const sec = $(`section.ex[data-key="${k}"]`); if (R && R.done && sec && e.type !== 'free') showResult(sec, e, R.a); });
   }
@@ -406,6 +459,9 @@
     if (t.classList.contains('chip') && sec) { const li = t.closest('li'); const to = t.parentNode.hasAttribute('data-built') ? $('[data-pool]', li) : $('[data-built]', li); to.appendChild(t); return; }
     if (t.classList.contains('rd')) { t.classList.toggle('open'); return; }
     if (t.dataset.tg) { storyTg(t.closest('[data-story]'), t.dataset.tg); return; }
+    if (t.dataset.fcset) return deckStart(t.dataset.fcset, false);
+    if (t.dataset.fcact) return deckAct(t.dataset.fcact, t);
+    if (t.dataset.yt) { t.outerHTML = `<iframe class="yt-f" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(t.dataset.yt)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; return; }
     if (t.dataset.act === 'exam-submit') return examSubmit();
     if (t.dataset.act === 'exam-retry') { if (S.exam) S.exam.view = 0; save(); exam(); return; }
     if (!sec || !cur) return;
