@@ -46,6 +46,14 @@ def google(text, kind):
         return base64.b64decode(json.load(r)['audioContent'])
 
 
+async def pack(path):
+    """Saspiež ierakstu (mono, 24 kbit/s): runai pietiek, un HTML fails paliek < 25 MB (Cloudflare faila limits)."""
+    tmp = path + '.tmp.mp3'
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '24000', '-b:a', '24k', '-y', tmp])
+    if r.returncode == 0 and os.path.exists(tmp):
+        os.replace(tmp, path)
+
+
 async def synth_edge(text, kind):
     for attempt in range(14):
         try:
@@ -75,7 +83,7 @@ def main():
     def store(text, kind, data):
         if not data:
             fail.append(text); print('✗', text, flush=True); return
-        open(os.path.join(A, key(text, kind) + '.mp3'), 'wb').write(data)
+        f = os.path.join(A, key(text, kind) + '.mp3'); open(f, 'wb').write(data); pack(f)
         done[0] += 1
         if done[0] % 50 == 0:
             print(f'jauni {done[0]}/{len(todo)}', flush=True)
