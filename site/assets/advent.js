@@ -204,7 +204,8 @@
   }
   function openDay(d) {
     const s = stateOf(d);
-    if (S.plan) return show(inside(d, true) + `<div class="acts" style="justify-content:center;margin-top:10px"><a class="pill ghost" href="/admin/#advent">🎄 ${t('toAdmin')}</a></div>`);
+    // аккаунт Алины видит план окон только у будущих (закрытых) окошек; своё сегодняшнее и пропущенные открывает как все — вещи в сумку
+    if (S.plan && s === 'lock') return show(inside(d, true) + `<div class="acts" style="justify-content:center;margin-top:10px"><a class="pill ghost" href="/admin/#advent">🎄 ${t('toAdmin')}</a></div>`);
     if (s === 'lock') {
       const b = document.querySelector(`#street .win[data-d="${d}"]`);
       if (b) { b.classList.remove('rattle'); void b.offsetWidth; b.classList.add('rattle'); }
