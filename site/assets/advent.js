@@ -232,7 +232,7 @@
   app.addEventListener('click', e => {
     const b = e.target.closest('.win'); if (b) return openDay(+b.dataset.d);
     const sg = e.target.closest('#adv-signin');
-    if (sg) { window.PPAccount && window.PPAccount.openSignIn(); return; }
+    if (sg) { modal.classList.remove('on'); window.PPAccount && window.PPAccount.openSignIn(); return; } // окошко прячем, иначе оно закрывает форму входа
     if (e.target === modal || e.target.closest('.x')) modal.classList.remove('on');
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('on'); });
