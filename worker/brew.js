@@ -17,7 +17,7 @@ export const BREW_TABLES = [
   'CREATE INDEX IF NOT EXISTS brew_market_open ON brew_market (sold_at, rarity)',
 ];
 export const BREW_RULES = {
-  brewOn: 1, // 0 — выключено, 1 — видит только админ (проверка Алиной), 2 — все
+  brewOn: 0, // 0 — выключено (01.12.2026: пауза, Алина попросила скрыть и у себя), 1 — видит только админ (проверка Алиной), 2 — все
   brewXpBase: 50, brewXpPow: 1.4, // опыт на уровень: base · L^pow
   brewKindsEvery: 5, brewKindsMax: 8, // разных ингредиентов за варку: 2 на 1–4 ур., +1 каждые N уровней, не больше max
   brewSlots: 6, brewSlotsEvery: 3, brewShelfSlots: 4, // мест в шкафу на старте, +1 каждые N уровней, полка за пуговки — +N мест

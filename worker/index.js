@@ -911,6 +911,9 @@ async function loadRules(env) {
     env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE nick IS NOT NULL AND banned = 0').first().then(b => (b ? b.n : 0), () => null),
     getMeta(env, 'price_level').catch(() => null)]);
   RULES = cleanRules(parseJ(rulesRaw, null));
+  if (RULES.brewOn === 1 && !(await getMeta(env, 'brew_pause_v1'))) { // 01.12.2026: кабинет зельевара на паузе — скрыть и у Алины (один раз; потом флаг снова можно включить в 📜 Правилах)
+    const saved = parseJ(rulesRaw, null) || {}; saved.brewOn = 0; await setMeta(env, 'rules', JSON.stringify(saved)); await setMeta(env, 'brew_pause_v1', String(now())); RULES = cleanRules(saved);
+  }
   // пуговки — в общий объект BTN (по нему всё начисляется и показывается людям)
   STOCK = stockLevels(birdsN == null ? STOCK.birds : birdsN);
   try { if (!CAT_P) CAT_P = (await catalog(env, new Request('https://pigeonpolly.com/'))).prices || {}; const pl = parseJ(plRaw, null); if (pl && pl.L > 0) PLEVEL = pl; else await autoPrice(env); } catch (e) { /* по умолчанию L = 1 */ }
