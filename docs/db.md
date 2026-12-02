@@ -2,7 +2,7 @@
 
 _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TABLE / ALTER TABLE и обращений к meta в worker/*.js. Руками не править._
 
-## Таблицы (84)
+## Таблицы (85)
 
 Обозначения: PK — первичный ключ, nn — NOT NULL, =x — DEFAULT x; «+» — столбцы, добавленные ALTER TABLE.
 
@@ -71,6 +71,7 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **nederlands_progress** (worker/nederlands.js): `user_id` int PK, `state` text, `updated_at` int
 - **nederlands_access** (worker/nederlands.js): `user_id` int PK, `added_at` int
 - **norsk_progress** (worker/norsk.js): `user_id` int PK, `state` text, `updated_at` int
+- **lang_ok** (worker/langs.js): `user_id` int, `lang` text, PK (user_id, lang) — кому открыт закрытый язык
 - **norsk_access** (worker/norsk.js): `user_id` int PK, `added_at` int
 - **textbook_notes** (worker/notebook.js): `user_id` int nn, `book` text nn, `page_id` text nn, `data` text, `t` int nn; PRIMARY KEY (user_id, book, page_id)
 - **notes** (worker/notes.js): `id` int PK auto, `L` text nn, `file_key` text, `file_name` text, `file_size` int =0, `file_type` text, `aud` text =\'all\', `days` int =0, `total` int =0, `mail_id` int, `created_at` int
@@ -89,11 +90,12 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **room_visits** (worker/visits.js): `owner_id` int nn, `user_id` int nn, `home` text =\'living\', `at` int, `act` text =\'\', `act_n` int =0; PRIMARY KEY (owner_id, user_id)
 - **out_clicks** (worker/week.js): `id` int PK auto, `day` text nn, `ts` int, `vid` text, `target` text, `path` text, `href` text
 
-## Ключи meta (74)
+## Ключи meta (75)
 
 Таблица `meta (key, value)`. Ключ → где используется.
 
 - `admin_email_off` — worker/index.js
+- `lang_closed` — worker/langs.js (закрытые языки, JSON-список)
 - `admin_ids` — worker/index.js
 - `admin_pin` — worker/blog.js, worker/index.js
 - `advent_adv_v1` — worker/index.js

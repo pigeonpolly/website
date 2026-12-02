@@ -42,6 +42,7 @@ import { tarotApi } from './tarot.js'; // 🃏 Таро в кабинете — 
 import { weekApi, outClick, WEEK_TABLES } from './week.js';
 import { tableApi, readHit, ANALYTICS_TABLES, ANALYTICS_ALTER } from './analytics.js'; // кабинет → «📊 Аналитика» одной таблицей + чтение статей (docs/admin.md) // кабинет → «🗓 Неделя» и переходы на Amazon (docs/admin.md)
 import { ideasApi } from './ideas.js';
+import { langGate, langAdminApi, LANG_TABLES } from './langs.js'; // закрытые языки: кабинет → «🐦 Все птицы» (docs/admin.md)
 import { KIT_ALTER, KIT_FORM, kitFormOf, kitSync } from './kit.js'; // «Новости от Полли» → Kit (почтовый ящик на главной, docs/growth.md «Письма»)
 import { guidesApi, guidesList, guideOut, GUIDES_ALTER } from './guides.js'; // кабинет → «🎬 Видео и гайды», /api/v2/guides (docs/admin.md) // кабинет → «💡 Темы для блога» (docs/admin.md)
 import { titosApi, titosState, importTitos, rewardNews, TITOS_TABLES, TITOS_RULES, TITOS_RANGE, TITOS_INT, TITOS_ALTER } from './titos.js'; // детектив Титос (docs/titos.md) // общий перевод (кнопка «🌐 Перевести» в кабинете, карточки, «Нарисуй мне»)
@@ -65,7 +66,7 @@ export default {
     if (p.startsWith('/members/')) return membersFile(req, env, url); // файлы «для своих» (раскраски vip): только вошедшим
     if (!p.startsWith('/api/')) { // страницы: при сбое — своя страница «500 · что-то сломалось» вместо голой ошибки Cloudflare
       try {
-        const run = () => pageFetch(req, env, url, p);
+        const run = () => langGate(req, env, url, { currentUser, isAdmin, errorPage }, () => pageFetch(req, env, url, p));
         return (await pauseGate(req, env, url, { currentUser, isAdmin, errorPage }, run)) || await run();
       } catch (e) { console.error(e); await healthErr(env, 'страница ' + p, e); return errorPage(env, url, 500); }
     }
@@ -726,6 +727,7 @@ async function ensureSchemaRun(env) {
     ...MIXING_TABLES.map(sql => prep(sql)), // смешивание цветов: mix_prefs (worker/mixing.js)
     ...NOTEBOOK_TABLES.map(sql => prep(sql)), // блокнот в учебниках: textbook_notes (worker/notebook.js)
     ...AVIS_TABLES.map(sql => prep(sql)), // «Morgenavis»: avis_src, avis (worker/avis.js)
+    ...LANG_TABLES.map(sql => prep(sql)), // закрытые языки: lang_ok (worker/langs.js)
     ...NORSK_TABLES.map(sql => prep(sql)), // учебник норвежского: norsk_progress, norsk_access (worker/norsk.js)
     ...NEDERLANDS_TABLES.map(sql => prep(sql)), // учебник нидерландского: nederlands_progress, nederlands_access (worker/nederlands.js)
     ...ARTPILL_TABLES.map(sql => prep(sql)), // «Art-Pill»: ap_books, ap_pages, ap_reviews (worker/artpill.js)
@@ -2542,6 +2544,7 @@ async function route(req, env, url) {
     sketchCache.at = 0;
     return json({ ok: true });
   }
+  if (p === '/api/admin/langs') return langAdminApi(req, env, { needUser, isAdmin, fail, json });
   if (m === 'GET' && p === '/api/admin/users') {
     const u = await needUser(req, env);
     if (!(await isAdmin(u, env))) fail(403, 'admin');

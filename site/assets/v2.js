@@ -315,7 +315,7 @@
           if (b.k === 'tip') return `<aside class="cs-b cs-tip${w}">${paras(t)}</aside>`;
           if (b.k === 'list') return `<ul class="cs-b cs-list${w}">${t.split('\n').filter(s => s.trim()).map(s => `<li>${esc(s.replace(/^[-•*]\s*/, ''))}</li>`).join('')}</ul>`;
           return ''; };
-        const l3 = hx.built ? `<p class="cs-l3">🌍 ${G.l3[L]} · ${G.l3o[L]} ${['en', 'ru', 'lv'].filter(l => l !== lang).map(l => `<a href="${l === 'en' ? '' : '/' + l}/learn/v/${encodeURIComponent(hx.id)}/" hreflang="${l}">${LN[l]}</a>`).join(' · ')}</p>` : '';
+        const l3 = hx.built ? `<p class="cs-l3">🌍 ${G.l3[L]} · ${G.l3o[L]} ${['en', 'ru', 'lv'].filter(l => l !== lang && document.querySelector(`link[rel=alternate][hreflang="${l}"]`)).map(l => `<a href="${l === 'en' ? '' : '/' + l}/learn/v/${encodeURIComponent(hx.id)}/" hreflang="${l}">${LN[l]}</a>`).join(' · ')}</p>` : '';
         const body = lock ? `<a class="wv-pl lock" href="#signin">${hx.cover ? `<img src="${esc(hx.cover)}" alt="">` : ''}<span class="pl" aria-hidden="true">🔒</span></a><p class="wv-note">${G.hwLock[L]}</p><a class="btn pri" href="#signin">${W.signin[L]}</a>`
           : hx.built ? `<div class="cs-sheet">${(hx.blocks || []).map(blk).join('')}</div>`
           : hx.pdf ? `<div class="hw-pdf"><iframe src="${esc(f[0] || '')}" title="${esc(nm)}"></iframe></div><p><a class="btn pri" href="${esc(f[0] || '')}" target="_blank" rel="noopener">${G.pdfO[L]}</a></p>`
