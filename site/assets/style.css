@@ -2067,9 +2067,6 @@ details.am-art .am-series { padding: 0 24px 24px; }
 .be-pin[aria-pressed="true"] { filter: none; opacity: 1; }
 .be-prog { grid-template-columns: 34px minmax(0, 1fr) minmax(90px, auto); }
 /* пометка под переведённой статьёй — тихая, не бросается в глаза */
-.bp-body .bp-tr-note { margin: 2.2em 0 0; padding-top: 14px; border-top: 1px dashed #E8E4E2; font: italic 13.5px/1.5 var(--sans); color: #AAA39E; }
-.bp-body .bp-tr-note a { color: #AAA39E; text-decoration: underline; text-decoration-color: #DFDAD6; }
-.bp-body .bp-tr-note a:hover { color: var(--pp-2,#534AB7); }
 .be-srclang select { max-width: 320px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: #2C2926; color: var(--text); font: 16px var(--sans); }
 
 /* ---------- Белые карточки статей и белая боковая колонка блога ---------- */

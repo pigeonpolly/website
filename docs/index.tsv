@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 492, страниц 64, маршрутов 220, таблиц 82, ключей meta 74, имён 6459, разделов доков 280
+# файлов 492, страниц 64, маршрутов 220, таблиц 82, ключей meta 74, имён 6458, разделов доков 280
 file	build.py	build.py	0	927 строк, 64 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -81,7 +81,7 @@ file	docs/plan-status.md	docs/plan-status.md	0	262 строк, 74 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
-file	docs/retired.md	docs/retired.md	0	43 строк, 9 КБ
+file	docs/retired.md	docs/retired.md	0	44 строк, 10 КБ
 file	docs/rooms.md	docs/rooms.md	0	34 строк, 12 КБ
 file	docs/shop.md	docs/shop.md	0	67 строк, 36 КБ
 file	docs/site.md	docs/site.md	0	234 строк, 99 КБ
@@ -191,7 +191,7 @@ file	site/assets/site.js	site/assets/site.js	0	265 строк, 16 КБ
 file	site/assets/sketch-wall.js	site/assets/sketch-wall.js	0	955 строк, 120 КБ
 file	site/assets/sketchbook.js	site/assets/sketchbook.js	0	138 строк, 13 КБ
 file	site/assets/spectral.min.js	site/assets/spectral.min.js	0	2 строк, 12 КБ
-file	site/assets/style.css	site/assets/style.css	0	5795 строк, 515 КБ
+file	site/assets/style.css	site/assets/style.css	0	5792 строк, 515 КБ
 file	site/assets/tarot-admin.js	site/assets/tarot-admin.js	0	127 строк, 11 КБ
 file	site/assets/titos-bugs.js	site/assets/titos-bugs.js	0	229 строк, 21 КБ
 file	site/assets/titos-sort.js	site/assets/titos-sort.js	0	337 строк, 35 КБ
@@ -205,7 +205,7 @@ file	site/assets/train.js	site/assets/train.js	0	401 строк, 41 КБ
 file	site/assets/translate-btn.js	site/assets/translate-btn.js	0	31 строк, 3 КБ
 file	site/assets/v2-acct.css	site/assets/v2-acct.css	0	532 строк, 43 КБ
 file	site/assets/v2-shell.css	site/assets/v2-shell.css	0	221 строк, 28 КБ
-file	site/assets/v2.css	site/assets/v2.css	0	714 строк, 76 КБ
+file	site/assets/v2.css	site/assets/v2.css	0	713 строк, 76 КБ
 file	site/assets/v2.js	site/assets/v2.js	0	430 строк, 47 КБ
 file	site/assets/wl-town.js	site/assets/wl-town.js	0	716 строк, 68 КБ
 file	site/assets/wobbleland-data.en.js	site/assets/wobbleland-data.en.js	0	2 строк, 43 КБ · СОБРАН, руками не править
@@ -450,7 +450,7 @@ file	worker/analytics.js	worker/analytics.js	0	166 строк, 13 КБ
 file	worker/artpill.js	worker/artpill.js	0	124 строк, 10 КБ
 file	worker/auth.js	worker/auth.js	0	299 строк, 24 КБ
 file	worker/avis.js	worker/avis.js	0	792 строк, 83 КБ
-file	worker/blog.js	worker/blog.js	0	1246 строк, 110 КБ
+file	worker/blog.js	worker/blog.js	0	1239 строк, 109 КБ
 file	worker/brew.js	worker/brew.js	0	71 строк, 8 КБ
 file	worker/cards.js	worker/cards.js	0	571 строк, 47 КБ
 file	worker/challenge-days.js	worker/challenge-days.js	0	386 строк, 34 КБ
@@ -561,43 +561,43 @@ page	/learn/v/<id>/	worker/index.js	0	страницу отдаёт worker: од
 page	/nederlands/	worker/nederlands.js	0	страницу отдаёт worker
 page	/norsk/	worker/norsk.js	0	страницу отдаёт worker
 page	/study/	worker/study.js	0	страницу отдаёт worker
-route	GET /api/blog/state	worker/blog.js	290	~anonCode
-route	POST /api/blog/like	worker/blog.js	303	~visitor
-route	POST /api/blog/comment	worker/blog.js	320	~ipHash
-route	GET /api/blog/search	worker/blog.js	353	~stripTags
-route	GET /api/blog/home	worker/blog.js	371	~courierSlug
-route	GET /api/blog/media-list	worker/blog.js	391	—
-route	GET /api/blog/backup	worker/blog.js	397	→ fullBackup
-route	GET /api/blog/admin/posts	worker/blog.js	409	~geminiKey
-route	GET /api/blog/admin/post	worker/blog.js	417	—
-route	POST /api/blog/admin/save	worker/blog.js	422	~safeUrl
-route	POST /api/blog/admin/delete	worker/blog.js	483	—
-route	POST /api/blog/admin/pin	worker/blog.js	493	—
-route	GET /api/blog/admin/dupes	worker/blog.js	503	—
-route	POST /api/blog/admin/dedupe	worker/blog.js	515	~secsOf
-route	POST /api/blog/admin/bulk	worker/blog.js	534	~slugify
-route	POST /api/blog/admin/feature	worker/blog.js	559	—
-route	GET /api/blog/admin/overview	worker/blog.js	567	—
-route	GET /api/blog/admin/comments	worker/blog.js	586	~birdName
-route	/api/blog/admin/gemini-key	worker/blog.js	594	~gemini
-route	/api/blog/admin/backup-token	worker/blog.js	608	—
-route	GET /api/blog/admin/export	worker/blog.js	614	—
-route	POST /api/blog/admin/restore-media	worker/blog.js	622	—
-route	POST /api/blog/admin/import	worker/blog.js	629	—
-route	GET /api/blog/admin/sections	worker/blog.js	655	~secsOf
-route	POST /api/blog/admin/section-set	worker/blog.js	661	~translateAll
-route	POST /api/blog/admin/section-delete	worker/blog.js	677	~secsOf
-route	GET /api/blog/admin/tags	worker/blog.js	684	~tagsOf
-route	POST /api/blog/admin/tag-set	worker/blog.js	691	~syncTagColumns
-route	POST /api/blog/admin/tags-translate	worker/blog.js	702	~translateTags
-route	POST /api/blog/admin/tag	worker/blog.js	712	~syncTagColumns
-route	POST /api/blog/admin/settings	worker/blog.js	733	—
-route	POST /api/blog/admin/comment	worker/blog.js	738	—
-route	POST /api/blog/admin/upload	worker/blog.js	744	—
-route	/api/blog/admin/img-check	worker/blog.js	758	→ blogImgCheck
-route	POST /api/blog/admin/fetch-image	worker/blog.js	759	~rehostOne
-route	POST /api/blog/admin/translate	worker/blog.js	766	→ translateAll
-route	/sitemap-blog.xml	worker/blog.js	1137	~v2Flag
+route	GET /api/blog/state	worker/blog.js	284	~anonCode
+route	POST /api/blog/like	worker/blog.js	297	~visitor
+route	POST /api/blog/comment	worker/blog.js	314	~ipHash
+route	GET /api/blog/search	worker/blog.js	347	~stripTags
+route	GET /api/blog/home	worker/blog.js	365	~courierSlug
+route	GET /api/blog/media-list	worker/blog.js	385	—
+route	GET /api/blog/backup	worker/blog.js	391	→ fullBackup
+route	GET /api/blog/admin/posts	worker/blog.js	403	~geminiKey
+route	GET /api/blog/admin/post	worker/blog.js	411	—
+route	POST /api/blog/admin/save	worker/blog.js	416	~safeUrl
+route	POST /api/blog/admin/delete	worker/blog.js	477	—
+route	POST /api/blog/admin/pin	worker/blog.js	487	—
+route	GET /api/blog/admin/dupes	worker/blog.js	497	—
+route	POST /api/blog/admin/dedupe	worker/blog.js	509	~secsOf
+route	POST /api/blog/admin/bulk	worker/blog.js	528	~slugify
+route	POST /api/blog/admin/feature	worker/blog.js	553	—
+route	GET /api/blog/admin/overview	worker/blog.js	561	—
+route	GET /api/blog/admin/comments	worker/blog.js	580	~birdName
+route	/api/blog/admin/gemini-key	worker/blog.js	588	~gemini
+route	/api/blog/admin/backup-token	worker/blog.js	602	—
+route	GET /api/blog/admin/export	worker/blog.js	608	—
+route	POST /api/blog/admin/restore-media	worker/blog.js	616	—
+route	POST /api/blog/admin/import	worker/blog.js	623	—
+route	GET /api/blog/admin/sections	worker/blog.js	649	~secsOf
+route	POST /api/blog/admin/section-set	worker/blog.js	655	~translateAll
+route	POST /api/blog/admin/section-delete	worker/blog.js	671	~secsOf
+route	GET /api/blog/admin/tags	worker/blog.js	678	~tagsOf
+route	POST /api/blog/admin/tag-set	worker/blog.js	685	~syncTagColumns
+route	POST /api/blog/admin/tags-translate	worker/blog.js	696	~translateTags
+route	POST /api/blog/admin/tag	worker/blog.js	706	~syncTagColumns
+route	POST /api/blog/admin/settings	worker/blog.js	727	—
+route	POST /api/blog/admin/comment	worker/blog.js	732	—
+route	POST /api/blog/admin/upload	worker/blog.js	738	—
+route	/api/blog/admin/img-check	worker/blog.js	752	→ blogImgCheck
+route	POST /api/blog/admin/fetch-image	worker/blog.js	753	~rehostOne
+route	POST /api/blog/admin/translate	worker/blog.js	760	→ translateAll
+route	/sitemap-blog.xml	worker/blog.js	1131	~v2Flag
 route	/api/admin/pin-text	worker/index.js	77	→ pinTextApi
 route	/api/blog/admin/courier	worker/index.js	78	→ courierApi
 route	/api/blog/*	worker/index.js	79	→ blogApi
@@ -6505,66 +6505,65 @@ sym	PREFIX	worker/blog.js	8	const
 sym	MAX_IMG	worker/blog.js	9	const
 sym	MAX_COMMENT	worker/blog.js	10	const
 sym	BIRDS	worker/blog.js	43	const
-sym	TR_NOTE	worker/blog.js	49	const
-sym	birdName	worker/blog.js	54	const
-sym	esc	worker/blog.js	56	const
-sym	unent	worker/blog.js	59	const
-sym	secsOf	worker/blog.js	61	const
-sym	field	worker/blog.js	62	const
-sym	langOf	worker/blog.js	63	const
-sym	splitTags	worker/blog.js	65	const
-sym	tagsOf	worker/blog.js	66	const
-sym	TAGMAP	worker/blog.js	67	const
-sym	sectionName	worker/blog.js	68	const
-sym	tagLabel	worker/blog.js	69	const
-sym	loadTags	worker/blog.js	70	fn
-sym	isCourierSec	worker/blog.js	76	const
-sym	courierSlug	worker/blog.js	77	fn
-sym	stripTags	worker/blog.js	86	const
-sym	FN	worker/blog.js	88	const
-sym	FN_RE	worker/blog.js	89	const
-sym	footnotes	worker/blog.js	90	fn
-sym	fmtDate	worker/blog.js	101	const
-sym	blogUrl	worker/blog.js	102	const
-sym	ready	worker/blog.js	106	const
-sym	strHash	worker/blog.js	107	const
-sym	ensureBlogSchema	worker/blog.js	108	fn
-sym	ensureBlogSchemaRun	worker/blog.js	118	fn
-sym	importDrafts	worker/blog.js	180	fn
-sym	ALLOWED	worker/blog.js	201	const
-sym	safeStyle	worker/blog.js	204	const
-sym	DROP	worker/blog.js	205	const
-sym	safeUrl	worker/blog.js	206	const
-sym	cleanHtml	worker/blog.js	207	fn
-sym	slugify	worker/blog.js	241	const
-sym	randomHex	worker/blog.js	246	const
-sym	sha	worker/blog.js	247	fn
-sym	visitor	worker/blog.js	248	fn
-sym	anonCode	worker/blog.js	256	fn
-sym	claimAnon	worker/blog.js	264	fn
-sym	ipHash	worker/blog.js	275	fn
-sym	blogApi	worker/blog.js	282	fn
-sym	blogImgCheck	worker/blog.js	778	fn
-sym	patreonFresh	worker/blog.js	855	fn
-sym	rehostOne	worker/blog.js	867	fn
-sym	imgWidth	worker/blog.js	877	fn
-sym	rehostWide	worker/blog.js	892	fn
-sym	rehostFetch	worker/blog.js	893	fn
-sym	GLOSSARY	worker/blog.js	911	const
-sym	translateTags	worker/blog.js	974	fn
-sym	syncTagColumns	worker/blog.js	994	fn
-sym	fullBackup	worker/blog.js	1002	fn
-sym	commentHtml	worker/blog.js	1025	fn
-sym	teaser	worker/blog.js	1034	fn
-sym	card	worker/blog.js	1039	fn
-sym	ym	worker/blog.js	1054	const
-sym	sidebar	worker/blog.js	1055	fn
-sym	template	worker/blog.js	1086	fn
-sym	v2Flag	worker/blog.js	1093	const
-sym	fill	worker/blog.js	1094	fn
-sym	html	worker/blog.js	1116	const
-sym	blogPage	worker/blog.js	1118	fn
-sym	blogPageInner	worker/blog.js	1125	fn
+sym	birdName	worker/blog.js	48	const
+sym	esc	worker/blog.js	50	const
+sym	unent	worker/blog.js	53	const
+sym	secsOf	worker/blog.js	55	const
+sym	field	worker/blog.js	56	const
+sym	langOf	worker/blog.js	57	const
+sym	splitTags	worker/blog.js	59	const
+sym	tagsOf	worker/blog.js	60	const
+sym	TAGMAP	worker/blog.js	61	const
+sym	sectionName	worker/blog.js	62	const
+sym	tagLabel	worker/blog.js	63	const
+sym	loadTags	worker/blog.js	64	fn
+sym	isCourierSec	worker/blog.js	70	const
+sym	courierSlug	worker/blog.js	71	fn
+sym	stripTags	worker/blog.js	80	const
+sym	FN	worker/blog.js	82	const
+sym	FN_RE	worker/blog.js	83	const
+sym	footnotes	worker/blog.js	84	fn
+sym	fmtDate	worker/blog.js	95	const
+sym	blogUrl	worker/blog.js	96	const
+sym	ready	worker/blog.js	100	const
+sym	strHash	worker/blog.js	101	const
+sym	ensureBlogSchema	worker/blog.js	102	fn
+sym	ensureBlogSchemaRun	worker/blog.js	112	fn
+sym	importDrafts	worker/blog.js	174	fn
+sym	ALLOWED	worker/blog.js	195	const
+sym	safeStyle	worker/blog.js	198	const
+sym	DROP	worker/blog.js	199	const
+sym	safeUrl	worker/blog.js	200	const
+sym	cleanHtml	worker/blog.js	201	fn
+sym	slugify	worker/blog.js	235	const
+sym	randomHex	worker/blog.js	240	const
+sym	sha	worker/blog.js	241	fn
+sym	visitor	worker/blog.js	242	fn
+sym	anonCode	worker/blog.js	250	fn
+sym	claimAnon	worker/blog.js	258	fn
+sym	ipHash	worker/blog.js	269	fn
+sym	blogApi	worker/blog.js	276	fn
+sym	blogImgCheck	worker/blog.js	772	fn
+sym	patreonFresh	worker/blog.js	849	fn
+sym	rehostOne	worker/blog.js	861	fn
+sym	imgWidth	worker/blog.js	871	fn
+sym	rehostWide	worker/blog.js	886	fn
+sym	rehostFetch	worker/blog.js	887	fn
+sym	GLOSSARY	worker/blog.js	905	const
+sym	translateTags	worker/blog.js	968	fn
+sym	syncTagColumns	worker/blog.js	988	fn
+sym	fullBackup	worker/blog.js	996	fn
+sym	commentHtml	worker/blog.js	1019	fn
+sym	teaser	worker/blog.js	1028	fn
+sym	card	worker/blog.js	1033	fn
+sym	ym	worker/blog.js	1048	const
+sym	sidebar	worker/blog.js	1049	fn
+sym	template	worker/blog.js	1080	fn
+sym	v2Flag	worker/blog.js	1087	const
+sym	fill	worker/blog.js	1088	fn
+sym	html	worker/blog.js	1110	const
+sym	blogPage	worker/blog.js	1112	fn
+sym	blogPageInner	worker/blog.js	1119	fn
 sym	BREW_TABLES	worker/brew.js	7	const
 sym	BREW_RULES	worker/brew.js	19	const
 sym	BREW_RANGE	worker/brew.js	27	const

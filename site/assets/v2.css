@@ -354,7 +354,6 @@ a.vc:hover{transform:translateY(-4px)}a.vc:nth-child(1){transform:rotate(-1deg)}
 .v2 .bp-body blockquote{margin:1.6em 0;padding:4px 0 4px 26px;border-left:3px solid var(--acc);font:italic 300 26px/1.4 Fraunces,Lora,serif}
 .v2 .bp-body ul,.v2 .bp-body ol{padding-left:1.4em;margin:0 0 1.15em}.v2 .bp-body li{margin-bottom:.35em}
 .v2 .bp-body hr{border:0;text-align:center;margin:2em 0}.v2 .bp-body hr:after{content:'✦ ✦ ✦';color:var(--acc);letter-spacing:.6em}
-.v2 .bp-tr-note{font:italic 14px Karla,'Nunito Sans',sans-serif;color:var(--mut)}
 .v2 .fn-ref{line-height:0}.v2 .fn-ref a{font-size:.65em;font-weight:700;padding:0 .15em;text-decoration:none}
 .v2 .bp-fns{margin:2em 0 1em;padding:14px 18px;border:1px solid var(--line);background:var(--sheet);font:15px/1.55 Karla,'Nunito Sans',sans-serif}.v2 .bp-fns summary{cursor:pointer;font-weight:700}
 .v2 .bp-fns ol{margin:12px 0 0;padding-left:1.4em}.v2 .bp-fns li{margin:0 0 .6em;scroll-margin-top:120px}.v2 .bp-fns li.fn-hit{animation:fnHit 2s ease}@keyframes fnHit{0%,40%{background:color-mix(in srgb,var(--acc) 20%,transparent)}100%{background:transparent}}

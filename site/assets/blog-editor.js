@@ -500,8 +500,8 @@
           <div><button type="button" class="pill-btn" id="be-cover-up">Загрузить картинку</button>
             <input type="url" id="be-cover-url" placeholder="или вставьте ссылку на картинку" value="${esc(post.cover)}">
             ${post.cover ? '<button type="button" class="bc-link" id="be-cover-rm">убрать обложку</button>' : ''}</div></div></div>
-        <label class="be-f be-srclang"><span>Язык оригинала <small>(на остальных языках внизу статьи появится маленькая пометка «перевод сделан онлайн-инструментами» со ссылкой на оригинал; кнопка «Перевести» ставит его сама)</small></span>
-          <select id="be-src"><option value="">— не указан (пометки не будет) —</option>${LANGS.map(([l, n]) => `<option value="${l}"${post.src_lang === l ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+        <label class="be-f be-srclang"><span>Язык оригинала <small>(только для вас: с этой вкладки открывается редактор; кнопка «Перевести» ставит его сама. Читателям не показывается)</small></span>
+          <select id="be-src"><option value="">— не указан —</option>${LANGS.map(([l, n]) => `<option value="${l}"${post.src_lang === l ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
         <div class="be-f be-date"><span>Дата и время публикации <small>(статьи идут по дате — от новых к старым. Пусто — в момент публикации. Если выбрать будущее время, появится кнопка «⏰ Запланировать»: статья выйдет сама в этот момент)</small></span>
           <div class="be-dt"><input type="date" id="be-date" value="${post.published_at ? localDate(post.published_at) : ''}"><input type="time" id="be-time" value="${post.published_at ? localTime(post.published_at) : ''}"></div></div>
         <div class="be-f"><span>Разделы <small>(как коллекции на Patreon: отметьте один или несколько — статья будет в каждом из них, это одна и та же статья)</small></span>
@@ -1143,7 +1143,7 @@
           app.querySelector(`[data-k="b_${l}"]`).innerHTML = fnToChips(res.b); syncFns(app.querySelector(`[data-k="b_${l}"]`));
           autoSlug();
         }
-        $('#be-src').value = from; // запоминаем язык оригинала — для пометки под переводом
+        $('#be-src').value = from; // запоминаем язык оригинала (вкладка при открытии редактора)
         status(`Готово! Проверьте переводы во вкладках ${targets.map(x => x.toUpperCase()).join(' и ')} — их можно поправить.`);
         touch();
       } catch (e) { status(errText(e)); prog.querySelectorAll('.be-prog:not(.done) em').forEach(x => { x.textContent = 'остановлено'; }); }

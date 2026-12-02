@@ -45,12 +45,6 @@ const BIRDS = {
   ru: ['Малиновка', 'Воробей', 'Зяблик', 'Крапивник', 'Скворец', 'Ласточка', 'Сорока', 'Сова', 'Тупик', 'Цапля', 'Зимородок', 'Чёрный дрозд', 'Дрозд', 'Жаворонок', 'Горлица', 'Голубь', 'Сойка', 'Соловей', 'Щегол', 'Синица'],
   lv: ['Sarkanrīklīte', 'Zvirbulis', 'Žubīte', 'Sētas karaliņš', 'Mājas strazds', 'Bezdelīga', 'Žagata', 'Pūce', 'Tupelis', 'Gārnis', 'Zivju dzenītis', 'Melnais strazds', 'Strazds', 'Cīrulis', 'Ūbele', 'Balodis', 'Sīlis', 'Lakstīgala', 'Dadzītis', 'Zīlīte'],
 };
-// пометка под переведённой статьёй: «переведено онлайн-инструментами, возможны неточности» + ссылка на оригинал
-const TR_NOTE = {
-  en: (src, url) => `Translated from ${{ ru: 'Russian', lv: 'Latvian', en: 'English' }[src]} with online tools, so small inaccuracies are possible. <a href="${url}">Read the original</a>.`,
-  ru: (src, url) => `Перевод с ${{ en: 'английского', lv: 'латышского', ru: 'русского' }[src]} сделан с помощью онлайн-инструментов и может быть немного неточным. <a href="${url}">Оригинал</a>.`,
-  lv: (src, url) => `Tulkots no ${{ en: 'angļu', ru: 'krievu', lv: 'latviešu' }[src]} valodas ar tiešsaistes rīkiem, tāpēc iespējamas nelielas neprecizitātes. <a href="${url}">Oriģināls</a>.`,
-};
 export const birdName = (code, lang) => { const [i, n] = String(code || '0:10').split(':'); return `${BIRDS[lang][+i % 20]} ${n}`; };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1223,8 +1217,7 @@ async function blogPageInner(req, env, url, h) {
         ${tags.length ? ' · ' + tags.map(g => `<a class="bl-tag" href="${blogUrl(lang, '', '?tag=' + encodeURIComponent(g))}">#${esc(tagLabel(g, lang))}</a>`).join(' ') : ''}</p>
     </header>
     ${post.cover ? `<figure class="bp-cover"><img src="${esc(post.cover)}" alt=""></figure>` : ''}
-    <div class="bp-body"${textLang !== lang ? ` lang="${textLang}"` : ''}>${bodyHtml}${post.src_lang && post.src_lang !== textLang && post['t_' + post.src_lang]
-      ? `<p class="bp-tr-note">${TR_NOTE[lang](post.src_lang, blogUrl(post.src_lang, post.slug))}</p>` : ''}</div>
+    <div class="bp-body"${textLang !== lang ? ` lang="${textLang}"` : ''}>${bodyHtml}</div>
     <div class="bp-actions"><button type="button" class="bp-like" aria-pressed="false"><span class="bp-heart">♥</span> <span class="bp-likes">${post.likes || 0}</span></button>
       <div class="bp-share-wrap"><button type="button" class="bp-share" aria-expanded="false" data-url="${SITE + blogUrl(lang, post.slug)}" data-title="${esc(title)}" data-img="${esc(post.cover ? (post.cover.startsWith('/') ? SITE + post.cover : post.cover) : '')}"
         data-l-copy="${t.copy}" data-l-copied="${t.copied}" data-l-email="${t.email}"><span aria-hidden="true">↗</span> ${t.share}</button></div>
