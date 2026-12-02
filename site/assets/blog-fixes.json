@@ -1,0 +1,117 @@
+{
+ "note": "02.12.2026: русские куски, которые переводчик пропустил (текст вне абзаца). Worker заменяет в b_en/b_lv один раз (meta blog_fix:<id>).",
+ "fixes": [
+  {
+   "id": "ru-left-1",
+   "slug": "site-news-advent-2026-invite-3",
+   "from": "Присмотритесь к нашей улочке повнимательнее: пять окошек сияют в золотых рамках — 6, 12, 19, 24 и 31 декабря. В эти дни подарки будут по-настоящему особенными. За большой красной дверью 24-го числа спрятано то, что ни в какую сумку не поместится, — пожалуй, это главный сюрприз всего календаря. А в самом финале, 31-го, откроется легендарное круглое окошко под флюгером, которое поставит в этой истории красивую точку.",
+   "en": "Take a closer look at our little street: five windows shine in golden frames — December 6, 12, 19, 24 and 31. On these days the gifts will be truly special. Behind the big red door on the 24th hides something that won't fit in any bag — perhaps the main surprise of the whole calendar. And at the very end, on the 31st, the legendary round window under the weather vane will open and put a beautiful final dot in this story.",
+   "lv": "Ieskatieties mūsu ieliņā uzmanīgāk: pieci lodziņi mirdz zelta rāmjos — 6., 12., 19., 24. un 31. decembrī. Šajās dienās dāvanas būs patiesi īpašas. Aiz lielajām sarkanajām durvīm 24. datumā paslēpts kaut kas tāds, kas neietilps nevienā somā, — iespējams, tas ir visa kalendāra galvenais pārsteigums. Bet pašās beigās, 31. datumā, atvērsies leģendārais apaļais lodziņš zem vējrādītāja, kas šim stāstam pieliks skaistu punktu."
+  },
+  {
+   "id": "ru-left-2",
+   "slug": "travel-week-1-day",
+   "from": "Наш пернатый герой в классическом берете позирует на фоне Эйфелевой башни или стеклянной пирамиды Лувра.",
+   "en": "Our feathered hero in a classic beret poses in front of the Eiffel Tower or the glass pyramid of the Louvre.",
+   "lv": "Mūsu spalvainais varonis klasiskā beretē pozē uz Eifeļa torņa vai Luvras stikla piramīdas fona."
+  },
+  {
+   "id": "ru-left-3",
+   "slug": "travel-week-1-day",
+   "from": "Урбан-скетч узкой улочки с брусчаткой и витринами пекарен, где гусь просто переходит дорогу. Либо же выберите отдельную витрину и добавьте туда гуся. Может он уже ест одну из булок, пока никто не заметил?",
+   "en": "An urban sketch of a narrow cobbled street with bakery windows, where a goose is simply crossing the road. Or pick a single shop window and add a goose to it. Maybe it's already eating one of the buns while nobody is looking?",
+   "lv": "Urban skice ar šauru bruģētu ieliņu un maiznīcu skatlogiem, kur zoss vienkārši šķērso ielu. Vai arī izvēlieties vienu skatlogu un ievietojiet tajā zosi. Varbūt tā jau ēd kādu no maizītēm, kamēr neviens neredz?"
+  },
+  {
+   "id": "ru-left-4",
+   "slug": "travel-week-day-2",
+   "from": "Уютный натюрморт:",
+   "en": "Cozy still life:",
+   "lv": "Mājīga klusā daba:"
+  },
+  {
+   "id": "ru-left-5",
+   "slug": "travel-week-day-2",
+   "from": "Крупный план — деревянный прилавок или плетеная корзина, доверху наполненная фактурными брецелями и хлебом.",
+   "en": "Close-up: a wooden counter or a wicker basket filled to the brim with textured pretzels and bread.",
+   "lv": "Tuvplāns — koka lete vai pīts grozs, līdz malām pilns ar faktūrainiem kliņģeriem un maizi."
+  },
+  {
+   "id": "ru-left-6",
+   "slug": "travel-week-day-2",
+   "from": "Здесь можно отвести душу на детальной прорисовке хрустящей корочки.",
+   "en": "Here you can really enjoy drawing every detail of the crispy crust.",
+   "lv": "Šeit varat no sirds izbaudīt kraukšķīgās garoziņas detalizētu zīmēšanu."
+  },
+  {
+   "id": "ru-left-7",
+   "slug": "travel-week-day-2",
+   "from": "Загляните за прилавок и покажите пекаря за работой. Замешивание теста на столе или извлечение противня из печи.",
+   "en": "Peek behind the counter and show the baker at work: kneading dough on the table or pulling a tray out of the oven.",
+   "lv": "Ieskatieties aiz letes un parādiet maiznieku darbā: mīklas mīcīšanu uz galda vai pannas izņemšanu no krāsns."
+  },
+  {
+   "id": "ru-left-8",
+   "slug": "travel-week-day-3",
+   "from": "Одинокая винтажная Vespa, припаркованная у потертой стены на узкой мощеной улочке.",
+   "en": "A lone vintage Vespa parked by a weathered wall on a narrow cobbled street.",
+   "lv": "Vientuļa vintage Vespa, novietota pie nobružātas sienas šaurā bruģētā ieliņā."
+  },
+  {
+   "id": "ru-left-9",
+   "slug": "travel-week-day-4",
+   "from": "Старый кожаный чемодан с потертыми углами, металлическими заклепками и багажными бирками.",
+   "en": "An old leather suitcase with scuffed corners, metal rivets and luggage tags.",
+   "lv": "Vecs ādas čemodāns ar nobružātiem stūriem, metāla kniedēm un bagāžas birkām."
+  },
+  {
+   "id": "ru-left-10",
+   "slug": "travel-week-day-5",
+   "from": "Легендарная красная телефонная будка или двухэтажный автобус на фоне размытой улицы и силуэта Биг-Бена.",
+   "en": "The legendary red phone box or a double-decker bus against a blurred street and the silhouette of Big Ben.",
+   "lv": "Leģendārā sarkanā telefona būdiņa vai divstāvu autobuss uz izplūdušas ielas un Big Bena silueta fona."
+  },
+  {
+   "id": "ru-left-11",
+   "slug": "travel-week-day-5",
+   "from": "Экстерьер. Та самая черная дверь с золотыми цифрами, массивным молотком и фонарем над входом.",
+   "en": "The exterior. That very black door with golden numbers, a heavy knocker and a lantern above the entrance.",
+   "lv": "Eksterjers. Tās pašas melnās durvis ar zelta cipariem, masīvu klauvēkli un laternu virs ieejas."
+  },
+  {
+   "id": "ru-left-12",
+   "slug": "travel-week-day-6",
+   "from": "Одинокий аппарат с напитками, ярко сияющий в полумраке глухого токийского переулка.",
+   "en": "A lone drinks vending machine glowing brightly in the dusk of a quiet Tokyo back alley.",
+   "lv": "Vientuļš dzērienu automāts, kas spoži mirdz klusas Tokijas sānieliņas pustumsā."
+  },
+  {
+   "id": "ru-left-13",
+   "slug": "travel-week-last-day",
+   "from": "Классическая деревянная хижина традиционного красного цвета на берегу холодной воды или на фоне густого елового леса.",
+   "en": "A classic wooden cabin in the traditional red colour on the shore of cold water or against a dense spruce forest.",
+   "lv": "Klasiska koka būdiņa tradicionālajā sarkanajā krāsā auksta ūdens krastā vai uz bieza egļu meža fona."
+  },
+  {
+   "id": "ru-left-14",
+   "slug": "travel-week-last-day",
+   "from": "Уютный привал на свежем воздухе. Две белые эмалированные кружки с горячим кофе на переднем плане, а позади — закопченный металлический чайник, греющийся на костре среди камней и дров. Сфокусируйтесь на передаче контраста между прохладным лесом и теплым светом живого огня, а также поработайте над отражениями деревьев в темном напитке.",
+   "en": "A cozy rest stop in the open air. Two white enamel mugs of hot coffee in the foreground, and behind them a sooty metal kettle warming over a campfire among stones and firewood. Focus on the contrast between the cool forest and the warm light of the live fire, and work on the reflections of the trees in the dark drink.",
+   "lv": "Mājīgs atpūtas brīdis brīvā dabā. Priekšplānā divas baltas emaljētas krūzes ar karstu kafiju, bet aiz tām — nokvēpusi metāla tējkanna, kas silst ugunskurā starp akmeņiem un malku. Koncentrējieties uz kontrastu starp vēso mežu un dzīvās uguns silto gaismu, kā arī pastrādājiet pie koku atspulgiem tumšajā dzērienā."
+  },
+  {
+   "id": "ru-left-15",
+   "slug": "travel-week-last-day",
+   "from": "Массивный лесной валун, густо поросший мхом, с высеченным на нем символом восьмиконечной звезды. Отличный вызов — передать фактуру шершавого камня, мягкость зелени и таинственную полутень густого хвойного леса на заднем плане.",
+   "en": "A massive forest boulder thickly overgrown with moss, with an eight-pointed star carved into it. A great challenge: convey the texture of rough stone, the softness of the greenery and the mysterious half-light of the dense coniferous forest in the background.",
+   "lv": "Masīvs meža laukakmens, biezi apaudzis ar sūnām, ar tajā iekaltu astoņstaru zvaigzni. Lielisks izaicinājums — attēlot raupjā akmens faktūru, zaļumu maigumu un biezā skuju meža noslēpumaino pusēnu fonā."
+  },
+  {
+   "id": "ru-left-16",
+   "slug": "weekly-polly-issue-no-8",
+   "from": "Кто-то наверняка скажет, какие ужасные граффити. А я вижу в этом синергию. Красота и уродство. Разве не в этом смысл, заметить что то завораживающее в самых обычных вещах.",
+   "en": "Someone will surely say: what terrible graffiti. But I see synergy in it. Beauty and ugliness. Isn't that the whole point — to notice something mesmerizing in the most ordinary things?",
+   "lv": "Kāds noteikti teiks — cik briesmīgi grafiti. Bet es tajā redzu sinerģiju. Skaistums un neglītums. Vai tad ne tajā ir jēga — pamanīt ko valdzinošu pašās parastākajās lietās?"
+  }
+ ]
+}

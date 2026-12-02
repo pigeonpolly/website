@@ -25,6 +25,15 @@
       const a = wrap(pre), b = wrap(post);
       if (a) f.before(a); if (b) f.after(b);
     });
+    // текст прямо в статье, не в абзаце («<b>Заголовок:</b> текст…» из Google Docs) — в абзац, иначе переводчик его пропускает (02.12.2026)
+    const BLOCK = /^(P|H[1-6]|UL|OL|LI|BLOCKQUOTE|FIGURE|HR|DIV|SECTION|TABLE|PRE|IFRAME)$/;
+    const wrapLoose = el => {
+      let run = [];
+      const flush = () => { if (run.some(n => n.textContent.trim())) { const p = document.createElement('p'); run[0].before(p); run.forEach(n => p.append(n)); } run = []; };
+      [...el.childNodes].forEach(n => { if (n.nodeType === 1 && BLOCK.test(n.tagName)) { flush(); if (/^(BLOCKQUOTE|DIV|SECTION)$/.test(n.tagName) && n.querySelector('p, h2, h3, ul, ol, figure')) wrapLoose(n); } else run.push(n); });
+      flush();
+    };
+    wrapLoose(box);
     return box.innerHTML;
   };
   const fnToChips = html => fixFigures(String(html || '')).replace(FN_RE, (m, inner) => fnChip(inner));
@@ -1144,7 +1153,8 @@
           autoSlug();
         }
         $('#be-src').value = from; // запоминаем язык оригинала (вкладка при открытии редактора)
-        status(`Готово! Проверьте переводы во вкладках ${targets.map(x => x.toUpperCase()).join(' и ')} — их можно поправить.`);
+        const left = ruLeft(collect());
+        status(left.length ? `⚠ Перевод готов, но остался русский текст — поправьте его: ${esc(left.join(' · '))}` : `Готово! Проверьте переводы во вкладках ${targets.map(x => x.toUpperCase()).join(' и ')} — их можно поправить.`);
         touch();
       } catch (e) { status(errText(e)); prog.querySelectorAll('.be-prog:not(.done) em').forEach(x => { x.textContent = 'остановлено'; }); }
       btns.forEach(x => { x.disabled = false; });
@@ -1163,6 +1173,8 @@
       const d = collect(); d.status = b.dataset.save;
       if (b.hasAttribute('data-now')) { d.now = true; if (!(d.published_at && d.published_at <= Date.now() / 1000)) delete d.published_at; } // сейчас (или прошедшая дата, выбранная руками)
       if (!d.t_ru.trim() && !d.t_en.trim() && !d.t_lv.trim()) { status(ERR.title); return; }
+      const left = ruLeft(d);
+      if (d.status === 'published' && left.length && !confirm(`В переводе остался русский текст:\n\n${left.join('\n')}\n\nОпубликовать всё равно?`)) return;
       const empty = LANGS.map(x => x[0]).filter(l => !d['t_' + l].trim());
       if (d.status === 'published' && empty.length && !confirm(`Нет версии ${empty.map(x => x.toUpperCase()).join(' и ')} — там будет показан текст на другом языке. Всё равно опубликовать?`)) return;
       app.querySelectorAll('[data-save]').forEach(x => { x.disabled = true; });
@@ -1213,6 +1225,15 @@
     return out;
   }
 
+  // русские слова во вкладках EN/LV (переводчик что-то пропустил) — до 6 кусочков «EN: …»
+  const ruLeft = d => {
+    const out = [];
+    for (const l of ['en', 'lv']) for (const k of ['t_', 'd_', 'b_']) {
+      const txt = stripHtml(String(d[k + l] || '').replace(/\[\[[\s\S]*?\]\]/g, ' '));
+      for (const m of txt.matchAll(/[^.!?\n]*[а-яё]{3,}[^.!?\n]*/gi)) if (out.length < 6) out.push(`${l.toUpperCase()}: ${m[0].trim().slice(0, 70)}…`);
+    }
+    return out;
+  };
   const plainText = v => { const x = document.createElement('textarea'); x.innerHTML = String(v || ''); return x.value; };
   // делим статью на кусочки для переводчика и собираем обратно
   function splitForTranslation(ru, from) {

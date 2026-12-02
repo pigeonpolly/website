@@ -104,7 +104,8 @@ function ensureBlogSchema(env) {
   return (async () => {
     let drafts = '';
     try { const r = await env.ASSETS.fetch(new Request(SITE + '/assets/blog-drafts.json')); if (r.ok) drafts = await r.text(); } catch (e) { /* нет файла */ }
-    const ver = strHash(ensureBlogSchemaRun.toString() + importDrafts.toString() + drafts);
+    try { const r = await env.ASSETS.fetch(new Request(SITE + '/assets/blog-fixes.json')); if (r.ok) drafts += await r.text(); } catch (e) { /* нет файла */ }
+    const ver = strHash(ensureBlogSchemaRun.toString() + importDrafts.toString() + applyFixes.toString() + drafts);
     try { if (((await env.DB.prepare("SELECT value FROM meta WHERE key = 'blog_schema_ver'").first()) || {}).value === ver) { ready = true; return; } } catch (e) { /* новая база */ }
     if (await ensureBlogSchemaRun(env)) await env.DB.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES ('blog_schema_ver', ?)").bind(ver).run().catch(() => {});
   })();
@@ -166,8 +167,29 @@ async function ensureBlogSchemaRun(env) {
     await env.DB.prepare("INSERT INTO meta (key, value) VALUES ('blog_tags_v1', '1') ON CONFLICT(key) DO UPDATE SET value = '1'").run().catch(() => {});
   }
   const ok = await importDrafts(env).then(() => true, e => { console.error('drafts', e); return false; });
+  const okFix = await applyFixes(env).then(() => true, e => { console.error('blog-fixes', e); return false; });
   ready = true;
-  return ok; // черновики не загрузились — метку не ставим, попробуем при следующем запуске
+  return ok && okFix; // черновики или правки не загрузились — метку не ставим, попробуем при следующем запуске
+}
+
+// правки текста статей, сделанные Claude (доступа к D1 у него нет): site/assets/blog-fixes.json — {id, slug, from, en, lv}:
+// кусок `from` (русский, который переводчик пропустил) в b_en/b_lv заменяется переводом; каждая правка один раз (meta blog_fix:<id>)
+async function applyFixes(env) {
+  const r = await env.ASSETS.fetch(new Request(SITE + '/assets/blog-fixes.json'));
+  if (!r.ok) return;
+  const list = ((await r.json()).fixes || []).filter(f => f && f.id && f.slug && f.from);
+  if (!list.length) return;
+  const done = new Set((await env.DB.prepare("SELECT key FROM meta WHERE key LIKE 'blog_fix:%'").all()).results.map(x => x.key));
+  for (const f of list) {
+    if (done.has('blog_fix:' + f.id)) continue;
+    const p = await env.DB.prepare('SELECT id, b_en, b_lv FROM blog_posts WHERE slug = ?').bind(f.slug).first();
+    if (p) {
+      const b_en = f.en ? String(p.b_en || '').split(f.from).join(f.en) : p.b_en, b_lv = f.lv ? String(p.b_lv || '').split(f.from).join(f.lv) : p.b_lv;
+      if (b_en !== p.b_en || b_lv !== p.b_lv) await env.DB.prepare('UPDATE blog_posts SET b_en = ?, b_lv = ? WHERE id = ?').bind(b_en, b_lv, p.id).run();
+      else console.error('blog-fixes: не найдено', f.id, f.slug);
+    }
+    await env.DB.prepare("INSERT INTO meta (key, value) VALUES (?, '1') ON CONFLICT(key) DO NOTHING").bind('blog_fix:' + f.id).run();
+  }
 }
 
 // черновики, написанные Claude (доступа к D1 у него нет): site/assets/blog-drafts.json → в «Черновики» редактора, каждый один раз (meta blog_draft:<slug>)
