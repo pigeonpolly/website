@@ -1,4 +1,4 @@
-# Crooked First — тексты для Amazon KDP и Ko-fi (EN)
+# Crooked First — тексты для KDP и Ko-fi (EN)
 
 ## KDP: поля книги
 
@@ -40,7 +40,7 @@ Inside: mugs, streets, breakfast tables, a pigeon with a job, a snail with a cof
 
 ---
 
-## Amazon Book Description (вставить в поле Description, HTML разрешён)
+## Book Description (вставить в поле Description, HTML разрешён)
 
 ```html
 <b>I thought you needed talent to draw. Turns out you need about two hundred cubes.</b>
@@ -87,7 +87,6 @@ Crooked First is the backstage of my watercolour sketchbook: the crooked first v
 - A six-week lunch-break drawing plan, a practice grid and a page for your own character
 - Painted by hand on paper, not AI, not stock
 
-The printed paperback is on Amazon: [ссылка после публикации].
 
 This is a digital download: nothing will be shipped.
 

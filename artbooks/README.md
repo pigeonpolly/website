@@ -1,4 +1,4 @@
-# Артбуки для Amazon KDP
+# Артбуки для печати (KDP)
 
 Две книги, свёрстаны кодом (HTML → PDF через Chromium, шрифты вшиты: Fraunces, Karla, Caveat — все OFL, для печати можно).
 

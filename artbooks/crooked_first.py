@@ -1018,7 +1018,7 @@ page(A(inner_x(0.8, 4.3, s), 0.7, 4.3,
        '<p><b>Also by Alina Otkinska</b><br><i>Ink Sketching: Creative Guide</i><br><i>Watercolor Sketches: Creative Guide</i></p>'
        '<p><b>pigeonpolly.com</b> — free lessons, palettes from every painting, a drawing challenge, and the island of Wobbleland.<br>Instagram · Pinterest · Patreon: <span class="fill">@handle</span></p></div>')
      + art('polly-7years', outer_x(0.45, 2.7, s), 1.0, 2.7, 2.4, 3, 'tr')[0]
-     + note(outer_x(0.5, 2.6, s), 3.75, 2.6, 'if this book helped — a short review on amazon helps more than you\'d think. if it didn\'t, draw a cube and try again.', -2), th)
+     + note(outer_x(0.5, 2.6, s), 3.75, 2.6, 'if this book helped — a short review helps more than you\'d think. if it didn\'t, draw a cube and try again.', -2), th)
 if b.side() == 'verso':
     b.add('', folio=False, free=A(1.2, 3.5, 6.1, '<div class="hand big" style="text-align:center;font-size:28pt">the end.<br>now go and draw a mug.</div>'))
 
