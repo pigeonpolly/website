@@ -10,7 +10,7 @@ const ALT = JSON.parse(fs.readFileSync(path.join(R, 'src', 'pixalt.json'), 'utf8
 const em = new Set(), seg = new Intl.Segmenter();
 const add = e => { if (typeof e !== 'string' || !e || e.startsWith('t:') || !/\p{Extended_Pictographic}/u.test(e) || /[a-zāēīūšž]/i.test(e)) return; for (const s of seg.segment(ALT[e] || e)) em.add(s.segment); Object.keys(ALT).forEach(k => { if (e.includes(k)) for (const s of seg.segment(ALT[k])) em.add(s.segment); }); };
 const walk = o => { if (Array.isArray(o)) { if (o.length >= 4 && typeof o[0] === 'string' && typeof o[3] === 'string') add(o[3]); o.forEach(walk); } else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => { if (k === 'e' || k === 'pic') add(v); walk(v); }); };
-ctx.window.LESSONS.forEach(walk); walk(ctx.window.EXTRA || {});
+ctx.window.LESSONS.forEach(walk); walk(ctx.window.EXTRA || {}); walk(ctx.window.MISSIONS || {});
 const out = {}, miss = [];
 const strip = s => s.replace(/️/g, '');
 for (const e of em) {

@@ -38,12 +38,12 @@ window.EXTRA = {
   },
   8: {
     facts: ['Bokmålā «es» ir *jeg*, nynorskā — *eg*, bet dialektos skan arī *æ*, *e* un *i*.', '*Være* (būt) tagadnē ir viena forma visiem: *jeg er, du er, vi er* — vēl vienkāršāk nekā angļu *am, is, are*.', 'Vārds *norsk* nozīmē gan «norvēģu», gan «norvēģiski»: *Jeg snakker norsk*.'],
-    video: [['KO0TSn-PRNU', 'God morgen alle sammen — barnesang med tekst', 'b'], ['1Tdcp7LZiek', 'Norwegian A1 Grammar', 'm']],
+    video: [['KO0TSn-PRNU', 'God morgen alle sammen — barnesang med tekst', 'b'], ['LsmoWPD43Sg', 'Norwegian for beginners: Personal Pronouns (Bokmål)', 'm']],
     rules: [['es, tu, viņš, viņa', '*jeg, du, han, hun*'], ['mēs, jūs, viņi', '*vi, dere, de*'], ['būt — visām personām', '*er*: *jeg er, de er*'], ['Valodu nosaukumi raksta…', 'ar mazo burtu: *norsk, latvisk*']]
   },
   9: {
     facts: ['Tagadnē darbības vārdam ir viena forma visām personām: *jeg spiser, hun spiser, de spiser*.', 'Senskandināvu valodā pirms ~800 gadiem darbības vārdi mainījās pēc personām — gluži kā latviski. Mūsdienu norvēģu valoda tās galotnes zaudēja.', 'Infinitīvu ievada *å*: *å spise* — tāpat kā angļu *to eat*.'],
-    video: [['1Tdcp7LZiek', 'Norwegian A1 Grammar', 'm']],
+    video: [['MDd4MCQxPa8', 'Simple Norwegian #5 — Pronouns & Present Tense', 'm'], ['ziLQOQQIufY', 'Norwegian verbs for total beginners (A1)', 'm']],
     rules: [['Tagadnes forma', 'infinitīvs + *r*: *spise → spiser*'], ['Arī vienzilbes vārdiem', '*å gå → går*, *å se → ser*'], ['Izņēmumi', '*er, gjør, sier, vet, spør*'], ['Infinitīva zīme', '*å*: *å lese*']]
   },
   10: {
@@ -78,7 +78,7 @@ window.EXTRA = {
   },
   16: {
     facts: ['*Ikke* ir viens no biežākajiem vārdiem norvēģu valodā.', 'Norvēģi runā pieticīgi: *ikke så verst* («ne tik slikti») nozīmē «diezgan labi».', 'Rakstnieks Aksels Sandemūse 1933. gadā aprakstīja *Janteloven* — nerakstītu likumu «nedomā, ka esi kaut kas īpašs».'],
-    video: [['jslS8vCuPUw', 'Lingu forklarer: V2 (verb på plass 2)', 'm']],
+    video: [['IOcBYc54tO4', 'How to say «not» in Norwegian and where to place «ikke»', 'm'], ['Z37edgM-mZ0', 'Norwegian negation: ikke, ingen and ikke noe', 'm']],
     rules: [['ne', '*ikke* — aiz darbības vārda'], ['nekad · vienmēr · bieži', '*aldri · alltid · ofte*'], ['neviens · nekas', '*ingen · ingenting*'], ['vai ne?', '*ikke sant?*']]
   },
   17: {
@@ -98,12 +98,12 @@ window.EXTRA = {
   },
   20: {
     facts: ['Nedēļas dienas nosauktas pēc ziemeļu dieviem: *onsdag* — Odina diena, *torsdag* — Tora diena, *fredag* — Frigas diena.', '*Lørdag* senāk nozīmēja «mazgāšanās diena».', 'Dienas un mēnešus raksta ar mazo burtu: *mandag, januar*.'],
-    video: [['wp15SA3L_tw', 'Ukedagene sang — mandag, tirsdag…', 'b'], ['nKkrAhOEzO0', 'Årstider sang — lær om de fire årstider', 'b']],
+    video: [['52YAPu822qo', 'Mandag, tirsdag — klapp, klapp, klapp', 'b'], ['yJTV-U1Zw7k', 'En sang om månedene', 'b'], ['wDxVmZJRCgI', 'Årstider — lær om årstidene', 'b']],
     rules: [['pirmdiena… svētdiena', '*mandag, tirsdag, onsdag, torsdag, fredag, lørdag, søndag*'], ['pirmdien', '*på mandag*'], ['ziema, pavasaris, vasara, rudens', '*vinter, vår, sommer, høst*'], ['janvārī', '*i januar*']]
   },
   21: {
     facts: ['Neapjauc *skal* (taisos, būs) un *skål!* — «priekā!» (un arī bļoda).', 'Pēc modālā darbības vārda nāk infinitīvs bez *å*: *Jeg kan svømme.*', 'Norvēģijā darbojas *allemannsretten*: katrs drīkst staigāt pa dabu, arī privātā zemē, un uzcelt telti — ievērojot noteikumus.'],
-    video: [['4pP8n-g6yXQ', 'Lær norske modalverb raskt', 'm'], ['y_fqeqVi9V4', 'Norwegian Language: Modal Help Verbs', 'm']],
+    video: [['4pP8n-g6yXQ', 'Norske modale verb — med eksempler', 'm'], ['y_fqeqVi9V4', 'Norwegian Language: Modal Help Verbs', 'm']],
     rules: [['varu, protu', '*kan*'], ['gribu', '*vil*'], ['taisos, būs', '*skal*'], ['vajag, jā-', '*må*']]
   },
   22: {
@@ -113,7 +113,7 @@ window.EXTRA = {
   },
   23: {
     facts: ['Salām lieto *på*: *på Røst, på Lofoten*, bet pilsētām un valstīm — *i*: *i Oslo, i Norge*.', 'Norvēģu sakāmvārds: *Det finnes ikke dårlig vær, bare dårlige klær* — «nav slikta laika, ir tikai slikts apģērbs».', 'Bergena ir viena no lietainākajām pilsētām Eiropā.'],
-    video: [['Xl6Pn172cmA', 'Regn, regn — LooLoo Barnesanger på norsk', 'b'], ['KQtsHzjCG7U', 'Se, nå snør det! — og andre vintersanger', 'b']],
+    video: [['Xl6Pn172cmA', 'Regn, regn — LooLoo Barnesanger på norsk', 'b'], ['A7TE2fPQlhc', 'Regnsangen — barnesang om regn', 'b'], ['hmOauZOcAtE', '«På» or «i»? The Norwegian preposition mistake', 'm'], ['qmfchoq57pA', 'Simple Norwegian #17 — Weather & Seasons', 'm']],
     rules: [['pilsētā, valstī', '*i Oslo, i Norge*'], ['salā, uz', '*på Røst, på bordet*'], ['uz (kurieni) · no', '*til · fra*'], ['Līst. · Snieg.', '*Det regner. · Det snør.*']]
   },
   24: {

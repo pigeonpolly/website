@@ -117,7 +117,7 @@
   // emoji → iebūvēta Fluent bilde (src/pix.js); ja bildes nav — pats emoji
   const SEG = (() => { try { const g = new Intl.Segmenter(); return e => [...g.segment(e)].map(x => x.segment); } catch (x) { return e => [...e]; } })();
   const PX = e => SEG((window.PIXALT || {})[e] || e).map(c => { const b = (window.PIX || {})[c.replace(/️/g, '')]; return b ? `<svg class="px" viewBox="0 0 32 32" aria-hidden="true">${b}</svg>` : c.trim() ? `<span class="pxe">${esc(c)}</span>` : ''; }).join('');
-  const PXSEL = '.ob-e, .rd-e, .vz-de, .pron .e, .vz-tp .e, .vz-sc i, .fc-e';
+  const PXSEL = '.ob-e, .rd-e, .vz-de, .pron .e, .vz-tp .e, .vz-sc i, .fc-e, .sc-e';
   const pxify = root => $$(PXSEL, root).forEach(el => { if (el.dataset.px || el.children.length) return; const t = el.textContent.trim(); if (t) { el.innerHTML = PX(t); el.dataset.px = 1; } });
   const glyphs = e => { try { return [...new Intl.Segmenter().segment(e)].length; } catch (x) { return e.length > 3 ? 2 : 1; } };
   function pic(e, art, y) {
@@ -202,10 +202,11 @@
       case 'match': return ans === it.a;
       case 'gap': return [].concat(it.a).some(a => norm(a) === norm(ans));
       case 'order': return [it.w].concat(it.alt || []).some(a => norm(a) === norm(ans));
+      case 'steps': return Array.isArray(ans) && ans.length === it.steps.length && ans.every((k, i) => k === i);
     }
     return false;
   }
-  const rightText = (ex, it) => ex.type === 'choice' ? it.o[it.a] : ex.type === 'tf' ? (it.a ? 'Patiesi' : 'Nepatiesi') : ex.type === 'sort' ? ex.cats[it.a] : ex.type === 'gap' ? [].concat(it.a)[0] : ex.type === 'order' ? it.w : it.a;
+  const rightText = (ex, it) => ex.type === 'steps' ? it.steps.map((x, i) => `${i + 1}) ${x}`).join(' · ') + (it.extra && it.extra.length ? ` — lieki: ${it.extra.join('; ')}` : '') : ex.type === 'choice' ? it.o[it.a] : ex.type === 'tf' ? (it.a ? 'Patiesi' : 'Nepatiesi') : ex.type === 'sort' ? ex.cats[it.a] : ex.type === 'gap' ? [].concat(it.a)[0] : ex.type === 'order' ? it.w : it.a;
   const KEYS = `<span class="keys">${['æ', 'ø', 'å'].map(k => `<button type="button" data-key="${k}" tabindex="-1">${k}</button>`).join('')}</span>`;
 
   function itemHTML(ex, it, i, key, a) {
@@ -225,6 +226,11 @@
         const pool = shuffle(words.map((w, k) => k), key + i + it.w).filter(k => !built.includes(k));
         return `${it.lv ? `<div class="lvh">${fmt(it.lv)}</div>` : ''}<div class="chips built" data-built>${built.map(k => `<button type="button" class="chip" data-k="${k}">${esc(words[k])}</button>`).join('')}</div><div class="chips" data-pool>${pool.map(k => `<button type="button" class="chip" data-k="${k}">${esc(words[k])}</button>`).join('')}</div>`;
       }
+      case 'steps': {
+        const all = it.steps.concat(it.extra || []), built = Array.isArray(a) ? a : [];
+        const pool = shuffle(all.map((w, k) => k), key + i + 'st').filter(k => !built.includes(k));
+        return `${it.q ? `<div>${fmt(it.q)}</div>` : ''}<div class="st-h">Mana secība:</div><div class="chips built steps" data-built>${built.map(k => `<button type="button" class="chip" data-k="${k}">${fmt(all[k])}</button>`).join('')}</div><div class="st-h">Soļi (lieki paliek šeit):</div><div class="chips steps" data-pool>${pool.map(k => `<button type="button" class="chip" data-k="${k}">${fmt(all[k])}</button>`).join('')}</div>`;
+      }
       case 'match': {
         const opts = shuffle(ex.pairs.map(p => p[1]), key);
         return `<div class="mrow"><i class="no">${esc(it.q)}</i><select class="m" name="${name}"><option value="">— izvēlies —</option>${opts.map(o => `<option${a === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></div>`;
@@ -232,18 +238,26 @@
     }
     return '';
   }
+  // aina virs uzdevuma (lessons/missions.js): {pic: {bg, items: [{e, x, y, s, n}]}} vai {html: '…'}
+  const SCBG = { room: 'linear-gradient(#f7efe4, #efe0cc)', sea: 'linear-gradient(#cfe8ff 55%, #5aa0d8 55%)', street: 'linear-gradient(#dcecff 60%, #c9c3b8 60%)', kitchen: 'linear-gradient(#fff6e6 65%, #e8d2b4 65%)', snow: 'linear-gradient(#dfeaf7 60%, #ffffff 60%)', night: 'linear-gradient(#1d2450 60%, #2f5f8f 60%)', park: 'linear-gradient(#d8f0ff 55%, #a9d98a 55%)', cafe: 'linear-gradient(#f6e9dc 62%, #b98a62 62%)' };
+  function sceneHTML(sc) {
+    if (!sc) return '';
+    if (sc.html) return `<div class="scene-h">${trHTML(sc.html)}</div>`;
+    const P = sc.pic; if (!P) return '';
+    return `<div class="scene" style="background:${SCBG[P.bg] || SCBG.room}" role="img" aria-label="${esc(P.alt || 'Attēls')}">${P.items.map(it => `<span class="sc-it" style="left:${it.x}%;top:${it.y}%;--s:${it.s || 48}px">${String(it.e).startsWith('t:') ? `<span class="sc-t">${esc(it.e.slice(2))}</span>` : `<span class="sc-e">${esc(it.e)}</span>`}${it.n ? `<b class="sc-n">${it.n}</b>` : ''}</span>`).join('')}</div>`;
+  }
   function exHTML(ex, key, title) {
     const R = (S.r[cur.n] || {})[key];
     const items = itemsOf(ex);
     if (ex.type === 'free') {
-      return `<section class="ex" data-key="${key}" data-type="free"><h3>${fmt(title || ex.t || 'Raksti pats')}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}<ol>${items.map((it, i) => `<li>${fmt(it.q)}<textarea class="free" data-i="${i}">${esc((R && R.a && R.a[i]) || '')}</textarea>${KEYS}<div class="model" hidden>Paraugs: ${fmt(it.model)}</div></li>`).join('')}</ol><div class="foot"><button type="button" class="btn" data-act="model">Parādīt paraugu</button><span class="score lvh">Šo uzdevumu nevērtē — salīdzini ar paraugu.</span></div></section>`;
+      return `<section class="ex" data-key="${key}" data-type="free"><h3>${fmt(title || ex.t || 'Raksti pats')}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}${sceneHTML(ex.scene)}<ol>${items.map((it, i) => `<li>${fmt(it.q)}<textarea class="free" data-i="${i}">${esc((R && R.a && R.a[i]) || '')}</textarea>${KEYS}${it.kw ? `<div class="lvh">Izmanto vārdus: ${it.kw.map(k => `<i class="no">${esc(k)}</i>`).join(', ')}</div><div class="kw" hidden></div>` : ''}<div class="model" hidden>Paraugs: ${fmt(it.model)}</div></li>`).join('')}</ol><div class="foot"><button type="button" class="btn" data-act="model">${items.some(x => x.kw) ? 'Pārbaudīt un parādīt paraugu' : 'Parādīt paraugu'}</button><span class="score lvh">Šo uzdevumu nevērtē — salīdzini ar paraugu.</span></div></section>`;
     }
     const A = R && R.a ? R.a : [];
-    const head = `<section class="ex" data-key="${key}" data-type="${ex.type}"><h3>${fmt(title || ex.t)}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}`;
+    const head = `<section class="ex" data-key="${key}" data-type="${ex.type}"><h3>${fmt(title || ex.t)}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}${sceneHTML(ex.scene)}`;
     const foot = `<div class="foot"><button type="button" class="btn pri" data-act="check">Pārbaudīt</button><button type="button" class="btn" data-act="reset">Mēģināt vēlreiz</button><span class="score"></span></div></section>`;
     if (ex.type === 'match') return head + matchHTML(ex, key, A) + foot;
     if (ex.type === 'sort') return head + sortHTML(ex, key, A) + foot;
-    return `<section class="ex" data-key="${key}" data-type="${ex.type}"><h3>${fmt(title || ex.t)}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}<ol>${items.map((it, i) => `<li data-i="${i}">${itemHTML(ex, it, i, key, R && R.a ? R.a[i] : undefined)}<div class="fb" hidden></div></li>`).join('')}</ol><div class="foot"><button type="button" class="btn pri" data-act="check">Pārbaudīt</button><button type="button" class="btn" data-act="reset">Mēģināt vēlreiz</button><span class="score"></span></div></section>`;
+    return `<section class="ex" data-key="${key}" data-type="${ex.type}"><h3>${fmt(title || ex.t)}</h3>${ex.h ? `<p class="h">${fmt(ex.h)}</p>` : ''}${sceneHTML(ex.scene)}<ol>${items.map((it, i) => `<li data-i="${i}">${itemHTML(ex, it, i, key, R && R.a ? R.a[i] : undefined)}<div class="fb" hidden></div></li>`).join('')}</ol><div class="foot"><button type="button" class="btn pri" data-act="check">Pārbaudīt</button><button type="button" class="btn" data-act="reset">Mēģināt vēlreiz</button><span class="score"></span></div></section>`;
   }
   // 🔗 savieno pārus: pieskaries kreisajam, tad labajam (vai otrādi); pāri iekrāsojas vienā krāsā
   const isNo = (ex, side) => side === 'l' ? !ex.lvLeft : !!ex.noRight;
@@ -293,7 +307,7 @@
       if (ex.type === 'sort') { const ch = $(`.bk-c[data-i="${i}"]`, sec), col = ch && ch.closest('.bk-col'); return col ? +col.dataset.c : undefined; }
       if (ex.type === 'gap') return $('input', li).value;
       if (ex.type === 'match') return li.dataset.ans || '';
-      if (ex.type === 'order') return $$('[data-built] .chip', li).map(b => +b.dataset.k);
+      if (ex.type === 'order' || ex.type === 'steps') return $$('[data-built] .chip', li).map(b => +b.dataset.k);
       const s = $('.opt.sel', li); if (!s) return undefined;
       const v = s.dataset.v; return ex.type === 'tf' ? v === 'true' : +v;
     });
@@ -336,7 +350,7 @@
   const DECK = { cards: [], all: [], i: 0, back: false, set: 'w', n: 0 };
   function deckCards(L, set) {
     if (set === 'r') return (((window.EXTRA || {})[L.n] || {}).rules || []).map(r => ({ f: `<div class="fc-q">${fmt(r[0])}</div>`, b: `<div class="fc-a">${fmt(r[1])}</div>` }));
-    return (L.words || []).map(w => { const art = artOf(w[0]); return { say: sayNo(w[0]), f: `${w[3] ? `<div class="ob-p fc-p">${pic(w[3], art, w[4])}</div>` : ''}<div class="fc-w${art ? ' g-' + art : ''}">${art ? `<i>${art}</i> ` + esc(w[0].slice(art.length + 1)) : esc(w[0])}</div>`, b: `<div class="fc-w">${esc(w[0])}</div>${w[2] ? `<div class="fc-tr">${trx('[' + esc(w[2]) + ']')}</div>` : ''}<div class="fc-a">${esc(w[1])}</div>` }; });
+    return (L.words || []).map(w => { const art = artOf(w[0]); return { say: sayNo(w[0]), f: `${w[3] ? `<div class="ob-p fc-p">${pic(w[3], art, w[4])}</div>` : ''}<div class="fc-w${art ? ' g-' + art : ''}">${art ? `<i>${art}</i> ` + esc(w[0].slice(art.length + 1)) : esc(w[0])}</div>`, b: `<div class="fc-w">${esc(w[0])}</div>${w[2] ? `<div class="fc-tr">${trx('[' + esc(w[2]) + ']')}</div>` : ''}<div class="fc-a">${esc(w[1])}</div>`, r: `<div class="fc-q">Kā norvēģiski?</div><div class="fc-a fc-big">${esc(w[1])}</div>` }; });
   }
   function deckHTML(L) {
     const nw = (L.words || []).length, nr = ((((window.EXTRA || {})[L.n]) || {}).rules || []).length;
@@ -354,13 +368,14 @@
     $$('[data-fcset]', root).forEach(b => b.classList.toggle('on', b.dataset.fcset === DECK.set));
     const c = DECK.cards[DECK.i], card = $('.fc-card', root), inn = $('.fc-in', root);
     if (!c) { inn.innerHTML = `<div class="fc-done">🎉 Visas kartītes ir apgūtas!<br><span>Spied «🔀 Sajaukt», lai atkārtotu vēlreiz.</span></div>`; card.classList.remove('back'); $('.fc-n', root).textContent = `0 / ${DECK.n}`; return; }
-    const front = DECK.rev ? c.b : c.f, back = DECK.rev ? c.f : c.b;
+    // «Otrādi»: priekšā tikai latviski (vārdiem — c.r), aizmugurē — norvēģu vārds, izruna un tulkojums
+    const front = DECK.rev ? (c.r || c.b) : c.f, back = DECK.rev ? (c.r ? c.b : c.f) : c.b;
     inn.innerHTML = DECK.back ? back : front; card.classList.toggle('back', DECK.back);
     $('.fc-n', root).textContent = `${DECK.i + 1} / ${DECK.cards.length}`;
     pxify(root);
   }
   function deckAct(a, t) {
-    if (a === 'say') { const c = DECK.cards[DECK.i]; if (c && c.say) toggle(c.say); return; }
+    if (a === 'say') { const c = DECK.cards[DECK.i]; if (c && c.say && !(DECK.rev && !DECK.back)) toggle(c.say); return; } // «Otrādi»: skaņu tikai pēc apgriešanas, lai nepasaka atbildi
     if (a === 'flip') { if (DECK.cards[DECK.i]) { DECK.back = !DECK.back; deckShow(); } return; }
     if (a === 'mix') return deckStart(DECK.set, true);
     if (a === 'rev') { DECK.rev = !DECK.rev; t.classList.toggle('on', DECK.rev); DECK.back = false; return deckShow(); }
@@ -399,7 +414,7 @@
     if (L.story && L.story.p.filter(p => hasAud(p[0])).length >= 3 && L.listenQ) out.push(['lq', L.listenQ]);
     return (LISTEN[L.n] = out);
   }
-  const exList = L => { const out = []; (L.ex || []).forEach((e, k) => out.push(['e' + k, e])); const a = autoMatch(L); if (a) out.push(['w', a]); autoListen(L).forEach(x => out.push(x)); if (L.story && L.story.q) out.push(['s', L.story.q]); return out; };
+  const exList = L => { const out = []; (L.ex || []).forEach((e, k) => out.push(['e' + k, e])); (((window.MISSIONS || {})[L.n]) || []).forEach((e, k) => out.push(['m' + k, e])); const a = autoMatch(L); if (a) out.push(['w', a]); autoListen(L).forEach(x => out.push(x)); if (L.story && L.story.q) out.push(['s', L.story.q]); return out; };
   function lessonPct(L) {
     const r = S.r[L.n] || {}; let ok = 0, t = 0;
     exList(L).forEach(([k, e]) => { if (e.type === 'free') return; const n = itemsOf(e).length; t += n; if (r[k]) ok += r[k].ok; });
@@ -572,7 +587,10 @@
     if (t.dataset.act === 'exam-retry') { if (S.exam) S.exam.view = 0; save(); exam(); return; }
     if (!sec || !cur) return;
     const key = sec.dataset.key, ex = exList(cur).find(x => x[0] === key)[1];
-    if (t.dataset.act === 'model') { $$('.model', sec).forEach(m => { m.hidden = false; }); const a = $$('textarea', sec).map(x => x.value); (S.r[cur.n] = S.r[cur.n] || {})[key] = { a, ok: 0, t: 0 }; save(); return; }
+    if (t.dataset.act === 'model') { $$('.model', sec).forEach(m => { m.hidden = false; });
+      // apraksts: kuri atslēgvārdi ir tekstā (bez vērtējuma — tikai padoms)
+      itemsOf(ex).forEach((it, i) => { if (!it.kw) return; const ta = $(`textarea[data-i="${i}"]`, sec), box = ta && ta.parentNode.querySelector('.kw'); if (!box) return; const txt = ' ' + norm(ta.value) + ' ', has = it.kw.map(k => txt.includes(' ' + norm(k))); const n = has.filter(Boolean).length;
+        box.hidden = false; box.className = 'kw fb ' + (n === it.kw.length ? 'ok' : n ? '' : 'bad'); box.innerHTML = `${it.kw.map((k, j) => `<span class="kw-i${has[j] ? ' on' : ''}">${has[j] ? '✓' : '○'} ${esc(k)}</span>`).join(' ')}<br>${n === it.kw.length ? 'Lieliski — visi vārdi ir! Salīdzini ar paraugu.' : n ? `Izmantoti ${n} no ${it.kw.length}. Pamēģini pievienot pārējos.` : 'Pagaidām neviena no šiem vārdiem nav. Paskaties paraugu un pamēģini vēlreiz.'}`; }); const a = $$('textarea', sec).map(x => x.value); (S.r[cur.n] = S.r[cur.n] || {})[key] = { a, ok: 0, t: 0 }; save(); return; }
     if (t.dataset.act === 'check') {
       const a = readAnswers(sec, ex), res = showResult(sec, ex, a);
       (S.r[cur.n] = S.r[cur.n] || {})[key] = { a, ok: res.ok, t: res.t, done: 1 }; save();

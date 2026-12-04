@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const R = path.join(__dirname, '..'), ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext('window.LESSONS=[];function L(o){window.LESSONS.push(o);}', ctx);
-for (const f of fs.readdirSync(path.join(R, 'lessons')).filter(f => /^(\d\d|plan|cheat|exam)\.js$/.test(f)).sort()) vm.runInContext(fs.readFileSync(path.join(R, 'lessons', f), 'utf8'), ctx, { filename: f });
+for (const f of fs.readdirSync(path.join(R, 'lessons')).filter(f => /^(\d\d|plan|cheat|exam|extra|missions)\.js$/.test(f)).sort()) vm.runInContext(fs.readFileSync(path.join(R, 'lessons', f), 'utf8'), ctx, { filename: f });
 const out = []; // [lesson, kur, teksts]
 const marked = (n, where, s) => { if (typeof s !== 'string') return; for (const m of s.matchAll(/(?<!\*)\*([^*]+)\*(?!\*)/g)) out.push([n, where, m[1]]); for (const m of s.matchAll(/<i class="no">(.*?)<\/i>/g)) out.push([n, where, m[1].replace(/<br>/g, ' ').replace(/<[^>]+>/g, '')]); };
 const walk = (n, where, o) => { if (typeof o === 'string') marked(n, where, o); else if (Array.isArray(o)) o.forEach(x => walk(n, where, x)); else if (o && typeof o === 'object') Object.values(o).forEach(x => walk(n, where, x)); };
@@ -23,6 +23,13 @@ for (const L of ctx.window.LESSONS) {
   if (L.story) { L.story.p.forEach(p => out.push([n, 'story', p[0]])); (L.story.gl || []).forEach(g => out.push([n, 'gloss', g[0]])); }
 }
 for (const s of ctx.window.CHEAT || []) walk(0, 'cheat', s);
+for (const [n, list] of Object.entries(ctx.window.MISSIONS || {})) for (const e of list) {
+  walk(+n, 'mission', e);
+  (e.items || []).forEach(it => {
+    if (e.type === 'order') out.push([+n, 'mission-order', it.w]);
+    if (e.type === 'gap') { if (!it.lvq) out.push([+n, 'mission-gap', it.q.replace('___', [].concat(it.a)[0])]); else [].concat(it.a).forEach(x => out.push([+n, 'mission-gap-a', x])); }
+  });
+}
 const EXM = ctx.window.EXAM;
 if (EXM) {
   marked(99, 'exam', EXM.text);
