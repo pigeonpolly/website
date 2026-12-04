@@ -170,12 +170,12 @@ text('Before we start', 'How to read this book',
 
 # ================= 1 · GEAR & SWATCHES =================
 S_GEAR = len(b.pages) + 1
-opener('sk22', 'Chapter 1', 'Gear &amp; Swatches', 'What\'s actually on my desk, what I\'d buy again, and how a grey gets made without ever opening a tube of grey.')
+opener('sk21', 'Chapter 1', 'Gear &amp; Swatches', 'What\'s actually on my desk, what I\'d buy again, and how a grey gets made without ever opening a tube of grey.')
 
 text('Gear', 'The kit, honestly',
      '<p class="lede">The internet will tell you that you need forty-eight colours, three sable brushes and paper handmade by monks. You don\'t.</p>'
      '<div class="cols"><div>'
-     '<h3>Paint</h3><p>A small set of watercolours in pans and a few tubes for the colours I burn through. My main set: <span class="fill">Schmincke Horadam pans</span>. '
+     '<h3>Paint</h3><p>Mijello Mission Gold — and only Mission Gold. The pans live in an old Schmincke retro tin, purely because the tin is prettier. Yes, it confuses people in photos. No, I\'m not switching. '
      'Twelve colours is plenty. Most of my paintings use five or six — the chips under each picture are the proof.</p>'
      '<h3>Liners</h3><p>Waterproof pigment liners, sizes 0.1–0.5, plus one brush pen for the heavy lines. Mine: <span class="fill">brand</span>. '
      'The only rule: it must survive water. Test it before you paint over a whole street of lovely lines and watch them turn into a puddle.</p>'
@@ -206,11 +206,16 @@ b.add('<div class="kicker">Swatches</div><h3>Colours that keep showing up</h3>'
       + ''.join(f'<div class="chip"><b style="height:.42in;background:{c["hex"]}"></b>{esc(c["en"])}<br>{c["hex"]}</div>' for c in chips) +
       '</div><div class="grow"></div><p class="note">notice how few of them are “pure”. that\'s the point.</p>')
 
-b.add('<div class="kicker">Swatches</div><h3>My swatch sheet</h3>'
-      + slot('Scan of the real swatch sheet', 'Paint every pan/tube in your set as a strip: full strength → water. Name under each. Scan at 300 dpi, 7.1 × 5.5 in.', 'flex:1', b) +
-      '<div class="note" style="margin-top:.1in">swatching is boring. not swatching is more boring, because then you spend 20 minutes looking for the “nice blue” that turns out to be two blues.</div>'
-      '<p class="small">How I do it: a strip per colour, painted at full strength and dragged out with water until it almost disappears. Write the name and the pigment code underneath, in pencil. '
-      'Then — the important part — a little patch where the colour crosses a liner line. Now you know which colours are transparent enough to paint over ink, and which ones sit on top like a duvet.</p>')
+b.add('<div class="kicker">Swatches</div><h3>The tin, mid-painting</h3>'
+      + img(I('goat-10'), style='flex:1') +
+      '<div class="note" style="margin-top:.1in">mission gold in a schmincke tin. a disguise worthy of a detective snail.</div>'
+      '<p class="small">How I swatch: a strip per colour, painted at full strength and dragged out with water until it almost disappears. Write the name and the pigment code underneath, in pencil. '
+      'Then — the important part — a little patch where the colour crosses a liner line. Now you know which colours are transparent enough to paint over ink, and which ones sit on top like a duvet. '
+      'Swatching is boring. Not swatching is more boring: you spend twenty minutes looking for the “nice blue” that turns out to be two blues.</p>')
+
+art('desk-spring', 'Gear', 'The desk, honestly',
+    'laptop, mouse, two palettes, one painting. the painting is the only thing on this desk that isn\'t judging me.',
+    'Wild strawberries in progress (the finished page is in chapter 3). This is what “a sketching day” looks like: no studio, no easel — a kitchen-table setup that gets packed away when dinner needs the table.')
 
 def mixrow(a, an, bb, bn, r, rn):
     return (f'<div class="mix"><b style="background:{a}"></b><span>{an}</span><em>+</em><b style="background:{bb}"></b>'
@@ -224,7 +229,7 @@ text('Swatches', 'Greys that aren\'t grey',
      + mixrow('#b5304a', 'Crimson', '#2c6b4f', 'Phthalo-ish green', '#3a2f33', 'deep shadow')
      + mixrow('#6b3f8a', 'Violet', '#c9962f', 'Yellow Ochre', '#7a6a62', 'warm stone')
      + mixrow('#1f5d8c', 'Indigo-ish blue', '#b65a2c', 'Orange', '#4a4a4e', 'storm cloud')
-     + '<p class="small" style="margin-top:.06in">The chips are approximations for the printed page. Your pigments will behave slightly differently — that\'s why the swatch sheet exists.</p>'
+     + '<p class="small" style="margin-top:.06in">The chips are approximations for the printed page. Your pigments will behave slightly differently — that\'s why you swatch your own.</p>'
      '<div class="grow"></div><p class="note">more blue = cool grey. more brown = warm grey. more water = fog. that\'s it, that\'s the masterclass.</p>')
 
 text('Swatches', 'Mixing on the paper, not in the palette',
@@ -302,30 +307,79 @@ art('sk03', 'Stage zero', 'Ducks, boats, and notes to myself',
     'Thumbnail sketches are where I decide composition before I commit paint to it. Tiny, ugly, fast. If the composition works at the size of a stamp, it\'ll work on the full page. If it doesn\'t, no amount of beautiful paint will save it.')
 
 
-def evo(final, title, s1, s2, s3, notes):
-    b.add(f'<div class="kicker">Evolution · step by step</div><h3>{title}</h3>'
-          '<div class="cols grow">'
-          f'<div class="stage"><div class="n">1 · pencil</div>{slot("Pencil scribble", "Scan the crooked first pencil sketch · 300 dpi", "", b)}<div class="note">{s1}</div></div>'
-          f'<div class="stage"><div class="n">2 · liner</div>{slot("Liner over pencil", "Photo/scan after inking, before paint · 300 dpi", "", b)}<div class="note">{s2}</div></div>'
-          '</div>')
-    b.add(f'<div class="kicker">Evolution · step by step</div><h3>{title}: done</h3>'
-          f'<div class="stage" style="flex:1"><div class="n">3 · paint &amp; darks</div>{img(I(final), chips=palette(pk(final)), style="flex:1")}'
-          f'<div class="note">{s3}</div></div><p class="small" style="margin-top:.06in">{notes}</p>')
+art('sk10', 'Stage zero · studies', 'A detective, studied',
+    'portrait practice from a still. the moustache took longer than the face. as it should.',
+    'Studies from film stills or photos are how I practise faces: no character design, no excuses, just looking. The violet-grey suit is mixed on the paper — no black anywhere, even in the hat.')
 
 
-evo('chew-coffee', 'Mr. Chew: coffee passion',
-    'a circle for the shell, a bean for the body, two sticks for eyes. if it looks like a potato at this stage, that\'s correct.',
-    'liner goes on where i\'m sure. the shell spiral i draw last, from the inside out, so it doesn\'t end up looking like a cinnamon bun.',
-    'shell in warm layers, body in a cool mixed grey. the coffee splash is the only place i allowed myself pure colour.',
-    'What changed between stage 1 and 3: the snail got smaller and the coffee got bigger. That\'s the most common fix in all my drawings — '
-    'cut what you think is the hero down to size and give the space to what the picture is actually about.')
+def steps(kicker, title, items, note=''):
+    """items: list of (img key, label, margin note); 2 per page, stacked."""
+    for j in range(0, len(items), 2):
+        part = items[j:j + 2]
+        cells = ''.join(f'<div class="stage"><div class="n">{lab}</div>{img(I(k), style="flex:1")}<div class="note">{n}</div></div>' for k, lab, n in part)
+        b.add(f'<div class="kicker">{kicker}</div><h3>{title}</h3><div style="display:flex;flex-direction:column;gap:.15in;flex:1;min-height:0">{cells}</div>')
 
-evo('sk07', 'Rooftops',
-    'three lines: the horizon, the tallest tower, the edge of the nearest roof. everything else is negotiable.',
-    'the liner wobbles on purpose. roofs in old towns aren\'t straight, and a ruler would make them look like a new-build.',
-    'sky first, wet, in one go. then roofs from light to dark, with the darkest corners under the eaves on the left. obviously.',
-    'Cities feel scary because of the amount of stuff. The trick is that you don\'t draw a city — you draw three or four big shapes, '
-    'and then you let the windows suggest the rest. Count how many windows in this painting are actually detailed. Fewer than you think.')
+
+text('Evolution · start to finish', 'The Town of Goats',
+     '<p class="lede">One painting, from the first pencil line to the thing hanging on a wall. My 2027 calendar: a hillside town with a neighbour — usually a goat — in every window, winter on one side and autumn on the other.</p>'
+     '<p>It took weeks. Most of those weeks look terrible. That\'s the point of the next pages.</p>'
+     '<h3>What happens, in order</h3>'
+     '<p><b>1. Pencil.</b> Every house, window and roof, very lightly. Crooked on purpose — old towns don\'t do right angles.<br>'
+     '<b>2. Liner.</b> Over the pencil, then the pencil gets erased. Now it looks like a colouring book, and I briefly consider leaving it like that.<br>'
+     '<b>3. Sky and snow shadows.</b> The first washes, pale and cool, to set the light. Snow is just paper with blue-violet shadows.<br>'
+     '<b>4. House by house.</b> Local colour, one building at a time, warm for autumn, cool for winter.<br>'
+     '<b>5. The darks.</b> Under every roof, in every window, on the left of every wall. Mixed on the paper, never from a tube.<br>'
+     '<b>6. Print.</b> Scan, colour check, and the moment of truth: does it survive being a calendar?</p>'
+     '<div class="grow"></div><p class="note">if you counted the windows: so did i. twice. got different numbers both times.</p>')
+
+steps('Evolution · the town of goats', 'Pencil, then liner', [
+    ('goat-01', '1 · pencil', 'the scariest stage. one sheet, a hundred houses, zero colour, total optimism.'),
+    ('goat-02', '2 · liner', 'pencil gone, ink in. a colouring book for exactly one very patient person.')])
+steps('Evolution · the town of goats', 'First washes', [
+    ('goat-03', '3 · sky &amp; snow', 'sky first, then the cool shadows on the snow. the roofs stay white. that white is the most important colour here.'),
+    ('goat-05', '4 · house by house', 'autumn creeping in from the right. every house gets one main colour and an opinion.')])
+steps('Evolution · the town of goats', 'The middle, which is always ugly', [
+    ('goat-06', '5 · halfway', 'the “why did i start this” stage. every painting has it. keep going.'),
+    ('goat-08', 'detail · wet darks', 'the dark mixed right on the paper — brown and blue meeting under the window, left to argue.')])
+steps('Evolution · the town of goats', 'Real life interrupts', [
+    ('goat-04', 'the desk', 'mission gold in a schmincke tin, mixing wells full of yesterday. yesterday\'s mud is today\'s shadow.'),
+    ('goat-09', 'the desk, again', 'more town, same mess. pumpkin on the left for moral support.')])
+art('goat-11', 'Evolution · the town of goats', 'Done', 'a neighbour in every window. some of them are goats. some of them are goats pretending not to be.',
+    'Look at the left sides of the houses: that\'s where all the darks went. Look at the windows: every one is a tiny story, and every one started as a pencil rectangle on page one.', chips=False)
+art('goat-13', 'Evolution · the town of goats', 'And then it became a calendar',
+    'twelve months on one street. the goats are now officially in charge of your schedule.',
+    'Scanned, colour-checked, printed. The best moment of any long painting is seeing it outside the sketchbook — and noticing a crooked window you\'ll never be able to unsee.', chips=False)
+
+text('Evolution · start to finish', 'Polly in the snow',
+     '<p>A shorter one: a winter scene with Pigeon Polly, from pencil-and-liner to the finished painting, with the masking tape still on.</p>'
+     '<p><b>Taping</b> the paper to the board stops it from buckling and gives you that crisp white border at the end. Peeling the tape off is the single most satisfying moment in watercolour. '
+     'I save it for last, like the cherry on a cake.</p>'
+     '<p><b>The wash</b> on the next page is the first dark in the wooden fence — a wet brown dropped in, left to spread. It looks like a disaster. It\'s a fence.</p>'
+     '<div class="grow"></div>' + img(I('w26-polly-snow'), style='height:3.4in') +
+     '<div class="note" style="margin-top:.06in">a pigeon in a sweater in the snow. self-portrait, part two.</div>')
+steps('Evolution · polly in the snow', 'Sketch, tape, first dark', [
+    ('w26-sketch', '1 · liner sketch', 'every outline in place. the snowman already looks unimpressed.'),
+    ('w26-taped', '2 · taped &amp; painted', 'the tape is still on. the painting looks finished. it is not finished.')])
+steps('Evolution · polly in the snow', 'Close-ups', [
+    ('w26-wash', 'detail · the fence', 'wet brown, dropped in and left alone. looks like a stain. dries into wood.'),
+    ('w26-detail-can', 'detail · finished', 'paint can, brush, boots. small things carry the story.')])
+
+text('Evolution · start to finish', 'The rooster lollipop',
+     '<p>The smallest one: a red rooster lollipop on a dark starry sky, in a pocket sketchbook.</p>'
+     '<p><b>Pencil</b> — one rooster, one stick. That\'s it.<br><b>Sky</b> — the whole background in one wet go: blues, teal, a touch of violet, mixed on the paper.<br>'
+     '<b>Rooster</b> — red, with the darkest red on the left side of every curl.<br><b>Stars</b> — white gouache dots last, flicked from the brush. Some landed on the desk. They\'re also stars now.</p>'
+     '<div class="cols grow" style="margin-top:.1in">' + img(I('w26-rooster-pencil'), style='flex:1') + img(I('w26-rooster-page'), style='flex:1') + '</div>'
+     '<div class="note" style="margin-top:.06in">pencil on the left, done on the right. the middle took an evening and a lot of tea.</div>')
+
+text('Evolution · start to finish', 'Breakfasts of the world',
+     '<p>A page of breakfasts: pencil first, a whole sheet of plates and cups, then paint, one dish at a time.</p>'
+     '<div class="cols grow" style="margin-top:.1in">' + img(I('wb-02'), style='flex:1') + img(I('wb-03'), style='flex:1') + '</div>'
+     '<div class="note" style="margin-top:.06in">pencil, both pages. ellipses everywhere. every cup is a circle that sat down.</div>')
+steps('Evolution · breakfasts of the world', 'Paint, and the cat', [
+    ('wb-04', '2 · paint', 'one dish at a time. the pumpkin mug on the left is not part of the painting. it\'s part of the painter.'),
+    ('wb-05', '3 · supervision', 'quality control arrived. quality control is orange and sits on the reference.')])
+art('wb-01', 'Evolution · breakfasts of the world', 'Breakfast, finished',
+    'lettering by hand, egg by hand, bowl by hand. hungry by the end.', 'Blue bowl, warm food: the warm/cool trick again. Food is warm, plates are cool — and suddenly it looks edible.', chips=False)
 
 pair('sk04', 'sk20', 'Evolution · the same street', 'A panorama and a street, two years apart',
      'the long accordion sketchbook. a panorama of everything, all the same importance. very polite. very flat.',
@@ -351,6 +405,10 @@ art('sk06', 'Things', 'A very heroic delivery vehicle',
     'the numbers on the wall are from a parking garage. the car is from my imagination. the wheels are from a different car.',
     'Mechanical things get easier when you stop drawing “a car” and start drawing boxes and cylinders. The shadow under it, in that dark violet-grey, is what glues it to the floor.')
 
+art('sk21', 'Things', 'Brushes, tubes, and the mug they live in',
+    'a portrait of the people who actually do the work. the snitch is decorative. it has never caught anything.',
+    'The mug is pink-red, so its shadow side is mixed with green and blue — never with black. Look at the inside of the rim: that\'s where the almost-black is.')
+
 art('pump-cup', 'Things', 'A cup that went to a costume party',
     'i wanted to paint a cup. the cup wanted to be a pumpkin. the cup won.',
     'Wide format, lots of texture. The cast shadow is deliberately soft — painted wet-in-wet so it melts into the table.')
@@ -358,6 +416,9 @@ art('pump-cup', 'Things', 'A cup that went to a costume party',
 pair('sk15', 'sk16', 'Things · loose', 'When the brush gets to decide',
      'cloudberries and leaves on a dark ground. no liner at all. very scary. very fun.',
      'wild strawberry in the grass. painted wet, mostly by accident, then defended as intentional.')
+
+art('cactus', 'Things', 'A cactus for the drawing challenge',
+    'red on purple. complementary? no. loud? yes. alive? the cactus, yes. me, barely.', 'Pocket sketchbook, done for the Pigeon Polly drawing challenge. The pens it was made with are lying right there under it, for transparency.', chips=False)
 
 text('Things', 'The one-object exercise',
      '<p>If you only take one exercise from this book, take this one.</p>'
