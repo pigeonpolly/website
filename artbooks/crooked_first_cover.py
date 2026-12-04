@@ -19,6 +19,9 @@ CSS = """
 .b-in .n{font:400 15pt/1.1 Caveat,cursive;color:#b4532a}
 .b-strip{position:absolute;left:.75in;bottom:.6in;display:flex;gap:.1in;height:1.25in}
 .b-strip img{height:100%;border-radius:.03in}
+.sp{position:absolute;inset:0;background:#24384a;display:flex;align-items:center;justify-content:center}
+.sp span{transform:rotate(90deg);white-space:nowrap;font:600 10pt Fraunces,serif;color:#f6efe4;letter-spacing:.04em}
+.sp em{font:700 6.5pt Karla;letter-spacing:.2em;font-style:normal;margin-left:.25in;opacity:.8}
 .b-site{position:absolute;left:.75in;bottom:.3in;font:700 8pt Karla;letter-spacing:.2em;color:#8a7f78}
 """
 front = ('<div class="f-art"></div><div class="f-shade"></div>'
@@ -32,5 +35,6 @@ back = ('<div class="b-in"><h2>I thought you needed talent.<br>Turns out you nee
         '<p class="n">hand-painted on paper. no ai. some coffee damage.</p></div>'
         '<div class="b-strip"><img src="img/polly2019.jpg"><img src="img/polly-7years.jpg"></div>'
         '<div class="b-site">PIGEONPOLLY.COM</div>')
-info = write_cover(b, front, back, '', '#fffdf9', CSS)
+spine = '<div class="sp"><span>Crooked First<em>ALINA OTKINSKA</em></span></div>' if len(b.pages) >= 80 else ''
+info = write_cover(b, front, back, spine, '#fffdf9', CSS)
 print(info)

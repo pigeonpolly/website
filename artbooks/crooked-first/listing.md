@@ -22,7 +22,7 @@
 - Arts & Photography › Individual Artists › Artists' Books
 
 **Print options:** Premium Color · White paper · 8.5 × 8.5 in · Bleed · Matte cover
-**Files:** interior.pdf (90 pages) · cover.pdf (17.4612 × 8.75 in, spine 0.2112 in)
+**Files:** interior.pdf (130 pages) · cover.pdf (17.5551 × 8.75 in, spine 0.3051 in)
 **Price:** посмотреть себестоимость в калькуляторе KDP после загрузки; ориентир — розница $19.99–24.99.
 **AI disclosure (KDP спросит):** Images — No AI. Text — если тексты оставишь как есть, отметить «AI-assisted»; если перепишешь своими словами — «No».
 
@@ -72,14 +72,14 @@ Inside: mugs, streets, breakfast tables, a pigeon with a job, a snail with a cof
 Crooked First — Watercolor & Liner Sketchbook (Digital Art Book, PDF)
 
 **Summary:**
-90-page art book PDF, 8.5 × 8.5 in: watercolour & liner sketches with margin notes, swatches, grey-mixing recipes and a 6-week practice plan. Instant download.
+130-page art book PDF, 8.5 × 8.5 in: watercolour & liner sketches with margin notes, swatches, grey-mixing recipes and a 6-week practice plan. Instant download.
 
 **Description:**
 I thought you needed talent to draw. Turns out you need about two hundred cubes.
 
 Crooked First is the backstage of my watercolour sketchbook: the crooked first versions, the liner pages nobody posts, the swatches, the greys mixed right on the paper, and the honest notes I write in the margins.
 
-- 90 pages, 8.5 × 8.5 in, full colour PDF — read on a tablet or print at home
+- 130 pages, 8.5 × 8.5 in, full colour PDF — read on a tablet or print at home
 - Gear & swatches: Mijello Mission Gold (in a Schmincke tin, long story), what's actually on my desk, colour charts picked from every painting, chromatic grey recipes
 - How I build deep, high-contrast shadows (on the left, always on the left)
 - Drawings growing up, stage by stage: the Town of Goats from pencil to printed calendar, Polly in the snow, and the same pigeon seven years apart

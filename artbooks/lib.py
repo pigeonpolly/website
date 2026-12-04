@@ -94,8 +94,11 @@ class Book:
         self.runhead = runhead
         self.missing = []  # placeholders still to draw / scan
 
-    def add(self, inner, folio=True, bg=None, bleed='', runhead=None, cls=''):
-        self.pages.append(dict(inner=inner, folio=folio, bg=bg, bleed=bleed, runhead=runhead, cls=cls))
+    def add(self, inner, folio=True, bg=None, bleed='', runhead=None, cls='', free='', style=''):
+        self.pages.append(dict(inner=inner, folio=folio, bg=bg, bleed=bleed, runhead=runhead, cls=cls, free=free, style=style))
+
+    def side(self):
+        return 'recto' if (len(self.pages) + 1) % 2 else 'verso'
 
     def blank(self):
         self.add('', folio=False)
@@ -115,8 +118,8 @@ class Book:
             folio = f'<div class="folio">{i}</div>' if p['folio'] else ''
             rh = p['runhead'] if p['runhead'] is not None else (self.runhead if p['folio'] else '')
             rh = f'<div class="runhead">{esc(rh)}</div>' if rh else ''
-            out.append(f'<section class="page {side} {p["cls"]}">{bg}{p["bleed"]}'
-                       f'<div class="trim">{rh}<div class="safe">{p["inner"]}</div>{folio}</div></section>')
+            out.append(f'<section class="page {side} {p["cls"]}" style="{p.get("style", "")}">{bg}{p["bleed"]}'
+                       f'<div class="trim">{p.get("free", "")}{rh}<div class="safe">{p["inner"]}</div>{folio}</div></section>')
         return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{esc(self.title)}</title>'
                 f'<style>{self.css}</style></head><body>{"".join(out)}</body></html>')
 

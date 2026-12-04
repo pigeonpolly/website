@@ -4,7 +4,7 @@
 
 | Книга | Статус | Формат | Файлы |
 |---|---|---|---|
-| **Crooked First** — скетчбук акварель + линер, закулисье | к печати | 8.5×8.5 in, premium color, bleed, 90 стр. | `crooked-first/interior.pdf`, `cover.pdf`, тексты — `listing.md` |
+| **Crooked First** — скетчбук акварель + линер, закулисье | к печати | 8.5×8.5 in, premium color, bleed, 130 стр. | `crooked-first/interior.pdf`, `cover.pdf`, тексты — `listing.md` |
 | **Wobbleland: A Field Guide** — путеводитель-бестиарий по острову | заготовка | 8×10 in, premium color, bleed, 208 стр. | `wobbleland/interior.pdf`, `cover.pdf` |
 
 ## Пересборка
