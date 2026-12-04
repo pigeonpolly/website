@@ -431,12 +431,12 @@ details.fold > summary .sub { font-weight: 400; font-size: 14px; }
 .fc-w { font: 700 26px var(--f-body); color: var(--warm); } .fc-w i { font-style: normal; }
 .fc-w.g-en i { color: var(--g-en); } .fc-w.g-ei i { color: var(--g-ei); } .fc-w.g-et i { color: var(--g-et); }
 .fc-tr { font-size: 16px; color: var(--muted); }
-.fc-a { font-size: 20px; font-weight: 600; } .fc-q { font-size: 19px; font-weight: 600; max-width: 30em; }
+.fc-a { font-size: 20px; font-weight: 600; } .fc-a.fc-big { font-size: 28px; margin-top: 6px; } .fc-q { font-size: 19px; font-weight: 600; max-width: 30em; }
 .fc-a i.no { font-size: 20px; }
 .fc-done { font-size: 20px; font-weight: 600; } .fc-done span { font-size: 14px; font-weight: 400; color: var(--muted); }
 .fc-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 10px; }
 .fc-n { font: 600 14px var(--f-ui); color: var(--muted); min-width: 4.5em; text-align: center; }
-.fc-tabs .btn[data-fcact="rev"].on { background: var(--accent-soft); border-color: var(--accent); }
+.fc-tabs .btn[data-fcact="rev"].on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 /* 🔊 ieraksti */
 .sayable { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
 .sayable:hover { background: var(--accent-soft); border-radius: 4px; }
@@ -464,3 +464,45 @@ details.fold > summary .sub { font-weight: 400; font-size: 14px; }
 .ab-r { width: 100%; accent-color: var(--accent); margin: 2px 0 0; }
 .ab-time { flex: none; font: 600 12.5px var(--f-ui); color: var(--muted); min-width: 4.5em; text-align: right; }
 body.has-aubar footer { padding-bottom: 90px; }
+/* ainas un misijas (lessons/missions.js) */
+.scene { position: relative; height: 220px; border-radius: 16px; border: 1px solid var(--rule); overflow: hidden; margin: 8px 0 14px; }
+.sc-it { position: absolute; display: inline-flex; flex-direction: column; align-items: center; }
+.sc-e { display: block; width: var(--s); height: var(--s); font-size: calc(var(--s) * .85); line-height: 1; font-family: var(--emoji); }
+.sc-e svg.px { width: 100%; height: 100%; display: block; }
+.sc-t { font: 800 calc(var(--s) * .7) var(--f-ui); color: #534ab7; background: #fff; border-radius: 12px; padding: 2px 10px; box-shadow: 0 2px 6px #0002; }
+.sc-n { margin-top: 2px; min-width: 24px; height: 24px; border-radius: 50%; background: #534ab7; color: #fff; font: 700 13px/24px var(--f-ui); text-align: center; box-shadow: 0 1px 4px #0003; }
+.scene-h { margin: 8px 0 14px; font-family: var(--f-ui); }
+.bubble-n { background: var(--paper-2); border-radius: 14px 14px 14px 4px; padding: 10px 14px; margin-bottom: 10px; line-height: 1.5; }
+.form-card { max-width: 380px; border: 2px dashed var(--accent); border-radius: 14px; padding: 10px 14px; background: var(--card); }
+.form-t { font-weight: 700; margin-bottom: 6px; }
+.form-r { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 5px 0; color: var(--muted); }
+.board { max-width: 460px; background: #111827; color: #fde68a; border-radius: 12px; padding: 10px 14px; font: 600 16px/1.6 ui-monospace, "SFMono-Regular", Consolas, monospace; box-shadow: inset 0 0 0 3px #374151; }
+.board i.no { color: inherit; font-weight: inherit; }
+.board-t { color: #fff; text-align: center; border-bottom: 1px solid #374151; margin-bottom: 4px; letter-spacing: .06em; }
+.board-r { display: grid; grid-template-columns: 1.6fr 1fr .6fr; gap: 8px; } .board-r.h { color: #9ca3af; font-size: 13px; }
+.doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.door { background: linear-gradient(#8a5a3b, #6d4429); border-radius: 12px 12px 4px 4px; padding: 10px; color: #fff; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; min-height: 190px; }
+.door i.no { color: inherit; }
+.door-n { background: #fff7ed; color: #4a2c17; border-radius: 8px; padding: 3px 10px; font-weight: 700; }
+.door-n i.no { color: #4a2c17; }
+.door-s { font-weight: 800; letter-spacing: .08em; padding: 2px 10px; border-radius: 6px; } .door-s.open { background: #16a34a; } .door-s.shut { background: #dc2626; } .door-s i.no { color: #fff; }
+.door-h { background: #fffbeb; color: #1f2937; border-radius: 6px; padding: 5px 8px; font-size: 13.5px; line-height: 1.45; } .door-h i.no { color: #1f2937; font-weight: 600; }
+.door-p { margin-top: auto; font: 700 12px var(--f-ui); background: #e5e7eb; color: #111827; border-radius: 4px; padding: 2px 8px; } .door-p i.no { color: #111827; }
+.phone { max-width: 340px; border: 8px solid #1f2937; border-radius: 26px; padding: 10px 10px 14px; background: #f3f4f6; display: flex; flex-direction: column; gap: 6px; }
+.phone-t { text-align: center; font-weight: 700; color: #111827; font-size: 14px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+.msg { max-width: 82%; padding: 7px 11px; border-radius: 16px; font-size: 15.5px; line-height: 1.4; }
+.msg.in { background: #fff; align-self: flex-start; border-bottom-left-radius: 4px; color: #111827; }
+.msg.out { background: #534ab7; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+.msg i.no { color: inherit; font-weight: 500; }
+.recipe { background: #fffdf5; color: #3b2f1e; border: 1px solid #ecdcb8; border-radius: 6px 18px 6px 18px; padding: 12px 16px; box-shadow: 0 3px 10px #0001; }
+.recipe-t { font: 700 18px var(--f-body); margin-bottom: 6px; } .recipe-t span { font: 400 13px var(--f-ui); color: #8a7a5c; }
+.recipe-c { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; } .recipe ul, .recipe ol { margin: 4px 0; padding-left: 20px; }
+.recipe i.no { color: #9a3412; }
+.st-h { font: 600 13px var(--f-ui); color: var(--muted); margin: 8px 0 2px; }
+.chips.steps { flex-direction: column; align-items: stretch; counter-reset: st; }
+.chips.steps .chip { text-align: left; border-radius: 10px; }
+.chips.built.steps .chip::before { counter-increment: st; content: counter(st) ". "; font-weight: 700; color: var(--accent); }
+.chips.built.steps:empty::after { content: 'Spied uz soļiem zemāk…'; color: var(--muted); font: 14px var(--f-ui); }
+.kw { margin-top: 6px; } .kw-i { display: inline-block; margin: 2px 8px 2px 0; color: var(--muted); } .kw-i.on { color: var(--ok); font-weight: 600; }
+@media (max-width: 600px) { .scene { height: 190px; } .recipe-c { grid-template-columns: 1fr; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene { filter: brightness(.92); } }

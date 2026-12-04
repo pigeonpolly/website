@@ -4,7 +4,7 @@ import glob, os, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rd = lambda p: open(os.path.join(R, p), encoding='utf-8').read()
 data = ['window.LESSONS=[];function L(o){window.LESSONS.push(o);}']
-for f in ['lessons/plan.js', 'lessons/cheat.js', 'lessons/exam.js', 'lessons/extra.js'] + sorted(glob.glob(os.path.join(R, 'lessons', '[0-9][0-9].js'))):
+for f in ['lessons/plan.js', 'lessons/cheat.js', 'lessons/exam.js', 'lessons/extra.js', 'lessons/missions.js'] + sorted(glob.glob(os.path.join(R, 'lessons', '[0-9][0-9].js'))):
     p = f if os.path.isabs(f) else os.path.join(R, f)
     if os.path.exists(p):
         data.append(open(p, encoding='utf-8').read())
