@@ -22,7 +22,7 @@
 - Arts & Photography › Individual Artists › Artists' Books
 
 **Print options:** Premium Color · White paper · 8.5 × 8.5 in · Bleed · Matte cover
-**Files:** interior.pdf (76 pages) · cover.pdf (17.4284 × 8.75 in, spine 0.1784 in)
+**Files:** interior.pdf (90 pages) · cover.pdf (17.4612 × 8.75 in, spine 0.2112 in)
 **Price:** посмотреть себестоимость в калькуляторе KDP после загрузки; ориентир — розница $19.99–24.99.
 **AI disclosure (KDP спросит):** Images — No AI. Text — если тексты оставишь как есть, отметить «AI-assisted»; если перепишешь своими словами — «No».
 
@@ -53,7 +53,7 @@ Inside: mugs, streets, breakfast tables, a pigeon with a job, a snail with a cof
 <ul>
 <li><b>Gear &amp; Swatches</b> — the actual kit (and what I'd never buy again), colour charts picked from every painting, and recipes for chromatic greys mixed right on the paper</li>
 <li><b>How I build deep shadows</b> — high contrast, layered darks, and why my light always comes from the top right</li>
-<li><b>Crooked First</b> — drawings growing up: from pencil scribble to liner to paint, and the same pigeon seven years apart</li>
+<li><b>Crooked First</b> — drawings growing up, photographed stage by stage: a whole hillside Town of Goats from the first pencil line to the printed calendar, Polly in the snow, a rooster lollipop, a page of world breakfasts — and the same pigeon seven years apart</li>
 <li><b>Things, Streets, Tables</b> — isolated objects, city sketches and breakfast tables, each with a margin note and a six-colour palette with HEX codes</li>
 <li><b>Characters &amp; Lore</b> — Pigeon Polly, Mr. Chew the coffee snail, and the Pumpkin Family from the island of Wobbleland</li>
 <li><b>Your Turn</b> — a six-week lunch-break programme, a practice grid, and a page for your own character</li>
@@ -72,17 +72,17 @@ Inside: mugs, streets, breakfast tables, a pigeon with a job, a snail with a cof
 Crooked First — Watercolor & Liner Sketchbook (Digital Art Book, PDF)
 
 **Summary:**
-76-page art book PDF, 8.5 × 8.5 in: watercolour & liner sketches with margin notes, swatches, grey-mixing recipes and a 6-week practice plan. Instant download.
+90-page art book PDF, 8.5 × 8.5 in: watercolour & liner sketches with margin notes, swatches, grey-mixing recipes and a 6-week practice plan. Instant download.
 
 **Description:**
 I thought you needed talent to draw. Turns out you need about two hundred cubes.
 
 Crooked First is the backstage of my watercolour sketchbook: the crooked first versions, the liner pages nobody posts, the swatches, the greys mixed right on the paper, and the honest notes I write in the margins.
 
-- 76 pages, 8.5 × 8.5 in, full colour PDF — read on a tablet or print at home
-- Gear & swatches: what's actually on my desk, colour charts picked from every painting, chromatic grey recipes
+- 90 pages, 8.5 × 8.5 in, full colour PDF — read on a tablet or print at home
+- Gear & swatches: Mijello Mission Gold (in a Schmincke tin, long story), what's actually on my desk, colour charts picked from every painting, chromatic grey recipes
 - How I build deep, high-contrast shadows (on the left, always on the left)
-- Drawings growing up: pencil → liner → paint, and the same pigeon seven years apart
+- Drawings growing up, stage by stage: the Town of Goats from pencil to printed calendar, Polly in the snow, and the same pigeon seven years apart
 - Objects, streets, tables, and the characters of Wobbleland: Pigeon Polly, Mr. Chew, the Pumpkin Family
 - A six-week lunch-break drawing plan, a practice grid and a page for your own character
 - Painted by hand on paper, not AI, not stock
