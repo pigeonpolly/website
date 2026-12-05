@@ -11,7 +11,23 @@ src = open(M + 'mock2/polly2.py').read()
 src = src.replace("art(B('2019-pigeon-polly-writing-diploma'), 1632 - 816 * 1.262, 0, h=816)",
                   "art(PR('polly2019_hi'), 1632 - 816 * ratio(PR('polly2019_hi')), 0, h=816)")
 src = src.replace('chapter three · pigeon polly', 'pigeon polly · since 2019')
+src = src.replace('border-radius:50%;overflow:hidden;border:7px solid #fff;', 'overflow:hidden;')
+src = src.replace("extra='border:9px solid #fff;box-shadow", "extra='box-shadow")
+src = src.replace("""f'<div class="tape" style="left:{x0+120}px;top:418px;transform:rotate(-4deg);z-index:24"></div>'\n  + head('20 & 21'""", "head('20 & 21'")
+src = src.replace('.tile{position:absolute;z-index:22;background:#fff;padding:7px;', '.tile{position:absolute;z-index:22;')
+src = src.replace("hand('Worm Chips — 100% potato', 300, 530, 220, 23, 3)", "hand('Worm Chips — 100% potato', 290, 530, 180, 23, 3)")
+src = src.replace("60, 240, 520, 'story', 'font-size:16.5px')", "60, 240, 420, 'story', 'font-size:16px')")
 src = src.replace('chapter four · the postal snail', 'the postal snail · since 2023')
+src = src.replace("""        s = 122; cw = fw // 3; y0 = 330
+        for k, cap in enumerate(items):
+            x = fx + (k % 3) * cw + (cw - s) // 2; y = y0 + (k // 3) * 215""", """        nc = 3 if fw >= 420 else 2
+        s = 122 if nc == 3 else 96; cw = fw // nc; y0 = 330 if nc == 3 else 372; step = 215 if nc == 3 else 140
+        if nc == 2: body = body.replace('font-size:15.5px', 'font-size:14px')
+        for k, cap in enumerate(items):
+            x = fx + (k % nc) * cw + (cw - s) // 2; y = y0 + (k // nc) * step""")
+src = src.replace("+ hand(cap, fx + (k % 3) * cw + 2, y + s + 12, cw - 6, 19, 0, capcol, 'center')", "+ hand(cap, fx + (k % nc) * cw + 2, y + s + 8, cw - 6, 18, 0, capcol, 'center')")
+src = src.replace("'#E6DDEE'))\nS[-1] = ('8 · '", "'#E6DDEE', H=816))\nS[-1] = ('8 · '")
+src = src.replace("'#2F2B3A', '#F1E9DA', 'left', '#F2B880'))", "'#2F2B3A', '#F1E9DA', 'left', '#F2B880', H=816))")
 src = src[:src.index("html = f'<!doctype")]
 exec(src)
 OUT = M + 'mock3/'
@@ -48,10 +64,12 @@ def pic(n, x, y, w=None, h=None, fr='flat', rot=0, extra='', cap='', z=10, pos='
     img = f'<img src="file://{p}" style="object-position:{pos}">'
     if fr == 'flat':
         return f'<div class="art" style="left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;z-index:{z};{tr}{extra}">{img}</div>'
-    pad, pb = (10, 10) if fr == 'photo' else (12, 46)
+    pad, pb = (0, 0) if fr == 'photo' else (12, 46)
     c = f'<div class="cap" style="position:absolute;left:14px;right:14px;bottom:10px;font-family:Caveat;font-size:22px;color:var(--ink)">{cap}</div>' if fr == 'pola' else ''
     return (f'<div class="photo" style="left:{x-pad:.0f}px;top:{y-pad:.0f}px;width:{w+2*pad:.0f}px;height:{h+pad+pb:.0f}px;'
             f'padding:{pad}px {pad}px {pb}px;z-index:{z};{tr}{extra}">{img}{c}</div>')
+
+exec(open(OUT + 'helpers3.py').read())
 
 def sm(t, x, y, col='var(--mute)', w=None):
     ww = f'width:{w}px;' if w else 'white-space:nowrap;'
@@ -191,10 +209,10 @@ Y20b.append(sp('2020 · первая открытка — шары «Laimīgo Ja
 # ---------------- PART THREE · 2021 ----------------
 Y21 = []
 Y21.append(sp('Часть 3 · 2021 · открытие: девушка с одуванчиком, «люди не даются»', '#DDE5D2', '#DDE5D2',
-  opener('THREE', '2021', 'People don’t<br>work out (yet)',
-    '<p>2021 was the year I drew everything around me: food, cafés, work meetings, the view from the window.</p><p>Everything except people. People refused.</p>')
-  + pic('y21_girl', 856, 70, w=736, fr='photo')
-  + sm('21 february 2021', 856, 640) + ttl('Drawing people: not working.', 856, 664, 700, 34, it=True), part='THREE'))
+  opener('THREE', '2021', 'Whatever was<br>in front of me',
+    '<p>2021 was the year of homework and everyday things: colour exercises, beetles, an eraser, a kettle, cafés, sandwiches, the sink.</p><p>I drew whatever was in front of me. People were the one thing that refused to work.</p>')
+  + IMG('y21_girl', 816, 0, 816, 564, fy=.5)
+  + sm('21 february 2021', 880, 610) + ttl('A girl with a dandelion. Drawing people: not working (yet).', 880, 636, 680, 30, it=True), part='THREE'))
 
 Y21.append(sp('2021 · орхидея маслом (январь) + брызги (март)', '#F1ECF2', '#EEE8E0',
   pic('y21_orchid', 60, 58, h=700, fr='photo')
@@ -596,6 +614,7 @@ N2['tram'] = sp('Трамвайная остановка зимой — пано
   + sm('a tram stop, winter', 62, 70)
   + hand('a sketchbook spread is basically a tram window', 62, 110, 250, 30, -3))
 
+exec(open(OUT + 'redo.py').read())
 # ---------------- assemble ----------------
 pk = {t.split(' ·')[0]: (t, h) for t, h in PS}
 def P(key, year, name):
@@ -628,6 +647,16 @@ body = (Y19 + [P('1', 2019, 'Writing her diploma')]
      P('17', 2026, 'Accidentally drank the brush water'), P('18', 2026, 'Fired: remote work → office'), P('19', 2026, 'Fancy life'),
      N2['y26cam'], N2['y26bus2'], N2['y26world'], Y26['aug'], Y26['sep'], N2['y26window'], P('20', 2026, 'Ready for Halloween'), Y26['oct'], P('21', 2026, 'Polly takes over'), R1['goat'], CLOSE])
 
+def _ov(d):
+    for k, v in OV.items():
+        if d['t'].startswith(k):
+            if v is None: return None
+            if 'kind' in d: v = dict(v, kind=d['kind'], year=d['year'], name=d['name'])
+            return v
+    return d
+body = [_ov(d) for d in body]
+body = [x for d in body for x in (d if isinstance(d, list) else [d])]
+body = [d for d in body if d is not None and not d.get('drop')]
 FRONT = 3  # foreword, contents, index
 def pg(i):  # page numbers of body spread i
     a = 2 * (FRONT + 1 + i) - 2 + 2
@@ -635,12 +664,12 @@ def pg(i):  # page numbers of body spread i
 for i, d in enumerate(body): d['pages'] = pg(i)
 
 PARTS = [('ONE', '2019', 'It started with an egg'), ('TWO', '2020', 'I cried over a persimmon'),
-         ('THREE', '2021', 'People don’t work out (yet)'), ('FOUR', '2022 — 2023', 'Sketchbooks, finally'),
+         ('THREE', '2021', 'Whatever was in front of me'), ('FOUR', '2022 — 2023', 'Sketchbooks, finally'),
          ('FIVE', '2024 — 2026', 'Everywhere, always')]
 ppage = {d['part']: d['pages'][0] for d in body if d.get('part')}
 mat = next(d['pages'][0] for d in body if d['t'].startswith('2020 · вставка'))
 sw = next(d['pages'][0] for d in body if d['t'].startswith('2021 · вставка'))
-goatp = R1['goat']['pages'][0]
+goatp = next(d['pages'][0] for d in body if d['t'].startswith('Город коз'))
 
 def crow(l, r, p, big=False):
     fs = 26 if big else 15
@@ -649,12 +678,12 @@ def crow(l, r, p, big=False):
             f'<span class="serif" style="font-size:{fs}px">{p}</span></div>')
 contents = sp('Содержание + селфи', '#F2EBDD', '#E9E1D3',
   sm('contents', 62, 60) + ttl('What’s inside', 58, 84, 600, 56)
-  + f'<div style="position:absolute;left:62px;top:200px;width:640px;z-index:20">'
-  + crow('', 'Hello, it’s me', 2) + crow('', 'Index of characters: Polly &amp; Mr. Chew', 6)
-  + ''.join(crow('part ' + w.lower() + '<br>' + y, t, ppage[w], True) for w, y, t in PARTS)
-  + crow('insert', 'What’s on my desk: materials', mat) + crow('insert', 'Swatches', sw) + crow('', 'Goat Town', goatp) + '</div>'
-  + pic('selfie_peace', 1060, 100, w=420, fr='pola', rot=2, cap='peace. let’s begin.')
-  + hand('← me, by the way', 870, 560, 150, 30, -5))
+  + f'<div style="position:absolute;left:62px;top:190px;width:650px;z-index:20">'
+  + crow2('', 'Hello, it’s me', 2) + crow2('', 'Index of characters: Polly &amp; Mr. Chew', 6)
+  + ''.join(crow2('Part ' + w.lower() + ', ' + y.replace(' — ', '–'), t, ppage[w]) for w, y, t in PARTS)
+  + crow2('Insert', 'What’s on my desk: materials', mat) + crow2('Insert', 'Swatches', sw) + crow2('', 'Goat Town', goatp) + '</div>'
+  + IMG('selfie_peace', 1020, 0, 612, 816, fy=.4)
+  + hand('me, by the way →', 870, 560, 140, 30, -5) + hand('peace.<br>let’s begin.', 880, 650, 130, 26, -3, 'var(--ink)'))
 
 def irow(d):
     return (f'<div style="display:flex;gap:10px;align-items:baseline;font-size:13px;line-height:1.72">'
@@ -673,9 +702,15 @@ for i, d in enumerate(book):
     d['pages'] = (2 * i, 2 * i + 1)
 
 html = f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><body>'
+_ART = re.compile(r'class="art" style="left:(-?\d+)px;top:(-?\d+)px;width:(\d+)px;height:(\d+)px')
+def _covered(h, px, py):  # an image block sits on the folio corner -> no page number there
+    return any(int(x) <= px <= int(x) + int(w) and int(y) <= py <= int(y) + int(hh) for x, y, w, hh in _ART.findall(h))
 for i, d in enumerate(book, 1):
-    fol = '' if i == 1 else (f'<div class="folio" style="left:40px;color:{d["fl"]}">{d["pages"][0]}</div>'
-                             f'<div class="folio" style="right:40px;color:{d["fr"]}">{d["pages"][1]}</div>')
+    if i == 1:
+        html += f'<div class="spread" id="s{i}" data-new="{int(d["new"])}" data-title="{d["t"]}">{d["h"]}</div>'; continue
+    fl_ = '' if _covered(d['h'], 55, 790) else f'<div class="folio" style="left:40px;color:{d["fl"]}">{d["pages"][0]}</div>'
+    fr_ = '' if _covered(d['h'], 1577, 790) else f'<div class="folio" style="right:40px;color:{d["fr"]}">{d["pages"][1]}</div>'
+    fol = '' if i == 1 else fl_ + fr_
     html += f'<div class="spread" id="s{i}" data-new="{int(d["new"])}" data-title="{d["t"]}">{d["h"]}{fol}</div>'
 open(OUT + 'book.html', 'w').write(html)
 json.dump([[d['t'], d.get('pages', [0, 0])] for d in book], open(OUT + 'titles.json', 'w'), ensure_ascii=False)
