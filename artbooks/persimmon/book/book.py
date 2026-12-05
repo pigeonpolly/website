@@ -349,11 +349,14 @@ Y26['may'] = sp('2026 · рабочий стол (май)', '#EFE8DD', '#EFE8DD'
   sm('may 2026', 62, 60) + ttl('The desk,<br>as it is', 58, 84, 400, 60)
   + st('<p>A laptop, a paint box, a ginger cat. This is where most of this book happened — between work calls.</p>', 62, 250, 380, 18)
   + pic('y26_desk', 856, 120, w=736, fr='photo', rot=-1))
-Y26['aug'] = sp('2026 · пленэр в Риге (август)', '#E7EBE2', '#E7EBE2',
-  sm('august 2026 · plein air', 62, 60) + ttl('Painting outside', 58, 84, 500, 64)
-  + st('<p>Plein air in Riga, next to a construction site.</p>', 62, 250, 400, 18)
-  + hand('yes, outside.<br>with people around.', 62, 520, 400, 40, -4)
-  + pic('y26_plein', 1010, 40, h=736, fr='photo', rot=1))
+Y26['aug'] = sp('2026 · пленэр в Риге (9 августа): процесс — линия, цвет, готово на фоне натуры, у опоры моста', '#E7EBE2', '#E7EBE2',
+  sm('9 august 2026 · plein air', 62, 60) + ttl('Painting outside', 58, 84, 600, 56)
+  + st('<p>Riga, a block of flats with SPG written on the roof, a clipboard, my paint box and a yellow cloth.</p>', 62, 170, 330, 17)
+  + pic('plein_1', 70, 300, h=400, fr='photo', rot=-2) + hand('1 · ink first, on the spot', 60, 720, 320, 26, -2, align='center')
+  + pic('plein_2', 430, 210, h=450, fr='photo', rot=1.5) + hand('2 · then colour, fast', 430, 685, 340, 26, -2, align='center')
+  + pic('plein_3', 880, 60, h=540, fr='photo', rot=1) + hand('3 · done — and the real thing behind it', 880, 620, 405, 26, -2, align='center')
+  + pic('y26_plein', 1320, 230, h=370, fr='photo', rot=-2) + hand('a photo for the record', 1300, 625, 300, 24, -3, align='center')
+  + hand('yes, outside. with people around.', 900, 700, 600, 30, -2).replace('yes','yes'))
 Y26['sep'] = sp('2026 · рыжая с поталью (сентябрь) + портрет в поезде (1.10)', '#F2E6DF', '#F2E6DF',
   pic('y26_redhair', 60, 58, h=700, fr='photo', rot=-1)
   + hand('gold leaf!', 615, 300, 150, 34, -6)
