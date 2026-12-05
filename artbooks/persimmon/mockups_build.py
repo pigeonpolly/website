@@ -227,21 +227,23 @@ spreads.append(('Отдельное содержание: все Полли и �
   <div class="folio">5</div>
 </div>'''))
 
-# 9 — Polly feature: 2019 diploma vs 2026 "seven years later" — a before/after pair, both uncropped
-spreads.append(('Полли: диплом 2019 → «семь лет спустя» 2026 — пара до/после, каждая крупно', f'''
+# 9 — Polly feature: ONE work per spread — art runs over the gutter, detail in a loupe, story on the left
+spreads.append(('Полли: одна работа на развороте — арт через корешок, деталь в лупе, место для истории', f'''
 <div class="pg l" style="background:#E9DFF0 url('{NOISE}')">
-  <img src="{B('2019-pigeon-polly-writing-diploma')}" style="position:absolute;left:0;top:0;width:100%;height:646px">
-  <h2 class="serif it" style="position:absolute;left:54px;top:662px;font-size:80px;line-height:.9;color:#4A3566">Polly</h2>
-  <div class="small" style="position:absolute;left:300px;top:670px">no. 1 · 2019 · writing her diploma</div>
-  <div class="hand" style="position:absolute;left:300px;top:694px;width:440px;font-size:24px">+ the story, in Alina's words</div>
+  <img src="{B('2019-pigeon-polly-writing-diploma')}" style="position:absolute;left:602px;top:0;width:1030px;height:816px">
+  <div class="small" style="position:absolute;left:62px;top:62px">pigeon polly · no. 1 of 20</div>
+  <h2 class="serif it" style="position:absolute;left:54px;top:84px;font-size:110px;line-height:.85;color:#4A3566">Polly</h2>
+  <div class="serif" style="position:absolute;left:60px;top:200px;font-size:24px;color:#4A3566">writing her diploma · 2019</div>
+  <div class="body" style="position:absolute;left:62px;top:250px;width:400px;font-size:12.5px">Polly arrived in 2019 and never left. This is where it all started.</div>
+  <div class="hand" style="position:absolute;left:62px;top:330px;width:420px;font-size:25px">+ the story of this painting, in Alina's words</div>
+  <div style="position:absolute;left:250px;top:470px;width:270px;height:270px;border-radius:50%;overflow:hidden;border:7px solid #fff;box-shadow:0 8px 22px rgba(40,20,60,.3)"><img src="{P('polly1_help')}" style="width:100%;height:100%;object-fit:cover"></div>
+  <div class="hand" style="position:absolute;left:56px;top:560px;width:180px;font-size:25px;transform:rotate(-4deg)">look closer: the note says HELP...</div>
+  {arrow(180, 620, 80, 40, "M4 10 C 30 30, 50 34, 74 26 M60 18 L74 26 L62 36")}
   <div class="folio">12</div>
 </div>
-<div class="pg r" style="background:#E9DFF0 url('{NOISE}')">
-  <img src="{B('2026-pigeon-polly-seven-years-later')}" style="position:absolute;left:0;top:0;width:100%;height:646px">
-  <div class="small" style="position:absolute;left:66px;top:670px">no. 20 · 2026 · seven years later</div>
-  <div class="hand" style="position:absolute;left:66px;top:694px;width:440px;font-size:24px">+ the story, in Alina's words</div>
-  <div class="hand" style="position:absolute;right:56px;top:664px;width:220px;font-size:26px;text-align:right;transform:rotate(-3deg)">seven years. more diplomas. same worm chips.</div>
-  <div class="folio">13</div>
+<div class="pg r">
+  <img src="{B('2019-pigeon-polly-writing-diploma')}" style="position:absolute;left:-214px;top:0;width:1030px;height:816px">
+  <div class="folio" style="color:#fff">13</div>
 </div>'''))
 
 # 10 — Chew feature: postal theme — stamps, postmarks, snail trail
