@@ -120,16 +120,15 @@ spreads.append(('Открытие главы: PART FOUR', f'''
 # 4 — Persimmon story: 2020 (the one I cried over) vs 2025
 spreads.append(('История хурмы: май 2020 (та самая) и 2025', f'''
 <div class="pg l">
-  <div class="small" style="position:absolute;left:66px;top:62px">may 2020 · first watercolours</div>
-  <div class="photo" style="left:120px;top:110px;width:560px;height:470px;transform:rotate(-2deg);background:#E9E1D2;display:flex;align-items:center;justify-content:center">
-    <div class="small" style="text-align:center;line-height:2">here goes the persimmon<br>from May 2020<br>(photo from the Word file)</div></div>
-  <div class="tape" style="left:350px;top:92px;transform:rotate(3deg)"></div>
-  <div class="hand" style="position:absolute;left:70px;top:610px;width:640px;font-size:40px;transform:rotate(-1.5deg)">I cried over this persimmon and painted it three or four times.</div>
-  <div class="folio">38</div>
+  <img class="full" src="{P('persimmon_2020')}" style="object-fit:cover;object-position:62% 50%">
+  <div class="small" style="position:absolute;left:66px;top:62px;color:#6d6a66">26 may 2020 · watercolour</div>
+  <div class="hand" style="position:absolute;left:62px;top:96px;width:330px;font-size:42px;line-height:1.05;transform:rotate(-2deg)">I cried over this persimmon.</div>
+  <div class="hand" style="position:absolute;left:590px;top:640px;width:200px;font-size:25px;line-height:1.1;transform:rotate(-3deg)">and then painted it three or four times</div>
+  <div style="position:absolute;right:58px;top:70px;font-family:Caveat;font-size:40px;color:var(--red);letter-spacing:6px;transform:rotate(4deg)">IIII</div>
+  <div class="folio" style="color:#777">38</div>
 </div>
 <div class="pg r">
-  <div class="photo" style="left:150px;top:70px;width:560px;height:470px;transform:rotate(1.8deg)"><img src="{P('persimmon_pages')}"></div>
-  <div class="tape" style="left:380px;top:52px;transform:rotate(-3deg)"></div>
+  <img src="{P('persimmon_pages')}" style="position:absolute;left:0;top:0;width:100%;height:560px;object-fit:cover;object-position:50% 0">
   <div class="small" style="position:absolute;left:90px;top:590px">2025 · same fruit, no tears</div>
   <div class="body" style="position:absolute;left:90px;top:618px;width:520px">Back then every watercolour ended with me, a wet page and the words “never again”. Five years later it's the only thing I paint with.</div>
   <div class="folio">39</div>
