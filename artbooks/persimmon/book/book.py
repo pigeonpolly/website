@@ -609,6 +609,8 @@ chopen = item(*PS[ci], kind='chew', year=2023, name='Meet the Australian postal 
 R1 = {k: item(*R[i]) for k, i in [('cover', 0), ('fore', 1), ('part5', 2), ('pers', 3), ('gaps', 4), ('forest', 5), ('goat', 6)]}
 R1['part5']['h'] = R1['part5']['h'].replace('PART<br>FOUR', 'PART<br>FIVE')
 R1['part5']['part'] = 'FIVE'
+import re as _re
+R1['cover']['h'] = _re.sub(r'<img [^>]*border-radius:50%[^>]*>', '', R1['cover']['h'])
 
 body = (Y19 + [P('1', 2019, 'Writing her diploma')]
   + Y20a[:3] + [R1['pers']] + Y20a[3:4] + [N2['y20floor']] + Y20a[4:] + Y20b
@@ -660,10 +662,8 @@ def irow(d):
             f'<span style="flex:0 0 auto;border-bottom:1px dotted #b9ab98;width:26px"></span><span class="serif" style="width:30px;text-align:right">{d["pages"][0]}</span></div>')
 pol = [d for d in body if d.get('kind') == 'polly']; chw = [d for d in body if d.get('kind') == 'chew']
 index = sp('Указатель персонажей: все Полли и все Чу с номерами страниц', '#EDE4F0', '#EFE6D3',
-  pic('polly2019_hi', 62, 60, 130, 130, extra='border-radius:50%;overflow:hidden', pos='78% 70%')
-  + sm('index of characters', 220, 90) + ttl('Pigeon <i>Polly</i>', 216, 112, 400, 44)
+  sm('index of characters', 62, 90) + ttl('Pigeon <i>Polly</i>', 58, 112, 400, 44)
   + f'<div style="position:absolute;left:62px;top:220px;width:650px;z-index:20">{"".join(irow(d) for d in pol)}</div>'
-  + pic(C('2023-mr-chew-australian-postal-snail-introduction'), 1440, 60, 130, 130, extra='border-radius:50%;overflow:hidden;background:#fff')
   + sm('index of characters', 880, 90) + ttl('Mr. <i>Chew</i>', 876, 112, 400, 44)
   + f'<div style="position:absolute;left:880px;top:220px;width:650px;z-index:20">{"".join(irow(d) for d in chw)}</div>')
 
