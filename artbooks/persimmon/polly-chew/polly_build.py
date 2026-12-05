@@ -1,344 +1,502 @@
-"""Polly & Mr. Chew section of the artbook — one Polly work per spread, stories by Alina (EN draft)."""
-import json, re
+"""Polly & Mr. Chew, round 2 — art big, easter eggs as cut-out details (never on top of the art),
+palette chips, tape, torn paper, handwritten notes; Mr. Chew as a postal story."""
+import json, random
 from PIL import Image
 
 src = open('/tmp/claude-0/s/125358087111/mock/build.py').read()
-exec(src[:src.index('spreads = []')])          # CSS, P(), B(), C(), arrow(), NOISE
+exec(src[:src.index('spreads = []')])          # CSS, P(), arrow(), NOISE, PREP
 OUT = '/tmp/claude-0/s/125358087111/mock2/'
 SITE = '/home/user/website/site/images/'
+random.seed(7)
 
 CSS += """
 .spread{overflow:hidden}
 .gut{position:absolute;left:776px;top:0;width:80px;height:100%;z-index:45;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(0,0,0,.13) 50%,transparent)}
 .art{position:absolute;z-index:10}
-.art img{display:block;width:100%;height:auto}
-.pin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#A3322A;color:#fff;
-  font:600 17px/34px Fraunces;text-align:center;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 3px 8px rgba(0,0,0,.35);z-index:12}
-.legend{list-style:none;counter-reset:n}
-.legend li{position:relative;padding-left:40px;margin-bottom:13px;font-size:13px;line-height:1.45}
-.legend li b{position:absolute;left:0;top:-3px;width:27px;height:27px;border-radius:50%;background:#A3322A;color:#fff;
-  font:600 14px/27px Fraunces;text-align:center}
-.story{font-family:Fraunces;font-size:19px;line-height:1.5}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+.story{font-family:Fraunces;font-size:18px;line-height:1.5}
 .story p+p{margin-top:.7em}
 .no{font-family:Fraunces;font-style:italic;color:var(--mute)}
-.loupe{position:absolute;border-radius:50%;overflow:hidden;border:7px solid #fff;box-shadow:0 8px 22px rgba(30,20,40,.35);z-index:20}
-.loupe img{width:100%;height:100%;object-fit:cover}
-.lowres{position:absolute;z-index:30;background:#A3322A;color:#fff;font:700 10px Karla;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px}
-"""
+.tile{position:absolute;z-index:22;background:#fff;padding:7px;box-shadow:0 6px 14px rgba(40,25,10,.28)}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile .cap{position:absolute;left:-6px;right:-6px;top:100%;margin-top:8px;font-family:Caveat;font-size:21px;line-height:1.02;color:var(--red);text-align:center}
+.chips{position:absolute;display:flex;gap:8px;z-index:22}
+.chip{width:52px}
+.chip i{display:block;height:52px;box-shadow:0 2px 4px rgba(0,0,0,.18)}
+.chip b{display:block;font:400 8.5px Karla;letter-spacing:.06em;margin-top:5px;color:var(--mute)}
+.slip{position:absolute;z-index:24;background:#F7F0DF url("NOISE");padding:20px 24px;box-shadow:0 8px 18px rgba(40,25,10,.22);font-family:Karla}
+.slip .row{display:flex;gap:10px;border-bottom:1px dashed #b9ab92;padding:7px 0 5px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8A7D70}
+.slip .row span{font-family:Caveat;font-size:24px;letter-spacing:0;text-transform:none;color:#2A231E;line-height:.9}
+.env{position:absolute;z-index:22;background:#F7F2E6;box-shadow:0 10px 22px rgba(40,25,10,.22);
+  border:12px solid transparent;border-image:repeating-linear-gradient(-45deg,#B8322B 0 14px,#F7F2E6 14px 24px,#2F4F8C 24px 38px,#F7F2E6 38px 48px) 12}
+.bignum{position:absolute;font-family:Fraunces;font-weight:400;line-height:.8;z-index:3}
+.papel{position:absolute;display:flex;z-index:20}
+.papel i{width:58px;height:62px;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);margin-right:6px;opacity:.92}
+""".replace('NOISE', NOISE)
 
 def ratio(path):
     w, h = Image.open(path).size
     return w / h
+def B(n): return SITE + 'bird/' + n + '.jpg'
+def C(n): return SITE + 'snail/' + n + '.jpg'
+def PR(n): return PREP + n + ('' if '.' in n else '.jpg')
 
-def bsrc(n): return SITE + 'bird/' + n + '.jpg'
-def csrc(n): return SITE + 'snail/' + n + '.jpg'
-def psrc(n): return PREP + n + ('' if '.' in n else '.jpg')
+def palette(path, k=5):
+    im = Image.open(path).convert('RGB'); im.thumbnail((200, 200))
+    q = im.quantize(colors=k + 3, method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette()[:3 * (k + 3)]
+    counts = sorted(q.getcolors(), reverse=True)
+    cols = []
+    for cnt, idx in counts:
+        c = tuple(pal[idx * 3: idx * 3 + 3])
+        if all(sum(abs(a - b) for a, b in zip(c, d)) > 60 for d in cols):
+            cols.append(c)
+        if len(cols) == k: break
+    return ['#%02X%02X%02X' % c for c in cols]
 
-def art(path, x, y, w=None, h=None, pins=(), style=''):
+def chips(path, x, y, k=5, label=True):
+    out = f'<div class="chips" style="left:{x}px;top:{y}px">'
+    for h in [c for c in palette(path, k+1) if sum(int(c[i:i+2],16) for i in (1,3,5)) < 690][:k]:
+        out += f'<div class="chip"><i style="background:{h}"></i>' + (f'<b>{h}</b>' if label else '') + '</div>'
+    return out + '</div>'
+
+def torn(n=26, amp=1.6):
+    pts = []
+    for side in range(4):
+        for i in range(n):
+            t = i / n * 100
+            j = random.uniform(0, amp)
+            pts.append([(t, j), (100 - j, t), (100 - t, 100 - j), (j, 100 - t)][side])
+    return 'clip-path:polygon(' + ','.join(f'{a:.1f}% {b:.1f}%' for a, b in pts) + ')'
+
+def art(path, x, y, w=None, h=None, extra=''):
     r = ratio(path)
     if w is None: w = h * r
-    out = f'<div class="art" style="left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;{style}"><img src="file://{path}">'
-    for k, (px, py) in enumerate(pins, 1):
-        out += f'<div class="pin" style="left:{px}%;top:{py}%">{k}</div>'
-    return out + '</div>', w, w / r
+    if h is None: h = w / r
+    return f'<div class="art" style="left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;{extra}"><img src="file://{path}"></div>', w, h
 
-def legend(items):
-    return '<ul class="legend">' + ''.join(f'<li><b>{k}</b>{t}</li>' for k, t in enumerate(items, 1)) + '</ul>'
+def tile(img, cap, x, y, s=150, rot=0, tape=True, tear=False):
+    t = (f'<div class="tape" style="left:{x+s/2-40:.0f}px;top:{y-14}px;width:80px;height:24px;transform:rotate({rot*-2+3}deg);z-index:23"></div>' if tape else '')
+    st = torn() if tear else ''
+    return (f'<div class="tile" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px;transform:rotate({rot}deg);{st}"><img src="file://{PR(img)}">'
+            + (f'<div class="cap">{cap}</div>' if cap and not tear else '') + '</div>' + t
+            + (f'<div class="hand" style="position:absolute;left:{x-10}px;top:{y+s+10}px;width:{s+20}px;font-size:21px;text-align:center;z-index:23">{cap}</div>' if cap and tear else ''))
 
 page = [12]
-def folios(color_l='var(--mute)', color_r='var(--mute)'):
+def folios(l, r):
     a = page[0]; page[0] += 2
-    return (f'<div class="folio" style="left:40px;color:{color_l}">{a}</div>'
-            f'<div class="folio" style="right:40px;color:{color_r}">{a+1}</div>')
+    return (f'<div class="folio" style="left:40px;color:{l}">{a}</div><div class="folio" style="right:40px;color:{r}">{a+1}</div>')
 
 def spread(title, bg_l, bg_r, body, fl='var(--mute)', fr='var(--mute)'):
-    def bg(c): return f"background:{c} url(&quot;{NOISE}&quot;)" if c.startswith('#') else f'background:{c}'
-    return (title, f'<div class="pg l" style="{bg(bg_l)}"></div><div class="pg r" style="{bg(bg_r)}"></div>'
-                   f'{body}<div class="gut"></div>{folios(fl, fr)}')
+    def bg(c): return f"background:{c} url(&quot;{NOISE}&quot;)"
+    return (title, f'<div class="pg l" style="{bg(bg_l)}"></div><div class="pg r" style="{bg(bg_r)}"></div>{body}<div class="gut"></div>{folios(fl, fr)}')
 
-def head(no, title, year, x, y, color='var(--ink)', w=420, kicker='pigeon polly'):
-    return (f'<div class="small" style="position:absolute;left:{x}px;top:{y}px;z-index:20;color:{color};opacity:.75">{kicker} · no. {no} · {year}</div>'
-            f'<h3 class="serif" style="position:absolute;left:{x}px;top:{y+22}px;width:{w}px;font-size:40px;line-height:1.02;z-index:20;color:{color}">{title}</h3>')
+def head(no, title, year, x, y, color='var(--ink)', w=420, size=40, kicker='pigeon polly'):
+    return (f'<div class="small" style="position:absolute;left:{x}px;top:{y}px;z-index:20;color:{color};opacity:.7">{kicker} · no. {no} · {year}</div>'
+            f'<h3 class="serif" style="position:absolute;left:{x}px;top:{y+22}px;width:{w}px;font-size:{size}px;line-height:1.02;z-index:20;color:{color}">{title}</h3>')
 
 def txt(html, x, y, w, cls='story', style=''):
     return f'<div class="{cls}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;z-index:20;{style}">{html}</div>'
 
-def hand(t, x, y, w, size=28, rot=-2, color='var(--red)', align='left'):
-    return (f'<div class="hand" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;font-size:{size}px;'
+def hand(t, x, y, w, size=28, rot=-2, color='var(--red)', align='left', caps=False):
+    tt = 'text-transform:uppercase;letter-spacing:.06em;' if caps else ''
+    return (f'<div class="hand" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;font-size:{size}px;{tt}'
             f'transform:rotate({rot}deg);color:{color};text-align:{align};z-index:25">{t}</div>')
+
+def under(x, y, w, color='#A3322A', rot=-1):
+    return (f'<svg style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:14px;z-index:25;transform:rotate({rot}deg)" viewBox="0 0 {w} 14">'
+            f'<path d="M2 8 C {w*.3:.0f} 2, {w*.6:.0f} 12, {w-2} 5" fill="none" stroke="{color}" stroke-width="2.2" stroke-linecap="round"/></svg>')
 
 S = []
 
-# ---------------------------------------------------------------- 1. 2019 diploma: art over the gutter + 2 loupes
-a, w, h = art(bsrc('2019-pigeon-polly-writing-diploma'), 1632 - 816 * 1.262, 0, h=816)
-S.append(spread('Полли №1, 2019 — диплом: арт через корешок, 2 лупы (Worm Chips, игра в свёрнутом окне)', '#E9DFF0', '#E9DFF0', a +
+# 1. 2019 diploma — kept from round 1 (Alina did not object)
+a, w, h = art(B('2019-pigeon-polly-writing-diploma'), 1632 - 816 * 1.262, 0, h=816)
+S.append(spread('1 · Полли 2019 — диплом (как было)', '#E9DFF0', '#E9DFF0', a +
   '<div class="small" style="position:absolute;left:62px;top:56px;z-index:20">chapter three · pigeon polly</div>'
   '<h2 class="serif it" style="position:absolute;left:54px;top:76px;font-size:116px;line-height:.85;color:#4A3566;z-index:20">Polly</h2>'
   + txt('writing her diploma · 2019', 60, 192, 400, 'serif', 'font-size:22px;color:#4A3566') +
   txt('<p>The very first Polly happened because of <i>Brooklyn Nine-Nine</i>. In one episode they were choosing a name for the police pigeon mascot — and my husband and I kept that joke going for far too long.</p>'
       '<p>I had just started drawing, and when you start, you try to draw everything that pops into your head. I was also writing my diploma. So one thing landed right on top of the other.</p>',
       60, 240, 520, 'story', 'font-size:16.5px') +
-  '<div class="loupe" style="left:60px;top:560px;width:190px;height:190px"><img src="file://' + psrc('polly1_screen') + '"></div>'
-  '<div class="loupe" style="left:300px;top:590px;width:170px;height:170px"><img src="file://' + psrc('polly1_chips') + '"></div>'
+  '<div class="loupe" style="position:absolute;left:60px;top:560px;width:190px;height:190px;border-radius:50%;overflow:hidden;border:7px solid #fff;box-shadow:0 8px 22px rgba(30,20,40,.35);z-index:20"><img style="width:100%;height:100%;object-fit:cover" src="file://' + PR('polly1_screen') + '"></div>'
+  '<div class="loupe" style="position:absolute;left:300px;top:590px;width:170px;height:170px;border-radius:50%;overflow:hidden;border:7px solid #fff;box-shadow:0 8px 22px rgba(30,20,40,.35);z-index:20"><img style="width:100%;height:100%;object-fit:cover" src="file://' + PR('polly1_chips') + '"></div>'
   + hand('a computer game, hiding in a minimised window', 60, 500, 220, 22, -3)
   + hand('Worm Chips — 100% potato', 300, 530, 220, 23, 3)
   + hand('+ New Year vibes, obviously', 300, 775, 260, 22, -1), fr='#fff'))
 
-# ---------------------------------------------------------------- 2–3. 2022 without stories: one art per page
-def pair(title, n1, t1, n2, t2, no1, no2, bg, style):
-    if style == 'frame':
-        a1, w1, h1 = art(bsrc(n1), 70, 0, w=676, style='border:12px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.25)')
-        a2, w2, h2 = art(bsrc(n2), 816 + 70, 0, w=676, style='border:12px solid #fff;box-shadow:0 14px 30px rgba(0,0,0,.25)')
-        y1, y2 = 110, 110
-        a1 = a1.replace('top:0px', f'top:{y1}px'); a2 = a2.replace('top:0px', f'top:{y2}px')
-        cap = (f'<div class="no" style="position:absolute;left:82px;top:{y1+h1+50}px;font-size:16px;z-index:20">no. {no1} · 2022</div>'
-               f'<div class="serif" style="position:absolute;left:82px;top:{y1+h1+74}px;font-size:30px;z-index:20">{t1}</div>'
-               f'<div class="no" style="position:absolute;left:898px;top:{y2+h2+50}px;font-size:16px;z-index:20">no. {no2} · 2022</div>'
-               f'<div class="serif" style="position:absolute;left:898px;top:{y2+h2+74}px;font-size:30px;z-index:20">{t2}</div>')
-        return spread(title, bg, bg, a1 + a2 + cap)
-    a1, w1, h1 = art(bsrc(n1), 0, 0, w=816)
-    a2, w2, h2 = art(bsrc(n2), 816, 816 - 816 / ratio(bsrc(n2)), w=816)
-    cap = (f'<div class="no" style="position:absolute;left:62px;top:{h1+40}px;font-size:16px;z-index:20">no. {no1} · 2022</div>'
-           f'<div class="serif it" style="position:absolute;left:62px;top:{h1+62}px;font-size:46px;line-height:1;z-index:20;width:700px">{t1}</div>'
-           f'<div class="no" style="position:absolute;left:878px;top:46px;font-size:16px;z-index:20">no. {no2} · 2022</div>'
-           f'<div class="serif it" style="position:absolute;left:878px;top:68px;font-size:46px;line-height:1;z-index:20;width:700px">{t2}</div>')
-    return spread(title, bg, bg, a1 + a2 + cap, fr='#fff')
+# 2. 2022 Summer lover — huge SUMMER, art over the gutter, palette, cut-out detail
+n = B('2022-pigeon-polly-summer-lover')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+S.append(spread('2 · Полли 2022 Summer lover — огромное SUMMER, палитра, вырезка-деталь, рукописный текст', '#F6E7C4', '#F6E7C4', a +
+  '<div class="bignum serif it" style="left:50px;top:52px;font-size:104px;color:#F0B43C;opacity:.9">Summer</div>'
+  + head(2, 'Summer lover', 2022, 62, 230, w=330)
+  + txt('Polly’s idea of a perfect summer: a deck chair, a good book, a cold lemonade — and absolutely no plans.', 62, 340, 300, 'story', 'font-size:17px')
+  + tile('d_summer_book', 'book + lemonade = summer', 110, 500, 170, -4)
+  + hand('do not disturb', 62, 470, 200, 26, -6, caps=True)
+  + chips(n, 62, 715, 5), fr='#fff'))
 
-S.append(pair('Полли 2022 без историй: Summer lover + Small business — по арту на страницу, в рамке', '2022-pigeon-polly-summer-lover', 'Summer lover',
-              '2022-pigeon-polly-started-own-small-business', 'Started her own small business', 2, 3, '#F4E3C3', 'frame'))
-S.append(pair('Полли 2022 без историй: Graphic designer + Día de Muertos — на всю ширину страницы, лесенкой', '2022-pigeon-polly-graphic-designer', 'Graphic designer',
-              '2022-pigeon-polly-celebrates-dia-de-muertos', 'Celebrates Día de Muertos', 4, 5, '#E7E0D2', 'bleed'))
+# 3. 2022 Small business — art left, "OPEN" sign, cone detail, menu-like text
+n = B('2022-pigeon-polly-started-own-small-business')
+a, w, h = art(n, 0, 0, h=816)
+x0 = int(w) + 50
+S.append(spread('3 · Полли 2022 Small business — арт слева, табличка OPEN, вырезка с мороженым, текст-меню', '#DDEBF2', '#DDEBF2', a +
+  f'<div style="position:absolute;left:{x0+170}px;top:46px;z-index:24;transform:rotate(6deg);background:#B8322B;color:#fff;font:700 26px Karla;letter-spacing:.25em;padding:12px 18px 10px;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.25)">OPEN</div>'
+  f'<svg style="position:absolute;left:{x0+190}px;top:0;width:120px;height:52px;z-index:23" viewBox="0 0 120 52"><path d="M10 0 L50 48 M110 0 L80 48" stroke="#555" stroke-width="2"/></svg>'
+  + head(3, 'Started her own small business', 2022, x0, 140, w=1632 - x0 - 50, size=34)
+  + txt('A tiny van, a giant ice cream on the roof and a coffee sign out front. Polly is officially the boss now.', x0, 260, 1632 - x0 - 60, 'story', 'font-size:17px')
+  + tile('d_biz_cone', 'the roof is the menu', x0 + 40, 440, 200, 3)
+  + hand('· coffee<br>· ice cream<br>· more coffee', x0 + 10, 690, 260, 26, -3), fl='#fff'))
 
-# ---------------------------------------------------------------- 4. 2022 NY in bed: centred across gutter, story on top
-n = bsrc('2022-pigeon-polly-celebrates-new-year-first-time-in-the-bed')
-a, w, h = art(n, 0, 0, h=600)
-a = a.replace('left:0px', f'left:{(1632-w)/2:.0f}px').replace('top:0px', 'top:216px')
-S.append(spread('Полли 2022 — Новый год в кровати впервые: арт по центру через корешок, история сверху', '#F3DCD2', '#F3DCD2', a +
-  head(6, 'New Year, first time in bed', 2022, 62, 54, w=560) +
-  txt('New Year is one of my favourite holidays. Here Polly spends it in bed — because Polly can. And yes, that’s Olivier salad.', 900, 70, 620, 'story', 'font-size:21px'), fl='#7a6a66', fr='#7a6a66'))
+# 4. 2022 Graphic designer — Pantone cards from the art
+n = B('2022-pigeon-polly-graphic-designer')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+pal = palette(n, 4)
+cards = ''.join(f'<div style="position:absolute;left:{62+(i%2)*130}px;top:{330+(i//2)*190}px;width:104px;height:150px;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.2);transform:rotate({[-5,3,-2,6][i]}deg);z-index:22">'
+                f'<div style="height:104px;background:{c}"></div><div style="padding:7px 8px;font:700 9px Karla;letter-spacing:.08em">POLLY {2022+i}</div>'
+                f'<div style="padding:0 8px;font:9px Karla;color:#777">{c}</div></div>' for i, c in enumerate(pal))
+S.append(spread('4 · Полли 2022 Graphic designer — карточки цветов как Pantone из её же арта', '#ECE4D3', '#ECE4D3', a +
+  head(4, 'Graphic designer', 2022, 62, 60, w=290)
+  + txt('A pencil the size of a log, a fan of swatches, brushes in every pocket. Every graphic designer’s desk — just with more feathers.', 62, 172, 290, 'story', 'font-size:17px')
+  + cards + hand('colours picked straight from the painting', 62, 712, 290, 24, -2), fr='#fff'))
 
-# ---------------------------------------------------------------- 5. 2023 Mars: night page, art flush right
-n = bsrc('2023-pigeon-polly-thinking-about-relocation-to-mars')
-a, w, h = art(n, 0, 0, h=816); a = a.replace('left:0px', f'left:{1632-w:.0f}px')
-S.append(spread('Полли 2023 — переезд на Марс: ночная страница, арт справа через корешок', '#14131C', '#14131C', a +
+# 5. 2022 Día de Muertos — papel picado, orange page
+n = B('2022-pigeon-polly-celebrates-dia-de-muertos')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+cols = ['#B8322B', '#2F8C8C', '#E8A33A', '#7A3E8C', '#D9622B', '#2F4F8C', '#E05E8A']
+papel = '<div class="papel" style="left:20px;top:0">' + ''.join(f'<i style="background:{cols[i%7]}"></i>' for i in range(10)) + '</div>'
+S.append(spread('5 · Полли 2022 Día de Muertos — бумажные флажки папель-пикадо, оранжевая страница', '#E7A64A', '#E7A64A', a + papel +
+  '<svg style="position:absolute;left:0;top:0;width:700px;height:20px;z-index:21" viewBox="0 0 700 20"><path d="M0 4 Q350 14 700 4" stroke="#5a3a1a" stroke-width="1.5" fill="none"/></svg>'
+  + head(5, 'Celebrates Día de Muertos', 2022, 62, 130, '#3A1F3D', 360)
+  + txt('A skeleton Polly, one candle and a whole page of marigold orange.<br><br>Día de Muertos is a holiday about remembering, but it looks like a party: sugar skulls, flowers, candles, colour everywhere. I love that mix. Polly wears her bones on the outside and still looks cheerful about it.', 62, 250, 330, 'story', 'color:#3A1F3D;font-size:17px')
+  + hand('¡Feliz Día de Muertos!', 62, 620, 360, 40, -4, '#3A1F3D'), fl='#3A1F3D', fr='#3A1F3D'))
+
+# 6. 2022 New Year in bed — art left, salad cut-out
+n = B('2022-pigeon-polly-celebrates-new-year-first-time-in-the-bed')
+a, w, h = art(n, 0, 0, h=816)
+x0 = int(w) + 50
+S.append(spread('6 · Полли 2022 Новый год в кровати — арт через корешок, вырезка с оливье', '#F3DCD2', '#F3DCD2', a +
+  head(6, 'New Year, first time in bed', 2022, x0, 60, w=1632 - x0 - 50, size=34)
+  + txt('New Year is one of my favourite holidays. Here Polly spends it in bed — because Polly can.', x0, 190, 1632 - x0 - 60, 'story')
+  + tile('d_ny22_salad', '', x0 + 40, 420, 220, -3)
+  + hand('and yes, that’s Olivier salad', x0 + 10, 690, 300, 30, -3) + under(x0 + 20, 735, 230), fl='#fff'))
+
+# 7. 2023 Mars — kept (Alina: «неплохо»)
+n = B('2023-pigeon-polly-thinking-about-relocation-to-mars')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+S.append(spread('7 · Полли 2023 Марс (как было)', '#14131C', '#14131C', a +
   head(7, 'Thinking about relocation to Mars', 2023, 62, 70, '#EDE6F5', 380) +
   txt('Polly is thinking about moving. But with everything going on in the world, plus a mid-life crisis, Mars was the best option I could come up with.<br><br>I think I had just watched <i>The Martian</i>.',
       62, 250, 330, 'story', 'color:#EDE6F5;font-size:19px'), fl='#888'))
 
-# ---------------------------------------------------------------- 6. 2023 NY: annotated easter eggs
-n = bsrc('2023-pigeon-polly-celebrates-new-year')
-a, w, h = art(n, 0, 0, h=816, pins=[(85, 57), (94, 36), (78, 13), (71, 9), (63, 11), (11, 92)]); a = a.replace('left:0px', f'left:{1632-w:.0f}px')
-S.append(spread('Полли 2023 — второй Новый год в кровати: пасхалки с номерами на арте и список', '#E6DDEE', '#E6DDEE', a +
-  head(8, 'Celebrates New Year', 2023, 52, 54, w=360) +
-  txt('Why not a second Polly-in-bed, right before New Year again? This time with more easter eggs:', 52, 160, 330, 'story', 'font-size:16.5px') +
-  txt(legend(['<i>The Rookie</i> — what I was watching back then',
-              'my vice: dirty dishes left in the room (go on, fine me)',
-              'my plush octopus from IKEA',
-              'LEGO flowers on the shelf',
-              'a photo of Mr. Chew',
-              'phone on silent. I was badly burned out at work.']), 52, 300, 330, 'x'), fr='#fff'))
+def eggs_spread(no, title, year, key, n, items, intro, bg, color='var(--ink)', side='right', capcol='var(--red)', extra='', mode='grid', H=700):
+    """easter eggs as cut-outs with handwritten captions — never on top of the art.
+    grid: art full height on one side, tiles in a 2-col grid in the free column.
+    strip: art in a top corner, a big text block beside it, a film-strip of tiles along the bottom."""
+    r = ratio(n); rots = [-4, 3, -2, 5, -3, 2, -5, 4]
+    if mode == 'grid':
+        h = H; w = h * r; ax = 1632 - w if side == 'right' else 0
+        a, _, _ = art(n, ax, 816 - h, w=w, h=h)
+        fx = 52 if side == 'right' else int(w) + 46; fw = int(1632 - w - 98)
+        body = a + head(no, title, year, fx, 50, color, fw, 32) + txt(intro, fx, 150, fw, 'story', f'color:{color};font-size:15.5px')
+        s = 122; cw = fw // 3; y0 = 330
+        for k, cap in enumerate(items):
+            x = fx + (k % 3) * cw + (cw - s) // 2; y = y0 + (k // 3) * 215
+            body += tile(f'egg_{key}_{k+1}', '', x, y, s, rots[k]) + hand(cap, fx + (k % 3) * cw + 2, y + s + 12, cw - 6, 19, 0, capcol, 'center')
+    else:
+        h = 540; w = h * r; ax = 1632 - w if side == 'right' else 0
+        a, _, _ = art(n, ax, 0, w=w, h=h)
+        fx = 60 if side == 'right' else int(w) + 56; fw = int(1632 - w - 120)
+        body = a + head(no, title, year, fx, 56, color, fw, 44) + txt(intro, fx, 190, fw, 'story', f'color:{color};font-size:18px')
+        m = len(items); cell = (1632 - 80) / m; s = min(150, int(cell - 34))
+        for k, cap in enumerate(items):
+            x = int(40 + k * cell + (cell - s) / 2); y = 572 + (k % 2) * 8
+            body += tile(f'egg_{key}_{k+1}', '', x, y, s, rots[k]) + hand(cap, int(40 + k * cell + 4), y + s + 12, int(cell - 8), 19, 0, capcol, 'center')
+    fl = '#fff' if (side == 'left' or mode == 'strip') else 'var(--mute)'
+    return spread(title, bg, bg, body + extra, fr='#fff' if side == 'right' and mode == 'grid' else 'var(--mute)', fl=fl)
 
-# ---------------------------------------------------------------- 7. 2023 against war: quiet black spread
-n = bsrc('2023-pigeon-polly-against-war')
-a, w, h = art(n, 816 + 58, 0, w=700); a = a.replace('top:0px', f'top:{(816-h)/2:.0f}px')
-S.append(spread('Полли 2023 — против войны: тихий чёрный разворот, одна строка', '#111', '#111', a +
-  f'<div class="small" style="position:absolute;left:62px;top:70px;color:#999;z-index:20">pigeon polly · no. 9 · 2023</div>'
-  + txt('This one is about the war escalating.', 62, 330, 560, 'serif', 'font-size:40px;line-height:1.15;color:#eee')
-  + txt('Against war', 62, 440, 400, 'small', 'color:#999'), fl='#666', fr='#666'))
+S.append(eggs_spread(8, 'Celebrates New Year', 2023, 'ny23', B('2023-pigeon-polly-celebrates-new-year'),
+  ['<i>The Rookie</i> — what I was watching', 'my vice: dirty dishes in the room (fine me)', 'plush octopus from IKEA', 'LEGO flowers', 'a photo of Mr. Chew', 'phone on silent. burnout.'],
+  'Why not a second Polly-in-bed, right before New Year again? This time I hid more of my real life in the room. If you know me, you’ll find me everywhere here — from the TV show to the dishes I never take to the kitchen on time.', '#E6DDEE'))
+S[-1] = ('8 · ' + 'Полли 2023 Новый год — пасхалки вырезками с подписями, ничего поверх арта', S[-1][1])
 
-# ---------------------------------------------------------------- 8. 2024 bath: big hand quote left, art right
-n = bsrc('2024-pigeon-polly-bath-relax')
-a, w, h = art(n, 816, 0, w=816); a = a.replace('top:0px', f'top:{(816-h)/2+40:.0f}px')
-S.append(spread('Полли 2024 — ванна: крупная рукописная цитата слева, арт справа', '#DCE8EC', '#2E5A78', a +
-  head(10, 'Bath relax', 2024, 62, 54, '#2E5A78') +
-  hand('I don’t even like baths. I’m a shower person.', 58, 170, 640, 62, -3, '#2E5A78') +
+# 9. 2023 against war — big art, colour of the art, quiet
+n = B('2023-pigeon-polly-against-war')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+S.append(spread('9 · Полли 2023 против войны — арт большой, через корешок, страница в тон', '#2B2233', '#2B2233', a +
+  f'<div class="small" style="position:absolute;left:62px;top:70px;color:#b9aec4;z-index:20">pigeon polly · no. 9 · 2023</div>'
+  + txt('Against war', 62, 92, 400, 'serif', 'font-size:40px;color:#F0E6D8')
+  + txt('Not every Polly is a joke.', 62, 200, 380, 'story', 'font-size:20px;color:#F0E6D8') + txt('Sometimes the news is so loud that you can’t draw anything funny. Polly wraps herself in a blanket, the radio is on, the bag is packed by the door. I didn’t want to explain it with words — the picture says enough.', 62, 250, 380, 'story', 'font-size:17px;color:#cfc4d8') + txt('This one is about the war escalating.', 62, 600, 380, 'serif', 'font-size:26px;line-height:1.25;color:#F0E6D8;font-style:italic'), fl='#777', fr='#ddd'))
+
+# 10. 2024 bath — art wide (onto the left page), text left
+n = B('2024-pigeon-polly-bath-relax')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+S.append(spread('10 · Полли 2024 ванна — арт шире, заходит на левую страницу, текст слева', '#DCE8EC', '#DCE8EC', a +
+  head(10, 'Bath relax', 2024, 52, 54, '#2E5A78', 340) +
+  hand('I don’t even like baths. I’m a shower person.', 48, 160, 350, 46, -3, '#2E5A78') +
   txt('But I wanted to show the cliché version of rest. The sponge is real, though — I have that exact one. Polly is watching <i>Friends</i>, my favourite show, and drinking coffee (I have that mug too, by the way).',
-      62, 470, 560, 'story', 'font-size:18px'), fr='#DCE8EC'))
+      52, 400, 320, 'story', 'font-size:16px') + chips(n, 52, 690, 5, False), fr='#fff'))
 
-# ---------------------------------------------------------------- 9. 2025 autumn: annotated, art left
-n = bsrc('2025-pigeon-polly-romantizing-coffee-and-trains-in-autumn-vibes')
-a, w, h = art(n, 0, 0, h=816, pins=[(46, 46), (66, 4), (55, 61), (26, 72), (33, 52), (36, 13), (73, 22)])
-S.append(spread('Полли 2025 — осень, кофе и поезда: арт слева через корешок, пасхалки справа', '#EAD7BE', '#EAD7BE', a +
-  head(11, 'Romanticising coffee and trains', 2025, int(w) + 44, 54, w=1632 - int(w) - 80) +
-  txt('I adore autumn and wanted to make something cosy.', int(w) + 44, 196, 1632 - int(w) - 90, 'story', 'font-size:16.5px') +
-  txt(legend(['pumpkin spice in the mug',
-              'fairy lights I decided not to paint — it became my little signature',
-              'a jelly — a nod to <i>The Office</i>',
-              'and of course, Worm Chips',
-              'the orange blanket',
-              'a sleep mask: my husband has one, it’s so cute',
-              'the train. I love travelling.']), int(w) + 44, 270, 1632 - int(w) - 90, 'x')
-  + hand('+ Milka’s tail is in there somewhere', int(w) + 44, 700, 300, 23, -2), fl='#fff'))
+S.append(eggs_spread(11, 'Romanticising coffee and trains', 2025, 'aut25', B('2025-pigeon-polly-romantizing-coffee-and-trains-in-autumn-vibes'),
+  ['pumpkin spice in the mug', 'lights I don’t paint — my signature', 'jelly: a nod to <i>The Office</i>', 'Worm Chips, of course', 'the orange blanket', 'sleep mask — my husband has one', 'the train. I love travelling.'],
+  'I adore autumn and wanted to make something cosy: a train, a blanket, a hot drink and a window full of yellow trees. This is my favourite kind of day — going somewhere slowly, with snacks. Milka’s tail is in there somewhere too. Can you find it?', '#EAD7BE', side='left', mode='strip', extra=chips(B('2025-pigeon-polly-romantizing-coffee-and-trains-in-autumn-vibes'), 1150, 400, 5) + hand('autumn, but make it a train ride', 1450, 330, 160, 26, -4)))
+S[-1] = ('11 · Полли 2025 осень — пасхалки вырезками', S[-1][1])
 
-# ---------------------------------------------------------------- 10. 2025 NY: annotated, same room as 2023
-n = bsrc('2025-pigeon-polly-celebrates-new-year')
-a, w, h = art(n, 0, 0, h=816, pins=[(10, 72), (12, 93), (64, 77), (22, 6), (85, 55)]); a = a.replace('left:0px', f'left:{1632-w:.0f}px')
-S.append(spread('Полли 2025 — Новый год: пасхалки, «та же комната, что в 2023»', '#2F2B3A', '#2F2B3A', a +
-  head(12, 'Celebrates New Year', 2025, 52, 54, '#F1E9DA', 360) +
-  txt('Another New Year.', 52, 160, 330, 'story', 'color:#F1E9DA') +
-  txt(legend(['cola became Fanta', 'the phone is still on silent', 'Polly is still only making the salads',
-              'the snake up top — symbol of the year', '<i>Squid Game</i> had just come out, right there on the laptop']), 52, 230, 330, 'x', 'color:#F1E9DA')
-  + hand('same room as 2023. spot what changed →', 52, 640, 300, 26, -3, '#F2B880'), fl='#888', fr='#fff'))
+S.append(eggs_spread(12, 'Celebrates New Year', 2025, 'ny25', B('2025-pigeon-polly-celebrates-new-year'),
+  ['cola became Fanta', 'phone still on silent', 'Polly still only making salads', 'the snake — symbol of the year', '<i>Squid Game</i> just came out'],
+  'Another New Year — the same room as in 2023. Two years passed, and honestly, not much changed: the phone is still on silent and Polly is still cooking only salads. Play spot the difference with the 2023 spread:', '#2F2B3A', '#F1E9DA', 'left', '#F2B880'))
+S[-1] = ('12 · Полли 2025 Новый год — пасхалки вырезками, «та же комната»', S[-1][1])
 
-# ---------------------------------------------------------------- 11. 2026 NY: annotated, art left
-n = bsrc('2026-pigeon-polly-sam-milka-cat-and-horse-of-the-year-celebrates-new-year')
-a, w, h = art(n, 0, 0, h=816, pins=[(54, 79), (80, 79), (63, 95), (77, 61), (86, 33), (8, 36), (33, 11), (25, 87)])
-S.append(spread('Полли 2026 — Новый год с Сэмом, Милкой и конём: пасхалки (чайка — муж)', '#E3DCEB', '#E3DCEB', a +
-  head(13, 'Polly, Sam, Milka the cat and the Horse of the Year', 2026, int(w) + 40, 54, w=1632 - int(w) - 70).replace('font-size:40px', 'font-size:28px') +
-  txt('2026 was full of surprises.', int(w) + 40, 190, 1632 - int(w) - 80, 'story', 'font-size:16.5px') +
-  txt(legend(['ribs', 'pancakes', 'fish', 'the cat', 'the seagull on the right is my husband, haha', 'a horse — year of the horse',
-              'a McDonald’s <i>Friends</i> figure on the shelf. I actually collected them all!', 'and we’re watching ballet']),
-      int(w) + 40, 240, 1632 - int(w) - 80, 'x').replace('margin-bottom:13px', 'margin-bottom:9px'), fl='#fff'))
+S.append(eggs_spread(13, 'Polly, Sam, Milka & the Horse', 2026, 'ny26', B('2026-pigeon-polly-sam-milka-cat-and-horse-of-the-year-celebrates-new-year'),
+  ['ribs', 'pancakes', 'fish', 'the cat', 'the seagull = my husband, haha', 'horse — year of the horse', 'McDonald’s <i>Friends</i> figure — I collected them all!', 'we’re watching ballet'],
+  '2026 was full of surprises, so this New Year Polly isn’t alone anymore. The whole gang is here: Polly, Sam the seagull, Milka the cat and the Horse of the year. And the table is full — this is how I like holidays: lots of food, a show on, everyone together.', '#E3DCEB', side='right', mode='strip', extra=hand('lots of food, a show on,<br>everyone together', 60, 330, 520, 40, -3) + under(70, 440, 360) + chips(B('2026-pigeon-polly-sam-milka-cat-and-horse-of-the-year-celebrates-new-year'), 540, 390, 5)))
+S[-1] = ('13 · Полли 2026 Новый год — 8 пасхалок вырезками (чайка — муж)', S[-1][1])
 
-# ---------------------------------------------------------------- 12. 2026 seven years later: loupes 2019 vs 2026
-n = bsrc('2026-pigeon-polly-seven-years-later')
-a, w, h = art(n, 0, 0, h=816); a = a.replace('left:0px', f'left:{1632-w:.0f}px')
-S.append(spread('Полли 2026 — «Seven years later»: лупы «Diploma I» 2019 → «University application» 2026', '#F0E4E0', '#F0E4E0', a +
-  head(14, 'Seven years later', 2026, 60, 54, '#7A3B44') +
-  txt('In 2026 life spiralled me right back to applying to university. I got into a second master’s — but I couldn’t combine it with work, so I had to withdraw.', 60, 160, 520, 'story', 'font-size:18px') +
-  '<div class="loupe" style="left:70px;top:430px;width:200px;height:200px"><img src="file://' + psrc('polly1_screen') + '"></div>'
-  '<div class="loupe" style="left:330px;top:430px;width:200px;height:200px"><img src="file://' + psrc('polly20_screen') + '"></div>'
-  + hand('2019', 140, 650, 100, 32, -2) + hand('2026', 400, 650, 100, 32, 2)
-  + arrow(272, 500, 60, 40, "M4 20 L52 20 M40 10 L52 20 L40 30"), fr='#fff'))
+# 14. seven years later — just art + text
+n = B('2026-pigeon-polly-seven-years-later')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+S.append(spread('14 · Полли 2026 «Seven years later» — просто арт и текст слева', '#F0E4E0', '#F0E4E0', a +
+  '<div class="bignum serif" style="left:40px;top:330px;font-size:420px;color:#E6D2CC">7</div>'
+  + head(14, 'Seven years later', 2026, 60, 54, '#7A3B44', 480)
+  + txt('In 2026 life spiralled me right back to applying to university. I got into a second master’s — but I couldn’t combine it with work, so I had to withdraw.<br><br>Seven years after the first Polly wrote her diploma, here she is again: diplomas on the wall, a university application on the screen, a bag of Worm Chips on the desk. Some things never change.', 60, 160, 480, 'story'), fr='#fff'))
 
-# ---------------------------------------------------------------- 13. 2026 keeps busy living: centred, one line
-n = bsrc('2026-pigeon-polly-keeps-busy-living')
-a, w, h = art(n, 0, 0, h=620); a = a.replace('left:0px', f'left:{(1632-w)/2:.0f}px').replace('top:0px', 'top:196px')
-S.append(spread('Полли 2026 — «Keeps busy living»: арт по центру, одна фраза сверху', '#E4E8DE', '#E4E8DE', a +
-  head(15, 'Keeps busy living', 2026, 62, 50) +
-  txt('I left remote work, and now my only rest is sitting on the toilet. Burnout.', 900, 66, 640, 'serif', 'font-size:28px;line-height:1.25')))
-
-# ---------------------------------------------------------------- 14. 2026 drones: comic, art left
-n = bsrc('2026-pigeon-polly-and-rat-tuna-are-scared-of-last-news-about-drones-and-hantavirus')
+# 15. keeps busy living — art left, one word big
+n = B('2026-pigeon-polly-keeps-busy-living')
 a, w, h = art(n, 0, 0, h=816)
-S.append(spread('Полли 2026 — дроны и хантавирус: комикс через корешок, текст справа', '#EEE6D4', '#EEE6D4', a +
+x0 = int(w) + 50
+S.append(spread('15 · Полли 2026 Keeps busy living — арт слева через корешок, крупное «Burnout.»', '#E4E8DE', '#E4E8DE', a +
+  head(15, 'Keeps busy living', 2026, x0, 60, w=1632 - x0 - 50)
+  + txt('I left remote work, and now my only rest is sitting on the toilet.<br><br>Phone in one hand, snack in the other, the laundry waiting. The bathroom is the only room where nobody needs anything from you — for five minutes.', x0, 160, 1632 - x0 - 60, 'story', 'font-size:18px')
+  + hand('Burnout.', x0 - 10, 420, 400, 92, -6) + under(x0, 530, 300), fl='#fff'))
+
+# 16. drones — kept
+n = B('2026-pigeon-polly-and-rat-tuna-are-scared-of-last-news-about-drones-and-hantavirus')
+a, w, h = art(n, 0, 0, h=816)
+S.append(spread('16 · Полли 2026 дроны (как было)', '#EEE6D4', '#EEE6D4', a +
   head(16, 'Polly and Tuna the rat vs. the news', 2026, int(w) + 40, 70, w=1632 - int(w) - 70) +
-  txt('All these wars, epidemics and drones scare me to death.', int(w) + 40, 250, 1632 - int(w) - 80, 'serif', 'font-size:30px;line-height:1.2')
-  + hand('drones + hantavirus, 2026', int(w) + 40, 420, 300, 24, -3), fl='#fff'))
+  txt('All these wars, epidemics and drones scare me to death.', int(w) + 40, 250, 1632 - int(w) - 80, 'serif', 'font-size:30px;line-height:1.2') + txt('So I drew a whole comic about it. Breaking news, masks, a plan to escape to Mars — and in the end, Polly and Tuna just stop reading the news. Chips, coffee and each other. That’s enough.', int(w) + 40, 470, 1632 - int(w) - 80, 'story', 'font-size:16.5px'), fl='#fff'))
 
-# ---------------------------------------------------------------- 15. 2026 brush water: giant quote
-n = bsrc('2026-pigeon-polly-accidentaly-drinked-brush-watercolor-water')
-a, w, h = art(n, 816, 0, w=816); a = a.replace('top:0px', f'top:{816-h:.0f}px')
-S.append(spread('Полли 2026 — выпила воду из-под кисти: огромная рукописная фраза', '#F5EFE3', '#F5EFE3', a +
-  head(17, 'Accidentally drank the brush water', 2026, 62, 54, w=600) +
-  hand('All artists do this…', 58, 230, 700, 96, -4) + hand('All of them.', 140, 420, 600, 110, -2, 'var(--ink)')))
+# 17. brush water — focus on the painting
+n = B('2026-pigeon-polly-accidentaly-drinked-brush-watercolor-water')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+S.append(spread('17 · Полли 2026 вода из-под кисти — фокус на рисунке, арт большой, фраза меньше', '#F5EFE3', '#F5EFE3', a +
+  head(17, 'Accidentally drank the brush water', 2026, 60, 60, w=500, size=34) +
+  hand('All artists do this…', 56, 250, 540, 54, -4) + hand('All of them.', 120, 340, 480, 64, -2, 'var(--ink)') + txt('Coffee on the table, brush water in the glass. Both within reach, both murky, and one moment of being too focused to look. If you paint with watercolour, you know exactly how this one ends.', 60, 520, 300, 'story', 'font-size:17px'), fr='#fff'))
 
-# ---------------------------------------------------------------- 16. 2026 fired: art flush right
-n = bsrc('2026-pigeon-polly-fired-changing-remote-work-to-office-job-after-6-years')
-a, w, h = art(n, 0, 0, h=816); a = a.replace('left:0px', f'left:{1632-w:.0f}px')
-S.append(spread('Полли 2026 — уход с удалёнки после 6 лет: арт справа через корешок', '#F2EEE6', '#F2EEE6', a +
+# 18. fired — line break fixed
+n = B('2026-pigeon-polly-fired-changing-remote-work-to-office-job-after-6-years')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+S.append(spread('18 · Полли 2026 уход с удалёнки (исправлен перенос)', '#F2EEE6', '#F2EEE6', a +
   head(18, 'Fired: remote work → office, after 6 years', 2026, 62, 54, w=430) +
   '<div class="serif" style="position:absolute;left:52px;top:250px;font-size:220px;line-height:.8;color:#E2D9C8;z-index:5">6</div>'
-  + txt('This is me leaving remote work…<br>after 6 years.', 62, 520, 420, 'serif', 'font-size:30px;line-height:1.2'), fr='#fff'))
+  + txt('This is me leaving remote work…<br>after 6 years.', 62, 470, 520, 'serif', 'font-size:28px;line-height:1.25') + txt('A box with a cactus, a mug and all my little things — and suddenly an office, a desk and a commute again. Polly looks shocked, and honestly, so was I.', 62, 600, 300, 'story', 'font-size:16.5px'), fr='#fff'))
 
-# ---------------------------------------------------------------- 17. 2026 fancy life: centred with time stamps
-n = bsrc('2026-pigeon-polly-fancy-life')
-a, w, h = art(n, 0, 0, h=600); a = a.replace('left:0px', f'left:{(1632-w)/2:.0f}px').replace('top:0px', 'top:110px')
-S.append(spread('Полли 2026 — Fancy life, дорога на работу: арт по центру, «по полтора часа утром и вечером»', '#DCDCD6', '#DCDCD6', a +
-  head(19, 'Fancy life', 2026, 62, 30).replace('font-size:40px', 'font-size:30px') +
-  hand('mornings: ~1.5 h', 70, 730, 300, 34, -2) + hand('evenings: ~1.5 h', 1330, 730, 260, 34, 2) +
-  txt('And now every morning I spend about an hour and a half in the company of strange people. And the same again in the evening.', 430, 728, 780, 'story', 'font-size:18px;text-align:center')))
+# 19. fancy life — art left, commute times on the right
+n = B('2026-pigeon-polly-fancy-life')
+a, w, h = art(n, 0, 0, h=816)
+x0 = int(w) + 50
+S.append(spread('19 · Полли 2026 Fancy life — арт слева, справа «1,5 часа утром / вечером»', '#DCDCD6', '#DCDCD6', a +
+  head(19, 'Fancy life', 2026, x0, 60)
+  + txt('And now every morning I spend about an hour and a half in the company of strange people. And the same again in the evening.', x0, 160, 1632 - x0 - 60, 'story')
+  + '<div class="bignum serif" style="left:%dpx;top:440px;font-size:150px;color:#B9B9B0">1.5<span style="font-size:50px"> h</span></div>' % x0
+  + hand('every morning', x0 + 10, 590, 200, 28, -3) + hand('+ every evening', x0 + 10, 630, 240, 28, -3), fl='#fff'))
 
-# ---------------------------------------------------------------- 18. 2026 Halloween pair
-a1, w1, h1 = art(psrc('lowres_halloween_ready'), 60, 150, w=696)
-a2, w2, h2 = art(bsrc('2026-pigeon-polly-is-hiding-something'), 816 + 60, 150, w=696)
-S.append(spread('Полли 2026 — два хеллоуинских арта: по одному на страницу (готов к Хеллоуину — нужен оригинал)', '#1E1824', '#1E1824', a1 + a2 +
-  '<div class="lowres" style="left:72px;top:162px">low-res preview — need the original from Drive</div>'
-  + f'<div class="small" style="position:absolute;left:62px;top:60px;color:#bbb;z-index:20">pigeon polly · no. 20 &amp; 21 · 2026</div>'
-  + txt('Two Halloween pieces, because I love Halloween. The bath one turned out great — there’s even a <i>Supernatural</i> poster on the wall. I adore that show.',
-        62, 150 + h1 + 36, 690, 'story', 'color:#EDE4F2;font-size:17px')
-  + txt('Ready for Halloween', 62, 92, 500, 'serif', 'font-size:30px;color:#F2A65A')
-  + txt('Polly is hiding something', 878, 92, 600, 'serif', 'font-size:30px;color:#F2A65A'), fl='#777', fr='#777'))
+# 20. Halloween — digital one is the hero, the watercolour one as a taped print
+n = PR('polly_halloween')
+a, w, h = art(n, 0, 0, h=816)
+x0 = int(w) + 40
+n2 = B('2026-pigeon-polly-is-hiding-something')
+a2, w2, h2 = art(n2, x0 + 10, 430, w=1632 - x0 - 60, extra='border:9px solid #fff;box-shadow:0 10px 22px rgba(0,0,0,.4);transform:rotate(3deg);z-index:22')
+S.append(spread('20 · Полли 2026 Хеллоуин — цифровой главный на весь разворот, акварельный — отпечатком на скотче', '#1E1824', '#1E1824', a + a2 +
+  f'<div class="tape" style="left:{x0+120}px;top:418px;transform:rotate(-4deg);z-index:24"></div>'
+  + head('20 & 21', 'Ready for Halloween', 2026, x0, 50, '#F2A65A', 1632 - x0 - 50, 34)
+  + txt('Two Halloween pieces, because I love Halloween. The bath one turned out great — there’s even a <i>Supernatural</i> poster on the wall. I adore that show.', x0, 160, 1632 - x0 - 60, 'story', 'color:#EDE4F2;font-size:16px')
+  + hand('no. 21 — Polly is hiding something', x0, 380, 330, 23, -2, '#F2A65A'), fl='#fff', fr='#777'))
 
-# ---------------------------------------------------------------- 19. 2026 November: fog page
-a, w, h = art(psrc('lowres_november'), 816 + 40, 0, w=736, style='box-shadow:0 20px 40px rgba(0,0,0,.18)')
-a = a.replace('top:0px', f'top:{(816-h)/2:.0f}px')
-S.append(spread('Полли 2026 — ноябрь, перекрашивает листья в белый: туманный разворот (нужен оригинал)', '#C9CBCB', '#D6D8D7', a +
-  f'<div class="lowres" style="left:{816+52}px;top:{(816-h)/2+12:.0f}px">low-res preview — need the original from Drive</div>'
-  + head(22, 'Polly takes things into own hands', 2026, 62, 54, '#4E5556', 600) +
-  txt('<p>November is a horrible month for me. Everything is grey. Fog. No sun. And no snow either.</p><p>So Polly repaints the last few leaves white — to fake a bit of winter mood.</p>',
-      62, 230, 560, 'story', 'color:#3D4344;font-size:21px')
-  + '<div style="position:absolute;inset:0 50% 0 0;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent 40%,rgba(255,255,255,.4));z-index:6"></div>'))
+# 21. November — original, fog page
+n = PR('polly_november')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+S.append(spread('21 · Полли 2026 ноябрь — оригинал, арт через корешок, туманная страница, белые листья', '#CDD0D0', '#CDD0D0', a +
+  head(22, 'Polly takes over', 2026, 52, 54, '#3D4344', 400)
+  + txt('<p>November is a horrible month for me. Everything is grey. Fog. No sun. And no snow either.</p><p>So Polly repaints the last few leaves white — to fake a bit of winter mood.</p>',
+        52, 170, 380, 'story', 'color:#3D4344;font-size:18px')
+  + hand('a can of SNOW. if only.', 52, 560, 300, 30, -4, '#3D4344') + chips(n, 52, 680, 5, False), fr='#fff'))
 
-# ================================================================ MR. CHEW
-def postmark(x, y, txtp, yr, rot=-12, size=150, col='#3B3A55'):
-    return (f'<svg style="position:absolute;left:{x}px;top:{y}px;width:{size*2}px;height:{size}px;transform:rotate({rot}deg);z-index:25;opacity:.72" viewBox="0 0 300 150">'
+# ================================================================ MR. CHEW — a postal story
+def postmark(x, y, txtp, yr, rot=-12, size=150, col='#3B3A55', z=25):
+    return (f'<svg style="position:absolute;left:{x}px;top:{y}px;width:{size*2}px;height:{size}px;transform:rotate({rot}deg);z-index:{z};opacity:.72" viewBox="0 0 300 150">'
             f'<defs><path id="pm{x}{y}" d="M75 75 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs>'
             f'<circle cx="75" cy="75" r="62" fill="none" stroke="{col}" stroke-width="3"/><circle cx="75" cy="75" r="40" fill="none" stroke="{col}" stroke-width="2"/>'
             f'<text font-family="Karla" font-size="13" letter-spacing="3" fill="{col}"><textPath href="#pm{x}{y}">{txtp}</textPath></text>'
             f'<text x="75" y="82" text-anchor="middle" font-family="Fraunces" font-size="22" fill="{col}">{yr}</text>'
             + ''.join(f'<path d="M145 {48+i*14} q15 -8 30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="{col}" stroke-width="3"/>' for i in range(4)) + '</svg>')
 
-# opener with the origin story
-a, w, h = art(csrc('2023-mr-chew-australian-postal-snail-introduction'), 816 + 20, 120, w=780)
-S.append(spread('Мистер Чу — открывающий разворот с историей: подруга в Австралии, улитки погрызли письма', '#E9DCC4', '#F2EBDD', a +
-  '<div class="airmail" style="top:0;z-index:30"></div><div class="airmail" style="bottom:0;z-index:30"></div>'
-  '<div class="small" style="position:absolute;left:62px;top:60px;z-index:20">chapter four · the postal snail</div>'
-  '<h2 class="serif" style="position:absolute;left:58px;top:84px;font-size:96px;line-height:.9;z-index:20">Mr.<br><span class="it">Chew</span></h2>'
-  + txt('<p>A friend of mine moved to Australia and told me that snails had chewed the letters in her mailbox.</p><p>That’s how Mr. Chew was born — a postal snail. (Chew — as in, <i>to chew</i>.)</p>',
-        62, 320, 540, 'story', 'font-size:21px')
-  + postmark(60, 600, 'RIGA · AUSTRALIA · RIGA ·', '2023', -8)
-  + txt('no. 1 · 2023 · Australian postal snail — introduction', 878, 700, 640, 'small'), fl='#888'))
+def stamp(img, x, y, w, h, yr, rot=4):
+    return (f'<div class="stamp" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;transform:rotate({rot}deg);z-index:26">'
+            f'<img src="file://{img}"><span class="val">{yr}</span></div>')
 
-chew = [
-  ('2023-mr-chew-be-careful-on-the-road', 'Be careful on the road', 2023),
-  ('2023-mr-chew-be-careful-on-the-road-ii', 'Be careful on the road II', 2023),
-  ('2023-mr-chew-booklyne-nine-nine-edition', 'Brooklyn Nine-Nine edition', 2023),
-  ('2023-mr-chew-delivery', 'Delivery', 2023),
-  ('2023-mr-chew-halloween-edition', 'Halloween edition', 2023),
-  ('2023-mr-chew-lgbtq-edition', 'LGBTQ+ edition', 2023),
-  ('2023-mr-chew-take-away-coffee', 'Take-away coffee', 2023),
-  ('2023-mr-chew-coffee-passion', 'Coffee passion', 2023),
-  ('2024-mr-chew-celebrates-new-year', 'Celebrates New Year', 2024),
-  ('2024-mr-chew-celebrates-valentines-day', 'Celebrates Valentine’s Day', 2024),
-  ('2024-mr-chew-gardening-edition', 'Gardening edition', 2024),
-  ('2024-mr-chew-steamphunk-edition', 'Steampunk edition', 2024),
-  ('2024-mr-chew-rainbow-candy-edition', 'Rainbow Candy edition', 2024),
-  ('2024-mr-chew-dnd-edition', 'D&amp;D edition', 2024),
-  ('2024-halloween-edition', 'Halloween edition', 2024),
-  ('2025-mr-chew-opened-pumpkin-spice-latte-season', 'Opened Pumpkin Spice Latte season', 2025),
-  ('2025-mr-chew-travel-edition-can-you-find-polly', 'Travel edition — can you find Polly?', 2025),
-  ('2025-sometimes-mr-chew-wants-to-be-retired', 'Sometimes Mr. Chew wants to retire', 2025),
-]
-CBG = ['#E9DCC4', '#DCE3E8', '#EFD9D2', '#E1E6D6', '#E8E0EE', '#F0E3C8', '#DDE6E3', '#EADBD0', '#E3E3EB']
+def slip(x, y, no, title, yr, status, rot=-2, w=330):
+    return (f'<div class="slip" style="left:{x}px;top:{y}px;width:{w}px;transform:rotate({rot}deg)">'
+            f'<div style="font:700 11px Karla;letter-spacing:.3em;color:#B8322B;margin-bottom:6px">SNAIL MAIL · DELIVERY NOTE</div>'
+            f'<div class="row">parcel<span>no. {no}</span></div><div class="row">contents<span>{title}</span></div>'
+            f'<div class="row">posted<span>{yr}</span></div><div class="row">status<span>{status}</span></div></div>')
 
 def white_bg(path):
     im = Image.open(path).convert('L'); w, h = im.size
     return min(im.getpixel(p) for p in [(3, 3), (w-4, 3), (3, h-4), (w-4, h-4)]) > 232
 
-def chew_page(i, side, n, t, yr, no):
-    x0 = 0 if side == 'l' else 816
-    kind = i % 3
-    if white_bg(csrc(n)):          # no box: the snail sits right on the coloured paper
-        a, w, h = art(csrc(n), x0 + 30, 0, w=756, style='mix-blend-mode:multiply')
-        y = 816 - h - 40 if kind != 1 else 150
-        a = a.replace('top:0px', f'top:{y:.0f}px')
-        ty = 60 if kind != 1 else y + h + 10
-        return (a + f'<div class="no" style="position:absolute;left:{x0+62}px;top:{ty}px;font-size:15px;z-index:20">no. {no} · {yr}</div>'
-                  f'<div class="serif it" style="position:absolute;left:{x0+62}px;top:{ty+22}px;width:690px;font-size:44px;line-height:1;z-index:20">{t}</div>')
-    if kind == 0:   # big perforated stamp + postmark
-        r = ratio(csrc(n)); w = 680; h = w / r
-        y = 90
-        return (f'<div class="stamp" style="left:{x0+68}px;top:{y}px;width:{w}px;height:{h+26:.0f}px;padding:13px;z-index:10;transform:rotate({-1.2 if side=="l" else 1.2}deg)">'
-                f'<img src="file://{csrc(n)}"><span class="val" style="font-size:19px">{yr}</span></div>'
-                + postmark(x0 + 470, int(y + h - 50), 'MR CHEW · POST ·', str(yr), 9, 120)
-                + f'<div class="no" style="position:absolute;left:{x0+72}px;top:{y+h+70:.0f}px;font-size:15px;z-index:20">no. {no} · {yr}</div>'
-                  f'<div class="serif" style="position:absolute;left:{x0+72}px;top:{y+h+92:.0f}px;width:640px;font-size:32px;line-height:1.05;z-index:20">{t}</div>')
-    if kind == 1:   # bleed to the page edges at the top
-        a, w, h = art(csrc(n), x0, 0, w=816)
-        return (a + f'<div class="no" style="position:absolute;left:{x0+62}px;top:{h+44:.0f}px;font-size:15px;z-index:20">no. {no} · {yr}</div>'
-                    f'<div class="serif it" style="position:absolute;left:{x0+62}px;top:{h+66:.0f}px;width:690px;font-size:44px;line-height:1;z-index:20">{t}</div>')
-    a, w, h = art(csrc(n), x0 + 50, 0, w=716)    # sits low, title above in handwriting
-    a = a.replace('top:0px', f'top:{816-h-60:.0f}px')
-    return (a + f'<div class="no" style="position:absolute;left:{x0+56}px;top:60px;font-size:15px;z-index:20">no. {no} · {yr}</div>'
-              + hand(t, x0 + 52, 86, 680, 44, -2))
+# opener
+n = C('2023-mr-chew-australian-postal-snail-introduction')
+a, w, h = art(n, 560, 90, w=1040, extra='mix-blend-mode:multiply')
+S.append(spread('22 · Мистер Чу — открывающий: история, письмо-конверт, штемпель', '#EADFC8', '#EADFC8', a +
+  '<div class="airmail" style="top:0;z-index:30"></div><div class="airmail" style="bottom:0;z-index:30"></div>'
+  '<div class="small" style="position:absolute;left:62px;top:60px;z-index:20">chapter four · the postal snail</div>'
+  '<h2 class="serif" style="position:absolute;left:58px;top:84px;font-size:96px;line-height:.9;z-index:20">Mr.<br><span class="it">Chew</span></h2>'
+  + txt('<p>A friend of mine moved to Australia and told me that snails had chewed the letters in her mailbox.</p><p>That’s how Mr. Chew was born — a postal snail. (Chew — as in, <i>to chew</i>.)</p>',
+        62, 320, 470, 'story', 'font-size:20px')
+  + postmark(60, 610, 'RIGA · AUSTRALIA · RIGA ·', '2023', -8)
+  + hand('chewed letters → a whole character', 1230, 640, 330, 26, -3), fl='#888'))
 
-for k in range(0, len(chew), 2):
-    (n1, t1, y1), (n2, t2, y2) = chew[k], chew[k + 1]
-    body = chew_page(k, 'l', n1, t1, y1, k + 2) + chew_page(k + 1, 'r', n2, t2, y2, k + 3)
-    S.append(spread(f'Мистер Чу №{k+2}–{k+3}: по арту на страницу', CBG[k // 2 % len(CBG)], CBG[(k // 2 + 3) % len(CBG)], body,
-                    fl='#fff' if (k % 3) == 1 else 'var(--mute)', fr='#fff' if ((k + 1) % 3) == 1 else 'var(--mute)'))
+chew = [
+ ('2023-mr-chew-be-careful-on-the-road', 'Be careful on the road', 2023,
+  'The first rule of snail mail: look both ways. Then look again. At his speed, crossing a road is a whole afternoon, so Mr. Chew takes safety very seriously.',
+  ['look left', 'look right', 'wait for spring']),
+ ('2023-mr-chew-be-careful-on-the-road-ii', 'Be careful on the road II', 2023,
+  'Part two, because one warning is never enough. The road is still dangerous, the parcel is still late, and Mr. Chew is still completely calm about it.',
+  ['still careful', 'still slow', 'still delivering']),
+ ('2023-mr-chew-booklyne-nine-nine-edition', 'Brooklyn Nine-Nine edition', 2023,
+  'Nine-Nine! A crime scene, a top secret file and a donut. Every good detective knows the case gets solved faster with sugar. Mr. Chew is on duty.',
+  ['a top secret file', 'police tape', 'a pink donut', 'coffee, of course']),
+ ('2023-mr-chew-delivery', 'Delivery', 2023,
+  'When the parcel is heavier than you, you call for help. Four purple butterflies, a lot of rope and one very confident snail. Express delivery, snail style.',
+  ['four butterflies', 'a lot of rope', 'one brave snail']),
+ ('2023-mr-chew-halloween-edition', 'Halloween edition', 2023,
+  'His first Halloween: a pumpkin almost as big as his shell, a spider web and a candy apple on a stick. Trick or treat, but mostly treat.',
+  ['a jack-o’-lantern', 'a spider', 'a candy apple']),
+ ('2023-mr-chew-lgbtq-edition', 'LGBTQ+ edition', 2023,
+  'A rainbow shell, heart-shaped glasses and a spotlight. Some letters are about love, and those should be delivered loudly, on stage, with a microphone.',
+  ['heart glasses', 'a rainbow shell', 'a peace tie']),
+ ('2023-mr-chew-take-away-coffee', 'Take-away coffee', 2023,
+  'Fairy lights on the shell, coffee to go and a Poirot novel in the mail bag. Even a postal snail deserves a cosy break between deliveries.',
+  ['fairy lights', 'a Poirot book', 'coffee to go']),
+ ('2023-mr-chew-coffee-passion', 'Coffee passion', 2023,
+  'More passion. More energy. More coffee. Mr. Chew doesn’t drink a cup — he wears the whole coffee pot, belted on, just in case.',
+  ['a coffee pot', 'a leather belt', 'zero chill']),
+ ('2024-mr-chew-celebrates-new-year', 'Celebrates New Year', 2024,
+  'A Santa hat, a sack full of presents and a snowman friend. Jo-ho-ho! The garland is unplugged, because snails are responsible with electricity.',
+  ['a snowman', 'a sack of gifts', 'an unplugged garland']),
+ ('2024-mr-chew-celebrates-valentines-day', 'Celebrates Valentine’s Day', 2024,
+  'Covered in lipstick kisses and wrapped in a garland of hearts. Snail mail is the most romantic mail: it takes forever, so you know it’s serious.',
+  ['lipstick kisses', 'a garland of hearts', 'heart antennae']),
+ ('2024-mr-chew-gardening-edition', 'Gardening edition', 2024,
+  'Spring delivery: pots, cacti, a watering can and one plant that looks back at you. Mr. Chew is a gardener now. The lettuce is not safe.',
+  ['a watering can', 'cacti', 'a plant with a face']),
+ ('2024-mr-chew-steamphunk-edition', 'Steampunk edition', 2024,
+  'A brass shell with a pressure gauge, pipes and green steam. Faster delivery through engineering — or at least that was the plan.',
+  ['a pressure gauge', 'gears', 'green steam']),
+ ('2024-mr-chew-rainbow-candy-edition', 'Rainbow Candy edition', 2024,
+  'Unicorn mode: a rainbow tail, a golden horn, stars on the shell and a lollipop. Pure sugar rush in watercolour.',
+  ['a unicorn horn', 'a rainbow tail', 'a lollipop']),
+ ('2024-mr-chew-dnd-edition', 'D&amp;D edition', 2024,
+  'Mr. Chew the wizard: a bubbling cauldron, a potion and a twenty-sided die. He rolled for delivery. Natural twenty.',
+  ['a cauldron', 'a d20', 'a potion bottle']),
+ ('2024-halloween-edition', 'Halloween edition', 2024,
+  'Second Halloween, darker sky. A pumpkin full of green apples and a witch hat that has seen things. Spooky, but polite.',
+  ['a witch hat', 'apple bobbing', 'a candy apple']),
+ ('2025-mr-chew-opened-pumpkin-spice-latte-season', 'Opened Pumpkin Spice Latte season', 2025,
+  'The most important date of autumn: pumpkin spice latte season is officially open. Scarf on, cake ready, whipped cream on top.',
+  ['a cosy scarf', 'a slice of cake', 'a PSL with cream']),
+ ('2025-mr-chew-travel-edition-can-you-find-polly', 'Travel edition — can you find Polly?', 2025,
+  'Camera, compass, a suitcase full of stickers and a cactus on top. Mr. Chew is travelling — and Polly is hiding somewhere in this picture. Look closely.',
+  ['a camera', 'a compass', 'Polly (somewhere)']),
+ ('2025-sometimes-mr-chew-wants-to-be-retired', 'Sometimes Mr. Chew wants to retire', 2025,
+  'Some days even the most dedicated postal snail wants a blanket, a cane, tea, knitting and a basket of apples. Relatable. Deeply relatable.',
+  ['a blanket', 'knitting', 'tea', 'a crossword']),
+]
+CBG = ['#F3EFE6', '#EEF0EC', '#F4ECE6', '#EDEDF0', '#F2EEDF', '#EFEAE4']
+
+def hard(path):
+    """darkest saturated-ish colour of the art"""
+    pal = palette(path, 6)
+    def lum(h): return sum(int(h[i:i+2], 16) for i in (1, 3, 5))
+    return sorted(pal, key=lum)[1]
+def vivid(path):
+    pal = palette(path, 6)
+    def sat(h):
+        r, g, b = (int(h[i:i+2], 16) for i in (1, 3, 5))
+        return (max(r, g, b) - min(r, g, b)) - abs(sum((r, g, b)) / 3 - 120) * .3
+    return max(pal, key=sat)
+
+def tornL():
+    pts = [(0 + random.uniform(0, 4.5), 100 - i * 100 / 40) for i in range(41)]
+    return 'clip-path:polygon(100% 0,100% 100%,' + ','.join(f'{a:.1f}% {b:.1f}%' for a, b in pts) + ')'
+
+ART_L = 'left'
+for k, (nm, t, yr, para, spot) in enumerate(chew):
+    n = C(nm); no = k + 2; bg = CBG[k % len(CBG)]; L = k % 6; wb = white_bg(n)
+    mb = 'mix-blend-mode:multiply' if wb else ''
+    pm = lambda x, y, r=-8: postmark(x, y, 'MR CHEW · POST ·', yr, r, 110)
+    W = 816 * ratio(n)
+    if L == 0:   # editorial: art bleeds left, clean panel with a huge number
+        a, w, h = art(n, 0, 0, h=816, extra=mb)
+        x0 = int(w) + 46; cw = 1632 - x0 - 48
+        body = (a + f'<div class="small" style="position:absolute;left:{x0}px;top:70px;z-index:20">mr. chew</div>'
+            f'<div style="position:absolute;left:{x0-4}px;top:96px;z-index:20;font:800 150px/0.85 Karla;letter-spacing:-.04em;color:#2A231E">'
+            f'<span style="font-size:30px;font-weight:700;letter-spacing:0">No.</span>{no:02d}</div>'
+            + txt(f'<h3 class="serif" style="font-size:30px;line-height:1.05">{t}</h3><div class="small" style="margin:8px 0 18px">{yr}</div><p>{para}</p>', x0, 260, cw, 'story', 'font-size:17px')
+            + pm(x0 - 10, 640))
+        fl, fr = ('#fff' if not wb else 'var(--mute)'), 'var(--mute)'
+    elif L == 1:  # museum guide: number + question + speech box left, art top of right page
+        col = vivid(n)
+        a, w, h = art(n, 0, 0, w=700, extra=mb)
+        a = a.replace('left:0px;top:0px', f'left:{1632-60-700}px;top:64px')
+        bl = ''.join(f'<li>{s}</li>' for s in spot)
+        body = (a + f'<div class="serif" style="position:absolute;left:70px;top:64px;z-index:20;font-size:150px;line-height:.85;color:{col}">No.{no}</div>'
+            f'<h3 class="serif" style="position:absolute;left:74px;top:210px;width:600px;z-index:20;font-size:38px;color:{col}">{t}</h3>'
+            f'<div class="serif it" style="position:absolute;left:74px;top:270px;z-index:20;font-size:24px;color:{col}">— what’s in the parcel?</div>'
+            + txt(f'<p>{para}</p>', 74, 335, 600, 'story', 'font-size:21px')
+            + f'<div style="position:absolute;left:74px;top:560px;width:380px;z-index:20;border:2px solid {col};border-radius:16px;padding:30px 28px 20px;font:18px/1.6 Karla;color:#2A231E">'
+              f'<div style="position:absolute;top:-15px;left:24px;background:{bg};padding:0 10px;font:italic 22px Fraunces;color:{col}">I spotted</div>'
+              f'<ul style="padding-left:18px">{bl}</ul></div>'
+            + f'<div class="small" style="position:absolute;left:{1632-60-700}px;top:{64+h+14:.0f}px;z-index:20">Mr. Chew no. {no} · {t} · {yr}</div>'
+            + pm(1632 - 60 - 230, 64 + h + 70, 6))
+        fl = fr = 'var(--mute)'
+    elif L == 2:  # torn edge, vertical title
+        a, w, h = art(n, 1632 - W + 10, 0, h=816, extra=tornL() + (';' + mb if mb else ''))
+        body = (a + f'<div style="position:absolute;left:{1632-W-70:.0f}px;top:60px;z-index:20;writing-mode:vertical-rl;font:700 30px Karla;letter-spacing:.32em;text-transform:uppercase;color:#2A231E;height:700px">{t}</div>'
+            + f'<div class="small" style="position:absolute;left:56px;top:70px;z-index:20">mr. chew · no. {no} · {yr}</div>'
+            + txt(f'<p>{para}</p>', 56, 420, 1632 - W - 170, 'story', 'font-size:16.5px')
+            + hand(spot[-1] + '!', 56, 330, 280, 30, -4))
+        fl, fr = 'var(--mute)', ('#fff' if not wb else 'var(--mute)')
+    elif L == 3:  # colour block from the art's own palette
+        col = hard(n)
+        a, w, h = art(n, 0, 0, h=816, extra=mb)
+        x0 = int(w)
+        body = (a + f'<div style="position:absolute;left:{x0}px;top:0;width:{1632-x0}px;height:816px;background:{col};z-index:5"></div>'
+            + f'<div class="small" style="position:absolute;left:{x0+44}px;top:70px;z-index:20;color:#fff;opacity:.75">mr. chew · no. {no} · {yr}</div>'
+            + f'<h3 class="serif it" style="position:absolute;left:{x0+44}px;top:110px;width:{1632-x0-90}px;z-index:20;font-size:40px;line-height:1.05;color:#fff">{t}</h3>'
+            + txt(f'<p>{para}</p>', x0 + 44, 300, 1632 - x0 - 90, 'story', 'font-size:17px;color:#fff')
+            + postmark(x0 + 30, 650, 'MR CHEW · POST ·', yr, -6, 110, '#fff'))
+        fl, fr = ('#fff' if not wb else 'var(--mute)'), '#fff'
+    elif L == 4:  # handwritten letter on airmail paper
+        a, w, h = art(n, 1632 - W, 0, h=816, extra=mb)
+        cw = int(1632 - W - 90)
+        body = (a + f'<div class="env" style="left:44px;top:90px;width:{cw}px;height:560px;transform:rotate(-2deg)"></div>'
+            + stamp(n, 44 + cw - 120, 110, 96, 72, yr, 5)
+            + f'<div class="small" style="position:absolute;left:84px;top:130px;z-index:24;transform:rotate(-2deg)">airmail · no. {no}</div>'
+            + hand(f'Dear everyone,<br><br>{para}<br><br>Yours slowly,<br>Mr. Chew', 80, 190, cw - 70, 24, -2, '#2A231E')
+            + pm(60, 640, -10))
+        fl, fr = 'var(--mute)', ('#fff' if not wb else 'var(--mute)')
+    else:         # concept board: palette + "spotted" notes
+        a, w, h = art(n, 0, 0, h=816, extra=mb)
+        x0 = int(w) + 44; cw = 1632 - x0 - 44
+        notes = ''.join(hand('→ ' + s, x0, 380 + i * 46, cw, 27, -2 + i % 2 * 2) for i, s in enumerate(spot))
+        body = (a + f'<div class="small" style="position:absolute;left:{x0}px;top:66px;z-index:20">mr. chew · no. {no} · {yr}</div>'
+            + txt(f'<h3 class="serif" style="font-size:30px;line-height:1.05">{t}</h3><p style="margin-top:14px">{para}</p>', x0, 96, cw, 'story', 'font-size:16px')
+            + hand('spotted:', x0, 336, 200, 30, -3, '#2A231E') + notes
+            + chips(n, x0, 650, 5, False))
+        fl, fr = ('#fff' if not wb else 'var(--mute)'), 'var(--mute)'
+    S.append(spread(f'{23+k} · Мистер Чу №{no} — {t}', bg, bg, body, fl=fl, fr=fr))
 
 html = f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><body>'
 for i, (t, s) in enumerate(S, 1):
