@@ -85,9 +85,10 @@ Y19.append(sp('Часть 1 · 2019 · открытие: яйцо (рамка �
   opener('ONE', '2019', 'It started<br>with an egg',
     '<p>In July 2019 I decided to try drawing. No art school, no plan, and no talent anyone had noticed.</p>'
     '<p>I started where every tutorial tells you to start: spheres, cubes, shadows. And one egg.</p>')
-  + dashed(880, 90, 380, 380, 'the first egg I ever drew · July 2019<br><span style="font-size:20px">(photo to add)</span>')
+  + pic('y19_egg', 880, 90, w=380, fr='photo', rot=-2)
+  + hand('the first egg I ever drew · July 2019', 880, 515, 380, 28, -2, align='center')
   + pic('y19_day3', 1300, 100, w=280, fr='photo', rot=1.5)
-  + hand('day 3. spheres.<br>so many spheres.', 900, 540, 340, 32, -3), part='ONE'))
+  + hand('day 3. spheres.<br>so many spheres.', 920, 640, 340, 32, -3), part='ONE'))
 
 Y19.append(sp('2019 · кубы и шары, подписи по-русски', '#EFE9DF', '#EFE9DF',
   pic('y19_cubes', 60, 40, h=736, fr='photo')
@@ -116,7 +117,7 @@ Y20a.append(sp('Часть 2 · 2020 · открытие: цвет хурмы, �
 
 Y20a.append(sp('2020 · пробую масло (апрель): космонавт и Йода на тёмной стене; сирень', '#EDE5D8', '#2F2A27',
   sm('april 2020 · oil', 62, 60) + ttl('Trying oil', 58, 84, 400, 70)
-  + st('<p>In April 2020 I tried oil paints for the first time.</p><p>One of these two was bought by my husband’s friend — and with it she gave me a huge advance of confidence.</p>', 62, 190, 330, 17)
+  + st('<p>In April 2020 I tried oil paints for the first time.</p><p>Baby Yoda (→) was bought by my husband’s friend — and with it she gave me a huge advance of confidence.</p>', 62, 190, 330, 17)
   + pic('y20_lilac', 440, 300, w=300, fr='photo', rot=-2)
   + hand('lilac, also April —<br>the month of trying everything', 62, 560, 330, 26, -2)
   + pic('y20_astronaut', 870, 130, h=500, fr='photo') + pic('y20_yoda', 1262, 130, h=500, fr='photo')
@@ -177,13 +178,15 @@ Y20b.append(sp('2020 · первые персонажи (8 декабря): пч
   + hand('13 December:<br>more beetles', 70, 560, 260, 30, -3)
   + pic('y20_bee', 816, 0, 816, 816), fr='#fff'))
 
-Y20b.append(sp('2020 · открытки: шары (9 декабря) и первая открытка — жук-носорог (28 декабря)', '#E4ECF0', '#E4ECF0',
+Y20b.append(sp('2020 · первая открытка — шары «Laimīgo Jauno gadu» (декабрь) + жук-носорог (28 декабря)', '#E4ECF0', '#E4ECF0',
   '<div class="airmail" style="top:0;z-index:30"></div>'
-  + pic('y20_baubles', 180, 110, h=540, fr='photo', rot=-2)
-  + hand('9 December · “…Jauno gadu” — Happy New Year, in Latvian', 70, 690, 600, 26, -1)
+  + pic('y20_baubles', 80, 90, h=560, fr='photo', rot=-2)
+  + postmark(470, 60, 'RIGA · RIGA · RIGA ·', '2020', -10, 120)
+  + sm('december 2020', 70, 690) + ttl('My first postcard', 70, 712, 400, 34)
+  + hand('“Laimīgo Jauno gadu” — Happy New Year, in Latvian', 420, 700, 340, 24, -2)
   + pic('y20_rhino', 900, 90, h=620, fr='photo', rot=1)
-  + postmark(1370, 70, 'RIGA · RIGA · RIGA ·', '2020', -10, 120)
-  + sm('28 december 2020', 1390, 330, w=200) + ttl('My first postcard', 1390, 354, 200, 30)))
+  + sm('28 december 2020', 1390, 330, w=200) + ttl('A rhinoceros beetle', 1390, 354, 200, 30)
+  + hand('beetles: still in season', 1390, 450, 200, 26, -3)))
 
 # ---------------- PART THREE · 2021 ----------------
 Y21 = []
@@ -273,13 +276,14 @@ Y22a.append(sp('Часть 4 · 2022–2023 · открытие: первый с
     '<p>20 March 2022: trying to draw in sketchbooks. (Spoiler: I never stopped.)</p><p>Also in these two years: commissions, postcards, and a pigeon who got a whole life of her own.</p>')
   + pic('y22_sunset', 816, 0, 816, 816), fr='#fff', part='FOUR'))
 
-Y22a.append(sp('2022 · заказы (январь): два кота и стол с портретом кота, один улетел в Испанию', '#E9E4DA', '#E9E4DA',
+Y22a.append(sp('2022 · заказ в Испанию: коты и тот же рисунок на столе — рядом', '#E9E4DA', '#E9E4DA',
   '<div class="airmail" style="top:0;z-index:30"></div>'
-  + pic('y22_cats', 60, 70, h=640, fr='photo', rot=-1)
-  + pic('y22_desk', 900, 70, w=650, fr='photo', rot=1)
-  + sm('january 2022 · commissions', 900, 600) + ttl('Someone paid me for this', 900, 622, 600, 34)
-  + st('<p>My first commissions came in January 2021, a few rare ones that summer. In January 2022 one of these cats flew to Spain.</p>', 900, 670, 640, 16)
-  + postmark(560, 560, 'RIGA · ESPAÑA · RIGA ·', '2022', -8, 120)))
+  + sm('january 2022 · commission', 62, 70) + ttl('Someone paid me for this', 58, 94, 230, 36)
+  + st('<p>My first commissions came in January 2021, a few rare ones that summer.</p><p>In January 2022 these two cats flew to Spain.</p>', 62, 250, 220, 16)
+  + postmark(40, 600, 'RIGA · ESPAÑA · RIGA ·', '2022', -8, 110)
+  + pic('y22_cats', 310, 90, h=610, fr='photo', rot=-1)
+  + pic('y22_desk', 880, 90, w=680, fr='photo', rot=1)
+  + hand('← the same cats, on my desk, next to the paints', 880, 640, 560, 30, -2)))
 
 Y22b.append(sp('2022 · Рижский замок открыткой (13 февраля) + заметки о композиции (28 февраля)', '#E6EDF0', '#F4F1EA',
   sm('13 february 2022', 62, 60) + pic('y22_castle', 60, 120, w=690, fr='photo', rot=-1)
