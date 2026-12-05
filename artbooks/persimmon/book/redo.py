@@ -232,14 +232,12 @@ ov('2024 · витрина', '2024 · витрина мясной лавки (м
   + hand('“Beer Restaurant Pa Pa” — every letter by hand', 880, 640, 600, 30, -2), fr='var(--mute)')
 
 # ---------- 136–137 the sketchbook goes out: every photo whole ----------
-ov('2024 · апрель: скетчбук', '2024 · апрель: скетчбук на улицу — кирпичный дом (01.04), кафе Caffeine и спящая в автобусе (15.04)', '#EDE6DD', '#EDE6DD',
-  sm('april 2024', 62, 58) + ttl('The sketchbook goes out', 58, 82, 300, 44)
-  + st('<p>1 April: a brick house, held up against the brick house (→).</p><p>On 15 April it went on the bus and to a café.</p>', 62, 236, 290, 16)
-  + IMG('y24_brick', 380, 50, 410, 307, sh=True, rot=1.5)
-  + IMG('y24_bus', 62, 420, 290, 387, sh=True, rot=-1.5)
-  + hand('15 April: she slept on the bus. I drew. ←', 390, 470, 360, 30, -3)
-  + hand('…then cake. zZZ is on the left page →', 390, 640, 380, 28, -2)
-  + IMG('y24_caffeine', 1020, 0, 612, 816), fl='var(--mute)', fr='#fff')
+ov('2024 · апрель: скетчбук', '2024 · апрель: скетчбук на улицу — кирпичный дом (01.04) крупно на всю страницу, спящая в автобусе и кафе Caffeine (15.04)', '#EDE6DD', '#EDE6DD',
+  IMG('y24_brick', 0, 0, 776, 636, fx=.42)
+  + sm('april 2024', 62, 654) + ttl('The sketchbook goes out', 58, 676, 700, 34)
+  + st('<p>1 April: a brick house, held up against the brick house.<br>15 April: the bus, then a café →</p>', 62, 722, 690, 15)
+  + IMG('y24_bus', 856, 0, 388, 816, fx=.55, fy=.6)
+  + IMG('y24_caffeine', 1244, 0, 388, 816, fx=.42), fl='#fff', fr='#fff')
 
 # ---------- 138–139 ramen ----------
 ov('2024 · рамен', '2024 · рамен: тушью над настоящей миской (14.04) и через неделю в цвете (21.04) + Vairāk Saules (07.04)', '#F1E6E2', '#F1E6E2',
@@ -506,3 +504,13 @@ ov('Финал', 'Финал: «Still learning» — тогда (день 3, 201
   + IMG(_C + '11.jpg', 1152, 0, 480, 640)
   + hand('July 2019 · day 3', 880, 660, 260, 30, -3)
   + hand('2026 · Goat Town', 1200, 680, 380, 32, -2), fr='#fff')
+
+# ---------- New Year table + Riga accordion (photo turned the right way up) ----------
+ov('2026 · новогодний стол', '2026 · новогодний стол (январь) + книжка-гармошка Риги (февраль)', '#F1E9E2', '#F1E9E2',
+  IMG('y26_nytable', 0, 0, 612, 816)
+  + sm('january 2026', 634, 64, w=140)
+  + hand('the New Year table: the tree, the cat, tangerines, salads', 634, 96, 136, 26, -4)
+  + sm('february 2026', 880, 70) + ttl('Riga, unfolding', 876, 94, 700, 40)
+  + st('<p>An accordion sketchbook: Riga, page after page.</p>', 880, 150, 600, 15)
+  + IMG('y26_accordionr', 856, 230, 776, 430, zoom=1.12, fy=.47)
+  + hand('← it keeps going →', 1060, 690, 400, 32, -2), fl='#fff')
