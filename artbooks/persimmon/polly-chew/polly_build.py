@@ -345,6 +345,44 @@ def white_bg(path):
     im = Image.open(path).convert('L'); w, h = im.size
     return min(im.getpixel(p) for p in [(3, 3), (w-4, 3), (3, h-4), (w-4, h-4)]) > 232
 
+# ---- two Polly arts sent later: postcrossing (2020) and the supermarket
+def kick(t, x, y, col='var(--mute)'):
+    return f'<div class="small" style="position:absolute;left:{x}px;top:{y}px;z-index:20;color:{col}">{t}</div>'
+
+n = PR('polly_postcrossing')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+cw = int(1632 - w - 110)
+pc = (f'<div style="position:absolute;left:70px;top:520px;width:{cw}px;height:200px;z-index:22;background:#FBF6EA url(&quot;{NOISE}&quot;);'
+      'box-shadow:0 8px 18px rgba(40,25,10,.22);transform:rotate(-3deg)">'
+      f'<div style="position:absolute;left:{cw//2}px;top:18px;bottom:18px;border-left:1px solid #c9bba2"></div>'
+      + ''.join(f'<div style="position:absolute;left:{cw//2+16}px;right:20px;top:{96+i*30}px;border-bottom:1px solid #c9bba2"></div>' for i in range(3))
+      + f'<div class="hand" style="position:absolute;left:18px;top:22px;width:{cw//2-30}px;font-size:22px;line-height:1.1;color:#2A231E">Hello from Riga!<br>Hope this one finds you.<br>— Polly</div>'
+      '<div style="position:absolute;right:18px;top:16px;width:58px;height:70px;border:2px dashed #B8322B;font:9px Karla;color:#B8322B;display:flex;align-items:center;justify-content:center;text-align:center">STAMP</div></div>')
+S.insert(1, spread('1b · Полли 2020 Postcrossing — арт справа через корешок, открытка-обратная сторона, штемпель', '#DCE6EE', '#DCE6EE', a
+  + kick('pigeon polly · 2020', 70, 64)
+  + txt('<h2 class="serif" style="font-size:52px;line-height:.95">Postcrossing</h2>', 66, 90, cw)
+  + txt('<p>Postcrossing is a project where you send postcards to strangers all over the world — and get postcards back from someone else, somewhere else.</p>'
+        '<p>Here Polly is at her desk with a monocle, a cup of tea and a world map full of red pins, writing the next card. Glue, scissors, stamps, a little mess — the usual.</p>', 70, 200, cw, 'story', 'font-size:17px')
+  + pc + postmark(cw - 140, 690, 'POSTCROSSING · RIGA ·', '2020', -10, 110), fr='#fff'))
+
+n = PR('polly_supermarket')
+a, w, h = art(n, 0, 0, h=816)
+x0 = int(w) + 50; cw = 1632 - x0 - 50
+items = [('MŪ milk', '4.00'), ('S', '8.00'), ('fish', '7.00'), ('sunflower oil', '20.00'), ('baguette', '?')]
+rows = ''.join(f'<div style="display:flex;justify-content:space-between;padding:3px 0">{a_}<span>{b_}</span></div>' for a_, b_ in items)
+rc = (f'<div style="position:absolute;left:{x0+10}px;top:370px;width:{cw-30}px;z-index:22;background:#FBFAF6;padding:22px 22px 30px;'
+      'font:14px/1.4 \'Courier New\',monospace;color:#2A231E;box-shadow:0 8px 18px rgba(40,25,10,.2);transform:rotate(2deg);'
+      'clip-path:polygon(0 0,100% 0,100% 96%,92% 100%,84% 96%,76% 100%,68% 96%,60% 100%,52% 96%,44% 100%,36% 96%,28% 100%,20% 96%,12% 100%,4% 96%,0 100%)">'
+      '<div style="text-align:center;font-weight:700;letter-spacing:.2em">POLLY MARKET</div><div style="text-align:center;font-size:11px;margin-bottom:10px">thank you, come again</div>'
+      + '<div style="border-top:1px dashed #999;padding-top:8px">' + rows + '</div>'
+      '<div style="border-top:1px dashed #999;margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:700">TOTAL<span>too much</span></div></div>')
+sup = spread('19b · Полли — Супермаркет: арт слева через корешок, справа чек с ценами с картинки', '#F1E6D6', '#F1E6D6', a
+  + kick('pigeon polly', x0, 64)
+  + txt('<h2 class="serif" style="font-size:40px;line-height:1">Just groceries</h2>', x0, 88, cw)
+  + txt('<p>Headphones on, backpack on, a baguette in the basket — and then the price tags. Four euros for milk. Twenty for sunflower oil.</p><p>Polly counts the coins in her wing. The face says everything.</p>', x0, 150, cw, 'story', 'font-size:16px')
+  + rc + hand('the face says everything', x0, 690, cw, 26, -3), fl='#fff')
+S.insert(next(i for i, (t, _) in enumerate(S) if t.startswith('20 ·')), sup)
+
 # opener
 n = C('2023-mr-chew-australian-postal-snail-introduction')
 a, w, h = art(n, 560, 90, w=1040, extra='mix-blend-mode:multiply')
