@@ -500,9 +500,9 @@ ov('Финал', 'Финал: «Still learning» — тогда (день 3, 201
   + st('<p>Seven years ago I drew an egg. Since then: cubes, a persimmon I cried over, a pigeon, a snail who delivers mail, and a whole town of goats.</p>'
        '<p>If you think you need talent to start: I didn’t have any either. I just kept going.</p>', 62, 330, 470, 18)
   + hand('— Alina', 62, 620, 200, 40, -3)
-  + IMG('y19_day3', 856, 0, 296, 621)
+  + IMG('y19_egg', 864, 170, 280, 290, sh=True)
   + IMG(_C + '11.jpg', 1152, 0, 480, 640)
-  + hand('July 2019 · day 3', 880, 660, 260, 30, -3)
+  + hand('July 2019 · the first egg', 870, 490, 270, 30, -3)
   + hand('2026 · Goat Town', 1200, 680, 380, 32, -2), fr='#fff')
 
 # ---------- New Year table + Riga accordion (photo turned the right way up) ----------
