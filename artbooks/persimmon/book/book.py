@@ -657,6 +657,11 @@ def _ov(d):
 body = [_ov(d) for d in body]
 body = [x for d in body for x in (d if isinstance(d, list) else [d])]
 body = [d for d in body if d is not None and not d.get('drop')]
+for d in body:  # round 5: text rewrites (TX in redo.py)
+    for a, b in TX.items():
+        if a in d['h']: d['h'] = d['h'].replace(a, b); TXHIT.add(a)
+for a in TX:
+    if a not in TXHIT: WARN.append('TX miss: ' + a[:60])
 FRONT = 3  # foreword, contents, index
 def pg(i):  # page numbers of body spread i
     a = 2 * (FRONT + 1 + i) - 2 + 2

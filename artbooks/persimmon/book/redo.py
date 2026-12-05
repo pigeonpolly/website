@@ -7,7 +7,7 @@ def crow2(l, r, p):
 CONTENTS_ROWS = None  # filled at assemble time (page numbers)
 
 # ---------- 10–11 cubes & spheres ----------
-ov('2019 · кубы и шары', '2019 · кубы и шары, подписи по-русски', '#EFE9DF', '#EFE9DF',
+ov('2019 · кубы и шары', '2019 · кубы и шары', '#EFE9DF', '#EFE9DF',
   IMG('y19_cubes', 0, 0, 389, 816)
   + sm('july 2019 · day 6', 430, 70) + ttl('Hollow cubes', 426, 94, 330, 40)
   + st('<p>Day six: boxes with their insides showing. The date and the notes at the top are in Russian.</p>', 430, 160, 320, 16)
@@ -639,3 +639,63 @@ _fin = S('Финал: «Still learning» — снова хурма', '#F2EBDD', 
   + IMG('persimmon_2020', 856, 116, 776, 584)
   + hand('2020 · the persimmon I cried over', 900, 730, 600, 34, -2), fr='#fff')
 OV['Финал'] = _lf + [_fin]
+
+
+# ================= round 5: materials insert with watercolour + texts in her voice =================
+OV['2020 · вставка «Материалы»'] = [
+ S('2020 · вставка «Материалы»: акварель — коробка, кисти, выкраски', '#EFE6D6', '#EFE6D6',
+  IMG('w_kit', 0, 0, 612, 816)
+  + sm('insert · materials', 880, 64) + ttl('What’s on<br>my desk', 876, 88, 600, 56)
+  + st('<p><b>Watercolour:</b> Mijello Mission Gold. The tin says Schmincke, but that’s just the retro case — what lives inside is Mission Gold.</p>'
+       '<p>Every colour is swatched and labelled on the lid. Wet pans all look black, and I refuse to play roulette with my paintings.</p>'
+       '<p><b>Brushes:</b> a few round ones and three water brushes. No jar, no spills, no excuses.</p>', 880, 222, 560, 15.5)
+  + IMG('w_swatch_grid', 940, 470, 520, 361 - 15)
+  , fl='#fff'),
+ S('2020 · вставка «Материалы»: выкраски с помидорами + тушь и перо', '#EFE6D6', '#EFE6D6',
+  IMG('w_swatch_szmal', 0, 0, 776, 582)
+  + st('<p>Swatch charts are supposed to be boring. Mine grew tomatoes, sausages with an egg and two ladies in their prime era.</p>', 62, 612, 320, 15)
+  + st('<p><b>Ink:</b> a dip pen and a bottle of ink, since September 2020 (→).</p>'
+       '<p><b>Paper:</b> whatever pad was at hand; sketchbooks from March 2022.</p>'
+       '<p><b>Time:</b> lunch breaks, phone calls, meetings, buses.</p>', 420, 612, 320, 15)
+  + IMG('y20_tools', 856, 0, 776, 816), fr='#fff'),
+]
+
+TX = {
+ 'I started where every tutorial tells you to start: spheres, cubes, shadows. And one egg.':
+   'I started where every tutorial starts: spheres, cubes, shadows. The alphabet before the first letter — boring, and absolutely necessary. And one egg.',
+ 'Day six: boxes with their insides showing. The date and the notes at the top are in Russian.':
+   'Day six: boxes with their insides showing. Look around the room — a wardrobe, a kettle, a house, a phone. Everything is a cube in disguise.',
+ 'I had no idea why everybody draws cubes and balls. I drew them anyway.':
+   'Everybody draws cubes and spheres for a simple reason: the whole world is made of them.',
+ 'Spheres, again: light, shadow, reflected light, cast shadow. The notes are in Russian — I was explaining it to myself, because nobody else wanted to listen.':
+   'Spheres, again: light, shadow, reflected light, cast shadow. An orange, a head, a cup — learn the ball, and half the world comes for free. The notes are me explaining it to myself, because nobody else wanted to listen.',
+ 'Lunch breaks turned into drawing breaks — and they still are.':
+   'Lunch breaks quietly turned into drawing breaks. Seven years later, they still haven’t turned back.',
+ 'You wait for days until a layer dries.':
+   'You paint a layer and then wait for days for it to dry — like a guest who won’t leave.',
+ 'Trying to understand where the water goes and where it doesn’t.':
+   'Watercolour has its own opinion about where the water should go, and it rarely matches mine.',
+ 'Shelves, bottles, labels. Trying to understand watercolour, one jar at a time.':
+   'Shelves, bottles, labels. If you can’t control the water yet, at least you can put it in jars.',
+ '15 January: a kettle, copied from a drawing book, line by line.':
+   '15 January: a kettle, copied from a drawing book, line by line. Copying is my hand learning a song by singing along.',
+ 'White gel pen for the shine.':
+   'White gel pen for the shine. Tinted paper is a cheat code: the middle tone is already done, you only add the dark and the light.',
+ 'The same pattern in grey, then in colour. Not glamorous. Very useful.':
+   'The same pattern in grey, then in colour. Nobody frames this kind of thing, but every painting after it stands on it.',
+ 'the small squares are the same grey. Honestly.':
+   'the small squares are the same grey. My eyes still refuse to believe it.',
+ 'If people don’t work out as a whole, try them in parts.':
+   'If people don’t work out as a whole, take them apart like a LEGO set.',
+ 'A year after the witch, I was still drawing shelves full of bottles.':
+   'A year after the witch, I was still drawing shelves full of bottles. Some themes just move in and stay.',
+ 'swatches first, house second — the notes are in Russian again':
+   'swatches first, house second — a dress rehearsal',
+ 'Postcrossing: you send a postcard to a random person somewhere in the world, and someone else sends one to you.':
+   'I love the idea: a painting leaves Riga and lands in a stranger’s mailbox on the other side of the world.',
+ 'Ink, a dip pen and a building with a lot of windows.':
+   'Ink, a dip pen and a building with a lot of windows. Windows are a meditation: draw one, then the next, and the thoughts slowly go quiet.',
+ 'April 2024: the sketchbook leaves the house. First stop — a brick house, drawn on the spot.':
+   'April 2024: the sketchbook leaves the house. Drawing outside is like talking to a stranger: scary for a minute, then you can’t stop. First stop — a brick house, drawn on the spot.',
+}
+TXHIT = set()
