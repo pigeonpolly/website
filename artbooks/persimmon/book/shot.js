@@ -19,7 +19,7 @@ const { chromium } = require('playwright');
         if (t.l < 856 && t.r > 776) out.push(s.id + ' GUTTER ' + e.textContent.slice(0, 40));
         for (const i of imgs) {
           const ox = Math.min(t.r, i.r) - Math.max(t.l, i.l), oy = Math.min(t.b, i.b) - Math.max(t.t, i.t);
-          if (ox > 4 && oy > 4) out.push(s.id + ' OVER ' + e.textContent.slice(0, 40));
+          if (ox > 4 && oy > 4) out.push(s.id + ' OVER ' + e.textContent.slice(0, 30) + ' T' + [t.l,t.t,t.r,t.b].map(Math.round) + ' I' + [i.l,i.t,i.r,i.b].map(Math.round));
         }
       }
     });
