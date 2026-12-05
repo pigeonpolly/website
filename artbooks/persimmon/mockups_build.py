@@ -6,7 +6,7 @@ SITE = '/home/user/website/site/images/'
 FONTS = '/home/user/website/artbooks/fonts/'
 OUT = '/tmp/claude-0/s/125358087111/mock/'
 
-def P(n): return 'file://' + PREP + n + '.jpg'
+def P(n): return 'file://' + PREP + n + ('' if '.' in n else '.jpg')
 def B(n): return 'file://' + SITE + 'bird/' + n + '.jpg'
 def C(n): return 'file://' + SITE + 'snail/' + n + '.jpg'
 
@@ -49,6 +49,12 @@ body{{background:#5b5650;padding:40px;font-family:Karla;color:var(--ink)}}
 .pola{{padding:10px 10px 38px}}
 .pola .cap{{position:absolute;left:12px;right:12px;bottom:8px;font-family:Caveat;font-size:19px;color:var(--ink)}}
 svg.arrow{{position:absolute;overflow:visible;z-index:30}}
+.stamp{{position:absolute;background:#fff;padding:13px;filter:drop-shadow(0 6px 10px rgba(40,25,10,.25));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle,transparent 4.6px,#000 5.2px) -7px -7px/14px 14px round;}}
+.stamp img{{display:block;width:100%;height:100%;object-fit:cover}}
+.stamp .val{{position:absolute;right:20px;bottom:18px;font-family:Fraunces;font-size:15px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}}
+.mult{{position:absolute;mix-blend-mode:multiply}}
+.airmail{{position:absolute;left:0;right:0;height:16px;background:repeating-linear-gradient(-45deg,#B8322B 0 18px,transparent 18px 30px,#2F4F8C 30px 48px,transparent 48px 60px)}}
 .rule{{width:44px;height:2px;background:var(--org)}}
 """
 
@@ -129,27 +135,25 @@ spreads.append(('История хурмы: май 2020 (та самая) и 202
   <div class="folio">39</div>
 </div>'''))
 
-# 5 — Drawing in the gaps (collage)
-spreads.append(('Скетчбук в жизни: коллаж с заметками', f'''
+# 5 — Drawing in the gaps: drawings printed straight on the page
+spreads.append(('Рисую между делом: рисунки прямо на странице', f'''
 <div class="pg l">
   <div class="small" style="position:absolute;left:60px;top:54px">chapter four · drawing in the gaps</div>
-  <h2 class="serif" style="position:absolute;left:58px;top:80px;font-size:44px;line-height:1.05;width:420px">Ten minutes<br><span class="it">nobody wanted</span></h2>
-  <div class="photo" style="left:300px;top:250px;width:470px;height:460px;transform:rotate(2.5deg)"><img src="{P('car_boat')}"></div>
-  <div class="tape" style="left:480px;top:232px;transform:rotate(-4deg)"></div>
-  <div class="body" style="position:absolute;left:60px;top:250px;width:210px;font-size:12.5px">Most of my drawings didn't happen in a studio. They happened in cars, buses, trains and queues — in the ten minutes nobody else wanted.</div>
-  <div class="hand" style="position:absolute;left:58px;top:560px;width:220px;font-size:25px;transform:rotate(-3deg)">13 Jul 2024 · waiting in the car. The boat was not waiting for me.</div>
-  {arrow(230, 600, 90, 50, "M5 20 C 30 40, 60 40, 82 26 M70 20 L83 26 L74 37")}
+  <h2 class="serif" style="position:absolute;left:58px;top:80px;font-size:52px;line-height:1">Ten minutes<br><span class="it">nobody wanted</span></h2>
+  <img class="mult" src="{P('car_draw')}" style="left:-30px;top:250px;width:760px">
+  <div class="hand" style="position:absolute;left:470px;top:96px;width:280px;font-size:27px;transform:rotate(3deg)">13 July 2024. Waiting in the car. The boat was not waiting for me.</div>
+  {arrow(560, 190, 80, 80, "M30 4 C 50 30, 50 50, 36 74 M28 60 L36 75 L46 64")}
+  <div class="body" style="position:absolute;left:60px;top:200px;width:390px;font-size:12.5px">Most of my drawings didn't happen in a studio. They happened in cars, buses, trains and queues — in the ten minutes nobody else wanted.</div>
   <div class="folio">150</div>
 </div>
 <div class="pg r">
-  <div class="photo" style="left:70px;top:60px;width:340px;height:376px;transform:rotate(-3deg)"><img src="{P('bus_ink')}"></div>
-  <div class="tape" style="left:180px;top:44px;transform:rotate(2deg)"></div>
-  <div class="photo" style="left:440px;top:300px;width:300px;height:408px;transform:rotate(3.5deg)"><img src="{P('train_portrait')}"></div>
-  <div class="tape" style="left:540px;top:284px;transform:rotate(-3deg)"></div>
-  <div class="hand" style="position:absolute;left:450px;top:80px;width:270px;font-size:25px;transform:rotate(2deg)">bus, 30 Mar 2026 — pink glasses, two rings, one very shiny backpack</div>
-  {arrow(395, 130, 70, 50, "M64 10 C 40 6, 20 20, 8 40 M6 26 L8 41 L20 34")}
-  <div class="hand" style="position:absolute;left:90px;top:520px;width:300px;font-size:27px;transform:rotate(-2deg)">train, 1 Oct 2026. She never knew. (Sorry.)</div>
-  {arrow(330, 560, 110, 40, "M5 20 C 40 30, 80 26, 104 12 M92 6 L105 12 L96 23")}
+  <img class="mult" src="{P('bus_draw')}" style="left:60px;top:40px;height:740px">
+  <img class="mult" src="{P('train_draw.png')}" style="right:70px;top:390px;width:270px">
+  <div style="position:absolute;right:66px;top:70px;width:250px;background:#E9D8A8;padding:14px 18px;transform:rotate(-3deg);box-shadow:0 3px 8px rgba(0,0,0,.15);border-left:6px dotted var(--paper)">
+    <div class="small" style="color:#6d5c3a">bus · riga · 30.03.26</div>
+    <div class="hand" style="font-size:24px;color:#3a2f22;margin-top:4px">pink glasses, two rings, one very shiny backpack</div></div>
+  {arrow(470, 190, 90, 70, "M86 10 C 60 10, 30 30, 10 60 M8 44 L10 61 L24 54")}
+  <div class="hand" style="position:absolute;right:60px;top:300px;width:300px;font-size:25px;text-align:right">train, 1 Oct 2026.<br>She never knew. (Sorry.)</div>
   <div class="folio">151</div>
 </div>'''))
 
@@ -240,25 +244,36 @@ spreads.append(('Полли: большой арт + первая Полли', f
   <div style="position:absolute;right:40px;bottom:40px;background:rgba(242,235,221,.92);padding:10px 16px" class="small">2026 · Polly, seven years later</div>
 </div>'''))
 
-# 10 — Chew feature (mosaic + snail trail)
-spreads.append(('Мистер Чу: мозаика разного размера', f'''
-<div class="pg l">
+# 10 — Chew feature: postal theme — stamps, postmarks, snail trail
+def postmark(x, y, txt, yr, rot=-12, size=150):
+    return (f'<svg style="position:absolute;left:{x}px;top:{y}px;width:{size*2}px;height:{size}px;transform:rotate({rot}deg);z-index:25;opacity:.72" viewBox="0 0 300 150">'
+            f'<defs><path id="pm{x}{y}" d="M75 75 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0"/></defs>'
+            f'<circle cx="75" cy="75" r="62" fill="none" stroke="#3B3A55" stroke-width="3"/><circle cx="75" cy="75" r="40" fill="none" stroke="#3B3A55" stroke-width="2"/>'
+            f'<text font-family="Karla" font-size="13" letter-spacing="3" fill="#3B3A55"><textPath href="#pm{x}{y}">{txt}</textPath></text>'
+            f'<text x="75" y="82" text-anchor="middle" font-family="Fraunces" font-size="22" fill="#3B3A55">{yr}</text>'
+            + ''.join(f'<path d="M145 {48+i*14} q15 -8 30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#3B3A55" stroke-width="3"/>' for i in range(4)) + '</svg>')
+spreads.append(('Мистер Чу: почтовая тема — марки, штемпели, след улитки', f'''
+<div class="pg l" style="background:#E9DCC4 url('{NOISE}')">
+  <div class="airmail" style="top:0"></div><div class="airmail" style="bottom:0"></div>
   <div class="small" style="position:absolute;left:62px;top:56px">mr. chew · postal snail · since 2023</div>
-  <h2 class="serif" style="position:absolute;left:58px;top:82px;font-size:58px;line-height:.95">Mr. Chew<br><span class="it" style="font-size:40px">delivers. Slowly.</span></h2>
-  <div class="photo" style="left:62px;top:280px;width:420px;height:280px"><img src="{C('2023-mr-chew-australian-postal-snail-introduction')}"></div>
-  <div class="photo" style="left:510px;top:200px;width:250px;height:170px"><img src="{C('2024-mr-chew-dnd-edition')}"></div>
-  <div class="photo" style="left:510px;top:395px;width:250px;height:170px"><img src="{C('2024-mr-chew-gardening-edition')}"></div>
-  <div class="body" style="position:absolute;left:64px;top:600px;width:420px;font-size:12.5px">Coffee, Halloween, Dungeons &amp; Dragons, gardening — whatever the season asks, he shows up. Late, but he shows up.</div>
-  {arrow(480, 600, 290, 120, "M0 60 C 60 10, 120 110, 180 60 S 260 20, 285 70", 2).replace('stroke-linecap','stroke-dasharray="2 9" stroke-linecap')}
+  <h2 class="serif" style="position:absolute;left:58px;top:82px;font-size:74px;line-height:.92">Mr.<br><span class="it">Chew</span></h2>
+  <div class="body" style="position:absolute;left:62px;top:290px;width:250px;font-size:12.5px">An Australian postal snail. He delivers everything — letters, coffee, Halloween — whatever the season asks. Late, but he always shows up.</div>
+  <img class="mult" src="{C('2023-mr-chew-australian-postal-snail-introduction')}" style="left:250px;top:150px;width:560px">
+  {postmark(40, 560, 'RIGA · AUSTRALIA · RIGA ·', '2023', -8)}
+  <div class="hand" style="position:absolute;left:380px;top:640px;width:330px;font-size:24px">his story — in Alina's words, coming soon</div>
   <div class="folio">60</div>
 </div>
 <div class="pg r">
-  <div class="photo" style="left:40px;top:60px;width:470px;height:305px"><img src="{C('2025-mr-chew-travel-edition-can-you-find-polly')}"></div>
-  <div class="photo" style="left:535px;top:60px;width:225px;height:150px"><img src="{C('2023-mr-chew-coffee-passion')}"></div>
-  <div class="photo" style="left:535px;top:225px;width:225px;height:140px"><img src="{C('2024-mr-chew-steamphunk-edition')}"></div>
-  <div class="photo" style="left:40px;top:390px;width:340px;height:225px"><img src="{C('2025-mr-chew-opened-pumpkin-spice-latte-season')}"></div>
-  <div class="photo" style="left:405px;top:390px;width:355px;height:225px"><img src="{C('2025-sometimes-mr-chew-wants-to-be-retired')}"></div>
-  <div class="hand" style="position:absolute;left:50px;top:640px;font-size:26px">psst — Polly is hiding in the travel one. Find her.</div>
+  {arrow(40, 40, 740, 720, "M30 690 C 160 600, 60 470, 250 420 S 520 470, 560 330 S 420 120, 700 40", 2.2).replace('stroke-linecap','stroke-dasharray="1 10" stroke-linecap')}
+  <div class="stamp" style="left:60px;top:470px;width:300px;height:220px;transform:rotate(-4deg)"><img src="{C('2025-mr-chew-travel-edition-can-you-find-polly')}"><span class="val">2025</span></div>
+  {postmark(250, 610, 'TRAVEL · EDITION ·', '2025', 10, 120)}
+  <div class="stamp" style="left:400px;top:360px;width:200px;height:150px;transform:rotate(5deg)"><img src="{C('2023-mr-chew-coffee-passion')}"><span class="val">2023</span></div>
+  <div class="stamp" style="left:560px;top:120px;width:200px;height:150px;transform:rotate(-6deg)"><img src="{C('2024-mr-chew-steamphunk-edition')}"><span class="val">2024</span></div>
+  <div class="stamp" style="left:250px;top:150px;width:230px;height:170px;transform:rotate(3deg)"><img src="{C('2025-mr-chew-opened-pumpkin-spice-latte-season')}"><span class="val">2025</span></div>
+  <div class="hand" style="position:absolute;left:70px;top:700px;font-size:24px">psst — Polly is hiding in this one</div>
+  <div class="hand" style="position:absolute;left:620px;top:420px;width:150px;font-size:22px">more passion, more energy</div>
+  <div class="hand" style="position:absolute;left:250px;top:60px;width:240px;font-size:22px">he opened pumpkin spice season. officially.</div>
+  <div class="hand" style="position:absolute;left:600px;top:290px;width:170px;font-size:22px">steampunk, because why not</div>
   <div class="folio">61</div>
 </div>'''))
 
