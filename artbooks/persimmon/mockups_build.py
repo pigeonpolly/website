@@ -139,10 +139,10 @@ spreads.append(('Рисую между делом: рисунки прямо н�
 <div class="pg l">
   <div class="small" style="position:absolute;left:60px;top:54px">chapter four · drawing in the gaps</div>
   <h2 class="serif" style="position:absolute;left:58px;top:80px;font-size:52px;line-height:1">Ten minutes<br><span class="it">nobody wanted</span></h2>
-  <img class="mult" src="{P('car_draw')}" style="left:-30px;top:250px;width:760px">
+  <img class="mult" src="{P('car_draw')}" style="left:-30px;top:290px;width:740px">
   <div class="hand" style="position:absolute;left:470px;top:96px;width:280px;font-size:27px;transform:rotate(3deg)">13 July 2024. Waiting in the car. The boat was not waiting for me.</div>
   {arrow(560, 190, 80, 80, "M30 4 C 50 30, 50 50, 36 74 M28 60 L36 75 L46 64")}
-  <div class="body" style="position:absolute;left:60px;top:200px;width:390px;font-size:12.5px">Most of my drawings didn't happen in a studio. They happened in cars, buses, trains and queues — in the ten minutes nobody else wanted.</div>
+  <div class="body" style="position:absolute;left:60px;top:196px;width:380px;font-size:12px;line-height:1.45">Most of my drawings didn't happen in a studio. They happened in cars, buses, trains and queues — in the ten minutes nobody else wanted.</div>
   <div class="folio">150</div>
 </div>
 <div class="pg r">
@@ -227,20 +227,21 @@ spreads.append(('Отдельное содержание: все Полли и �
   <div class="folio">5</div>
 </div>'''))
 
-# 9 — Polly feature
-spreads.append(('Полли: большой арт + первая Полли', f'''
+# 9 — Polly feature: 2019 diploma vs 2026 "seven years later" — a before/after pair, both uncropped
+spreads.append(('Полли: диплом 2019 → «семь лет спустя» 2026 — пара до/после, каждая крупно', f'''
 <div class="pg l" style="background:#E9DFF0 url('{NOISE}')">
-  <div class="small" style="position:absolute;left:66px;top:62px">pigeon polly · 2019 — 2026</div>
-  <h2 class="serif it" style="position:absolute;left:58px;top:90px;font-size:120px;line-height:.9;color:#4A3566">Polly</h2>
-  <div class="body" style="position:absolute;left:68px;top:250px;width:330px">
-    <p>Polly arrived in 2019 and never left. She celebrates New Year, gets fired, thinks about moving to Mars, drinks the brush water.</p>
-    <p>She lives the year with me — usually with more feathers and fewer regrets.</p></div>
-  <div class="photo pola" style="left:430px;top:330px;width:320px;height:300px;transform:rotate(-3deg)"><img src="{B('2019-pigeon-polly-writing-diploma')}" style="height:252px"><div class="cap">2019 — the very first Polly</div></div>
-  <div class="tape" style="left:540px;top:314px;transform:rotate(4deg)"></div>
+  <img src="{B('2019-pigeon-polly-writing-diploma')}" style="position:absolute;left:0;top:0;width:100%;height:646px">
+  <h2 class="serif it" style="position:absolute;left:54px;top:662px;font-size:80px;line-height:.9;color:#4A3566">Polly</h2>
+  <div class="small" style="position:absolute;left:300px;top:670px">no. 1 · 2019 · writing her diploma</div>
+  <div class="hand" style="position:absolute;left:300px;top:694px;width:440px;font-size:24px">+ the story, in Alina's words</div>
   <div class="folio">12</div>
 </div>
-<div class="pg r"><img class="full" src="{B('2026-pigeon-polly-seven-years-later')}">
-  <div style="position:absolute;right:40px;bottom:40px;background:rgba(242,235,221,.92);padding:10px 16px" class="small">2026 · Polly, seven years later</div>
+<div class="pg r" style="background:#E9DFF0 url('{NOISE}')">
+  <img src="{B('2026-pigeon-polly-seven-years-later')}" style="position:absolute;left:0;top:0;width:100%;height:646px">
+  <div class="small" style="position:absolute;left:66px;top:670px">no. 20 · 2026 · seven years later</div>
+  <div class="hand" style="position:absolute;left:66px;top:694px;width:440px;font-size:24px">+ the story, in Alina's words</div>
+  <div class="hand" style="position:absolute;right:56px;top:664px;width:220px;font-size:26px;text-align:right;transform:rotate(-3deg)">seven years. more diplomas. same worm chips.</div>
+  <div class="folio">13</div>
 </div>'''))
 
 # 10 — Chew feature: postal theme — stamps, postmarks, snail trail
@@ -263,16 +264,11 @@ spreads.append(('Мистер Чу: почтовая тема — марки, ш
   <div class="folio">60</div>
 </div>
 <div class="pg r">
-  {arrow(40, 40, 740, 720, "M30 690 C 160 600, 60 470, 250 420 S 520 470, 560 330 S 420 120, 700 40", 2.2).replace('stroke-linecap','stroke-dasharray="1 10" stroke-linecap')}
-  <div class="stamp" style="left:60px;top:470px;width:300px;height:220px;transform:rotate(-4deg)"><img src="{C('2025-mr-chew-travel-edition-can-you-find-polly')}"><span class="val">2025</span></div>
-  {postmark(250, 610, 'TRAVEL · EDITION ·', '2025', 10, 120)}
-  <div class="stamp" style="left:400px;top:360px;width:200px;height:150px;transform:rotate(5deg)"><img src="{C('2023-mr-chew-coffee-passion')}"><span class="val">2023</span></div>
-  <div class="stamp" style="left:560px;top:120px;width:200px;height:150px;transform:rotate(-6deg)"><img src="{C('2024-mr-chew-steamphunk-edition')}"><span class="val">2024</span></div>
-  <div class="stamp" style="left:250px;top:150px;width:230px;height:170px;transform:rotate(3deg)"><img src="{C('2025-mr-chew-opened-pumpkin-spice-latte-season')}"><span class="val">2025</span></div>
-  <div class="hand" style="position:absolute;left:70px;top:700px;font-size:24px">psst — Polly is hiding in this one</div>
-  <div class="hand" style="position:absolute;left:620px;top:420px;width:150px;font-size:22px">more passion, more energy</div>
-  <div class="hand" style="position:absolute;left:250px;top:60px;width:240px;font-size:22px">he opened pumpkin spice season. officially.</div>
-  <div class="hand" style="position:absolute;left:600px;top:290px;width:170px;font-size:22px">steampunk, because why not</div>
+  <div class="stamp" style="left:56px;top:70px;width:700px;height:480px;padding:18px;transform:rotate(-1.5deg)"><img src="{C('2025-mr-chew-travel-edition-can-you-find-polly')}"><span class="val" style="font-size:20px">2025</span></div>
+  {postmark(470, 470, 'TRAVEL · EDITION ·', '2025', 10, 130)}
+  <div class="small" style="position:absolute;left:66px;top:610px">mr. chew · travel edition · 2025</div>
+  <div class="hand" style="position:absolute;left:66px;top:636px;width:380px;font-size:28px">psst — Polly is hiding in this one. can you find her?</div>
+  <div class="hand" style="position:absolute;left:470px;top:650px;width:290px;font-size:22px;color:#6d5c3a">+ the story, in Alina's words</div>
   <div class="folio">61</div>
 </div>'''))
 
