@@ -111,21 +111,21 @@ spreads.append(('Открытие главы: PART FOUR', f'''
   <div class="hand" style="position:absolute;left:50px;top:70px;font-size:26px;transform:rotate(-5deg);width:180px">11 April 2024 — yellow cup, tart, rain outside</div>
 </div>'''))
 
-# 4 — Persimmon story
-spreads.append(('История хурмы: работа + рукописная цитата', f'''
-<div class="pg l" style="background:#E7EEF0 url('{NOISE}')">
-  <div class="photo" style="left:60px;top:96px;width:690px;height:600px;transform:rotate(-2.2deg)"><img src="{P('persimmon_pages')}"></div>
-  <div class="tape" style="left:330px;top:66px;transform:rotate(3deg)"></div>
+# 4 — Persimmon story: 2020 (the one I cried over) vs 2025
+spreads.append(('История хурмы: май 2020 (та самая) и 2025', f'''
+<div class="pg l">
+  <div class="small" style="position:absolute;left:66px;top:62px">may 2020 · first watercolours</div>
+  <div class="photo" style="left:120px;top:110px;width:560px;height:470px;transform:rotate(-2deg);background:#E9E1D2;display:flex;align-items:center;justify-content:center">
+    <div class="small" style="text-align:center;line-height:2">here goes the persimmon<br>from May 2020<br>(photo from the Word file)</div></div>
+  <div class="tape" style="left:350px;top:92px;transform:rotate(3deg)"></div>
+  <div class="hand" style="position:absolute;left:70px;top:610px;width:640px;font-size:40px;transform:rotate(-1.5deg)">I cried over this persimmon and painted it three or four times.</div>
   <div class="folio">38</div>
 </div>
 <div class="pg r">
-  <div class="small" style="position:absolute;left:90px;top:110px">may 2020 · first watercolours</div>
-  <div class="hand" style="position:absolute;left:84px;top:150px;right:80px;font-size:58px;transform:rotate(-1.5deg)">I cried over this persimmon and painted it three or four times.</div>
-  <div class="body" style="position:absolute;left:92px;bottom:150px;width:420px">
-    <p>Before this, every watercolour ended the same way: me, a wet page, and the words “never again”.</p>
-    <p>Who knew it would become my favourite medium. Today I paint only in watercolour — Mission Gold, in an old tin that has seen everything.</p>
-  </div>
-  <div class="hand" style="position:absolute;right:80px;bottom:96px;font-size:30px;transform:rotate(-4deg)">26 May 2020</div>
+  <div class="photo" style="left:150px;top:70px;width:560px;height:470px;transform:rotate(1.8deg)"><img src="{P('persimmon_pages')}"></div>
+  <div class="tape" style="left:380px;top:52px;transform:rotate(-3deg)"></div>
+  <div class="small" style="position:absolute;left:90px;top:590px">2025 · same fruit, no tears</div>
+  <div class="body" style="position:absolute;left:90px;top:618px;width:520px">Back then every watercolour ended with me, a wet page and the words “never again”. Five years later it's the only thing I paint with.</div>
   <div class="folio">39</div>
 </div>'''))
 
