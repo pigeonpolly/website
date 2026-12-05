@@ -623,11 +623,16 @@ _lf = [
   + hand('a mug of brushes, and a snitch', 62, 724, 600, 32, -2)
   + IMG('x_inkbox', 932, 0, 700, 700, zoom=1.13)
   + hand('a box, a bottle of ink, a puddle of it', 932, 724, 640, 30, -2), fl='var(--mute)', fr='var(--mute)'),
- S('Без даты · земляника на столе + крыши', '#ECEAE4', '#ECEAE4',
-  IMG('x_straw', 0, 0, 776, 582)
-  + st('<p>A strawberry, taped to a board: the reference on the iPad, a video on the laptop, both palettes open.</p>', 62, 610, 640, 16)
-  + IMG('x_roofs', 856, 0, 776, 582, fy=.45)
-  + st('<p>Rooftops, towers and a dome. Ink first, then a lot of water.</p>', 880, 610, 640, 16), fl='#fff', fr='#fff'),
+ S('Без даты · земляника на столе', '#ECEAE4', '#ECEAE4',
+  sm('no date, no place', 62, 70) + ttl('A strawberry,<br>taped down', 58, 96, 640, 52)
+  + st('<p>A strawberry, taped to a board: the reference on the iPad, a video on the laptop, both palettes open.</p>'
+       '<p>One small berry, and the whole desk is busy with it.</p>', 62, 250, 520, 18)
+  + IMG('x_straw', 856, 117, 776, 582), fl='var(--mute)', fr='var(--mute)'),
+ S('Без даты · крыши', '#ECEAE4', '#ECEAE4',
+  IMG('x_roofs', 0, 0, 1100, 816, fy=.45)
+  + sm('no date, no place', 1140, 70) + ttl('Rooftops', 1136, 96, 440, 52)
+  + st('<p>Rooftops, towers and a dome. Ink first, then a lot of water.</p>', 1140, 190, 440, 18)
+  + hand('a city seen from above is just cubes again', 1140, 660, 440, 30, -3), fl='#fff', fr='var(--mute)'),
 ]
 
 # the end: back to the persimmon
