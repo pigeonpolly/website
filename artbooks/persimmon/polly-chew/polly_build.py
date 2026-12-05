@@ -358,12 +358,12 @@ pc = (f'<div style="position:absolute;left:70px;top:520px;width:{cw}px;height:20
       + ''.join(f'<div style="position:absolute;left:{cw//2+16}px;right:20px;top:{96+i*30}px;border-bottom:1px solid #c9bba2"></div>' for i in range(3))
       + f'<div class="hand" style="position:absolute;left:18px;top:22px;width:{cw//2-30}px;font-size:22px;line-height:1.1;color:#2A231E">Hello from Riga!<br>Hope this one finds you.<br>— Polly</div>'
       '<div style="position:absolute;right:18px;top:16px;width:58px;height:70px;border:2px dashed #B8322B;font:9px Karla;color:#B8322B;display:flex;align-items:center;justify-content:center;text-align:center">STAMP</div></div>')
-S.insert(1, spread('1b · Полли 2020 Postcrossing — арт справа через корешок, открытка-обратная сторона, штемпель', '#DCE6EE', '#DCE6EE', a
-  + kick('pigeon polly · 2020', 70, 64)
+S.insert(1, spread('1b · Полли январь 2022 Postcrossing — арт справа через корешок, открытка-обратная сторона, штемпель', '#DCE6EE', '#DCE6EE', a
+  + kick('pigeon polly · january 2022', 70, 64)
   + txt('<h2 class="serif" style="font-size:52px;line-height:.95">Postcrossing</h2>', 66, 90, cw)
   + txt('<p>Postcrossing is a project where you send postcards to strangers all over the world — and get postcards back from someone else, somewhere else.</p>'
         '<p>Here Polly is at her desk with a monocle, a cup of tea and a world map full of red pins, writing the next card. Glue, scissors, stamps, a little mess — the usual.</p>', 70, 200, cw, 'story', 'font-size:17px')
-  + pc + postmark(cw - 140, 690, 'POSTCROSSING · RIGA ·', '2020', -10, 110), fr='#fff'))
+  + pc + postmark(cw - 140, 690, 'POSTCROSSING · RIGA ·', '2022', -10, 110), fr='#fff'))
 
 n = PR('polly_supermarket')
 a, w, h = art(n, 0, 0, h=816)
@@ -376,12 +376,29 @@ rc = (f'<div style="position:absolute;left:{x0+10}px;top:370px;width:{cw-30}px;z
       '<div style="text-align:center;font-weight:700;letter-spacing:.2em">POLLY MARKET</div><div style="text-align:center;font-size:11px;margin-bottom:10px">thank you, come again</div>'
       + '<div style="border-top:1px dashed #999;padding-top:8px">' + rows + '</div>'
       '<div style="border-top:1px dashed #999;margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;font-weight:700">TOTAL<span>too much</span></div></div>')
-sup = spread('19b · Полли — Супермаркет: арт слева через корешок, справа чек с ценами с картинки', '#F1E6D6', '#F1E6D6', a
-  + kick('pigeon polly', x0, 64)
+sup = spread('1c · Полли апрель 2022 — Супермаркет: арт слева через корешок, справа чек с ценами с картинки', '#F1E6D6', '#F1E6D6', a
+  + kick('pigeon polly · april 2022', x0, 64)
   + txt('<h2 class="serif" style="font-size:40px;line-height:1">Just groceries</h2>', x0, 88, cw)
   + txt('<p>Headphones on, backpack on, a baguette in the basket — and then the price tags. Four euros for milk. Twenty for sunflower oil.</p><p>Polly counts the coins in her wing. The face says everything.</p>', x0, 150, cw, 'story', 'font-size:16px')
   + rc + hand('the face says everything', x0, 690, cw, 26, -3), fl='#fff')
-S.insert(next(i for i, (t, _) in enumerate(S) if t.startswith('20 ·')), sup)
+S.insert(2, sup)
+
+n = PR('polly_fan')
+a, w, h = art(n, 1632 - 816 * ratio(n), 0, h=816)
+cw = int(1632 - w - 110)
+waves = ''.join(f'<path d="M0 {20+i*26} q20 -12 40 0 t40 0 t40 0 t40 0" fill="none" stroke="#C8462E" stroke-width="3" opacity=".55"/>' for i in range(3))
+thermo = ('<svg style="position:absolute;left:%dpx;top:300px;width:70px;height:330px;z-index:20" viewBox="0 0 70 330">'
+          '<rect x="22" y="6" width="26" height="270" rx="13" fill="#FBF3E4" stroke="#2A231E" stroke-width="3"/>'
+          '<rect x="29" y="40" width="12" height="240" fill="#C8462E"/><circle cx="35" cy="292" r="30" fill="#C8462E" stroke="#2A231E" stroke-width="3"/>'
+          + ''.join('<line x1="48" y1="%d" x2="58" y2="%d" stroke="#2A231E" stroke-width="2"/>' % (30+i*30, 30+i*30) for i in range(8)) + '</svg>') % (cw - 30)
+fan = spread('2b · Полли август 2022 — жара: арт справа, огромное «hot.», градусник', '#F3D9A6', '#F3D9A6', a
+  + kick('pigeon polly · august 2022', 66, 64)
+  + '<div class="bignum serif it" style="left:52px;top:96px;font-size:150px;color:#C8462E">hot.</div>'
+  + f'<svg style="position:absolute;left:270px;top:110px;width:160px;height:90px;z-index:20" viewBox="0 0 160 90">{waves}</svg>'
+  + txt('<p>August 2022. Too hot to move, too hot to draw, too hot to pick up the bottles from the floor.</p><p>The fan works at full power and changes nothing. Polly has simply melted into the sofa. And look at the wall — the same world map from the postcrossing picture.</p>',
+        66, 300, cw - 120, 'story', 'font-size:17px')
+  + thermo + hand('melted.', 66, 690, 240, 40, -4) + under(70, 742, 150), fr='#fff')
+S.insert(next(i for i, (t, _) in enumerate(S) if t.startswith('2 ·')) + 1, fan)
 
 # opener
 n = C('2023-mr-chew-australian-postal-snail-introduction')
