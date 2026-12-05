@@ -514,3 +514,128 @@ ov('2026 · новогодний стол', '2026 · новогодний сто
   + st('<p>An accordion sketchbook: Riga, page after page.</p>', 880, 150, 600, 15)
   + IMG('y26_accordionr', 856, 230, 776, 430, zoom=1.12, fy=.47)
   + hand('← it keeps going →', 1060, 690, 400, 32, -2), fl='#fff')
+
+# ================= round 4 (Alina, draft 3 notes) =================
+def S(title, bl, br, body, **kw): return sp(title, bl, br, body, **kw)
+
+# removed works: lilac, astronaut, black cat / still life / jam, 2 June floor, impasto/wine/Hollow Knight, Inktober, tree, bus+caffeine
+ov('2020 · пробую масло', '2020 · пробую масло (апрель): Йода', '#EDE5D8', '#2F2A27',
+  sm('april 2020 · oil', 62, 60) + ttl('Trying oil', 58, 84, 600, 90)
+  + st('<p>In April 2020 I tried oil paints for the first time.</p>'
+       '<p>Baby Yoda (→) was bought by my husband’s friend — and with it she gave me a huge advance of confidence.</p>', 62, 230, 420, 18)
+  + quote('Somebody paid money for a thing I painted. I still think about it.', 62, 560, 520, 30)
+  + IMG('y20_yoda', 932, 0, 700, 816, fx=.5), fr='#ddd')
+ov('2020 · июньская серия', '2020 · июнь: кот в духе Мухи', '#EFE7DA', '#EFE7DA',
+  IMG('y20_mucha', 0, 0, 816, 816)
+  + sm('june 2020 · watercolour', 880, 70) + ttl('A cat,<br>after Mucha', 876, 96, 600, 64)
+  + st('<p>A cat in the style of Mucha (←). Trying to understand where the water goes and where it doesn’t.</p>', 880, 290, 420, 18)
+  + quote('Mostly, it went everywhere.', 880, 560, 500, 40), fl='#fff')
+OV['2020 · 2 июня'] = None
+OV['2020 · лето: импасто'] = None
+OV['2020 · первый Инктобер'] = None
+ov('2020 · аптека ведьмы', '2020 · аптека ведьмы (29 ноября)', '#2E2A2B', '#F0EDE4',
+  IMG('y20_witch', 0, 0, 816, 816)
+  + sm('29 november 2020', 880, 70) + ttl('A witch’s<br>apothecary', 876, 96, 600, 64)
+  + st('<p>Shelves, bottles, labels. Trying to understand watercolour, one jar at a time.</p>', 880, 290, 420, 18)
+  + hand('still trying.', 880, 520, 300, 44, -5), fl='#fff')
+ov('2024 · апрель: скетчбук', '2024 · апрель: скетчбук на улицу — кирпичный дом (01.04) крупно', '#EDE6DD', '#EDE6DD',
+  sm('1 april 2024', 62, 70) + ttl('The sketchbook<br>goes out', 58, 96, 640, 64)
+  + st('<p>April 2024: the sketchbook leaves the house. First stop — a brick house, drawn on the spot.</p>', 62, 290, 460, 18)
+  + hand('→ drawn standing on the pavement', 62, 520, 400, 34, -3)
+  + IMG('y24_brick', 856, 0, 776, 582, fx=.42)
+  + hand('1 April. Not a joke.', 880, 620, 500, 36, -2), fr='#fff')
+
+# 2025 kit split: coffee machine on its own, Costa big on its own
+ov('2025 · январь–февраль: краски', '2025 · январь–февраль: краски с собой — набор в дороге + кофемашина отдельно', '#E9E4DD', '#E9E4DD',
+  IMG('y25_ferry', 0, 0, 612, 816)
+  + sm('jan — feb 2025', 634, 64, w=140)
+  + st('<p>A tin of Mission Gold, a water brush, a sketchbook the size of my hand. That is the whole studio.</p><p>It fits in a coat pocket, so it goes everywhere.</p>', 634, 90, 136, 14.5)
+  + hand('the swatches are labelled. I am that person.', 634, 560, 136, 25, -5)
+  + hand('a coffee machine, while the coffee was being made →', 876, 90, 128, 25, -4)
+  + IMG('y25_espresso', 1020, 0, 612, 816), fl='#fff', fr='#fff')
+OV['2025 · январь–февраль: краски'] = [OV['2025 · январь–февраль: краски'], S('2025 · Costa крупно + кофемолка-открытка', '#E9E4DD', '#E9E4DD',
+  CUT('y25_grinder', 120, 120, h=560, rot=-3)
+  + sm('2025 · costa', 880, 620) + st('<p>A café counter in Costa, the whole thing, with the bill at the bottom. And a coffee grinder that became a postcard (←).</p>', 880, 646, 600, 16)
+  + IMG('y25_costa', 856, 0, 776, 582, fy=.55), fr='#fff')]
+
+# Pumpkin Spice process spread, then the desk with the croissant
+_pss = S('2025 · «Pumpkin Spice Fall Season»: тушь → цвет → готово', '#EDE3D6', '#EDE3D6',
+  IMG('y25_pss_ink', 0, 0, 388, 816, fx=.5)
+  + IMG('y25_pss_colour', 388, 0, 388, 816, fx=.55)
+  + sm('autumn 2025', 876, 64, w=130)
+  + hand('ink with a dip pen ← purple goes on ←', 876, 100, 128, 25, -4)
+  + st('<p>“Pumpkin Spice Fall Season”. Then the pumpkins, the leaves, the cinnamon.</p>', 876, 560, 128, 14.5)
+  + IMG('y25_pss_final', 1020, 0, 612, 816), fl='#fff', fr='#fff')
+ov('2025 · осень за столом', '2025 · осень за столом (06.09) + круассан в кофе — карандаш (11.10) и тушь (13.10)', '#EDE3D6', '#EDE3D6',
+  IMG('y25_desk', 0, 0, 612, 816, fy=.55)
+  + sm('6 september 2025', 634, 64, w=140)
+  + st('<p>The same painting, on the desk. Friends on the laptop, the cat in the window, fairy lights on.</p>', 634, 90, 136, 14.5)
+  + hand('autumn officially starts here', 634, 600, 136, 26, -5)
+  + IMG('y25_croiss1', 880, 50, 380, 507, zoom=1.08, sh=True, rot=-3)
+  + hand('11 October · pencil', 900, 600, 260, 30, -3)
+  + IMG('y25_croiss2', 1180, 230, 420, 560, zoom=1.06, sh=True, rot=2, z=11)
+  + hand('13 October · ink, everything labelled', 1300, 70, 300, 28, -3), fl='#fff')
+OV['2025 · осень за столом'] = [_pss, OV['2025 · осень за столом']]
+
+# 208–211: whole images, nothing on top of each other
+ov('2026 · черника', '2026 · черника: начата 05.07.2025, закончена 12.07.2026', '#ECE7E1', '#ECE7E1',
+  IMG('y25_blue1', 0, 0, 612, 816)
+  + sm('july 2025', 634, 64, w=140) + hand('← started', 634, 100, 136, 32, -4)
+  + sm('july 2026', 876, 64, w=130) + hand('finished →<br>a year, give or take', 876, 100, 128, 28, -4)
+  + IMG('y26_blue2', 1020, 0, 612, 816), fl='#fff', fr='#fff')
+OV['2026 · черника'] = [OV['2026 · черника'], S('2026 · Rolleicord: тушь ночью (11.06, 23:07) и при дневном свете (12.06)', '#ECE7E1', '#ECE7E1',
+  IMG('y26_cam1', 0, 0, 612, 816)
+  + sm('11 june 2026', 634, 64, w=140) + hand('23:07 — ink, at night', 634, 100, 136, 30, -4)
+  + st('<p>An old Rolleicord camera.</p>', 634, 600, 136, 15)
+  + sm('12 june 2026', 876, 64, w=130) + hand('next morning, colour →', 876, 100, 128, 30, -4)
+  + IMG('y26_cam2', 1020, 0, 612, 816), fl='#fff', fr='#fff')]
+ov('2026 · автобус, июль', '2026 · автобус, июль: Бродский (21.07), «что за музыка?» (22.07), женщина с цветком (29.07)', '#E6E8EA', '#E6E8EA',
+  IMG('y26_brodsky', 0, 0, 612, 816)
+  + sm('july 2026 · the bus', 634, 64, w=140)
+  + hand('21 July — and a line of Brodsky', 634, 100, 136, 28, -4)
+  + IMG('y26_music', 856, 0, 388, 517)
+  + IMG('y26_flower', 1244, 0, 388, 517)
+  + hand('22 July: “I wonder what music he’s listening to” ↑', 880, 550, 340, 26, -3)
+  + hand('29 July — a flower and a bag ↑', 1268, 550, 340, 26, -3), fl='#fff', fr='#fff')
+
+# Lost and found: works with no place in the timeline
+_lf = [
+ S('Без даты · морошка — вступление', '#E9E2DA', '#E9E2DA',
+  sm('lost and found', 62, 70) + ttl('No date,<br>no place', 58, 96, 640, 80)
+  + st('<p>Some of my favourite paintings never found their year in this book. I didn’t want to leave them out.</p>'
+       '<p>So here they are, all together, like the good spoons.</p>', 62, 320, 460, 18)
+  + IMG('x_cloud', 1000, 88, 480, 640, sh=True)
+  + hand('cloudberries, held up against the wall', 1000, 750, 480, 28, -2), fl='#fff'),
+ S('Без даты · Пуаро + чумной доктор', '#EEE9E4', '#F5F3EF',
+  IMG('x_poirot', 0, 0, 776, 816)
+  + sm('two gentlemen', 880, 64, w=150)
+  + hand('← Mon ami Poirot', 880, 100, 150, 30, -4)
+  + hand('a plague doctor, ink and red →', 880, 600, 150, 28, -4)
+  + IMG('x_plague', 1056, 0, 576, 816, fx=.62), fl='#fff', fr='#fff'),
+ S('Без даты · гейзерная кофеварка + тюбики Rembrandt', '#F1ECE6', '#F1ECE6',
+  IMG('x_moka', 0, 0, 612, 816)
+  + sm('moka pot', 634, 64, w=140)
+  + hand('rust is just another colour', 634, 100, 136, 30, -4)
+  + hand('paint tubes, squeezed →', 634, 640, 136, 28, -4)
+  + IMG('x_rembrandt', 856, 0, 776, 816), fl='#fff', fr='#fff'),
+ S('Без даты · кружка со снитчем + шкатулка с тушью', '#F3EFE9', '#F3EFE9',
+  IMG('x_snitch', 0, 0, 700, 700)
+  + hand('a mug of brushes, and a snitch', 62, 724, 600, 32, -2)
+  + IMG('x_inkbox', 932, 0, 700, 700, zoom=1.13)
+  + hand('a box, a bottle of ink, a puddle of it', 932, 724, 640, 30, -2), fl='var(--mute)', fr='var(--mute)'),
+ S('Без даты · земляника на столе + крыши', '#ECEAE4', '#ECEAE4',
+  IMG('x_straw', 0, 0, 776, 582)
+  + st('<p>A strawberry, taped to a board: the reference on the iPad, a video on the laptop, both palettes open.</p>', 62, 610, 640, 16)
+  + IMG('x_roofs', 856, 0, 776, 582, fy=.45)
+  + st('<p>Rooftops, towers and a dome. Ink first, then a lot of water.</p>', 880, 610, 640, 16), fl='#fff', fr='#fff'),
+]
+
+# the end: back to the persimmon
+_fin = S('Финал: «Still learning» — снова хурма', '#F2EBDD', '#F2EBDD',
+  sm('to be continued', 62, 70) + ttl('Still<br>learning.', 58, 96, 600, 96, it=True)
+  + st('<p>Seven years ago I drew an egg. Since then: cubes, a persimmon I cried over, a pigeon, a snail who delivers mail, and a whole town of goats.</p>'
+       '<p>If you think you need talent to start: I didn’t have any either. I just kept going.</p>', 62, 340, 470, 18)
+  + hand('— Alina', 62, 640, 200, 40, -3)
+  + IMG('persimmon_2020', 856, 116, 776, 584)
+  + hand('2020 · the persimmon I cried over', 900, 730, 600, 34, -2), fr='#fff')
+OV['Финал'] = _lf + [_fin]
