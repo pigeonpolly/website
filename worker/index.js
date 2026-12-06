@@ -549,7 +549,7 @@ async function newsHistory(env, u, limit = 12) {
 }
 
 // ---------- картины с сайта и очередь палитр для дней ЭКСТРА ----------
-const ART_GALLERIES = ['sketchbook', 'sb2022', 'sb2024', 'sb2025a', 'anxiety', 'bird', 'snail', 'detective', 'halloween', 'ai-art', 'other'];
+const ART_GALLERIES = ['sketchbook', 'sb2022', 'sb2024', 'sb2025a', 'sb2025b', 'anxiety', 'bird', 'snail', 'detective', 'halloween', 'ai-art', 'other'];
 const EXTRA0 = 2026 * 12 + 9; // октябрь 2026 — первый месяц очереди (индекс 0)
 const extraMonth = (t = Date.now()) => { const d = new Date(t); return d.getUTCFullYear() * 12 + d.getUTCMonth() - EXTRA0; };
 const parseJ = (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } };
