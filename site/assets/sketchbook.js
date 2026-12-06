@@ -8,7 +8,7 @@
   const T = {
     edit: { en: '✏️ Sections', ru: '✏️ Разделы', lv: '✏️ Sadaļas' },
     head: { en: 'Sketchbook sections', ru: 'Разделы скетчбука', lv: 'Skiču burtnīcas sadaļas' },
-    tip: { en: 'Order, hide and rename. Pictures are added inside each section.', ru: 'Порядок, скрыть, переименовать. Картины добавляются внутри раздела.', lv: 'Secība, paslēpt, pārdēvēt. Darbus pievieno sadaļā.' },
+    tip: { en: 'Order, hide, rename and mark as ongoing. Pictures are added inside each section.', ru: 'Порядок, скрыть, переименовать, пометка ongoing. Картины добавляются внутри раздела.', lv: 'Secība, paslēpt, pārdēvēt, atzīme ongoing. Darbus pievieno sadaļā.' },
     add: { en: '➕ New section', ru: '➕ Новый раздел', lv: '➕ Jauna sadaļa' },
     save: { en: 'Save', ru: 'Сохранить', lv: 'Saglabāt' },
     cancel: { en: 'Close', ru: 'Закрыть', lv: 'Aizvērt' },
@@ -23,7 +23,7 @@
     close: { en: 'Close', ru: 'Закрыть', lv: 'Aizvērt' },
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const tabsBox = root.querySelector('.sk-tabs');
+  const tabsBox = root; // две полки (.sk-tabs.sk-years, .sk-tabs.sk-themes): нажатия ловим на всём блоке
   const tabs = () => [...root.querySelectorAll('.sk-tab')].sort((a, b) => (parseInt(getComputedStyle(a).order) || 0) - (parseInt(getComputedStyle(b).order) || 0));
   const panel = id => document.getElementById('sk-' + id);
 
@@ -33,23 +33,33 @@
     root.querySelectorAll('.sk-p').forEach(p => { const on = p.dataset.sec === id; p.hidden = !on; if (on) { p.classList.remove('sk-in'); void p.offsetWidth; p.classList.add('sk-in'); } });
   };
   tabsBox.addEventListener('click', e => {
-    const t = e.target.closest('.sk-tab'); if (!t) return;
+    const t = e.target.closest('.sk-tab'); if (!t || t.tagName === 'A') return; // скетчбук со страницей серии — обычная ссылка
     select(t.dataset.sec);
     try { history.replaceState(null, '', '#sk-' + t.dataset.sec); } catch (err) { /* без адреса */ }
     const p = panel(t.dataset.sec); if (p && p.getBoundingClientRect().top > innerHeight * .8) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   tabsBox.addEventListener('keydown', e => {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) || document.activeElement.tagName === 'A') return;
     const all = tabs(), i = all.indexOf(document.activeElement); if (i < 0) return;
     const j = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
     e.preventDefault(); select(all[j].dataset.sec, true);
   });
   const fromHash = () => { const m = location.hash.match(/^#sk-([a-z0-9-]+)$/); return m && panel(m[1]) ? m[1] : null; };
-  const first = tabs()[0];
-  const start = fromHash() || (first && first.dataset.sec);
+  // сразу ничего не раскрыто: обложки ведут в альбомы; картины ниже — только у разделов без страницы (по нажатию или #sk-id)
+  const start = fromHash();
   if (start) select(start);
   if (fromHash()) setTimeout(() => panel(start).scrollIntoView({ block: 'start' }), 80);
   addEventListener('hashchange', () => { const h = fromHash(); if (h) select(h); });
+
+  // --- полки: вместо полосы прокрутки — стрелки слева и справа (видны, только когда ряд не помещается)
+  root.querySelectorAll('.sk-tabs').forEach(row => {
+    const wrap = document.createElement('div'); wrap.className = 'sk-shelf';
+    row.before(wrap); wrap.appendChild(row);
+    const mk = (cls, label, dir) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sk-arr ' + cls; b.setAttribute('aria-label', label); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>'; b.onclick = () => row.scrollBy({ left: dir * row.clientWidth * .8, behavior: 'smooth' }); wrap.appendChild(b); return b; };
+    const prev = mk('sk-prev', { en: 'Back', ru: 'Назад', lv: 'Atpakaļ' }[L], -1), next = mk('sk-next', { en: 'More', ru: 'Дальше', lv: 'Tālāk' }[L], 1);
+    const upd = () => { const max = row.scrollWidth - row.clientWidth; prev.hidden = row.scrollLeft < 4; next.hidden = row.scrollLeft > max - 4; };
+    row.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); setTimeout(upd, 500);
+  });
 
   // --- число картин и обложка: картины с сайта (palettes.js) догружаются позже ---
   const recount = g => {
@@ -95,15 +105,16 @@
     let rows;
     const reset = () => {
       const all = [...stat.map(s => ({ id: s.id, color: s.color, t: s.t, n: s.n, own: false })), ...cfg.custom.map(c => ({ id: c.id, color: c.color, t: ['', '', ''], n: ['', '', ''], own: true }))];
-      all.forEach(r => { const v = cfg.names[r.id]; if (v) { r.t = r.t.map((x, i) => v.t[i] || x); r.n = r.n.map((x, i) => v.n[i] || x); } r.hid = cfg.hidden.includes(r.id); });
+      all.forEach(r => { const v = cfg.names[r.id]; if (v) { r.t = r.t.map((x, i) => v.t[i] || x); r.n = r.n.map((x, i) => v.n[i] || x); } r.hid = cfg.hidden.includes(r.id); r.ong = (cfg.ongoing || []).includes(r.id); });
       const o = id => { const i = cfg.order.indexOf(id); return i < 0 ? 999 : i; };
-      rows = all.map((r, i) => ({ ...r, k: o(r.id) * 1000 + i })).sort((a, b) => a.k - b.k);
+      const yr = id => !!document.querySelector('.sk-years #skt-' + CSS.escape(id));
+      rows = all.map((r, i) => ({ ...r, yr: yr(r.id), k: yr(r.id) ? i - 1e7 : o(r.id) * 1000 + i })).sort((a, b) => a.k - b.k);
     };
     const draw = () => {
       dlg.innerHTML = `<h3>${T.head[L]}</h3><p class="sk-adm-tip">${T.tip[L]}</p><ol>${rows.map((r, i) => `<li class="${r.hid ? 'off' : ''}" style="--c:${esc(r.color)}">
-        <div class="sk-adm-row"><i></i><b>${esc(r.t[li] || r.t[0] || '…')}</b>${r.hid ? `<small>${T.hidden[L]}</small>` : ''}
-        <span><button type="button" data-a="up" data-i="${i}" aria-label="↑"${i ? '' : ' disabled'}>↑</button><button type="button" data-a="down" data-i="${i}" aria-label="↓"${i < rows.length - 1 ? '' : ' disabled'}>↓</button>
-        <button type="button" data-a="hid" data-i="${i}">${r.hid ? T.show[L] : T.hide[L]}</button><button type="button" data-a="ed" data-i="${i}" aria-label="✎">✎</button>${r.own ? `<button type="button" data-a="del" data-i="${i}" aria-label="🗑">🗑</button>` : ''}</span></div>
+        <div class="sk-adm-row">${(() => { const im = document.querySelector('#skt-' + CSS.escape(r.id) + ' img'); return im ? `<img class="sk-adm-th" src="${esc(im.currentSrc || im.src)}" alt="" loading="lazy">` : '<i></i>'; })()}<b>${esc(r.t[li] || r.t[0] || '…')}</b>${r.hid ? `<small>${T.hidden[L]}</small>` : ''}
+        <span>${r.yr ? '' : `<button type="button" data-a="up" data-i="${i}" aria-label="↑"${i && !rows[i - 1].yr ? '' : ' disabled'}>↑</button><button type="button" data-a="down" data-i="${i}" aria-label="↓"${i < rows.length - 1 ? '' : ' disabled'}>↓</button>`}
+        <button type="button" data-a="ong" data-i="${i}" class="sk-adm-ong${r.ong ? ' on' : ''}" aria-pressed="${r.ong}">${r.ong ? '✓ ' : ''}ongoing</button><button type="button" data-a="hid" data-i="${i}">${r.hid ? T.show[L] : T.hide[L]}</button><button type="button" data-a="ed" data-i="${i}" aria-label="✎">✎</button>${r.own ? `<button type="button" data-a="del" data-i="${i}" aria-label="🗑">🗑</button>` : ''}</span></div>
         <div class="sk-adm-f"${r.open ? '' : ' hidden'}>${['en', 'ru', 'lv'].map((l, j) => `<label>${T.name[L]} ${l.toUpperCase()}<input data-f="t" data-i="${i}" data-j="${j}" maxlength="60" value="${esc(r.t[j])}"></label>`).join('')}
         ${['en', 'ru', 'lv'].map((l, j) => `<label>${T.note[L]} ${l.toUpperCase()}<input data-f="n" data-i="${i}" data-j="${j}" maxlength="200" value="${esc(r.n[j])}"></label>`).join('')}
         <label>🎨<input type="color" data-f="c" data-i="${i}" value="${esc(r.color)}"${r.own ? '' : ' disabled'}></label></div></li>`).join('')}</ol>
@@ -115,6 +126,7 @@
       const a = b.dataset.a, i = +b.dataset.i;
       if (a === 'up' || a === 'down') { const j = i + (a === 'up' ? -1 : 1); [rows[i], rows[j]] = [rows[j], rows[i]]; draw(); }
       if (a === 'hid') { rows[i].hid = !rows[i].hid; draw(); }
+      if (a === 'ong') { rows[i].ong = !rows[i].ong; draw(); }
       if (a === 'ed') { rows[i].open = !rows[i].open; draw(); }
       if (a === 'del' && confirm(T.del[L])) { rows.splice(i, 1); draw(); }
       if (a === 'new') { rows.push({ id: 's-' + Date.now().toString(36).slice(-6) + Math.random().toString(36).slice(2, 4), color: '#8A2638', t: ['', '', ''], n: ['', '', ''], own: true, hid: false, open: true }); draw(); dlg.querySelector('li:last-child input').focus(); }
@@ -126,7 +138,7 @@
           const s = stat.find(x => x.id === r.id), same = s && r.t.every((x, j) => x === s.t[j]) && r.n.every((x, j) => x === s.n[j]);
           if (!same) { const any = r.t.find(Boolean) || '…'; names[r.id] = { t: r.t.map(x => x || any), n: r.n.map((x, j) => x || r.n[0] || '') }; }
         }
-        const body = { order: rows.map(r => r.id), hidden: rows.filter(r => r.hid).map(r => r.id), names, custom: rows.filter(r => r.own).map(r => ({ id: r.id, color: r.color })) };
+        const body = { order: rows.map(r => r.id), hidden: rows.filter(r => r.hid).map(r => r.id), ongoing: rows.filter(r => r.ong).map(r => r.id), names, custom: rows.filter(r => r.own).map(r => ({ id: r.id, color: r.color })) };
         try {
           const r = await fetch('/api/admin/sketchbook', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
           if (!r.ok) throw 0; location.reload();

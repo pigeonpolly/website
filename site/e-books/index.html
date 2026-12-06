@@ -32,9 +32,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/fraunces.css?v=21446b03">
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Caveat:wght@700&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito+Sans:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=a7d8dc16">
+<link rel="stylesheet" href="/assets/style.css?v=c483824e">
 <link rel="stylesheet" href="/assets/ava-deco.css?v=b7863bab">
-<link rel="stylesheet" href="/assets/v2-shell.css?v=efb4bd28">
+<link rel="stylesheet" href="/assets/v2-shell.css?v=5c2b3fc2">
 <link rel="stylesheet" href="/assets/mailbox.css?v=6e66acb4">
 <script>/* вход: /api/whoami сразу, параллельно с загрузкой скриптов — account.js возьмёт ответ (PPWhoP) */try{if(!/devdate=/.test(location.search)&&!sessionStorage.getItem('pp-devdate'))window.PPWhoP=fetch('/api/whoami',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){}</script>
 <script src="/assets/site.js?v=78c13562" defer></script>
@@ -52,7 +52,7 @@
 <script src="/assets/news.js?v=77ed546d" defer></script>
 <script src="/assets/search.js?v=fd80358d" defer></script>
 <script src="/assets/emoji-art.js?v=6375cb5b" defer></script>
-<script src="/assets/v2.js?v=0772a0ee" defer></script>
+<script src="/assets/v2.js?v=32e75dd2" defer></script>
 <script src="/assets/mailbox.js?v=273c163b" defer></script>
 </head>
 <body class="inner v2s" data-p="e-books">
@@ -103,8 +103,8 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <a class="lg" href="/"><span class="lg-m" aria-hidden="true"></span><span>Pigeon Polly <i>Art Lab</i></span></a>
   <div class="pmb" id="pmb" hidden></div>
   <nav class="nv" aria-label="Main">
-    <div class="nr"><button type="button" class="nr-b" aria-expanded="false"><small>Room 511</small><span>Art</span></button><div class="nr-d"><p class="nr-h"><em>Room 511</em> — Art</p><a class="nr-a" href="/blog/">Art Notes</a><a class="nr-a" href="/challenge/">Art Challenge</a><a class="nr-a" href="/books/">Books</a><a class="nr-a" href="/palettes/">Palettes</a><a class="nr-a" href="/color-mixing/">Colour mixing</a><a class="nr-a" href="/sketchbook/">Sketchbook</a></div></div>
-    <div class="nr"><button type="button" class="nr-b" aria-expanded="false"><small>Room 781</small><span>Games</span></button><div class="nr-d"><p class="nr-h"><em>Room 781</em> — Games</p><a class="nr-a" href="/games/">All games</a><a class="nr-a" href="/shop/">Bird market</a><a class="nr-a" href="/titos/">Detective Titos</a><a class="nr-a" href="/wobbleland/">Wobbleland</a></div></div>
+    <div class="nr"><a class="nr-b" href="/sketchbook/" aria-haspopup="true" aria-expanded="false"><small>Room 511</small><span>Sketchbook</span></a><div class="nr-d"><p class="nr-h"><em>Room 511</em> — Sketchbook</p><a class="nr-a" href="/sketchbook/">Sketchbook</a><a class="nr-a" href="/blog/">Art Notes</a><a class="nr-a" href="/challenge/">Art Challenge</a><a class="nr-a" href="/books/">Books</a><a class="nr-a" href="/palettes/">Palettes</a><a class="nr-a" href="/color-mixing/">Colour mixing</a></div></div>
+    <div class="nr"><a class="nr-b" href="/games/" aria-haspopup="true" aria-expanded="false"><small>Room 781</small><span>Games</span></a><div class="nr-d"><p class="nr-h"><em>Room 781</em> — Games</p><a class="nr-a" href="/games/">All games</a><a class="nr-a" href="/shop/">Bird market</a><a class="nr-a" href="/titos/">Detective Titos</a><a class="nr-a" href="/wobbleland/">Wobbleland</a></div></div>
     <a class="nr-b" href="/prints/"><small>Room 811</small><span>Art Shop</span></a>
     <div class="nr"><button type="button" class="nr-b" aria-expanded="false"><small>Room 101</small><span>Director</span></button><div class="nr-d"><p class="nr-h"><em>Room 101</em> — Director</p><a class="nr-a" href="/about-me/">About me</a><a class="nr-a" href="/work-with-me/">Contact</a><a class="nr-a" href="/about-me/#am-desk">Have a chat</a></div></div>
   </nav>
@@ -122,10 +122,10 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div>
 <div class="drawer" id="drawer" hidden><div class="w">
   <a class="dr-help" href="/how/"><b aria-hidden="true">?</b>How it works</a>
-  <details class="dr-nr"><summary><small>Room 511</small>Art</summary><div><a class="nr-a" href="/blog/">Art Notes</a><a class="nr-a" href="/challenge/">Art Challenge</a><a class="nr-a" href="/books/">Books</a><a class="nr-a" href="/palettes/">Palettes</a><a class="nr-a" href="/color-mixing/">Colour mixing</a><a class="nr-a" href="/sketchbook/">Sketchbook</a></div></details>
-  <details class="dr-nr"><summary><small>Room 781</small>Games</summary><div><a class="nr-a" href="/games/">All games</a><a class="nr-a" href="/shop/">Bird market</a><a class="nr-a" href="/titos/">Detective Titos</a><a class="nr-a" href="/wobbleland/">Wobbleland</a></div></details>
+  <details class="dr-nr"><summary><a class="dr-go" href="/sketchbook/"><small>Room 511</small><span>Sketchbook</span></a><i class="dr-ar" aria-hidden="true"></i></summary><div><a class="nr-a" href="/sketchbook/">Sketchbook</a><a class="nr-a" href="/blog/">Art Notes</a><a class="nr-a" href="/challenge/">Art Challenge</a><a class="nr-a" href="/books/">Books</a><a class="nr-a" href="/palettes/">Palettes</a><a class="nr-a" href="/color-mixing/">Colour mixing</a></div></details>
+  <details class="dr-nr"><summary><a class="dr-go" href="/games/"><small>Room 781</small><span>Games</span></a><i class="dr-ar" aria-hidden="true"></i></summary><div><a class="nr-a" href="/games/">All games</a><a class="nr-a" href="/shop/">Bird market</a><a class="nr-a" href="/titos/">Detective Titos</a><a class="nr-a" href="/wobbleland/">Wobbleland</a></div></details>
   <a class="dr-nr dr-l" href="/prints/"><small>Room 811</small>Art Shop</a>
-  <details class="dr-nr"><summary><small>Room 101</small>Director</summary><div><a class="nr-a" href="/about-me/">About me</a><a class="nr-a" href="/work-with-me/">Contact</a><a class="nr-a" href="/about-me/#am-desk">Have a chat</a></div></details>
+  <details class="dr-nr"><summary><i class="dr-ar" aria-hidden="true"></i><small>Room 101</small>Director</summary><div><a class="nr-a" href="/about-me/">About me</a><a class="nr-a" href="/work-with-me/">Contact</a><a class="nr-a" href="/about-me/#am-desk">Have a chat</a></div></details>
   <nav class="lang-switch" aria-label="Language"><a href="/e-books/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/lv/e-books/" hreflang="lv" lang="lv">LV</a><a href="/ru/e-books/" hreflang="ru" lang="ru">RU</a></nav>
     <span class="switch sw-m" role="group" aria-label="Season"><button type="button" data-s="winter" title="Winter" aria-label="Winter"></button><button type="button" data-s="spring" title="Spring" aria-label="Spring"></button><button type="button" data-s="summer" title="Summer" aria-label="Summer"></button><button type="button" data-s="autumn" title="Autumn" aria-label="Autumn"></button></span>
 </div></div>
@@ -260,7 +260,7 @@ document.querySelectorAll('.bk-notify').forEach(function (f) {
     <div><h4 data-f>The Flock</h4><a href="/flock/" data-f>All birds</a><a href="/flock/news/" data-f>Flock news</a><a href="/challenge/" data-f>Daily Challenge</a><a href="/challenge/#sw-wall" data-f>Flock drawings</a><a href="/requests/" data-f>Draw this for me</a><a href="/garden/" data-f>Bird garden</a></div>
     <div><h4 data-f>Alina</h4><a href="/sketchbook/" data-f>Sketchbook</a><a href="/about-me/" data-f>About me</a><a href="/on-walls-and-pages/" data-f>On Walls &amp; Pages</a><a href="/projects/" data-f>Learning &amp; AI</a><a href="/work-with-me/" data-f>Work with me</a><a href="/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alina Otkinska · Pigeon Polly Art Lab · Riga</span><span class="ver" data-ver="273">v273 · 06.12 11:01</span><span><a href="/privacy/">Privacy</a></span></div>
+  <div class="bt"><span>© 2026 Alina Otkinska · Pigeon Polly Art Lab · Riga</span><span class="ver" data-ver="290">v290 · 06.12 13:30</span><span><a href="/privacy/">Privacy</a></span></div>
 </div></footer>
 </body>
 </html>

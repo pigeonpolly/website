@@ -3,8 +3,8 @@
 Задача Алины 29.11.2026: полный курс A1 (букмол) на латышском, один HTML-файл без озвучки — Алина сама разместит на другом сайте. Основа — учебник /norsk/ (тупик Пелле, повесть). Важно: фактчекинг, ноль ошибок в грамматике, сначала произношение, много самопроверки, повесть Пелле с законченной частью A1 без спойлеров.
 
 ## На сайте (30.11, на проверке у Алины)
-- `/norsk-lv/` — build.py собирает курс (`norsk-lv-a1/tools/build.py`) в `site/norsk-lv/index.html` + `noindex`, не в sitemap. worker/index.js перед `sitePage`: открыт только админу (как /norway/workshop/), остальным 403.
-- Кабинет «📘 Мои учебники» (site/assets/cabinet.js `BOOK.norsklv`, обложка `site/images/books/textbook-norsk-lv.webp`) — книжечка видна только админу (`u.admin`).
+- `/norsk-lv/` — build.py собирает курс (`norsk-lv-a1/tools/build.py`) в `site/norsk-lv/index.html` + `noindex`, не в sitemap. worker/index.js перед `sitePage`: `norskLvOk` — админ и птички из `NORSK_LV_NICKS` (06.12: `profesor`), остальным 403. Новый ученик — ник строкой в `NORSK_LV_NICKS`.
+- Кабинет «📘 Мои учебники» (site/assets/cabinet.js `BOOK.norsklv`, обложка `site/images/books/textbook-norsk-lv.webp`) — книжечка видна админу и тем же птичкам (флаг whoami `norsklv`).
 - Когда Алина разместит курс у себя: убрать замок или книжечку — и строку в docs/retired.md, если страница уходит с сайта.
 - Локальная проверка: wrangler dev через обёртку `export default` (новый wrangler не принимает `export const CAL27_OPEN` из worker/index.js).
 
@@ -62,3 +62,8 @@
 - Карточки «Otrādi»: спереди только латышский (`c.r` в deckCards), норвежское слово, транскрипция и 🔊 — после переворота.
 - `lessons/missions.js` (window.MISSIONS[n] → exList ключи `m0…`): 1–6 «🖼 Nosauc, ko redzi» (сцена с номерами + gap, авто); 7–24 «🖼 Apraksti attēlu» (free + `kw` — после кнопки видно, какие слова использованы, + образец, без оценки); миссии «Palīdzi Pellem» (авто): 13 анкета на билет (телефон парами цифр), 19 табло кораблей Bodø, 20 вывески на дверях (ÅPENT/STENGT, TREKK/SKYV, часы), 21 переписка с Мари (order + choice), 22 «Hemmelig oppskrift» — тип `steps` (собрать шаги по порядку, 3 лишних оставить) + «Kas tas par ēdienu?» (вафли угадываются в конце).
 - Сцена над заданием: `scene.pic {bg, items:[{e,x,y,s,n}]}` (эмодзи → Fluent через `.sc-e`, `t:текст` — табличка) или `scene.html` (классы board, doors, phone, recipe, form-card). Новые эмодзи — `node tools/pix.js <node_modules>` (теперь читает и MISSIONS). check.js умеет `steps`.
+
+## Правки Алины 06.12
+- 📊 Полоска прогресса урока под шапкой (`#lprog`, engine.js `lprog`): липкая, % урока, после каждой проверки обновляется, ≥ 80 % — зелёная; на остальных страницах скрыта.
+- Экзамен: сначала только описание и «▶ Sākt eksāmenu» → предупреждение «будет таймер — начать?» → «Jā, sākt» (таймер с этого момента, `examOn`, `examT0`); в результате — затраченное время.
+- Экзамен по образцу A1 (Norskprøven и др.): 5 частей, поле `p` у задания — 0 Klausīšanās (10, `au` — озвученные фразы курса), 1 Lasīšana (10: вывески, SMS, меню, табло, текст; `sc` — HTML над заданием, `read` — перед первым показывается EX.text), 2 Gramatika un vārdi (15), 3 Teikumu veidošana (7), 4 Rakstīšana (8: 3 диктанта на слух, фраза, число, день, время, сообщение). Говорения нет — авто его не проверить (так и написано в описании). check.js: все темы 1–23, нет пустых частей, у каждого `au` есть запись в AUD, кнопки «Sākt» → «Jā, sākt».

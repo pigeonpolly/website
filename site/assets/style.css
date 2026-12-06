@@ -5790,3 +5790,6 @@ a.wk-num.wk-n-link:hover, a.wk-num.wk-n-link:focus-visible { border-color: #D964
 .sa-stu { border: 1px solid var(--line, #E3DACE); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; }
 .sa-stu summary { cursor: pointer; font-size: 15px; }
 .sa-stu[open] summary { margin-bottom: 12px; }
+
+/* годовой скетчбук без картин: надпись прячется, когда Алина добавила страницы с сайта */
+.gallery .gal-soon:not(:only-child) { display: none; }

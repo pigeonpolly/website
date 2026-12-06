@@ -211,6 +211,13 @@ a.cab-card:hover{transform:translateY(-2px);color:#2A211C}a.cab-card{transition:
 .v2s .drawer .dr-nr summary,.v2s .drawer a.dr-l{display:flex;align-items:baseline;gap:12px;padding:12px 0;font:400 22px Fraunces,Lora,serif;list-style:none;cursor:pointer;border:0}
 .v2s .drawer .dr-nr summary::-webkit-details-marker{display:none}
 .v2s .drawer .dr-nr summary::after{content:'⌄';margin-left:auto;font:700 16px Karla,sans-serif;color:var(--acc)}
+.v2s .drawer .dr-nr summary:has(.dr-ar){align-items:center;padding:4px 0}
+.v2s .drawer .dr-nr summary:has(.dr-ar)::after{content:none}
+.v2s .drawer .dr-nr summary a.dr-go{display:flex;align-items:baseline;gap:12px;flex:1;padding:8px 0;border:0;font:inherit;color:inherit}
+.v2s .drawer .dr-ar{order:2;margin-left:auto;flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-style:normal}
+.v2s .drawer .dr-ar::before{content:'⌄';font:700 16px/1 Karla,sans-serif;color:var(--acc);transform:translateY(-3px);transition:transform .2s}
+.v2s .drawer .dr-nr[open] .dr-ar::before{transform:translateY(2px) rotate(180deg)}
+.v2s .nv a.nr-b{text-decoration:none}
 .v2s .drawer details[open] summary::after{content:'⌃'}
 .v2s .drawer .dr-nr small{font:700 10px Karla,'Nunito Sans',sans-serif;letter-spacing:.22em;color:var(--acc);text-transform:uppercase;min-width:74px}
 .v2s .drawer .dr-nr div{padding:0 0 10px 86px}

@@ -506,3 +506,19 @@ body.has-aubar footer { padding-bottom: 90px; }
 .kw { margin-top: 6px; } .kw-i { display: inline-block; margin: 2px 8px 2px 0; color: var(--muted); } .kw-i.on { color: var(--ok); font-weight: 600; }
 @media (max-width: 600px) { .scene { height: 190px; } .recipe-c { grid-template-columns: 1fr; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scene { filter: brightness(.92); } }
+/* 📊 nodarbības progresa josla zem galvenes */
+.lprog { position: sticky; z-index: 19; height: 24px; background: var(--paper-2); border-bottom: 1px solid var(--rule); overflow: hidden; font-family: var(--f-ui); }
+.lprog i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, var(--accent-soft), color-mix(in srgb, var(--accent) 45%, var(--accent-soft))); transition: width .5s ease; }
+.lprog.done i { background: linear-gradient(90deg, var(--ok-soft), color-mix(in srgb, var(--ok) 45%, var(--ok-soft))); }
+.lprog span { position: relative; display: block; max-width: 820px; margin: 0 auto; padding: 0 16px; font-size: 12.5px; font-weight: 600; line-height: 24px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media print { .lprog { display: none; } }
+/* eksāmena sākums: poga → brīdinājums par taimeri */
+.exam-start { margin: 18px 0 30px; }
+.btn.big { font-size: 17px; padding: 11px 22px; }
+.exam-warn { border: 2px solid var(--accent); background: var(--accent-soft); border-radius: 16px; padding: 12px 18px; font-family: var(--f-ui); max-width: 620px; }
+.exam-warn p { margin: 6px 0; }
+/* eksāmena daļas un uzraksti */
+.exam-no { font: 500 15px var(--f-ui); color: var(--muted); }
+.note-card { display: inline-block; background: #fffbea; color: #3b2f1e; border: 1px solid #ecdcb8; border-radius: 6px; padding: 8px 14px; line-height: 1.55; box-shadow: 0 2px 6px #0001; font-family: var(--f-ui); }
+.note-card i.no { color: #9a3412; }
+.exam li .scene-h { margin: 4px 0 8px; }

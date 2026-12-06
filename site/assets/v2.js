@@ -76,7 +76,13 @@
   rooms.forEach(r => {
     const b = r.querySelector('.nr-b');
     if (r.querySelector('.nr-d a[aria-current]')) b.setAttribute('aria-current', 'true');
-    b.addEventListener('click', () => { const o = !r.classList.contains('on'); shut(r); r.classList.toggle('on', o); r.classList.toggle('off', !o); b.setAttribute('aria-expanded', String(o)); });
+    // пункт-ссылка (Скетчбук, Игры): с мышью — сразу переход, список открывается наведением; на сенсорном экране первое касание открывает список, второе — переход
+    b.addEventListener('click', e => {
+      if (!r.querySelector('.nr-d')) return;
+      if (b.tagName === 'A' && (matchMedia('(hover: hover)').matches || r.classList.contains('on'))) return;
+      e.preventDefault();
+      const o = !r.classList.contains('on'); shut(r); r.classList.toggle('on', o); r.classList.toggle('off', !o); b.setAttribute('aria-expanded', String(o));
+    });
     r.addEventListener('mouseleave', () => r.classList.remove('off'));
   });
   document.addEventListener('click', e => { if (!e.target.closest('.nv .nr')) shut(); });
