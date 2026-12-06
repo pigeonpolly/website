@@ -624,6 +624,7 @@ a.vc:hover{transform:translateY(-4px)}a.vc:nth-child(1){transform:rotate(-1deg)}
 .sk-tabs{position:relative;padding-bottom:24px!important;background:linear-gradient(transparent calc(100% - 12px),#D8C7AA calc(100% - 12px),#C9B592 calc(100% - 3px),#A99572 calc(100% - 3px)) 0 0/100% 100% no-repeat}
 .sk-years{gap:44px;padding-left:22px!important;scroll-snap-type:none}
 .sk-years .sk-tab b{white-space:nowrap;font-size:17px;letter-spacing:.02em}.sk-years .sk-tab{flex:0 0 auto;width:calc(180px * var(--arw,1));max-width:none}
+.sk-years .sk-tab{order:0!important}
 .skb .sk-tabs{scrollbar-width:none}.skb .sk-tabs::-webkit-scrollbar{display:none}
 .sk-shelf{position:relative}
 .sk-arr{position:absolute;top:calc(50% - 40px);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--sheet) 92%,transparent);box-shadow:0 8px 20px -6px rgba(0,0,0,.28);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:transform .2s,background .2s;backdrop-filter:blur(4px)}

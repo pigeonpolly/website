@@ -318,6 +318,15 @@ h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.1; }
 .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
 @media (max-width: 600px) { .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; } }
+.lb-play { top: 12px; left: 50%; transform: translateX(-50%); width: auto; padding: 0 18px; font: 600 15px/1 var(--sans, sans-serif); letter-spacing: .02em; white-space: nowrap; }
+.lb-play[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+@media (max-width: 600px) { .lb-play { top: auto; bottom: 16px; } }
+.lightbox { perspective: 1800px; }
+.lightbox img.lb-turn { transform-origin: left center; animation: lbTurn .6s ease-out; }
+.lightbox img.lb-turn-b { transform-origin: right center; animation: lbTurnB .6s ease-out; }
+@keyframes lbTurn { from { transform: rotateY(-70deg); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes lbTurnB { from { transform: rotateY(70deg); opacity: .2; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lightbox img.lb-turn, .lightbox img.lb-turn-b { animation: none; } }
 
 /* ---------- Подвал ---------- */
 .site-footer {
