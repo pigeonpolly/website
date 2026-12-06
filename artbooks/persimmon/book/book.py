@@ -657,6 +657,9 @@ def _ov(d):
 body = [_ov(d) for d in body]
 body = [x for d in body for x in (d if isinstance(d, list) else [d])]
 body = [d for d in body if d is not None and not d.get('drop')]
+for k, lst in INS.items():  # round 6: dated works placed in the timeline
+    idx = next(i for i, d in enumerate(body) if d['t'].startswith(k))
+    body[idx + 1:idx + 1] = lst
 for d in body:  # round 5: text rewrites (TX in redo.py)
     for a, b in TX.items():
         if a in d['h']: d['h'] = d['h'].replace(a, b); TXHIT.add(a)

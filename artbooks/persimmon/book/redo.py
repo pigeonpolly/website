@@ -704,3 +704,184 @@ TX = {
    'April 2024: the sketchbook leaves the house. Drawing outside is like talking to a stranger: scary for a minute, then you can’t stop. First stop — a brick house, drawn on the spot.',
 }
 TXHIT = set()
+
+# ================= round 6: Alina's own texts (translated close to her words) + dates for the undated works =================
+for _k in ['I started where every tutorial tells you to start: spheres, cubes, shadows. And one egg.',
+           'Lunch breaks turned into drawing breaks — and they still are.',
+           'You wait for days until a layer dries.',
+           'Trying to understand where the water goes and where it doesn’t.',
+           'Shelves, bottles, labels. Trying to understand watercolour, one jar at a time.',
+           'White gel pen for the shine.',
+           'April 2024: the sketchbook leaves the house. First stop — a brick house, drawn on the spot.']:
+    TX.pop(_k, None)
+
+# 8–9 part one opener
+ov('Часть 1', 'Часть 1 · 2019 · открытие: яйцо и день 3', '#F2EBDD', '#F2EBDD',
+  sm('part one', 62, 58)
+  + '<div class="serif" style="position:absolute;left:52px;top:78px;font-size:150px;line-height:.85;letter-spacing:-.02em;z-index:20;color:var(--ink)">ONE</div>'
+  + sm('2019', 64, 222) + ttl('It started<br>with an egg', 60, 246, 640, 48, it=True)
+  + st('<p>In July 2019 I started drawing because someone advised me to find a hobby. Honestly, I was almost sure nothing would come of it: to draw, you need talent (or so I thought). My husband and I started drawing together at the same time, and I’m very grateful for his support.</p>'
+       '<p>We found a book with a very pretentious title, “Learn to Draw in 30 Days”, and it made me laugh. I decided to try it purely out of spite, because I didn’t believe that title one bit. It all started with ordinary geometric shapes. It wasn’t very hard, and I felt there had to be a catch somewhere.</p>', 64, 370, 610, 15.5)
+  + pic('y19_egg', 880, 90, w=380, fr='photo', rot=-2)
+  + hand('the first egg I ever drew · July 2019', 880, 515, 380, 28, -2, align='center')
+  + pic('y19_day3', 1300, 100, w=280, fr='photo', rot=1.5)
+  + hand('day 3. spheres.<br>so many spheres.', 920, 600, 340, 32, -3)
+  + st('<p>Then the ordinary shapes turned three-dimensional. I got excited and started filling them with all sorts of things.</p>', 880, 712, 700, 16), part='ONE')
+
+# 10–11 cubes and spheres
+TX['Day six: boxes with their insides showing. The date and the notes at the top are in Russian.'] = \
+  'Day six: boxes with their insides showing. I fooled around, drawing spheres over and over again. It was very calming.'
+TX['I had no idea why everybody draws cubes and balls. I drew them anyway.'] = 'But I still didn’t think I was actually “drawing”.'
+TX['Spheres, again: light, shadow, reflected light, cast shadow. The notes are in Russian — I was explaining it to myself, because nobody else wanted to listen.'] = \
+  'Spheres, again: light, shadow, reflected light, cast shadow — with little notes to myself.'
+
+# 12–13 lunch breaks
+ov('2019 · рисую на работе', '2019 · рисую на работе в обед + первая натура (в обрез)', '#E9E6DF', '#E9E6DF',
+  pic('y19_work', 60, 60, w=690, fr='photo')
+  + sm('23 july 2019', 62, 430) + ttl('Drawing at work, on my lunch break', 60, 452, 690, 32)
+  + st('<p>I had an office job, and I kept wanting to practise those funny shapes, so instead of having lunch, I drew. I had a Bullet Journal and set aside a few spreads in it for this — sure it was just another obsession that would switch to something else as soon as I realised it was hard and I couldn’t do it.</p>', 62, 506, 680, 15.5)
+  + hand('16 September 2019 — my first drawing from life →', 62, 700, 690, 28, -2)
+  + pic('y19_life', 816, 0, 816, 816), fr='#fff')
+
+# 18–19 oil
+ov('2020 · пробую масло', '2020 · пробую масло (апрель): Йода', '#EDE5D8', '#2F2A27',
+  sm('april 2020 · oil', 62, 60) + ttl('Trying oil', 58, 84, 600, 90)
+  + st('<p>The book taught me something very important: everything around us is made of geometric shapes. And you know what? After 30 days I really was drawing… And some time later I started trying different art materials. Oil, for example.</p>'
+       '<p>This little Baby Yoda (→) was bought by my husband’s friend, and that gave me an incredible boost of confidence to keep going.</p>', 62, 220, 560, 17)
+  + quote('Somebody paid money for a thing I painted.', 62, 600, 560, 30)
+  + IMG('y20_yoda', 932, 0, 700, 816, fx=.5), fr='#ddd')
+
+# 22–23 the persimmon
+ov('История хурмы', 'История хурмы: май 2020 (та самая) и 2025', '#EFE9DF', '#EFE9DF',
+  IMG('persimmon_2020', 0, 0, 776, 816, fx=.62)
+  + sm('26 may 2020 · watercolour', 66, 62, '#6d6a66')
+  + hand('I cried over this persimmon.', 62, 96, 330, 42, -2)
+  + hand('and then painted it three or four times', 560, 640, 200, 25, -3)
+  + IMG('persimmon_pages', 856, 0, 776, 330, fy=0)
+  + hand('2025 · same fruit, no tears ↑', 1200, 342, 400, 26, -2)
+  + st('<p>Why is this artbook called “I Cried Over a Persimmon”? That was when I decided to try online drawing lessons, and we had to paint a persimmon in watercolour. It didn’t work at all. Not even a little. I sat there crying and told my husband that once I handed this one in, I would never paint with watercolour again.</p>'
+       '<p>Many years later it’s my favourite medium — and I found out that back then the whole problem was the paper. I had good watercolour and “brand-name” paper, but it was terrible paper. Since then I’ve painted a lot of interesting things, and recently I painted the persimmon again.</p>', 880, 392, 700, 15.5), fl='#fff')
+
+# 24–25 Mucha: online school
+ov('2020 · июньская серия', '2020 · июнь: кот в духе Мухи', '#EFE7DA', '#EFE7DA',
+  IMG('y20_mucha', 0, 0, 816, 816)
+  + sm('june 2020 · watercolour', 880, 70) + ttl('A cat,<br>after Mucha', 876, 96, 600, 64)
+  + st('<p>A cat in the style of Mucha (←).</p><p>Studying drawing online was really great. The teachers knew so much and were so supportive — I don’t have a single one of those typical stories so many people bring from art school, where they were tormented. Everything was explained in such an interesting way, they helped us find our mistakes on our own, and they encouraged us to make mistakes, because that’s the only way to learn anything.</p>', 880, 270, 600, 16.5), fl='#fff')
+
+# 26–29 materials
+OV['2020 · вставка «Материалы»'] = [
+ S('2020 · вставка «Материалы»: акварель — коробка, кисти, выкраски', '#EFE6D6', '#EFE6D6',
+  IMG('w_kit', 0, 0, 612, 816)
+  + sm('insert · materials', 880, 64) + ttl('What’s on<br>my desk', 876, 88, 600, 56)
+  + st('<p>Over the years my palette has changed many times. I’ve tried different watercolour brands, but for now I’ve settled on <b>Mijello Mission Gold</b>. And my love of all things retro pushed me to put it into a retro Schmincke case.</p>'
+       '<p>I adore making swatches, too — it’s incredibly meditative (↓).</p>'
+       '<p><b>Brushes:</b> a few round ones and three water brushes. No jar, no spills, no excuses.</p>', 880, 222, 600, 15)
+  + IMG('w_swatch_grid', 940, 486, 476, 330), fl='#fff'),
+ S('2020 · вставка «Материалы»: выкраски Романа Шмаля + тушь и перо', '#EFE6D6', '#EFE6D6',
+  IMG('w_swatch_szmal', 0, 0, 776, 582)
+  + st('<p>I suppose you could say I’ve become a watercolour connoisseur, in the sense that I love trying new ones. Not long ago a friend sent me handmade watercolour by Roman Szmal, and I did a detailed review of it (↑). That was so cool! The chart grew tomatoes, sausages with an egg and two ladies in their prime era.</p>', 62, 606, 680, 15)
+  + IMG('y20_tools', 856, 0, 776, 470, fy=.55)
+  + st('<p>Besides watercolour, I use good paper (taught by bitter experience, haha) — at the moment, Daler-Rowney. And I draw in sketchbooks from Art Creation and Etchr.</p>'
+       '<p><b>Ink:</b> a dip pen and a bottle of ink, since September 2020 (↑).</p>'
+       '<p>And yes, I still work in an office — a different one now — and I draw on weekends, in the evenings and on my way to work.</p>', 880, 494, 700, 15), fl='#fff', fr='#fff'),
+]
+
+# 30–31 witch: looking for a style
+ov('2020 · аптека ведьмы', '2020 · аптека ведьмы (29 ноября)', '#2E2A2B', '#F0EDE4',
+  IMG('y20_witch', 0, 0, 816, 816)
+  + sm('29 november 2020', 880, 70) + ttl('A witch’s<br>apothecary', 876, 96, 600, 64)
+  + st('<p>Looking for my style was painful, but interesting. I tried to understand what a style even is and why you need one. But the main question that tormented me was how on earth to look for it. Everyone said your style will find you, and all that. But you know, I’m a more structured person. I can’t accept an answer along the lines of “do nothing and it will find you by itself”. Pfffff.</p>', 880, 270, 600, 16.5)
+  + hand('still looking.', 880, 640, 300, 44, -5), fl='#fff')
+
+# 32–33 first characters
+TX['A bee riding a beetle. Up to this point I drew things. Now the things started to have opinions.'] = \
+  'A bee riding a beetle (→). While searching, I drew characters. I loved inventing them then, and I still do. It got to the point where I have my own mini universe, where the heroes I drew live.'
+
+# 42–43 beetles as a signature
+ov('2021 · ластик', '2021 · ластик с натуры (16.03) + два жука на тонированной бумаге (19.04)', '#EEE7DC', '#E9E2D3',
+  pic('y21_eraser', 60, 60, w=560, fr='photo', rot=-1)
+  + hand('the real eraser is on the right. I think.', 70, 660, 520, 28, -2)
+  + sm('march — april 2021', 640, 70, w=130)
+  + pic('y21_beetles', 900, 80, w=620, fr='photo', rot=1)
+  + st('<p>Two beetles on tinted paper: one orange, one khaki.</p><p>I came across the opinion that to find your style, you just need to invent a few signature things and repeat them from work to work — so I decided to draw beetles. That didn’t last very long.</p>', 900, 560, 640, 16))
+
+# 72–73 Polly as my second self
+TX['Headphones on, backpack on, a baguette in the basket — and then the price tags. Four euros for milk. Twenty for sunflower oil.'] = \
+  'What distracted me from looking for a style was the chance to put my characters into situations that happen to me. So I started drawing Polly as if she were my second self. Through her I passed on outrage and anger, but also love and inspiration. Depending on the situation, of course.'
+TX['Polly counts the coins in her wing. The face says everything.'] = 'Here: just groceries. Four euros for milk, twenty for sunflower oil.'
+
+# 94–95 drawing outside
+ov('2023 · масло на пленэре', '2023 · масло на пленэре: этюдник у пруда + селфи с тем же прудом (17.05), камыши акварелью (24.06)', '#E4E9DC', '#E4E9DC',
+  IMG('y23_pond', 0, 0, 612, 816)
+  + hand('the box, the oil, the pond', 634, 300, 136, 26, -5)
+  + hand('24 June: reeds, held up to the river →', 634, 560, 136, 24, -5)
+  + sm('17 may 2023 · plein air', 880, 58) + ttl('Oil,<br>outside', 876, 82, 280, 46)
+  + st('<p>It took me many hours to talk myself into going out to draw outside. It was very scary, because it meant declaring that I’m an artist — and I had a problem with that. I was very shy, I felt I was a bit too old for drawing, and that somebody would definitely say I was wasting my time on nonsense.</p>', 880, 196, 280, 14)
+  + IMG('y23_reeds', 856, 540, 324, 276)
+  + IMG('y23_pondselfie', 1180, 0, 452, 816), fl='#fff', fr='#fff')
+
+# 114–115 Halloween portrait + three brands of watercolour
+ov('2023 · тыквоголовый', '2023 · тыквоголовый портрет (октябрь) + CAFFEINE (декабрь)', '#EDE5D8', '#EDE5D8',
+  IMG('y23_pumpkin', 0, 0, 816, 816)
+  + IMG('y23_caffeine', 1032, 0, 600, 600)
+  + sm('october — december 2023', 880, 624)
+  + st('<p>I really love painting Halloween portraits (←), but I love experiments too. On the right, I tried painting the same coffee with three different brands of watercolour. Sadly, I no longer remember which is which — but one of them was ordinary children’s watercolour.</p>', 880, 648, 700, 15.5), fl='#fff')
+
+# 142–143 the boat, again
+ov('2024 · машина', '2024 · машина с лодкой (июль) + синяя собака (август)', '#E6EAEE', '#E6EAEE',
+  IMG('car_boat', 0, 0, 620, 605)
+  + sm('july 2024', 62, 626)
+  + st('<p>I want to show you this boat once more, because I really like it. I painted it with my travel set in the car, while I waited for my mum to get the car through its inspection. I didn’t think anything would come of it. But since then I often look at this sketch and wonder how to paint something else like it.</p>', 62, 648, 680, 15)
+  + IMG('blue_dog', 1132, 0, 500, 650, fy=.45)
+  + sm('august 2024', 880, 64) + st('<p>A dog, in blue. With a red nose, for some reason.</p>', 880, 90, 220, 17)
+  + hand('summer pages →', 880, 300, 220, 34, -4), fr='#fff')
+
+# the "no date" works now have dates: each goes to its place in the timeline
+OV['Финал'] = [_fin]
+INS = {
+ '2021 · июль: синие горы': [
+  S('2021 · 3 июля: чумной доктор', '#F3F0EB', '#F5F3EF',
+   sm('3 july 2021', 62, 70) + ttl('A plague<br>doctor', 58, 96, 600, 72)
+   + st('<p>Painted at the height of the pandemic. Masks were everywhere, and this one is the oldest of them all.</p>', 62, 290, 460, 18)
+   + hand('ink and red →', 62, 620, 400, 36, -3)
+   + IMG('x_plague', 856, 0, 776, 816, fx=.62), fr='#fff')],
+ '5 · Полли 2022 Día': [
+  S('2022 · 14 ноября: крыши', '#ECEAE4', '#ECEAE4',
+   IMG('x_roofs', 0, 0, 1100, 816, fy=.45)
+   + sm('14 november 2022', 1140, 70) + ttl('Rooftops', 1136, 96, 440, 52)
+   + st('<p>Rooftops, towers and a dome. Ink first, then a lot of water.</p>', 1140, 190, 440, 18)
+   + hand('a city seen from above is just cubes again', 1140, 660, 440, 30, -3), fl='#fff', fr='var(--mute)'),
+  S('2022 · 29 декабря: тюбики акварели', '#F1ECE6', '#F1ECE6',
+   IMG('x_rembrandt', 0, 0, 776, 816)
+   + sm('29 december 2022', 880, 70) + ttl('Watercolour<br>tubes', 876, 96, 600, 64)
+   + st('<p>The end of the year, and a still life that was lying on my desk anyway: tubes of watercolour, squeezed.</p>', 880, 290, 460, 18), fl='#fff')],
+ '2023 · масло на пленэре': [
+  S('2023 · 30 июля и 2 августа: шкатулка с тушью + кружка со снитчем', '#F3EFE9', '#F3EFE9',
+   IMG('x_inkbox', 0, 0, 700, 700, zoom=1.13)
+   + hand('30 July 2023 — a box, a bottle of ink, a puddle of it', 62, 724, 640, 28, -2)
+   + IMG('x_snitch', 932, 0, 700, 700)
+   + hand('2 August 2023 — a mug of brushes, and a snitch', 932, 724, 640, 28, -2))],
+ '28 · Мистер Чу №7': [
+  S('2023 · 24 октября: гейзерная кофеварка', '#F1ECE6', '#F1ECE6',
+   sm('24 october 2023', 62, 70) + ttl('Moka pot', 58, 96, 600, 72)
+   + hand('rust is just another colour', 62, 300, 500, 36, -3)
+   + IMG('x_moka', 980, 0, 652, 816), fr='#fff')],
+ '2024 · комикс-дневник': [
+  S('2024 · 19 мая: Пуаро', '#EEE9E4', '#EEE9E4',
+   sm('19 may 2024', 62, 70) + ttl('Mon ami<br>Poirot', 58, 96, 600, 72)
+   + st('<p>I adore detective stories.</p><p>Little grey cells, a moustache with a personality of its own, and a case that always gets solved in the last chapter.</p>', 62, 290, 460, 18)
+   + IMG('x_poirot', 856, 0, 776, 816), fr='#fff')],
+ '2025 · прачечная': [
+  S('2025 · 22 июня: земляника на столе', '#ECEAE4', '#ECEAE4',
+   sm('22 june 2025', 62, 70) + ttl('A strawberry,<br>taped down', 58, 96, 640, 52)
+   + st('<p>A strawberry, taped to a board: the reference on the iPad, a video on the laptop, both palettes open.</p>'
+        '<p>One small berry, and the whole desk is busy with it.</p>', 62, 250, 520, 18)
+   + IMG('x_straw', 856, 117, 776, 582)),
+  S('2025 · 29 июня: морошка', '#E9E2DA', '#E9E2DA',
+   sm('29 june 2025', 62, 70) + ttl('Cloudberries', 58, 96, 600, 72)
+   + st('<p>A week after the strawberry — more berries.</p>', 62, 210, 460, 18)
+   + IMG('x_cloud', 1000, 88, 480, 640, sh=True)
+   + hand('held up against the wall', 1000, 750, 480, 28, -2), fl='var(--mute)')],
+}
+TX.pop('Polly counts the coins in her wing. The face says everything.', None)
+TX['<p>Polly counts the coins in her wing. The face says everything.</p>'] = ''
