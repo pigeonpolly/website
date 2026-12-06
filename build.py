@@ -44,6 +44,7 @@ PAGES = [
     ("art-portfolio/sketchbook-2025-2", "Sketchbook 2025-2", "sb2025b.html", "Alina Otkinska’s second sketchbook of 2025, page by page."),
     ("art-portfolio/sketchbook-2026-1", "Sketchbook 2026-1", "sb2026a.html", "Alina Otkinska’s first sketchbook of 2026, page by page."),
     ("art-portfolio/sketchbook-2026-2", "Sketchbook 2026-2", "sb2026b.html", "Alina Otkinska’s second sketchbook of 2026, page by page."),
+    ("art-portfolio/sketchbook-2026-3", "Sketchbook 2026-3", "sb2026c.html", "Alina Otkinska’s third sketchbook of 2026, page by page."),
     ("art-portfolio/snail", "Mr.Chew", "snail.html", "Mr.Chew the snail, illustrations 2023–2025."),
     ("art-portfolio/bird", "Pigeon Polly", "pigeon-polly.html", "Pigeon Polly illustrations 2019–2026."),  # галерея; bird.html — профиль птички (/bird/)
     ("art-portfolio/detective", "Mr.Titos", "detective.html", "Detective Mr.Titos."),
@@ -229,7 +230,7 @@ SECTION_HUB = {"play": ("games", "All games and the shop →"), "draw": ("challe
 TAB_ALIAS = {"bird": "flock", "garden": "flock", "shop": "games", "games": "games"}
 # подпись над заголовком для страниц раздела, которых нет в подменю
 CRUMB_ONLY = {"shop": ("play", "Bird market")}
-for _p in ("anxiety", "sketchbook", "sketchbook-2022-2023", "sketchbook-2024", "sketchbook-2025-1", "sketchbook-2025-2", "sketchbook-2026-1", "sketchbook-2026-2", "snail", "bird", "detective", "halloween", "ai-art"):
+for _p in ("anxiety", "sketchbook", "sketchbook-2022-2023", "sketchbook-2024", "sketchbook-2025-1", "sketchbook-2025-2", "sketchbook-2026-1", "sketchbook-2026-2", "sketchbook-2026-3", "snail", "bird", "detective", "halloween", "ai-art"):
     TAB_ALIAS["art-portfolio/" + _p] = "art-portfolio"
 # подпункты, которых нет в выпадающем меню (а в подвале есть)
 MENU_HIDE = {}
@@ -326,7 +327,7 @@ def footer_html():
 GALLERY_LABELS = {
     "bird": "Pigeon Polly illustration", "snail": "Mr.Chew illustration", "detective": "Mr.Titos illustration",
     "halloween": "Pumpkin Family illustration", "anxiety": "Anxiety series, ecoline painting",
-    "sketchbook": "Sketchbook page", "sb2022": "Sketchbook 2022–2023 page", "sb2024": "Sketchbook 2024 page", "sb2025a": "Sketchbook 2025-1 page", "sb2025b": "Sketchbook 2025-2 page", "sb2026a": "Sketchbook 2026-1 page", "sb2026b": "Sketchbook 2026-2 page", "ai-art": "AI art in the Pigeon Polly style",
+    "sketchbook": "Sketchbook page", "sb2022": "Sketchbook 2022–2023 page", "sb2024": "Sketchbook 2024 page", "sb2025a": "Sketchbook 2025-1 page", "sb2025b": "Sketchbook 2025-2 page", "sb2026a": "Sketchbook 2026-1 page", "sb2026b": "Sketchbook 2026-2 page", "sb2026c": "Sketchbook 2026-3 page", "ai-art": "AI art in the Pigeon Polly style",
     "exhibitions": "Exhibition photo, The House of the Blackheads, Riga 2022",
     "publications": "Flora Fiction publication, 2023",
 }
@@ -414,7 +415,7 @@ def sketchbook_html(lang="en"):
             cls = "sk-cov sk-3d" + (" sk-rib" if s.get("ribbon") else "") + (" sk-hand" if s.get("spine_hand") else "")
             cov_html = (f'<span class="{cls}" style="{v}"><span class="sk-face"><img src="/{esc(cover)}" alt="" loading="lazy" decoding="async"></span>'
                         f'<span class="sk-spine">{esc(s.get("spine", ""))}</span><span class="sk-edge"></span><span class="sk-top"></span><i class="sk-n">{len(items)}</i></span>'
-                        f'<b data-sec-t="{sid}">{t}</b>')
+                        f'<b data-sec-t="{sid}" title="{t}">{esc(s.get("label") or t.split(" ")[-1])}</b>')  # на полке «По годам» — только годы
         tabs = years if s.get("shelf") == "years" else themes
         wv = f';--arw:{ar:.3f}' if s.get("shelf") == "years" else ""  # годовые одной высоты: ширина по пропорциям обложки
         if s.get("page"):

@@ -608,7 +608,7 @@ a.vc:hover{transform:translateY(-4px)}a.vc:nth-child(1){transform:rotate(-1deg)}
 /* ===== Скетчбук /sketchbook/ (была «Обо мне»): темы-тетрадки и разворот с приклеенными картинами (build.py sketchbook_html, sketchbook.js) ===== */
 .skb{padding:30px 0 110px;border-bottom:1px solid var(--line)}.skb .hd5 .k{display:none}.skb .hd5 h2{font-size:44px;margin:0}.skb .sk-hint{font-size:20px}
 .skb .hd5{position:relative;margin-bottom:14px}.skb .sk-hint{display:inline-block;transform:rotate(-2deg);margin-top:6px;color:var(--acc)}
-.sk-tabs{display:flex;gap:34px;overflow-x:auto;padding:18px 14px 26px 8px;margin:0 -8px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.sk-tabs{display:flex;gap:34px;overflow-x:auto;padding:18px 14px 26px 8px;margin:0 -8px;scrollbar-width:none}
 .sk-tab{flex:1 0 140px;max-width:180px;display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--ink);text-decoration:none;scroll-snap-align:start;transition:transform .35s ease}
 .sk-cov{position:relative;display:block;width:100%;aspect-ratio:5/7;border-radius:2px 6px 6px 2px;padding:15% 23% 0 13%;background:linear-gradient(90deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.12) 4%,rgba(255,255,255,.10) 5.5%,rgba(0,0,0,.06) 8%,transparent 12%),radial-gradient(130% 90% at 25% 10%,rgba(255,255,255,.10),transparent 55%),linear-gradient(transparent 92%,rgba(0,0,0,.16)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),color-mix(in srgb,var(--c) 62%,#1d1b19);background-blend-mode:normal,normal,normal,multiply,normal;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08),2px 2px 0 #F3EEE4,3px 3px 0 #D9D2C5,4px 4px 0 #F1EBE0,5px 5px 0 #CEC6B8,6px 5.5px 0 #E9E2D6,0 22px 28px -14px rgba(0,0,0,.5),0 4px 8px -2px rgba(0,0,0,.18)}
 .sk-cov:before{content:"";position:absolute;left:3%;top:0;bottom:0;width:1px;background:rgba(0,0,0,.25);box-shadow:1px 0 0 rgba(255,255,255,.08)}
@@ -622,8 +622,16 @@ a.vc:hover{transform:translateY(-4px)}a.vc:nth-child(1){transform:rotate(-1deg)}
 .skb .sk-shelf-h{font:700 11px Karla,'Nunito Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:26px 0 0}
 .skb .sk-shelf-h:first-of-type{margin-top:6px}
 .sk-tabs{position:relative;padding-bottom:24px!important;background:linear-gradient(transparent calc(100% - 12px),#D8C7AA calc(100% - 12px),#C9B592 calc(100% - 3px),#A99572 calc(100% - 3px)) 0 0/100% 100% no-repeat}
-.sk-years{gap:56px;padding-left:22px!important}
-.sk-years .sk-tab b{white-space:nowrap}.sk-years .sk-tab{flex:0 0 auto;width:calc(196px * var(--arw,1));max-width:none}
+.sk-years{gap:44px;padding-left:22px!important;scroll-snap-type:none}
+.sk-years .sk-tab b{white-space:nowrap;font-size:17px;letter-spacing:.02em}.sk-years .sk-tab{flex:0 0 auto;width:calc(180px * var(--arw,1));max-width:none}
+.skb .sk-tabs{scrollbar-width:none}.skb .sk-tabs::-webkit-scrollbar{display:none}
+.sk-shelf{position:relative}
+.sk-arr{position:absolute;top:calc(50% - 40px);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--sheet) 92%,transparent);box-shadow:0 8px 20px -6px rgba(0,0,0,.28);display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:transform .2s,background .2s;backdrop-filter:blur(4px)}
+.sk-arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sk-arr:hover{transform:scale(1.07);background:var(--sheet);color:var(--acc)}
+.sk-arr[hidden]{display:none}
+.sk-prev{left:-22px}.sk-next{right:-22px}
+@media (max-width:700px){.sk-arr{width:38px;height:38px}.sk-prev{left:-6px}.sk-next{right:-6px}}
 /* объёмный годовой скетчбук: обложка — фото, корешок с годами, срез страниц сверху */
 .sk-cov.sk-3d{--d:19px;padding:0;aspect-ratio:auto;background:none;box-shadow:none;border-radius:0;transform-style:preserve-3d;transform:perspective(900px) rotateX(-14deg) rotateY(30deg);transition:transform .45s ease}
 .sk-tab:hover .sk-cov.sk-3d{transform:perspective(900px) rotateX(-6deg) rotateY(14deg)}

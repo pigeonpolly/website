@@ -51,6 +51,16 @@
   if (fromHash()) setTimeout(() => panel(start).scrollIntoView({ block: 'start' }), 80);
   addEventListener('hashchange', () => { const h = fromHash(); if (h) select(h); });
 
+  // --- полки: вместо полосы прокрутки — стрелки слева и справа (видны, только когда ряд не помещается)
+  root.querySelectorAll('.sk-tabs').forEach(row => {
+    const wrap = document.createElement('div'); wrap.className = 'sk-shelf';
+    row.before(wrap); wrap.appendChild(row);
+    const mk = (cls, label, dir) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sk-arr ' + cls; b.setAttribute('aria-label', label); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>'; b.onclick = () => row.scrollBy({ left: dir * row.clientWidth * .8, behavior: 'smooth' }); wrap.appendChild(b); return b; };
+    const prev = mk('sk-prev', { en: 'Back', ru: 'Назад', lv: 'Atpakaļ' }[L], -1), next = mk('sk-next', { en: 'More', ru: 'Дальше', lv: 'Tālāk' }[L], 1);
+    const upd = () => { const max = row.scrollWidth - row.clientWidth; prev.hidden = row.scrollLeft < 4; next.hidden = row.scrollLeft > max - 4; };
+    row.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); setTimeout(upd, 500);
+  });
+
   // --- число картин и обложка: картины с сайта (palettes.js) догружаются позже ---
   const recount = g => {
     const id = g.closest('.sk-p').dataset.sec, tab = document.getElementById('skt-' + id); if (!tab) return;
