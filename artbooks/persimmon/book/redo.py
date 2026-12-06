@@ -885,3 +885,39 @@ INS = {
 }
 TX.pop('Polly counts the coins in her wing. The face says everything.', None)
 TX['<p>Polly counts the coins in her wing. The face says everything.</p>'] = ''
+
+# ================= round 7: Escoda brushes, moka details, berries to the edges =================
+OV['2020 · вставка «Материалы»'][0]['h'] = OV['2020 · вставка «Материалы»'][0]['h'].replace(
+  '<b>Brushes:</b> a few round ones and three water brushes.', '<b>Brushes:</b> Escoda, plus three water brushes.')
+INS['28 · Мистер Чу №7'] = [
+  S('2023 · 24 октября: гейзерная кофеварка', '#F1ECE6', '#F1ECE6',
+   sm('24 october 2023', 62, 60) + ttl('Moka pot', 58, 84, 600, 64)
+   + hand('rust is just another colour', 62, 168, 500, 32, -3)
+   + IMG('x_moka', 62, 250, 400, 500, fx=.5, fy=.22, zoom=1.7)
+   + IMG('x_moka', 490, 250, 260, 240, fx=.12, fy=.3, zoom=2.6)
+   + IMG('x_moka', 490, 510, 260, 240, fx=.75, fy=.88, zoom=2.6)
+   + IMG('x_moka', 980, 0, 652, 816), fr='#fff')]
+INS['2025 · прачечная'] = [
+  S('2025 · 22 июня: земляника на столе', '#ECEAE4', '#ECEAE4',
+   sm('22 june 2025', 62, 70) + ttl('A strawberry,<br>taped down', 58, 96, 640, 52)
+   + st('<p>A strawberry, taped to a board: the reference on the iPad, a video on the laptop, both palettes open.</p>'
+        '<p>One small berry, and the whole desk is busy with it.</p>', 62, 250, 520, 18)
+   + IMG('x_straw', 778, 0, 854, 640)
+   + hand('the berry itself is on the iPad, top left ↑', 880, 680, 700, 30, -2)),
+  S('2025 · 29 июня: морошка', '#E9E2DA', '#E9E2DA',
+   sm('29 june 2025', 62, 70) + ttl('Cloudberries', 58, 96, 600, 72)
+   + st('<p>A week after the strawberry — more berries.</p>', 62, 210, 460, 18)
+   + IMG('x_cloud', 400, 300, 300, 400, fx=.5, fy=.5, zoom=1.6)
+   + IMG('x_cloud', 1152, 0, 480, 640)
+   + hand('held up against the wall ↑', 1152, 680, 480, 30, -2), fl='var(--mute)', fr='var(--mute)')]
+INS['2025 · прачечная'] = [
+  S('2025 · 22 июня: земляника на столе', '#ECEAE4', '#ECEAE4',
+   sm('22 june 2025', 62, 70) + ttl('A strawberry,<br>taped down', 58, 96, 640, 52)
+   + st('<p>A strawberry, taped to a board: the reference on the iPad, a video on the laptop, both palettes open.</p>'
+        '<p>One small berry, and the whole desk is busy with it.</p>', 62, 250, 520, 18)
+   + IMG('x_straw', 856, 0, 776, 816, fx=.5), fr='#fff'),
+  S('2025 · 29 июня: морошка', '#E9E2DA', '#E9E2DA',
+   sm('29 june 2025', 62, 70) + ttl('Cloudberries', 58, 96, 600, 72)
+   + st('<p>A week after the strawberry — more berries.</p>', 62, 210, 460, 18)
+   + hand('held up against the wall →', 62, 620, 500, 34, -3)
+   + IMG('x_cloud', 856, 0, 776, 816, fy=.55), fr='#fff')]
