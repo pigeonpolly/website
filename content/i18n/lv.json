@@ -1200,5 +1200,16 @@
   "250 pages of real drawings, sketchbooks, process photos and the stories behind them. If you think you need talent to start — I didn’t have any either. I just kept going.": "250 lappuses ar īstiem zīmējumiem, skiču burtnīcām, procesa foto un stāstiem aiz tiem. Ja šķiet, ka sākumam vajag talantu, — man arī tā nebija. Es vienkārši turpināju.",
   "Get the artbook on Ko-fi": "Iegādāties artbuku Ko-fi",
   "Artbook · PDF · 250 pages": "Artbuks · PDF · 250 lappuses",
-  "Look inside →": "Ieskaties iekšā →"
+  "Look inside →": "Ieskaties iekšā →",
+  "for=\"pr-type\">Type<": "for=\"pr-type\">Veids<",
+  "<option value=\"\">All types</option>": "<option value=\"\">Visi veidi</option>",
+  "<option value=\"painting\">Paintings</option>": "<option value=\"painting\">Gleznas</option>",
+  "<option value=\"postcard\">Postcards</option>": "<option value=\"postcard\">Pastkartes</option>",
+  "<option value=\"book\">Books</option>": "<option value=\"book\">Grāmatas</option>",
+  "<option value=\"calendar\">Calendars</option>": "<option value=\"calendar\">Kalendāri</option>",
+  "Nothing here yet — <a": "Šeit vēl nekā nav — <a",
+  "alt=\"The digital palette book 172 Color Palettes: watercolour paintings with six colour swatches under each\"": "alt=\"Digitālā palešu grāmata 172 Color Palettes: akvareļi, zem katra seši krāsu paraugi\"",
+  ">Palette book · PDF + Procreate<": ">Palešu grāmata · PDF + Procreate<",
+  ">172 colour palettes <em>from my paintings</em><": ">172 paletes <em>no manām gleznām</em><",
+  ">See it on Ko-fi →<": ">Skatīt Ko-fi →<"
 }

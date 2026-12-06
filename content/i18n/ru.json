@@ -1200,5 +1200,16 @@
   "250 pages of real drawings, sketchbooks, process photos and the stories behind them. If you think you need talent to start — I didn’t have any either. I just kept going.": "250 страниц настоящих рисунков, скетчбуков, фото процесса и историй за ними. Если кажется, что для начала нужен талант, — у меня его тоже не было. Просто не останавливаться — вот и весь секрет.",
   "Get the artbook on Ko-fi": "Купить артбук на Ko-fi",
   "Artbook · PDF · 250 pages": "Артбук · PDF · 250 страниц",
-  "Look inside →": "Заглянуть внутрь →"
+  "Look inside →": "Заглянуть внутрь →",
+  "for=\"pr-type\">Type<": "for=\"pr-type\">Вид<",
+  "<option value=\"\">All types</option>": "<option value=\"\">Все виды</option>",
+  "<option value=\"painting\">Paintings</option>": "<option value=\"painting\">Картины</option>",
+  "<option value=\"postcard\">Postcards</option>": "<option value=\"postcard\">Открытки</option>",
+  "<option value=\"book\">Books</option>": "<option value=\"book\">Книги</option>",
+  "<option value=\"calendar\">Calendars</option>": "<option value=\"calendar\">Календари</option>",
+  "Nothing here yet — <a": "Здесь пока ничего нет — <a",
+  "alt=\"The digital palette book 172 Color Palettes: watercolour paintings with six colour swatches under each\"": "alt=\"Цифровая книга палитр 172 Color Palettes: акварели, под каждой — шесть образцов цвета\"",
+  ">Palette book · PDF + Procreate<": ">Книга палитр · PDF + Procreate<",
+  ">172 colour palettes <em>from my paintings</em><": ">172 палитры <em>из моих картин</em><",
+  ">See it on Ko-fi →<": ">Смотреть на Ko-fi →<"
 }
