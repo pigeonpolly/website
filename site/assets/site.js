@@ -132,31 +132,20 @@
   box.innerHTML = '<img alt=""><p></p>'
     + '<button class="lb-btn lb-close" aria-label="Close">✕</button>'
     + '<button class="lb-btn lb-prev" aria-label="Previous">‹</button>'
-    + '<button class="lb-btn lb-next" aria-label="Next">›</button>'
-    + '<button class="lb-btn lb-play" type="button"></button>';
+    + '<button class="lb-btn lb-next" aria-label="Next">›</button>';
   document.body.appendChild(box);
-  // слайд-шоу: листает все работы сам, как страницы скетчбука
-  const LBL = ({ ru: ['▶ Слайд-шоу', '❚❚ Пауза'], lv: ['▶ Slaidrāde', '❚❚ Pauze'] })[document.documentElement.lang] || ['▶ Slideshow', '❚❚ Pause'];
-  const play = box.querySelector('.lb-play');
-  let timer = null;
-  const setPlay = on => { clearInterval(timer); timer = on ? setInterval(() => show(i + 1, 1), 3500) : null; play.textContent = LBL[on ? 1 : 0]; play.setAttribute('aria-pressed', on ? 'true' : 'false'); };
-  play.onclick = () => setPlay(!timer);
-  setPlay(false);
   const img = box.querySelector('img'), cap = box.querySelector('p');
   let i = 0, lastFocus = null;
 
-  const show = (n, dir) => {
-    const back = n < i;
+  const show = n => {
     i = (n + links.length) % links.length;
-    play.hidden = links.length < 2;
-    if (dir !== undefined || box.classList.contains('open')) { img.classList.remove('lb-turn', 'lb-turn-b'); void img.offsetWidth; img.classList.add(back && !dir ? 'lb-turn-b' : 'lb-turn'); }
     const a = links[i], fig = a.closest('figure');
     img.src = a.href;
     img.alt = a.querySelector('img')?.alt || '';
     cap.textContent = (fig?.querySelector('figcaption')?.textContent || '').replace(/\s+/g, ' ').trim();
   };
   const open = n => { lastFocus = document.activeElement; show(n); box.classList.add('open'); document.body.style.overflow = 'hidden'; box.querySelector('.lb-close').focus(); };
-  const close = () => { setPlay(false); box.classList.remove('open'); document.body.style.overflow = ''; img.src = ''; lastFocus?.focus(); };
+  const close = () => { box.classList.remove('open'); document.body.style.overflow = ''; img.src = ''; lastFocus?.focus(); };
 
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-lightbox]');
@@ -166,8 +155,8 @@
     open(links.indexOf(a));
   });
   box.querySelector('.lb-close').onclick = close;
-  box.querySelector('.lb-prev').onclick = () => { if (timer) setPlay(true); show(i - 1); };
-  box.querySelector('.lb-next').onclick = () => { if (timer) setPlay(true); show(i + 1); };
+  box.querySelector('.lb-prev').onclick = () => show(i - 1);
+  box.querySelector('.lb-next').onclick = () => show(i + 1);
   box.addEventListener('click', e => { if (e.target === box) close(); });
   document.addEventListener('keydown', e => {
     if (!box.classList.contains('open')) return;
@@ -180,7 +169,7 @@
   box.addEventListener('touchend', e => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) { if (timer) setPlay(true); show(i + (dx < 0 ? 1 : -1)); }
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
     x0 = null;
   });
   // полоска «в цифрах» над меню: прячется, когда листаете вниз; цифры — с сервера (запоминаются на минуту)
