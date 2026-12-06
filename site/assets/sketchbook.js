@@ -108,12 +108,12 @@
       all.forEach(r => { const v = cfg.names[r.id]; if (v) { r.t = r.t.map((x, i) => v.t[i] || x); r.n = r.n.map((x, i) => v.n[i] || x); } r.hid = cfg.hidden.includes(r.id); r.ong = (cfg.ongoing || []).includes(r.id); });
       const o = id => { const i = cfg.order.indexOf(id); return i < 0 ? 999 : i; };
       const yr = id => !!document.querySelector('.sk-years #skt-' + CSS.escape(id));
-      rows = all.map((r, i) => ({ ...r, k: yr(r.id) ? i - 1e7 : o(r.id) * 1000 + i })).sort((a, b) => a.k - b.k);
+      rows = all.map((r, i) => ({ ...r, yr: yr(r.id), k: yr(r.id) ? i - 1e7 : o(r.id) * 1000 + i })).sort((a, b) => a.k - b.k);
     };
     const draw = () => {
       dlg.innerHTML = `<h3>${T.head[L]}</h3><p class="sk-adm-tip">${T.tip[L]}</p><ol>${rows.map((r, i) => `<li class="${r.hid ? 'off' : ''}" style="--c:${esc(r.color)}">
         <div class="sk-adm-row">${(() => { const im = document.querySelector('#skt-' + CSS.escape(r.id) + ' img'); return im ? `<img class="sk-adm-th" src="${esc(im.currentSrc || im.src)}" alt="" loading="lazy">` : '<i></i>'; })()}<b>${esc(r.t[li] || r.t[0] || '…')}</b>${r.hid ? `<small>${T.hidden[L]}</small>` : ''}
-        <span><button type="button" data-a="up" data-i="${i}" aria-label="↑"${i ? '' : ' disabled'}>↑</button><button type="button" data-a="down" data-i="${i}" aria-label="↓"${i < rows.length - 1 ? '' : ' disabled'}>↓</button>
+        <span>${r.yr ? '' : `<button type="button" data-a="up" data-i="${i}" aria-label="↑"${i && !rows[i - 1].yr ? '' : ' disabled'}>↑</button><button type="button" data-a="down" data-i="${i}" aria-label="↓"${i < rows.length - 1 ? '' : ' disabled'}>↓</button>`}
         <button type="button" data-a="ong" data-i="${i}" class="sk-adm-ong${r.ong ? ' on' : ''}" aria-pressed="${r.ong}">${r.ong ? '✓ ' : ''}ongoing</button><button type="button" data-a="hid" data-i="${i}">${r.hid ? T.show[L] : T.hide[L]}</button><button type="button" data-a="ed" data-i="${i}" aria-label="✎">✎</button>${r.own ? `<button type="button" data-a="del" data-i="${i}" aria-label="🗑">🗑</button>` : ''}</span></div>
         <div class="sk-adm-f"${r.open ? '' : ' hidden'}>${['en', 'ru', 'lv'].map((l, j) => `<label>${T.name[L]} ${l.toUpperCase()}<input data-f="t" data-i="${i}" data-j="${j}" maxlength="60" value="${esc(r.t[j])}"></label>`).join('')}
         ${['en', 'ru', 'lv'].map((l, j) => `<label>${T.note[L]} ${l.toUpperCase()}<input data-f="n" data-i="${i}" data-j="${j}" maxlength="200" value="${esc(r.n[j])}"></label>`).join('')}
