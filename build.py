@@ -101,6 +101,9 @@ PAGES = [
     # работа из магазина /prints/ с плашкой «Бесплатно»: раскраска World Breakfasts (PDF в Drive, Алина 29.11.2026)
     ("world-breakfasts", "World Breakfasts · free coloring book", "world-breakfasts.html",
      "World Breakfasts: a free coloring book by Alina Otkinska with breakfasts from Italy, Cuba, China, England, Spain and more, drawn by hand in ink. Download the PDF and print it at home."),
+    # артбук «I Cried Over a Persimmon» в магазине /prints/ (Ko-fi, PDF; Алина 06.12.2026)
+    ("persimmon", "I Cried Over a Persimmon · artbook", "persimmon.html",
+     "I Cried Over a Persimmon: a 250-page artbook and visual memoir by Alina Otkinska. Seven years of learning to draw, from a lopsided egg in 2019 to sketchbooks on the bus, with Pigeon Polly and Mr. Chew. Not AI, not stock."),
     # работа из магазина /prints/: «Pigeon Polly — Autumn Leaves» (PP-13), тушь + акварель (Алина 29.11.2026)
     ("autumn-leaves", "Autumn Leaves · art print", "autumn-leaves.html",
      "Pigeon Polly on an autumn train with a mug of tea: an ink and watercolour painting by Alina Otkinska. Buy the high-resolution file and print it at home, A5 or 7x5 in, RGB and CMYK."),
@@ -134,7 +137,7 @@ PAGES = [
 # готовые, но пока не открытые страницы: не попадают в sitemap
 UNLISTED = {"blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop", "calendar-2027"}  # calendar-2027 — убрать отсюда после 1.01.2027 (тогда в sitemap и поиск)
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
-V2 = {"", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts"}
+V2 = {"", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
 # ключ правок «Править страницу» (data-ppb): у новых страниц — прежний, с /preview/, чтобы сохранённые правки не потерялись
 EDIT_KEY = {"": "preview", "learn": "preview-learn", "books": "preview-guides", "sketchbook": "preview-about"}

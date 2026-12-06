@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><style>
+html,body{margin:0;width:1600px;height:1200px;overflow:hidden}
+body{background:radial-gradient(ellipse at 45% 40%,#f6efe4 0%,#e9dccb 60%,#d9c8b2 100%);font-family:Georgia,serif}
+.scene{position:absolute;left:0;top:0;width:1600px;height:1200px;perspective:2600px}
+.shadow{position:absolute;left:430px;top:880px;width:860px;height:110px;border-radius:50%;background:radial-gradient(ellipse,rgba(60,40,20,.45),rgba(60,40,20,0) 70%);filter:blur(12px);transform:skewX(25deg)}
+.book{position:absolute;left:520px;top:170px;width:760px;height:760px;transform-style:preserve-3d;transform:rotateX(6deg) rotateY(30deg) rotateZ(-1deg)}
+.f{position:absolute;inset:0;background:url(front.jpg) center/cover;transform:translateZ(28px);box-shadow:inset 6px 0 10px rgba(0,0,0,.25)}
+.f:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28) 0,rgba(255,255,255,.12) 2.2%,rgba(0,0,0,0) 4%,rgba(255,255,255,.06) 60%,rgba(0,0,0,.08))}
+.sp{position:absolute;left:-28px;top:0;width:56px;height:760px;background:linear-gradient(90deg,#1d5f8c,#2f86bf 45%,#1f6a9b);transform:rotateY(-90deg);transform-origin:center;left:-28px}
+.sp span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);white-space:nowrap;color:#fbefe0;font-size:22px;letter-spacing:.04em}
+.pg{position:absolute;right:-27px;top:3px;width:54px;height:754px;background:repeating-linear-gradient(90deg,#f3ece0 0 2px,#e2d8c8 2px 3px);transform:rotateY(90deg)}
+.bt{position:absolute;left:3px;bottom:-27px;width:754px;height:54px;background:repeating-linear-gradient(0deg,#f3ece0 0 2px,#ddd2c0 2px 3px);transform:rotateX(-90deg)}
+.bk{position:absolute;inset:0;background:#2a7ab0;transform:translateZ(-28px)}
+</style><div class="scene"><div class="shadow"></div><div class="book"><div class="bk"></div><div class="pg"></div><div class="bt"></div><div class="sp"><span>I Cried Over a Persimmon · Alina Otkinska</span></div><div class="f"></div></div></div>
