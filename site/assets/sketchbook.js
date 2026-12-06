@@ -8,7 +8,7 @@
   const T = {
     edit: { en: '✏️ Sections', ru: '✏️ Разделы', lv: '✏️ Sadaļas' },
     head: { en: 'Sketchbook sections', ru: 'Разделы скетчбука', lv: 'Skiču burtnīcas sadaļas' },
-    tip: { en: 'Order, hide and rename. Pictures are added inside each section.', ru: 'Порядок, скрыть, переименовать. Картины добавляются внутри раздела.', lv: 'Secība, paslēpt, pārdēvēt. Darbus pievieno sadaļā.' },
+    tip: { en: 'Order, hide, rename and mark as ongoing. Pictures are added inside each section.', ru: 'Порядок, скрыть, переименовать, пометка ongoing. Картины добавляются внутри раздела.', lv: 'Secība, paslēpt, pārdēvēt, atzīme ongoing. Darbus pievieno sadaļā.' },
     add: { en: '➕ New section', ru: '➕ Новый раздел', lv: '➕ Jauna sadaļa' },
     save: { en: 'Save', ru: 'Сохранить', lv: 'Saglabāt' },
     cancel: { en: 'Close', ru: 'Закрыть', lv: 'Aizvērt' },
@@ -105,7 +105,7 @@
     let rows;
     const reset = () => {
       const all = [...stat.map(s => ({ id: s.id, color: s.color, t: s.t, n: s.n, own: false })), ...cfg.custom.map(c => ({ id: c.id, color: c.color, t: ['', '', ''], n: ['', '', ''], own: true }))];
-      all.forEach(r => { const v = cfg.names[r.id]; if (v) { r.t = r.t.map((x, i) => v.t[i] || x); r.n = r.n.map((x, i) => v.n[i] || x); } r.hid = cfg.hidden.includes(r.id); });
+      all.forEach(r => { const v = cfg.names[r.id]; if (v) { r.t = r.t.map((x, i) => v.t[i] || x); r.n = r.n.map((x, i) => v.n[i] || x); } r.hid = cfg.hidden.includes(r.id); r.ong = (cfg.ongoing || []).includes(r.id); });
       const o = id => { const i = cfg.order.indexOf(id); return i < 0 ? 999 : i; };
       rows = all.map((r, i) => ({ ...r, k: o(r.id) * 1000 + i })).sort((a, b) => a.k - b.k);
     };
@@ -113,7 +113,7 @@
       dlg.innerHTML = `<h3>${T.head[L]}</h3><p class="sk-adm-tip">${T.tip[L]}</p><ol>${rows.map((r, i) => `<li class="${r.hid ? 'off' : ''}" style="--c:${esc(r.color)}">
         <div class="sk-adm-row"><i></i><b>${esc(r.t[li] || r.t[0] || '…')}</b>${r.hid ? `<small>${T.hidden[L]}</small>` : ''}
         <span><button type="button" data-a="up" data-i="${i}" aria-label="↑"${i ? '' : ' disabled'}>↑</button><button type="button" data-a="down" data-i="${i}" aria-label="↓"${i < rows.length - 1 ? '' : ' disabled'}>↓</button>
-        <button type="button" data-a="hid" data-i="${i}">${r.hid ? T.show[L] : T.hide[L]}</button><button type="button" data-a="ed" data-i="${i}" aria-label="✎">✎</button>${r.own ? `<button type="button" data-a="del" data-i="${i}" aria-label="🗑">🗑</button>` : ''}</span></div>
+        <button type="button" data-a="ong" data-i="${i}" class="sk-adm-ong${r.ong ? ' on' : ''}" aria-pressed="${r.ong}">${r.ong ? '✓ ' : ''}ongoing</button><button type="button" data-a="hid" data-i="${i}">${r.hid ? T.show[L] : T.hide[L]}</button><button type="button" data-a="ed" data-i="${i}" aria-label="✎">✎</button>${r.own ? `<button type="button" data-a="del" data-i="${i}" aria-label="🗑">🗑</button>` : ''}</span></div>
         <div class="sk-adm-f"${r.open ? '' : ' hidden'}>${['en', 'ru', 'lv'].map((l, j) => `<label>${T.name[L]} ${l.toUpperCase()}<input data-f="t" data-i="${i}" data-j="${j}" maxlength="60" value="${esc(r.t[j])}"></label>`).join('')}
         ${['en', 'ru', 'lv'].map((l, j) => `<label>${T.note[L]} ${l.toUpperCase()}<input data-f="n" data-i="${i}" data-j="${j}" maxlength="200" value="${esc(r.n[j])}"></label>`).join('')}
         <label>🎨<input type="color" data-f="c" data-i="${i}" value="${esc(r.color)}"${r.own ? '' : ' disabled'}></label></div></li>`).join('')}</ol>
@@ -125,6 +125,7 @@
       const a = b.dataset.a, i = +b.dataset.i;
       if (a === 'up' || a === 'down') { const j = i + (a === 'up' ? -1 : 1); [rows[i], rows[j]] = [rows[j], rows[i]]; draw(); }
       if (a === 'hid') { rows[i].hid = !rows[i].hid; draw(); }
+      if (a === 'ong') { rows[i].ong = !rows[i].ong; draw(); }
       if (a === 'ed') { rows[i].open = !rows[i].open; draw(); }
       if (a === 'del' && confirm(T.del[L])) { rows.splice(i, 1); draw(); }
       if (a === 'new') { rows.push({ id: 's-' + Date.now().toString(36).slice(-6) + Math.random().toString(36).slice(2, 4), color: '#8A2638', t: ['', '', ''], n: ['', '', ''], own: true, hid: false, open: true }); draw(); dlg.querySelector('li:last-child input').focus(); }
@@ -136,7 +137,7 @@
           const s = stat.find(x => x.id === r.id), same = s && r.t.every((x, j) => x === s.t[j]) && r.n.every((x, j) => x === s.n[j]);
           if (!same) { const any = r.t.find(Boolean) || '…'; names[r.id] = { t: r.t.map(x => x || any), n: r.n.map((x, j) => x || r.n[0] || '') }; }
         }
-        const body = { order: rows.map(r => r.id), hidden: rows.filter(r => r.hid).map(r => r.id), names, custom: rows.filter(r => r.own).map(r => ({ id: r.id, color: r.color })) };
+        const body = { order: rows.map(r => r.id), hidden: rows.filter(r => r.hid).map(r => r.id), ongoing: rows.filter(r => r.ong).map(r => r.id), names, custom: rows.filter(r => r.own).map(r => ({ id: r.id, color: r.color })) };
         try {
           const r = await fetch('/api/admin/sketchbook', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
           if (!r.ok) throw 0; location.reload();

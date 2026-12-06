@@ -147,7 +147,7 @@ async function hiddenArt(env) {
   return rows;
 }
 // Скетчбук /sketchbook/ (docs/site.md): темы из content/sketchbook.json + правки Алины с сайта в meta sketchbook —
-// { order: [id], hidden: [id], names: { id: { t: [en, ru, lv], n: [en, ru, lv] } }, custom: [{ id: 's-…', color }], at }
+// { order: [id], hidden: [id], ongoing: [id] (пометка «ongoing» на обложке), names: { id: { t: [en, ru, lv], n: [en, ru, lv] } }, custom: [{ id: 's-…', color }], at }
 let sketchCache = { at: 0, cfg: null };
 const SK_ID = /^[a-z0-9-]{1,24}$/, SK_CUSTOM = /^s-[a-z0-9]{3,16}$/;
 function cleanSketch(b) {
@@ -158,12 +158,12 @@ function cleanSketch(b) {
     if (SK_ID.test(id) && v && typeof v === 'object') names[id] = { t: tri(v.t, 60), n: tri(v.n, 200) };
   const custom = (Array.isArray(b && b.custom) ? b.custom : []).filter(c => c && SK_CUSTOM.test(String(c.id))).slice(0, 40)
     .map(c => ({ id: String(c.id), color: /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : '#8A2638' }));
-  return { order: ids(b && b.order), hidden: ids(b && b.hidden), names, custom };
+  return { order: ids(b && b.order), hidden: ids(b && b.hidden), ongoing: ids(b && b.ongoing), names, custom };
 }
 async function sketchCfg(env) {
   if (sketchCache.cfg && Date.now() - sketchCache.at < 20000) return sketchCache.cfg;
   let cfg = null; try { cfg = JSON.parse(await getMeta(env, 'sketchbook') || 'null'); } catch (e) { cfg = null; }
-  cfg = cfg ? { ...cleanSketch(cfg), at: Number(cfg.at) || 0 } : { order: [], hidden: [], names: {}, custom: [], at: 0 };
+  cfg = cfg ? { ...cleanSketch(cfg), at: Number(cfg.at) || 0 } : { order: [], hidden: [], ongoing: [], names: {}, custom: [], at: 0 };
   // обложка и число картин у новых разделов — из картин, добавленных с сайта
   cfg.art = {};
   if (cfg.custom.length) for (const r of (await env.DB.prepare("SELECT gallery, key FROM art_added WHERE hidden = 0 AND palette = 0 AND gallery LIKE 's-%' ORDER BY id DESC").all()).results)
@@ -182,6 +182,8 @@ function sketchRewrite(rw, cfg, lang) {
   } });
   rw.on('[data-sec-t]', { element(el) { const t = nm(el.getAttribute('data-sec-t'), 't'); if (t) el.setInnerContent(t); } });
   rw.on('[data-sec-n]', { element(el) { const t = nm(el.getAttribute('data-sec-n'), 'n'); if (t) el.setInnerContent(t); } });
+  const ong = new Set(cfg.ongoing || []);
+  if (ong.size) rw.on('.sk-tab', { element(el) { if (ong.has(el.getAttribute('data-sec'))) { el.setAttribute('data-ongoing', '1'); el.append('<i class="sk-ong">ongoing</i>', { html: true }); } } });
   const cs = cfg.custom.filter(c => !hid.has(c.id));
   if (!cs.length) return;
   const st = c => `--c:${c.color};order:${ord.has(c.id) ? ord.get(c.id) : 999}`;
