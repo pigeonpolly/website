@@ -237,3 +237,4 @@ _Пункты перенесены дословно из docs/_claude-old.md (э
 Кнопка `.ft-rev` в `.intro` подвала (src/layout-v2.html и layout-v2-lab.html), под «How it works», ведёт на https://g.page/r/CWlqiO2C3xVVEBM/review. Стиль — v2-shell.css, тексты — content/i18n (ключ «>Enjoyed it? Leave a Google review<»).
 - Годовая полка скетчбуков всегда от нового к старому: порядок строк в content/sketchbook.json, порядок из кабинета на неё не действует (`.sk-years .sk-tab{order:0!important}` в v2.css). Полки листаются пальцем (overflow-x).
 - Просмотр картинок (site.js, `.lightbox`, любые `a[data-lightbox]`): кнопка «▶ Слайд-шоу / ❚❚ Пауза» (`.lb-play`, 3,5 с на работу, листание с поворотом страницы `lb-turn`, без анимации при prefers-reduced-motion), свайп на телефоне; ‹ › и свайп во время показа сбрасывают таймер.
+- Тематическая полка на компьютере: скетчбуки до 164px, gap 30 — 7 штук помещаются без стрелки.
