@@ -637,6 +637,7 @@ a.vc:hover{transform:translateY(-4px)}a.vc:nth-child(1){transform:rotate(-1deg)}
 /* пометка «ongoing» (Алина ставит в «✏️ Разделы», meta sketchbook.ongoing → worker sketchRewrite) */
 .sk-tab[data-ongoing]{position:relative}
 .sk-ong{position:absolute;top:-9px;left:50%;translate:-50% 0;z-index:3;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 8px;border-radius:999px;background:var(--sheet);border:1px solid var(--line);box-shadow:0 4px 10px -3px rgba(0,0,0,.25);font:700 10px/1 Karla,'Nunito Sans',sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.sk-tab .sk-ong{position:static;translate:none;order:1;align-self:flex-start;margin:12px 0 -6px}.sk-tab[data-ongoing] > b{order:2}
 .sk-ong:before{content:"";width:7px;height:7px;border-radius:50%;background:#D9483B;box-shadow:0 0 0 0 rgba(217,72,59,.5);animation:skOng 2s infinite}
 @keyframes skOng{70%{box-shadow:0 0 0 6px rgba(217,72,59,0)}100%{box-shadow:0 0 0 0 rgba(217,72,59,0)}}
 @media (prefers-reduced-motion:reduce){.sk-ong:before{animation:none}}
@@ -693,7 +694,7 @@ a.vc:hover{transform:translateY(-4px)}a.vc:nth-child(1){transform:rotate(-1deg)}
 .sk-adm ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .sk-adm li{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}.sk-adm li.off{opacity:.55}
 .sk-adm-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sk-adm-row i{width:14px;height:18px;border-radius:2px;background:var(--c)}
-.sk-adm-row b{font-weight:700}.sk-adm-row small{color:var(--acc)}.sk-adm-row span{margin-left:auto;display:flex;gap:4px}
+.sk-adm-th{width:30px;height:40px;object-fit:cover;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.3);flex:0 0 auto}.sk-adm-row b{font-weight:700}.sk-adm-row small{color:var(--acc)}.sk-adm-row span{margin-left:auto;display:flex;gap:4px}
 .sk-adm button:not(.btn){border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding:4px 10px;cursor:pointer;font:600 13px Karla,sans-serif;color:var(--ink)}
 .sk-adm button.sk-adm-ong.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .sk-adm button:disabled{opacity:.35;cursor:default}
