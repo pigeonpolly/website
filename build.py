@@ -39,6 +39,7 @@ PAGES = [
     ("art-portfolio/anxiety", "Anxiety", "anxiety.html", "Anxiety, a series in ecolines."),
     ("art-portfolio/sketchbook", "Sketchbook Pages", "sketchbook.html", "Pages from my sketchbook."),
     ("art-portfolio/sketchbook-2022-2023", "Sketchbook 2022–2023", "sb2022.html", "Alina Otkinska’s sketchbook from 2022–2023, page by page."),
+    ("art-portfolio/sketchbook-2024", "Sketchbook 2024", "sb2024.html", "Alina Otkinska’s sketchbook from 2024, page by page."),
     ("art-portfolio/snail", "Mr.Chew", "snail.html", "Mr.Chew the snail, illustrations 2023–2025."),
     ("art-portfolio/bird", "Pigeon Polly", "pigeon-polly.html", "Pigeon Polly illustrations 2019–2026."),  # галерея; bird.html — профиль птички (/bird/)
     ("art-portfolio/detective", "Mr.Titos", "detective.html", "Detective Mr.Titos."),
@@ -224,7 +225,7 @@ SECTION_HUB = {"play": ("games", "All games and the shop →"), "draw": ("challe
 TAB_ALIAS = {"bird": "flock", "garden": "flock", "shop": "games", "games": "games"}
 # подпись над заголовком для страниц раздела, которых нет в подменю
 CRUMB_ONLY = {"shop": ("play", "Bird market")}
-for _p in ("anxiety", "sketchbook", "sketchbook-2022-2023", "snail", "bird", "detective", "halloween", "ai-art"):
+for _p in ("anxiety", "sketchbook", "sketchbook-2022-2023", "sketchbook-2024", "snail", "bird", "detective", "halloween", "ai-art"):
     TAB_ALIAS["art-portfolio/" + _p] = "art-portfolio"
 # подпункты, которых нет в выпадающем меню (а в подвале есть)
 MENU_HIDE = {}
@@ -321,7 +322,7 @@ def footer_html():
 GALLERY_LABELS = {
     "bird": "Pigeon Polly illustration", "snail": "Mr.Chew illustration", "detective": "Mr.Titos illustration",
     "halloween": "Pumpkin Family illustration", "anxiety": "Anxiety series, ecoline painting",
-    "sketchbook": "Sketchbook page", "sb2022": "Sketchbook 2022–2023 page", "ai-art": "AI art in the Pigeon Polly style",
+    "sketchbook": "Sketchbook page", "sb2022": "Sketchbook 2022–2023 page", "sb2024": "Sketchbook 2024 page", "ai-art": "AI art in the Pigeon Polly style",
     "exhibitions": "Exhibition photo, The House of the Blackheads, Riga 2022",
     "publications": "Flora Fiction publication, 2023",
 }
@@ -401,13 +402,19 @@ def sketchbook_html(lang="en"):
         on = False
         cov_html = (f'<span class="sk-cov"><img src="/{esc(cover)}" alt="" loading="lazy" decoding="async"><i class="sk-n">{len(items)}</i></span>'
                     f'<b data-sec-t="{sid}">{t}</b>')
-        if s.get("shelf") == "years":  # годовой: объёмная обложка из фото, корешок с годами
-            cov_html = (f'<span class="sk-cov sk-3d"><span class="sk-face"><img src="/{esc(cover)}" alt="" loading="lazy" decoding="async"></span>'
+        if s.get("shelf") == "years":  # годовой: объёмная обложка из фото (пропорции — из фото), корешок с годами, закладка по желанию
+            from PIL import Image
+            with Image.open(OUT / cover) as im:
+                ar = im.size[0] / im.size[1]
+            v = f'--ar:{ar:.3f};--sp:{esc(s.get("spine_bg", s.get("color", "#8A2638")))};--spt:{esc(s.get("spine_ink", "rgba(0,0,0,.6)"))}' + (f';--rib:{esc(s["ribbon"])}' if s.get("ribbon") else "")
+            cls = "sk-cov sk-3d" + (" sk-rib" if s.get("ribbon") else "") + (" sk-hand" if s.get("spine_hand") else "")
+            cov_html = (f'<span class="{cls}" style="{v}"><span class="sk-face"><img src="/{esc(cover)}" alt="" loading="lazy" decoding="async"></span>'
                         f'<span class="sk-spine">{esc(s.get("spine", ""))}</span><span class="sk-edge"></span><span class="sk-top"></span><i class="sk-n">{len(items)}</i></span>'
                         f'<b data-sec-t="{sid}">{t}</b>')
         tabs = years if s.get("shelf") == "years" else themes
+        wv = f';--arw:{ar:.3f}' if s.get("shelf") == "years" else ""  # годовые одной высоты: ширина по пропорциям обложки
         if s.get("page"):
-            tabs.append(f'<a class="sk-tab" id="skt-{sid}" data-sec="{sid}" href="{esc(s["page"])}" style="--c:{esc(s.get("color", "#8A2638"))}">{cov_html}</a>')
+            tabs.append(f'<a class="sk-tab" id="skt-{sid}" data-sec="{sid}" href="{esc(s["page"])}" style="--c:{esc(s.get("color", "#8A2638"))}{wv}">{cov_html}</a>')
         else:
             tabs.append(f'<button type="button" class="sk-tab" id="skt-{sid}" data-sec="{sid}" aria-controls="sk-{sid}" aria-selected="false" style="--c:{esc(s.get("color", "#8A2638"))}">{cov_html}</button>')
         link = f'<a class="sk-more" href="{esc(s["page"])}">{more}</a>' if s.get("page") else ""

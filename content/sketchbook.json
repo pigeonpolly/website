@@ -1,10 +1,14 @@
 {
-  "_": "Скетчбук /sketchbook/: две полки — shelf: years (годовые скетчбуки, первая полка; spine — надпись на корешке, объёмная обложка из фото cover) и тематические (без shelf). Темы по порядку. gallery — файл content/galleries/<gallery>.json; cover — обложка тетрадки (по умолчанию первая картина); page — страница серии; hidden: true — не показывать. Разделы, порядок и скрытие с сайта (кабинет-режим на странице) хранятся в meta sketchbook и важнее этого файла (docs/site.md).",
+  "_": "Скетчбук /sketchbook/: две полки — shelf: years (годовые скетчбуки, первая полка; spine — надпись на корешке, spine_bg / spine_ink / spine_hand — цвет корешка, цвет и рукописность надписи, ribbon — цвет закладки сверху, объёмная обложка из фото cover, пропорции берутся из фото) и тематические (без shelf). Темы по порядку. gallery — файл content/galleries/<gallery>.json; cover — обложка тетрадки (по умолчанию первая картина); page — страница серии; hidden: true — не показывать. Разделы, порядок и скрытие с сайта (кабинет-режим на странице) хранятся в meta sketchbook и важнее этого файла (docs/site.md).",
   "sections": [
-    {"id": "y2022", "gallery": "sb2022", "page": "/art-portfolio/sketchbook-2022-2023/", "color": "#E3B51E", "shelf": "years", "spine": "2022–2023",
+    {"id": "y2022", "gallery": "sb2022", "page": "/art-portfolio/sketchbook-2022-2023/", "color": "#E3B51E", "shelf": "years", "spine": "2022–2023", "ribbon": "#7EA132",
      "cover": "images/sketchbook/sb-2022-2023-cover.jpg",
      "title": {"en": "Sketchbook 2022–2023", "ru": "Скетчбук 2022–2023", "lv": "Skiču burtnīca 2022–2023"},
      "note": {"en": "My sketchbook from 2022–2023, page by page.", "ru": "Мой скетчбук 2022–2023, страница за страницей.", "lv": "Mana skiču burtnīca 2022–2023, lapu pa lapai."}},
+    {"id": "y2024", "gallery": "sb2024", "page": "/art-portfolio/sketchbook-2024/", "color": "#2F4F86", "shelf": "years", "spine": "2024",
+     "spine_bg": "#2B4A80", "spine_ink": "#E2C66A", "spine_hand": true, "cover": "images/sketchbook/sb-2024-cover.jpg",
+     "title": {"en": "Sketchbook 2024", "ru": "Скетчбук 2024", "lv": "Skiču burtnīca 2024"},
+     "note": {"en": "My sketchbook from 2024, page by page.", "ru": "Мой скетчбук 2024, страница за страницей.", "lv": "Mana skiču burtnīca 2024, lapu pa lapai."}},
     {"id": "bird", "gallery": "bird", "page": "/art-portfolio/bird/", "color": "#C9A24A",
      "title": {"en": "Pigeon Polly", "ru": "Голубь Полли", "lv": "Balodis Pollijs"},
      "note": {"en": "Pigeon Polly illustrations, 2019–2026.", "ru": "Иллюстрации с Полли, 2019–2026.", "lv": "Ilustrācijas ar Polliju, 2019–2026."}},
