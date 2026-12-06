@@ -931,3 +931,4 @@ INS['2025 · прачечная'][0] = S('2025 · 22 июня: земляник�
    + st('<p>A strawberry, taped to a board: the reference on the iPad, a video on the laptop, both palettes open.</p>'
         '<p>One small berry, and the whole desk is busy with it.</p>', 62, 250, 420, 18)
    + IMG('x_straw', 544, 0, 1088, 816), fr='#fff')
+INS['2025 · прачечная'][0]['h'] = INS['2025 · прачечная'][0]['h'].replace('/x_straw.jpg', '/x_straw_b.jpg')
