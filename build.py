@@ -40,6 +40,7 @@ PAGES = [
     ("art-portfolio/sketchbook", "Sketchbook Pages", "sketchbook.html", "Pages from my sketchbook."),
     ("art-portfolio/sketchbook-2022-2023", "Sketchbook 2022–2023", "sb2022.html", "Alina Otkinska’s sketchbook from 2022–2023, page by page."),
     ("art-portfolio/sketchbook-2024", "Sketchbook 2024", "sb2024.html", "Alina Otkinska’s sketchbook from 2024, page by page."),
+    ("art-portfolio/sketchbook-2025-1", "Sketchbook 2025-1", "sb2025a.html", "Alina Otkinska’s first sketchbook of 2025, page by page."),
     ("art-portfolio/snail", "Mr.Chew", "snail.html", "Mr.Chew the snail, illustrations 2023–2025."),
     ("art-portfolio/bird", "Pigeon Polly", "pigeon-polly.html", "Pigeon Polly illustrations 2019–2026."),  # галерея; bird.html — профиль птички (/bird/)
     ("art-portfolio/detective", "Mr.Titos", "detective.html", "Detective Mr.Titos."),
@@ -225,7 +226,7 @@ SECTION_HUB = {"play": ("games", "All games and the shop →"), "draw": ("challe
 TAB_ALIAS = {"bird": "flock", "garden": "flock", "shop": "games", "games": "games"}
 # подпись над заголовком для страниц раздела, которых нет в подменю
 CRUMB_ONLY = {"shop": ("play", "Bird market")}
-for _p in ("anxiety", "sketchbook", "sketchbook-2022-2023", "sketchbook-2024", "snail", "bird", "detective", "halloween", "ai-art"):
+for _p in ("anxiety", "sketchbook", "sketchbook-2022-2023", "sketchbook-2024", "sketchbook-2025-1", "snail", "bird", "detective", "halloween", "ai-art"):
     TAB_ALIAS["art-portfolio/" + _p] = "art-portfolio"
 # подпункты, которых нет в выпадающем меню (а в подвале есть)
 MENU_HIDE = {}
@@ -322,7 +323,7 @@ def footer_html():
 GALLERY_LABELS = {
     "bird": "Pigeon Polly illustration", "snail": "Mr.Chew illustration", "detective": "Mr.Titos illustration",
     "halloween": "Pumpkin Family illustration", "anxiety": "Anxiety series, ecoline painting",
-    "sketchbook": "Sketchbook page", "sb2022": "Sketchbook 2022–2023 page", "sb2024": "Sketchbook 2024 page", "ai-art": "AI art in the Pigeon Polly style",
+    "sketchbook": "Sketchbook page", "sb2022": "Sketchbook 2022–2023 page", "sb2024": "Sketchbook 2024 page", "sb2025a": "Sketchbook 2025-1 page", "ai-art": "AI art in the Pigeon Polly style",
     "exhibitions": "Exhibition photo, The House of the Blackheads, Riga 2022",
     "publications": "Flora Fiction publication, 2023",
 }

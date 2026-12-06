@@ -623,7 +623,7 @@ a.vc:hover{transform:translateY(-4px)}a.vc:nth-child(1){transform:rotate(-1deg)}
 .skb .sk-shelf-h:first-of-type{margin-top:6px}
 .sk-tabs{position:relative;padding-bottom:24px!important;background:linear-gradient(transparent calc(100% - 12px),#D8C7AA calc(100% - 12px),#C9B592 calc(100% - 3px),#A99572 calc(100% - 3px)) 0 0/100% 100% no-repeat}
 .sk-years{gap:56px;padding-left:22px!important}
-.sk-years .sk-tab{flex:0 0 auto;width:calc(196px * var(--arw,1));max-width:none}
+.sk-years .sk-tab b{white-space:nowrap}.sk-years .sk-tab{flex:0 0 auto;width:calc(196px * var(--arw,1));max-width:none}
 /* объёмный годовой скетчбук: обложка — фото, корешок с годами, срез страниц сверху */
 .sk-cov.sk-3d{--d:19px;padding:0;aspect-ratio:auto;background:none;box-shadow:none;border-radius:0;transform-style:preserve-3d;transform:perspective(900px) rotateX(-14deg) rotateY(30deg);transition:transform .45s ease}
 .sk-tab:hover .sk-cov.sk-3d{transform:perspective(900px) rotateX(-6deg) rotateY(14deg)}
