@@ -432,6 +432,17 @@
       ${EX ? `<div class="blockh"><h2>🎓 Noslēguma eksāmens</h2><span class="sub">${EX.items.length} uzdevumi · automātiska pārbaude · ${EX.pass} %</span></div><a class="lcard exam-card${(S.exam && S.exam.best >= EX.pass) ? ' done' : ''}" href="#/eksamens"><span class="n">${S.exam && S.exam.best != null ? 'Labākais rezultāts: ' + S.exam.best + ' %' : 'Vēl nav kārtots'}</span><span class="t">Pārbaudi visu A1 kursu</span><span class="e">Sluttest</span><div class="bar"><i style="width:${(S.exam && S.exam.best) || 0}%"></i></div></a>` : ''}`;
     S.seen = 1; save();
   }
+  // 📊 nodarbības progresa josla zem galvenes: lipīga, atjaunojas pēc katras pārbaudes; ≥ 80 % — zaļa
+  function lprog(L) {
+    let el = $('#lprog');
+    if (!el) { const top = $('.top'); if (!top) return; top.insertAdjacentHTML('afterend', '<div id="lprog" class="lprog" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i><span></span></div>'); el = $('#lprog'); }
+    if (!L) { el.hidden = true; return; }
+    const pc = lessonPct(L), done = pc >= 80;
+    el.hidden = false; el.classList.toggle('done', done); el.setAttribute('aria-valuenow', pc);
+    el.style.top = ($('.top') ? $('.top').offsetHeight : 0) + 'px';
+    $('i', el).style.width = pc + '%';
+    $('span', el).textContent = `${L.n}. nodarbība · ${pc} %${done ? ' · apgūta ✓' : pc ? ' · apgūšanai vajag 80 %' : ' · sāc ar vingrinājumiem'}`;
+  }
   function lesson(n) {
     const L = LESSONS.find(x => x.n === n); if (!L) return home();
     cur = L;
@@ -460,6 +471,7 @@
     h += `<div class="lnav">${prev ? `<a class="btn" href="#/l/${prev.n}">← ${prev.n}. ${esc(prev.t)}</a>` : '<a class="btn" href="#/">← Uz sākumu</a>'}${next ? `<a class="btn pri" href="#/l/${next.n}">${next.n}. ${esc(next.t)} →</a>` : '<a class="btn" href="#/">Uz sākumu</a>'}</div>`;
     view().innerHTML = h;
     if (window.VIZ) window.VIZ.mount(view());
+    lprog(L);
     voiceify($('#t-th'));
     if ($('[data-fc]')) { DECK.rev = false; deckStart((L.words || []).length ? 'w' : 'r', false); }
     // atjauno pārbaudītos blokus
@@ -481,7 +493,7 @@
   }
   // ---------- 🎓 noslēguma eksāmens: viss pārbaudās automātiski, vienā iesniegšanā ----------
   const EX = window.EXAM || null;
-  let examT0 = 0, examTimer = 0;
+  let examT0 = 0, examTimer = 0, examOn = false; // examOn — eksāmens sākts (pēc «Sākt» un apstiprinājuma); taimeris skaita no examT0
   const exPart = it => ({ type: it.type });
   function examAnswers(root) {
     return EX.items.map((it, i) => {
@@ -498,26 +510,33 @@
     if (!EX) return home();
     const R = S.exam || {}, last = R.view ? R.last : null, N = EX.items.length;
     let h = `<div class="lv-tag">Bokmål · A1</div><h1>🎓 Noslēguma eksāmens</h1>
-      <div class="box exam-info"><p><b>${N} uzdevumi</b> par visām kursa tēmām: izruna, gramatika, vārdi, ikdienas situācijas un lasīšana. Viss tiek pārbaudīts automātiski — rezultātu redzēsi uzreiz pēc iesniegšanas.</p>
+      <div class="box exam-info"><p><b>${N} uzdevumi</b>, ${EX.parts.length} daļas — kā īstā A1 eksāmenā: ${EX.parts.map(pt => `<b>${esc(pt.t.replace(/^\d+\. daļa\. /, ''))}</b> (${EX.items.filter(x => EX.parts[x.p] === pt).length})`).join(', ')}. Uzdevumi aptver visas kursa tēmas. Viss tiek pārbaudīts automātiski — rezultātu redzēsi uzreiz pēc iesniegšanas.</p>
+      <p>Klausīšanās uzdevumos noderēs austiņas vai skaļrunis. Runāšanu automātiski pārbaudīt nevar, tāpēc tās eksāmenā nav — to trenē nodarbībās, lasot skaļi.</p>
       <p>Lai nokārtotu, vajag vismaz <b>${EX.pass} %</b> (${Math.ceil(N * EX.pass / 100)} pareizas atbildes no ${N}). Ieteicamais laiks — ap ${EX.minutes} minūtēm, bet laiks nav ierobežots. Eksāmenu var kārtot atkārtoti; saglabājas labākais rezultāts.</p>
       ${R.best != null ? `<p>Tavs labākais rezultāts: <b>${R.best} %</b>${R.best >= EX.pass ? ' — <b class="pass">nokārtots ✓</b>' : ''} · mēģinājumi: ${R.tries || 0}</p>` : ''}</div>`;
     if (last) {
       const ok = last.ok, p = Math.round(ok / N * 100), pass = p >= EX.pass;
       const bad = {}; EX.items.forEach((it, i) => { if (!examRight(it, last.a[i])) bad[it.n] = (bad[it.n] || 0) + 1; });
       const rep = Object.keys(bad).map(Number).sort((a, b) => a - b);
-      h += `<div class="exam-res ${pass ? 'pass' : 'fail'}" id="exam-res"><div class="big">${p} %</div><div><b>${pass ? 'Eksāmens nokārtots! 🎉' : 'Eksāmens vēl nav nokārtots'}</b><br>${ok} pareizi no ${N} · vajadzīgi ${EX.pass} %</div></div>
+      h += `<div class="exam-res ${pass ? 'pass' : 'fail'}" id="exam-res"><div class="big">${p} %</div><div><b>${pass ? 'Eksāmens nokārtots! 🎉' : 'Eksāmens vēl nav nokārtots'}</b><br>${ok} pareizi no ${N} · vajadzīgi ${EX.pass} %${last.sec ? ` · laiks: ${Math.floor(last.sec / 60)} min ${last.sec % 60} s` : ''}</div></div>
         ${pelle(pass ? (p === 100 ? 'Visi piecdesmit — bez nevienas kļūdas! *Helt rått!* Es dejoju uz klints.' : '*Gratulerer!* A1 ir tavs. Pārskati kļūdas zemāk — un uz priekšu, uz A2!') : 'Nekas, *det går bra*. Zemāk ir saraksts, ko atkārtot. Atkārto šīs nodarbības un mēģini vēlreiz — es gaidīšu ar kafiju.')}
         ${rep.length ? `<div class="box"><h4>📌 Ko atkārtot</h4><ul class="exam-rep">${rep.filter(n => n < 24).map(n => { const L = LESSONS.find(x => x.n === n); return `<li><a href="#/l/${n}">${n}. ${esc(L ? L.t : '')}</a> — ${bad[n]} ${bad[n] === 1 ? 'kļūda' : 'kļūdas'}</li>`; }).join('')}${bad[24] ? `<li>Lasīšana — ${bad[24]} ${bad[24] === 1 ? 'kļūda' : 'kļūdas'}: lasi Pelles stāstus bez tulkojuma.</li>` : ''}</ul></div>` : ''}
         <p class="row"><button type="button" class="btn pri" data-act="exam-retry">Kārtot vēlreiz</button><a class="btn" href="#/">Uz sākumu</a></p>`;
+    } else if (!examOn) {
+      h += `<div class="exam-start"><button type="button" class="btn pri big" data-act="exam-start">▶ Sākt eksāmenu</button>
+        <div class="exam-warn" id="exam-warn" hidden><p>⏱ <b>Kad sāksi, ieslēgsies taimeris</b> — tas rādīs, cik laika pagājis. Ieteicamais laiks — ap ${EX.minutes} minūtēm, bet laiks nav ierobežots. Rezultātu redzēsi, kad iesniegsi visas atbildes.</p><p><b>Vai sākt?</b></p>
+        <p class="row"><button type="button" class="btn pri" data-act="exam-go">Jā, sākt</button><button type="button" class="btn" data-act="exam-cancel">Vēl ne</button></p></div></div>`;
+      view().innerHTML = h; return;
     } else {
       h += `<div class="exam-clock" id="exam-clock">⏱ 0:00</div>`;
     }
     h += `<section class="ex exam" data-type="exam"><ol>`;
-    let part = -1;
+    let part = -1, textShown = false;
     EX.items.forEach((it, i) => {
-      const pi = EX.parts.findIndex(p => it.n >= p.from && it.n <= p.to);
-      if (pi !== part) { part = pi; h += `</ol><h2 class="exam-part">${esc(EX.parts[pi].t)}</h2>${it.read ? `<div class="story exam-text"><p class="s">${fmt(EX.text)}</p></div>` : ''}<ol start="${i + 1}">`; }
-      h += `<li data-i="${i}">${itemHTML(exPart(it), it, i, 'exam', last ? last.a[i] : undefined)}<div class="fb" hidden></div></li>`;
+      const pi = it.p != null ? it.p : EX.parts.findIndex(p => it.n >= p.from && it.n <= p.to), P = EX.parts[pi];
+      if (pi !== part) { part = pi; h += `</ol><h2 class="exam-part">${esc(P.t)}${P.no ? ` <span class="exam-no"><i class="no">${esc(P.no)}</i></span>` : ''}</h2>${P.h ? `<p class="sub">${fmt(P.h)}</p>` : ''}<ol start="${i + 1}">`; }
+      if (it.read && !textShown) { textShown = true; h += `</ol><div class="story exam-text"><p class="s">${fmt(EX.text)}</p></div><ol start="${i + 1}">`; }
+      h += `<li data-i="${i}">${it.sc ? `<div class="scene-h">${trHTML(it.sc)}</div>` : ''}${itemHTML(exPart(it), it, i, 'exam', last ? last.a[i] : undefined)}<div class="fb" hidden></div></li>`;
     });
     h += `</ol>${last ? '' : `<div class="foot"><button type="button" class="btn pri" data-act="exam-submit">Iesniegt eksāmenu</button></div>`}</section>`;
     view().innerHTML = h;
@@ -531,9 +550,9 @@
         fb.hidden = false; fb.className = 'fb ' + (r ? 'ok' : 'bad');
         fb.innerHTML = (r ? '✓ Pareizi.' : `✗ Pareizi: <b>${fmt(rt)}</b>.`) + (it.why ? ' ' + fmt(it.why) : '') + (it.n < 24 ? ` <a href="#/l/${it.n}">${it.n}. nodarbība</a>` : '');
       });
-      $$('button, input', root).forEach(b => { b.disabled = true; });
+      $$('button, input', root).forEach(b => { if (!b.classList.contains('say-b')) b.disabled = true; });
     } else {
-      examT0 = Date.now();
+      if (!examT0) examT0 = Date.now();
       examTimer = setInterval(() => { const c = $('#exam-clock'); if (!c) return clearInterval(examTimer); const sec = Math.floor((Date.now() - examT0) / 1000); c.textContent = `⏱ ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; }, 1000);
     }
   }
@@ -543,12 +562,13 @@
     if (empty && !confirm(`Neatbildēti uzdevumi: ${empty}. Tie tiks ieskaitīti kā nepareizi. Iesniegt?`)) return;
     const ok = EX.items.filter((it, i) => examRight(it, a[i])).length, p = Math.round(ok / EX.items.length * 100);
     const R = S.exam = S.exam || {};
-    R.tries = (R.tries || 0) + 1; R.last = { a, ok, at: Date.now() }; R.view = 1;
+    R.tries = (R.tries || 0) + 1; R.last = { a, ok, at: Date.now(), sec: examT0 ? Math.round((Date.now() - examT0) / 1000) : 0 }; R.view = 1; examOn = false; examT0 = 0; clearInterval(examTimer);
     if (R.best == null || p > R.best) R.best = p;
     save(); exam(); const r = $('#exam-res'); if (r) r.scrollIntoView();
   }
 
   function route() {
+    lprog(null);
     const h = location.hash; stopAll();
     let m;
     if ((m = /^#\/l\/(\d+)/.exec(h))) lesson(+m[1]);
@@ -584,7 +604,10 @@
     if (t.dataset.fcact) return deckAct(t.dataset.fcact, t);
     if (t.dataset.yt) { t.outerHTML = `<iframe class="yt-f" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(t.dataset.yt)}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; return; }
     if (t.dataset.act === 'exam-submit') return examSubmit();
-    if (t.dataset.act === 'exam-retry') { if (S.exam) S.exam.view = 0; save(); exam(); return; }
+    if (t.dataset.act === 'exam-retry') { if (S.exam) S.exam.view = 0; examOn = false; examT0 = 0; save(); exam(); return; }
+    if (t.dataset.act === 'exam-start') { const w = $('#exam-warn'); if (w) { w.hidden = false; t.style.display = 'none'; w.scrollIntoView({ block: 'center' }); } return; }
+    if (t.dataset.act === 'exam-cancel') { const w = $('#exam-warn'), b = $('[data-act="exam-start"]'); if (w) w.hidden = true; if (b) b.style.display = ''; return; }
+    if (t.dataset.act === 'exam-go') { examOn = true; examT0 = Date.now(); exam(); window.scrollTo(0, 0); return; }
     if (!sec || !cur) return;
     const key = sec.dataset.key, ex = exList(cur).find(x => x[0] === key)[1];
     if (t.dataset.act === 'model') { $$('.model', sec).forEach(m => { m.hidden = false; });
@@ -596,12 +619,12 @@
       (S.r[cur.n] = S.r[cur.n] || {})[key] = { a, ok: res.ok, t: res.t, done: 1 }; save();
       const old = $('.crow.after', sec); if (old) old.remove();
       sec.insertAdjacentHTML('beforeend', pelle(sayFor(res.p), 'small after'));
-      const pc = $('.lhead .pct'); if (pc) pc.textContent = lessonPct(cur) + ' %';
+      const pc = $('.lhead .pct'); if (pc) pc.textContent = lessonPct(cur) + ' %'; lprog(cur);
     }
     if (t.dataset.act === 'reset') {
       if (S.r[cur.n]) delete S.r[cur.n][key]; save();
       sec.outerHTML = exHTML(ex, key, $('h3', sec).textContent); pxify(view());
-      const pc = $('.lhead .pct'); if (pc) pc.textContent = lessonPct(cur) + ' %';
+      const pc = $('.lhead .pct'); if (pc) pc.textContent = lessonPct(cur) + ' %'; lprog(cur);
     }
   });
   document.addEventListener('click', e => { if (e.target.closest('button')) return; const c = e.target.closest('.bk-col, .bk-pool'); if (c) bkClick(c, c.closest('section.ex')); });

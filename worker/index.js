@@ -247,14 +247,21 @@ async function pageFetch(req, env, url, p) {
       return new Response(LOCKED, { status: 403, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } });
     }
   }
-  // /norsk-lv/ — курс «Norsk A1 latviski» (norsk-lv-a1/, docs/norsk-lv-a1.md): на проверке у Алины, открыт только ей
+  // /norsk-lv/ — курс «Norsk A1 latviski» (norsk-lv-a1/, docs/norsk-lv-a1.md): открыт Алине и птичкам из NORSK_LV_NICKS
   if (/^\/(?:ru\/|lv\/)?norsk-lv(?:\/index\.html)?\/?$/.test(p)) {
     const u = env.DB ? await currentUser(req, env).catch(() => null) : null;
-    if (!(u && await isAdmin(u, env).catch(() => false))) {
+    if (!(u && await norskLvOk(u, env))) {
       return new Response(LOCKED, { status: 403, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } });
     }
   }
   return await sitePage(req, env, url);
+}
+// курс «Norsk A1 latviski» (/norsk-lv/): кроме Алины — эти птички (ник, без @; Алина: «доступно для птички profesor», 06.12.2026)
+const NORSK_LV_NICKS = ['profesor'];
+async function norskLvOk(u, env) {
+  if (!u || u.banned) return false;
+  if (u.nick && NORSK_LV_NICKS.includes(String(u.nick).toLowerCase())) return true;
+  return isAdmin(u, env).catch(() => false);
 }
 // страница ошибки на языке адреса: site/(ru|lv/)404.html, 500.html, 503.html (build.py, src/pages/404.html и др.)
 export async function errorPage(env, url, code) {
@@ -2694,7 +2701,7 @@ async function route(req, env, url) {
       ok ? isAdmin(u, env) : false, ok ? adminIdentity(u, env) : false,
       ok ? studyOk(u, env, studyHelpers(env)) : false, ok ? englishOk(u, env, studyHelpers(env)) : false, ok ? norskOk(u, env, studyHelpers(env)) : false, ok ? nederlandsOk(u, env, studyHelpers(env)) : false,
       ok && u.nick && RULES.cookOn ? dishOf(env, u.id).catch(() => null) : null]); // блюдо с кухни — значок в играх (site/assets/dish-chip.js)
-    return json({ user: u && !u.banned ? { id: u.id, nick: u.nick || null, admin: adm, pin: !adm && ident ? 1 : 0, avatar: avatarOf(u), box0: u.box0 || '', buttons: (u.buttons || 0) + earned, earned, streak, news, friendBtns: BTN.friend, dish, titos, study: study ? 1 : 0, english: english ? 1 : 0, norsk: norsk ? 1 : 0, nederlands: nederlands ? 1 : 0, pwTemp: u.pw_temp ? 1 : 0, mailAsk: mailAsk(env, u) ? 1 : 0 } : null, clientId: env.GOOGLE_CLIENT_ID, dev: env.DEV_FAKE_LOGIN === '1', mail: mailOn(env) });
+    return json({ user: u && !u.banned ? { id: u.id, nick: u.nick || null, admin: adm, pin: !adm && ident ? 1 : 0, avatar: avatarOf(u), box0: u.box0 || '', buttons: (u.buttons || 0) + earned, earned, streak, news, friendBtns: BTN.friend, dish, titos, study: study ? 1 : 0, english: english ? 1 : 0, norsk: norsk ? 1 : 0, nederlands: nederlands ? 1 : 0, norsklv: (adm || (u.nick && NORSK_LV_NICKS.includes(String(u.nick).toLowerCase()))) ? 1 : 0, pwTemp: u.pw_temp ? 1 : 0, mailAsk: mailAsk(env, u) ? 1 : 0 } : null, clientId: env.GOOGLE_CLIENT_ID, dev: env.DEV_FAKE_LOGIN === '1', mail: mailOn(env) });
   }
   // название видео YouTube (oEmbed), чтобы подписи уроков на сайте совпадали с видео; кэш на сутки
   if (m === 'GET' && p === '/api/v2/yt') {
