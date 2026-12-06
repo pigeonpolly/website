@@ -1,6 +1,10 @@
 {
-  "_": "Скетчбук /sketchbook/: темы по порядку. gallery — файл content/galleries/<gallery>.json; cover — обложка тетрадки (по умолчанию первая картина); page — страница серии; hidden: true — не показывать. Разделы, порядок и скрытие с сайта (кабинет-режим на странице) хранятся в meta sketchbook и важнее этого файла (docs/site.md).",
+  "_": "Скетчбук /sketchbook/: две полки — shelf: years (годовые скетчбуки, первая полка; spine — надпись на корешке, объёмная обложка из фото cover) и тематические (без shelf). Темы по порядку. gallery — файл content/galleries/<gallery>.json; cover — обложка тетрадки (по умолчанию первая картина); page — страница серии; hidden: true — не показывать. Разделы, порядок и скрытие с сайта (кабинет-режим на странице) хранятся в meta sketchbook и важнее этого файла (docs/site.md).",
   "sections": [
+    {"id": "y2022", "gallery": "sb2022", "page": "/art-portfolio/sketchbook-2022-2023/", "color": "#E3B51E", "shelf": "years", "spine": "2022–2023",
+     "cover": "images/sketchbook/sb-2022-2023-cover.jpg",
+     "title": {"en": "Sketchbook 2022–2023", "ru": "Скетчбук 2022–2023", "lv": "Skiču burtnīca 2022–2023"},
+     "note": {"en": "My sketchbook from 2022–2023, page by page.", "ru": "Мой скетчбук 2022–2023, страница за страницей.", "lv": "Mana skiču burtnīca 2022–2023, lapu pa lapai."}},
     {"id": "bird", "gallery": "bird", "page": "/art-portfolio/bird/", "color": "#C9A24A",
      "title": {"en": "Pigeon Polly", "ru": "Голубь Полли", "lv": "Balodis Pollijs"},
      "note": {"en": "Pigeon Polly illustrations, 2019–2026.", "ru": "Иллюстрации с Полли, 2019–2026.", "lv": "Ilustrācijas ar Polliju, 2019–2026."}},

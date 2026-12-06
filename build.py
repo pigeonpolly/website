@@ -38,6 +38,7 @@ PAGES = [
      "Exhibitions and publications of Pigeon Polly art: on gallery walls and printed pages."),
     ("art-portfolio/anxiety", "Anxiety", "anxiety.html", "Anxiety, a series in ecolines."),
     ("art-portfolio/sketchbook", "Sketchbook Pages", "sketchbook.html", "Pages from my sketchbook."),
+    ("art-portfolio/sketchbook-2022-2023", "Sketchbook 2022–2023", "sb2022.html", "Alina Otkinska’s sketchbook from 2022–2023, page by page."),
     ("art-portfolio/snail", "Mr.Chew", "snail.html", "Mr.Chew the snail, illustrations 2023–2025."),
     ("art-portfolio/bird", "Pigeon Polly", "pigeon-polly.html", "Pigeon Polly illustrations 2019–2026."),  # галерея; bird.html — профиль птички (/bird/)
     ("art-portfolio/detective", "Mr.Titos", "detective.html", "Detective Mr.Titos."),
@@ -223,7 +224,7 @@ SECTION_HUB = {"play": ("games", "All games and the shop →"), "draw": ("challe
 TAB_ALIAS = {"bird": "flock", "garden": "flock", "shop": "games", "games": "games"}
 # подпись над заголовком для страниц раздела, которых нет в подменю
 CRUMB_ONLY = {"shop": ("play", "Bird market")}
-for _p in ("anxiety", "sketchbook", "snail", "bird", "detective", "halloween", "ai-art"):
+for _p in ("anxiety", "sketchbook", "sketchbook-2022-2023", "snail", "bird", "detective", "halloween", "ai-art"):
     TAB_ALIAS["art-portfolio/" + _p] = "art-portfolio"
 # подпункты, которых нет в выпадающем меню (а в подвале есть)
 MENU_HIDE = {}
@@ -320,7 +321,7 @@ def footer_html():
 GALLERY_LABELS = {
     "bird": "Pigeon Polly illustration", "snail": "Mr.Chew illustration", "detective": "Mr.Titos illustration",
     "halloween": "Pumpkin Family illustration", "anxiety": "Anxiety series, ecoline painting",
-    "sketchbook": "Sketchbook page", "ai-art": "AI art in the Pigeon Polly style",
+    "sketchbook": "Sketchbook page", "sb2022": "Sketchbook 2022–2023 page", "ai-art": "AI art in the Pigeon Polly style",
     "exhibitions": "Exhibition photo, The House of the Blackheads, Riga 2022",
     "publications": "Flora Fiction publication, 2023",
 }
@@ -358,6 +359,8 @@ def gallery_html(name):
         return wall_html()
     f = CONTENT / "galleries" / f"{name}.json"
     items = json.loads(f.read_text()) if f.exists() else []
+    if not items and name.startswith("sb"):  # годовой скетчбук: пустой, страницы Алина добавляет с сайта (palettes.js ищет .gallery)
+        return f'<div class="gallery" data-gallery="{name}"><p class="empty gal-soon">Pages are coming soon.</p></div>'
     if not items:
         return '<p class="empty">Gallery is coming soon.</p>'
     out = []
@@ -374,9 +377,12 @@ def gallery_html(name):
     return f'<div class="gallery" data-gallery="{name}">' + "\n".join(out) + "</div>"
 
 
-SK_T = {"en": ("The sketchbook", "Pick a <em>sketchbook</em>", "every notebook is a theme ↓", "The whole series →", "Themes"),
-        "ru": ("Скетчбук", "Выбери <em>тетрадку</em>", "каждая тетрадка — тема ↓", "Вся серия →", "Темы"),
-        "lv": ("Skiču burtnīca", "Izvēlies <em>burtnīcu</em>", "katra burtnīca ir tēma ↓", "Visa sērija →", "Tēmas")}
+SK_T = {"en": ("Sketchbooks", "My <em>sketchbooks</em>", "open any one to see all its pages ↓", "The whole series →", "Sketchbooks"),
+        "ru": ("Скетчбуки", "Мои <em>скетчбуки</em>", "открой любой, внутри все страницы ↓", "Вся серия →", "Скетчбуки"),
+        "lv": ("Skiču burtnīcas", "Manas <em>skiču burtnīcas</em>", "atver jebkuru, iekšā ir visas lapas ↓", "Visa sērija →", "Skiču burtnīcas")}
+
+
+SK_SHELF = {"en": ("By year", "By theme"), "ru": ("По годам", "По темам"), "lv": ("Pa gadiem", "Pa tēmām")}
 
 
 def sketchbook_html(lang="en"):
@@ -384,16 +390,26 @@ def sketchbook_html(lang="en"):
     разделы с сайта — meta sketchbook, их подставляет worker (sitePage); картины с сайта и 🗑 — palettes.js; вкладки и просмотр — sketchbook.js."""
     secs = [s for s in json.loads((CONTENT / "sketchbook.json").read_text())["sections"] if not s.get("hidden")]
     k, h2, hint, more, aria = SK_T[lang]
-    tabs, panels = [], []
+    shelf_y, shelf_t = SK_SHELF[lang]
+    years, themes, panels = [], [], []
     for i, s in enumerate(secs):
         sid, t, note = s["id"], esc(s["title"].get(lang) or s["title"]["en"]), esc(s["note"].get(lang) or s["note"]["en"])
         f = CONTENT / "galleries" / f'{s["gallery"]}.json'
         items = json.loads(f.read_text()) if f.exists() else []
         cover = s.get("cover") or (items[0]["thumb"] if items else "images/home/first-pigeon-polly.jpg")
-        on = i == 0
-        tabs.append(f'<button type="button" class="sk-tab" role="tab" id="skt-{sid}" data-sec="{sid}" aria-controls="sk-{sid}" aria-selected="{str(on).lower()}" style="--c:{esc(s.get("color", "#8A2638"))}">'
-                    f'<span class="sk-cov"><img src="/{esc(cover)}" alt="" loading="lazy" decoding="async"><i class="sk-n">{len(items)}</i></span>'
-                    f'<b data-sec-t="{sid}">{t}</b></button>')
+        # скетчбук со своей страницей серии — ссылка на неё (альбом), без страницы — открывает картины ниже (разделы с сайта, worker)
+        on = False
+        cov_html = (f'<span class="sk-cov"><img src="/{esc(cover)}" alt="" loading="lazy" decoding="async"><i class="sk-n">{len(items)}</i></span>'
+                    f'<b data-sec-t="{sid}">{t}</b>')
+        if s.get("shelf") == "years":  # годовой: объёмная обложка из фото, корешок с годами
+            cov_html = (f'<span class="sk-cov sk-3d"><span class="sk-face"><img src="/{esc(cover)}" alt="" loading="lazy" decoding="async"></span>'
+                        f'<span class="sk-spine">{esc(s.get("spine", ""))}</span><span class="sk-edge"></span><span class="sk-top"></span><i class="sk-n">{len(items)}</i></span>'
+                        f'<b data-sec-t="{sid}">{t}</b>')
+        tabs = years if s.get("shelf") == "years" else themes
+        if s.get("page"):
+            tabs.append(f'<a class="sk-tab" id="skt-{sid}" data-sec="{sid}" href="{esc(s["page"])}" style="--c:{esc(s.get("color", "#8A2638"))}">{cov_html}</a>')
+        else:
+            tabs.append(f'<button type="button" class="sk-tab" id="skt-{sid}" data-sec="{sid}" aria-controls="sk-{sid}" aria-selected="false" style="--c:{esc(s.get("color", "#8A2638"))}">{cov_html}</button>')
         link = f'<a class="sk-more" href="{esc(s["page"])}">{more}</a>' if s.get("page") else ""
         panels.append(f'<div class="sk-p" id="sk-{sid}" role="tabpanel" aria-labelledby="skt-{sid}" data-sec="{sid}" style="--c:{esc(s.get("color", "#8A2638"))}"{"" if on else " hidden"}>'
                       f'<div class="sk-ph"><h3 data-sec-t="{sid}">{t}</h3><p data-sec-n="{sid}">{note}</p>{link}</div>'
@@ -401,9 +417,9 @@ def sketchbook_html(lang="en"):
     # строка начинается с пробела: блок собран из данных, «Править страницу» его не трогает (mark_editable)
     return (f' <section class="skb" id="sketchbook"><div class="w">'
             f'<div class="hd5"><span class="k">{k}</span><h2>{h2}</h2><p class="hand sk-hint">{hint}</p></div>'
-            f'<div class="sk-tabs" role="tablist" aria-label="{aria}">{"".join(tabs)}</div>'
-            f'<div class="sk-panels">{"".join(panels)}</div></div></section>'
-            '<noscript><style>.sk-p[hidden]{display:block}</style></noscript>')
+            + (f'<h3 class="sk-shelf-h">{shelf_y}</h3><div class="sk-tabs sk-years" role="list" aria-label="{shelf_y}">{"".join(years)}</div>' if years else "")
+            + f'<h3 class="sk-shelf-h">{shelf_t}</h3><div class="sk-tabs sk-themes" role="list" aria-label="{shelf_t}">{"".join(themes)}</div>'
+            f'<div class="sk-panels">{"".join(panels)}</div></div></section>')
 
 
 _bust_cache = {}

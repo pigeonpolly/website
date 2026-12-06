@@ -185,7 +185,7 @@ function sketchRewrite(rw, cfg, lang) {
   const cs = cfg.custom.filter(c => !hid.has(c.id));
   if (!cs.length) return;
   const st = c => `--c:${c.color};order:${ord.has(c.id) ? ord.get(c.id) : 999}`;
-  rw.on('.sk-tabs', { element(el) { for (const c of cs) {
+  rw.on('.sk-tabs.sk-themes', { element(el) { for (const c of cs) {
     const art = cfg.art[c.id] || [], t = escH(nm(c.id, 't') || '…');
     el.append(`<button type="button" class="sk-tab" role="tab" id="skt-${c.id}" data-sec="${c.id}" aria-controls="sk-${c.id}" aria-selected="false" style="${st(c)}"><span class="sk-cov">${art.length ? `<img src="/media/art/${art[art.length - 1]}-800.jpg" alt="" loading="lazy">` : ''}<i class="sk-n">${art.length}</i></span><b data-sec-t="${c.id}">${t}</b></button>`, { html: true });
   } } });
@@ -549,7 +549,7 @@ async function newsHistory(env, u, limit = 12) {
 }
 
 // ---------- картины с сайта и очередь палитр для дней ЭКСТРА ----------
-const ART_GALLERIES = ['sketchbook', 'anxiety', 'bird', 'snail', 'detective', 'halloween', 'ai-art', 'other'];
+const ART_GALLERIES = ['sketchbook', 'sb2022', 'anxiety', 'bird', 'snail', 'detective', 'halloween', 'ai-art', 'other'];
 const EXTRA0 = 2026 * 12 + 9; // октябрь 2026 — первый месяц очереди (индекс 0)
 const extraMonth = (t = Date.now()) => { const d = new Date(t); return d.getUTCFullYear() * 12 + d.getUTCMonth() - EXTRA0; };
 const parseJ = (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } };

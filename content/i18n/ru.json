@@ -811,11 +811,7 @@
   ">Loading…<": ">Загрузка…<",
   "<h2>Talent is <em>a marketing trick</em></h2>": "<h2>Талант — <em>это маркетинговая уловка</em></h2>",
   ">I was sure only people born with a gift could learn to draw. I was wrong. It’s just like building muscle at the gym: all it takes is wanting to. And you’ve already found the gym — right here on my site.<": ">Я была уверена, что научиться рисовать может только тот, у кого с детства есть такой дар. Я ошибалась. Это то же самое, что качать мускулы в зале: всё, что от вас требуется, — желание. А тренажёрный зал вы уже нашли — у меня на сайте.<",
-  "Room 511</small><span>Art</span>": "Кабинет 511</small><span>Арт</span>",
-  "Room 511</small>Art</summary>": "Кабинет 511</small>Арт</summary>",
-  "<em>Room 511</em> — Art</p>": "<em>Кабинет 511</em> — Арт</p>",
   "Room 781</small><span>Games</span>": "Кабинет 781</small><span>Игры</span>",
-  "Room 781</small>Games</summary>": "Кабинет 781</small>Игры</summary>",
   "<em>Room 781</em> — Games</p>": "<em>Кабинет 781</em> — Игры</p>",
   "Room 101</small><span>Director</span>": "Кабинет 101</small><span>Директор</span>",
   "Room 101</small>Director</summary>": "Кабинет 101</small>Директор</summary>",
@@ -1239,5 +1235,9 @@
   ">Get the palette book on Ko-fi<": ">Купить книгу палитр на Ko-fi<",
   "for=\"pr-sort\">Sort<": "for=\"pr-sort\">Порядок<",
   "<option value=\"new\">Newest first</option>": "<option value=\"new\">Сначала новые</option>",
-  "<option value=\"old\">Oldest first</option>": "<option value=\"old\">Сначала старые</option>"
+  "<option value=\"old\">Oldest first</option>": "<option value=\"old\">Сначала старые</option>",
+  "Room 511</small><span>Sketchbook</span>": "Кабинет 511</small><span>Скетчбук</span>",
+  "<em>Room 511</em> — Sketchbook</p>": "<em>Кабинет 511</em> — Скетчбук</p>",
+  ">Pages are coming soon.<": ">Страницы скоро появятся.<",
+  "<h1>Sketchbook 2022–2023</h1>": "<h1>Скетчбук 2022–2023</h1>"
 }

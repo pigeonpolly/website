@@ -23,7 +23,7 @@
     close: { en: 'Close', ru: 'Закрыть', lv: 'Aizvērt' },
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const tabsBox = root.querySelector('.sk-tabs');
+  const tabsBox = root; // две полки (.sk-tabs.sk-years, .sk-tabs.sk-themes): нажатия ловим на всём блоке
   const tabs = () => [...root.querySelectorAll('.sk-tab')].sort((a, b) => (parseInt(getComputedStyle(a).order) || 0) - (parseInt(getComputedStyle(b).order) || 0));
   const panel = id => document.getElementById('sk-' + id);
 
@@ -33,20 +33,20 @@
     root.querySelectorAll('.sk-p').forEach(p => { const on = p.dataset.sec === id; p.hidden = !on; if (on) { p.classList.remove('sk-in'); void p.offsetWidth; p.classList.add('sk-in'); } });
   };
   tabsBox.addEventListener('click', e => {
-    const t = e.target.closest('.sk-tab'); if (!t) return;
+    const t = e.target.closest('.sk-tab'); if (!t || t.tagName === 'A') return; // скетчбук со страницей серии — обычная ссылка
     select(t.dataset.sec);
     try { history.replaceState(null, '', '#sk-' + t.dataset.sec); } catch (err) { /* без адреса */ }
     const p = panel(t.dataset.sec); if (p && p.getBoundingClientRect().top > innerHeight * .8) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   tabsBox.addEventListener('keydown', e => {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) || document.activeElement.tagName === 'A') return;
     const all = tabs(), i = all.indexOf(document.activeElement); if (i < 0) return;
     const j = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length;
     e.preventDefault(); select(all[j].dataset.sec, true);
   });
   const fromHash = () => { const m = location.hash.match(/^#sk-([a-z0-9-]+)$/); return m && panel(m[1]) ? m[1] : null; };
-  const first = tabs()[0];
-  const start = fromHash() || (first && first.dataset.sec);
+  // сразу ничего не раскрыто: обложки ведут в альбомы; картины ниже — только у разделов без страницы (по нажатию или #sk-id)
+  const start = fromHash();
   if (start) select(start);
   if (fromHash()) setTimeout(() => panel(start).scrollIntoView({ block: 'start' }), 80);
   addEventListener('hashchange', () => { const h = fromHash(); if (h) select(h); });
