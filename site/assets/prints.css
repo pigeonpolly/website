@@ -37,3 +37,4 @@ html.is-admin .pr-cal,html.cal27 .pr-cal{display:flex}
   .pr-g{grid-template-columns:1fr 1fr;gap:14px}
   .pr-c h2{font-size:18px}
 }
+.pr-clear:disabled{opacity:.4;cursor:default}

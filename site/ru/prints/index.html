@@ -125,9 +125,9 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/prints.css?v=e7d8a794">
+<link rel="stylesheet" href="/assets/prints.css?v=1cc0aada">
 <!-- /prints/ — магазин артов Алины для печати: карточка ведёт на страницу проекта работы (процесс + кнопка Ko-fi там) (Room 811 в меню вместо «Polly in Norway», Алина 29.11.2026). Товары — на Ko-fi.
-     Карточка календаря 2027 видна всем с 31.12.2026 00:01 по Риге (как /calendar-2027/): .pr-cal + html.cal27 / html.is-admin. docs/freebies.md -->
+     Карточка календаря 2027 видна всем с 31.12.2026 00:01 по Риге (как /calendar-2027/): .pr-cal + html.cal27 / html.is-admin. Порядок — новые сверху (data-added у карточки; новую карточку ставить первой). docs/freebies.md -->
 <section data-ppb="prints.1" class="pr-hero"><div class="w">
   <span class="k">магазин артов · печать дома</span>
   <h1>Картины <em>для вашей стены</em></h1>
@@ -137,47 +137,26 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 
 <section data-ppb="prints.2" class="pr-list"><div class="w">
   <div class="flt pr-flt">
+    <div class="flt-g"><button type="button" id="pr-clear" class="pr-clear" disabled>✕ Сбросить фильтры</button></div>
     <div class="flt-g"><label class="flt-l" for="pr-type">Вид</label>
       <select id="pr-type" class="pr-sel"><option value="">Все виды</option><option value="painting">Картины</option><option value="postcard">Открытки</option><option value="book">Книги</option><option value="calendar">Календари</option></select></div>
     <div class="flt-g"><label class="flt-l" for="pr-size">Размер</label>
       <select id="pr-size" class="pr-sel"><option value="">Все размеры</option><option value="a5">A5</option><option value="a3">A3</option><option value="5x7">5×7 дюймов</option><option value="8x10">8×10 дюймов</option><option value="letter">US Letter</option></select></div>
     <div class="flt-g"><button type="button" id="pr-free" aria-pressed="false">Только бесплатное</button></div>
+    <div class="flt-g"><label class="flt-l" for="pr-sort">Порядок</label>
+      <select id="pr-sort" class="pr-sel"><option value="new">Сначала новые</option><option value="old">Сначала старые</option></select></div>
     <p class="flt-st pr-none" hidden>Здесь пока ничего нет — <a href="#" id="pr-reset">show all</a>.</p>
   </div>
   <div class="pr-g">
-    <article class="pr-c pr-cal" data-type="calendar" data-sizes="a3">
-      <a class="pr-ph" href="/ru/calendar-2027/"><img src="/images/calendar-2027/t/11.jpg" alt="Hand-painted watercolour town for the 2027 calendar" width="480" height="640" loading="lazy"></a>
+    <article data-added="2026-12-06" class="pr-c" data-type="book" data-sizes="">
+      <a class="pr-ph" href="/ru/palette-book/"><img src="/images/palette-book/t/cover.jpg" alt="Цифровая книга палитр 172 Color Palettes: акварели, под каждой — шесть образцов цвета" width="480" height="600" loading="lazy"></a>
       <div class="pr-tx">
-        <p class="pr-tag">Календарь 2027 · A3 PDF</p>
-        <h2><a href="/ru/calendar-2027/">Целый год <em>на одной улице</em></a></h2>
-        <div class="pr-ft"><span class="pr-more">Как это сделано →</span></div>
-      </div>
-    </article>
-    <article class="pr-c" data-type="painting" data-sizes="a5 5x7 8x10 letter">
-      <a class="pr-ph" href="/ru/rolleicord/"><img src="/images/rolleicord/t/print.jpg" alt="Watercolour and ink painting of a vintage Rolleicord camera" width="456" height="640" loading="lazy"></a>
-      <div class="pr-tx">
-        <p class="pr-tag">Принт · A5 + размеры США</p>
-        <h2><a href="/ru/rolleicord/">Rolleicord <em>акварелью</em></a></h2>
-        <div class="pr-ft"><span class="pr-more">Смотреть картину →</span></div>
-      </div>
-    </article>
-    <article class="pr-c" data-type="painting" data-sizes="a5 5x7">
-      <a class="pr-ph" href="/ru/autumn-leaves/"><img src="/images/autumn-leaves/t/print.jpg" alt="Watercolour painting of Pigeon Polly with a mug of tea on an autumn train" width="640" height="453" loading="lazy"></a>
-      <div class="pr-tx">
-        <p class="pr-tag">Принт · A5 + 7×5 дюймов</p>
-        <h2><a href="/ru/autumn-leaves/">Осенние листья <em>и чашка чая</em></a></h2>
-        <div class="pr-ft"><span class="pr-more">Смотреть картину →</span></div>
-      </div>
-    </article>
-    <article class="pr-c" data-type="book" data-sizes="" data-free="1">
-      <a class="pr-ph" href="/ru/world-breakfasts/"><span class="pr-free">Бесплатно</span><img src="/images/world-breakfasts/t/01.jpg" alt="Watercolour cover of the World Breakfasts coloring book" width="480" height="640" loading="lazy"></a>
-      <div class="pr-tx">
-        <p class="pr-tag">Раскраска · PDF</p>
-        <h2><a href="/ru/world-breakfasts/">Завтраки мира — <em>раскраска</em></a></h2>
+        <p class="pr-tag">Книга палитр · PDF + Procreate</p>
+        <h2><a href="/ru/palette-book/">172 палитры <em>из моих картин</em></a></h2>
         <div class="pr-ft"><span class="pr-more">Смотреть книгу →</span></div>
       </div>
     </article>
-    <article class="pr-c" data-type="book" data-sizes="">
+    <article data-added="2026-12-06" class="pr-c" data-type="book" data-sizes="">
       <a class="pr-ph" href="/ru/persimmon/"><img src="/images/persimmon/t/cover.jpg" alt="Cover of the artbook I Cried Over a Persimmon with watercolour persimmons" width="480" height="480" loading="lazy"></a>
       <div class="pr-tx">
         <p class="pr-tag">Артбук · PDF · 250 страниц</p>
@@ -185,12 +164,36 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
         <div class="pr-ft"><span class="pr-more">Заглянуть внутрь →</span></div>
       </div>
     </article>
-    <article class="pr-c" data-type="book" data-sizes="">
-      <a class="pr-ph" href="https://ko-fi.com/s/232fd2e9cc" target="_blank" rel="noopener"><img src="/images/palette-book/t/cover.jpg" alt="Цифровая книга палитр 172 Color Palettes: акварели, под каждой — шесть образцов цвета" width="480" height="600" loading="lazy"></a>
+    <article data-added="2026-11-29" class="pr-c" data-type="book" data-sizes="" data-free="1">
+      <a class="pr-ph" href="/ru/world-breakfasts/"><span class="pr-free">Бесплатно</span><img src="/images/world-breakfasts/t/01.jpg" alt="Watercolour cover of the World Breakfasts coloring book" width="480" height="640" loading="lazy"></a>
       <div class="pr-tx">
-        <p class="pr-tag">Книга палитр · PDF + Procreate</p>
-        <h2><a href="https://ko-fi.com/s/232fd2e9cc" target="_blank" rel="noopener">172 палитры <em>из моих картин</em></a></h2>
-        <div class="pr-ft"><span class="pr-more">Смотреть на Ko-fi →</span></div>
+        <p class="pr-tag">Раскраска · PDF</p>
+        <h2><a href="/ru/world-breakfasts/">Завтраки мира — <em>раскраска</em></a></h2>
+        <div class="pr-ft"><span class="pr-more">Смотреть книгу →</span></div>
+      </div>
+    </article>
+    <article data-added="2026-11-29" class="pr-c" data-type="painting" data-sizes="a5 5x7">
+      <a class="pr-ph" href="/ru/autumn-leaves/"><img src="/images/autumn-leaves/t/print.jpg" alt="Watercolour painting of Pigeon Polly with a mug of tea on an autumn train" width="640" height="453" loading="lazy"></a>
+      <div class="pr-tx">
+        <p class="pr-tag">Принт · A5 + 7×5 дюймов</p>
+        <h2><a href="/ru/autumn-leaves/">Осенние листья <em>и чашка чая</em></a></h2>
+        <div class="pr-ft"><span class="pr-more">Смотреть картину →</span></div>
+      </div>
+    </article>
+    <article data-added="2026-11-29" class="pr-c" data-type="painting" data-sizes="a5 5x7 8x10 letter">
+      <a class="pr-ph" href="/ru/rolleicord/"><img src="/images/rolleicord/t/print.jpg" alt="Watercolour and ink painting of a vintage Rolleicord camera" width="456" height="640" loading="lazy"></a>
+      <div class="pr-tx">
+        <p class="pr-tag">Принт · A5 + размеры США</p>
+        <h2><a href="/ru/rolleicord/">Rolleicord <em>акварелью</em></a></h2>
+        <div class="pr-ft"><span class="pr-more">Смотреть картину →</span></div>
+      </div>
+    </article>
+    <article data-added="2026-11-29" class="pr-c pr-cal" data-type="calendar" data-sizes="a3">
+      <a class="pr-ph" href="/ru/calendar-2027/"><img src="/images/calendar-2027/t/11.jpg" alt="Hand-painted watercolour town for the 2027 calendar" width="480" height="640" loading="lazy"></a>
+      <div class="pr-tx">
+        <p class="pr-tag">Календарь 2027 · A3 PDF</p>
+        <h2><a href="/ru/calendar-2027/">Целый год <em>на одной улице</em></a></h2>
+        <div class="pr-ft"><span class="pr-more">Как это сделано →</span></div>
       </div>
     </article>
     <article class="pr-c pr-soon">
@@ -201,7 +204,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     </article>
   </div>
 </div></section>
-<script src="/assets/prints.js?v=12737af6" defer></script>
+<script src="/assets/prints.js?v=fdfb74a6" defer></script>
 
 </main>
 <footer class="ft2"><div class="w">
@@ -217,7 +220,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/" data-f>Челлендж дня</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="272">v272 · 06.12 10:46</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="273">v273 · 06.12 11:01</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>

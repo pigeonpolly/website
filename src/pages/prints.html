@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="/assets/prints.css">
 <!-- /prints/ — магазин артов Алины для печати: карточка ведёт на страницу проекта работы (процесс + кнопка Ko-fi там) (Room 811 в меню вместо «Polly in Norway», Алина 29.11.2026). Товары — на Ko-fi.
-     Карточка календаря 2027 видна всем с 31.12.2026 00:01 по Риге (как /calendar-2027/): .pr-cal + html.cal27 / html.is-admin. docs/freebies.md -->
+     Карточка календаря 2027 видна всем с 31.12.2026 00:01 по Риге (как /calendar-2027/): .pr-cal + html.cal27 / html.is-admin. Порядок — новые сверху (data-added у карточки; новую карточку ставить первой). docs/freebies.md -->
 <section class="pr-hero"><div class="w">
   <span class="k">art shop · print at home</span>
   <h1>Paintings <em>for your wall</em></h1>
@@ -10,47 +10,26 @@
 
 <section class="pr-list"><div class="w">
   <div class="flt pr-flt">
+    <div class="flt-g"><button type="button" id="pr-clear" class="pr-clear" disabled>✕ Reset filters</button></div>
     <div class="flt-g"><label class="flt-l" for="pr-type">Type</label>
       <select id="pr-type" class="pr-sel"><option value="">All types</option><option value="painting">Paintings</option><option value="postcard">Postcards</option><option value="book">Books</option><option value="calendar">Calendars</option></select></div>
     <div class="flt-g"><label class="flt-l" for="pr-size">Size</label>
       <select id="pr-size" class="pr-sel"><option value="">All sizes</option><option value="a5">A5</option><option value="a3">A3</option><option value="5x7">5×7 in</option><option value="8x10">8×10 in</option><option value="letter">US Letter</option></select></div>
     <div class="flt-g"><button type="button" id="pr-free" aria-pressed="false">Free only</button></div>
+    <div class="flt-g"><label class="flt-l" for="pr-sort">Sort</label>
+      <select id="pr-sort" class="pr-sel"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
     <p class="flt-st pr-none" hidden>Nothing here yet — <a href="#" id="pr-reset">show all</a>.</p>
   </div>
   <div class="pr-g">
-    <article class="pr-c pr-cal" data-type="calendar" data-sizes="a3">
-      <a class="pr-ph" href="/calendar-2027/"><img src="/images/calendar-2027/t/11.jpg" alt="Hand-painted watercolour town for the 2027 calendar" width="480" height="640" loading="lazy"></a>
+    <article data-added="2026-12-06" class="pr-c" data-type="book" data-sizes="">
+      <a class="pr-ph" href="/palette-book/"><img src="/images/palette-book/t/cover.jpg" alt="The digital palette book 172 Color Palettes: watercolour paintings with six colour swatches under each" width="480" height="600" loading="lazy"></a>
       <div class="pr-tx">
-        <p class="pr-tag">Calendar 2027 · A3 PDF</p>
-        <h2><a href="/calendar-2027/">A whole year on <em>one street</em></a></h2>
-        <div class="pr-ft"><span class="pr-more">How it was made →</span></div>
-      </div>
-    </article>
-    <article class="pr-c" data-type="painting" data-sizes="a5 5x7 8x10 letter">
-      <a class="pr-ph" href="/rolleicord/"><img src="/images/rolleicord/t/print.jpg" alt="Watercolour and ink painting of a vintage Rolleicord camera" width="456" height="640" loading="lazy"></a>
-      <div class="pr-tx">
-        <p class="pr-tag">Art print · A5 + US sizes</p>
-        <h2><a href="/rolleicord/">Rolleicord <em>in watercolour</em></a></h2>
-        <div class="pr-ft"><span class="pr-more">See the painting →</span></div>
-      </div>
-    </article>
-    <article class="pr-c" data-type="painting" data-sizes="a5 5x7">
-      <a class="pr-ph" href="/autumn-leaves/"><img src="/images/autumn-leaves/t/print.jpg" alt="Watercolour painting of Pigeon Polly with a mug of tea on an autumn train" width="640" height="453" loading="lazy"></a>
-      <div class="pr-tx">
-        <p class="pr-tag">Art print · A5 + 7×5 in</p>
-        <h2><a href="/autumn-leaves/">Autumn leaves, <em>a cup of tea</em></a></h2>
-        <div class="pr-ft"><span class="pr-more">See the painting →</span></div>
-      </div>
-    </article>
-    <article class="pr-c" data-type="book" data-sizes="" data-free="1">
-      <a class="pr-ph" href="/world-breakfasts/"><span class="pr-free">Free</span><img src="/images/world-breakfasts/t/01.jpg" alt="Watercolour cover of the World Breakfasts coloring book" width="480" height="640" loading="lazy"></a>
-      <div class="pr-tx">
-        <p class="pr-tag">Coloring book · PDF</p>
-        <h2><a href="/world-breakfasts/">World Breakfasts, <em>to colour</em></a></h2>
+        <p class="pr-tag">Palette book · PDF + Procreate</p>
+        <h2><a href="/palette-book/">172 colour palettes <em>from my paintings</em></a></h2>
         <div class="pr-ft"><span class="pr-more">See the book →</span></div>
       </div>
     </article>
-    <article class="pr-c" data-type="book" data-sizes="">
+    <article data-added="2026-12-06" class="pr-c" data-type="book" data-sizes="">
       <a class="pr-ph" href="/persimmon/"><img src="/images/persimmon/t/cover.jpg" alt="Cover of the artbook I Cried Over a Persimmon with watercolour persimmons" width="480" height="480" loading="lazy"></a>
       <div class="pr-tx">
         <p class="pr-tag">Artbook · PDF · 250 pages</p>
@@ -58,12 +37,36 @@
         <div class="pr-ft"><span class="pr-more">Look inside →</span></div>
       </div>
     </article>
-    <article class="pr-c" data-type="book" data-sizes="">
-      <a class="pr-ph" href="https://ko-fi.com/s/232fd2e9cc" target="_blank" rel="noopener"><img src="/images/palette-book/t/cover.jpg" alt="The digital palette book 172 Color Palettes: watercolour paintings with six colour swatches under each" width="480" height="600" loading="lazy"></a>
+    <article data-added="2026-11-29" class="pr-c" data-type="book" data-sizes="" data-free="1">
+      <a class="pr-ph" href="/world-breakfasts/"><span class="pr-free">Free</span><img src="/images/world-breakfasts/t/01.jpg" alt="Watercolour cover of the World Breakfasts coloring book" width="480" height="640" loading="lazy"></a>
       <div class="pr-tx">
-        <p class="pr-tag">Palette book · PDF + Procreate</p>
-        <h2><a href="https://ko-fi.com/s/232fd2e9cc" target="_blank" rel="noopener">172 colour palettes <em>from my paintings</em></a></h2>
-        <div class="pr-ft"><span class="pr-more">See it on Ko-fi →</span></div>
+        <p class="pr-tag">Coloring book · PDF</p>
+        <h2><a href="/world-breakfasts/">World Breakfasts, <em>to colour</em></a></h2>
+        <div class="pr-ft"><span class="pr-more">See the book →</span></div>
+      </div>
+    </article>
+    <article data-added="2026-11-29" class="pr-c" data-type="painting" data-sizes="a5 5x7">
+      <a class="pr-ph" href="/autumn-leaves/"><img src="/images/autumn-leaves/t/print.jpg" alt="Watercolour painting of Pigeon Polly with a mug of tea on an autumn train" width="640" height="453" loading="lazy"></a>
+      <div class="pr-tx">
+        <p class="pr-tag">Art print · A5 + 7×5 in</p>
+        <h2><a href="/autumn-leaves/">Autumn leaves, <em>a cup of tea</em></a></h2>
+        <div class="pr-ft"><span class="pr-more">See the painting →</span></div>
+      </div>
+    </article>
+    <article data-added="2026-11-29" class="pr-c" data-type="painting" data-sizes="a5 5x7 8x10 letter">
+      <a class="pr-ph" href="/rolleicord/"><img src="/images/rolleicord/t/print.jpg" alt="Watercolour and ink painting of a vintage Rolleicord camera" width="456" height="640" loading="lazy"></a>
+      <div class="pr-tx">
+        <p class="pr-tag">Art print · A5 + US sizes</p>
+        <h2><a href="/rolleicord/">Rolleicord <em>in watercolour</em></a></h2>
+        <div class="pr-ft"><span class="pr-more">See the painting →</span></div>
+      </div>
+    </article>
+    <article data-added="2026-11-29" class="pr-c pr-cal" data-type="calendar" data-sizes="a3">
+      <a class="pr-ph" href="/calendar-2027/"><img src="/images/calendar-2027/t/11.jpg" alt="Hand-painted watercolour town for the 2027 calendar" width="480" height="640" loading="lazy"></a>
+      <div class="pr-tx">
+        <p class="pr-tag">Calendar 2027 · A3 PDF</p>
+        <h2><a href="/calendar-2027/">A whole year on <em>one street</em></a></h2>
+        <div class="pr-ft"><span class="pr-more">How it was made →</span></div>
       </div>
     </article>
     <article class="pr-c pr-soon">
