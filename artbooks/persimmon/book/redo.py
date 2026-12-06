@@ -921,3 +921,8 @@ INS['2025 · прачечная'] = [
    + st('<p>A week after the strawberry — more berries.</p>', 62, 210, 460, 18)
    + hand('held up against the wall →', 62, 620, 500, 34, -3)
    + IMG('x_cloud', 856, 0, 776, 816, fy=.55), fr='#fff')]
+INS['2025 · прачечная'][1] = S('2025 · 29 июня: морошка', '#E9E2DA', '#E9E2DA',
+   sm('29 june 2025', 62, 70) + ttl('Cloudberries', 58, 96, 600, 72)
+   + st('<p>A week after the strawberry — more berries.</p>', 62, 210, 500, 18)
+   + hand('held up against the wall →', 62, 620, 500, 34, -3)
+   + IMG('x_cloud', 682, 0, 950, 816, fy=.62), fr='#fff')
