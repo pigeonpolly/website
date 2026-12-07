@@ -141,9 +141,11 @@
   function reach() { let r = 0; UNITS.forEach((u, i) => { if (S.k[u.id] || lvTest(u.lvl)) r = Math.max(r, i); if (unitPassed(u)) r = Math.max(r, i + 1); }); return r; }
   const unitOpen = u => UNITS.indexOf(u) <= reach();
   function blockOpen(id) {
-    const u = byId(id.replace(BID, '')); if (!u || unitPassed(u)) return true;
+    // строго по порядку (Алина 07.12.2026): раньше при 80 % урока открывалось всё сразу и в конце «вдруг» находилось несделанное.
+    // Всё, что уже открывалось (есть результат), остаётся открытым — прогресс не теряется; тест уровня или пароль урока — открыто всё.
+    const u = byId(id.replace(BID, '')); if (!u || S.k[u.id] || lvTest(u.lvl)) return true;
     const ch = blocksOf(u); let r = 0;
-    ch.forEach((x, i) => { if (S.k[x]) r = Math.max(r, i); if ((S.d[x] || 0) >= PASS) r = Math.max(r, i + 1); });
+    ch.forEach((x, i) => { if (S.k[x] || S.d[x] != null) r = Math.max(r, i); if ((S.d[x] || 0) >= PASS) r = Math.max(r, i + 1); });
     return ch.indexOf(id) <= r;
   }
   const pwHTML = (key, what) => `<details class="pw"><summary>Пропустить с паролем админа</summary><form data-pwf="${esc(key)}"><input type="password" inputmode="numeric" autocomplete="current-password" placeholder="пароль (PIN) админа" aria-label="пароль админа"><button class="btn small">Открыть ${what}</button><span class="note-s" data-pwm></span></form></details>`;
@@ -699,7 +701,8 @@
     return out;
   }
   function mkGroups(u) { return [{ t: 'mk', q: [...((NOTES[u.id] || {}).mk || []), ...mkAuto(u)] }]; }
-  function listenItems(u) {
+  function listenItems(u) { // с зерном: у урока всегда одни и те же задания на слух (не «новое» при каждом заходе)
+    const r = rng(u.id + ':l'), shuffle = a => sshuffle(a, r);
     const sents = shuffle([...(u.exm || []).map(x => x[0]), ...(u.words || []).map(w => w[2]).filter(Boolean)].filter(x => x.split(' ').length <= 12)).slice(0, 3);
     const ws = shuffle((u.words || []).filter(w => !/[\/…]/.test(w[0]))).slice(0, 2), trs = (u.words || []).map(w => w[1]);
     const spk = shuffle((u.exm || []).map(x => x[0]).filter(x => !sents.includes(x)))[0];

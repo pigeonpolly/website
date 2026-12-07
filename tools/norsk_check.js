@@ -98,6 +98,12 @@ const TYPES = ['gap', 'choice', 'order', 'fix', 'tr', 'tf', 'mk'], SHOWS = ['ord
     await pg.evaluate(id => { location.hash = 'u/' + id; }, u.id); await pg.waitForTimeout(30);
     if (await pg.$('[data-pwf="' + u.id + '"]')) { bad.push(`${u.id}: закрыт, хотя предыдущие пройдены`); continue; }
     blocks += await solve();
+    // блоки после «Письма» (строгий порядок): письмо засчитываем напрямую и решаем то, что открылось
+    if (await pg.evaluate(id => { const u = UNITS.find(x => x.id === id); if (!u || !u.write) return false; window.NO_DEBUG.state().d[id + '-w'] = 100; return true; }, u.id)) {
+      await pg.evaluate(() => { location.hash = 'dict'; }); await pg.waitForTimeout(20);
+      await pg.evaluate(id => { location.hash = 'u/' + id; }, u.id); await pg.waitForTimeout(30);
+      blocks += await solve();
+    }
     const sc = await pg.evaluate(id => { const S = window.NO_DEBUG.state(); return UNITS.find(x => x.id === id) && Object.keys(S.d).filter(k => k.startsWith(id + '-')).length; }, u.id);
     if (!sc) bad.push(`${u.id}: ни один блок не засчитан`);
   }
