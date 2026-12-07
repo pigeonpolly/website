@@ -288,8 +288,8 @@
     }
     if (t === 'fix') return `<li data-n="${n}"><div>${fmt(p[0])}</div><input class="line" value="${esc(p[0])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="исправленное предложение"></li>`;
     if (t === 'tr') return `<li data-n="${n}"><div class="ru-q">${fmt(p[0])}</div><input class="line" placeholder="по-норвежски…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="перевод"></li>`;
-    if (t === 'ls') return `<li data-n="${n}"><div class="lsn">${canSay ? `<button type="button" class="btn small" data-say="${esc(p[0])}">🔊 Послушать</button><button type="button" class="btn small" data-say="${esc(p[0])}" data-slow>🐢 Медленно</button>` : `<i class="en">${esc(p[0])}</i>`}</div><input class="line" placeholder="запишите, что услышали…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="что услышали"></li>`;
-    if (t === 'lc') return `<li data-n="${n}"><div class="lsn">${canSay ? `<button type="button" class="btn small" data-say="${esc(p[0])}">🔊 Послушать слово</button>` : `<i class="en">${esc(p[0])}</i>`} — что оно значит?</div>${shuffle(p.slice(1)).map(o => `<label class="opt"><input type="radio" name="o${uid}-${n}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</li>`;
+    if (t === 'ls') return `<li data-n="${n}"><div class="lsn">${canSay ? `<button type="button" class="btn small" data-say="${esc(p[0])}" data-rec>🔊 Послушать</button><button type="button" class="btn small" data-say="${esc(p[0])}" data-rec data-slow>🐢 Медленно</button>` : `<i class="en">${esc(p[0])}</i>`}</div><input class="line" placeholder="запишите, что услышали…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="что услышали"></li>`;
+    if (t === 'lc') return `<li data-n="${n}"><div class="lsn">${canSay ? `<button type="button" class="btn small" data-say="${esc(p[0])}" data-rec>🔊 Послушать слово</button>` : `<i class="en">${esc(p[0])}</i>`} — что оно значит?</div>${shuffle(p.slice(1)).map(o => `<label class="opt"><input type="radio" name="o${uid}-${n}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</li>`;
     if (t === 'sp') return `<li data-n="${n}"><div class="${p[0] === p[1] ? 'en-q' : 'ru-q'}">${p[0] === p[1] ? '<span class="note-s">Прочитайте вслух:</span> <i class="en">' + esc(p[0]) + '</i> ' + sayBtn(p[0]) : fmt(p[0])}</div><div class="lsn">${canRec ? '<button type="button" class="btn small" data-mic>🎤 Сказать</button>' : '<span class="note-s">микрофона нет — напишите, что сказали бы</span>'}<input class="line" placeholder="${canRec ? 'тут появится сказанное (можно поправить)' : 'по-норвежски…'}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="сказанное"></div></li>`;
     if (t === 'mk') { const need = needsOf(it); return `<li data-n="${n}"><div class="ru-q">${fmt(p[0])}</div>${need.length ? `<div class="need">${need.map(x => `<span>${esc(x.split('/')[0])}</span>`).join('')}</div>` : ''}${['A1', 'A2'].includes(lvNow()) && p[2] ? `<div class="note-s sample">Образец: <i class="en">${esc(p[2])}</i> ${sayBtn(p[2])} — можно взять его и поменять одно-два слова на свои.</div>` : ''}<textarea class="mk" rows="2" lang="nb" spellcheck="true" placeholder="${lvNow() === 'A1' ? 'Можно коротко: 2–4 слова…' : 'Пишите по-норвежски…'}" aria-label="своё предложение"></textarea></li>`; }
     return '';
@@ -540,10 +540,18 @@
     const v = speechSynthesis.getVoices().find(v => /^(nb|no)[-_]/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^(nb|no|nn)/i.test(v.lang)); if (v) m.voice = v;
     speechSynthesis.speak(m);
   }
-  async function say(text, slow) {
+  // задания на слух (ls, lc; data-rec) — готовые записи site/assets/norsk-tts/<sha1[:16]>.mp3 (tools/norsk_tts.py), без генерации
+  async function recSrc(text) {
+    if (!(window.crypto && crypto.subtle)) return null;
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text)))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
+    const r = await fetch('/assets/norsk-tts/' + h + '.mp3'); if (!r.ok) return null;
+    return URL.createObjectURL(await r.blob());
+  }
+  async function say(text, slow, rec) {
     hush(); const n = sayN;
     try {
       let src = audioCache.get(text);
+      if (!src && rec) { src = await recSrc(text).catch(() => null); if (src) audioCache.set(text, src); }
       if (!src) {
         const r = await fetch('/api/norsk/tts?t=' + encodeURIComponent(text), { credentials: 'same-origin' });
         if (!r.ok) throw new Error('tts');
@@ -1273,7 +1281,7 @@
     if (fh && !t.closest('button:not(.wfold)')) { const box = fh.closest('.exb, .write'); if (box.classList.contains('fold') || box.classList.contains('foldable') || (S.d[box.dataset.b || box.dataset.w] || 0) >= PASS) box.classList.toggle('fold'); return; }
     const tb = t.closest('[data-tobook]'); if (tb) { e.preventDefault(); const el = $('#book'); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }
     const mic = t.closest('[data-mic]'); if (mic) { listen(mic); return; }
-    const sb = t.closest('[data-say]'); if (sb) { say(sb.dataset.say, sb.dataset.slow !== undefined); return; }
+    const sb = t.closest('[data-say]'); if (sb) { say(sb.dataset.say, sb.dataset.slow !== undefined, sb.dataset.rec !== undefined); return; }
     const lvb = t.closest('#toc li.lvl > button'); if (lvb) { const li = lvb.parentElement; li.classList.toggle('open'); lvb.setAttribute('aria-expanded', li.classList.contains('open')); return; }
     if (t.closest('[data-retest]')) { e.preventDefault(); route(); return; }
     const act = t.closest('[data-act]');
