@@ -34,11 +34,11 @@ async def edge(text, kind):
 
 
 async def synth(text, kind):
-    for attempt in range(14):
+    for attempt in range(40):  # сервис часто закрывает соединение сразу — повторяем быстро
         try:
-            return await asyncio.wait_for(edge(text, kind), 30 + len(text) // 40)
+            return await asyncio.wait_for(edge(text, kind), 20)
         except Exception:
-            await asyncio.sleep(1 + attempt)
+            await asyncio.sleep(0.3 + attempt * 0.1)
     return None
 
 
