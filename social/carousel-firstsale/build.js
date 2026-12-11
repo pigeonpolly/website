@@ -26,9 +26,9 @@ ${t(60,1110,`one in a ${c(PINK,'tie')},<br>one in a ${c(YEL,'yellow t-shirt')}`,
 ${t(60,70,`and some go to ${c(PINK,'strangers')}<br><span style="font-size:38px">february 2022, postcards</span>`,'',`font-size:58px`)}
 ${t(60,1080,`a painting leaves riga and lands<br>in a stranger’s mailbox on the<br>${c(YEL,'other side of the world')} ✉️`,'',`font-size:40px`)}${wm(1300)}`,
 `<div class="bg" style="background-image:url(${P}y22_cats.jpg);filter:blur(30px) brightness(.45);transform:scale(1.2)"></div>
-${t(60,60,`your turn:<br>${c(YEL,'what should i draw?')}`,'',`font-size:58px`)}
-<div style="position:absolute;left:300px;top:250px;width:480px;height:936px;border-radius:44px;overflow:hidden;transform:rotate(3deg);box-shadow:0 24px 60px rgba(0,0,0,.55);border:10px solid #111;background:url(${D}requests.png) top/cover"></div>
-${t(60,1200,`${c(PINK,'pigeonpolly.com/requests')}`,'d',`font-size:40px`)}${wm(1300)}`];
+${t(60,60,`want one ${c(YEL,'on your wall')}?`,'',`font-size:58px`)}
+<div style="position:absolute;left:300px;top:250px;width:480px;height:936px;border-radius:44px;overflow:hidden;transform:rotate(3deg);box-shadow:0 24px 60px rgba(0,0,0,.55);border:10px solid #111;background:url(${D}prints.png) top/cover"></div>
+${t(60,1200,`${c(PINK,'pigeonpolly.com/prints')}`,'d',`font-size:40px`)}${wm(1300)}`];
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1350}});const f=path.join(__dirname,'_t.html');
 for(let i=0;i<S.length;i++){fs.writeFileSync(f,`<html><head><meta charset="utf-8"><style>${css}</style></head><body>${S[i]}</body></html>`);
 await pg.goto('file://'+f,{waitUntil:'load'});await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(200);
