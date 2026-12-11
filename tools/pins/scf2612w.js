@@ -176,6 +176,20 @@ h1{font:600 ${p.h.length > 18 ? 68 : 80}px/1.02 Fraunces;letter-spacing:-.03em;m
 <div class="by">${esc(p.by || (A[p.art][0].startsWith('sketchbook/') ? 'sketchbook by Pigeon Polly' : 'art by Pigeon Polly'))}</div>` };
 }
 T.pal = T.royal = T.glass = cls;
+// открытый список на месяц / 30 тем (как №190 «Cozy November», «31 winter evening things to draw» — лучше всего набирают)
+const GT = { ink: ['#1E2638', '#2A3449', '#9FB4D9'], brown: ['#2B1F1C', '#3A2B26', '#E6B04A'], plum: ['#2A1A2C', '#3A2840', '#F2A7C3'], teal: ['#14302F', '#1F4240', '#F2C14E'] };
+T.popen = (p, n) => {
+  const [bg, card, acc] = GT[p.th || 'brown'], N = p.items.length, rows = Math.ceil(N / 5), top = 640, ch = Math.floor((1390 - top - 20 - (rows - 1) * 10) / rows);
+  const a = art(p.art, 1000, 1000);
+  return { fg: '#F6ECDF', mut: '#BFAEA6', logo: 'white-only', css: `body{background:${bg};color:#F6ECDF}
+.tp{position:absolute;left:0;right:0;top:0;height:470px;background:url('${a.url}') ${p.pos || '50% 50%'}/cover no-repeat}.tp:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,${bg}00 35%,${bg})}
+.hd{position:absolute;left:56px;right:56px;top:395px}.pill{display:inline-block;background:#F6ECDF;color:${bg};font:700 22px Karla;letter-spacing:.24em;padding:12px 24px;border-radius:30px}
+h1{font:600 ${p.h.join('').length > 34 ? 62 : 70}px/1.02 Fraunces;letter-spacing:-.02em;margin-top:18px}h1 i{font-style:italic;font-weight:400;color:${acc}}
+.gr{position:absolute;left:44px;right:44px;top:${top}px;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:${ch}px;gap:10px}
+.gr div{background:${card};border-radius:10px;padding:8px 11px;overflow:hidden}.gr b{display:block;font:italic 400 ${ch > 118 ? 30 : 25}px/1 Fraunces;color:${acc}}.gr span{display:block;font:500 ${ch > 118 ? 23 : 21}px/1.12 Karla;margin-top:${ch > 118 ? 8 : 5}px}`,
+    html: `<div class="tp"></div><div class="hd"><span class="pill">${esc(p.kick)}</span><h1>${esc(p.h[0])}<i>${esc(p.h[1])}</i>${esc(p.h[2])}</h1></div>
+<div class="gr">${p.items.map((q, i) => `<div><b>${i + 1}</b><span>${esc(q)}</span></div>`).join('')}</div>` };
+};
 const BOARDS = [...D.BOARDS, 'Pigeon Aesthetic'];
 const PAL = new Set(['pal', 'royal', 'glass']);
 const CARDS = D.cards.map((p, i) => {
@@ -197,7 +211,7 @@ if (require.main === module) (async () => {
     const r = T[c.p.t](c.p, c.n);
     fs.writeFileSync(tmp, `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${BASE}${r.css}</style></head><body>${r.html}${foot(c.n, r.fg, r.mut, r.logo)}</body></html>`);
     await page.goto('file://' + tmp, { waitUntil: 'networkidle' }); await page.evaluate(() => document.fonts.ready);
-    const chk = await page.evaluate(() => { const ft = document.querySelector('.ft').getBoundingClientRect().top; let m = 0; document.querySelectorAll('.pg > *').forEach(e => { m = Math.max(m, e.getBoundingClientRect().bottom); }); let ov = 0; document.querySelectorAll('.ls div, .sw p, .dr span').forEach(e => { if (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2) ov++; }); return [m - ft, ov]; });
+    const chk = await page.evaluate(() => { const ft = document.querySelector('.ft').getBoundingClientRect().top; let m = 0; document.querySelectorAll('.pg > *').forEach(e => { m = Math.max(m, e.getBoundingClientRect().bottom); }); let ov = 0; document.querySelectorAll('.ls div, .sw p, .dr span, .gr div').forEach(e => { if (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2) ov++; }); return [m - ft, ov]; });
     if (chk[0] > 2) console.log('⚠ card', c.n, c.p.t, 'наезжает на подвал на', Math.round(chk[0]));
     if (chk[1]) console.log('⚠ card', c.n, c.p.t, 'текст не влез в', chk[1]);
     await page.screenshot({ path: path.join(out, c.file), type: 'jpeg', quality: 86 });
