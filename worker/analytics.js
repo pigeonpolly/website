@@ -7,8 +7,13 @@ export const ANALYTICS_TABLES = [
   // чтение статьи: один человек (суточный vid) — одна строка на статью за день; s и t — наибольшие за день
   'CREATE TABLE IF NOT EXISTS reads (day TEXT NOT NULL, vid TEXT NOT NULL, path TEXT NOT NULL, ts INTEGER, sec INTEGER DEFAULT 0, depth INTEGER DEFAULT 0, PRIMARY KEY (day, vid, path))',
   'CREATE INDEX IF NOT EXISTS visits_path ON visits(path, day)',
+  // время на любой странице (11.12.2026): один человек (суточный vid) — одна строка на страницу за день, sec — наибольшее за день
+  'CREATE TABLE IF NOT EXISTS stays (day TEXT NOT NULL, vid TEXT NOT NULL, path TEXT NOT NULL, ts INTEGER, sec INTEGER DEFAULT 0, PRIMARY KEY (day, vid, path))',
+  'CREATE INDEX IF NOT EXISTS visits_ts ON visits(ts)',
 ];
-export const ANALYTICS_ALTER = ['ALTER TABLE visits ADD COLUMN rpath TEXT']; // rpath — путь страницы нашего сайта, с которой перешли (внутренний переход)
+// rpath — путь страницы нашего сайта, с которой перешли (внутренний переход);
+// vk — в который по счёту день этот браузер на сайте (счётчик в localStorage, без id; 1 — новый человек); member — вошедшая птичка (без id)
+export const ANALYTICS_ALTER = ['ALTER TABLE visits ADD COLUMN rpath TEXT', 'ALTER TABLE visits ADD COLUMN vk INTEGER', 'ALTER TABLE visits ADD COLUMN member INTEGER'];
 
 const ART_RE = /^\/(?:(ru|lv)\/)?blog\/([^/?#]+)\/?$/; // адрес статьи → [язык, slug]
 export const isArticle = p => ART_RE.test(p || '');
@@ -20,6 +25,16 @@ export async function readHit(env, b, day, ts, vid) {
   const sec = Math.max(0, Math.min(1800, Math.round(Number(b.t) || 0))), depth = Math.max(0, Math.min(100, Math.round(Number(b.s) || 0)));
   await env.DB.prepare(`INSERT INTO reads (day, vid, path, ts, sec, depth) VALUES (?, ?, ?, ?, ?, ?)
     ON CONFLICT (day, vid, path) DO UPDATE SET ts = excluded.ts, sec = MAX(sec, excluded.sec), depth = MAX(depth, excluded.depth)`).bind(day, vid, path, ts, sec, depth).run();
+}
+
+// время на странице (любой): site.js / v2.js шлют {e:'t', p, t: секунд вкладка на виду} при уходе
+export async function stayHit(env, b, day, ts, vid) {
+  const path = String(b.p || '').slice(0, 200).split(/[?#]/)[0];
+  if (!path.startsWith('/')) return;
+  const sec = Math.max(0, Math.min(3600, Math.round(Number(b.t) || 0)));
+  if (!sec) return;
+  await env.DB.prepare(`INSERT INTO stays (day, vid, path, ts, sec) VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT (day, vid, path) DO UPDATE SET ts = excluded.ts, sec = MAX(sec, excluded.sec)`).bind(day, vid, path, ts, sec).run();
 }
 
 // ================== 📊 «Аналитика» одной таблицей (20.11.2026) ==================

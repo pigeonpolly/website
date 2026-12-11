@@ -54,7 +54,8 @@
     { id: 'titos', ic: '🕵️', name: 'Дела Титоса', group: 'shop', about: 'Какие дела детектива Титоса на сайте и переведены ли они. Новые дела заносятся сами раз в час после выкладки.' },
     { id: 'titos-rules', hide: 1, ic: '📜', name: 'Правила Титоса', open: 'rules', focus: rulesBox(/Детектив Титос/), about: 'Кофе детектива Титоса и пуговки за раскрытые дела.' },
     { id: 'games', hide: 1, ic: '🎮', name: 'Награды игр', open: 'rules', focus: rulesBox(/Пуговичный дождь/), about: 'Сколько пуговок дают игры.' },
-    { id: 'analytics', ic: '📊', name: 'Аналитика', group: 'stats', about: 'Одна таблица: страницы, статьи, дни, источники — период, фильтры, сравнение. Нажмите на строку — подробнее.' },
+    { id: 'analytics', ic: '📊', name: 'Аналитика', group: 'stats', about: 'Обзор, аудитория, контент и пути по сайту. Нажмите на строку (страна, источник, раздел) — все вкладки покажут только этих людей.' },
+    { id: 'antable', hide: 1, ic: '📋', name: 'Таблица', group: 'stats' }, // старая «одна таблица» (20.11) — ссылка из «📰 Контент»
     { id: 'funnels', ic: '🔻', name: 'Воронки', group: 'stats', about: 'Сколько людей проходит каждый шаг: например, открыли окно входа → вошли.' },
     { id: 'visitors', hide: 1, ic: '👥', name: 'Посетители', open: 'analytics', by: 'page' }, // старый адрес: теперь одна таблица
     { id: 'blogstats', hide: 1, ic: '📰', name: 'Блог', open: 'analytics', by: 'article' }, // старый адрес
@@ -67,7 +68,7 @@
     { id: 'edits', ic: '🧩', name: 'Правки страниц', group: 'service', about: 'Блоки, которые вы поменяли или скрыли прямо на сайте («✏️ Править страницу»), — здесь их можно вернуть как было.', count: 'edits' },
     { id: 'gemini', hide: 1, ic: '🔑', name: 'Ключ Gemini', href: '/blog-editor/#gemini' },
   ];
-  const SECTIONS = { week, notes, titos, prompts: promptsScreen, inbox, security, analytics, comments, funnels: () => funnelsScreen(), backup, subscribers, birds, shop, edits, advent, rules, art,
+  const SECTIONS = { week, notes, titos, prompts: promptsScreen, inbox, security, analytics: dashScreen, antable: analytics, comments, funnels: () => funnelsScreen(), backup, subscribers, birds, shop, edits, advent, rules, art,
     themes: () => window.PPChallengeAdmin ? window.PPChallengeAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился challenge-admin.js</p>'), // 🎨 Темы челленджа (challenge-admin.js)
     asks: () => window.PPAboutAdmin ? window.PPAboutAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился about-admin.js</p>'), // 📮 Вопросы из чата (about-admin.js)
     school: () => window.PPSchoolAdmin ? window.PPSchoolAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился school-admin.js</p>'), // 🎓 Школа Полли (school-admin.js)
@@ -217,7 +218,7 @@
       <div class="wk-nums">${nums.map(([v, t, dl, c, href]) => { const tag = href ? 'a' : 'div'; return `<${tag}${href ? ` href="${href}" title="Открыть список птичек"` : ''} class="wk-num${c ? ' ' + c : ''}"><b>${n(v)}</b><span>${t}</span>${dl}</${tag}>`; }).join('')}</div>
       <div class="wk-acts">${acts.map(a => `<section class="wk-act${a.hot ? ' wk-hot' : ''}"><span class="wk-e" aria-hidden="true">${a.ic}</span><h3>${a.t}${a.badge ? `<span class="wk-badge">${a.badge}</span>` : ''}</h3><p>${a.d}</p><div class="wk-btns">${a.btn}</div></section>`).join('')}</div>
       <section class="wk-more"><h3>⚙ Ещё инструменты</h3><div class="wk-cols">${more}</div></section>
-      <p class="be-note wk-foot">Цифры — за последние 7 дней (${esc(d.from.slice(8))}.${esc(d.from.slice(5, 7))}–${esc(d.to.slice(8))}.${esc(d.to.slice(5, 7))}), сравнение — с 7 днями до них. Подробно — <a href="#analytics">📊 Аналитика</a>: одна таблица по страницам, статьям, дням и источникам.</p>
+      <p class="be-note wk-foot">Цифры — за последние 7 дней (${esc(d.from.slice(8))}.${esc(d.from.slice(5, 7))}–${esc(d.to.slice(8))}.${esc(d.to.slice(5, 7))}), сравнение — с 7 днями до них. Подробно — <a href="#analytics">📊 Аналитика</a>: обзор, аудитория, контент и пути по сайту.</p>
     </div>`;
     // ⏸ пауза сайта (worker/pause.js): для посетителей — страница «Ведутся работы», админа пускает
     main.querySelector('#wk-pause').onclick = async e => {
@@ -418,7 +419,7 @@
     if (a.preset === 'custom') { q.set('from', a.from); q.set('to', a.to); }
     for (const k of ['src', 'device', 'country', 'lang', 'q']) if (a[k]) q.set(k, a[k]);
     if (a.row) q.set('row', a.row);
-    return '#' + (anMode === 'funnels' ? 'funnels' : 'analytics') + '?' + q.toString();
+    return '#' + (anMode === 'funnels' ? 'funnels' : 'antable') + '?' + q.toString();
   }
   function anSync() { try { history.replaceState(null, '', anHash()); } catch (e) {} anSave(); }
   function anParse(qs) {
@@ -571,6 +572,13 @@
     </div>`;
   }
 
+  // 📊 Аналитика — 4 вкладки (dash-admin.js); старые адреса: #blogstats → «Контент», #visitors, #overview… → «Обзор»
+  function dashScreen() {
+    if (!window.PPDash) { main.innerHTML = '<p class="be-note">Не загрузился dash-admin.js</p>'; return; }
+    const raw = (location.hash || '').slice(1), qi = raw.indexOf('?'), id = qi < 0 ? raw : raw.slice(0, qi);
+    if (id === 'analytics') window.PPDash.mount(main, qi < 0 ? '' : raw.slice(qi + 1));
+    else window.PPDash.open(main, id === 'blogstats' ? 'content' : 'overview');
+  }
   async function analytics() {
     anMode = 'table';
     main.innerHTML = anBar() + '<p class="be-note">Загрузка…</p>';

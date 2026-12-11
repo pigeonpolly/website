@@ -197,8 +197,26 @@
     if (navigator.webdriver || /^(localhost|127\.)/.test(location.hostname) && !/[?&]track=1/.test(location.search)) return;
     const sp = new URLSearchParams(location.search), u = {};
     ['source', 'campaign'].forEach(k => { const v = sp.get('utm_' + k); if (v) u[k] = v; });
-    const body = JSON.stringify({ p: location.pathname, r: document.referrer, u, w: screen.width, t: navigator.maxTouchPoints > 1 });
+    // в который по счёту день этот браузер на сайте: только счётчик дней в localStorage, без id и cookie (новые / вернувшиеся в аналитике)
+    const vk = (() => { try { const t = new Date().toLocaleDateString('sv-SE'), s = JSON.parse(localStorage.getItem('pp-vd') || 'null') || { d: '', n: 0 }; if (s.d !== t) { s.d = t; s.n = (s.n || 0) + 1; localStorage.setItem('pp-vd', JSON.stringify(s)); } return s.n; } catch (e) { return 0; } })();
+    const body = JSON.stringify({ p: location.pathname, r: document.referrer, u, w: screen.width, t: navigator.maxTouchPoints > 1, k: vk });
     if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', new Blob([body], { type: 'application/json' })))) fetch('/api/hit', { method: 'POST', body, keepalive: true, headers: { 'content-type': 'application/json' } }).catch(() => {});
+  } catch (e) { /* статистика не должна ломать сайт */ }
+
+  // время на странице: сколько секунд вкладка была на виду — кабинет → «📊 Аналитика» (worker/analytics.js stayHit)
+  try {
+    if (!window.PPStay && !navigator.webdriver && !(/^(localhost|127\.)/.test(location.hostname) && !/[?&]track=1/.test(location.search))) {
+      window.PPStay = 1;
+      let sec = 0, shown = document.visibilityState === 'visible' ? Date.now() : 0, sent = 0;
+      const send = () => {
+        if (shown) { sec += (Date.now() - shown) / 1000; shown = document.visibilityState === 'visible' ? Date.now() : 0; }
+        const t = Math.round(Math.min(sec, 3600)); if (t < 1 || t === sent) return; sent = t;
+        const body = JSON.stringify({ e: 't', p: location.pathname, t });
+        if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', new Blob([body], { type: 'application/json' })))) fetch('/api/hit', { method: 'POST', body, keepalive: true, headers: { 'content-type': 'application/json' } }).catch(() => {});
+      };
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') send(); else shown = Date.now(); });
+      addEventListener('pagehide', send);
+    }
   } catch (e) { /* статистика не должна ломать сайт */ }
 
   // статья блога: докуда прокрутили (% статьи) и сколько секунд вкладка была открыта на виду — кабинет → «📊 Аналитика» → «📰 Блог» (worker/analytics.js)

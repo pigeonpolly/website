@@ -40,7 +40,8 @@ import { pauseGate, pauseApi } from './pause.js'; // ⏸ пауза сайта: 
 import { runesApi } from './runes.js'; // 🔮 Руны в кабинете — только админ (docs/admin.md «Руны»)
 import { tarotApi } from './tarot.js'; // 🃏 Таро в кабинете — только админ (docs/admin.md «Таро»)
 import { weekApi, outClick, WEEK_TABLES } from './week.js';
-import { tableApi, readHit, ANALYTICS_TABLES, ANALYTICS_ALTER } from './analytics.js'; // кабинет → «📊 Аналитика» одной таблицей + чтение статей (docs/admin.md) // кабинет → «🗓 Неделя» и переходы на Amazon (docs/admin.md)
+import { tableApi, readHit, stayHit, ANALYTICS_TABLES, ANALYTICS_ALTER } from './analytics.js';
+import { dashApi } from './dash.js'; // кабинет → «📊 Аналитика»: 4 вкладки (docs/admin.md) // кабинет → «📊 Аналитика» одной таблицей + чтение статей (docs/admin.md) // кабинет → «🗓 Неделя» и переходы на Amazon (docs/admin.md)
 import { ideasApi } from './ideas.js';
 import { langGate, langAdminApi, LANG_TABLES } from './langs.js'; // закрытые языки: кабинет → «🐦 Все птицы» (docs/admin.md)
 import { KIT_ALTER, KIT_FORM, kitFormOf, kitSync } from './kit.js'; // «Новости от Полли» → Kit (почтовый ящик на главной, docs/growth.md «Письма»)
@@ -123,6 +124,7 @@ export default {
       await env.DB.prepare('DELETE FROM maze_runs WHERE started < ?').bind(Date.now() - 2 * 86400000).run().catch(() => {});
       await env.DB.prepare('DELETE FROM visits WHERE ts < ?').bind(now() - 400 * 86400).run().catch(() => {}); // статистику храним ~13 месяцев
       await env.DB.prepare('DELETE FROM reads WHERE ts < ?').bind(now() - 400 * 86400).run().catch(() => {}); // чтение статей — так же
+      await env.DB.prepare('DELETE FROM stays WHERE ts < ?').bind(now() - 400 * 86400).run().catch(() => {}); // время на страницах — так же
       await env.DB.prepare('DELETE FROM funnel WHERE day < ?').bind(new Date(Date.now() - 400 * 86400000).toISOString().slice(0, 10)).run().catch(() => {}); // воронки — так же
       await healthMail(env).catch(e => console.error('health mail', e)); // 🩺 письмо админу о сбоях: новые ошибки — раз в день; по понедельникам ещё картинки блога и автокопия
     })());
@@ -1336,11 +1338,13 @@ async function hit(req, env) {
   const vid = (await sha256(salt + day + (req.headers.get('cf-connecting-ip') || '') + ua)).slice(0, 16);
   if (b.o) { await outClick(env, b, day, now(), vid); return ok; } // нажатие на ссылку наружу (Amazon) — не просмотр страницы
   if (b.e === 'read') { await readHit(env, b, day, now(), vid); return ok; } // сколько прочитали статью (worker/analytics.js)
+  if (b.e === 't') { await stayHit(env, b, day, now(), vid); return ok; } // сколько секунд страница была на экране (worker/analytics.js)
   let rpath = null; // с какой страницы нашего сайта перешли
   if (ref === 'self') try { rpath = new URL(String(b.r)).pathname.slice(0, 200); } catch (e) { /* не адрес */ }
   const lang = /^\/ru(\/|$)/.test(path) ? 'RU' : /^\/lv(\/|$)/.test(path) ? 'LV' : 'EN';
-  await env.DB.prepare('INSERT INTO visits (day, ts, vid, entry, path, lang, src, ref, campaign, device, os, browser, country, rpath) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-    .bind(day, now(), vid, entry, path, lang, src, ref && ref !== 'self' ? ref.slice(0, 80) : null, campaign, info.device, info.os, info.browser, (req.cf && req.cf.country) || null, rpath).run();
+  const vk = Number.isInteger(b.k) && b.k > 0 ? Math.min(b.k, 9999) : null; // в который по счёту день браузер на сайте (localStorage, без id)
+  await env.DB.prepare('INSERT INTO visits (day, ts, vid, entry, path, lang, src, ref, campaign, device, os, browser, country, rpath, vk, member) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(day, now(), vid, entry, path, lang, src, ref && ref !== 'self' ? ref.slice(0, 80) : null, campaign, info.device, info.os, info.browser, (req.cf && req.cf.country) || null, rpath, vk, u ? 1 : 0).run();
   return ok;
 }
 
@@ -1857,6 +1861,7 @@ async function route(req, env, url) {
   if (p === '/api/school' || p.startsWith('/api/school/') || p === '/api/admin/school' || p === '/api/admin/school/check') { const r = await schoolApi(req, env, url, { json, fail, currentUser, needUser, isAdmin, imgPut, imgDrop: id => imgDrop(env, id), randomHex, now, rules: () => RULES, award: (uid, kind, ref, n) => award(env, uid, kind, ref, n), translate: (texts, from, langs) => translateTo(env, texts, from, langs, 'The string is a short friendly comment from an art teacher (Polly, a pigeon) on a student\'s drawing made on paper. Keep it warm, simple and encouraging.') }); if (r) return r; }
   if (p === '/api/about-chat' || p.startsWith('/api/about-chat/') || p === '/api/admin/about-asks') { const r = await aboutChatApi(req, env, url, { json, fail, currentUser, needUser, isAdmin, now, rules: () => RULES, award: (uid, kind, ref, n) => award(env, uid, kind, ref, n), badge: (u, k) => gameBadge(env, u, k), asset: path => env.ASSETS.fetch(new Request(new URL(path, url.origin))).then(r => r.ok ? r.json() : null), ipKey: async r => { let salt = await getMeta(env, 'blog_salt'); if (!salt) { salt = randomHex(16); await setMeta(env, 'blog_salt', salt); } return (await sha256(salt + (r.headers.get('cf-connecting-ip') || '0'))).slice(0, 24); }, translate: (texts, from, langs) => translateTo(env, texts, from, langs, 'The strings are a question a visitor asked in a cosy retro chat on an artist\'s website, or the answer of the artist Alina or of her character Polly, a dramatic, funny pigeon from the island of Wobbleland. Keep the casual, playful tone; keep names (Alina, Polly, Milka, Wobbleland) as they are.') }); if (r) return r; }
   if (m === 'POST' && p === '/api/admin/pause') return pauseApi(req, env, { json, fail, needUser, isAdmin, now });
+  if (p === '/api/admin/dash') { const r = await dashApi(req, env, url, { json, fail, needUser, isAdmin }); if (r) return r; }
   if (p === '/api/admin/analytics') { const r = await tableApi(req, env, url, { json, fail, needUser, isAdmin }); if (r) return r; }
   if (p === '/api/admin/week') { const r = await weekApi(req, env, url, { json, fail, needUser, isAdmin, getMeta, now }); if (r) return r; }
   if (p === '/api/room/visit' || p === '/api/room/visitors' || p === '/api/room/leave') { const r = await visitsApi(req, env, url, { json, fail, currentUser, needUser }); if (r) return r; }

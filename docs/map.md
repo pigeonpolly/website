@@ -6,6 +6,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 
 - `worker/about-chat.js` (15K) — Чат «Поболтать с Алиной и Полли» на /about-me/ (site/assets/about-desk.js, docs/site.md).: KEY, LANGS, CHATNEW_UNTIL, ACHAT_ITEM, ASK_MIN, STEPS, answered, chatRewards, langOf, rowOf, aboutAskNews, aboutChatApi
 - `worker/analytics.js` (13K) — Чтение статей (reads) и «📊 Аналитика» кабинета: одна таблица с любым разрезом (docs/admin.: ART_RE, T_BY, T_F, ANALYTICS_ALTER, ANALYTICS_TABLES, tShift, facet, rDay, inRange, keyOf, tWhere, tDay
+- `worker/dash.js` — «📊 Аналитика» 4 вкладки (docs/admin.md): dashApi, DASH_SECS (разделы сайта), фильтры по людям; клиент — site/assets/dash-admin.js `PPDash`
 - `worker/artpill.js` (10K) — «Art-Pill by Polly» (/art-pill/, site/assets/artpill.js, docs/artpill.md): скетчбуки ИИ по: ARTPILL_VERSIONS, BOOKS_MAX, ARTPILL_TABLES, bookOut, artpillDrop, artpillApi, artpillExport
 - `worker/auth.js` (24K) — Вход с паролем (этап 12): регистрация, вход по почте или нику, смена и сброс пароля, «выйт: FUNNELS, ADVENT_DAY_MAX, DUMMY, ITER, AUTH_ALTER, AUTH_TABLES, rows, failAll, hashPw, ipKey, lockedAny, normEmail
 - `worker/avis.js` (83K) — «Morgenavis» — личная утренняя газета на норвежском для Алины (/norsk/avis/, docs/site.md : PICK, READ, FEEDS, LEVELS, SEC, TRC, wrap, article, tag, feed, decode, state

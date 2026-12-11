@@ -9,6 +9,7 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **about_chat** (worker/about-chat.js): `user_id` int PK, `opened` text, `updated_at` int
 - **about_asks** (worker/about-chat.js): `id` int PK auto, `user_id` int nn, `text` text nn, `lang` text, `status` text ='new', `tr` text, `created_at` int, `answered_at` int, `seen` int =1; + `anon` int =0, `ip` text
 - **reads** (worker/analytics.js): `day` text nn, `vid` text nn, `path` text nn, `ts` int, `sec` int =0, `depth` int =0; PRIMARY KEY (day, vid, path)
+- **stays** (worker/analytics.js): `day` text nn, `vid` text nn, `path` text nn, `ts` int, `sec` int =0; PRIMARY KEY (day, vid, path) — секунды страницы на экране, храним ~13 мес.
 - **ap_books** (worker/artpill.js): `id` int PK auto, `user_id` int nn, `ai` text nn, `model` text, `pill` text, `style` text, `created_at` int, `updated_at` int
 - **ap_pages** (worker/artpill.js): `id` int PK auto, `book_id` int nn, `user_id` int nn, `img` text nn, `note` text, `created_at` int
 - **ap_reviews** (worker/artpill.js): `id` int PK auto, `user_id` int nn, `pill` text, `stars` int, `text` text nn, `created_at` int
@@ -50,7 +51,7 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **gifts** (worker/index.js): `id` int PK auto, `user_id` int nn, `kind` text nn, `item` text nn, `note` text, `status` text ='new', `created_at` int, `opened_at` int
 - **site_blocks** (worker/index.js): `id` text nn, `lang` text nn, `html` text, `hidden` int =0, `page` text, `updated_at` int; PRIMARY KEY (id, lang)
 - **button_log** (worker/index.js): `id` int PK auto, `user_id` int nn, `kind` text nn, `ref` text nn, `amount` int nn, `day` text, `created_at` int; + `seen` int =1; UNIQUE (user_id, kind, ref)
-- **visits** (worker/index.js): `id` int PK auto, `day` text nn, `ts` int, `vid` text, `entry` int =0, `path` text, `lang` text, `src` text, `ref` text, `campaign` text, `device` text, `os` text, `browser` text, `country` text; + `rpath` text
+- **visits** (worker/index.js): `id` int PK auto, `day` text nn, `ts` int, `vid` text, `entry` int =0, `path` text, `lang` text, `src` text, `ref` text, `campaign` text, `device` text, `os` text, `browser` text, `country` text; + `rpath` text, `vk` int (в который день браузер на сайте, localStorage без id), `member` int (1 — вошедшая птичка)
 - **utm_links** (worker/index.js): `id` int PK auto, `path` text nn, `source` text nn, `campaign` text nn, `note` text, `created_at` int; UNIQUE (path, source, campaign)
 - **art_added** (worker/index.js): `id` int PK auto, `key` text UNIQUE nn, `gallery` text nn, `title` text, `colors` text, `w` int, `h` int, `palette` int =1, `pos` int, `hidden` int =0, `created_at` int, `removed_at` int
 - **art_hidden** (worker/index.js): `src` text PK, `thumb` text, `gallery` text, `created_at` int
