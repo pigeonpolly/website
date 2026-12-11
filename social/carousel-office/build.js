@@ -42,5 +42,5 @@ ${t(60,1170,`one theme a day + a 15 min timer<br>${c(YEL,'pigeonpolly.com/challe
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1350}});const f=path.join(__dirname,'_t.html');
 for(let i=0;i<S.length;i++){fs.writeFileSync(f,`<html><head><meta charset="utf-8"><style>${css}</style></head><body>${S[i]}</body></html>`);
 await pg.goto('file://'+f,{waitUntil:'load'});await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(200);
-await pg.screenshot({path:path.join(__dirname,`slide-${i+1}.jpg`),type:'jpeg',quality:92});}
+await pg.screenshot({path:path.join(__dirname,`office-${i+1}.jpg`),type:'jpeg',quality:92});}
 await b.close();fs.unlinkSync(f);})();
