@@ -223,6 +223,8 @@ const yearText = (d, w, n) => ({ n, type: 'Календарь', season: `Вес�
       d: DS(a).map(i => i + 1).map(k => ({ full: im(`cal/${CID(a)}-${w}-${k}.jpg`), th: im(`cal/t/${CID(a)}-${w}-${k}.jpg`) })) }))),
     wall: WALLS.map(a => ({ id: a.key, t: a.t, full: im(`wall/${a.key}.jpg`), th: im(`wall/t/${a.key}.jpg`) })),
   };
+  // списки «30-day story» пишет tools/pins/scf2612w.js — сохраняем
+  try { const old = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/assets/freebies.json'), 'utf8')); if (old.list) data.list = old.list; } catch (e) {}
   fs.writeFileSync(path.join(ROOT, 'site/assets/freebies.json'), JSON.stringify(data));
   const pins = [...ART, ...EXTRA].flatMap(a => DS(a).flatMap(d => ['mon', 'sun'].map(w => pinText(a, d, w, pinN(a, d, w)))));
   pins.push(...[0, 1, 2].flatMap(d => ['mon', 'sun'].map(w => yearText(d, w, FIRST_PIN + 72 + d * 2 + (w === 'sun' ? 1 : 0)))));

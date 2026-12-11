@@ -1,10 +1,11 @@
-// /freebies/ (docs/freebies.md): календари и заставки из site/assets/freebies.json (tools/pins/cal.js).
+// /freebies/ (docs/freebies.md): календари и заставки (+ скрытые списки «30-day story» — только по ?f=list-… из пина) из site/assets/freebies.json (tools/pins/cal.js).
 // Фильтр как на /learn/: Вид · Неделя (с понедельника — EU, с воскресенья — US) · Год. Ссылка ?f=<id>&d=<дизайн> — сразу окно «Скачать».
 (() => {
   const g = document.getElementById('fb-g'); if (!g) return;
   const lang = document.documentElement.lang || 'en', L = { en: 0, ru: 1, lv: 2 }[lang] ?? 0;
   const T = {
-    typ: ['Type', 'Вид', 'Veids'], all: ['All', 'Всё', 'Viss'], cal: ['Calendars', 'Календари', 'Kalendāri'], wall: ['Phone wallpapers', 'Заставки на телефон', 'Tālruņa fona attēli'],
+    typ: ['Type', 'Вид', 'Veids'], all: ['All', 'Всё', 'Viss'], cal: ['Calendars', 'Календари', 'Kalendāri'], wall: ['Phone wallpapers', 'Заставки на телефон', 'Tālruņa fona attēli'], tpL: ['30-day story', '30-day story', '30-day story'],
+    lsH: ['High resolution · 1600×2400 JPG · print it and draw one scene a day', 'Высокое разрешение · 1600×2400 JPG · распечатайте и рисуйте по сцене в день', 'Augsta izšķirtspēja · 1600×2400 JPG · izdrukā un zīmē vienu ainu dienā'],
     wk: ['Week starts', 'Неделя с', 'Nedēļa sākas'], mon: ['Monday start · EU', 'С понедельника · EU', 'No pirmdienas · EU'], sun: ['Sunday start · US', 'С воскресенья · US', 'No svētdienas · US'],
     per: ['Calendar', 'Календарь', 'Kalendārs'], allP: ['Month & year', 'Месяц и год', 'Mēnesis un gads'], pM: ['Monthly', 'На месяц', 'Mēneša'], pY: ['Yearly', 'На год', 'Gada'],
     yr: ['Year', 'Год', 'Gads'], rs: ['Reset filters', 'Сбросить фильтры', 'Notīrīt filtrus'], ally: ['All years', 'Все годы', 'Visi gadi'],
@@ -23,7 +24,9 @@
   const DN = ['Night', 'Paper', 'Arch'];
   fetch('/assets/freebies.json').then(r => r.json()).then(D => {
     const items = [...(D.year || []).map(x => ({ ...x, k: 'cal', yr: 1 })), ...(D.cal || []).map(x => ({ ...x, k: 'cal' })), ...(D.wall || []).map(x => ({ ...x, k: 'wall' }))];
-    const name = x => x.k === 'wall' ? x.t[L] : x.yr ? T.year(x.y) : `${MON[x.m - 1]} ${x.y}`;
+    // списки «30-day story» в сетке не показываем: окно открывается только по ссылке из пина (?f=list-…)
+    const lists = (D.list || []).map(x => ({ ...x, k: 'list' })), one = x => x.k === 'wall' || x.k === 'list';
+    const name = x => one(x) ? x.t[L] : x.yr ? T.year(x.y) : `${MON[x.m - 1]} ${x.y}`;
     const card = x => `<a class="vc fb-c ${x.k}${x.yr ? ' yr' : ''}" href="#${esc(x.id)}" data-id="${esc(x.id)}" data-c="${x.k}"${x.k === 'cal' ? ` data-p="${x.yr ? 'year' : 'month'}"` : ''}${x.w ? ` data-w="${x.w}"` : ''}${x.y ? ` data-y="${x.y}"` : ''}>`
       + `<span class="tp">${x.k === 'wall' ? T.tpW[L] : x.yr ? T.tpY[L] : T.tpC[L]}</span><span class="th">${x.k === 'wall' ? `<img src="${esc(x.th)}" alt="" loading="lazy">` : x.d.map((d, i) => `<img src="${esc(d.th)}" alt="" loading="lazy" class="d${i + 1}">`).join('')}<span class="bd">${T.free[L]}</span></span>`
       + `<span class="tx"><b>${esc(name(x))}</b><small>${x.k === 'wall' ? T.phone[L] : `${x.w === 'sun' ? T.sunS[L] : T.monS[L]} · ${T.d3(x.d.length)}`}</small><span class="go">${x.k === 'wall' ? T.dl[L] + ' →' : T.open[L]}</span></span></a>`;
@@ -59,12 +62,12 @@
     // окно: превью, выбор из 3 дизайнов, «Скачать»
     const box = (x, d = 1) => {
       const bx = document.createElement('div'); bx.className = 'colbox fb-box'; bx.setAttribute('role', 'dialog'); bx.setAttribute('aria-label', name(x));
-      const ds = x.k === 'wall' ? [{ full: x.full, th: x.th }] : x.d; let cur = Math.min(Math.max(d, 1), ds.length) - 1;
+      const ds = one(x) ? [{ full: x.full, th: x.th }] : x.d; let cur = Math.min(Math.max(d, 1), ds.length) - 1;
       const fn = i => ds[i].full.split('/').pop();
       bx.innerHTML = `<div class="colbox-in"><button type="button" class="colbox-x" aria-label="${T.x[L]}">×</button><img class="fb-big" src="${esc(ds[cur].th)}" alt="${esc(name(x))}">`
         + (ds.length > 1 ? `<div class="fb-ds" role="group" aria-label="${T.des[L]}">${ds.map((v, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}" aria-label="${T.des[L]} ${i + 1}: ${DN[i]}"><img src="${esc(v.th)}" alt=""></button>`).join('')}</div>` : '')
-        + `<p class="colbox-k">${x.k === 'wall' ? T.tpW[L] : `${x.yr ? T.tpY[L] : T.tpC[L]} · ${x.w === 'sun' ? T.sunS[L] : T.monS[L]}`}</p><h3>${esc(name(x))}</h3>`
-        + `<p class="fb-s">${x.k === 'wall' ? T.phone[L] : T.hi[L]}<br>${T.art[L]}: ${esc(x.art ? x.art[L] : x.t[L])}</p>`
+        + `<p class="colbox-k">${x.k === 'list' ? T.tpL[L] : x.k === 'wall' ? T.tpW[L] : `${x.yr ? T.tpY[L] : T.tpC[L]} · ${x.w === 'sun' ? T.sunS[L] : T.monS[L]}`}</p><h3>${esc(name(x))}</h3>`
+        + `<p class="fb-s">${x.k === 'list' ? T.lsH[L] : x.k === 'wall' ? T.phone[L] : T.hi[L]}${x.k === 'list' ? '' : `<br>${T.art[L]}: ${esc(x.art ? x.art[L] : x.t[L])}`}</p>`
         + `<a class="btn pri fb-dl" href="${esc(ds[cur].full)}" download="${esc('pigeonpolly-' + fn(cur))}">⬇ ${T.dl[L]}</a><p class="fb-use">${T.use[L]}</p></div>`;
       document.body.appendChild(bx);
       const big = bx.querySelector('.fb-big'), dl = bx.querySelector('.fb-dl');
@@ -83,6 +86,7 @@
     g.addEventListener('click', e => { const a = e.target.closest('.fb-c'); if (!a) return; e.preventDefault(); box(items.find(x => x.id === a.dataset.id)); });
     // пин ведёт сюда: ?f=<id>&d=<дизайн>
     const q = new URLSearchParams(location.search), x = items.find(v => v.id === q.get('f'));
+    const lx = lists.find(v => v.id === q.get('f')); if (lx) box(lx);
     if (x) {
       st.c = x.k; if (x.w) st.w = x.w; if (x.k === 'cal') st.p = x.yr ? 'year' : 'month'; apply();
       const c = g.querySelector(`[data-id="${x.id}"]`); if (c) { c.classList.add('hl'); setTimeout(() => c.scrollIntoView({ block: 'center' }), 60); }
