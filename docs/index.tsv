@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 516, страниц 74, маршрутов 221, таблиц 83, ключей meta 74, имён 6631, разделов доков 284
+# файлов 516, страниц 74, маршрутов 221, таблиц 83, ключей meta 74, имён 6634, разделов доков 284
 file	build.py	build.py	0	962 строк, 69 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -67,9 +67,9 @@ file	docs/challenge.md	docs/challenge.md	0	152 строк, 64 КБ
 file	docs/coloring.md	docs/coloring.md	0	7 строк, 2 КБ
 file	docs/db.md	docs/db.md	0	171 строк, 18 КБ
 file	docs/flock.md	docs/flock.md	0	35 строк, 16 КБ
-file	docs/freebies.md	docs/freebies.md	0	27 строк, 12 КБ
+file	docs/freebies.md	docs/freebies.md	0	28 строк, 13 КБ
 file	docs/games.md	docs/games.md	0	100 строк, 40 КБ
-file	docs/growth.md	docs/growth.md	0	149 строк, 42 КБ
+file	docs/growth.md	docs/growth.md	0	150 строк, 43 КБ
 file	docs/history.md	docs/history.md	0	105 строк, 25 КБ
 file	docs/index.md	docs/index.md	0	44 строк, 5 КБ
 file	docs/ink.md	docs/ink.md	0	52 строк, 29 КБ
@@ -77,7 +77,7 @@ file	docs/map.md	docs/map.md	0	415 строк, 82 КБ
 file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	302 строк, 97 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	303 строк, 97 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
@@ -139,7 +139,7 @@ file	site/assets/flock-news.js	site/assets/flock-news.js	0	153 строк, 19 К
 file	site/assets/flock.js	site/assets/flock.js	0	1829 строк, 142 КБ
 file	site/assets/fraunces.css	site/assets/fraunces.css	0	4 строк, 1 КБ
 file	site/assets/freebies.css	site/assets/freebies.css	0	22 строк, 2 КБ
-file	site/assets/freebies.js	site/assets/freebies.js	0	92 строк, 11 КБ
+file	site/assets/freebies.js	site/assets/freebies.js	0	96 строк, 12 КБ
 file	site/assets/games-hub.js	site/assets/games-hub.js	0	40 строк, 2 КБ
 file	site/assets/garden-items.js	site/assets/garden-items.js	0	172 строк, 21 КБ
 file	site/assets/garden.js	site/assets/garden.js	0	780 строк, 83 КБ
@@ -357,7 +357,7 @@ file	tools/palette_overrides.py	tools/palette_overrides.py	0	16 строк, 6 К
 file	tools/palette_titles.py	tools/palette_titles.py	0	129 строк, 13 КБ
 file	tools/palettes.py	tools/palettes.py	0	134 строк, 8 КБ
 file	tools/pins/cal-data.js	tools/pins/cal-data.js	0	67 строк, 8 КБ
-file	tools/pins/cal.js	tools/pins/cal.js	0	230 строк, 22 КБ
+file	tools/pins/cal.js	tools/pins/cal.js	0	232 строк, 22 КБ
 file	tools/pins/cover.js	tools/pins/cover.js	0	54 строк, 5 КБ
 file	tools/pins/cover_shop.js	tools/pins/cover_shop.js	0	70 строк, 6 КБ
 file	tools/pins/dec2026.py	tools/pins/dec2026.py	0	154 строк, 7 КБ
@@ -418,8 +418,8 @@ file	tools/pins/scf2612t-data.js	tools/pins/scf2612t-data.js	0	199 строк, 3
 file	tools/pins/scf2612t.js	tools/pins/scf2612t.js	0	254 строк, 33 КБ
 file	tools/pins/scf2612t_cols.py	tools/pins/scf2612t_cols.py	0	41 строк, 3 КБ
 file	tools/pins/scf2612w-arts.js	tools/pins/scf2612w-arts.js	0	35 строк, 4 КБ
-file	tools/pins/scf2612w-data.js	tools/pins/scf2612w-data.js	0	281 строк, 68 КБ
-file	tools/pins/scf2612w.js	tools/pins/scf2612w.js	0	223 строк, 26 КБ
+file	tools/pins/scf2612w-data.js	tools/pins/scf2612w-data.js	0	329 строк, 90 КБ
+file	tools/pins/scf2612w.js	tools/pins/scf2612w.js	0	258 строк, 30 КБ
 file	tools/pins/scf2612w_cols.py	tools/pins/scf2612w_cols.py	0	41 строк, 3 КБ
 file	tools/pins/scf_apply.py	tools/pins/scf_apply.py	0	20 строк, 1 КБ
 file	tools/pins/scf_create.py	tools/pins/scf_create.py	0	40 строк, 3 КБ
@@ -3032,9 +3032,9 @@ sym	start	site/assets/flock.js	1726	fn
 sym	PPFlockDebug	site/assets/flock.js	1823	win
 sym	demo	site/assets/flock.js	1828	fn
 sym	lang	site/assets/freebies.js	5	const
-sym	MON	site/assets/freebies.js	19	const
-sym	esc	site/assets/freebies.js	22	const
-sym	DN	site/assets/freebies.js	23	const
+sym	MON	site/assets/freebies.js	20	const
+sym	esc	site/assets/freebies.js	23	const
+sym	DN	site/assets/freebies.js	24	const
 sym	dur	site/assets/games-hub.js	16	const
 sym	set	site/assets/games-hub.js	17	const
 sym	tw	site/assets/garden-items.js	11	const
@@ -5924,6 +5924,8 @@ sym	groups	tools/pins/scf2612w-data.js	248	const
 sym	all	tools/pins/scf2612w-data.js	249	const
 sym	cards	tools/pins/scf2612w-data.js	250	const
 sym	grid	tools/pins/scf2612w-data.js	255	const
+sym	FREE	tools/pins/scf2612w-data.js	285	const
+sym	story	tools/pins/scf2612w-data.js	286	const
 sym	fs	tools/pins/scf2612w.js	5	const
 sym	ROOT	tools/pins/scf2612w.js	7	const
 sym	PALS	tools/pins/scf2612w.js	9	const
@@ -5944,9 +5946,10 @@ sym	CLS_BG	tools/pins/scf2612w.js	162	const
 sym	CLS_K	tools/pins/scf2612w.js	163	const
 sym	cls	tools/pins/scf2612w.js	164	fn
 sym	GT	tools/pins/scf2612w.js	180	const
-sym	BOARDS	tools/pins/scf2612w.js	193	const
-sym	PAL	tools/pins/scf2612w.js	194	const
-sym	CARDS	tools/pins/scf2612w.js	195	const
+sym	HIDE	tools/pins/scf2612w.js	194	const
+sym	BOARDS	tools/pins/scf2612w.js	210	const
+sym	PAL	tools/pins/scf2612w.js	211	const
+sym	CARDS	tools/pins/scf2612w.js	212	const
 sym	NAMES	tools/pins/scf2612w_cols.py	6	const
 sym	hx	tools/pins/scf2612w_cols.py	15	fn
 sym	lin	tools/pins/scf2612w_cols.py	16	fn
@@ -7741,10 +7744,10 @@ doc	Google (24.10.2026)	docs/growth.md	86	h2
 doc	Facebook EN (21.11.2026)	docs/growth.md	91	h2
 doc	Обложка Facebook (22.11.2026)	docs/growth.md	101	h2
 doc	Контент-завод (27.11.2026)	docs/growth.md	104	h2
-doc	Norsk LV (27.11.2026)	docs/growth.md	122	h2
-doc	Приятная почта от Полли (28.11.2026)	docs/growth.md	131	h2
-doc	Шапки профилей под продажу артов (29.11.2026)	docs/growth.md	142	h2
-doc	Pinterest: разбор 11.11–11.12.2026 и план на 2027 (11.12.2026)	docs/growth.md	145	h2
+doc	Norsk LV (27.11.2026)	docs/growth.md	123	h2
+doc	Приятная почта от Полли (28.11.2026)	docs/growth.md	132	h2
+doc	Шапки профилей под продажу артов (29.11.2026)	docs/growth.md	143	h2
+doc	Pinterest: разбор 11.11–11.12.2026 и план на 2027 (11.12.2026)	docs/growth.md	146	h2
 doc	История: устаревшее и заменённое	docs/history.md	1	h1
 doc	Кратко	docs/history.md	3	h2
 doc	Оглавление	docs/history.md	9	h2
