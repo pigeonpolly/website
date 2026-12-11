@@ -9,7 +9,7 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;background:#1d
 .t{position:absolute;font-size:52px;line-height:1.22;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .wm{position:absolute;left:0;right:0;text-align:center;font-size:22px;letter-spacing:.12em;opacity:.6;top:1300px}
 .dab{position:absolute;width:130px;height:120px;box-shadow:inset -8px -10px 18px rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.35)}
-.hx{position:absolute;width:300px;text-align:center;font-size:26px;letter-spacing:.06em;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.hx{position:absolute;width:350px;text-align:center;font-size:23px;letter-spacing:.03em;text-shadow:0 2px 6px rgba(0,0,0,.7)}
 svg{position:absolute;overflow:visible;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}svg path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}`;
 const t=(x,y,html,st='')=>`<div class="t" style="left:${x}px;top:${y}px;${st}">${html}</div>`;
 const c=(col,s)=>`<span style="color:${col}">${s}</span>`;
@@ -19,7 +19,7 @@ function pal(key,title,sub){
   const p=PAL.find(x=>x.key===key); const img=SITE+p.img;
   const dabs=p.colors.slice(0,6).map((col,i)=>{const cx=180+(i%3)*360, y=840+Math.floor(i/3)*212;
     return `<div class="dab" style="left:${cx-65}px;top:${y}px;background:${col.hex};border-radius:${RAD[i]};transform:rotate(${(i*37%17)-8}deg)"></div>
-<div class="hx" style="left:${cx-150}px;top:${y+126}px">${col.en.toLowerCase()}<br><span style="opacity:.8">${col.hex}</span></div>`}).join('');
+<div class="hx" style="left:${cx-175}px;top:${y+126}px">${col.en.toLowerCase()}<br><span style="opacity:.8">${col.hex}</span></div>`}).join('');
   return `<div class="bg" style="background-image:url(${img});filter:blur(34px) brightness(.4);transform:scale(1.2)"></div>
 <div class="bg" style="left:60px;top:200px;width:960px;height:610px;background-image:url(${img});background-size:contain"></div>
 ${t(60,60,title,'font-size:54px')}${sub?t(60,128,sub,`font-size:34px;color:${YEL}`):''}${dabs}<div class="wm">pigeonpolly.com</div>`;
