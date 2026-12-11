@@ -106,16 +106,15 @@ const T = {
   },
   // Royalberry: фиолетово-красный бархат, ягоды-цвета
   royal(p, n) {
-    const c = cols(p.art), a = art(p.art, 820, 700);
-    return { fg: '#f7e6ee', mut: '#e7b9cc', logo: 'white-only', css: `body{background:radial-gradient(circle at 30% 20%,#6d1d55,transparent 60%),linear-gradient(160deg,#3b1446,#7a1838 70%,#4a0f26);color:#f7e6ee}
-.k{margin-top:46px;font:700 21px Karla;letter-spacing:.45em;color:#f3b6c9}.h{font:400 italic ${p.h.length > 26 ? 62 : 74}px/1 'Bodoni Moda';text-align:center;padding:0 60px;margin-top:10px}
-.ar{margin-top:28px;padding:10px;border:2px solid #e9b96e;border-radius:${ARCH(a) + 10}px ${ARCH(a) + 10}px 12px 12px;box-shadow:0 20px 50px rgba(0,0,0,.45)}.ar div{border-radius:${ARCH(a)}px ${ARCH(a)}px 6px 6px}
-.sw{flex:1;width:900px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;margin:20px 0 4px}.sw div{display:flex;align-items:center;gap:16px;padding-left:20px}
-.sw span{flex:none;width:112px;height:112px;border-radius:50%;box-shadow:inset -10px -12px 18px rgba(0,0,0,.28),inset 10px 10px 16px rgba(255,255,255,.28),0 6px 14px rgba(0,0,0,.35)}
-.sw p{font:400 italic 28px/1.1 'Bodoni Moda'}.sw small{display:block;font:700 18px Karla;font-style:normal;letter-spacing:.06em;color:#e7b9cc;margin-top:4px}`,
-      html: (() => { const h = Math.min(a.h, a.w * 1.1); return `<div class="pg"><div class="k">ROYALBERRY PALETTE</div><div class="h">${esc(p.h)}</div>
-<div class="ar"><div style="width:${a.w}px;height:${a.h}px;${a.bg}"></div></div>
-<div class="sw">${c.map(([hx, nm]) => `<div><span style="background:${hx}"></span><p>${esc(nm)}<small>${hx}</small></p></div>`).join('')}</div></div>`; })() };
+    const c = cols(p.art), a = art(p.art, 920, 760);
+    return { fg: '#f7e6ee', mut: '#e7b9cc', logo: 'white-only', css: `body{background:linear-gradient(165deg,#4a1650,#7a1838 75%,#5a1230);color:#f7e6ee}
+.k{margin-top:40px;font:700 21px Karla;letter-spacing:.45em;color:#f3b6c9}.h{font:400 italic ${p.h.length > 26 ? 60 : 70}px/1 'Bodoni Moda';text-align:center;padding:0 60px;margin-top:8px}
+.ar{margin-top:24px;border:3px solid #e9b96e;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.sw{flex:1;width:920px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:16px;margin:26px 0 8px}.sw div{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.25)}
+.sw span{flex:1}.sw p{background:rgba(30,6,24,.55);padding:8px 14px 10px;font:400 italic 26px/1.1 'Bodoni Moda'}.sw small{display:block;font:700 18px Karla;font-style:normal;letter-spacing:.06em;color:#f3b6c9;margin-top:3px}`,
+      html: `<div class="pg"><div class="k">ROYALBERRY PALETTE</div><div class="h">${esc(p.h)}</div>
+<div class="ar" style="width:${a.w}px;height:${a.h}px;${a.bg}"></div>
+<div class="sw">${c.map(([hx, nm]) => `<div><span style="background:${hx}"></span><p>${esc(nm)}<small>${hx}</small></p></div>`).join('')}</div></div>` };
   },
   // Palazzo Pop: витраж — свинцовые переплёты, цвета-стёкла
   glass(p, n) {
