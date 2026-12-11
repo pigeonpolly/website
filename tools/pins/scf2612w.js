@@ -1,5 +1,5 @@
 // Контент-завод №376–475 (Алина 11.12.2026): 50 тем для рисования, 25 палитр, 25 трендов/артов (Wing Woman → Pigeon Aesthetic, Pixiedusted, Royalberry, Palazzo Pop).
-// node tools/pins/scf2612w.js [номер…] → site/images/social/card-NNNN.jpg + tools/pins/scf2612w.json
+// node tools/pins/scf2612w.js [номер…] → site/images/social/card-NNNN.jpg + tools/pins/scf2612y.json (utm_campaign=scf2612y: scf2612w уже было у №141–150)
 // Данные — scf2612w-data.js, арты — scf2612w-arts.js, цвета — палитра сайта (site/assets/palettes.json) или scf2612w-cols.json (scf2612w_cols.py).
 // Арт — герой: показываем целиком, рамка по пропорциям картинки.
 const fs = require('fs'), path = require('path');
@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const D = require('./scf2612w-data.js'), A = require('./scf2612w-arts.js'), COLS = require('./scf2612w-cols.json');
 const PALS = (j => Array.isArray(j) ? j : j.palettes)(require(path.join(ROOT, 'site/assets/palettes.json')));
-const CAMP = 'scf2612w';
+const CAMP = 'scf2612y';
 const file = k => k.startsWith('s/') ? path.join(ROOT, 'site/images/social/src', k.slice(2)) : path.join(ROOT, 'site/images', k);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const dims = k => { const b = fs.readFileSync(file(k)); if (b[0] === 0x89) return [b.readUInt32BE(16), b.readUInt32BE(20)]; let i = 2; while (i < b.length) { const m = b[i + 1], l = b.readUInt16BE(i + 2); if (m >= 0xC0 && m <= 0xC2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + l; } };
