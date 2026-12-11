@@ -38,12 +38,11 @@ ${t(60,80,`turns out it was<br>${c(PINK,'the paper')} 🙃`,'',`font-size:60px`)
 <div style="position:absolute;left:110px;top:430px;width:860px;height:694px;border-radius:26px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 20px 50px rgba(0,0,0,.45);background:url(${P}persimmon_pages.jpg) center/cover"></div>
 ${t(640,1170,`2025<br>same fruit, no tears`,'d',`right:60px;left:auto;text-align:right;color:${YEL}`)}
 ${arrow(860,330,'M0 0 C 60 20, 90 60, 80 110','M58 88 L 80 112 L 100 86')}${wm(1300)}`,
-// 5 полли 7 лет спустя
-`<div class="bg" style="background-image:url(${P}y26_seven.jpg);background-position:62% 50%"></div>
-<div class="bg" style="background:linear-gradient(rgba(0,0,0,.6),transparent 35%,transparent 68%,rgba(0,0,0,.65))"></div>
-${t(60,70,`and a ${c(PINK,'pigeon')} moved into<br>my sketchbook in 2019.<br>${c(YEL,'she’s still here')}`,'',`font-size:48px`)}
-${t(60,1110,`whole story in my artbook<br>${c(PINK,'pigeonpolly.com/persimmon')}`,'d',`font-size:38px`)}
-${wm(1300)}`];
+// 5 артбук → сайт
+`<div class="bg" style="background:linear-gradient(#ECE0CF,#DCCBB7)"></div><div class="bg" style="-webkit-mask-image:radial-gradient(closest-side,#000 75%,transparent);background-image:url(file:///home/user/website/artbooks/persimmon/kofi/kofi-1-cover.jpg);background-position:56% 58%;background-size:1400px auto;background-repeat:no-repeat;"></div>
+${t(60,80,`so i made a ${c('#C2185B','book')}<br>about all of it`,'',`color:#2A1B1E;text-shadow:none;font-size:58px`)}
+${t(60,1090,`250 pages · 2019 → 2026<br>${c('#C2185B','look inside on pigeonpolly.com')}`,'d',`color:#2A1B1E;text-shadow:none;font-size:38px`)}
+<div class="wm" style="top:1300px;color:#2A1B1E">pigeonpolly.com</div>`];
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1350}});const f=path.join(__dirname,'_t.html');
 for(let i=0;i<S.length;i++){fs.writeFileSync(f,`<html><head><meta charset="utf-8"><style>${css}</style></head><body>${S[i]}</body></html>`);
 await pg.goto('file://'+f,{waitUntil:'load'});await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(200);
