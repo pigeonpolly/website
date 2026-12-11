@@ -158,6 +158,24 @@ const T = {
   },
 };
 
+// палитры — любимый стиль Алины (как pins12: арт сверху во всю ширину уходит в тёмный фон, крупное имя, 6 плашек)
+const CLS_BG = { royal: '#2E1426', glass: '#1E1A2A', pal: '#2A1B1E' };
+const CLS_K = { royal: 'ROYALBERRY PALETTE', glass: 'PALAZZO POP PALETTE', pal: 'COLOR PALETTE' };
+function cls(p, n) {
+  const bg = CLS_BG[p.t], c = cols(p.art), file_ = art(p.art, 1000, 1000).url, k = p.t === 'pal' ? (p.k && /PIGEON|BIRD/.test(p.k) ? 'PIGEON PALETTE' : 'COLOR PALETTE') : CLS_K[p.t];
+  return { fg: '#F6ECDF', mut: '#BFAEA6', logo: 'white-only', css: `body{background:${bg};color:#F6ECDF}
+.ptop{position:absolute;left:0;right:0;top:0;height:780px}.ptop div{width:100%;height:100%;background:url('${file_}') ${p.pos || '50% 50%'}/cover no-repeat}
+.ptop:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,${bg}00 52%,${bg}bf 80%,${bg})}
+.pl{position:absolute;left:70px;right:70px;top:680px}.ptag{font:700 26px Karla;letter-spacing:.24em;color:#E0A13A}
+h1{font:600 ${p.h.length > 18 ? 68 : 80}px/1.02 Fraunces;letter-spacing:-.03em;margin-top:12px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 22px;margin-top:40px}.sw .c div{height:118px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.sw b{display:block;font:700 26px Karla;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sw span{display:block;font:500 21px Karla;color:#BFAEA6;letter-spacing:.06em;margin-top:6px}
+.by{position:absolute;left:70px;bottom:128px;font:italic 400 30px Fraunces;color:#BFAEA6}`,
+    html: `<div class="ptop"><div></div></div><div class="pl"><div class="ptag">${k}</div><h1>${esc(p.h)}</h1>
+<div class="sw">${c.map(([hx, nm]) => `<div class="c"><div style="background:${hx}"></div><b>${esc(nm)}</b><span>${hx}</span></div>`).join('')}</div></div>
+<div class="by">${esc(p.by || (A[p.art][0].startsWith('sketchbook/') ? 'sketchbook by Pigeon Polly' : 'art by Pigeon Polly'))}</div>` };
+}
+T.pal = T.royal = T.glass = cls;
 const BOARDS = [...D.BOARDS, 'Pigeon Aesthetic'];
 const PAL = new Set(['pal', 'royal', 'glass']);
 const CARDS = D.cards.map((p, i) => {
