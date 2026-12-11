@@ -190,6 +190,23 @@ h1{font:600 ${p.h.join('').length > 34 ? 62 : 70}px/1.02 Fraunces;letter-spacing
     html: `<div class="tp"></div><div class="hd"><span class="pill">${esc(p.kick)}</span><h1>${esc(p.h[0])}<i>${esc(p.h[1])}</i>${esc(p.h[2])}</h1></div>
 <div class="gr">${p.items.map((q, i) => `<div><b>${i + 1}</b><span>${esc(q)}</span></div>`).join('')}</div>` };
 };
+// история на 30 дней: как popen, но «day N»; на пине 5 дней под блюром (HIDE), полная версия (p.full) — без блюра, для /freebies/
+const HIDE = [5, 11, 17, 23, 29];
+T.pstory = (p, n) => {
+  const [bg, card, acc] = GT[p.th || 'brown'], top = 652, ch = Math.floor((1390 - top - 20 - 50) / 6);
+  const a = art(p.art, 1000, 1000);
+  return { fg: '#F6ECDF', mut: '#BFAEA6', logo: 'white-only', css: `body{background:${bg};color:#F6ECDF}
+.tp{position:absolute;left:0;right:0;top:0;height:470px;background:url('${a.url}') ${p.pos || '50% 50%'}/cover no-repeat}.tp:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,${bg}00 35%,${bg})}
+.hd{position:absolute;left:56px;right:56px;top:395px}.pill{display:inline-block;background:#F6ECDF;color:${bg};font:700 22px Karla;letter-spacing:.24em;padding:12px 24px;border-radius:30px}
+h1{font:600 ${p.h.join('').length > 30 ? 60 : 68}px/1.02 Fraunces;letter-spacing:-.02em;margin-top:18px}h1 i{font-style:italic;font-weight:400;color:${acc}}
+.hint{position:absolute;left:56px;right:56px;top:${top - 44}px;font:italic 400 25px Fraunces;color:${acc}}
+.gr{position:absolute;left:44px;right:44px;top:${top}px;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:${ch}px;gap:10px}
+.gr div{background:${card};border-radius:10px;padding:8px 11px;overflow:hidden;position:relative}.gr b{display:block;font:italic 400 23px/1 Fraunces;color:${acc}}.gr span{display:block;font:500 21px/1.12 Karla;margin-top:5px}
+.gr .hz span{filter:blur(7px);opacity:.8}.gr .hz:after{content:'?';position:absolute;right:12px;bottom:6px;font:italic 400 34px Fraunces;color:${acc};opacity:.9}`,
+    html: `<div class="tp"></div><div class="hd"><span class="pill">${esc(p.kick)}</span><h1>${esc(p.h[0])}<i>${esc(p.h[1])}</i>${esc(p.h[2])}</h1></div>
+<p class="hint">${p.full ? 'one scene a day · draw it your way' : '5 days are hidden · full list free on pigeonpolly.com'}</p>
+<div class="gr">${p.items.map((q, i) => `<div${!p.full && HIDE.includes(i) ? ' class="hz"' : ''}><b>day ${i + 1}</b><span>${esc(q)}</span></div>`).join('')}</div>` };
+};
 const BOARDS = [...D.BOARDS, 'Pigeon Aesthetic'];
 const PAL = new Set(['pal', 'royal', 'glass']);
 const CARDS = D.cards.map((p, i) => {
@@ -217,6 +234,24 @@ if (require.main === module) (async () => {
     await page.screenshot({ path: path.join(out, c.file), type: 'jpeg', quality: 86 });
   }
   fs.unlinkSync(tmp);
+  // полные версии историй (без блюра) → /freebies/ «Drawing lists»: 1600×2400 + превью 480×720, список в freebies.json (cal.js его сохраняет)
+  const ST = CARDS.filter(c => c.p.t === 'pstory');
+  if (ST.length) {
+    const big = await b.newPage({ viewport: { width: 1000, height: 1500 }, deviceScaleFactor: 1.6 }), sm = await b.newPage({ viewport: { width: 1000, height: 1500 }, deviceScaleFactor: 0.48 });
+    const fo = path.join(ROOT, 'site/images/freebies/list'); fs.mkdirSync(path.join(fo, 't'), { recursive: true });
+    for (const c of ST) {
+      if (only.length && !only.includes(c.n)) continue;
+      const r = T.pstory({ ...c.p, full: 1 }, c.n);
+      fs.writeFileSync(tmp, `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${BASE}${r.css}</style></head><body>${r.html}${foot('', r.fg, r.mut, r.logo)}</body></html>`);
+      for (const [pg, f] of [[big, path.join(fo, c.p.id + '.jpg')], [sm, path.join(fo, 't', c.p.id + '.jpg')]]) {
+        await pg.goto('file://' + tmp, { waitUntil: 'networkidle' }); await pg.evaluate(() => document.fonts.ready);
+        await pg.screenshot({ path: f, type: 'jpeg', quality: 88 }); }
+    }
+    fs.unlinkSync(tmp);
+    const fj = path.join(ROOT, 'site/assets/freebies.json'), FJ = JSON.parse(fs.readFileSync(fj, 'utf8'));
+    FJ.list = ST.map(c => ({ id: 'list-' + c.p.id, t: Array(3).fill(c.p.h.join('').trim()), full: `/images/freebies/list/${c.p.id}.jpg`, th: `/images/freebies/list/t/${c.p.id}.jpg` }));
+    fs.writeFileSync(fj, JSON.stringify(FJ));
+  }
   if (!only.length) fs.writeFileSync(path.join(__dirname, CAMP + '.json'), JSON.stringify(CARDS.map(({ p, ...x }) => x), null, 1));
   await b.close();
 })();
