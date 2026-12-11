@@ -88,6 +88,55 @@
     if (o.tips) g += pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${Math.max(4, W / vals.length / 2)}" class="dh-hit"><title>${esc(o.tips[i])}</title></circle>`).join('');
     return `<svg class="dh-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(o.label || 'график')}">${g}</svg>`;
   }
+  // большой график «Обзора»: оси с датами и числами, наведение/касание — подсказка (день, число, прошлый период, события),
+  // нажатие на день — весь экран за этот день (↩ вернуться — в строке под панелью)
+  const niceMax = v => { if (v <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; };
+  let CH = null;
+  function bigChart(pts, o) {
+    // pts: [{day, v, pv, pday, ev:[...] }]
+    const W = 800, H = 200, nPts = pts.length, top = niceMax(Math.max(1, ...pts.map(x => x.v || 0), ...pts.map(x => x.pv || 0)));
+    const X = i => nPts < 2 ? W / 2 : i * W / (nPts - 1), Y = v => H - (v || 0) / top * H;
+    const line = key => pts.map((x, i) => `${X(i).toFixed(1)},${Y(x[key]).toFixed(1)}`).join(' ');
+    let g = '';
+    for (let i = 1; i < 4; i++) g += `<line x1="0" x2="${W}" y1="${H * i / 4}" y2="${H * i / 4}" class="dh-grid"/>`;
+    g += `<polygon points="0,${H} ${line('v')} ${W},${H}" class="dh-area"/>`;
+    if (o.prev) g += `<polyline points="${line('pv')}" class="dh-prev"/>`;
+    g += `<polyline points="${line('v')}" class="dh-line"/>`;
+    const fmtY = v => o.time ? mmss(Math.round(v)) : n(Math.round(v * 10) / 10);
+    // подписи дат: 5–7 штук, первая и последняя всегда
+    const step = Math.max(1, Math.ceil(nPts / 6)), xl = [];
+    for (let i = 0; i < nPts; i += step) xl.push(i);
+    if (xl[xl.length - 1] !== nPts - 1) { if (nPts - 1 - xl[xl.length - 1] < step / 2) xl.pop(); xl.push(nPts - 1); }
+    const left = i => (nPts < 2 ? 50 : i * 100 / (nPts - 1));
+    const ev = pts.map((x, i) => x.ev.length ? `<span class="dh-evm" style="left:${left(i)}%" title="${esc(x.ev.map(e => e.ic + ' ' + e.t).join('\n'))}">${x.ev.length > 1 ? x.ev.length : x.ev[0].ic}</span>` : '').join('');
+    CH = { pts, o };
+    return `<div class="dh-chart" data-chart>
+      <div class="dh-yax"><span>${fmtY(top)}</span><span>${fmtY(top / 2)}</span><span>0</span></div>
+      <div class="dh-plot"><svg class="dh-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(o.label)}">${g}</svg>
+        <div class="dh-evs">${ev}</div><i class="dh-cur" hidden></i><b class="dh-pt" hidden></b><div class="dh-tip" hidden></div></div>
+      <div class="dh-xax">${xl.map((i, j) => `<span${j % 2 && j !== xl.length - 1 ? ' class="dh-x2"' : ''} style="left:${left(i)}%">${esc(dShort(pts[i].day))}</span>`).join('')}</div>
+    </div>`;
+  }
+  function chartWire() {
+    const box = main.querySelector('[data-chart]'); if (!box || !CH) return;
+    const plot = box.querySelector('.dh-plot'), cur = box.querySelector('.dh-cur'), pt = box.querySelector('.dh-pt'), tip = box.querySelector('.dh-tip'), { pts, o } = CH;
+    const top = niceMax(Math.max(1, ...pts.map(x => x.v || 0), ...pts.map(x => x.pv || 0)));
+    const fmt = v => v == null ? '—' : o.time ? mmss(v) : `${n(v)} ${o.unit}`;
+    const at = e => { const r = plot.getBoundingClientRect(), cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left; return Math.max(0, Math.min(pts.length - 1, Math.round(cx / r.width * (pts.length - 1)))); };
+    let shown = -1;
+    const show = i => {
+      shown = i; const x = pts[i], l = pts.length < 2 ? 50 : i * 100 / (pts.length - 1);
+      cur.hidden = pt.hidden = tip.hidden = false; cur.style.left = pt.style.left = l + '%'; pt.style.top = (100 - (x.v || 0) * 100 / top) + '%';
+      tip.innerHTML = `<b>${esc(new Date(x.day + 'T12:00').toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' }))}</b>
+        <span class="dh-tv">${esc(fmt(x.v))}</span>${o.prev && x.pday ? `<small>${esc(dShort(x.pday))}: ${esc(fmt(x.pv))}</small>` : ''}
+        ${x.ev.map(e => `<small>${e.ic} ${esc(e.t)}</small>`).join('')}<small class="dh-tgo">нажмите ещё раз — открыть этот день</small>`;
+      tip.style.left = Math.min(Math.max(l, 12), 88) + '%';
+    };
+    const hide = () => { shown = -1; cur.hidden = pt.hidden = tip.hidden = true; };
+    plot.onmousemove = e => show(at(e)); plot.onmouseleave = hide;
+    plot.ontouchmove = e => show(at(e));
+    plot.onclick = e => { const i = at(e); if (shown !== i || tip.hidden) { show(i); return; } const x = pts[i]; go(s => { s.back = { preset: s.preset, from: s.from, to: s.to }; s.preset = 'custom'; s.from = s.to = x.day; s.row = ''; }); };
+  }
   const donut = (parts) => { // [[доля 0–100, класс]]
     let off = 25, out = '<circle cx="21" cy="21" r="15.9" class="dh-d0"/>';
     for (const [v, c] of parts) { out += `<circle cx="21" cy="21" r="15.9" class="${c}" stroke-dasharray="${v} ${100 - v}" stroke-dashoffset="${off}"/>`; off -= v; }
@@ -121,7 +170,7 @@
         <button type="button" class="dh-btn dh-fill" data-d="report">📄 Отчёт партнёру</button>
       </div>
       <div class="dh-custom"${s.preset === 'custom' ? '' : ' hidden'}><input type="date" data-d="from" value="${esc(r.from)}"> — <input type="date" data-d="to" value="${esc(r.to)}"> <button type="button" class="dh-btn" data-d="apply">Показать</button></div>
-      <p class="dh-sub">${esc(r.from === r.to ? dShort(r.from) : dShort(r.from) + ' – ' + dShort(r.to) + ' ' + r.to.slice(0, 4))}${chips ? ' · только: ' + chips + ' <button type="button" class="dh-link" data-unf="*">сбросить</button>' : ''}</p>
+      <p class="dh-sub">${esc(r.from === r.to ? new Date(r.from + 'T12:00').toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }) : dShort(r.from) + ' – ' + dShort(r.to) + ' ' + r.to.slice(0, 4))}${s.back ? ' <button type="button" class="dh-link" data-d="back">↩ вернуться к периоду</button>' : ''}${chips ? ' · только: ' + chips + ' <button type="button" class="dh-link" data-unf="*">сбросить</button>' : ''}</p>
     </div>`;
   }
 
@@ -130,15 +179,15 @@
   function overview() {
     const s = st(), k = D.kpi, p = D.kpiPrev, ser = D.series || [], sp = D.seriesPrev || null;
     const key = s.kpi === 'avgSec' ? 'sec' : s.kpi;
-    const vals = ser.map(x => x[key] || 0), prev = sp ? sp.map(x => x[key] || 0) : null;
-    const idx = Object.fromEntries(ser.map((x, i) => [x.day, i]));
-    const marks = (D.events || []).filter(e => idx[e.day] != null).map(e => [idx[e.day], e.ic, `${dShort(e.day)} — ${e.t}`]);
     const unit = { people: 'чел.', views: 'просм.', sec: '', birds: 'птичек' }[key];
-    const tips = ser.map(x => `${dShort(x.day)}: ${key === 'sec' ? mmss(x.sec) : n(x[key]) + ' ' + unit}`);
+    const evBy = {}; for (const e of D.events || []) (evBy[e.day] = evBy[e.day] || []).push(e);
+    const pts = ser.map((x, i) => ({ day: x.day, v: key === 'sec' ? x.sec : x[key] || 0, pv: sp && sp[i] ? (key === 'sec' ? sp[i].sec : sp[i][key] || 0) : null, pday: sp && sp[i] ? sp[i].day : null, ev: evBy[x.day] || [] }));
     const kpiH = KPIS.map(([id, l, f]) => {
       const v = k[id], pv = p ? p[id] : null;
       const d = id === 'avgSec' ? (v != null && pv != null ? `<span class="${v >= pv ? 'dh-up' : 'dh-dn'}">${v >= pv ? '▲' : '▼'} ${mmss(Math.abs(v - pv))}</span>` : '') : delta(v || 0, pv);
-      return `<button type="button" class="dh-kpi${s.kpi === id ? ' on' : ''}" data-kpi="${id}"><small>${l}</small><b>${v == null ? '—' : f(v)}</b>${d}</button>`;
+      const filt = Object.keys(s.f).length && id === 'birds'; // птички — по всему сайту, фильтры к ним не применяются
+      const sub = v == null && id === 'avgSec' && D.stayFirst ? `<small>считаем с ${esc(dShort(D.stayFirst))}</small>` : filt ? '<small>по всему сайту</small>' : d;
+      return `<button type="button" class="dh-kpi${s.kpi === id ? ' on' : ''}" data-kpi="${id}"><small>${l}</small><b>${v == null ? '—' : f(v)}</b>${sub}</button>`;
     }).join('');
     const timeNote = D.stayFirst && D.stayFirst > D.from ? `<p class="dh-note">⏱ Время на всех страницах сайт считает с ${esc(dShort(D.stayFirst))} — до этого дня его нет.</p>` : '';
     // сейчас на сайте: 48 часов столбиками
@@ -154,8 +203,8 @@
     const cont = [T.art ? `Больше всего читают «${esc(T.art.title)}» — ${n(T.art.people)} чел.` : '', T.artUp ? `Лучше обычного: «${esc(T.artUp.title)}» ▲ ${T.artUp.vs}×` : '', T.artDown ? `Хуже обычного: «${esc(T.artDown.title)}» ▼ ${T.artDown.vs}×` : ''].filter(Boolean).join('<br>');
     const fl = T.flow || {}, path = [fl.home && fl.next && fl.next.length ? `С главной: ${fl.next.map(x => `${pct(x.n, fl.home)}% → ${esc(x.name)}`).join(', ')}, ${pct(fl.left, fl.home)}% уходят` : '', T.campaign ? `Лучшая метка: ${esc(T.campaign.k)} — ${n(T.campaign.n)} чел.` : ''].filter(Boolean).join('<br>');
     return `<div class="dh-g2">
-        <section class="dh-card dh-main"><div class="dh-kpis">${kpiH}</div>${lineSvg(vals, prev, { marks, tips, label: 'График за период' })}
-          <p class="dh-note">${prev ? 'Сплошная — этот период, пунктир — ' + (D.cmp === 'year' ? 'год назад' : 'прошлый') + '. ' : ''}📰 — вышла статья, 🏷 — ссылка с меткой. Наведите на день — число.</p>${s.kpi === 'avgSec' ? timeNote : ''}</section>
+        <section class="dh-card dh-main"><div class="dh-kpis">${kpiH}</div>${bigChart(pts, { prev: !!sp, time: key === 'sec', unit, label: 'График за период' })}
+          <p class="dh-note">Наведите на график (на телефоне — нажмите) — число за день; нажмите ещё раз — откроется этот день. ${sp ? 'Пунктир — ' + (D.cmp === 'year' ? 'год назад' : 'прошлый период') + '. ' : ''}Значки сверху — вышла статья 📰 или ссылка с меткой 🏷 (цифра — сколько в этот день).</p>${s.kpi === 'avgSec' ? timeNote : ''}</section>
         ${card('Сейчас на сайте', nowH, '', 'за 48 часов')}
       </div>
       <div class="dh-g3">
@@ -309,7 +358,7 @@
   function wire() {
     const q = sel => main.querySelector(sel), qa = sel => main.querySelectorAll(sel);
     qa('[data-tab]').forEach(b => b.onclick = () => go(s => { s.tab = b.dataset.tab; s.row = ''; }));
-    const pre = q('[data-d="preset"]'); if (pre) pre.onchange = () => { const s = st(); s.preset = pre.value; if (s.preset === 'custom') { q('.dh-custom').hidden = false; return; } go(x => { x.row = ''; }); };
+    const pre = q('[data-d="preset"]'); if (pre) pre.onchange = () => { const s = st(); s.preset = pre.value; s.back = null; if (s.preset === 'custom') { q('.dh-custom').hidden = false; return; } go(x => { x.row = ''; }); };
     const ap = q('[data-d="apply"]'); if (ap) ap.onclick = () => { const f = q('[data-d="from"]').value, t = q('[data-d="to"]').value; if (f && t) go(s => { s.preset = 'custom'; s.from = f; s.to = t; }); };
     const cmp = q('[data-d="cmp"]'); if (cmp) cmp.onchange = () => go(s => { s.cmp = cmp.value; });
     const add = q('[data-d="add"]'); if (add) add.onchange = () => { const [k, ...v] = add.value.split('|'); if (k) go(s => { s.f[k] = v.join('|'); s.row = ''; }); };
@@ -322,7 +371,8 @@
     qa('[data-row]').forEach(tr => { const open = () => go(s => { s.row = s.row === tr.dataset.row ? '' : tr.dataset.row; }); tr.onclick = e => { if (!e.target.closest('a')) open(); }; tr.onkeydown = e => { if (e.key === 'Enter') open(); }; });
     const csv = q('[data-d="csv"]'); if (csv) csv.onclick = exportCsv;
     const rep = q('[data-d="report"]'); if (rep) rep.onclick = reportDialog;
-    utmWire();
+    utmWire(); chartWire();
+    const bk = q('[data-d="back"]'); if (bk) bk.onclick = () => go(s => { Object.assign(s, s.back || { preset: '28' }); s.back = null; });
   }
   function utmWire() {
     const copy = (t, b) => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = '✓'; setTimeout(() => b.textContent = '📋', 1400); }).catch(() => prompt('Скопируйте ссылку:', t));

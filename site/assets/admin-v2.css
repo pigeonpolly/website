@@ -183,6 +183,23 @@ body[data-p=admin] .an-utm{margin:0 0 14px}
 body[data-p=admin] .an-utm>summary{cursor:pointer;font:700 13px Karla,sans-serif;color:var(--a-mut);padding:8px 0}
 body[data-p=admin] .an-table .adm-up,body[data-p=admin] .an-table .adm-down{font-size:12px;white-space:nowrap}
 @media (max-width:800px){body[data-p=admin] .an-lbl{min-width:100%}body[data-p=admin] .an-det{grid-template-columns:1fr}body[data-p=admin] .an-sum b{font-size:22px}}
+/* большой график «Обзора»: оси, значки событий, подсказка */
+.dh-chart{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;padding:26px 16px 0 6px;gap:0 6px}
+.dh-yax{display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--a-mut);text-align:right;height:200px;margin-top:-6px;padding-bottom:0}
+.dh-yax span{line-height:12px}
+.dh-plot{position:relative;height:200px;cursor:crosshair;touch-action:pan-y}
+.dh-plot .dh-svg{height:200px;margin:0!important}
+.dh-xax{grid-column:2;position:relative;height:22px;font-size:11px;color:var(--a-mut)}
+.dh-xax span{position:absolute;top:5px;transform:translateX(-50%);white-space:nowrap}
+.dh-xax span:first-child{transform:none}.dh-xax span:last-child{transform:translateX(-100%)}
+.dh-evs{position:absolute;left:0;right:0;top:-22px;height:18px;pointer-events:none}
+.dh-evm{position:absolute;transform:translateX(-50%);font-size:11px;font-weight:700;line-height:16px;min-width:16px;text-align:center;background:var(--a-soft);border-radius:8px;color:var(--a-acc);pointer-events:auto}
+.dh-cur{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--a-mut);pointer-events:none}
+.dh-pt{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--d-acc);border:2px solid #fff;pointer-events:none}
+.dh-tip{position:absolute;top:6px;transform:translateX(-50%);background:var(--a-ink);color:#fff;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.35;pointer-events:none;min-width:150px;max-width:240px;z-index:3;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.dh-tip b,.dh-tip small,.dh-tip span{display:block}.dh-tip .dh-tv{font:400 22px Fraunces,Georgia,serif;margin:2px 0}.dh-tip small{opacity:.85}.dh-tip .dh-tgo{opacity:.6;margin-top:4px}
+.dh-kpi small+small{margin-top:2px;font-size:11px}
+
 /* 📊 Аналитика — 4 вкладки (dash-admin.js, 11.12.2026): карточки на бумаге, полоски-фильтры, графики SVG */
 body[data-p=admin] .dh{--d-acc:var(--a-acc);--d-up:#2E7D4F;--d-dn:#B3402F;font:14px/1.4 Karla,sans-serif;color:var(--a-ink)}
 .dh.dh-busy{opacity:.55;pointer-events:none;transition:opacity .2s}
@@ -285,3 +302,41 @@ body[data-p=admin] .dh{--d-acc:var(--a-acc);--d-up:#2E7D4F;--d-dn:#B3402F;font:1
 @media (max-width:640px){.dh-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dh-g3,.dh-g4,.dh-cols{grid-template-columns:1fr}.dh-kpis{grid-template-columns:1fr 1fr}.dh-kpi b{font-size:24px}
   .dh-ctl select{max-width:48%}.dh-ctl .dh-btn:first-of-type{margin-left:0}.dh-tab{padding:8px 8px;font-size:14px}.dh-mstats{grid-template-columns:1fr 1fr}
   .dh-content .dh-card:first-child{overflow-x:auto}.dh-flow{grid-template-columns:1fr}.dh-strip{gap:14px}.dh-top{position:static}}
+
+/* 📊 Аналитика в тёмной гамме сайта, как на одобренном макете (11.12.2026): фиолетовый фон, персиковый акцент */
+body[data-p=admin] .dh{--a-bg:#2B1A51;--a-sheet:#36235F;--a-soft:#43307A;--a-line:rgba(230,226,223,.16);--a-ink:#F6F4F3;--a-mut:#BDB3CF;--a-acc:#F0A987;--a-acc2:#D85A30;--d-acc:#F0A987;--d-up:#7FD6A4;--d-dn:#F08A8A;
+  background:#2B1A51;color:#F6F4F3;border-radius:18px;padding:18px 20px 16px;border:1px solid var(--a-line)}
+body[data-p=admin] .dh .dh-top{background:#2B1A51;border-radius:14px 14px 0 0}
+body[data-p=admin] .dh .dh-ctl select,body[data-p=admin] .dh .dh-custom input,body[data-p=admin] .dh .dh-utm-f input,body[data-p=admin] .dh .dh-utm-f select,
+body[data-p=admin] .dh .dh-btn,body[data-p=admin] .dh .dh-pill,body[data-p=admin] .dh .dh-chip{background:var(--a-sheet);color:var(--a-ink);border-color:var(--a-line);color-scheme:dark}
+body[data-p=admin] .dh .dh-chip{border-color:var(--d-acc);color:var(--d-acc)}
+body[data-p=admin] .dh .dh-fill,body[data-p=admin] .dh .dh-pill.on{background:var(--d-acc);border-color:var(--d-acc);color:#2B1A51}
+body[data-p=admin] .dh .dh-tab.on{color:#2B1A51;background:var(--d-acc);border-radius:999px;border-bottom-color:transparent}
+body[data-p=admin] .dh .dh-tab{border-radius:999px;padding:7px 14px}
+body[data-p=admin] .dh .dh-card{background:var(--a-sheet);border-color:transparent;border-radius:14px}
+body[data-p=admin] .dh .dh-card h3{font:600 17px Fraunces,Georgia,serif}
+body[data-p=admin] .dh .dh-main{background:var(--a-sheet)}
+body[data-p=admin] .dh .dh-kpi.on{background:var(--a-soft);border-bottom-color:var(--d-acc)}
+body[data-p=admin] .dh .dh-chart{background:var(--a-soft)}
+body[data-p=admin] .dh .dh-main .dh-note{background:var(--a-soft);margin:0;padding:8px 16px 12px}
+body[data-p=admin] .dh .dh-area{opacity:.16}
+body[data-p=admin] .dh .dh-grid{stroke:rgba(255,255,255,.08)}
+body[data-p=admin] .dh .dh-bar{background:rgba(255,255,255,.05)}
+body[data-p=admin] .dh .dh-bar i{opacity:.3}
+body[data-p=admin] .dh .dh-click:hover .dh-bar i,body[data-p=admin] .dh .dh-click.on .dh-bar i{opacity:.55}
+body[data-p=admin] .dh .dh-tip{background:#1D1238;color:#F6F4F3;border:1px solid var(--a-line)}
+body[data-p=admin] .dh .dh-pt{border-color:#2B1A51}
+body[data-p=admin] .dh .dh-evm{background:#2B1A51}
+body[data-p=admin] .dh .dh-insight,body[data-p=admin] .dh .dh-teaser{background:rgba(240,169,135,.08);border-color:var(--d-acc)}
+body[data-p=admin] .dh .dh-teaser:hover{background:rgba(240,169,135,.16)}
+body[data-p=admin] .dh .dh-row:hover,body[data-p=admin] .dh .dh-row.on{background:var(--a-soft)}
+body[data-p=admin] .dh .dh-fn{background:var(--a-soft)}
+body[data-p=admin] .dh .dh-d0{stroke:#5C437F}body[data-p=admin] .dh .dh-leg b{background:#5C437F}
+body[data-p=admin] .dh .dh-heat i{background:var(--d-acc)}
+body[data-p=admin] .dh .dh-link{color:var(--d-acc)}
+body[data-p=admin] .dh .dh-dot{background:#7FD6A4;box-shadow:0 0 0 4px rgba(127,214,164,.2)}
+body[data-p=admin] .dh .dh-mini i{opacity:.8}
+body[data-p=admin] .dh .dh-pill:not(.on):hover,body[data-p=admin] .dh .dh-tab:not(.on):hover{background:var(--a-soft);color:var(--a-ink)}
+@media (max-width:640px){body[data-p=admin] .dh{padding:12px 10px;border-radius:14px}}
+body[data-p=admin] .dh .dh-tip small{color:#E4DCF0;opacity:1}body[data-p=admin] .dh .dh-tip .dh-tgo{color:#F0A987}
+@media (max-width:640px){.dh-xax .dh-x2{display:none}}

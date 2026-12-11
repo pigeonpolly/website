@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 516, страниц 74, маршрутов 221, таблиц 83, ключей meta 74, имён 6634, разделов доков 284
+# файлов 516, страниц 74, маршрутов 221, таблиц 83, ключей meta 74, имён 6638, разделов доков 284
 file	build.py	build.py	0	962 строк, 69 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -56,7 +56,7 @@ file	content/shared/keys.js	content/shared/keys.js	0	65 строк, 5 КБ
 file	content/shared/notebook.js	content/shared/notebook.js	0	587 строк, 49 КБ
 file	content/shared/uttale.js	content/shared/uttale.js	0	117 строк, 14 КБ · СОБРАН, руками не править
 file	docs/a1-pack.md	docs/a1-pack.md	0	10 строк, 2 КБ
-file	docs/admin.md	docs/admin.md	0	187 строк, 54 КБ
+file	docs/admin.md	docs/admin.md	0	188 строк, 54 КБ
 file	docs/artpill.md	docs/artpill.md	0	66 строк, 12 КБ
 file	docs/basics.md	docs/basics.md	0	47 строк, 9 КБ
 file	docs/bird.md	docs/bird.md	0	125 строк, 69 КБ
@@ -91,7 +91,7 @@ file	docs/wobbleland.md	docs/wobbleland.md	0	42 строк, 13 КБ
 file	site/assets/about-admin.js	site/assets/about-admin.js	0	47 строк, 6 КБ
 file	site/assets/about-desk.js	site/assets/about-desk.js	0	738 строк, 52 КБ
 file	site/assets/account.js	site/assets/account.js	0	434 строк, 43 КБ
-file	site/assets/admin-v2.css	site/assets/admin-v2.css	0	287 строк, 28 КБ
+file	site/assets/admin-v2.css	site/assets/admin-v2.css	0	342 строк, 33 КБ
 file	site/assets/admin.js	site/assets/admin.js	0	1588 строк, 239 КБ
 file	site/assets/advent-admin.js	site/assets/advent-admin.js	0	403 строк, 32 КБ
 file	site/assets/advent.css	site/assets/advent.css	0	304 строк, 28 КБ
@@ -127,7 +127,7 @@ file	site/assets/challenge.js	site/assets/challenge.js	0	427 строк, 33 КБ
 file	site/assets/cheatsheet-admin.js	site/assets/cheatsheet-admin.js	0	160 строк, 17 КБ
 file	site/assets/cheatsheet.css	site/assets/cheatsheet.css	0	63 строк, 7 КБ
 file	site/assets/cookbook.js	site/assets/cookbook.js	0	233 строк, 23 КБ
-file	site/assets/dash-admin.js	site/assets/dash-admin.js	0	440 строк, 52 КБ
+file	site/assets/dash-admin.js	site/assets/dash-admin.js	0	490 строк, 58 КБ
 file	site/assets/day-card.js	site/assets/day-card.js	0	167 строк, 16 КБ
 file	site/assets/diploma.js	site/assets/diploma.js	0	79 строк, 7 КБ
 file	site/assets/dish-chip.js	site/assets/dish-chip.js	0	50 строк, 5 КБ
@@ -2754,27 +2754,31 @@ sym	fName	site/assets/dash-admin.js	72	const
 sym	delta	site/assets/dash-admin.js	73	const
 sym	secLabel	site/assets/dash-admin.js	74	const
 sym	lineSvg	site/assets/dash-admin.js	78	fn
-sym	donut	site/assets/dash-admin.js	91	const
-sym	bars	site/assets/dash-admin.js	97	fn
-sym	card	site/assets/dash-admin.js	105	const
-sym	bar	site/assets/dash-admin.js	108	fn
-sym	KPIS	site/assets/dash-admin.js	129	const
-sym	overview	site/assets/dash-admin.js	130	fn
-sym	audience	site/assets/dash-admin.js	174	fn
-sym	content	site/assets/dash-admin.js	212	fn
-sym	detail	site/assets/dash-admin.js	230	fn
-sym	depthNote	site/assets/dash-admin.js	255	fn
-sym	paths	site/assets/dash-admin.js	262	fn
-sym	load	site/assets/dash-admin.js	293	fn
-sym	render	site/assets/dash-admin.js	302	fn
-sym	go	site/assets/dash-admin.js	308	const
-sym	wire	site/assets/dash-admin.js	309	fn
-sym	utmWire	site/assets/dash-admin.js	327	fn
-sym	exportCsv	site/assets/dash-admin.js	352	fn
-sym	RT	site/assets/dash-admin.js	368	const
-sym	reportDialog	site/assets/dash-admin.js	378	fn
-sym	reportHtml	site/assets/dash-admin.js	402	fn
-sym	PPDash	site/assets/dash-admin.js	435	win
+sym	niceMax	site/assets/dash-admin.js	93	const
+sym	CH	site/assets/dash-admin.js	94	const
+sym	bigChart	site/assets/dash-admin.js	95	fn
+sym	chartWire	site/assets/dash-admin.js	120	fn
+sym	donut	site/assets/dash-admin.js	140	const
+sym	bars	site/assets/dash-admin.js	146	fn
+sym	card	site/assets/dash-admin.js	154	const
+sym	bar	site/assets/dash-admin.js	157	fn
+sym	KPIS	site/assets/dash-admin.js	178	const
+sym	overview	site/assets/dash-admin.js	179	fn
+sym	audience	site/assets/dash-admin.js	223	fn
+sym	content	site/assets/dash-admin.js	261	fn
+sym	detail	site/assets/dash-admin.js	279	fn
+sym	depthNote	site/assets/dash-admin.js	304	fn
+sym	paths	site/assets/dash-admin.js	311	fn
+sym	load	site/assets/dash-admin.js	342	fn
+sym	render	site/assets/dash-admin.js	351	fn
+sym	go	site/assets/dash-admin.js	357	const
+sym	wire	site/assets/dash-admin.js	358	fn
+sym	utmWire	site/assets/dash-admin.js	377	fn
+sym	exportCsv	site/assets/dash-admin.js	402	fn
+sym	RT	site/assets/dash-admin.js	418	const
+sym	reportDialog	site/assets/dash-admin.js	428	fn
+sym	reportHtml	site/assets/dash-admin.js	452	fn
+sym	PPDash	site/assets/dash-admin.js	485	win
 sym	pl	site/assets/day-card.js	31	fn
 sym	esc	site/assets/day-card.js	32	const
 sym	LV	site/assets/day-card.js	34	const
@@ -7616,18 +7620,18 @@ doc	Кабинет /admin/	docs/admin.md	25	h2
 doc	Правка блоков на сайте	docs/admin.md	39	h2
 doc	Статистика посетителей	docs/admin.md	47	h2
 doc	Аналитика: 4 вкладки (11.12.2026)	docs/admin.md	52	h2
-doc	Аналитика (20.11.2026 — одна таблица, теперь #antable)	docs/admin.md	60	h2
-doc	Защита админки	docs/admin.md	70	h2
-doc	Как устроено	docs/admin.md	79	h2
-doc	Неделя (редизайн 2.0, часть 4)	docs/admin.md	92	h2
-doc	Адвент (🎄, `#advent`)	docs/admin.md	98	h2
-doc	Меню	docs/admin.md	105	h2
-doc	Хочу сделать X → где это	docs/admin.md	117	h2
-doc	🐦 Птицы: почты и «📢 Отправить» (11.11.2026)	docs/admin.md	161	h2
-doc	🌐 Закрытые языки (02.12.2026)	docs/admin.md	167	h2
-doc	⏸ Пауза сайта (11.11.2026)	docs/admin.md	171	h2
-doc	Руны	docs/admin.md	178	h2
-doc	Вид кабинета в стиле сайта (13.11.2026)	docs/admin.md	185	h2
+doc	Аналитика (20.11.2026 — одна таблица, теперь #antable)	docs/admin.md	61	h2
+doc	Защита админки	docs/admin.md	71	h2
+doc	Как устроено	docs/admin.md	80	h2
+doc	Неделя (редизайн 2.0, часть 4)	docs/admin.md	93	h2
+doc	Адвент (🎄, `#advent`)	docs/admin.md	99	h2
+doc	Меню	docs/admin.md	106	h2
+doc	Хочу сделать X → где это	docs/admin.md	118	h2
+doc	🐦 Птицы: почты и «📢 Отправить» (11.11.2026)	docs/admin.md	162	h2
+doc	🌐 Закрытые языки (02.12.2026)	docs/admin.md	168	h2
+doc	⏸ Пауза сайта (11.11.2026)	docs/admin.md	172	h2
+doc	Руны	docs/admin.md	179	h2
+doc	Вид кабинета в стиле сайта (13.11.2026)	docs/admin.md	186	h2
 doc	ArtPill — «таблетка рисования» для ИИ	docs/artpill.md	1	h1
 doc	Устройство (договорённость)	docs/artpill.md	5	h2
 doc	Источник: работы Алины	docs/artpill.md	13	h2
