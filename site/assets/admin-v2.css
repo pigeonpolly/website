@@ -10,14 +10,14 @@ body[data-p=admin]{background:var(--a-bg);color:var(--a-ink)}
 body[data-p=admin] main{background:var(--a-bg)}
 
 /* шапка страницы: подпись капсом + крупный заголовок, как «Все уроки в одном месте» */
-body[data-p=admin] .adm-head{max-width:1260px;margin:0 auto;padding:56px 44px 22px;box-sizing:border-box;background:none;text-align:left}
+body[data-p=admin] .adm-head{max-width:none;margin:0;padding:34px 32px 16px;box-sizing:border-box;background:none;text-align:left}
 body[data-p=admin] .adm-head .topics{color:var(--a-acc);margin:0 0 14px}
 body[data-p=admin] .adm-head h1{color:var(--a-ink);font:400 clamp(40px,5vw,64px)/1 Fraunces,Lora,serif;letter-spacing:-.02em;margin:0}
 body[data-p=admin] .adm-head h1 em{font-style:italic;font-weight:300;color:var(--a-acc)}
 
 /* сам кабинет: без белой плашки с тенью — прямо на фоне страницы */
 body[data-p=admin] .adm.be-app{--be-ink:var(--a-ink);--be-mute:var(--a-mut);--be-line:var(--a-line);--be-soft:var(--a-soft);--be-field:#fff;
-  max-width:1260px;box-sizing:border-box;padding:8px 44px 90px;background:none;box-shadow:none;border-radius:0;color:var(--a-ink);font-family:Karla,'Nunito Sans',sans-serif;gap:44px;grid-template-columns:200px minmax(0,1fr)}
+  max-width:none;width:100%;box-sizing:border-box;padding:8px 32px 90px;background:none;box-shadow:none;border-radius:0;color:var(--a-ink);font-family:Karla,'Nunito Sans',sans-serif;gap:32px;grid-template-columns:190px minmax(0,1fr)}
 body[data-p=admin] .adm.be-app.adm-wk{grid-template-columns:minmax(0,1fr)}
 body[data-p=admin] .be-app a{color:var(--a-acc)}
 body[data-p=admin] .be-app a:hover{color:var(--a-ink)}
