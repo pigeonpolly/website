@@ -1,148 +1,192 @@
-// Контент-завод №141–150 (Алина 29.11.2026): 10 зимних пинов с сегодняшних артов (петушок-леденец, Полли красит снег). Движок — копия scf2611p.js + шаблон stack.
+// Контент-завод №376–475 (Алина 11.12.2026): 50 тем для рисования, 25 палитр, 25 трендов/артов (Wing Woman → Pigeon Aesthetic, Pixiedusted, Royalberry, Palazzo Pop).
 // node tools/pins/scf2612w.js [номер…] → site/images/social/card-NNNN.jpg + tools/pins/scf2612w.json
-// Данные — scf2612w-data.js. Картинки 's/…' — site/images/social/src/.
+// Данные — scf2612w-data.js, арты — scf2612w-arts.js, цвета — палитра сайта (site/assets/palettes.json) или scf2612w-cols.json (scf2612w_cols.py).
+// Арт — герой: показываем целиком, рамка по пропорциям картинки.
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
-const D = require('./scf2612w-data.js');
+const D = require('./scf2612w-data.js'), A = require('./scf2612w-arts.js'), COLS = require('./scf2612w-cols.json');
+const PALS = (j => Array.isArray(j) ? j : j.palettes)(require(path.join(ROOT, 'site/assets/palettes.json')));
 const CAMP = 'scf2612w';
-const file = k => k.startsWith('s/') ? path.join(ROOT, 'site/images/social/src', k.slice(2)) : k.startsWith('shots/') ? path.join(__dirname, k) : path.join(ROOT, 'site/images', k);
-const U = k => 'file://' + file(k);
+const file = k => k.startsWith('s/') ? path.join(ROOT, 'site/images/social/src', k.slice(2)) : path.join(ROOT, 'site/images', k);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const plain = s => s.replace(/<\/?em>/g, '');
 const dims = k => { const b = fs.readFileSync(file(k)); if (b[0] === 0x89) return [b.readUInt32BE(16), b.readUInt32BE(20)]; let i = 2; while (i < b.length) { const m = b[i + 1], l = b.readUInt16BE(i + 2); if (m >= 0xC0 && m <= 0xC2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + l; } };
-// кадр: c = [x, y, w, h] в долях (0…1) картинки; по умолчанию — вся, cover
-function crop(k, c, bw, bh) {
-  const [W, H] = dims(k); const [x, y, w, h] = c ? [c[0] * W, c[1] * H, c[2] * W, c[3] * H] : [0, 0, W, H];
-  const s = Math.max(bw / w, bh / h), ox = x * s + (w * s - bw) / 2, oy = y * s + (h * s - bh) / 2;
-  return `<div style="width:${bw}px;height:${bh}px;background:url('${U(k)}') no-repeat;background-size:${W * s}px ${H * s}px;background-position:${-ox}px ${-oy}px"></div>`;
+function art(key, mw, mh) {
+  const a = A[key]; if (!a) throw new Error('нет арта ' + key);
+  const [W, H] = dims(a[0]), r = W / H; let w = mw, h = w / r; if (h > mh) { h = mh; w = h * r; }
+  return { w: Math.round(w), h: Math.round(h), r, bg: `background:url('file://${file(a[0])}') center/cover no-repeat`, url: `file://${file(a[0])}` };
 }
-const CSSf = t => `*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1000px;height:1500px;overflow:hidden}
-body{background:${t.bg};color:${t.fg};font-family:Karla,sans-serif;position:relative}
-h1{font:600 72px/1.04 Fraunces;letter-spacing:-.02em}
-h1 em{font-style:italic;font-weight:400;color:${t.acc}}
-.kick{font:700 21px Karla;letter-spacing:.24em;text-transform:uppercase;color:${t.acc}}
-.hand{font:700 50px/1.05 Caveat;color:${t.acc}}
-.ft{position:absolute;left:40px;right:40px;bottom:26px;height:70px;display:flex;align-items:center}
-.ft .no{font:500 19px Karla;opacity:.33}
-.ft .ad{margin-left:auto;font:500 19px Karla;color:${t.mut};opacity:.85;margin-right:12px}
-.ft .lg{width:70px;height:70px;opacity:.9}
-.fr{border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(20,14,8,.25);background:#fff}
-.chip{display:inline-block;background:${t.card};border-radius:30px;padding:10px 20px;font:700 23px Karla;margin:0 8px 10px 0}`;
-const foot = (n, t) => `<div class="ft"><div class="no">${n}</div><div class="ad">pigeonpolly.com</div><img class="lg" src="file://${ROOT}/site/images/logo/v3/pigeon-polly-${t.logo}-transparent-4000.png"></div>`;
-const hfs = (h, big = 72) => { const n = plain(h).length; return n > 46 ? big - 16 : n > 30 ? big - 8 : big; };
-const head = (kick, h, top = 60, fs) => `<div style="position:absolute;left:56px;top:${top}px;right:56px"><div class="kick">${kick}</div><h1 style="margin-top:16px;font-size:${fs || hfs(h)}px">${h}</h1></div>`;
-
-const sw = (cols, h = 34) => `<div style="display:flex;height:${h}px;border-radius:8px;overflow:hidden">${cols.map(c => `<div style="flex:1;background:${c}"></div>`).join('')}</div>`;
+// палитра сайта для арта (тогда ссылка /palettes/#ключ) или 6 цветов из картинки
+const palOf = key => PALS.find(p => p.img === 'images/' + A[key][0]);
+function cols(key, n = 6) {
+  const p = palOf(key); if (p) return p.colors.map(c => [c.hex, c.en]);
+  const c = COLS[key]; if (!c || c.length < n) throw new Error('мало цветов у ' + key);
+  const out = []; for (let i = 0; i < n; i++) out.push(c[Math.round(i * (c.length - 1) / (n - 1))]); return out;
+}
+const ARCH = a => Math.min(Math.round(a.w / 2), 110);
+const lum = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
+const foot = (n, fg, mut, logo) => `<div class="ft" style="color:${fg}"><div class="no">${n}</div><div class="ad" style="color:${mut}">pigeonpolly.com</div><img class="lg" src="file://${ROOT}/site/images/logo/v3/pigeon-polly-${logo}-transparent-4000.png"></div>`;
+const BASE = `*{box-sizing:border-box;margin:0;padding:0}html,body{width:1000px;height:1500px;overflow:hidden}body{position:relative;font-family:Karla,sans-serif}
+.ft{position:absolute;left:40px;right:40px;bottom:24px;height:70px;display:flex;align-items:center;z-index:9}.ft .no{font:500 19px Karla;opacity:.35}.ft .ad{margin-left:auto;font:500 19px Karla;opacity:.85;margin-right:12px}.ft .lg{width:70px;height:70px;opacity:.92}
+.pg{position:absolute;left:0;right:0;top:0;bottom:110px;display:flex;flex-direction:column;align-items:center}`;
+// размер шрифта списка под оставшееся место: rows строк в высоту avail
+const fit = (avail, rows, max = 36, min = 24) => Math.max(min, Math.min(max, Math.floor(avail / rows / 2.45)));
+const TH = { // фоны списков
+  ink: { bg: '#1f2a44', fg: '#f6efe2', acc: '#f0a24a', mut: '#b9c2d6', logo: 'color-winter' },
+  cream: { bg: '#f4ecdf', fg: '#2c2433', acc: '#c2553a', mut: '#7a6a5c', logo: 'color-autumn' },
+  sage: { bg: '#e3e8da', fg: '#25332a', acc: '#4f7a3e', mut: '#5f6f5a', logo: 'color-summer' },
+  plum: { bg: '#2d1f33', fg: '#f6e9f0', acc: '#f2b84b', mut: '#c9b3cf', logo: 'white-only' },
+  blush: { bg: '#f6e3dc', fg: '#3a2228', acc: '#b4405a', mut: '#8a6066', logo: 'color-spring' },
+  teal: { bg: '#163f44', fg: '#eef5ef', acc: '#f2c14e', mut: '#a9c9c6', logo: 'color-winter' },
+  sky: { bg: '#e2ebf3', fg: '#1d2b45', acc: '#2f5fb0', mut: '#5e6b80', logo: 'color-winter' },
+  mustard: { bg: '#f2e2b8', fg: '#2f2416', acc: '#9c3b23', mut: '#7a6340', logo: 'color-autumn' },
+};
 const T = {
-  // арт целиком (contain): рамка по пропорциям картинки, по центру; c — обрезка (доли) только по краю фона
-  show(p, t) {
-    const top = p.top || 300, mw = p.mw || 888, mh = p.mh || 900; const [W, H] = dims(p.art); const c = p.crop || [0, 0, 1, 1];
-    const r = (W * c[2]) / (H * c[3]), w = Math.min(mw, mh * r), h = w / r;
-    return `${head(p.kick, p.h)}<div class="fr" style="position:absolute;left:${(1000 - w) / 2}px;top:${top}px">${crop(p.art, p.crop, Math.round(w), Math.round(h))}</div>
-      ${p.cap ? `<div class="hand" style="position:absolute;left:56px;right:56px;top:${top + h + 30}px;text-align:center">${esc(p.cap)}</div>` : ''}
-      ${p.chips ? `<div style="position:absolute;left:56px;right:56px;top:${top + h + (p.cap ? 110 : 34)}px;text-align:center">${p.chips.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>` : ''}`;
+  // темы для рисования: арт сверху во всю ширину, плотный список в 2 колонки
+  plist(p, n) {
+    const t = TH[p.th || 'cream'], rows = Math.ceil(p.items.length / 2), maxH = p.items.length > 8 ? 700 : 780;
+    const a = art(p.art, 920, maxH), titleH = p.h.length > 30 ? 160 : 100, avail = 1390 - 40 - a.h - 28 - 60 - titleH - 40;
+    const fs_ = fit(avail, rows, 34, 24);
+    return { fg: t.fg, mut: t.mut, logo: t.logo, css: `body{background:${t.bg};color:${t.fg}}
+.ar{margin-top:40px;padding:12px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.25)}.k{margin-top:30px;font:700 21px Karla;letter-spacing:.35em;color:${t.acc}}
+.h{font:600 ${p.h.length > 30 ? 54 : 62}px/1.05 Fraunces;text-align:center;padding:0 60px;margin-top:10px}
+.ls{flex:1;width:900px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:34px;margin:22px 0 6px}
+.ls div{display:flex;align-items:center;gap:14px;border-bottom:1.5px solid ${t.mut}55;font:500 ${fs_}px/1.15 Karla}
+.ls b{flex:none;width:${fs_ + 14}px;height:${fs_ + 14}px;border-radius:50%;background:${t.acc};color:${t.bg};font:700 ${Math.round(fs_ * .6)}px Karla;display:flex;align-items:center;justify-content:center}`,
+      html: `<div class="pg"><div class="ar"><div style="width:${a.w - 24}px;height:${Math.round((a.w - 24) / a.r)}px;${a.bg}"></div></div>
+<div class="k">${esc(p.k || 'DRAWING PROMPTS')}</div><div class="h">${esc(p.h)}</div>
+<div class="ls">${p.items.map((s, i) => `<div><b>${i + 1}</b><span>${esc(s)}</span></div>`).join('')}</div></div>` };
   },
-  // два вертикальных кадра рядом + подписи
-  duo(p, t) {
-    const top = p.top || 320, ih = p.ih || 760;
-    return `${head(p.kick, p.h)}${p.imgs.map(([k, c, cap], i) => `<div style="position:absolute;left:${56 + i * 456}px;top:${top}px;width:432px"><div class="fr">${crop(k, c, 432, ih)}</div><div class="hand" style="font-size:40px;text-align:center;margin-top:14px">${esc(cap)}</div></div>`).join('')}
-      ${p.note ? `<div style="position:absolute;left:56px;right:56px;top:${top + ih + 90}px;font:500 30px/1.35 Karla;color:${t.mut};text-align:center">${esc(p.note)}</div>` : ''}`;
+  // темы на размытом фоне того же арта (для вертикальных артов)
+  frost(p, n) {
+    const rows = Math.ceil(p.items.length / 2), a = art(p.art, 900, 800), avail = 1390 - 46 - a.h - 40 - 210;
+    const fs_ = fit(avail, rows, 34, 24);
+    return { fg: '#fff', mut: '#f1ece4', logo: 'white-only', css: `body{background:#222}.bl{position:absolute;inset:-60px;background:url('${a.url}') center/cover;filter:blur(34px) brightness(.55) saturate(1.2)}
+.ar{margin-top:46px;border:10px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.pn{flex:1;width:920px;margin:30px 0 8px;padding:24px 34px 14px;border-radius:26px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);display:flex;flex-direction:column;color:#fff}
+.k{font:700 20px Karla;letter-spacing:.35em;color:#ffd98a;text-align:center}.h{font:400 italic ${p.h.length > 30 ? 50 : 58}px/1.05 Fraunces;text-align:center;margin:8px 0 10px}
+.ls{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:30px}.ls div{display:flex;align-items:center;gap:12px;border-top:1px solid rgba(255,255,255,.28);font:500 ${fs_}px/1.15 Karla}.ls b{color:#ffd98a;font:700 ${fs_}px Fraunces;min-width:${fs_ + 6}px}`,
+      html: `<div class="bl"></div><div class="pg"><div class="ar" style="width:${a.w}px;height:${a.h}px;${a.bg}"></div>
+<div class="pn"><div class="k">${esc(p.k || 'DRAWING PROMPTS')}</div><div class="h">${esc(p.h)}</div><div class="ls">${p.items.map((s, i) => `<div><b>${i + 1}</b><span>${esc(s)}</span></div>`).join('')}</div></div></div>` };
   },
-  // два горизонтальных кадра один под другим, целиком, с ярлыками
-  stack(p, t) {
-    const top = p.top || 270, w = p.w || 700;
-    let y = top; return `${head(p.kick, p.h)}${p.imgs.map(([k, c, cap]) => { const [W, H] = dims(k); const cc = c || [0, 0, 1, 1]; const h = Math.round(w * (H * cc[3]) / (W * cc[2])); const s = `<div style="position:absolute;left:${(1000 - w) / 2}px;top:${y}px"><div class="fr">${crop(k, c, w, h)}</div><div class="chip" style="position:absolute;left:18px;top:18px;background:${t.bg};color:${t.fg}">${esc(cap)}</div></div>`; y += h + 24; return s; }).join('')}`;
+  // лёгкая акварель: бумага, скотч, «краски» из арта, список с пятнами-пулями
+  wc(p, n) {
+    const c = cols(p.art).filter(x => lum(x[0]) < .86 && lum(x[0]) > .12).slice(0, 4), rows = Math.ceil(p.items.length / 2);
+    const a = art(p.art, 900, p.items.length > 6 ? 720 : 800), avail = 1390 - 56 - a.h - 330;
+    const fs_ = fit(avail, rows, 34, 24), blob = i => ['58% 42% 55% 45%/48% 60% 40% 52%', '45% 55% 40% 60%/55% 45% 58% 42%', '52% 48% 62% 38%/42% 55% 45% 58%', '40% 60% 50% 50%/60% 40% 55% 45%'][i % 4];
+    return { fg: '#2b2a33', mut: '#6d665e', logo: 'color-spring', css: `body{background:#fbf8f2 radial-gradient(circle at 15% 20%,rgba(140,180,220,.10),transparent 40%) ,radial-gradient(circle at 85% 80%,rgba(240,160,140,.10),transparent 40%)}
+.ar{margin-top:56px;position:relative;box-shadow:0 8px 22px rgba(60,50,40,.18)}.tp{position:absolute;width:130px;height:38px;background:rgba(236,222,180,.8);top:-18px}.tp.l{left:-30px;transform:rotate(-24deg)}.tp.r{right:-30px;transform:rotate(22deg)}
+.k{margin-top:26px;font:700 44px Caveat;color:#c2553a}.h{font:600 ${p.h.length > 30 ? 50 : 58}px/1.05 Fraunces;text-align:center;padding:0 60px;margin-top:2px}
+.pt{display:flex;gap:26px;margin-top:20px;align-items:center}.pt>i{font:700 30px Caveat;color:#6d665e}.pt div{display:flex;flex-direction:column;align-items:center}.pt span{width:70px;height:56px}.pt small{font:700 15px Karla;color:#6d665e;margin-top:4px}
+.ls{flex:1;width:900px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:34px;margin:14px 0 6px}.ls div{display:flex;align-items:center;gap:14px;font:500 ${fs_}px/1.15 Karla;border-bottom:1.5px dashed rgba(0,0,0,.12)}.ls b{flex:none;width:30px;height:26px}`,
+      html: `<div class="pg"><div class="ar" style="width:${a.w}px;height:${a.h}px;${a.bg}"><i class="tp l"></i><i class="tp r"></i></div>
+<div class="k">${esc(p.k || 'easy watercolor idea')}</div><div class="h">${esc(p.h)}</div>
+<div class="pt"><i>colours:</i>${c.map(([h], i) => `<div><span style="background:${h};border-radius:${blob(i)}"></span><small>${h}</small></div>`).join('')}</div>
+<div class="ls">${p.items.map((s, i) => `<div><b style="background:${c[i % c.length][0]};border-radius:${blob(i)}"></b><span>${esc(s)}</span></div>`).join('')}</div></div>` };
   },
-  // 4 арта 2×2 с полосками палитр
-  pgrid(p, t) {
-    return `${head(p.kick, p.h)}<div style="position:absolute;left:56px;right:56px;top:${p.top || 310}px;display:grid;grid-template-columns:1fr 1fr;gap:26px 22px">${p.pals.map(q => `<div><div class="fr">${crop(q.art, q.crop, 433, p.ih || 400)}</div><div style="margin-top:12px">${sw(q.cols.map(c => c[0]))}</div><div style="font:600 25px/1.2 Fraunces;margin-top:8px">${esc(q.name)}</div></div>`).join('')}</div>`;
+  // арт-витрина: арт крупно, подпись и 6 цветов
+  show(p, n) {
+    const c = cols(p.art), a = art(p.art, 920, 960), dark = p.dark;
+    return { fg: dark ? '#f3eee6' : '#2b2730', mut: dark ? '#bdb6c8' : '#756d68', logo: dark ? 'white-only' : 'color-autumn', css: `body{background:${dark ? '#1d1b24' : '#efe9df'};color:${dark ? '#f3eee6' : '#2b2730'}}
+.ar{margin-top:${Math.max(44, (1000 - a.h) / 2 - 10)}px;box-shadow:0 18px 40px rgba(0,0,0,.35)}.k{margin-top:34px;font:700 20px Karla;letter-spacing:.35em;color:${dark ? '#e9b65a' : '#b5523a'}}
+.h{font:600 ${p.h.length > 30 ? 52 : 60}px/1.05 Fraunces;text-align:center;padding:0 60px;margin-top:10px}.s{font:400 italic 30px/1.25 Fraunces;text-align:center;padding:0 90px;margin-top:12px;opacity:.85}
+.dt{display:flex;gap:16px;margin-top:auto;margin-bottom:22px}.dt span{width:64px;height:64px;border-radius:50%;border:3px solid ${dark ? '#ffffff33' : '#ffffffaa'}}`,
+      html: `<div class="pg"><div class="ar" style="width:${a.w}px;height:${a.h}px;${a.bg}"></div><div class="k">${esc(p.k || 'WATERCOLOR INSPIRATION')}</div><div class="h">${esc(p.h)}</div><div class="s">${esc(p.sub)}</div>
+<div class="dt">${c.map(([h]) => `<span style="background:${h}"></span>`).join('')}</div></div>` };
   },
-  // строки: миниатюра + 6 кружков
-  rows(p, t) {
-    return `${head(p.kick, p.h)}<div style="position:absolute;left:56px;right:56px;top:${p.top || 300}px;display:flex;flex-direction:column;gap:18px">${p.pals.map(q => `<div style="display:flex;gap:22px;align-items:center;background:${t.card};border-radius:18px;padding:14px"><div style="border-radius:10px;overflow:hidden">${crop(q.art, q.crop, 150, 150)}</div><div><div style="font:600 32px Fraunces;margin-bottom:12px">${esc(q.name)}</div><div style="display:flex;gap:10px">${q.cols.map(c => `<div style="width:56px;height:56px;border-radius:50%;background:${c[0]}"></div>`).join('')}</div></div></div>`).join('')}</div>`;
+  // палитра: арт сверху, 6 плашек с именем и HEX
+  pal(p, n) {
+    const t = TH[p.th || 'cream'], c = cols(p.art), a = art(p.art, 920, 740);
+    return { fg: t.fg, mut: t.mut, logo: t.logo, css: `body{background:${t.bg};color:${t.fg}}.ar{margin-top:40px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.k{margin-top:28px;font:700 21px Karla;letter-spacing:.35em;color:${t.acc}}.h{font:600 ${p.h.length > 28 ? 54 : 62}px/1.05 Fraunces;text-align:center;padding:0 60px;margin-top:8px}
+.sw{flex:1;width:920px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:18px;margin:24px 0 8px}.sw div{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sw span{flex:1}.sw p{padding:8px 14px 10px;color:#2b2730;font:600 24px/1.1 Fraunces}.sw small{display:block;font:700 18px Karla;letter-spacing:.05em;color:#7a716a;margin-top:2px}`,
+      html: `<div class="pg"><div class="ar" style="width:${a.w}px;height:${a.h}px;${a.bg}"></div><div class="k">${esc(p.k || 'COLOR PALETTE · 6 HEX CODES')}</div><div class="h">${esc(p.h)}</div>
+<div class="sw">${c.map(([h, nm]) => `<div><span style="background:${h}"></span><p>${esc(nm)}<small>${h}</small></p></div>`).join('')}</div></div>` };
   },
-  // правило 60·30·10: арт, полоса, три строки
-  mix(p, t) {
-    const [a, b, c] = p.mix;
-    return `${head(p.kick, p.h)}<div class="fr" style="position:absolute;left:56px;top:${p.top || 300}px">${crop(p.art, p.crop, 888, p.ah || 520)}</div>
-      <div style="position:absolute;left:56px;right:56px;top:${(p.top || 300) + (p.ah || 520) + 44}px">
-        <div style="display:flex;height:110px;border-radius:16px;overflow:hidden"><div style="flex:60;background:${a[0]}"></div><div style="flex:30;background:${b[0]}"></div><div style="flex:10;background:${c[0]}"></div></div>
-        ${[[60, a, 'calm base'], [30, b, 'support'], [10, c, 'bright accent']].map(([n, q, w]) => `<div style="display:flex;align-items:center;gap:18px;margin-top:22px;font:500 32px Karla"><b style="font:600 40px Fraunces;color:${t.acc};min-width:84px">${n}%</b><div style="width:44px;height:44px;border-radius:50%;background:${q[0]}"></div><span>${esc(q[1])} · ${w}</span><span style="margin-left:auto;color:${t.mut};font:700 24px Karla;letter-spacing:.06em">${q[0]}</span></div>`).join('')}</div>`;
+  // Royalberry: фиолетово-красный бархат, ягоды-цвета
+  royal(p, n) {
+    const c = cols(p.art), a = art(p.art, 820, 700);
+    return { fg: '#f7e6ee', mut: '#e7b9cc', logo: 'white-only', css: `body{background:radial-gradient(circle at 30% 20%,#6d1d55,transparent 60%),linear-gradient(160deg,#3b1446,#7a1838 70%,#4a0f26);color:#f7e6ee}
+.k{margin-top:46px;font:700 21px Karla;letter-spacing:.45em;color:#f3b6c9}.h{font:400 italic ${p.h.length > 26 ? 62 : 74}px/1 'Bodoni Moda';text-align:center;padding:0 60px;margin-top:10px}
+.ar{margin-top:28px;padding:10px;border:2px solid #e9b96e;border-radius:${ARCH(a) + 10}px ${ARCH(a) + 10}px 12px 12px;box-shadow:0 20px 50px rgba(0,0,0,.45)}.ar div{border-radius:${ARCH(a)}px ${ARCH(a)}px 6px 6px}
+.sw{flex:1;width:900px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;margin:20px 0 4px}.sw div{display:flex;align-items:center;gap:16px;padding-left:20px}
+.sw span{flex:none;width:112px;height:112px;border-radius:50%;box-shadow:inset -10px -12px 18px rgba(0,0,0,.28),inset 10px 10px 16px rgba(255,255,255,.28),0 6px 14px rgba(0,0,0,.35)}
+.sw p{font:400 italic 28px/1.1 'Bodoni Moda'}.sw small{display:block;font:700 18px Karla;font-style:normal;letter-spacing:.06em;color:#e7b9cc;margin-top:4px}`,
+      html: (() => { const h = Math.min(a.h, a.w * 1.1); return `<div class="pg"><div class="k">ROYALBERRY PALETTE</div><div class="h">${esc(p.h)}</div>
+<div class="ar"><div style="width:${a.w}px;height:${a.h}px;${a.bg}"></div></div>
+<div class="sw">${c.map(([hx, nm]) => `<div><span style="background:${hx}"></span><p>${esc(nm)}<small>${hx}</small></p></div>`).join('')}</div></div>`; })() };
   },
-  // заголовок, большой арт, подпись от руки
-  hero(p, t) {
-    const ah = p.ah || 860;
-    return `${head(p.kick, p.h)}<div class="fr" style="position:absolute;left:56px;top:${p.top || 300}px">${crop(p.art, p.crop, 888, ah)}</div>
-      ${p.cap ? `<div class="hand" style="position:absolute;left:56px;right:56px;top:${(p.top || 300) + ah + 34}px;text-align:center">${esc(p.cap)}</div>` : ''}`;
+  // Palazzo Pop: витраж — свинцовые переплёты, цвета-стёкла
+  glass(p, n) {
+    const c = cols(p.art), a = art(p.art, 840, 680);
+    return { fg: '#f3ead8', mut: '#d9c9a6', logo: 'white-only', css: `body{background:#17151f;color:#f3ead8}
+.k{margin-top:44px;font:700 21px Karla;letter-spacing:.45em;color:#e8c46a}.h{font:400 ${p.h.length > 26 ? 60 : 70}px/1.02 Limelight;text-align:center;padding:0 50px;margin-top:10px;color:#f3ead8}
+.ar{margin-top:28px;padding:16px;background:#0c0b10;border-radius:${ARCH(a) + 16}px ${ARCH(a) + 16}px 10px 10px;box-shadow:0 0 0 4px #e8c46a55,0 0 60px rgba(232,196,106,.25)}.ar div{border-radius:${ARCH(a)}px ${ARCH(a)}px 4px 4px}
+.sw{flex:1;width:900px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:0;margin:26px 0 6px;border:9px solid #0c0b10;background:#0c0b10}
+.sw div{position:relative;border:6px solid #0c0b10;display:flex;flex-direction:column;justify-content:flex-end}.sw div:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.38),transparent 45%,rgba(0,0,0,.25))}
+.sw p{position:relative;background:#0c0b10;padding:6px 12px 8px;font:400 22px/1.1 Limelight;color:#f3ead8}.sw small{font:700 17px Karla;letter-spacing:.06em;color:#e8c46a;margin-left:8px}`,
+      html: `<div class="pg"><div class="k">PALAZZO POP · JEWEL TONES</div><div class="h">${esc(p.h)}</div>
+<div class="ar"><div style="width:${a.w}px;height:${a.h}px;${a.bg}"></div></div>
+<div class="sw">${c.map(([hx, nm]) => `<div style="background:${hx}"><p>${esc(nm)}<small>${hx}</small></p></div>`).join('')}</div></div>` };
   },
-  // арт на весь верх, текст на плашке снизу
-  full(p, t) {
-    return `<div style="position:absolute;left:0;top:0">${crop(p.art, p.crop, 1000, 1000)}</div>
-      <div style="position:absolute;left:0;right:0;top:1000px;bottom:0;background:${t.bg}"></div>
-      <div style="position:absolute;left:56px;right:56px;top:1040px"><div class="kick">${p.kick}</div><h1 style="margin-top:14px;font-size:${hfs(p.h, 64)}px">${p.h}</h1>${p.sub ? `<div style="font:500 28px/1.3 Karla;color:${t.mut};margin-top:14px">${esc(p.sub)}</div>` : ''}</div>`;
+  // Pigeon Aesthetic (Wing Woman): кремовая бумага, перья, подпись и 3 идеи
+  wing(p, n) {
+    const a = art(p.art, 940, 900);
+    const fe = (x, y, r, s, col) => `<svg class="fe" style="left:${x}px;top:${y}px;transform:rotate(${r}deg) scale(${s})" width="60" height="230" viewBox="0 0 60 230"><path d="M30 4C52 40 56 110 36 196L30 226 24 196C4 110 8 40 30 4Z" fill="${col}"/><path d="M30 20V226" stroke="#4b4652" stroke-width="2"/>${[50, 80, 110, 140].map(y => `<path d="M30 ${y}L${y % 60 ? 50 : 10} ${y - 18}" stroke="#f1ebe0" stroke-width="3"/>`).join('')}</svg>`;
+    return { fg: '#2f2b36', mut: '#6f6878', logo: 'color-purple', css: `body{background:#f1ebe0;color:#2f2b36}.fe{position:absolute;opacity:.9}
+.pg{justify-content:space-evenly}.k{font:700 22px Karla;letter-spacing:.5em;color:#6b7f8e}.ar{padding:14px;background:#fff;box-shadow:0 14px 34px rgba(60,50,70,.22)}
+.h{font:500 italic ${p.h.length > 28 ? 58 : 68}px/1.02 'Cormorant Garamond';text-align:center;padding:0 70px}.s{font:500 30px/1.3 Karla;color:#5d5866;text-align:center;padding:0 90px}
+.dr{width:880px;border-top:1.5px solid #b9b0c4;padding-top:14px;display:flex;justify-content:space-between;gap:20px}.dr b{font:700 18px Karla;letter-spacing:.3em;color:#8a6f9e;white-space:nowrap;padding-top:6px}.dr span{font:500 italic 36px/1.1 'Cormorant Garamond';text-align:center;flex:1}`,
+      html: `${fe(22, 40, -18, 1, '#9fa8b6')}${fe(905, 30, 16, .85, '#8a9e94')}${fe(930, 1210, 200, .7, '#a493b4')}
+<div class="pg"><div class="k">PIGEON AESTHETIC</div><div class="ar"><div style="width:${a.w - 28}px;height:${Math.round((a.w - 28) / a.r)}px;${a.bg}"></div></div>
+<div class="h">${esc(p.h)}</div><div class="s">${esc(p.sub)}</div>
+<div class="dr"><b>DRAW YOUR OWN</b>${p.items.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>` };
   },
-  // список: арт-полоса и пункты (1 или 2 колонки)
-  list(p, t) {
-    const ah = p.ah || 380, top = p.top || 300;
-    return `${head(p.kick, p.h)}<div class="fr" style="position:absolute;left:56px;top:${top}px">${crop(p.art, p.crop, 888, ah)}</div>
-      <div style="position:absolute;left:56px;right:56px;top:${top + ah + 36}px;bottom:120px;display:grid;grid-template-columns:${p.two ? '1fr 1fr' : '1fr'};column-gap:30px;align-content:space-evenly">${p.items.map((s, i) => `<div style="display:flex;gap:12px;align-items:baseline;font:500 ${p.two ? 31 : 35}px/1.2 Karla;padding:6px 0"><b style="font:600 ${p.two ? 31 : 35}px Fraunces;color:${t.acc};min-width:${p.two ? 36 : 44}px">${i + 1}</b><span>${esc(s)}</span></div>`).join('')}</div>`;
-  },
-  // палитра: арт и плашки с HEX
-  pal(p, t) {
-    const n = p.cols.length, per = n > 5 ? Math.ceil(n / 2) : n, sw = (888 - (per - 1) * 16) / per, sh = n > 5 ? 190 : 300;
-    return `<div class="fr" style="position:absolute;left:56px;top:56px">${crop(p.art, p.crop, 888, p.ah || 560)}</div>
-      <div style="position:absolute;left:56px;right:56px;top:${(p.ah || 560) + 90}px"><div class="kick">${p.kick}</div><h1 style="margin-top:12px;font-size:${hfs(p.h, 64)}px">${p.h}</h1></div>
-      <div style="position:absolute;left:56px;right:56px;bottom:130px;display:flex;flex-wrap:wrap;gap:16px">${p.cols.map(([hex, nm]) => `<div style="width:${sw}px;border-radius:14px;overflow:hidden;background:${t.card};box-shadow:0 6px 18px rgba(0,0,0,.08)"><div style="height:${sh}px;background:${hex}"></div><div style="padding:10px 14px"><div style="font:600 ${n > 5 ? 20 : 25}px Fraunces">${esc(nm)}</div><div style="font:700 ${n > 5 ? 17 : 20}px Karla;color:${t.mut};letter-spacing:.06em">${hex}</div></div></div>`).join('')}</div>`;
-  },
-  // процесс: 3 кадра в ряд, высокие, подписи
-  steps(p, t) {
-    return `${head(p.kick, p.h)}${p.imgs.map(([k, c, cap], i) => `<div style="position:absolute;left:${56 + i * 303}px;top:${p.top || 330}px;width:282px"><div class="fr">${crop(k, c, 282, 700)}</div><div class="hand" style="font-size:40px;text-align:center;margin-top:16px">${esc(cap)}</div></div>`).join('')}
-      ${p.note ? `<div style="position:absolute;left:56px;right:56px;top:${(p.top || 330) + 800}px;font:500 30px/1.35 Karla;color:${t.mut};text-align:center">${esc(p.note)}</div>` : ''}`;
-  },
-  // мем: надпись сверху, арт, подпись
-  meme(p, t) {
-    return `<div style="position:absolute;left:56px;right:56px;top:70px;font:600 ${p.fs || 66}px/1.06 Fraunces;text-align:center">${esc(p.top)}</div>
-      <div class="fr" style="position:absolute;left:40px;top:${p.at || 320}px">${crop(p.art, p.crop, 920, p.ah || 800)}</div>
-      ${p.sub ? `<div class="hand" style="position:absolute;left:56px;right:56px;top:${(p.at || 320) + (p.ah || 800) + 30}px;text-align:center;font-size:52px">${esc(p.sub)}</div>` : ''}`;
-  },
-  // 4 картинки 2×2 с подписями
-  grid(p, t) {
-    return `${head(p.kick, p.h)}<div style="position:absolute;left:56px;right:56px;top:${p.top || 300}px;display:grid;grid-template-columns:1fr 1fr;gap:22px">${p.imgs.map(([k, c, cap]) => `<div><div class="fr">${crop(k, c, 433, p.ih || 440)}</div><div style="font:600 26px/1.2 Fraunces;margin-top:10px">${esc(cap)}</div></div>`).join('')}</div>`;
-  },
-  // цитата + арт
-  quote(p, t) {
-    return `<div style="position:absolute;left:56px;right:56px;top:70px"><div class="kick">${p.kick}</div>
-      <div style="font:400 italic ${p.fs || 62}px/1.12 Fraunces;margin-top:24px">“${esc(p.q)}”</div>${p.who ? `<div class="hand" style="margin-top:20px;font-size:44px">— ${esc(p.who)}</div>` : ''}</div>
-      <div class="fr" style="position:absolute;left:56px;top:${p.at || 600}px">${crop(p.art, p.crop, 888, p.ah || 640)}</div>`;
+  // Pixiedusted: ночная сказка, золотая арка, искры
+  fairy(p, n) {
+    const rows = Math.ceil(p.items.length / 2), a = art(p.art, 820, 720), avail = 1390 - 140 - a.h - 160;
+    const fs_ = fit(avail, rows, 34, 24);
+    let sp = ''; for (let i = 0; i < 46; i++) { const x = (i * 197) % 1000, y = (i * 331) % 1380, s = 3 + (i % 4) * 2; sp += `<i style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:${.35 + (i % 5) * .13}"></i>`; }
+    return { fg: '#f6ecd2', mut: '#d8c48f', logo: 'white-only', css: `body{background:radial-gradient(circle at 50% 30%,#3a3470,transparent 65%),linear-gradient(180deg,#141a3a,#251d4a);color:#f6ecd2}
+.sp i{position:absolute;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px #ffd86b}
+.k{margin-top:44px;font:400 26px 'IM Fell English';letter-spacing:.3em;color:#e6c46e}.h{font:400 ${p.h.length > 28 ? 56 : 66}px/1.02 'IM Fell English';text-align:center;padding:0 60px;margin-top:6px;color:#fff3d2}
+.ar{margin-top:22px;padding:10px;border:3px solid #e6c46e;border-radius:${ARCH(a) + 10}px ${ARCH(a) + 10}px 14px 14px;box-shadow:0 0 50px rgba(255,216,107,.3)}.ar div{border-radius:${ARCH(a)}px ${ARCH(a)}px 6px 6px}
+.ls{flex:1;width:880px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:34px;margin:20px 0 6px}.ls div{display:flex;align-items:center;gap:12px;font:400 italic ${fs_ + 2}px/1.12 'IM Fell English';border-bottom:1px solid rgba(230,196,110,.3)}.ls b{color:#e6c46e;font-style:normal}`,
+      html: `<div class="sp">${sp}</div><div class="pg"><div class="k">✦ ${esc(p.k || 'ONCE UPON A SKETCHBOOK')} ✦</div><div class="h">${esc(p.h)}</div>
+<div class="ar"><div style="width:${a.w}px;height:${a.h}px;${a.bg}"></div></div>
+<div class="ls">${p.items.map(s => `<div><b>✦</b><span>${esc(s)}</span></div>`).join('')}</div></div>` };
   },
 };
 
+const BOARDS = [...D.BOARDS, 'Pigeon Aesthetic'];
+const PAL = new Set(['pal', 'royal', 'glass']);
 const CARDS = D.cards.map((p, i) => {
-  const n = D.START + i, t = D.TH[p.th];
-  if (!t) throw new Error(`card ${n}: нет темы ${p.th}`);
-  if (!T[p.type]) throw new Error(`card ${n}: нет шаблона ${p.type}`);
+  const n = D.START + i; if (!T[p.t]) throw new Error(`card ${n}: нет шаблона ${p.t}`);
   if (p.title.length > 100) throw new Error(`card ${n}: заголовок ${p.title.length}`);
-  if (!D.BOARDS.includes(p.board)) throw new Error(`card ${n}: нет доски ${p.board}`);
-  const link = `https://www.pigeonpolly.com${p.path}?utm_source=pinterest&utm_medium=social&utm_campaign=scf2612w&utm_content=card-${n}`;
-  return { n, t, p, file: `card-${String(n).padStart(4, '0')}.jpg`, ru: p.ru, type: p.ntype, season: p.season, hol: p.hol, title: p.title, desc: p.desc, alt: p.alt, board: p.board, link, fb: p.fb, grp: p.grp };
+  if (!BOARDS.includes(p.board)) throw new Error(`card ${n}: нет доски ${p.board}`);
+  let path_ = p.path; if (!path_ && PAL.has(p.t)) { const k = palOf(p.art); path_ = k ? '/palettes/#' + k.key : '/palettes/'; }
+  if (!path_) throw new Error(`card ${n}: нет ссылки`);
+  const [pp, hash] = path_.split('#');
+  const link = `https://www.pigeonpolly.com${pp}${pp.includes('?') ? '&' : '?'}utm_source=pinterest&utm_medium=social&utm_campaign=${CAMP}&utm_content=card-${n}${hash ? '#' + hash : ''}`;
+  return { n, p, file: `card-${String(n).padStart(4, '0')}.jpg`, ru: p.ru, type: p.ntype, season: p.season || 'Круглый год', hol: p.hol || 'Без привязки к празднику', title: p.title, desc: p.desc, alt: p.alt || `${A[p.art][2]} by Pigeon Polly`, board: p.board, link, tpl: p.t, art: p.art };
 });
-
-(async () => {
+if (require.main === module) (async () => {
   const b = await chromium.launch(); const page = await b.newPage({ viewport: { width: 1000, height: 1500 } });
-  const out = path.join(ROOT, 'site/images/social'); fs.mkdirSync(out, { recursive: true });
-  const tmp = path.join(out, '_p.html'), only = process.argv.slice(2).map(Number);
-  const FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Karla:wght@400;500;700&family=Caveat:wght@700&display=swap">';
+  const out = path.join(ROOT, 'site/images/social'); const tmp = path.join(out, '_w.html'), only = process.argv.slice(2).map(Number);
+  const FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Karla:wght@400;500;700&family=Caveat:wght@700&family=IM+Fell+English:ital@0;1&family=Limelight&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">';
   for (const c of CARDS) {
     if (only.length && !only.includes(c.n)) continue;
-    fs.writeFileSync(tmp, `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${CSSf(c.t)}</style></head><body>${T[c.p.type](c.p, c.t)}${foot(c.n, c.t)}</body></html>`);
+    const r = T[c.p.t](c.p, c.n);
+    fs.writeFileSync(tmp, `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${BASE}${r.css}</style></head><body>${r.html}${foot(c.n, r.fg, r.mut, r.logo)}</body></html>`);
     await page.goto('file://' + tmp, { waitUntil: 'networkidle' }); await page.evaluate(() => document.fonts.ready);
-    const over = await page.evaluate(() => { const ft = document.querySelector('.ft').getBoundingClientRect().top; return Math.max(...[...document.querySelectorAll('body > *:not(.ft)')].map(e => e.getBoundingClientRect().bottom)) - ft; });
-    if (over > 4) console.log('⚠ card', c.n, 'наезжает на подвал на', Math.round(over));
+    const chk = await page.evaluate(() => { const ft = document.querySelector('.ft').getBoundingClientRect().top; let m = 0; document.querySelectorAll('.pg > *').forEach(e => { m = Math.max(m, e.getBoundingClientRect().bottom); }); let ov = 0; document.querySelectorAll('.ls div, .sw p, .dr span').forEach(e => { if (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2) ov++; }); return [m - ft, ov]; });
+    if (chk[0] > 2) console.log('⚠ card', c.n, c.p.t, 'наезжает на подвал на', Math.round(chk[0]));
+    if (chk[1]) console.log('⚠ card', c.n, c.p.t, 'текст не влез в', chk[1]);
     await page.screenshot({ path: path.join(out, c.file), type: 'jpeg', quality: 86 });
   }
   fs.unlinkSync(tmp);
-  fs.writeFileSync(path.join(__dirname, 'scf2612w.json'), JSON.stringify(CARDS.map(({ t, p, ...x }) => x), null, 1));
+  if (!only.length) fs.writeFileSync(path.join(__dirname, CAMP + '.json'), JSON.stringify(CARDS.map(({ p, ...x }) => x), null, 1));
   await b.close();
 })();
+module.exports = { CARDS };
