@@ -19,15 +19,14 @@ const S=[
 `<div class="bg" style="background-image:url(${D}p-mitten.jpg);background-position:50% 45%"></div>${G(.6,.7)}
 ${t(60,80,`winter's best trick:<br>${c('#9CC3FF','blue')} outside, ${c(YEL,'yellow')} lights`,'',`font-size:50px`)}
 ${t(60,1140,`artists call it complementary.<br>i call it ${c(PINK,'cozy')} ✌️`,'',`font-size:42px`)}${wm(1300)}`,
-`${FIT('p-windows-c.jpg')}${G(.65,.75)}
+`<div class="bg" style="background-image:url(${D}p-windows-c.jpg);background-position:50% 40%"></div>${G(.65,.75)}
 ${t(60,80,`every lit window`,'',`font-size:62px`)}
 ${t(60,1140,`a tiny ${c(YEL,'warm rectangle')}<br>in a ${c('#9CC3FF','blue')} block`,'',`font-size:48px`)}${wm(1300)}`,
-`${FIT('p-cake.jpg')}${G(.6,.7)}
-${t(60,80,`and something ${c(PINK,'sweet')}<br>to go with it`,'',`font-size:58px`)}
-${t(60,1150,`${c(YEL,'cookie confetti')} on top`,'',`font-size:48px`)}${wm(1300)}`,
-`${FIT('p-art.jpg')}${G(.75,.92)}
-${t(60,80,`same trick<br>${c(YEL,'on paper')}`,'',`font-size:62px`)}
-${t(60,1100,`${c('#C9B6FF','cool purples')}, ${c('#FFB27A','warm oranges')}<br>${c(PINK,'pigeonpolly.com/palettes')}`,'d',`font-size:40px`)}${wm(1300)}`];
+`<div class="bg" style="background-image:url(${D}p-pleinair.jpg);background-position:50% 50%"></div>${G(.6,.75)}
+${t(60,80,`painting by<br>${c(YEL,'streetlight')}`,'',`font-size:62px`)}
+${t(60,1150,`evening ${c(PINK,'plein air')} 🖌️`,'',`font-size:46px`)}${wm(1300)}`,
+`<div class="bg" style="background-image:url(${D}p-cat.jpg);background-position:50% 50%"></div>${G(.5,.85)}
+${t(60,1080,`and on paper:<br>${c(YEL,'yellow lights')} on ${c('#9CC3FF','blue')}<br>${c(PINK,'pigeonpolly.com/palettes')}`,'d',`font-size:42px`)}${wm(1300)}`];
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1350}});const f=path.join(__dirname,'_t.html');
 for(let i=0;i<S.length;i++){fs.writeFileSync(f,`<html><head><meta charset="utf-8"><style>${css}</style></head><body>${S[i]}</body></html>`);
 await pg.goto('file://'+f,{waitUntil:'load'});await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(200);
