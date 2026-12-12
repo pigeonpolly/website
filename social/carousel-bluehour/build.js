@@ -17,16 +17,16 @@ const G=(a,b)=>`<div class="bg" style="background:linear-gradient(rgba(0,0,0,${a
 const FIT=(f,top=0,h=1350)=>`<div class="bg" style="background-image:url(${D}${f});filter:blur(30px) brightness(.6);transform:scale(1.15)"></div><div class="bg" style="background-image:url(${D}${f});background-size:contain;background-repeat:no-repeat;background-position:center;top:${top}px;height:${h}px"></div>`;
 const S=[
 `<div class="bg" style="background-image:url(${D}p-mitten.jpg);background-position:50% 45%"></div>${G(.6,.7)}
-${t(60,80,`winter's best trick:<br>${c('#9CC3FF','blue')} outside, ${c(YEL,'yellow')} lights`,'',`font-size:50px`)}
-${t(60,1140,`artists call it complementary.<br>i call it ${c(PINK,'cozy')} ✌️`,'',`font-size:42px`)}${wm(1300)}`,
+${t(60,80,`found a ${c(YEL,'giant mitten')}<br>in the park`,'',`font-size:58px`)}
+${t(60,1140,`obviously i had to<br>${c(PINK,'stand in it')} ✌️`,'',`font-size:48px`)}${wm(1300)}`,
 `<div class="bg" style="background-image:url(${D}p-windows-c.jpg);background-position:50% 40%"></div>${G(.65,.75)}
-${t(60,80,`every lit window`,'',`font-size:62px`)}
-${t(60,1140,`a tiny ${c(YEL,'warm rectangle')}<br>in a ${c('#9CC3FF','blue')} block`,'',`font-size:48px`)}${wm(1300)}`,
+${t(60,80,`snowy evening,<br>${c(YEL,'lit windows')}`,'',`font-size:60px`)}
+${t(60,1140,`and me guessing what<br>everyone's having ${c(PINK,'for dinner')}`,'',`font-size:48px`)}${wm(1300)}`,
 `<div class="bg" style="background-image:url(${D}p-pleinair.jpg);background-position:50% 50%"></div>${G(.6,.75)}
-${t(60,80,`painting by<br>${c(YEL,'streetlight')}`,'',`font-size:62px`)}
-${t(60,1150,`evening ${c(PINK,'plein air')} 🖌️`,'',`font-size:46px`)}${wm(1300)}`,
+${t(60,80,`yes, i'm painting<br>${c(YEL,'in the dark')}`,'',`font-size:62px`)}
+${t(60,1120,`the streetlight is<br>my ${c(PINK,'studio lamp')}`,'',`font-size:46px`)}${wm(1300)}`,
 `<div class="bg" style="background-image:url(${D}p-cat.jpg);background-position:50% 50%"></div>${G(.5,.85)}
-${t(60,1080,`and on paper:<br>${c(YEL,'yellow lights')} on ${c('#9CC3FF','blue')}<br>${c(PINK,'pigeonpolly.com/palettes')}`,'d',`font-size:42px`)}${wm(1300)}`];
+${t(60,1080,`this cat gets it:<br>tangled in ${c(YEL,'lights')}, ${c(PINK,'zero regrets')}<br>${c('#9CC3FF','pigeonpolly.com')}`,'d',`font-size:42px`)}${wm(1300)}`];
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1350}});const f=path.join(__dirname,'_t.html');
 for(let i=0;i<S.length;i++){fs.writeFileSync(f,`<html><head><meta charset="utf-8"><style>${css}</style></head><body>${S[i]}</body></html>`);
 await pg.goto('file://'+f,{waitUntil:'load'});await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(200);
