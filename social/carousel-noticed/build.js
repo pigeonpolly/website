@@ -30,7 +30,7 @@ ${t(60,80,`dinner, but first<br>a ${c(YEL,'still life')}`,'',`font-size:60px`)}
 ${t(60,1150,`purple + ${c(PINK,'green')}`,'',`font-size:48px`)}${wm(1300)}`,
 `<div class="bg" style="background-image:url(${D}p-mixer.jpg);background-size:118%;background-position:0% 70%"></div>${G(.75,.8)}
 ${t(60,80,`and sometimes<br>i ${c(PINK,'actually draw it')}`,'',`font-size:60px`)}
-${t(60,1130,`13.07.2024, a concrete mixer ✏️<br>${c(YEL,'pigeonpolly.com/sketchbook')}`,'d',`font-size:40px`)}${wm(1300)}`];
+${t(60,1170,`${c(YEL,'pigeonpolly.com/sketchbook')}`,'d',`font-size:42px`)}${wm(1300)}`];
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1350}});const f=path.join(__dirname,'_t.html');
 for(let i=0;i<S.length;i++){fs.writeFileSync(f,`<html><head><meta charset="utf-8"><style>${css}</style></head><body>${S[i]}</body></html>`);
 await pg.goto('file://'+f,{waitUntil:'load'});await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(200);
