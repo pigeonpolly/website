@@ -15,18 +15,18 @@ const wm=y=>`<div class="wm" style="top:${y}px">pigeonpolly.com</div>`;
 const arrow=(x,y,d,head)=>`<svg style="left:${x}px;top:${y}px" width="10" height="10"><path d="${d}"/><path d="${head}"/></svg>`;
 const G=(a,b)=>`<div class="bg" style="background:linear-gradient(rgba(0,0,0,${a}),transparent 33%,transparent 66%,rgba(0,0,0,${b}))"></div>`;
 const S=[
-`<div class="bg" style="background-image:url(${D}p-selfie.jpg);background-position:60% 40%"></div>${G(.55,.75)}
+`<div class="bg" style="background-image:url(${D}p-selfie.jpg);background-size:125%;background-position:70% 20%"></div>${G(.55,.75)}
 ${t(60,80,`an ${c(YEL,'artist')}<br>in the kitchen`,'',`font-size:66px`)}
 ${t(60,1150,`a small report 🧐`,'',`font-size:50px`)}
 ${arrow(650,1185,'M0 10 C 90 0, 180 -4, 280 6','M252 -12 L 282 6 L 250 24')}${wm(1300)}`,
-`<div class="bg" style="background-image:url(${D}p-notebook.jpg);background-position:40% 45%"></div>${G(.7,.75)}
-${t(60,80,`my recipe notebook<br>is ${c(PINK,'colour-coded')}`,'',`font-size:58px`)}
-${t(60,1150,`of course it is`,'',`font-size:48px`)}${wm(1300)}`,
-`<div class="bg" style="background-image:url(${D}p-pie.jpg);background-position:30% 70%"></div>${G(.7,.2)}
+`<div class="bg" style="background-image:url(${D}p-veg.jpg);background-position:40% 60%"></div>${G(.7,.6)}
+${t(60,80,`before dinner,<br>it's a ${c(PINK,'still life')}`,'',`font-size:60px`)}
+${t(60,1150,`purple + ${c(YEL,'green')}, nothing else needed`,'',`font-size:44px`)}${wm(1300)}`,
+`<div class="bg" style="background-image:url(${D}p-pie.jpg);background-size:175%;background-position:12% 100%"></div>${G(.7,.2)}
 ${t(60,80,`mashed potato =<br>${c(YEL,'impasto')}`,'',`font-size:64px`)}
-${t(600,1000,`fork texture ✓`,'',`font-size:46px`)}
-${arrow(640,1075,'M0 0 C -30 70, -90 120, -170 150','M-140 128 L -172 150 L -140 172')}${wm(1300)}`,
-`<div class="bg" style="background-image:url(${D}p-dinner.jpg);background-position:50% 60%"></div>${G(.7,.75)}
+${t(560,700,`fork texture ✓`,'',`font-size:46px`)}
+${arrow(640,780,'M0 0 C -20 90, -80 170, -170 220','M-142 200 L -172 222 L -138 240')}${wm(1300)}`,
+`<div class="bg" style="background-image:url(${D}p-dinner.jpg);background-size:auto 112%;background-position:62% 35%"></div>${G(.7,.75)}
 ${t(60,80,`plating is just<br>${c(PINK,'composition')}`,'',`font-size:62px`)}
 ${t(60,1150,`with a ${c(YEL,'yellow accent')} 🌽`,'',`font-size:48px`)}${wm(1300)}`,
 `<div class="bg" style="background-image:url(${P}y24_ramen.jpg);background-position:50% 60%"></div>${G(.75,.8)}
