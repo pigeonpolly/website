@@ -131,49 +131,45 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <h1>Рисуем маленькие <em>радости<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 20 C 60 6, 120 28, 180 14 S 270 10, 295 18"/></svg></em></h1>
   <p>Бесплатные уроки, полные рисования вместе и творческие гайды<br class="hb"> от художника Алины Откинской.</p>
   <div class="ctas"><a class="btn pri" href="/ru/blog/?section=art-courier">✦ Art Coo-rier: World News</a><a class="btn" href="#prints">🖼 Принты для ваших стен</a></div>
-  <a class="xmas" href="/ru/advent/" id="advpromo">
-  <span class="xmas-row" aria-hidden="true">
-    <svg viewBox="0 0 24 24" class="xi"><path d="M12 3 6 12h3l-4 6h14l-4-6h3z" fill="#23503F"/><rect x="11" y="18" width="2" height="3" fill="#7A4A28"/></svg>
-    <svg viewBox="0 0 24 24" class="xi"><rect x="5" y="9" width="14" height="10" rx="1.5" fill="#9E1B22"/><rect x="10.5" y="9" width="3" height="10" fill="#F3E3D5"/><rect x="4" y="7" width="16" height="4" rx="1" fill="#7E141B"/><circle cx="9" cy="6" r="2.4" fill="none" stroke="#E9C46A" stroke-width="1.6"/><circle cx="15" cy="6" r="2.4" fill="none" stroke="#E9C46A" stroke-width="1.6"/></svg>
-    <svg viewBox="0 0 24 24" class="xi"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke="#9E1B22" stroke-width="1.8" stroke-linecap="round"/></svg>
-  </span>
-  <span class="xmas-title">Адвент-календарь</span>
-  <span class="xmas-sub">1–31 декабря</span>
-  <span class="xmas-track" aria-hidden="true"><span class="xmas-fill" id="xmas-fill"></span></span>
-  <span class="xmas-note" id="xmas-note"></span>
-  <svg class="xmas-pile" viewBox="0 0 160 70" aria-hidden="true">
-    <g class="gp1"><rect x="8" y="30" width="34" height="28" rx="2" fill="#9E1B22"/><rect x="22" y="30" width="6" height="28" fill="#F3E3D5"/><rect x="4" y="24" width="42" height="8" rx="1.5" fill="#7E141B"/><circle cx="18" cy="20" r="4" fill="none" stroke="#E9C46A" stroke-width="2"/><circle cx="32" cy="20" r="4" fill="none" stroke="#E9C46A" stroke-width="2"/></g>
-    <g class="gp2"><rect x="62" y="22" width="40" height="36" rx="2" fill="#23503F"/><rect x="78" y="22" width="8" height="36" fill="#F3E3D5"/><rect x="58" y="15" width="48" height="9" rx="1.5" fill="#1A3D2F"/><circle cx="74" cy="10" r="4.5" fill="none" stroke="#E9C46A" stroke-width="2"/><circle cx="90" cy="10" r="4.5" fill="none" stroke="#E9C46A" stroke-width="2"/></g>
-    <g class="gp3"><rect x="118" y="34" width="32" height="24" rx="2" fill="#C9A227"/><rect x="131" y="34" width="6" height="24" fill="#7E141B"/><rect x="114" y="28" width="40" height="8" rx="1.5" fill="#A9851C"/><circle cx="128" cy="24" r="3.8" fill="none" stroke="#7E141B" stroke-width="2"/><circle cx="142" cy="24" r="3.8" fill="none" stroke="#7E141B" stroke-width="2"/></g>
-  </svg>
-</a>
-<a class="gift-go" href="/ru/postcards/"><span aria-hidden="true">🎁</span> Отправить подарок</a>
-<script>/* адвент и «Отправить подарок» лежат поверх картинки, а не сдвигают её вниз (Алина, 22.11.2026): картинка поднимается на их высоту, но не больше половины своей */
-(function () { var hero = document.currentScript.closest('.hero'); if (!hero) return;
-  function fit() { var pano = hero.querySelector('.pano'), a = document.getElementById('advpromo'), g = hero.querySelector('.gift-go'); if (!pano || !g) return;
-    pano.style.marginTop = '';
-    var top = a && a.offsetParent ? a.getBoundingClientRect().top : g.getBoundingClientRect().top, h = pano.getBoundingClientRect().top - top;
-    pano.style.marginTop = (-6 - Math.max(0, Math.min(h, pano.offsetHeight * .5))) + 'px'; }
-  addEventListener('load', fit); addEventListener('resize', fit); document.addEventListener('DOMContentLoaded', fit); })();</script>
-<style>a.gift-go,a.gift-go:visited,a.gift-go:hover{color:#FFFFFF!important}.hero .xmas,.hero .gift-go{position:relative;z-index:2}.gift-go{display:inline-flex;align-items:center;gap:8px;margin:14px auto 0;padding:12px 22px;border-radius:999px;background:#9E1B22;color:#FFF6E5;font:700 16px/1 Karla,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(158,27,34,.28);transition:transform .15s ease}.gift-go:hover{transform:translateY(-2px) rotate(-1deg)}.gift-go span{font-size:20px;animation:gift-wig 2.4s ease-in-out infinite}@keyframes gift-wig{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-14deg)}93%{transform:rotate(12deg)}}</style>
-<script>/* полоса заполняется к 1 декабря, после — трясущаяся кучка подарков */
-(function () {
-  var a = document.getElementById('advpromo'); if (!a) return;
-  var fill = document.getElementById('xmas-fill'), note = document.getElementById('xmas-note');
-  var L = (document.documentElement.lang || 'en').slice(0, 2);
-  var start = new Date(new Date().getFullYear(), 10, 1), end = new Date(new Date().getFullYear(), 11, 1);
-  var now = new Date(), done = now >= end;
-  var pct = done ? 100 : Math.max(0, Math.min(100, (now - start) / (end - start) * 100));
-  var days = Math.max(0, Math.ceil((end - now) / 864e5));
-  if (fill) fill.style.width = pct + '%';
-  if (done) a.classList.add('ready');
-  if (note) {
-    if (done) note.textContent = { en: 'Open the calendar →', ru: 'Открыть календарь →', lv: 'Atvērt kalendāru →' }[L] || 'Открыть →';
-    else note.textContent = ({ en: 'Days to go: ', ru: 'До открытия: ', lv: 'Līdz atvēršanai: ' }[L] || '') + days;
-  }
-})();</script>
+<div data-ppb="preview.1" class="xv" id="xvid" hidden>
+  <div class="xv-win"><span class="xv-lights" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
+    <video id="xv-v" data-src="/images/v2/polly-xmas.mp4" poster="/images/v2/polly-xmas.jpg" muted loop playsinline preload="none"></video>
+    <button class="xv-snd" id="xv-snd" type="button">🔇</button></div>
 </div>
-<div data-ppb="preview.1" class="pano"><img id="v2-hero" src="/images/v2/hero-autumn.jpg" srcset="/images/v2/hero-autumn-900.jpg 900w, /images/v2/hero-autumn.jpg 1800w" sizes="100vw" alt="Акварель Алины Откинской" fetchpriority="high"><span class="cap2" data-sv="note">Полли в поезде ✿</span></div>
+<div data-ppb="preview.2" class="xrow"><a class="adv-go" href="/ru/advent/" id="advpromo"><span aria-hidden="true">🎄</span> <i class="adv-l">Адвент-календарь</i><i class="adv-s">Адвент</i></a><a class="gift-go" href="/ru/postcards/"><span aria-hidden="true">🎁</span> Отправить подарок</a></div>
+<script>/* видео Полли в окошке с гирляндой — с 1 декабря до 31 января (Алина, 13.12.2026); само, без звука, звук — кнопкой */
+(function () { var box = document.getElementById('xvid'), v = document.getElementById('xv-v'), b = document.getElementById('xv-snd'); if (!box || !v) return;
+  var m = new Date().getMonth(); if (m !== 11 && m !== 0) return;
+  var L = (document.documentElement.lang || 'en').slice(0, 2), T = { on: { en: 'Sound on', ru: 'Включить звук', lv: 'Ieslēgt skaņu' }, off: { en: 'Sound off', ru: 'Выключить звук', lv: 'Izslēgt skaņu' } };
+  function lab() { b.textContent = v.muted ? '🔇' : '🔊'; b.setAttribute('aria-label', (v.muted ? T.on : T.off)[L] || T.on.en); }
+  box.hidden = false; v.src = v.getAttribute('data-src'); lab();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  b.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted && v.paused) v.play(); lab(); });
+})();</script>
+<script>/* окошко, адвент и «Отправить подарок» лежат поверх картинки и не сдвигают её (Алина, 22.11 и 13.12.2026): картинка поднимается на всю их высоту, только кнопки не уходят ниже неё */
+(function () { var hero = document.currentScript.closest('.hero'); if (!hero) return;
+  function fit() { var pano = hero.querySelector('.pano'), x = document.getElementById('xvid'), g = hero.querySelector('.xrow'); if (!pano || !g) return;
+    pano.style.marginTop = '';
+    var top = x && !x.hidden ? x.getBoundingClientRect().top : g.getBoundingClientRect().top, pt = pano.getBoundingClientRect().top, h = pt - top,
+      room = pt + pano.offsetHeight - g.getBoundingClientRect().bottom - 44; /* кнопки не ниже картинки (телефон: картинка низкая) */
+    pano.style.marginTop = (-6 - Math.max(0, Math.min(h, room))) + 'px'; }
+  addEventListener('load', fit); addEventListener('resize', fit); document.addEventListener('DOMContentLoaded', fit); fit(); })();</script>
+<style>a.gift-go,a.gift-go:visited,a.gift-go:hover{color:#FFFFFF!important}.gift-go,.adv-go{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font:700 16px/1 Karla,sans-serif;text-decoration:none;transition:transform .15s ease}.gift-go{background:#9E1B22;color:#FFF6E5;box-shadow:0 8px 20px rgba(158,27,34,.28)}.gift-go:hover,.adv-go:hover{transform:translateY(-2px) rotate(-1deg)}.gift-go span,.adv-go span{font-size:20px}.gift-go span{animation:gift-wig 2.4s ease-in-out infinite}@keyframes gift-wig{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-14deg)}93%{transform:rotate(12deg)}}
+a.adv-go i{font-style:normal}.adv-s{display:none}a.adv-go,a.adv-go:visited{color:#9E1B22;background:#FFFFFF;border:2px solid #9E1B22;padding:10px 20px;box-shadow:0 8px 20px rgba(158,27,34,.14)}
+.xrow{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+.xv{position:relative;z-index:2;margin:24px auto 0;width:min(560px,100%)}.xv[hidden]{display:none}
+.xv-win{position:relative;padding:10px;background:#FFFFFF;border:2px solid #9E1B22;border-radius:20px;box-shadow:0 14px 30px rgba(60,20,20,.22)}
+.xv video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#2b2320 url(/images/v2/polly-xmas.jpg) center/cover;object-fit:cover}
+.xv-lights{position:absolute;left:14px;right:14px;top:-11px;display:flex;justify-content:space-between}.xv-lights:before{content:"";position:absolute;left:0;right:0;top:5px;border-top:2px solid #2E5B3A}
+.xv-lights b{position:relative;width:11px;height:15px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:xv-tw 2.4s ease-in-out infinite}
+.xv-lights b:nth-child(5n+1){color:#E33}.xv-lights b:nth-child(5n+2){color:#FC3;animation-delay:-.5s}.xv-lights b:nth-child(5n+3){color:#3C6;animation-delay:-1s}.xv-lights b:nth-child(5n+4){color:#39F;animation-delay:-1.5s}.xv-lights b:nth-child(5n){color:#F6C;animation-delay:-2s}
+@keyframes xv-tw{0%,100%{opacity:1}50%{opacity:.45}}
+.xv-snd{position:absolute;right:20px;bottom:20px;width:40px;height:40px;border:0;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,.3);font-size:18px;cursor:pointer;display:grid;place-items:center}
+@media (max-width:420px){.adv-l{display:none}.adv-s{display:inline}}
+@media (max-width:560px){.xv{margin-top:18px}.xrow{gap:8px}.gift-go,a.adv-go{font-size:14px;gap:6px;padding:11px 13px;white-space:nowrap}a.adv-go{padding:9px 11px}.gift-go span,.adv-go span{font-size:17px}.xv-lights b{width:9px;height:13px}}
+@media (prefers-reduced-motion:reduce){.xv-lights b,.gift-go span{animation:none}}</style>
+</div>
+<div data-ppb="preview.3" class="pano"><img id="v2-hero" src="/images/v2/hero-autumn.jpg" srcset="/images/v2/hero-autumn-900.jpg 900w, /images/v2/hero-autumn.jpg 1800w" sizes="100vw" alt="Акварель Алины Откинской" fetchpriority="high"><span class="cap2" data-sv="note">Полли в поезде ✿</span></div>
 </section>
 
 <style>
@@ -194,25 +190,13 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 .advpromo-go { flex: none; font: 700 14px/1 Karla, sans-serif; color: #9E1B22; white-space: nowrap; }
 @media (max-width: 560px) { .advpromo-c { gap: 12px; padding: 13px 14px; } .advpromo-tx i { display: none; } .advpromo-ic { width: 40px; height: 40px; font-size: 20px; } }
 
-.xmas { display: grid; justify-items: center; gap: 6px; margin: 20px auto 6px; max-width: 400px; padding: 13px 18px 15px; border-radius: 16px; background: #FFFFFF; border: 2px solid #9E1B22; text-decoration: none; box-shadow: 0 10px 26px rgba(28, 36, 48, .10); transition: transform .15s ease, box-shadow .15s ease; }
-.xmas:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(28, 36, 48, .16); }
-.xmas-row { display: flex; gap: 10px; }
 .xi { width: 20px; height: 20px; }
-.xmas-title { font: 700 clamp(19px, 2.2vw, 24px)/1.1 Fraunces, Georgia, serif; color: #1C2430; }
-.xmas-sub { font: 600 11px/1 Karla, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #9E1B22; }
-.xmas-track { width: 100%; height: 8px; margin-top: 4px; border-radius: 99px; background: #F3E7E7; overflow: hidden; }
-.xmas-fill { display: block; height: 100%; width: 0; border-radius: 99px; background: repeating-linear-gradient(45deg, #9E1B22 0 9px, #FFFFFF 9px 18px); transition: width .8s ease; }
-.xmas-note { font: 500 12px/1.3 Karla, sans-serif; color: #6B7884; }
-.xmas-pile { display: none; width: 150px; height: auto; }
-.xmas.ready .xmas-pile { display: block; animation: xshake 2.6s ease-in-out infinite; }
-.xmas.ready .xmas-note { color: #9E1B22; font-weight: 700; }
-@keyframes xshake { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-2px) rotate(-1.6deg); } 75% { transform: translateY(-1px) rotate(1.6deg); } }
 </style>
 
 <script>/* ссылка на адвент видна до 1 января включительно, потом прячется */
 (function () { var a = document.getElementById('advpromo'), c = document.querySelector('.hero .ctas'); if (!a) return; var n = new Date(), m = n.getMonth(), d = n.getDate(); var on = m === 10 || m === 11 || (m === 0 && d <= 10); if (c) c.style.display = on ? 'none' : ''; a.style.display = on ? '' : 'none'; })();</script>
 
-<section data-ppb="preview.2" class="fl fl-shop" id="prints"><div class="w">
+<section data-ppb="preview.4" class="fl fl-shop" id="prints"><div class="w">
   <div><span class="hand">повесьте что-то маленькое и радостное ✿</span>
     <h2>Принты <i>для ваших стен</i></h2>
     <p>Репродукции моих картин тушью и акварелью — файлами, чтобы напечатать дома. Каждая работа начинается на бумаге за моим столом — не ИИ и не сток.</p>
@@ -225,27 +209,27 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   </div>
 </div></section>
 
-<section data-ppb="preview.3" class="jr" id="journal"><div class="w">
+<section data-ppb="preview.5" class="jr" id="journal"><div class="w">
   <span class="doodle" aria-hidden="true">свежее из скетчбука ↓</span>
   <div class="hd3"><div><span class="k">Журнал</span><h2>Заметки <em>из мастерской</em></h2></div><a class="btn" href="/ru/blog/">Все статьи</a></div>
   <div class="jg" id="v2-blog"><div class="feat"><div class="im sk"></div></div><div><div class="post"><div class="sk" style="height:90px"></div></div><div class="post"><div class="sk" style="height:90px"></div></div><div class="post"><div class="sk" style="height:90px"></div></div></div></div>
 </div></section>
 
-<section data-ppb="preview.4" class="desk" id="guides"><div class="w">
+<section data-ppb="preview.6" class="desk" id="guides"><div class="w">
   <div><span class="k">Книги</span><h2>Книги, которые хочется держать <em>на столе</em></h2>
     <p class="dc">Написаны, нарисованы и свёрстаны Алиной. Понятные шаги и настоящие страницы скетчбука: от первой линии до готовой маленькой картины. Талант не нужен, нужно только желание.</p>
     <a class="btn" href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener">Купить на Amazon</a> <a class="btn ghost" href="/ru/world-breakfasts/">Бесплатная раскраска →</a></div>
   <div class="books"><a class="b0" href="https://a.co/d/009gymDC" target="_blank" rel="noopener"><img src="/images/e-books/watercolor-sketches.jpg" alt="Watercolor Sketches: Creative Guide" loading="lazy"></a><a class="b1" href="https://a.co/d/0cJY0kk5" target="_blank" rel="noopener"><img src="/images/e-books/ink-sketching.jpg" alt="Ink Sketching: Creative Guide" loading="lazy"></a><a class="b2" href="/ru/blog/new-book-coming-soon/"><span class="lbl">Скоро</span><img src="/images/e-books/urban-sketching-digital-traveler.jpg" alt="Urban Sketching: Digital Traveler" loading="lazy"></a><span class="hand">начните с этой ↑</span></div>
 </div></section>
 
-<section data-ppb="preview.5" class="ab2" id="about"><div class="w">
+<section data-ppb="preview.7" class="ab2" id="about"><div class="w">
   <div class="ph"><img src="/images/home/alina.jpg" alt="Alina Otkinska" loading="lazy"><span>— Алина и Полли</span></div>
   <div><span class="k">Привет, я Алина</span><h2>Пусть мои картины <em>облетят весь мир</em></h2>
     <p>Каждая картина начинается на бумаге за моим столом в Риге — тушь, вода и много кофе. Я мечтаю, чтобы мои работы облетели весь мир и нашли новый дом. Если одна из них окажется на вашей стене, я буду очень рада.</p>
     <a class="btn" href="/ru/sketchbook/">Подробнее обо мне →</a></div>
 </div></section>
 
-<section data-ppb="preview.6" class="lab3" id="lab"><div class="w">
+<section data-ppb="preview.8" class="lab3" id="lab"><div class="w">
   <div class="hd4"><span class="k">Тсс… у сайта есть другая сторона</span><h2>Совершенно секретно: <em>Лаборатория</em></h2><span class="hand">откройте папку и загляните внутрь</span></div>
   <div class="fold"><div class="bk"></div><span class="tb">дело · лаборатория</span>
     <div class="ins">
@@ -277,7 +261,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/" data-f>Челлендж дня</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="298">v298 · 11.12 14:06</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="299">v299 · 13.12 10:26</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>
