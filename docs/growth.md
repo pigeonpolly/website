@@ -154,3 +154,7 @@
 - Pin Description = подпись поста (от лица Алины, коротко, + хэштеги); в Pin Title — «more on my Instagram @pigeonpolly».
 - Pin Link оставлять пустым: Алина сначала публикует пост в Instagram и сама ставит ссылку на него.
 - Первый пример — №508, петушок на палочке (sketchbook-22). №509–558 — `tools/pins/igtwin.py 509` по `igtwin.json` (файл, ru-название, title, подпись, alt, сезон); фото не режется, только до пределов Instagram 3:4…1.91:1. Фото с надписями от руки и «город коз» не брать.
+
+## Палитры «behind the artist camera» (14.12.2026)
+- Раскладка как у пина «Heels in the snow» (шаблон `palside` в tools/pins/pins13.js, тема night): кикер, заголовок Fraunces, фото 560×1020 слева, 6 полос с HEX справа, внизу pigeonpolly.com, без номера.
+- №559–583: `SET=19 node tools/pins/pins13.js` (поле `file` → site/images/social/card-NNNN.jpg), фото — tools/pins/life2/, палитры — `python3 tools/pins/life_pal.py life2`; Notion — `node tools/pins/pins19-notion.js > tools/pins/pins19-cards.json` и `scf_create.py`.

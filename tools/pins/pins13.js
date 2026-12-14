@@ -3,13 +3,14 @@
 // Картинки: страницы и вырезки из PDF книг (tools/pins/book/), страницы туши (site/images/ink/), скетчи (site/images/photos2/), обложки (e-books/).
 // node tools/pins/pins13.js [номер…] → site/images/pins/pin-NNN.jpg + tools/pins/pins13.json (тексты для Notion).
 // SET=14 node tools/pins/pins13.js — тот же движок для №726–825 (данные pins14-data.js → pins14.json).
+// SET=19 — №559–583 новой базы: палитры «behind the artist camera» (palside, фото tools/pins/life2/) → site/images/social/card-NNNN.jpg (поле file).
 // SET=15 — №826–945 «Artist lifestyle» из фото Алины (tools/pins/life/), шаблоны pal, palside, duo, inset.
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '../..');
 const SET = process.env.SET || '13';
 const PINS = require(`./pins${SET}-data.js`);
-const U = k => 'file://' + (/^(book|life)\//.test(k) ? path.join(__dirname, k) : path.join(ROOT, 'site/images', k));
+const U = k => 'file://' + (/^(book|life\d?)\//.test(k) ? path.join(__dirname, k) : path.join(ROOT, 'site/images', k));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const TH = {
   paper: { bg: '#F6F1EB', fg: '#1E1A18', acc: '#B8473C', hand: '#B8473C', mut: '#8A7F78', dot: '#1E1A18', card: '#fff' },
@@ -217,7 +218,7 @@ const T = {
     await page.goto('file://' + tmp, { waitUntil: 'networkidle' }); await page.evaluate(() => document.fonts.ready);
     const over = await page.evaluate(() => Math.max(...[...document.querySelectorAll('body *:not(.url)')].filter(e => !/^(IMG)$/.test(e.tagName) || !e.style.opacity).map(e => e.getBoundingClientRect().bottom)));
     if (over > 1430) console.log('⚠ pin', p.n, 'bottom', Math.round(over));
-    await page.screenshot({ path: path.join(ROOT, `site/images/pins/pin-${p.n}.jpg`), type: 'jpeg', quality: 86 });
+    await page.screenshot({ path: path.join(ROOT, p.file ? `site/images/social/${p.file}` : `site/images/pins/pin-${p.n}.jpg`), type: 'jpeg', quality: 86 });
   }
   console.log('ссылки:', JSON.stringify(cnt));
   if (fs.existsSync(tmp)) fs.unlinkSync(tmp); fs.writeFileSync(path.join(__dirname, `pins${SET}.json`), JSON.stringify(out, null, 1));
