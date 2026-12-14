@@ -1,47 +1,46 @@
-// Пины №559–583 (новая база «🐸 ENG Media Contet for Social Media»): 25 палитр «behind the artist camera»
-// в раскладке «Heels in the snow» (шаблон palside, тёмно-синий фон): фото слева, 6 полос с HEX справа.
-// Фото — tools/pins/life2/ (20 с сайта + 5 drive-* с Диска «разное», 14.12.2026), палитры — python3 tools/pins/life_pal.py life2.
-// Рендер: SET=19 node tools/pins/pins13.js → site/images/social/card-0559…0583.jpg; Notion — node tools/pins/pins19-notion.js > tools/pins/pins19-cards.json, затем scf_create.py.
-const PAL = require('./life2/palettes.json');
-// кирпич высоток на фото тёмный по пикселям — ставлю его вместо одного из серых, иначе палитра без «red towers»
-PAL['drive-snow-street'] = ['#E8EBE9', '#BAC0CA', '#8E9095', '#7A4A3F', '#505052', '#0C0E12'];
-// ключ фото, заголовок на пине, Pin Title, что на фото (desc/alt), сезон, позиция кадра, ru-название
+// Пины №559–583 (новая база «🐸 ENG Media Contet for Social Media»): 25 палитр из работ Алины
+// в раскладке «Heels in the snow» (шаблон palside, тёмно-синий фон): арт слева, 6 полос с HEX справа.
+// 14.12.2026 переделано: сначала были фото жизни (торт, зимняя улица) — Алина: «Я же художник», нужны её работы.
+// Арты — tools/pins/art19/ (копии с сайта), палитры — python3 tools/pins/life_pal.py art19.
+// Рендер: SET=19 node tools/pins/pins13.js → site/images/social/card-0559…0583.jpg; Notion — node tools/pins/pins19-notion.js > tools/pins/pins19-cards.json, затем scf_refresh.py.
+const PAL = require('./art19/palettes.json');
+// ключ арта, заголовок на пине, Pin Title, что нарисовано (desc/alt), сезон, позиция кадра, ru-название, праздник
 const D = [
-  ['drive-snow-street', 'Fresh snow, red towers', 'Fresh Snow and Red Brick Towers: Winter City Color Palette', 'a snowy street with bare trees, parked cars under snow and red brick towers', 'Зима', '38% 50%', 'Снег и красные высотки'],
-  ['drive-kitten-tree', 'Kitten under the tree', 'Kitten Under the Christmas Tree: Cozy Color Palette', 'a ginger kitten peeking out of a leopard-print cat bed under a Christmas tree with red and silver baubles', 'Зима', '50% 50%', 'Котёнок под ёлкой'],
-  ['drive-tree-window', 'Little tree by the window', 'Little Christmas Tree by the Window: Warm Holiday Color Palette', 'a small Christmas tree with colorful lights by a bright window, garlands and a cookie jar', 'Зима', '52% 50%', 'Ёлочка у окна'],
-  ['drive-selfie-lights', 'Fairy lights mood', 'Fairy Lights Mood: Red and Pine Green Color Palette', 'the artist peeking through pine branches with red fairy lights', 'Зима', '50% 50%', 'Селфи в огоньках'],
-  ['drive-cake', 'Cake with pigeon cookies', 'Homemade Cake With Pigeon Cookies: Soft Neutral Color Palette', 'a homemade layered cake topped with cream and little pigeon-shaped cookies', 'Круглый год', '48% 50%', 'Торт с печеньем-голубями'],
-  ['frozen-pond', 'Frozen pond sketch', 'Frozen Pond: Muted Winter Color Palette', 'a sketchbook held up in front of a half-frozen river with dry grass', 'Зима', '50% 50%', 'Скетч у замёрзшего пруда'],
-  ['pencilpark', 'Pencil in the park', 'Pencil Sketch in the Park: Early Spring Color Palette', 'a pencil sketch of a building held up in a sunny park with long shadows', 'Весна', '50% 50%', 'Карандаш в парке'],
-  ['pleinair', 'Easel by the river', 'Easel by the River: Sand and Sky Blue Color Palette', 'a wooden plein-air easel on a sandy river bank under a deep blue sky', 'Весна', '50% 50%', 'Этюдник у реки'],
-  ['bench-park', 'Bench studio', 'Park Bench Studio: Soft Spring Color Palette', 'a backpack, sketchbook and paints on a wooden park bench', 'Весна', '50% 50%', 'Мастерская на скамейке'],
-  ['riga-construction', 'Sketching a building site', 'Sketching a Building Site: Sunny Blue and Sand Color Palette', 'an ink sketch held up in front of a sunny building site with sand piles and trees', 'Весна', '50% 50%', 'Скетч у стройки'],
-  ['riga-sketchbook', 'Sunny street sketch', 'Sunny Street Sketch: Blue Sky Color Palette', 'an ink sketch of a street lamp held up on a sunny street with an old wooden pavilion', 'Лето', '50% 50%', 'Солнечный скетч улицы'],
-  ['tree-palette', 'Palette in the garden', 'Watercolor Palette in the Garden: Green and Red Color Palette', 'a watercolor palette and a little tree sketch held in front of red begonias and green bushes', 'Лето', '50% 50%', 'Палитра в саду'],
-  ['lake-inhand', 'Lake, painted and real', 'Lake Painted and Real: Summer Blue Color Palette', 'a small lake painting held up in front of the real lake on a summer evening', 'Лето', '50% 50%', 'Озеро на холсте и наяву'],
-  ['selfie-easel', 'Fountain and easel', 'Painting by the Fountain: Warm Park Color Palette', 'the artist with an open paint box easel in a park by a fountain', 'Лето', '12% 50%', 'Селфи с этюдником у фонтана'],
-  ['car-boat', 'Sketching from the car', 'Sketching From the Car: Grey Day Color Palette', 'a sketchbook with a boat drawing held up in a car, a real boat outside the window', 'Круглый год', '50% 50%', 'Скетч из машины'],
-  ['windowsill', 'Windowsill studio', 'Windowsill Studio: Cool Grey City Color Palette', 'paints, brushes and a sketch on a windowsill facing old city facades', 'Круглый год', '50% 50%', 'Мастерская на подоконнике'],
-  ['roofs', 'Rooftops on my lap', 'Rooftops on My Lap: Warm Taupe Color Palette', 'a long sketchbook with a rooftop drawing held over a cozy sofa', 'Круглый год', '50% 50%', 'Крыши на коленях'],
-  ['tramstop', 'Tram stop, sketched at home', 'Tram Stop Sketched at Home: Beige and Grey Color Palette', 'a long sketchbook with a tram stop drawing held up in a beige room', 'Круглый год', '50% 50%', 'Трамвайная остановка дома'],
-  ['shore', 'Blue sea, cozy room', 'Blue Sea Sketch in a Cozy Room: Sand Color Palette', 'a long sketchbook with a blue seaside drawing held up in a warm room', 'Круглый год', '50% 50%', 'Синее море в уютной комнате'],
-  ['inkcups', 'Ink cups', 'Ink Cups Sketch: Warm Grey Color Palette', 'a little sketchbook with grey ink cups held up in a cozy room', 'Круглый год', '50% 50%', 'Чашки тушью'],
-  ['tram-seat', 'Blue tram seat', 'Blue Tram Seat: Commute Sketch Color Palette', 'a pen sketch in a sketchbook on a tram, with a bright blue seat in front', 'Круглый год', '50% 50%', 'Синее сиденье трамвая'],
-  ['tram-desk', 'Black coffee, grey tram', 'Black Coffee and a Grey Tram Sketch: Rust Color Palette', 'a big mug of black coffee next to a tram stop sketchbook on an orange table', 'Круглый год', '28% 50%', 'Чёрный кофе и серый трамвай'],
-  ['croissant', 'Croissant and a sketch', 'Croissant and a Café Sketch: Warm Latte Color Palette', 'a croissant, a latte and an open sketchbook on a café table', 'Круглый год', '30% 50%', 'Круассан и скетч'],
-  ['cat-titos', 'Sleepy studio cat', 'Sleepy Studio Cat: Ginger and Cream Color Palette', 'a ginger and white cat asleep on an open sketchbook', 'Круглый год', '55% 50%', 'Сонный кот на скетчбуке'],
-  ['marker-tin', 'Festive marker tin', 'Festive Marker Tin: Cozy Teal and Gold Color Palette', 'a tin of markers with a festive sketch in hand, a teal blanket behind', 'Зима', '50% 50%', 'Жестянка маркеров'],
+  ['camera', 'Old camera, rusty splash', 'Vintage Film Camera Watercolor: Rust and Grey Color Palette', 'my watercolor and ink painting of an old twin-lens film camera with rusty orange splashes', 'Круглый год', '50% 50%', 'Старая плёночная камера'],
+  ['geranium', 'Geranium on the sill', 'Red Geranium Watercolor: Warm Pink and Plum Color Palette', 'my watercolor of red geraniums in a clay pot on a deep purple background', 'Лето', '50% 50%', 'Герань в горшке'],
+  ['grinder', 'Grandma’s coffee grinder', 'Coffee Grinder Sketch: Warm Brown Color Palette', 'my ink and watercolor sketch of an old wooden coffee grinder', 'Круглый год', '50% 50%', 'Бабушкина кофемолка'],
+  ['coffeepot', 'Coffee pot glow', 'Glass Coffee Pot Watercolor: Caramel and Smoke Color Palette', 'my watercolor of a glass coffee pot next to my open paint box', 'Круглый год', '30% 50%', 'Кофейник'],
+  ['teacup', 'Seashell teacup', 'Seashell Teacup Painting: Rust and Sage Color Palette', 'my painting of a seashell-shaped teacup with dark tea on a misty background', 'Круглый год', '50% 50%', 'Чашка-ракушка'],
+  ['moka', 'Moka pot morning', 'Moka Pot Sketch: Plum and Cream Color Palette', 'my sketchbook page with a moka pot and a red polka-dot cup', 'Круглый год', '50% 50%', 'Мока и чашка в горошек'],
+  ['hydrangea', 'Hydrangea in bloom', 'Hydrangea Watercolor: Coral and Ochre Color Palette', 'my loose watercolor of a hydrangea branch with coral blossoms on a long sketchbook page', 'Лето', '50% 50%', 'Гортензия'],
+  ['vine', 'Little vine in a bottle', 'Plant in a Bottle Sketch: Soft Neutral Color Palette', 'my ink and watercolor sketch of a little vine growing out of bottles, next to my travel palette', 'Весна', '62% 50%', 'Росток в бутылке'],
+  ['laundry', 'Laundromat colors', 'Laundromat Sketchbook Spread: Teal and Peach Color Palette', 'my sketchbook spread of washing machines with bottles of detergent on top', 'Круглый год', '50% 50%', 'Прачечная'],
+  ['tubes', 'Paint tube dance', 'Paint Tubes and Brushes Illustration: Navy Ink Color Palette', 'my ink and watercolor drawing of paint tubes and brushes bundled together over a blue splash', 'Круглый год', '45% 50%', 'Танец тюбиков'],
+  ['ducks', 'Two rubber ducks', 'Rubber Ducks Watercolor: Sunny Yellow and Blue Color Palette', 'my watercolor of two yellow rubber ducks floating on blue water', 'Лето', '45% 50%', 'Две резиновые уточки'],
+  ['redhair', 'Red hair, leather jacket', 'Red Hair and Leather Jacket Watercolor: Coral and Grey Color Palette', 'my watercolor of a red-haired woman in a grey leather jacket seen from behind', 'Круглый год', '50% 50%', 'Рыжая в косухе'],
+  ['merida', 'Street corner sketch', 'Urban Sketch of a Street Corner: Terracotta Color Palette', 'my urban sketch of a terracotta wall with a man resting on the pavement and green leaves above', 'Лето', '50% 50%', 'Угол улицы'],
+  ['yawn', 'The big yawn', 'The Big Yawn Painting: Lilac and Apricot Color Palette', 'my painting of a woman in a cozy coat yawning on a purple background', 'Круглый год', '42% 50%', 'Большой зевок'],
+  ['tram-man', 'Tram passenger', 'Tram Passenger Sketch: Warm Sand Color Palette', 'my ink and watercolor sketch of a man in a winter hat on a tram', 'Зима', '50% 50%', 'Пассажир трамвая'],
+  ['delivery', 'Balloon delivery snail', 'Snail Delivery With Balloons: Sky Blue and Cocoa Color Palette', 'my illustration of Mr. Chew the snail flying a parcel on purple balloons across a blue sky', 'Круглый год', '45% 50%', 'Улитка-доставщик на шарах'],
+  ['polly-ny', 'New Year in bed', 'Pigeon Celebrating New Year in Bed: Mustard and Plum Color Palette', 'my illustration of Pigeon Polly celebrating New Year in bed with a laptop and a slice of cake', 'Зима', '22% 50%', 'Полли встречает Новый год в кровати', 'Новый год и Рождество'],
+  ['rooster', 'Rooster lollipop', 'Rooster Lollipop Watercolor: Teal and Berry Color Palette', 'my sketchbook watercolor of a red rooster lollipop on a stick on a teal background', 'Зима', '50% 50%', 'Петушок на палочке'],
+  ['mixer', 'Concrete mixer', 'Concrete Mixer Urban Sketch: Stone and Brick Color Palette', 'my sketchbook watercolor of a concrete mixer on a street, painted on location', 'Круглый год', '50% 50%', 'Бетономешалка'],
+  ['pumpkin-lady', 'Pumpkin lady portrait', 'Pumpkin Lady Portrait: Orange and Teal Halloween Color Palette', 'my watercolor portrait of a lady with a carved pumpkin head in a gold oval frame', 'Осень', '50% 50%', 'Дама с головой-тыквой', 'Хеллоуин'],
+  ['gardening', 'Snail’s garden shed', 'Snail Garden Illustration: Terracotta and Moss Color Palette', 'my illustration of Mr. Chew the snail among garden pots, cacti and tools', 'Весна', '50% 50%', 'Улитка в саду'],
+  ['hiding', 'Polly at the mirror', 'Pigeon at the Mirror Illustration: Coral and Midnight Color Palette', 'my illustration of Pigeon Polly in a pink coat looking into a mirror by torchlight', 'Круглый год', '72% 50%', 'Полли у зеркала'],
+  ['garland', 'Tangled in the garland', 'Pigeon Tangled in Christmas Lights: Mustard and Slate Color Palette', 'my illustration of Pigeon Polly tangled in Christmas lights with a paintbrush', 'Зима', '50% 50%', 'Полли в гирлянде', 'Новый год и Рождество'],
+  ['santa', 'Polly in a Santa hat', 'Pigeon in a Santa Hat Painting: Cozy Berry Color Palette', 'my painting of Pigeon Polly in a Santa hat having breakfast in bed', 'Зима', '28% 50%', 'Полли в колпаке Санты', 'Новый год и Рождество'],
+  ['ny-window', 'New Year by the window', 'New Year Window Painting: Warm Night Color Palette', 'my painting of a cozy windowsill with a Christmas tree, a steaming cup and a winter sunset outside', 'Зима', '25% 50%', 'Новогоднее окно', 'Новый год и Рождество'],
 ];
 const TP = 'Topics: Color palettes, Color inspiration, Photo color palette, Art references, Color combinations';
-module.exports = D.map(([k, t, title, what, season, pos, ru], i) => {
+module.exports = D.map(([k, t, title, what, season, pos, ru, hol], i) => {
   const n = 559 + i, cols = PAL[k];
   if (!cols || cols.length !== 6) throw new Error('палитра ' + k);
   return {
-    n, file: `card-0${n}.jpg`, tpl: 'palside', th: 'night', art: `life2/${k}.jpg`, pos, kick: 'behind the artist camera', t, fs: t.length > 22 ? 60 : 66, cols,
-    foot: 'pigeonpolly.com', link: 'https://www.pigeonpolly.com/palettes/', type: 'Палитры', topics: TP, season, ru: `Палитра «${ru}», 6 цветов`,
+    n, file: `card-0${n}.jpg`, tpl: 'palside', th: 'night', art: `art19/${k}.jpg`, pos, kick: 'colors from my art', t, fs: t.length > 22 ? 60 : 66, cols,
+    foot: 'pigeonpolly.com', link: 'https://www.pigeonpolly.com/palettes/', type: 'Палитры', topics: TP, season, hol: hol || 'Без привязки к празднику', ru: `Палитра «${ru}», 6 цветов`,
     title: title + ' with HEX Codes',
-    desc: `A 6-colour palette with HEX codes picked from my own photo: ${what}. Little moments like this end up in my sketchbook sooner or later. Save it for your next painting, illustration or design – more palettes on my website.`,
-    alt: `Color palette with HEX codes ${cols.join(', ')} next to a photo of ${what}.`,
+    desc: `A 6-colour palette with HEX codes picked from ${what}. Save it for your next painting, illustration or design – more palettes on my website.`,
+    alt: `Color palette with HEX codes ${cols.join(', ')} next to ${what.replace(/^my /, 'a ')} by Pigeon Polly.`,
   };
 });
