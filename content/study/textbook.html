@@ -281,6 +281,64 @@ mark { background: var(--mark); color: inherit; }
   .bar .brand { display: none; }
   #cont-top { display: none; }
 }
+/* Глава ИТ: схемы экранов (figure.shot) — окно Windows, терминал, браузер/портал; .hl — куда нажать, .pin — номер шага. Цвета фиксированные, как на настоящем экране. */
+figure.shot { margin: 14px 0 22px; }
+.shot .win { border: 1px solid #c9c6d6; border-radius: 8px; overflow: hidden; background: #fff; color: #1b1b1b; font: 13px/1.45 "Segoe UI", system-ui, sans-serif; box-shadow: 0 6px 18px rgba(31,24,50,.12); }
+.shot .bar { display: flex; align-items: center; gap: 8px; background: #f3f3f3; border-bottom: 1px solid #ddd; padding: 6px 10px; font-size: 12px; color: #333; }
+.shot .bar .ctl { margin-left: auto; letter-spacing: 8px; color: #666; white-space: nowrap; }
+.shot .bar .url { flex: 1; background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 2px 10px; color: #444; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.shot .body { padding: 12px 14px; overflow-x: auto; }
+.shot .body h6, .shot .main2 h6 { text-transform: none; letter-spacing: 0; font: 600 15px "Segoe UI", system-ui, sans-serif; margin: 0 0 8px; color: #1b1b1b; }
+.shot .body p { margin: 4px 0 8px; font-size: 13px; }
+.shot .sub { color: #555; font-size: 12px; }
+.shot.term .win { background: #0c0c0c; color: #d4d4d4; border-color: #333; }
+.shot.term .bar { background: #202020; color: #ddd; border-color: #333; }
+.shot.term pre { margin: 0; padding: 10px 12px; font: 12.5px/1.5 var(--f-code); white-space: pre-wrap; word-break: break-word; background: transparent; color: inherit; border: 0; }
+.shot.term .p { color: #6fd3a0; } .shot.term .c { color: #8a8a8a; } .shot.term .y { color: #f5d76e; }
+.shot.term .hl { outline-color: #ff6b6b; }
+.shot .hl { outline: 2.5px solid #e5484d; outline-offset: 2px; border-radius: 3px; }
+.shot .pin { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #e5484d; color: #fff; font: 700 11px/1 var(--f-ui); margin: 0 4px; vertical-align: middle; flex: none; }
+.shot > figcaption { font: 500 14px/1.45 var(--f-ui); color: var(--muted); margin-top: 8px; }
+.shot .cols { display: grid; grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); min-height: 120px; }
+.shot .cols > .nav { background: #f7f7f9; border-right: 1px solid #e3e3e3; padding: 8px 6px; font-size: 12.5px; }
+.shot .cols > .nav div { padding: 3px 6px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shot .cols > .nav .on { background: #e5effa; font-weight: 600; }
+.shot .cols > .main2 { padding: 10px 12px; min-width: 0; }
+.shot .fld { display: grid; grid-template-columns: minmax(90px, 38%) minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 6px 0; }
+.shot .in { border: 1px solid #8a8a8a; border-radius: 3px; padding: 2px 6px; background: #fff; min-height: 22px; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shot .chk::before { content: "☐ "; } .shot .chk.on::before { content: "☑ "; color: #0067c0; }
+.shot .rad::before { content: "○ "; } .shot .rad.on::before { content: "◉ "; color: #0067c0; }
+.shot .chk, .shot .rad { display: block; margin: 4px 0; font-size: 12.5px; }
+.shot .btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.shot .b { display: inline-block; border: 1px solid #adadad; background: #e9e9e9; padding: 3px 14px; border-radius: 3px; font-size: 12.5px; white-space: nowrap; }
+.shot .b.pri { background: #0067c0; color: #fff; border-color: #0067c0; }
+.shot .b.gh { background: #1f883d; color: #fff; border-color: #1f883d; }
+.shot .b.link { background: none; border-color: transparent; color: #0067c0; padding: 3px 6px; }
+.shot .tree { list-style: none; margin: 0; padding: 0 0 0 4px; font-size: 12.5px; }
+.shot .tree ul { list-style: none; margin: 0; padding-left: 16px; }
+.shot .tree li { margin: 2px 0; white-space: nowrap; }
+.shot .menu { display: inline-block; border: 1px solid #bbb; background: #fafafa; box-shadow: 2px 3px 8px rgba(0,0,0,.15); padding: 4px 0; font-size: 12.5px; margin: 6px 0 0 30px; min-width: 210px; }
+.shot .menu div { padding: 3px 16px; white-space: nowrap; } .shot .menu .sep { border-top: 1px solid #ddd; margin: 3px 0; padding: 0; }
+.shot .tabs { display: flex; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid #ddd; margin: 0 0 10px; font-size: 12.5px; }
+.shot .tabs span { padding: 4px 0; } .shot .tabs .on { border-bottom: 2px solid #0067c0; font-weight: 600; }
+.shot .tbl2 { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
+.shot .tbl2 td, .shot .tbl2 th { border-bottom: 1px solid #eee; padding: 3px 6px; text-align: left; white-space: nowrap; }
+.shot .azbar { background: #1b1a19; color: #fff; padding: 6px 12px; font-size: 12.5px; display: flex; gap: 10px; align-items: center; }
+.shot .azbar .q { flex: 1; background: #3b3a39; border-radius: 3px; padding: 2px 8px; color: #ccc; }
+.shot .cmd { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: #0067c0; padding: 4px 0 8px; border-bottom: 1px solid #eee; margin-bottom: 8px; }
+.shot .vbbar { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #ddd; background: #fbfbfb; font-size: 12.5px; }
+.shot .vbbar span { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.shot .ico { font-size: 18px; line-height: 1; }
+.shot .blue { background: #003c74; color: #fff; }
+.shot .flag { background: #fff4ce; border: 1px solid #f2d36b; padding: 6px 10px; border-radius: 4px; font-size: 12.5px; }
+.shot .ok2 { color: #107c10; font-weight: 600; }
+.shot .err2 { color: #c42b1c; font-weight: 600; }
+.it-flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0; font: 500 14px var(--f-ui); }
+.it-flow span { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 12px; }
+.it-flow i { color: var(--muted); font-style: normal; }
+@media (max-width: 520px) { .shot .win { font-size: 12px; } .shot .fld { grid-template-columns: 1fr; gap: 2px; } .shot .menu { margin-left: 0; min-width: 0; max-width: 100%; }
+  .shot .cols { grid-template-columns: minmax(0, 1fr); } .shot .cols > .nav { border-right: 0; border-bottom: 1px solid #e3e3e3; }
+  .shot .tbl2 td, .shot .tbl2 th, .shot .tree li, .shot .menu div, .shot .cols > .nav div { white-space: normal; } }
 </style>
 </head>
 <body>
@@ -310,10 +368,11 @@ mark { background: var(--mark); color: inherit; }
   <h1>Full Stack разработчик: <em>Java и Angular</em></h1>
   <p class="lead">Курс построен под вакансию Full Stack Developer (Java/Angular) в Swisscom DevOps Center Latvia, Рига. Начальный уровень: три курса Programming Engineer.</p>
   <div class="facts">
-    <span><b>13</b> глав</span><span><b>~10</b> месяцев</span><span><b>15–20</b> часов в неделю</span><span><b>1</b> сквозной проект</span><span><b>5 + 2</b> проектов для портфолио</span>
+    <span><b>14</b> глав</span><span><b>~10</b> месяцев</span><span><b>15–20</b> часов в неделю</span><span><b>1</b> сквозной проект</span><span><b>5 + 2</b> проектов для портфолио</span>
   </div>
   <div class="go">
     <button class="btn primary" id="cont">Продолжить с места</button>
+    <a class="btn" href="#chit">IT-основы</a>
     <a class="btn" href="#ch0">Начать с подготовки</a>
     <a class="btn" href="#intro-thread">Сквозной проект</a>
     <a class="btn" href="#ch10">Финальные проекты</a>
@@ -340,6 +399,7 @@ mark { background: var(--mark); color: inherit; }
   <div class="tbl"><table>
     <thead><tr><th>Месяц</th><th>Главы</th><th>Проект</th></tr></thead>
     <tbody>
+      <tr><td class="num">0</td><td><a href="#chit">ИТ. IT-основы: сети, AD, облако, собеседование</a></td><td>it-support-lab</td></tr>
       <tr><td class="num">0</td><td><a href="#ch0">0. Подготовка рабочего места</a></td><td>—</td></tr>
       <tr><td class="num">1</td><td><a href="#ch1">1. Java</a>, <a href="#ch2">2. Базы данных</a></td><td>logscope</td></tr>
       <tr><td class="num">2</td><td><a href="#ch3">3. Spring Boot и REST</a></td><td>taskhub-api</td></tr>
@@ -403,6 +463,969 @@ mark { background: var(--mark); color: inherit; }
     <li><span class="tag">Сайт</span><span>Бесплатный сайт или статья признанного автора.</span></li>
   </ul>
 </section>
+
+<div class="part-h" data-part="Вводная часть · IT-основы">Вводная часть · IT-основы</div>
+
+<section class="ch" id="chit" data-ch="24" data-title="IT-основы: сети, AD, облако">
+  <header class="ch-head">
+    <div class="ch-num">Глава ИТ</div>
+    <h2>IT-основы: сети, Active Directory, облако и собеседование</h2>
+    <p class="ch-meta"><span>3–4 недели</span><span>Только бесплатные программы и курсы</span><span>Проект: it-support-lab на GitHub</span><span>Главное: §ИТ.1, ИТ.2, ИТ.7</span></p>
+  </header>
+  <div class="start">
+  <h3 id="chit-start">С нуля: если вы видите это впервые</h3>
+  <p>Эта глава — про то, на чём держится любой офисный компьютер: сеть, учётные записи, облако Microsoft, Linux и управление устройствами. Такие вопросы задают на собеседовании почти на любую IT-должность, и в работе разработчика они тоже пригодятся: «почему у пользователя не открывается сайт» часто оказывается вопросом про DNS, а не про код.</p>
+  <p>Глава построена так: <b>коротко теория простыми словами → задание по шагам с картинками → запись результата в свой проект на GitHub</b>. Ничего заранее знать не нужно. Команды можно копировать прямо из учебника.</p>
+  <h4>Как читать картинки</h4>
+  <p>Картинки в этой главе — схемы экранов: на них те же надписи и кнопки, что вы увидите у себя. Красная рамка показывает, куда нажать, красный кружок — номер шага. Ниже пример.</p>
+  <figure class="shot"><div class="win"><div class="bar">Пример окна<span class="ctl">─ ☐ ✕</span></div><div class="body"><p>Здесь объясняется, что происходит на этом экране.</p><div class="btns"><span class="b">Cancel</span><span class="pin">1</span><span class="b pri hl">Next &gt;</span></div></div></div><figcaption>Шаг 1 — нажать <b>Next</b>. Microsoft иногда немного меняет вид окон; если кнопка выглядит иначе, ищите её по названию.</figcaption></figure>
+  <h4>Что понадобится</h4>
+  <ul>
+    <li><b>Компьютер с Windows 10 или 11.</b> Для виртуальной машины (§ИТ.2): 8 ГБ памяти или больше и ~60 ГБ свободного места. На macOS с процессором Apple задания §ИТ.1, ИТ.3–ИТ.7 выполнимы, а для §ИТ.2 нужен компьютер с Windows или Linux на процессоре Intel/AMD.</li>
+    <li><b>Аккаунт GitHub</b> — бесплатный (<a href="#setup-4">§0.4</a>).</li>
+    <li><b>Аккаунт Microsoft</b> — бесплатный, для Microsoft Learn и Azure.</li>
+  </ul>
+  <div class="box note"><p><b>Всё в этой главе бесплатно.</b> Windows Server — бесплатная пробная версия на 180 дней. VirtualBox, WSL и Microsoft Learn бесплатны. Бесплатный аккаунт Azure при регистрации просит банковскую карту только для проверки личности (может быть временная блокировка $1, её снимают); деньги не списываются, пока вы сами не перейдёте на оплату. Где нужен Azure, есть и способ без него.</p></div>
+  </div>
+  <div class="goals"><h4>После этой главы вы будете уметь</h4><ul>
+    <li>Находить свой IP-адрес, шлюз и DNS-сервер и проверять связь командами <code>ping</code>, <code>nslookup</code>, <code>tracert</code>.</li>
+    <li>Объяснять, чем DNS отличается от DHCP, и по шагам искать причину «нет интернета» и «не работает VPN».</li>
+    <li>Поднимать домен Active Directory в виртуальной машине, управлять пользователями, группами и групповыми политиками.</li>
+    <li>Объяснять разницу между Active Directory и Entra ID и готовить приём и увольнение сотрудника.</li>
+    <li>Создавать хранилище в Azure и выдавать доступ другому человеку через роли.</li>
+    <li>Работать в терминале Linux: файлы, логи, процессы.</li>
+    <li>Отвечать на типичные вопросы собеседования по схеме «уточнить → проверить → найти → исправить → записать → передать».</li>
+  </ul></div>
+
+  <h3 id="chit-terms"><span class="sn">ИТ.0</span>Ключевые понятия</h3>
+  <dl class="terms">
+    <dt>IP-адрес</dt><dd>Номер устройства в сети, как номер квартиры: <code>192.168.1.25</code>. По нему другие устройства находят ваш компьютер.</dd>
+    <dt>Маска подсети</dt><dd>Показывает, какие адреса «свои», в той же сети. <code>255.255.255.0</code> (или <code>/24</code>) значит: все <code>192.168.1.x</code> — соседи.</dd>
+    <dt>Шлюз (gateway)</dt><dd>Устройство, через которое компьютер выходит за пределы своей сети, обычно домашний роутер. Дверь из квартиры на улицу.</dd>
+    <dt>DNS</dt><dd>«Телефонная книга» интернета: превращает имя <code>google.com</code> в IP-адрес.</dd>
+    <dt>DHCP</dt><dd>Служба, которая автоматически раздаёт устройствам IP-адрес, маску, шлюз и адрес DNS, когда они подключаются к сети.</dd>
+    <dt>VPN</dt><dd>Защищённый «туннель» через интернет во внутреннюю сеть компании: из дома вы работаете так, будто сидите в офисе.</dd>
+    <dt>LAN / Wi-Fi</dt><dd>Локальная сеть по кабелю (Ethernet) и без кабеля (Wi-Fi). Для компьютера это разные сетевые адаптеры со своими настройками.</dd>
+    <dt>Домен, контроллер домена</dt><dd>Домен — общая база пользователей и компьютеров организации. Контроллер домена (DC) — сервер, который хранит эту базу и проверяет пароли.</dd>
+    <dt>Групповая политика (GPO)</dt><dd>Набор настроек, который домен сам применяет к нужным компьютерам и людям: обои, запреты, принтеры, правила паролей.</dd>
+    <dt>Entra ID</dt><dd>Облачный каталог учётных записей Microsoft (раньше — Azure AD). Через него входят в Microsoft 365, Teams, Azure.</dd>
+    <dt>MFA</dt><dd>Многофакторная проверка: кроме пароля — код или подтверждение в телефоне.</dd>
+    <dt>Intune</dt><dd>Облачная служба Microsoft для управления ноутбуками и телефонами компании: настройки, программы, защита.</dd>
+  </dl>
+
+  <h3 id="chit-lab"><span class="sn">ИТ.0</span>Свой проект на GitHub: it-support-lab</h3>
+  <p>Всё, что вы сделаете в этой главе, будете записывать в один репозиторий. На собеседовании его можно показать: «вот как я поднимал домен, вот мой чек-лист для VPN». Это сильнее, чем просто сказать «я знаю».</p>
+  <h4>Шаг 1. Создать репозиторий</h4>
+  <ol>
+    <li>Откройте <a href="https://github.com/" target="_blank" rel="noopener">github.com</a> и войдите. Справа вверху нажмите <b>+</b> → <b>New repository</b>.</li>
+    <li>Заполните форму, как на картинке, и нажмите <b>Create repository</b>.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">github.com/new</span></div><div class="body">
+    <h6>Create a new repository</h6>
+    <div class="fld"><span>Owner *</span><span class="in">ваш-ник ▾</span></div>
+    <div class="fld"><span><span class="pin">1</span>Repository name *</span><span class="in hl">it-support-lab</span></div>
+    <div class="fld"><span><span class="pin">2</span>Description</span><span class="in">Practice lab: networking, Active Directory, Entra ID, Azure, Linux</span></div>
+    <span class="rad on"><span class="pin">3</span>Public</span><span class="rad">Private</span>
+    <span class="chk on hl"><span class="pin">4</span>Add a README file</span>
+    <div class="fld"><span>Add .gitignore</span><span class="in">None ▾</span></div>
+    <div class="btns"><span class="pin">5</span><span class="b gh hl">Create repository</span></div>
+  </div></div><figcaption>1 — имя проекта; 2 — описание по-английски (работодатели часто не говорят по-русски); 3 — Public, чтобы проект было видно; 4 — README, главная страница проекта; 5 — создать. В новом дизайне GitHub галочка README может называться <b>Add README</b> и выглядеть как переключатель.</figcaption></figure>
+  <h4>Шаг 2. Скачать проект на компьютер</h4>
+  <p>Проще всего — через бесплатную программу GitHub Desktop (<a href="#setup-4">§0.4, способ 2</a>): <b>File → Clone repository</b> → выберите <code>it-support-lab</code> → <b>Clone</b>. Папка появится в <code>Документы\GitHub\it-support-lab</code>.</p>
+  <figure class="shot"><div class="win"><div class="bar">GitHub Desktop — Clone a repository<span class="ctl">✕</span></div><div class="body">
+    <div class="tabs"><span class="on">GitHub.com</span><span>GitHub Enterprise</span><span>URL</span></div>
+    <div class="in">🔍 Filter your repositories</div>
+    <table class="tbl2"><tr><td class="hl"><span class="pin">1</span>ваш-ник/it-support-lab</td></tr><tr><td>ваш-ник/fintrack</td></tr></table>
+    <div class="fld"><span><span class="pin">2</span>Local path</span><span class="in">C:\Users\Имя\Documents\GitHub\it-support-lab</span></div>
+    <div class="btns"><span class="b">Cancel</span><span class="pin">3</span><span class="b pri hl">Clone</span></div>
+  </div></div><figcaption>1 — выбрать репозиторий; 2 — папка на компьютере (можно оставить как есть); 3 — скачать.</figcaption></figure>
+  <h4>Шаг 3. Создать структуру папок</h4>
+  <p>Откройте папку проекта в VS Code (<b>File → Open Folder</b>) и создайте папки и пустые файлы. Можно одной командой в PowerShell из папки проекта:</p>
+  <figure class="code"><figcaption>PowerShell (в папке it-support-lab)</figcaption><pre><code>"01-network","02-active-directory","03-entra-m365","04-azure","05-linux","06-intune","07-interview" | ForEach-Object { New-Item -ItemType Directory $_ }</code></pre></figure>
+<pre class="tree">it-support-lab/
+ ├─ README.md                  что это за проект и что в нём сделано
+ ├─ 01-network/                мои адреса, ping/nslookup/tracert, чек-листы «нет интернета» и «VPN»
+ ├─ 02-active-directory/       как поднят домен, скрипт пользователей, групповая политика, скриншоты
+ ├─ 03-entra-m365/             AD против Entra ID, приём и увольнение сотрудника
+ ├─ 04-azure/                  хранилище и выдача доступа
+ ├─ 05-linux/                  шпаргалка команд и скрипт поиска ошибок
+ ├─ 06-intune/                 зачем нужен Intune
+ └─ 07-interview/              ответы на вопросы собеседования</pre>
+  <h4>Шаг 4. Сохранять работу после каждого задания</h4>
+  <p>В GitHub Desktop слева видно, что изменилось. Внизу впишите, что сделано (например, «Network: my addresses and ping results»), нажмите <b>Commit to main</b>, потом вверху <b>Push origin</b>.</p>
+  <figure class="shot"><div class="win"><div class="bar">GitHub Desktop<span class="ctl">─ ☐ ✕</span></div><div class="cols"><div class="nav"><div class="on">Changes 2</div><div>☑ 01-network/my-network.md</div><div>☑ 01-network/ping.md</div><div style="margin-top:10px"><span class="pin">1</span></div><div class="in hl">Network: my addresses and ping</div><div style="margin-top:6px"><span class="pin">2</span><span class="b pri hl">Commit to main</span></div></div><div class="main2"><div class="btns" style="justify-content:flex-start;margin:0 0 8px"><span class="pin">3</span><span class="b hl">↑ Push origin</span></div><p class="sub">+ # Моя сеть<br>+ IPv4: 192.168.1.25 …</p></div></div></div><figcaption>1 — короткое описание изменений; 2 — сохранить снимок (commit); 3 — отправить на GitHub (push).</figcaption></figure>
+  <div class="box note"><p><b>Безопасность.</b> Никогда не сохраняйте в репозиторий пароли, ключи и настоящий внешний IP-адрес. В записях заменяйте их на <code>***</code>. Адреса вида <code>192.168.x.x</code> и <code>10.x.x.x</code> — внутренние, их показывать можно.</p></div>
+  <ul class="todo"><li><label><input type="checkbox" data-k="it-0a"><span>Репозиторий <code>it-support-lab</code> создан на GitHub и скачан на компьютер.</span></label></li><li><label><input type="checkbox" data-k="it-0b"><span>Папки созданы, первый commit и push сделаны.</span></label></li></ul>
+
+  <h3 id="chit-net"><span class="sn">ИТ.1</span>Сети: IP, DNS, DHCP, VPN, Wi-Fi и LAN</h3>
+  <div class="notes">
+  <h4>Как компьютер попадает на сайт — по шагам</h4>
+  <p class="simple"><b>Проще говоря:</b> вы открываете ноутбук → DHCP выдаёт ему адрес → вы пишете в браузере <code>google.com</code> → DNS отвечает, какой у этого имени IP → компьютер отправляет запрос через шлюз (роутер) в интернет → ответ возвращается тем же путём.</p>
+  <ol>
+    <li><b>Подключение.</b> Ноутбук подключается к Wi-Fi или кабелю (LAN). Пока у него нет адреса.</li>
+    <li><b>DHCP.</b> Ноутбук кричит в сеть: «Мне нужен адрес!». DHCP-сервер (дома это роутер, в офисе — сервер) отвечает: «Возьми <code>192.168.1.25</code>, маска <code>255.255.255.0</code>, шлюз <code>192.168.1.1</code>, DNS <code>192.168.1.1</code>, срок — 24 часа».</li>
+    <li><b>DNS.</b> Вы пишете <code>google.com</code>. Компьютер спрашивает DNS-сервер: «Какой IP у google.com?» — «<code>142.250.74.14</code>».</li>
+    <li><b>Шлюз.</b> Адрес <code>142.250.74.14</code> не из нашей сети (не <code>192.168.1.x</code>), поэтому пакет уходит шлюзу, а тот передаёт его дальше в интернет.</li>
+  </ol>
+  <div class="tbl"><table><thead><tr><th></th><th>DHCP</th><th>DNS</th></tr></thead><tbody>
+    <tr><td>На какой вопрос отвечает</td><td>«Какой адрес и настройки взять мне?»</td><td>«Какой IP-адрес у этого имени?»</td></tr>
+    <tr><td>Когда работает</td><td>При подключении к сети и при продлении аренды адреса</td><td>Каждый раз, когда вы обращаетесь к сайту или серверу по имени</td></tr>
+    <tr><td>Что сломается без него</td><td>Компьютер получит адрес <code>169.254.x.x</code> и никуда не выйдет</td><td><code>ping 8.8.8.8</code> работает, а сайты по имени не открываются</td></tr>
+    <tr><td>Похоже на</td><td>Администратора гостиницы, который выдаёт номер комнаты</td><td>Телефонную книгу</td></tr>
+  </tbody></table></div>
+  <h4>Адреса, которые надо узнавать с первого взгляда</h4>
+  <ul>
+    <li><code>10.x.x.x</code>, <code>172.16–31.x.x</code>, <code>192.168.x.x</code> — <b>частные</b> адреса внутренних сетей (дом, офис). В интернете их не видно.</li>
+    <li><code>127.0.0.1</code> — «я сам» (localhost). Ping на него проверяет, что сетевые функции самого компьютера работают.</li>
+    <li><code>169.254.x.x</code> — адрес, который Windows <b>придумала сама</b>, потому что DHCP не ответил. Признак: «кабель/Wi-Fi есть, а адреса нет».</li>
+    <li><code>8.8.8.8</code>, <code>1.1.1.1</code> — публичные DNS-серверы Google и Cloudflare. Удобно для проверки «есть ли интернет вообще».</li>
+  </ul>
+  <h4>Wi-Fi и LAN, VPN</h4>
+  <p>У ноутбука обычно два сетевых адаптера: <b>Ethernet</b> (кабель) и <b>Wi-Fi</b>. У каждого свои IP, шлюз и DNS — поэтому в выводе <code>ipconfig /all</code> несколько блоков. <b>VPN</b> добавляет ещё один, виртуальный адаптер: когда VPN подключён, запросы во внутреннюю сеть компании идут через туннель, а часто и DNS начинает спрашиваться у сервера компании.</p>
+  <p class="src">Источник: <a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top" target="_blank" rel="noopener">DHCP — Microsoft Learn</a>, <a href="https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview" target="_blank" rel="noopener">DNS — Microsoft Learn</a></p>
+  </div>
+
+  <h4>Задание 1. Найти свой IP, шлюз и DNS: <code>ipconfig /all</code></h4>
+  <ol>
+    <li>Нажмите <b>Win + X</b> → <b>Terminal</b> (или <b>Windows PowerShell</b>). Откроется тёмное окно для команд.</li>
+    <li>Введите <code>ipconfig /all</code> и нажмите Enter.</li>
+    <li>Прокрутите вывод до блока адаптера, через который вы сейчас подключены (обычно <b>Wireless LAN adapter Wi-Fi</b> или <b>Ethernet adapter Ethernet</b>). У неактивных адаптеров написано <code>Media disconnected</code> — их пропускайте.</li>
+  </ol>
+  <figure class="shot term"><div class="win"><div class="bar">Windows PowerShell<span class="ctl">─ ☐ ✕</span></div><pre><span class="p">PS C:\Users\Anna&gt;</span> <span class="y">ipconfig /all</span>
+
+Windows IP Configuration
+   Host Name . . . . . . . . . . . . : LAPTOP-ANNA
+   ...
+Ethernet adapter Ethernet:
+   Media State . . . . . . . . . . . : Media disconnected     <span class="c">← кабель не подключён, пропускаем</span>
+
+Wireless LAN adapter Wi-Fi:                                   <span class="c">← наш адаптер</span>
+   Description . . . . . . . . . . . : Intel(R) Wi-Fi 6 AX201
+   Physical Address. . . . . . . . . : 3C-58-C2-**-**-**      <span class="c">← MAC-адрес карты</span>
+   DHCP Enabled. . . . . . . . . . . : Yes                    <span class="c">← адрес выдал DHCP</span>
+   <span class="hl">IPv4 Address. . . . . . . . . . . : 192.168.1.25(Preferred)</span> <span class="pin">1</span>
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : 16 December 2026 08:58:12
+   Lease Expires . . . . . . . . . . : 17 December 2026 08:58:12
+   <span class="hl">Default Gateway . . . . . . . . . : 192.168.1.1</span> <span class="pin">2</span>
+   DHCP Server . . . . . . . . . . . : 192.168.1.1            <span class="c">← кто выдал адрес</span>
+   <span class="hl">DNS Servers . . . . . . . . . . . : 192.168.1.1</span> <span class="pin">3</span></pre></div><figcaption>1 — ваш IP-адрес; 2 — шлюз (роутер); 3 — DNS-сервер. Дома все три часто указывают на роутер, в офисе DNS обычно — контроллер домена.</figcaption></figure>
+  <p>Запишите результат в файл <code>01-network/my-network.md</code> (MAC и внешний IP не пишите):</p>
+  <figure class="code"><figcaption>01-network/my-network.md</figcaption><pre><code># Моя сеть (16.12.2026)
+- Адаптер: Wi-Fi
+- IPv4: 192.168.1.25 / 255.255.255.0
+- Шлюз: 192.168.1.1
+- DNS: 192.168.1.1
+- DHCP: да, сервер 192.168.1.1, аренда до 17.12.2026
+- Вывод: адрес выдал роутер по DHCP, он же шлюз и DNS.</code></pre></figure>
+  <p>Ещё три полезные команды: <code>ipconfig /release</code> и <code>ipconfig /renew</code> — отдать адрес и попросить новый у DHCP; <code>ipconfig /flushdns</code> — очистить память DNS-ответов на компьютере (помогает, когда сайт переехал на новый адрес).</p>
+
+  <h4>Задание 2. Проверить связь: <code>ping</code>, <code>nslookup</code>, <code>tracert</code></h4>
+  <p>Проверяйте <b>от ближнего к дальнему</b> — так сразу видно, на каком участке обрыв:</p>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Команда</th><th>Что проверяем</th><th>Если не работает</th></tr></thead><tbody>
+    <tr><td class="num">1</td><td><code>ping 127.0.0.1</code></td><td>Сетевые функции самого компьютера</td><td>Проблема в Windows (редко)</td></tr>
+    <tr><td class="num">2</td><td><code>ping 192.168.1.1</code> (ваш шлюз)</td><td>Связь с роутером</td><td>Wi-Fi/кабель, адаптер, адрес 169.254</td></tr>
+    <tr><td class="num">3</td><td><code>ping 8.8.8.8</code></td><td>Выход в интернет по IP</td><td>Роутер, провайдер</td></tr>
+    <tr><td class="num">4</td><td><code>nslookup google.com</code></td><td>Работает ли DNS</td><td>DNS-сервер: если шаг 3 работает, а этот нет — виноват DNS</td></tr>
+    <tr><td class="num">5</td><td><code>ping google.com</code></td><td>Всё вместе: имя → IP → связь</td><td>—</td></tr>
+    <tr><td class="num">6</td><td><code>tracert google.com</code></td><td>Через какие узлы идёт путь и где он обрывается</td><td>Номер узла, после которого только <code>* * *</code></td></tr>
+  </tbody></table></div>
+  <figure class="shot term"><div class="win"><div class="bar">Windows PowerShell<span class="ctl">─ ☐ ✕</span></div><pre><span class="p">PS C:\&gt;</span> <span class="y">ping 192.168.1.1</span>
+Pinging 192.168.1.1 with 32 bytes of data:
+Reply from 192.168.1.1: bytes=32 <span class="hl">time=2ms</span> TTL=64        <span class="pin">1</span>
+Reply from 192.168.1.1: bytes=32 time=3ms TTL=64
+Reply from 192.168.1.1: bytes=32 time=2ms TTL=64
+Reply from 192.168.1.1: bytes=32 time=2ms TTL=64
+Ping statistics for 192.168.1.1:
+    Packets: Sent = 4, Received = 4, <span class="hl">Lost = 0 (0% loss)</span>    <span class="pin">2</span>
+
+<span class="p">PS C:\&gt;</span> <span class="y">nslookup google.com</span>
+Server:  router.home                                    <span class="c">← кого спросили</span>
+Address:  192.168.1.1
+
+Non-authoritative answer:                               <span class="c">← ответ из чужого кэша — это нормально</span>
+Name:    google.com
+<span class="hl">Addresses:  2a00:1450:4026:804::200e
+          142.250.74.14</span>                                  <span class="pin">3</span>
+
+<span class="p">PS C:\&gt;</span> <span class="y">tracert google.com</span>
+Tracing route to google.com [142.250.74.14] over a maximum of 30 hops:
+  1     2 ms     2 ms     1 ms  192.168.1.1              <span class="c">← роутер</span>
+  2    11 ms     9 ms    10 ms  10.120.0.1               <span class="c">← провайдер</span>
+  3     *        *        *     Request timed out.        <span class="c">← узел не отвечает на tracert — это нормально, если дальше идёт</span>
+  4    15 ms    14 ms    14 ms  142.250.74.14
+<span class="hl">Trace complete.</span>                                         <span class="pin">4</span></pre></div><figcaption>1 — время ответа (меньше 10 мс в домашней сети — хорошо); 2 — сколько пакетов потерялось; 3 — IP, который DNS дал для имени; 4 — путь дошёл до цели. Плохой знак — <code>Request timed out</code> на всех строках подряд до конца или <code>Destination host unreachable</code>.</figcaption></figure>
+  <div class="box note"><p>Некоторые серверы специально не отвечают на ping (так настроен их фаервол). Если ping не проходит, а сайт в браузере открывается — всё в порядке. Поэтому для проверки «есть ли интернет» берите адреса, которые точно отвечают: <code>8.8.8.8</code>, <code>1.1.1.1</code>.</p></div>
+  <p>Сохраните вывод всех шести команд в <code>01-network/connectivity.md</code> и под каждой одной строкой напишите, что она показала. Это и есть отчёт, который пишет специалист поддержки.</p>
+  <p><b>Бонус: скрипт-диагностика.</b> Те же проверки одной командой. Создайте файл <code>01-network/diagnose.ps1</code>:</p>
+  <figure class="code"><figcaption>01-network/diagnose.ps1</figcaption><pre><code># Быстрая диагностика сети: от ближнего к дальнему
+$gw = (Get-NetIPConfiguration | Where-Object IPv4DefaultGateway | Select-Object -First 1).IPv4DefaultGateway.NextHop
+"Шлюз: $gw"
+foreach ($target in @('127.0.0.1', $gw, '8.8.8.8')) {
+    $ok = Test-Connection $target -Count 2 -Quiet
+    "{0,-15} {1}" -f $target, ($(if ($ok) { 'OK' } else { 'НЕТ ОТВЕТА' }))
+}
+try   { $ip = (Resolve-DnsName google.com -Type A -ErrorAction Stop | Select-Object -First 1).IPAddress; "DNS: google.com -&gt; $ip" }
+catch { "DNS: не отвечает" }</code></pre></figure>
+  <p>Запуск: в PowerShell из папки <code>01-network</code> — <code>.\diagnose.ps1</code>. Если Windows пишет «выполнение сценариев отключено», один раз выполните <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> и ответьте <b>Y</b>.</p>
+
+  <h4>Задание 3. Объяснить вслух, чем DNS отличается от DHCP</h4>
+  <p>Включите диктофон в телефоне и объясните за 60 секунд, будто рассказываете другу без IT-образования. Послушайте запись: где запнулись — там пробел. Затем запишите объяснение в <code>01-network/dns-vs-dhcp.md</code>.</p>
+  <details class="sol"><summary>Показать пример ответа</summary><p>«DHCP и DNS — две разные службы. DHCP работает в момент подключения: он автоматически выдаёт компьютеру IP-адрес, маску, шлюз и адрес DNS-сервера, как администратор в гостинице выдаёт номер комнаты. DNS работает каждый раз, когда мы обращаемся к чему-то по имени: он переводит имя, например google.com, в IP-адрес, как телефонная книга. Если сломался DHCP — компьютер не получает адрес, у него 169.254, и никуда не выходит. Если сломался DNS — по IP всё работает, например ping 8.8.8.8, а сайты по имени не открываются».</p></details>
+
+  <h4>Задание 4. Чек-листы «нет интернета» и «не работает VPN»</h4>
+  <p>Сначала попробуйте составить чек-листы <b>сами</b>, по таблице «от ближнего к дальнему» выше. Потом сравните с примером и допишите, что пропустили. Сохраните как <code>01-network/checklist-no-internet.md</code> и <code>01-network/checklist-vpn.md</code>.</p>
+  <details class="sol"><summary>Показать пример: «нет интернета»</summary><ol>
+    <li><b>Уточнить:</b> у одного человека или у всех? Только сайты или всё (почта, Teams)? Wi-Fi или кабель? С какого времени, что менялось?</li>
+    <li><b>Простое:</b> значок сети в углу экрана; включён ли Wi-Fi / режим «в самолёте»; вставлен ли кабель, горит ли лампочка порта; перезагрузить компьютер.</li>
+    <li><code>ipconfig /all</code>: есть ли IPv4. Если <code>169.254.x.x</code> — не ответил DHCP: <code>ipconfig /release</code>, <code>ipconfig /renew</code>, проверить роутер/DHCP-сервер.</li>
+    <li><code>ping</code> шлюза. Нет ответа — проблема в локальной сети: Wi-Fi, кабель, роутер, порт коммутатора.</li>
+    <li><code>ping 8.8.8.8</code>. Нет ответа — нет выхода наружу: роутер, провайдер, фаервол.</li>
+    <li><code>nslookup google.com</code>. Не работает при рабочем <code>ping 8.8.8.8</code> — DNS: <code>ipconfig /flushdns</code>, проверить, какой DNS указан, временно проверить через <code>nslookup google.com 8.8.8.8</code>.</li>
+    <li>Если не открывается только один сайт — прокси в настройках, расширения браузера, фаервол/антивирус, проверить сайт с другого устройства.</li>
+    <li><b>Записать</b> в заявку, что проверено и что помогло. Если проблема у многих или в оборудовании — <b>передать</b> сетевой команде или провайдеру с результатами проверок.</li>
+  </ol></details>
+  <details class="sol"><summary>Показать пример: «не работает VPN»</summary><ol>
+    <li><b>Уточнить:</b> не подключается совсем или подключается, но не открываются внутренние ресурсы? Какой текст ошибки (скриншот)? Работал ли раньше, что изменилось (новый пароль, новая сеть, обновление)?</li>
+    <li><b>Есть ли обычный интернет</b> без VPN — сначала чек-лист «нет интернета».</li>
+    <li><b>Учётная запись:</b> не истёк ли пароль, не заблокирована ли запись, приходит ли запрос MFA на телефон, правильное ли время на компьютере (при неверном времени сертификаты и MFA не проходят).</li>
+    <li><b>Сеть, из которой подключаются:</b> гостиница, кафе или мобильный интернет могут блокировать VPN; попробовать другую сеть или раздачу с телефона.</li>
+    <li><b>Клиент VPN:</b> актуальная версия, правильный адрес сервера/профиль, перезапуск клиента, не мешает ли второй VPN или антивирус.</li>
+    <li><b>Подключился, но ресурсы не открываются:</b> <code>ipconfig /all</code> — появился ли адаптер VPN с адресом; <code>nslookup server.company.local</code> — отвечает ли внутренний DNS; <code>ping</code> внутреннего сервера по IP. По IP работает, по имени нет — DNS через VPN; не работает и по IP — маршруты или права доступа.</li>
+    <li><b>У всех или у одного?</b> Если у многих — проблема на сервере VPN: передать сетевой команде.</li>
+    <li><b>Записать</b> в заявку ошибку, что проверено и результат.</li>
+  </ol></details>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-k="it-1a"><span>Нашёл в <code>ipconfig /all</code> свой IP, маску, шлюз, DNS и DHCP-сервер, записал в <code>my-network.md</code>.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-1b"><span>Выполнил ping, nslookup и tracert по таблице и описал результат каждой команды.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-1c"><span>Запустил <code>diagnose.ps1</code>.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-1d"><span>Объяснил вслух разницу DNS и DHCP за минуту, без подглядывания.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-1e"><span>Составил и сохранил оба чек-листа.</span></label></li>
+  </ul>
+  <ul class="res">
+    <li><span class="tag">Доки</span><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig" target="_blank" rel="noopener">ipconfig</a><span class="note">Все ключи команды. Также <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping" target="_blank" rel="noopener">ping</a>, <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup" target="_blank" rel="noopener">nslookup</a>, <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert" target="_blank" rel="noopener">tracert</a>.</span></li>
+  </ul>
+
+  <h3 id="chit-ad"><span class="sn">ИТ.2</span>Active Directory: домен, пользователи, группы, политики</h3>
+  <div class="notes">
+  <p class="simple"><b>Проще говоря:</b> Active Directory (AD) — общая «книга сотрудников» компании. В ней записаны все люди и компьютеры, их пароли и в какие группы они входят. Сотрудник входит в любой рабочий компьютер под своим логином, а администратор в одном месте может сбросить пароль, закрыть доступ уволенному или поменять настройки сразу на всех компьютерах.</p>
+  <dl class="terms">
+    <dt>Домен</dt><dd>Область, внутри которой действует общая база: например, <code>lab.local</code>. Логин в домене пишут как <code>LAB\anna.berzina</code> или <code>anna.berzina@lab.local</code>.</dd>
+    <dt>Контроллер домена (DC)</dt><dd>Windows Server с ролью AD DS. Хранит базу, проверяет пароли при входе. Почти всегда он же — DNS-сервер домена: компьютеры находят DC через DNS.</dd>
+    <dt>OU (подразделение)</dt><dd>Папка внутри домена: «Бухгалтерия», «Ноутбуки». К OU привязывают групповые политики и раздают права администрирования.</dd>
+    <dt>Группа</dt><dd>Список пользователей, которым выдают одинаковые права: «Accounting» — доступ к папке бухгалтерии. Права дают группе, а не каждому человеку.</dd>
+    <dt>GPO</dt><dd>Групповая политика. Компьютер забирает её при загрузке, пользователь — при входе, и потом примерно каждые 90 минут.</dd>
+  </dl>
+  <p class="src">Источник: <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" target="_blank" rel="noopener">Active Directory Domain Services overview</a>, <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/group-policy-overview" target="_blank" rel="noopener">Group Policy overview</a></p>
+  </div>
+  <p>План лаборатории: на вашем компьютере в программе VirtualBox работает «компьютер внутри компьютера» — виртуальная машина с Windows Server. Он станет контроллером домена <code>lab.local</code>. Всё, что вы там сломаете, никак не затронет ваш компьютер.</p>
+<pre class="tree">Ваш компьютер (Windows)
+ └─ VirtualBox
+     └─ виртуальная сеть LabNet 10.0.2.0/24
+         ├─ DC01   Windows Server 2022, контроллер домена lab.local, IP 10.0.2.10
+         └─ PC01   Windows 11 (по желанию, шаг 9) — рабочий компьютер в домене</pre>
+
+  <h4>Шаг 1. Скачать бесплатные программы</h4>
+  <ol>
+    <li><b>VirtualBox</b>: <a href="https://www.virtualbox.org/wiki/Downloads" target="_blank" rel="noopener">virtualbox.org/wiki/Downloads</a> → <b>Windows hosts</b>. Установите с настройками по умолчанию (во время установки сеть на секунду пропадёт — это нормально).</li>
+    <li><b>Windows Server 2022</b> (пробная версия на 180 дней): <a href="https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022" target="_blank" rel="noopener">Microsoft Evaluation Center</a> → заполните короткую анкету → скачайте <b>ISO, 64-bit, English</b> (~5 ГБ). ISO — это «образ установочного диска» одним файлом.</li>
+  </ol>
+  <div class="box note"><p>Если в BIOS выключена виртуализация, VirtualBox напишет ошибку <code>VT-x is disabled</code>. Тогда в настройках BIOS/UEFI включите <b>Intel Virtualization Technology</b> или <b>SVM Mode</b> (AMD). Как попасть в BIOS — ищите по модели ноутбука.</p></div>
+
+  <h4>Шаг 2. Создать виртуальную сеть LabNet</h4>
+  <p>Отдельная сеть нужна, чтобы позже к серверу можно было подключить второй, «офисный» компьютер. В VirtualBox: <b>File → Tools → Network Manager</b> → вкладка <b>NAT Networks</b> → <b>Create</b>. Переименуйте сеть в <code>LabNet</code>, адрес оставьте <code>10.0.2.0/24</code>, галочка <b>Enable DHCP</b> — включена → <b>Apply</b>.</p>
+  <figure class="shot"><div class="win"><div class="bar">Oracle VirtualBox Manager — Network Manager<span class="ctl">─ ☐ ✕</span></div>
+    <div class="tabs" style="padding:6px 12px 0"><span>Host-only Networks</span><span class="on hl"><span class="pin">1</span>NAT Networks</span><span>Cloud Networks</span></div>
+    <div class="body"><div class="btns" style="justify-content:flex-start;margin:0 0 8px"><span class="pin">2</span><span class="b hl">✚ Create</span><span class="b">✖ Remove</span></div>
+    <table class="tbl2"><tr><th>Name</th><th>IPv4 Prefix</th><th>DHCP</th></tr><tr><td class="hl">LabNet</td><td>10.0.2.0/24</td><td>Enabled</td></tr></table>
+    <div class="fld"><span><span class="pin">3</span>Name</span><span class="in">LabNet</span></div><div class="fld"><span>IPv4 Prefix</span><span class="in">10.0.2.0/24</span></div><span class="chk on">Enable DHCP</span>
+    <div class="btns"><span class="b">Reset</span><span class="pin">4</span><span class="b pri hl">Apply</span></div></div></div><figcaption>1 — вкладка NAT Networks; 2 — создать сеть; 3 — имя LabNet; 4 — сохранить.</figcaption></figure>
+
+  <h4>Шаг 3. Создать виртуальную машину DC01</h4>
+  <ol>
+    <li>В главном окне VirtualBox нажмите <b>New</b>.</li>
+    <li><b>Name:</b> <code>DC01</code>. <b>ISO Image:</b> выберите скачанный файл Windows Server. <b>Type/Version</b> заполнятся сами (Microsoft Windows, Windows 2022 (64-bit)).</li>
+    <li>Найдите галочку автоматической установки и <b>отключите</b> её: в разных версиях она называется <b>Skip Unattended Installation</b> (поставить) или <b>Proceed with Unattended Installation</b> (снять). Ставить систему будем сами — так видно каждый шаг.</li>
+    <li><b>Hardware:</b> Base Memory <code>4096 MB</code>, Processors <code>2</code>. <b>Hard Disk:</b> Create a Virtual Hard Disk Now, <code>50 GB</code>. <b>Finish</b>.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar">Create Virtual Machine<span class="ctl">✕</span></div><div class="cols"><div class="nav"><div class="on">Name and Operating System</div><div>Unattended Install</div><div>Hardware</div><div>Hard Disk</div></div><div class="main2">
+    <div class="fld"><span><span class="pin">1</span>Name</span><span class="in hl">DC01</span></div>
+    <div class="fld"><span>Folder</span><span class="in">C:\Users\Имя\VirtualBox VMs</span></div>
+    <div class="fld"><span><span class="pin">2</span>ISO Image</span><span class="in hl">SERVER_EVAL_x64FRE_en-us.iso ▾</span></div>
+    <div class="fld"><span>Type</span><span class="in">Microsoft Windows ▾</span></div>
+    <div class="fld"><span>Version</span><span class="in">Windows 2022 (64-bit) ▾</span></div>
+    <span class="chk on hl"><span class="pin">3</span>Skip Unattended Installation</span>
+    <div class="btns"><span class="b">Back</span><span class="b pri">Next</span></div>
+  </div></div></div><figcaption>1 — имя машины; 2 — скачанный ISO; 3 — отключить автоматическую установку. Затем Next: память 4096 MB, 2 процессора, диск 50 GB, Finish.</figcaption></figure>
+  <p>Подключите машину к LabNet: выберите DC01 → <b>Settings → Network → Adapter 1</b> → <b>Attached to: NAT Network</b>, <b>Name: LabNet</b> → OK.</p>
+  <figure class="shot"><div class="win"><div class="bar">DC01 — Settings<span class="ctl">✕</span></div><div class="cols"><div class="nav"><div>General</div><div>System</div><div>Display</div><div>Storage</div><div>Audio</div><div class="on hl"><span class="pin">1</span>Network</div></div><div class="main2">
+    <div class="tabs"><span class="on">Adapter 1</span><span>Adapter 2</span><span>Adapter 3</span></div>
+    <span class="chk on">Enable Network Adapter</span>
+    <div class="fld"><span><span class="pin">2</span>Attached to</span><span class="in hl">NAT Network ▾</span></div>
+    <div class="fld"><span><span class="pin">3</span>Name</span><span class="in hl">LabNet ▾</span></div>
+    <div class="btns"><span class="b">Cancel</span><span class="b pri">OK</span></div>
+  </div></div></div><figcaption>1 — раздел Network; 2 — тип NAT Network; 3 — наша сеть LabNet.</figcaption></figure>
+  <div class="box note"><p><b>Снимки (snapshots).</b> Перед каждым важным шагом делайте снимок: в окне машины <b>Machine → Take Snapshot</b>. Если что-то сломается, можно вернуться к нему за минуту. Это привычка настоящих администраторов.</p></div>
+
+  <h4>Шаг 4. Установить Windows Server</h4>
+  <ol>
+    <li>Выберите DC01 → <b>Start</b>. Откроется окно с установкой Windows. Язык оставьте English → <b>Next</b> → <b>Install now</b>.</li>
+    <li>Выберите <b>Windows Server 2022 Standard Evaluation (Desktop Experience)</b>. Это важно: без «Desktop Experience» у сервера не будет привычного рабочего стола, только командная строка.</li>
+    <li>Примите лицензию → <b>Custom: Install Microsoft Server Operating System only</b> → выберите диск (Drive 0 Unallocated Space) → <b>Next</b>. Установка займёт 10–20 минут.</li>
+    <li>Придумайте пароль для <b>Administrator</b> (длинный, с цифрой и заглавной буквой, например <code>Lab-Admin-2026!</code>) и запишите его — но не в GitHub.</li>
+    <li>Экран входа просит нажать Ctrl+Alt+Del. В виртуальной машине это <b>правый Ctrl + Del</b> или меню <b>Input → Keyboard → Insert Ctrl-Alt-Del</b>.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar">Windows Setup<span class="ctl">✕</span></div><div class="body">
+    <h6>Select the operating system you want to install</h6>
+    <table class="tbl2"><tr><th>Operating system</th><th>Architecture</th></tr>
+      <tr><td>Windows Server 2022 Standard Evaluation</td><td>x64</td></tr>
+      <tr><td class="hl"><span class="pin">1</span>Windows Server 2022 Standard Evaluation (Desktop Experience)</td><td>x64</td></tr>
+      <tr><td>Windows Server 2022 Datacenter Evaluation</td><td>x64</td></tr>
+      <tr><td>Windows Server 2022 Datacenter Evaluation (Desktop Experience)</td><td>x64</td></tr></table>
+    <p class="sub">Description: This option installs the full Windows graphical environment…</p>
+    <div class="btns"><span class="pin">2</span><span class="b pri hl">Next</span></div>
+  </div></div><figcaption>1 — версия с рабочим столом (Desktop Experience); 2 — дальше.</figcaption></figure>
+  <p>После входа откроется <b>Server Manager</b> — главная панель сервера. Установите дополнения VirtualBox, чтобы окно меняло размер и работала мышь: меню <b>Devices → Insert Guest Additions CD image</b> → в сервере откройте <b>This PC → CD Drive</b> → запустите <code>VBoxWindowsAdditions.exe</code> → Next → Install → Reboot.</p>
+
+  <h4>Шаг 5. Имя сервера и постоянный IP-адрес</h4>
+  <p>Контроллеру домена нужен <b>постоянный</b> адрес: если DHCP выдаст ему другой, компьютеры домена его потеряют. Здесь пригодится §ИТ.1.</p>
+  <ol>
+    <li>Откройте PowerShell в сервере (Start → Windows PowerShell) и выполните <code>ipconfig /all</code>. Запишите выданные DHCP адрес, <b>Default Gateway</b> и <b>DNS Servers</b> — в LabNet это обычно шлюз <code>10.0.2.1</code>.</li>
+    <li>Переименуйте сервер: <code>Rename-Computer -NewName DC01 -Restart</code>. Сервер перезагрузится.</li>
+    <li>После перезагрузки: <b>Win + R</b> → <code>ncpa.cpl</code> → Enter. Правой кнопкой по <b>Ethernet</b> → <b>Properties</b> → двойной щелчок по <b>Internet Protocol Version 4 (TCP/IPv4)</b>.</li>
+    <li>Заполните, как на картинке (шлюз — тот, что вы записали) → <b>OK</b> → <b>Close</b>.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar">Internet Protocol Version 4 (TCP/IPv4) Properties<span class="ctl">✕</span></div><div class="body">
+    <div class="tabs"><span class="on">General</span></div>
+    <span class="rad">Obtain an IP address automatically</span>
+    <span class="rad on hl"><span class="pin">1</span>Use the following IP address:</span>
+    <div class="fld"><span>IP address:</span><span class="in">10.0.2.10</span></div>
+    <div class="fld"><span>Subnet mask:</span><span class="in">255.255.255.0</span></div>
+    <div class="fld"><span><span class="pin">2</span>Default gateway:</span><span class="in hl">10.0.2.1</span></div>
+    <span class="rad on">Use the following DNS server addresses:</span>
+    <div class="fld"><span><span class="pin">3</span>Preferred DNS server:</span><span class="in hl">127.0.0.1</span></div>
+    <div class="fld"><span>Alternate DNS server:</span><span class="in">10.0.2.1</span></div>
+    <div class="btns"><span class="b">Advanced…</span><span class="b pri">OK</span><span class="b">Cancel</span></div>
+  </div></div><figcaption>1 — задать адрес вручную; 2 — шлюз из вашего <code>ipconfig /all</code>; 3 — DNS = сам сервер (127.0.0.1): после шага 6 он сам станет DNS-сервером домена.</figcaption></figure>
+  <p>То же одной командой PowerShell (вместо окна):</p>
+  <figure class="code"><figcaption>PowerShell в DC01</figcaption><pre><code>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.0.2.10 -PrefixLength 24 -DefaultGateway 10.0.2.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 127.0.0.1,10.0.2.1</code></pre></figure>
+
+  <h4>Шаг 6. Сделать сервер контроллером домена</h4>
+  <p>Сначала ставим роль <b>AD DS</b>: <b>Server Manager → Manage → Add Roles and Features</b>.</p>
+  <figure class="shot"><div class="win"><div class="bar">Server Manager • Dashboard<span class="ctl">─ ☐ ✕</span></div><div class="body">
+    <div style="display:flex;justify-content:flex-end;gap:16px;font-size:12.5px"><span><span class="pin">1</span><span class="hl">Manage</span></span><span>Tools</span><span>View</span><span>Help</span></div>
+    <div class="menu"><div class="hl"><span class="pin">2</span>Add Roles and Features</div><div>Remove Roles and Features</div><div>Add Servers</div><div class="sep"></div><div>Server Manager Properties</div></div>
+  </div></div><figcaption>1 — меню Manage справа вверху; 2 — Add Roles and Features.</figcaption></figure>
+  <ol>
+    <li><b>Before You Begin</b> → Next. <b>Installation Type</b>: Role-based or feature-based installation → Next. <b>Server Selection</b>: DC01 → Next.</li>
+    <li><b>Server Roles</b>: поставьте галочку <b>Active Directory Domain Services</b>. Появится окно — нажмите <b>Add Features</b>.</li>
+    <li>Дальше Next до <b>Confirmation</b> → <b>Install</b>. Подождите несколько минут.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar">Add Roles and Features Wizard<span class="ctl">✕</span></div><div class="cols"><div class="nav"><div>Before You Begin</div><div>Installation Type</div><div>Server Selection</div><div class="on">Server Roles</div><div>Features</div><div>AD DS</div><div>Confirmation</div></div><div class="main2">
+    <h6>Select server roles</h6>
+    <span class="chk">Active Directory Certificate Services</span>
+    <span class="chk on hl"><span class="pin">1</span>Active Directory Domain Services</span>
+    <span class="chk">Active Directory Federation Services</span>
+    <span class="chk">DHCP Server</span><span class="chk">DNS Server</span><span class="chk">File and Storage Services (1 of 12 installed)</span>
+    <div class="flag" style="margin-top:8px">Add features that are required for Active Directory Domain Services? <span class="pin">2</span><span class="b pri hl">Add Features</span></div>
+    <div class="btns"><span class="b">&lt; Previous</span><span class="b pri">Next &gt;</span></div>
+  </div></div></div><figcaption>1 — роль AD DS; 2 — согласиться добавить нужные инструменты.</figcaption></figure>
+  <p>Когда установка закончится, в Server Manager вверху появится жёлтый треугольник с флажком. Нажмите его → <b>Promote this server to a domain controller</b>.</p>
+  <figure class="shot"><div class="win"><div class="bar">Server Manager • Dashboard<span class="ctl">─ ☐ ✕</span></div><div class="body">
+    <div style="display:flex;justify-content:flex-end;gap:16px;font-size:12.5px"><span class="hl"><span class="pin">1</span>🚩⚠</span><span>Manage</span><span>Tools</span></div>
+    <div class="flag" style="margin:8px 0 0 auto;max-width:330px"><b>Post-deployment Configuration</b><br>Configuration required for Active Directory Domain Services at DC01<br><span class="pin">2</span><span class="hl" style="color:#0067c0">Promote this server to a domain controller</span></div>
+  </div></div><figcaption>1 — флажок уведомлений; 2 — превратить сервер в контроллер домена.</figcaption></figure>
+  <ol>
+    <li><b>Deployment Configuration</b>: <b>Add a new forest</b>, <b>Root domain name:</b> <code>lab.local</code> → Next.</li>
+    <li><b>Domain Controller Options</b>: оставьте галочки как есть, введите пароль <b>DSRM</b> (режим восстановления; можно такой же, как у администратора) → Next.</li>
+    <li><b>DNS Options</b>: жёлтое предупреждение «A delegation for this DNS server cannot be created…» — нормально для лаборатории → Next.</li>
+    <li><b>Additional Options</b>: NetBIOS name <code>LAB</code> → Next → <b>Paths</b> → Next → <b>Review Options</b> → Next.</li>
+    <li><b>Prerequisites Check</b>: должно быть «All prerequisite checks passed successfully» (жёлтые предупреждения допустимы) → <b>Install</b>. Сервер сам перезагрузится.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar">Active Directory Domain Services Configuration Wizard<span class="ctl">✕</span></div><div class="cols"><div class="nav"><div class="on">Deployment Configuration</div><div>Domain Controller Options</div><div>Additional Options</div><div>Paths</div><div>Review Options</div><div>Prerequisites Check</div></div><div class="main2">
+    <h6>Select the deployment operation</h6>
+    <span class="rad">Add a domain controller to an existing domain</span>
+    <span class="rad">Add a new domain to an existing forest</span>
+    <span class="rad on hl"><span class="pin">1</span>Add a new forest</span>
+    <p>Specify the domain information for this operation</p>
+    <div class="fld"><span><span class="pin">2</span>Root domain name:</span><span class="in hl">lab.local</span></div>
+    <div class="btns"><span class="b">&lt; Previous</span><span class="pin">3</span><span class="b pri hl">Next &gt;</span></div>
+  </div></div></div><figcaption>1 — новый «лес» (первый домен организации); 2 — имя домена; 3 — дальше.</figcaption></figure>
+  <div class="box note"><p>Имя <code>lab.local</code> подходит для учебной лаборатории. В настоящей компании берут поддомен своего настоящего домена, например <code>ad.company.lv</code>.</p></div>
+  <p>Войдите снова — теперь как <code>LAB\Administrator</code>. Проверьте в PowerShell:</p>
+  <figure class="shot term"><div class="win"><div class="bar">Administrator: Windows PowerShell<span class="ctl">─ ☐ ✕</span></div><pre><span class="p">PS C:\Users\Administrator&gt;</span> <span class="y">Get-ADDomain | Select-Object DNSRoot, NetBIOSName, PDCEmulator</span>
+
+DNSRoot   NetBIOSName PDCEmulator
+-------   ----------- -----------
+<span class="hl">lab.local LAB         DC01.lab.local</span>                       <span class="pin">1</span>
+
+<span class="p">PS C:\Users\Administrator&gt;</span> <span class="y">nslookup lab.local</span>
+Server:  localhost
+Address:  127.0.0.1
+Name:    lab.local
+<span class="hl">Address:  10.0.2.10</span>                                    <span class="pin">2</span></pre></div><figcaption>1 — домен lab.local существует, DC01 — его контроллер; 2 — DNS домена отвечает и указывает на сервер. Это и есть «домен поднят».</figcaption></figure>
+  <p>То же самое, что шаг 6, но командами (для README проекта):</p>
+  <figure class="code"><figcaption>PowerShell в DC01</figcaption><pre><code>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+Install-ADDSForest -DomainName "lab.local" -DomainNetbiosName "LAB" -InstallDns   # спросит пароль DSRM</code></pre></figure>
+
+  <h4>Шаг 7. Два пользователя и группа</h4>
+  <p>Откройте <b>Server Manager → Tools → Active Directory Users and Computers</b> (или <b>Win + R</b> → <code>dsa.msc</code>).</p>
+  <ol>
+    <li>Правой кнопкой по <code>lab.local</code> → <b>New → Organizational Unit</b> → имя <code>Lab</code> → OK.</li>
+    <li>Правой кнопкой по <b>Lab</b> → <b>New → User</b>. First name <code>Anna</code>, Last name <code>Berzina</code>, User logon name <code>anna.berzina</code> → Next.</li>
+    <li>Пароль два раза, галочка <b>User must change password at next logon</b> (человек сам поменяет пароль при первом входе — так делают в компаниях) → Next → Finish.</li>
+    <li>Так же создайте второго: <code>Janis Ozols</code>, <code>janis.ozols</code>.</li>
+    <li>Правой кнопкой по <b>Lab</b> → <b>New → Group</b>: имя <code>Accounting</code>, Group scope <b>Global</b>, Group type <b>Security</b> → OK.</li>
+    <li>Двойной щелчок по группе <b>Accounting</b> → вкладка <b>Members</b> → <b>Add…</b> → впишите <code>anna.berzina; janis.ozols</code> → <b>Check Names</b> (имена подчеркнутся — значит, найдены) → OK → OK.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar">Active Directory Users and Computers<span class="ctl">─ ☐ ✕</span></div><div class="cols"><div class="nav"><ul class="tree"><li>📁 Active Directory Users and Computers<ul><li><span class="hl">🌐 lab.local</span> <span class="pin">1</span><ul><li>📁 Builtin</li><li>📁 Computers</li><li>📁 Domain Controllers</li><li class="on">📂 Lab</li><li>📁 Users</li></ul></li></ul></li></ul></div><div class="main2">
+    <table class="tbl2"><tr><th>Name</th><th>Type</th></tr><tr><td>👥 Accounting</td><td>Security Group - Global</td></tr><tr><td>👤 Anna Berzina</td><td>User</td></tr><tr><td>👤 Janis Ozols</td><td>User</td></tr></table>
+    <div class="menu"><div>Delegate Control…</div><div>Find…</div><div class="hl"><span class="pin">2</span>New ▸</div><div class="sep"></div><div>Properties</div></div>
+    <div class="menu" style="margin-left:6px"><div>Computer</div><div>Contact</div><div>Group</div><div class="hl">Organizational Unit</div><div>User</div></div>
+  </div></div></div><figcaption>1 — домен lab.local в дереве слева; 2 — правая кнопка → New → нужный тип объекта. Справа видно OU Lab с группой и двумя пользователями.</figcaption></figure>
+  <figure class="shot"><div class="win"><div class="bar">New Object - User<span class="ctl">✕</span></div><div class="body">
+    <p class="sub">Create in: lab.local/Lab</p>
+    <div class="fld"><span>First name:</span><span class="in">Anna</span></div>
+    <div class="fld"><span>Last name:</span><span class="in">Berzina</span></div>
+    <div class="fld"><span>Full name:</span><span class="in">Anna Berzina</span></div>
+    <div class="fld"><span><span class="pin">1</span>User logon name:</span><span class="in hl">anna.berzina &nbsp;&nbsp; @lab.local ▾</span></div>
+    <div class="fld"><span>User logon name (pre-Windows 2000):</span><span class="in">LAB\ anna.berzina</span></div>
+    <div class="btns"><span class="b">&lt; Back</span><span class="pin">2</span><span class="b pri hl">Next &gt;</span><span class="b">Cancel</span></div>
+  </div></div><figcaption>1 — логин, под которым человек будет входить; 2 — дальше, к паролю.</figcaption></figure>
+  <figure class="shot"><div class="win"><div class="bar">New Object - User<span class="ctl">✕</span></div><div class="body">
+    <div class="fld"><span><span class="pin">1</span>Password:</span><span class="in hl">••••••••••••</span></div>
+    <div class="fld"><span>Confirm password:</span><span class="in">••••••••••••</span></div>
+    <span class="chk on hl"><span class="pin">2</span>User must change password at next logon</span>
+    <span class="chk">User cannot change password</span>
+    <span class="chk">Password never expires</span>
+    <span class="chk">Account is disabled</span>
+    <div class="btns"><span class="b">&lt; Back</span><span class="b pri">Next &gt;</span><span class="b">Cancel</span></div>
+  </div></div><figcaption>1 — временный пароль; 2 — при первом входе человек придумает свой.</figcaption></figure>
+  <p>То же в PowerShell — сохраните как <code>02-active-directory/users.ps1</code> (пароль скрипт спрашивает, а не хранит):</p>
+  <figure class="code"><figcaption>02-active-directory/users.ps1</figcaption><pre><code>$ou = "OU=Lab,DC=lab,DC=local"
+New-ADOrganizationalUnit -Name "Lab" -Path "DC=lab,DC=local"
+$pw = Read-Host -AsSecureString "Временный пароль"
+foreach ($u in @(@{First="Anna"; Last="Berzina"}, @{First="Janis"; Last="Ozols"})) {
+    $sam = ("{0}.{1}" -f $u.First, $u.Last).ToLower()
+    New-ADUser -Name "$($u.First) $($u.Last)" -GivenName $u.First -Surname $u.Last `
+        -SamAccountName $sam -UserPrincipalName "$sam@lab.local" -Path $ou `
+        -AccountPassword $pw -Enabled $true -ChangePasswordAtLogon $true
+}
+New-ADGroup -Name "Accounting" -GroupScope Global -GroupCategory Security -Path $ou
+Add-ADGroupMember -Identity "Accounting" -Members anna.berzina, janis.ozols
+Get-ADGroupMember "Accounting" | Select-Object Name, SamAccountName</code></pre></figure>
+
+  <h4>Шаг 8. Сбросить пароль, отключить и включить учётную запись</h4>
+  <p>Это самые частые заявки в поддержку: «забыла пароль», «учётная запись заблокирована», «сотрудник уволился».</p>
+  <ol>
+    <li><b>Сброс пароля:</b> правой кнопкой по <b>Anna Berzina</b> → <b>Reset Password…</b> → новый пароль, галочки <b>User must change password at next logon</b> и <b>Unlock the user's account</b> → OK.</li>
+    <li><b>Отключить:</b> правой кнопкой → <b>Disable Account</b>. На значке пользователя появится стрелка вниз ⬇ — войти он больше не сможет, но запись и её права сохранились.</li>
+    <li><b>Включить:</b> правой кнопкой → <b>Enable Account</b>.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar">Active Directory Users and Computers<span class="ctl">─ ☐ ✕</span></div><div class="body">
+    <table class="tbl2"><tr><th>Name</th><th>Type</th></tr><tr><td class="hl">👤 Anna Berzina</td><td>User</td></tr><tr><td>👤⬇ Janis Ozols <span class="sub">(отключён)</span></td><td>User</td></tr></table>
+    <div class="menu"><div>Copy…</div><div>Add to a group…</div><div>Name Mappings…</div><div class="hl"><span class="pin">1</span>Disable Account</div><div class="hl"><span class="pin">2</span>Reset Password…</div><div>Move…</div><div class="sep"></div><div>Delete</div><div>Rename</div><div>Properties</div></div>
+  </div></div><figcaption>Меню по правой кнопке на пользователе: 1 — отключить (у отключённого здесь будет <b>Enable Account</b>); 2 — сбросить пароль.</figcaption></figure>
+  <figure class="shot"><div class="win"><div class="bar">Reset Password<span class="ctl">✕</span></div><div class="body">
+    <div class="fld"><span>New password:</span><span class="in">••••••••••••</span></div>
+    <div class="fld"><span>Confirm password:</span><span class="in">••••••••••••</span></div>
+    <span class="chk on hl"><span class="pin">1</span>User must change password at next logon</span>
+    <p class="sub">The user must logoff and then logon again for the change to take effect.</p>
+    <p>Account Lockout Status on this Domain Controller: Unlocked</p>
+    <span class="chk on hl"><span class="pin">2</span>Unlock the user's account</span>
+    <div class="btns"><span class="b pri">OK</span><span class="b">Cancel</span></div>
+  </div></div><figcaption>1 — человек сменит временный пароль сам; 2 — снять блокировку после неверных попыток (если запись заблокирована).</figcaption></figure>
+  <figure class="code"><figcaption>PowerShell: те же действия</figcaption><pre><code>Set-ADAccountPassword -Identity anna.berzina -Reset -NewPassword (Read-Host -AsSecureString "Новый пароль")
+Set-ADUser   -Identity anna.berzina -ChangePasswordAtLogon $true
+Unlock-ADAccount  -Identity anna.berzina
+Disable-ADAccount -Identity janis.ozols
+Enable-ADAccount  -Identity janis.ozols
+Get-ADUser janis.ozols -Properties Enabled, LockedOut, PasswordLastSet | Select-Object Name, Enabled, LockedOut, PasswordLastSet
+Search-ADAccount -LockedOut     # все заблокированные записи домена</code></pre></figure>
+  <div class="box note"><p><b>Важно в настоящей работе:</b> прежде чем сбросить пароль по звонку, убедитесь, что звонит именно этот человек (по правилам компании: обратный звонок, руководитель, заявка из системы). Сброс пароля по просьбе «незнакомца» — классический способ взлома.</p></div>
+
+  <h4>Шаг 9. Групповая политика: запрет Панели управления для отдела</h4>
+  <p>Цель: всем пользователям из OU <b>Lab</b> закрыть Панель управления и «Параметры». Это частая политика для общих или учебных компьютеров.</p>
+  <ol>
+    <li><b>Server Manager → Tools → Group Policy Management</b> (или <code>gpmc.msc</code>).</li>
+    <li>Раскройте <b>Forest: lab.local → Domains → lab.local</b>. Правой кнопкой по OU <b>Lab</b> → <b>Create a GPO in this domain, and Link it here…</b> → имя <code>Lab - No Control Panel</code> → OK.</li>
+    <li>Правой кнопкой по новой политике → <b>Edit…</b>. Откроется редактор.</li>
+    <li>Слева: <b>User Configuration → Policies → Administrative Templates → Control Panel</b>. Справа двойной щелчок по <b>Prohibit access to Control Panel and PC settings</b> → <b>Enabled</b> → OK.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar">Group Policy Management<span class="ctl">─ ☐ ✕</span></div><div class="cols"><div class="nav"><ul class="tree"><li>Group Policy Management<ul><li>🌲 Forest: lab.local<ul><li>Domains<ul><li>🌐 lab.local<ul><li>📜 Default Domain Policy</li><li>📁 Domain Controllers</li><li class="hl">📁 Lab <span class="pin">1</span></li><li>📁 Group Policy Objects</li></ul></li></ul></li></ul></li></ul></li></ul></div><div class="main2">
+    <div class="menu"><div class="hl"><span class="pin">2</span>Create a GPO in this domain, and Link it here…</div><div>Link an Existing GPO…</div><div>Block Inheritance</div><div>Group Policy Update…</div><div class="sep"></div><div>New Organizational Unit</div></div>
+    <div class="fld" style="margin-top:12px"><span><span class="pin">3</span>New GPO — Name:</span><span class="in hl">Lab - No Control Panel</span></div>
+  </div></div></div><figcaption>1 — OU Lab; 2 — создать политику и сразу привязать к OU; 3 — понятное имя (по нему коллеги поймут, что делает политика).</figcaption></figure>
+  <figure class="shot"><div class="win"><div class="bar">Group Policy Management Editor<span class="ctl">─ ☐ ✕</span></div><div class="cols"><div class="nav"><ul class="tree"><li>Lab - No Control Panel<ul><li>▸ Computer Configuration</li><li>▾ User Configuration<ul><li>▾ Policies<ul><li>▸ Software Settings</li><li>▸ Windows Settings</li><li>▾ Administrative Templates<ul><li class="hl">📁 Control Panel <span class="pin">1</span></li><li>📁 Desktop</li><li>📁 Start Menu and Taskbar</li></ul></li></ul></li></ul></li></ul></li></ul></div><div class="main2">
+    <table class="tbl2"><tr><th>Setting</th><th>State</th></tr><tr><td>📁 Add or Remove Programs</td><td></td></tr><tr><td>📁 Display</td><td></td></tr><tr><td class="hl"><span class="pin">2</span>Prohibit access to Control Panel and PC settings</td><td>Not configured</td></tr><tr><td>Hide specified Control Panel items</td><td>Not configured</td></tr></table>
+    <div class="win" style="margin-top:10px"><div class="bar">Prohibit access to Control Panel and PC settings</div><div class="body"><span class="rad">Not Configured</span><span class="rad on hl"><span class="pin">3</span>Enabled</span><span class="rad">Disabled</span><div class="btns"><span class="pin">4</span><span class="b pri hl">OK</span><span class="b">Cancel</span></div></div></div>
+  </div></div></div><figcaption>1 — раздел Control Panel в пользовательской части; 2 — нужный параметр; 3 — включить; 4 — сохранить.</figcaption></figure>
+  <p><b>Как проверить без второго компьютера.</b> В Group Policy Management правой кнопкой по <b>Group Policy Modeling</b> → <b>Group Policy Modeling Wizard…</b> → Next → в разделе <b>User information</b> выберите <b>User</b> → Browse → <code>anna.berzina</code> → Next до конца → Finish. В отчёте на вкладке <b>Details</b> в списке применённых политик (<b>Applied GPOs</b>) должна быть <code>Lab - No Control Panel</code>.</p>
+  <figure class="shot"><div class="win"><div class="bar">Group Policy Management — Modeling: anna.berzina<span class="ctl">─ ☐ ✕</span></div><div class="body">
+    <div class="tabs"><span>Summary</span><span class="on">Details</span><span>Query</span></div>
+    <p><b>User Details</b> › Group Policy Objects › Applied GPOs</p>
+    <table class="tbl2"><tr><th>Name</th><th>Link Location</th></tr><tr><td class="hl"><span class="pin">1</span>Lab - No Control Panel</td><td>lab.local/Lab</td></tr><tr><td>Default Domain Policy</td><td>lab.local</td></tr></table>
+    <p><b>Settings</b> › Administrative Templates › Control Panel</p>
+    <table class="tbl2"><tr><td>Prohibit access to Control Panel and PC settings</td><td class="ok2">Enabled</td></tr></table>
+  </div></div><figcaption>1 — политика применится к пользователю, когда он войдёт в компьютер домена.</figcaption></figure>
+  <details class="more"><summary>По желанию: второй компьютер в домене и проверка «вживую»</summary><div class="walk">
+    <ol>
+      <li>Скачайте бесплатную пробную <a href="https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise" target="_blank" rel="noopener">Windows 11 Enterprise (90 дней)</a> и создайте машину <code>PC01</code> так же, как DC01 (4096 MB, 2 CPU, 64 GB, сеть LabNet).</li>
+      <li>В PC01 укажите DNS-сервер <code>10.0.2.10</code> (адрес DC01) — <code>ncpa.cpl</code> → Ethernet → Properties → IPv4 → Preferred DNS server. Без этого компьютер не найдёт домен: домен ищут через DNS.</li>
+      <li>PowerShell от имени администратора: <code>Add-Computer -DomainName lab.local -Restart</code> → введите <code>LAB\Administrator</code> и пароль.</li>
+      <li>После перезагрузки войдите как <code>LAB\anna.berzina</code>. Попробуйте открыть Панель управления — Windows покажет запрет. Команда <code>gpresult /r</code> покажет список применённых политик.</li>
+      <li>Не применилась сразу? <code>gpupdate /force</code>, затем выйти и снова войти.</li>
+    </ol>
+  </div></details>
+  <p>Запишите в <code>02-active-directory/README.md</code>: что сделано по шагам, 3–5 скриншотов своих окон (Win + Shift + S — вырезать часть экрана) и что было непонятно. Скриншоты кладите в <code>02-active-directory/screenshots/</code>.</p>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-k="it-2a"><span>VirtualBox и Windows Server 2022 установлены, сделан первый снимок машины.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-2b"><span>Сервер DC01 со статическим IP стал контроллером домена <code>lab.local</code>; <code>Get-ADDomain</code> и <code>nslookup lab.local</code> работают.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-2c"><span>Созданы OU Lab, два пользователя и группа Accounting с ними (окнами и скриптом).</span></label></li>
+    <li><label><input type="checkbox" data-k="it-2d"><span>Сбросил пароль, отключил и снова включил учётную запись.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-2e"><span>Создал GPO и проверил её через Group Policy Modeling.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-2f"><span>Всё записано в <code>02-active-directory</code> со скриншотами, commit и push.</span></label></li>
+  </ul>
+  <ul class="res">
+    <li><span class="tag">Доки</span><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-" target="_blank" rel="noopener">Install Active Directory Domain Services</a><span class="note">Официальная инструкция: роль, повышение до контроллера, команды PowerShell.</span></li>
+    <li><span class="tag">Доки</span><a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/" target="_blank" rel="noopener">Модуль ActiveDirectory для PowerShell</a><span class="note">New-ADUser, Set-ADAccountPassword, Disable-ADAccount и остальные команды.</span></li>
+    <li><span class="tag">Доки</span><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult" target="_blank" rel="noopener">gpresult</a><span class="note">Какие политики применились к пользователю и компьютеру.</span></li>
+  </ul>
+
+  <h3 id="chit-entra"><span class="sn">ИТ.3</span>Entra ID и Microsoft 365: облачные учётные записи, лицензии, MFA</h3>
+  <div class="notes">
+  <p class="simple"><b>Проще говоря:</b> Active Directory живёт на сервере в офисе и управляет компьютерами в офисной сети. Entra ID живёт в облаке Microsoft и пускает людей в облачные сервисы — Outlook, Teams, OneDrive, Azure — откуда угодно. Во многих компаниях работают оба, и учётные записи из AD синхронизируются в Entra ID, чтобы у человека был один логин и пароль.</p>
+  <div class="tbl"><table><thead><tr><th></th><th>Active Directory (AD DS)</th><th>Entra ID</th></tr></thead><tbody>
+    <tr><td>Где работает</td><td>Свои серверы — контроллеры домена в офисе</td><td>Облако Microsoft, серверов покупать не нужно</td></tr>
+    <tr><td>Что пускает</td><td>Компьютеры домена, файловые серверы, принтеры во внутренней сети</td><td>Microsoft 365, Azure, тысячи облачных приложений (единый вход, SSO)</td></tr>
+    <tr><td>Как проверяет вход</td><td>Kerberos и NTLM — протоколы внутренней сети</td><td>Веб-протоколы: OAuth 2.0, OpenID Connect, SAML</td></tr>
+    <tr><td>Структура</td><td>Домены, OU, групповые политики</td><td>Плоский список пользователей и групп; вместо GPO — Intune и политики условного доступа</td></tr>
+    <tr><td>Управление</td><td>dsa.msc, gpmc.msc, PowerShell</td><td>Сайт entra.microsoft.com, Microsoft Graph, PowerShell</td></tr>
+    <tr><td>Вместе</td><td colspan="2">Синхронизация <b>Entra Connect / Cloud Sync</b> копирует пользователей из AD в Entra ID — это называется <b>гибридная идентичность</b>.</td></tr>
+  </tbody></table></div>
+  <h4>Лицензии, MFA, права</h4>
+  <ul>
+    <li><b>Лицензия</b> — «билет» на сервис: Microsoft 365 Business Premium даёт человеку почту, Teams, Office и Intune. Без лицензии учётная запись есть, но почтового ящика нет. Лицензии назначают человеку или группе («все в группе Sales получают E3»).</li>
+    <li><b>MFA</b> — второй шаг входа: приложение Microsoft Authenticator, код или ключ. Защищает, даже если пароль украли. В бесплатном Entra ID включается одной кнопкой — <b>Security defaults</b>.</li>
+    <li><b>Роли администратора</b> — права в самом Entra: «User Administrator» может создавать людей и сбрасывать пароли, «Global Administrator» может всё. Правило: давать <b>минимум</b> прав, нужный для работы.</li>
+  </ul>
+  <p class="src">Источник: <a href="https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra" target="_blank" rel="noopener">What is Microsoft Entra?</a>, <a href="https://learn.microsoft.com/en-us/entra/identity/hybrid/whatis-hybrid-identity" target="_blank" rel="noopener">Hybrid identity</a>, <a href="https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults" target="_blank" rel="noopener">Security defaults</a>, <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-howitworks" target="_blank" rel="noopener">How MFA works</a></p>
+  </div>
+
+  <h4>Задание 1. Вводный модуль Microsoft Learn (бесплатно)</h4>
+  <ol>
+    <li>Откройте модуль <a href="https://learn.microsoft.com/en-us/training/modules/explore-basic-services-identity-types/" target="_blank" rel="noopener">Describe the function and identity types of Microsoft Entra ID</a> (~55 минут, английский; кнопка перевода страницы в браузере помогает).</li>
+    <li>Справа вверху <b>Sign in</b> — войдите аккаунтом Microsoft, чтобы прогресс сохранялся. Нажмите <b>Start</b>.</li>
+    <li>Проходите разделы по порядку; в конце — <b>Knowledge check</b> (несколько вопросов). После него модуль отмечается выполненным.</li>
+    <li>Продолжение того же бесплатного пути: <a href="https://learn.microsoft.com/en-us/training/modules/explore-authentication-capabilities/" target="_blank" rel="noopener">аутентификация и MFA</a> и <a href="https://learn.microsoft.com/en-us/training/modules/explore-access-management-capabilities/" target="_blank" rel="noopener">управление доступом</a>.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">learn.microsoft.com/en-us/training/modules/explore-basic-services-identity-types/</span></div><div class="body">
+    <div style="display:flex;justify-content:space-between;font-size:12.5px"><span><b>Microsoft Learn</b> · Training</span><span class="hl"><span class="pin">1</span>Sign in</span></div>
+    <h6 style="margin-top:10px">Describe the function and identity types of Microsoft Entra ID</h6>
+    <p class="sub">Module · 6 Units · Beginner · Administrator</p>
+    <div class="btns" style="justify-content:flex-start"><span class="pin">2</span><span class="b pri hl">Start</span><span class="b">＋ Add</span></div>
+    <table class="tbl2"><tr><td>Introduction</td><td class="sub">1 min</td></tr><tr><td>Describe Microsoft Entra ID</td><td class="sub">5 min</td></tr><tr><td>Describe types of identities</td><td class="sub">4 min</td></tr><tr><td>Describe hybrid identity</td><td class="sub">3 min</td></tr><tr><td class="hl"><span class="pin">3</span>Module assessment</td><td class="sub">3 min</td></tr></table>
+  </div></div><figcaption>1 — войти, чтобы сохранялся прогресс; 2 — начать; 3 — проверка знаний в конце. Названия разделов могут немного отличаться.</figcaption></figure>
+
+  <h4>Задание 2. Практика в Entra (по желанию, бесплатно)</h4>
+  <p>Свой каталог Entra ID бесплатно появляется вместе с бесплатным аккаунтом Azure (<a href="#chit-azure">§ИТ.4, шаг 1</a>). Если аккаунт Azure вы пока не заводите, просто внимательно разберите картинки — на собеседовании спрашивают именно эти действия.</p>
+  <ol>
+    <li>Откройте <a href="https://entra.microsoft.com" target="_blank" rel="noopener">entra.microsoft.com</a> → слева <b>Users → All users</b> (в новом меню: <b>Entra ID → Users</b>) → <b>+ New user → Create new user</b>.</li>
+    <li>User principal name <code>test.user</code>, Display name <code>Test User</code>, пароль — <b>Auto-generate password</b> (скопируйте его), галочка <b>Account enabled</b> → <b>Review + create</b> → <b>Create</b>.</li>
+    <li><b>Groups → All groups → New group</b>: Group type <b>Security</b>, имя <code>Storage Readers</code>, Membership type <b>Assigned</b>, Members → добавьте Test User → <b>Create</b>.</li>
+    <li>Сброс пароля: откройте пользователя → вверху <b>Reset password</b>. Отключить вход: <b>Edit properties → Settings</b> → снять <b>Account enabled</b> → Save. Выкинуть из всех открытых сессий: <b>Revoke sessions</b>.</li>
+    <li>MFA: <b>Overview → Properties → Manage security defaults</b> → <b>Enabled</b> → Save. Теперь при входе всех попросят настроить Microsoft Authenticator.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">entra.microsoft.com</span></div><div class="azbar">Microsoft Entra admin center<span class="q">Search resources, services, and docs</span></div><div class="cols"><div class="nav"><div>Home</div><div>Identity</div><div class="on hl"><span class="pin">1</span>Users</div><div>&nbsp;&nbsp;All users</div><div>Groups</div><div>Devices</div><div>Applications</div><div>Protection</div></div><div class="main2">
+    <h6>Users</h6>
+    <div class="cmd"><span class="hl"><span class="pin">2</span>＋ New user ▾</span><span>⭳ Download users</span><span>⟳ Refresh</span><span>🗑 Delete</span></div>
+    <div class="menu" style="margin:0 0 8px"><div class="hl"><span class="pin">3</span>Create new user</div><div>Invite external user</div></div>
+    <table class="tbl2"><tr><th>Display name</th><th>User principal name</th><th>User type</th></tr><tr><td>Admin</td><td>admin@имя.onmicrosoft.com</td><td>Member</td></tr><tr><td>Test User</td><td>test.user@имя.onmicrosoft.com</td><td>Member</td></tr></table>
+  </div></div></div><figcaption>1 — раздел Users; 2 — New user; 3 — Create new user (Invite — для гостей из других компаний).</figcaption></figure>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">entra.microsoft.com</span></div><div class="body">
+    <h6>Create new user</h6>
+    <div class="tabs"><span class="on">Basics</span><span>Properties</span><span>Assignments</span><span>Review + create</span></div>
+    <div class="fld"><span><span class="pin">1</span>User principal name *</span><span class="in hl">test.user &nbsp;@ имя.onmicrosoft.com ▾</span></div>
+    <div class="fld"><span>Display name *</span><span class="in">Test User</span></div>
+    <div class="fld"><span><span class="pin">2</span>Password</span><span class="in hl">•••••••••• 📋</span></div>
+    <span class="chk on">Auto-generate password</span>
+    <span class="chk on"><span class="pin">3</span>Account enabled</span>
+    <div class="btns" style="justify-content:flex-start"><span class="pin">4</span><span class="b pri hl">Review + create</span><span class="b">&lt; Previous</span><span class="b">Next: Properties &gt;</span></div>
+  </div></div><figcaption>1 — логин (в своём каталоге окончание <code>onmicrosoft.com</code>); 2 — временный пароль, скопируйте его; 3 — Account enabled: снятая галочка = вход запрещён; 4 — создать.</figcaption></figure>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">admin.microsoft.com</span></div><div class="azbar">Microsoft 365 admin center</div><div class="body">
+    <p class="sub">Users › Active users › Test User</p>
+    <div class="tabs"><span>Account</span><span>Devices</span><span class="on hl"><span class="pin">1</span>Licenses and apps</span><span>Mail</span><span>OneDrive</span></div>
+    <div class="fld"><span>Select location *</span><span class="in">Latvia ▾</span></div>
+    <span class="chk on hl"><span class="pin">2</span>Microsoft 365 Business Premium — 3 of 25 licenses available</span>
+    <span class="chk">Microsoft Teams Essentials</span>
+    <div class="btns" style="justify-content:flex-start"><span class="pin">3</span><span class="b pri hl">Save changes</span></div>
+  </div></div><figcaption>Так назначают лицензию в Microsoft 365 (в бесплатном каталоге лицензий Microsoft 365 нет — картинка для понимания): 1 — вкладка Licenses and apps; 2 — нужная лицензия; 3 — сохранить. Через несколько минут у человека появится почтовый ящик.</figcaption></figure>
+
+  <h4>Задание 3. Объяснить, чем Entra ID отличается от Active Directory</h4>
+  <p>Своими словами, 4–5 предложений, в файл <code>03-entra-m365/entra-vs-ad.md</code>. Опирайтесь на таблицу выше и на собственный опыт из §ИТ.2.</p>
+  <details class="sol"><summary>Показать пример ответа</summary><p>«Active Directory — служба каталога на своих серверах, контроллерах домена. Она управляет компьютерами и пользователями внутри офисной сети: вход в Windows по Kerberos, OU и групповые политики. Entra ID — облачный каталог Microsoft: через него входят в Microsoft 365, Azure и другие облачные приложения по веб-протоколам, с MFA и условным доступом, откуда угодно. У Entra нет OU и GPO — устройства настраивают через Intune. В большинстве компаний они работают вместе: пользователи создаются в AD и синхронизируются в Entra ID через Entra Connect, поэтому у человека один логин».</p></details>
+
+  <h4>Задание 4. Приём и увольнение сотрудника — по шагам</h4>
+  <p>Сначала составьте списки сами: что нужно человеку в первый день и что надо закрыть в последний. Потом сравните с примером. Файлы: <code>03-entra-m365/onboarding.md</code> и <code>03-entra-m365/offboarding.md</code>.</p>
+  <details class="sol"><summary>Показать пример: приём (onboarding)</summary><ol>
+    <li><b>Получить заявку от HR/руководителя:</b> имя, должность, отдел, руководитель, дата выхода, нужные системы. Без заявки учётные записи не создаются.</li>
+    <li><b>Учётная запись:</b> создать в AD (в нужной OU) или в Entra ID по стандарту имён (<code>имя.фамилия</code>), заполнить должность, отдел, руководителя. Временный пароль + «сменить при первом входе».</li>
+    <li><b>Группы:</b> добавить в группы отдела — через них приходят доступы к папкам, Teams, приложениям. Удобно скопировать набор групп с коллеги на той же должности.</li>
+    <li><b>Лицензия Microsoft 365</b> (лучше через группу) → проверить, что создался почтовый ящик.</li>
+    <li><b>MFA:</b> подготовить инструкцию по Microsoft Authenticator; в первый день помочь настроить.</li>
+    <li><b>Устройство:</b> ноутбук зарегистрирован в Intune/Autopilot (или подготовлен образ), нужные программы установлены, обновления стоят. Телефон, гарнитура, пропуск — по списку отдела.</li>
+    <li><b>Проверка:</b> войти тестово или проверить, что учётная запись активна, лицензия и группы на месте.</li>
+    <li><b>Передача:</b> логин и временный пароль — безопасным способом (лично или руководителю), не в одном письме.</li>
+    <li><b>Записать</b> в заявку, что сделано, и закрыть её.</li>
+  </ol></details>
+  <details class="sol"><summary>Показать пример: увольнение (offboarding)</summary><ol>
+    <li><b>Получить заявку от HR</b> с датой и временем последнего дня. Делать в назначенное время, не раньше.</li>
+    <li><b>Закрыть вход:</b> отключить учётную запись в AD/Entra (не удалять сразу), сбросить пароль, <b>Revoke sessions</b> — выкинуть из всех открытых сессий, удалить способы MFA.</li>
+    <li><b>Устройства:</b> собрать ноутбук и телефон; в Intune — удалённая очистка (wipe) или, для личного телефона, удаление только рабочих данных (retire).</li>
+    <li><b>Данные:</b> почтовый ящик перевести в общий (shared mailbox) или дать доступ руководителю, настроить автоответ; файлы OneDrive передать руководителю.</li>
+    <li><b>Доступы:</b> убрать из групп, рассылок, Teams; забрать лицензию (после переноса данных); сменить общие пароли, которые человек знал; проверить внешние системы (CRM, бухгалтерия, VPN-сертификаты).</li>
+    <li><b>Хранение:</b> через срок, принятый в компании (например, 30 дней), удалить учётную запись.</li>
+    <li><b>Записать</b> всё в заявку — это важно для аудита и проверок безопасности.</li>
+  </ol></details>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-k="it-3a"><span>Прошёл модуль Microsoft Learn по Entra ID с проверкой знаний.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-3b"><span>Написал своими словами, чем Entra ID отличается от AD.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-3c"><span>Составил чек-листы приёма и увольнения сотрудника.</span></label></li>
+  </ul>
+
+  <h3 id="chit-azure"><span class="sn">ИТ.4</span>Azure: портал, группы ресурсов, хранилище, роли</h3>
+  <div class="notes">
+  <p class="simple"><b>Проще говоря:</b> Azure — облако Microsoft, «чужие компьютеры, которые можно взять в аренду по минутам». Всё, что вы там создаёте, называется <b>ресурсом</b> (хранилище, виртуальная машина, база). Ресурсы складывают в <b>группы ресурсов</b> — как файлы в папку: удалили группу — удалилось всё внутри.</p>
+  <dl class="terms">
+    <dt>Подписка (subscription)</dt><dd>«Счёт», к которому привязаны ресурсы. Бесплатный аккаунт — тоже подписка.</dd>
+    <dt>Группа ресурсов</dt><dd>Папка для ресурсов одного проекта. Права и удаление удобно делать на уровне группы.</dd>
+    <dt>Storage account и Blob</dt><dd>Хранилище файлов. Blob — один файл, контейнер — папка для блобов.</dd>
+    <dt>Роль (RBAC)</dt><dd>Набор разрешений: <b>Reader</b> — смотреть ресурсы, <b>Contributor</b> — менять, <b>Owner</b> — всё и раздавать права. Для файлов внутри хранилища — отдельные роли: <b>Storage Blob Data Reader / Contributor</b>.</dd>
+    <dt>Область (scope)</dt><dd>Где действует роль: подписка → группа ресурсов → ресурс → контейнер. Права «текут» вниз.</dd>
+  </dl>
+  <p class="src">Источник: <a href="https://learn.microsoft.com/en-us/azure/role-based-access-control/overview" target="_blank" rel="noopener">Azure RBAC overview</a>, <a href="https://learn.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-portal" target="_blank" rel="noopener">Quickstart: Blob storage in the portal</a>, <a href="https://learn.microsoft.com/en-us/azure/storage/blobs/assign-azure-role-data-access" target="_blank" rel="noopener">Assign a role for blob data access</a></p>
+  </div>
+
+  <h4>Задание 1. Вводный модуль по Azure (бесплатно, без аккаунта Azure)</h4>
+  <p>Пройдите на Microsoft Learn путь <a href="https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/" target="_blank" rel="noopener">Azure Fundamentals: Describe cloud concepts</a>, затем модуль <a href="https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/" target="_blank" rel="noopener">Describe Azure storage services</a>. Так же, как в §ИТ.3: Sign in → Start → разделы по порядку → проверка знаний.</p>
+
+  <h4>Шаг 1. Бесплатный аккаунт Azure</h4>
+  <ol>
+    <li>Откройте <a href="https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account" target="_blank" rel="noopener">страницу бесплатного аккаунта Azure</a> → <b>Try Azure for free</b> → войдите аккаунтом Microsoft или GitHub.</li>
+    <li>Заполните данные. Телефон и карта нужны только для проверки, что вы не робот: может появиться временная блокировка $1, её снимут. По условиям Microsoft деньги не списываются, пока вы сами не перейдёте на оплату (pay-as-you-go). Дают $200 на 30 дней и бесплатные объёмы популярных сервисов на 12 месяцев.</li>
+    <li>Не нажимайте <b>Upgrade</b> — тогда аккаунт останется бесплатным.</li>
+  </ol>
+  <div class="box note"><p><b>Если не хотите вводить карту</b> — пропустите шаги 2–5 и разберите их по картинкам, а практику по правам сделайте на домене из §ИТ.2: те же идеи («права даём группе», «минимум прав») работают и там. Всё остальное в главе работает без Azure.</p></div>
+
+  <h4>Шаг 2. Группа ресурсов и хранилище</h4>
+  <ol>
+    <li>Откройте <a href="https://portal.azure.com" target="_blank" rel="noopener">portal.azure.com</a>. В строке поиска вверху наберите <b>Storage accounts</b> → откройте → <b>+ Create</b>.</li>
+    <li><b>Resource group:</b> <b>Create new</b> → <code>rg-it-lab</code> → OK.</li>
+    <li><b>Storage account name:</b> только маленькие латинские буквы и цифры, 3–24 символа, уникальное во всём мире, например <code>stitlab</code> + ваши инициалы + цифры: <code>stitlabab2026</code>.</li>
+    <li><b>Region:</b> <code>(Europe) North Europe</code> или <code>West Europe</code>. <b>Performance:</b> Standard. <b>Redundancy:</b> <b>Locally-redundant storage (LRS)</b> — самая дешёвая, хватит для учёбы.</li>
+    <li>Внизу <b>Review + create</b> → после проверки <b>Create</b>. Через минуту — <b>Go to resource</b>.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">portal.azure.com</span></div><div class="azbar">Microsoft Azure<span class="q">🔍 Storage accounts</span></div><div class="body">
+    <p class="sub">Home › Storage accounts ›</p><h6>Create a storage account</h6>
+    <div class="tabs"><span class="on">Basics</span><span>Advanced</span><span>Networking</span><span>Data protection</span><span>Encryption</span><span>Tags</span><span>Review + create</span></div>
+    <div class="fld"><span>Subscription *</span><span class="in">Azure subscription 1 ▾</span></div>
+    <div class="fld"><span><span class="pin">1</span>Resource group *</span><span class="in hl">(New) rg-it-lab ▾</span></div>
+    <div class="fld"><span><span class="pin">2</span>Storage account name *</span><span class="in hl">stitlabab2026</span></div>
+    <div class="fld"><span>Region *</span><span class="in">(Europe) North Europe ▾</span></div>
+    <div class="fld"><span>Performance *</span><span class="in">◉ Standard ○ Premium</span></div>
+    <div class="fld"><span><span class="pin">3</span>Redundancy *</span><span class="in hl">Locally-redundant storage (LRS) ▾</span></div>
+    <div class="btns" style="justify-content:flex-start"><span class="b">Previous</span><span class="b">Next</span><span class="pin">4</span><span class="b pri hl">Review + create</span></div>
+  </div></div><figcaption>1 — новая группа ресурсов; 2 — уникальное имя хранилища; 3 — самый дешёвый вариант LRS; 4 — проверить и создать.</figcaption></figure>
+
+  <h4>Шаг 3. Контейнер и загрузка файла</h4>
+  <ol>
+    <li>В хранилище слева <b>Data storage → Containers</b> → <b>+ Container</b> (или <b>+ Add container</b>).</li>
+    <li>Name <code>docs</code>, Anonymous access level <b>Private (no anonymous access)</b> → <b>Create</b>.</li>
+    <li>Откройте контейнер <b>docs</b> → <b>Upload</b> → <b>Browse for files</b> → выберите любой текстовый файл, например <code>hello.txt</code> → <b>Upload</b>. Файл появится в списке.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">portal.azure.com</span></div><div class="azbar">Microsoft Azure<span class="q">🔍</span></div><div class="cols"><div class="nav"><div>Overview</div><div>Activity log</div><div>Access control (IAM)</div><div class="sub" style="margin-top:6px">Data storage</div><div class="on hl"><span class="pin">1</span>Containers</div><div>File shares</div><div>Queues</div><div>Tables</div></div><div class="main2">
+    <h6>stitlabab2026 | Containers</h6>
+    <div class="cmd"><span class="hl"><span class="pin">2</span>＋ Container</span><span>⟳ Refresh</span><span>🗑 Delete</span></div>
+    <div class="win" style="margin-top:6px"><div class="bar">New container</div><div class="body"><div class="fld"><span><span class="pin">3</span>Name *</span><span class="in hl">docs</span></div><div class="fld"><span>Anonymous access level</span><span class="in">Private (no anonymous access) ▾</span></div><div class="btns" style="justify-content:flex-start"><span class="pin">4</span><span class="b pri hl">Create</span><span class="b">Discard</span></div></div></div>
+  </div></div></div><figcaption>1 — раздел Containers; 2 — новый контейнер; 3 — имя; 4 — создать. Доступ Private: без прав файл никто не увидит.</figcaption></figure>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">portal.azure.com</span></div><div class="body">
+    <h6>docs | Container</h6>
+    <div class="cmd"><span class="hl"><span class="pin">1</span>⭱ Upload</span><span>＋ Add Directory</span><span>⟳ Refresh</span></div>
+    <div class="win" style="margin-top:6px"><div class="bar">Upload blob</div><div class="body"><div class="in hl" style="text-align:center;padding:10px"><span class="pin">2</span>Drag and drop files here or <u>Browse for files</u></div><p class="sub">hello.txt · 18 B</p><div class="btns" style="justify-content:flex-start"><span class="pin">3</span><span class="b pri hl">Upload</span></div></div></div>
+    <table class="tbl2"><tr><th>Name</th><th>Access tier</th><th>Blob type</th><th>Size</th></tr><tr><td class="ok2">hello.txt</td><td>Hot (Inferred)</td><td>Block blob</td><td>18 B</td></tr></table>
+  </div></div><figcaption>1 — Upload; 2 — выбрать файл; 3 — загрузить. Внизу — файл уже в хранилище.</figcaption></figure>
+
+  <h4>Шаг 4. Дать доступ другому пользователю</h4>
+  <p>Задача: коллега Test User (созданный в §ИТ.3) должен <b>читать</b> файлы хранилища, но не менять и не удалять их. Принцип — минимум прав и выдача через группу.</p>
+  <ol>
+    <li>В хранилище слева <b>Access control (IAM)</b> → <b>+ Add → Add role assignment</b>.</li>
+    <li>Вкладка <b>Role</b>: в поиске наберите <code>Storage Blob Data Reader</code> → выберите → <b>Next</b>.</li>
+    <li>Вкладка <b>Members</b>: Assign access to <b>User, group, or service principal</b> → <b>+ Select members</b> → найдите группу <code>Storage Readers</code> (или Test User) → <b>Select</b>.</li>
+    <li><b>Review + assign</b> (два раза). Права начинают действовать через несколько минут.</li>
+    <li>Чтобы коллега видел само хранилище в портале, добавьте ему ещё роль <b>Reader</b> на группу ресурсов <code>rg-it-lab</code>. <b>Reader</b> даёт видеть ресурсы, а <b>Storage Blob Data Reader</b> — читать файлы внутри. Это разные уровни, и это любимый вопрос на собеседовании.</li>
+    <li>Проверка: откройте окно браузера в режиме инкогнито, войдите на portal.azure.com как <code>test.user@….onmicrosoft.com</code> → хранилище → Containers → docs → файл открывается, а <b>Upload</b> и <b>Delete</b> выдают ошибку прав.</li>
+  </ol>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">portal.azure.com</span></div><div class="cols"><div class="nav"><div>Overview</div><div>Activity log</div><div class="on hl"><span class="pin">1</span>Access control (IAM)</div><div>Tags</div><div class="sub" style="margin-top:6px">Data storage</div><div>Containers</div></div><div class="main2">
+    <h6>stitlabab2026 | Access control (IAM)</h6>
+    <div class="cmd"><span class="hl"><span class="pin">2</span>＋ Add ▾</span><span>⭳ Download role assignments</span><span>⟳ Refresh</span></div>
+    <div class="menu" style="margin:0 0 8px"><div class="hl"><span class="pin">3</span>Add role assignment</div><div>Add co-administrator</div></div>
+    <div class="tabs"><span>Check access</span><span>Role assignments</span><span>Roles</span><span>Deny assignments</span></div>
+  </div></div></div><figcaption>1 — Access control (IAM); 2 — Add; 3 — Add role assignment.</figcaption></figure>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">portal.azure.com</span></div><div class="body">
+    <h6>Add role assignment</h6>
+    <div class="tabs"><span class="on">Role</span><span>Members</span><span>Conditions</span><span>Review + assign</span></div>
+    <div class="in hl"><span class="pin">1</span>🔍 Storage Blob Data Reader</div>
+    <table class="tbl2"><tr><th>Name</th><th>Description</th></tr><tr><td class="hl"><span class="pin">2</span>Storage Blob Data Reader</td><td>Read and list Azure Storage containers and blobs.</td></tr><tr><td>Storage Blob Data Contributor</td><td>Read, write, and delete Azure Storage containers and blobs.</td></tr></table>
+    <div class="tabs" style="margin-top:12px"><span>Role</span><span class="on">Members</span><span>Conditions</span><span>Review + assign</span></div>
+    <span class="rad on">User, group, or service principal</span><span class="rad">Managed identity</span>
+    <div class="fld"><span>Members</span><span class="hl" style="color:#0067c0"><span class="pin">3</span>＋ Select members</span></div>
+    <table class="tbl2"><tr><td>👥 Storage Readers</td><td class="sub">Group</td></tr></table>
+    <div class="btns" style="justify-content:flex-start"><span class="pin">4</span><span class="b pri hl">Review + assign</span><span class="b">Previous</span><span class="b">Next</span></div>
+  </div></div><figcaption>1 — найти роль; 2 — только чтение; 3 — выбрать группу или человека; 4 — назначить.</figcaption></figure>
+  <p><b>Другой способ — временная ссылка (SAS).</b> Если файл нужно показать человеку без учётной записи: откройте файл → <b>Generate SAS</b> → Permissions: <b>Read</b>, срок — например, 1 день → <b>Generate SAS token and URL</b> → скопируйте <b>Blob SAS URL</b>. По ссылке файл откроется до конца срока. Ссылка — как ключ: кто её получил, тот и читает.</p>
+  <figure class="code"><figcaption>То же в Azure Cloud Shell (значок &gt;_ вверху портала)</figcaption><pre><code>az group create -n rg-it-lab -l northeurope
+az storage account create -n stitlabab2026 -g rg-it-lab -l northeurope --sku Standard_LRS
+# Владельцу подписки (Owner) для работы с файлами через --auth-mode login
+# тоже нужна роль Storage Blob Data Contributor — частая ловушка
+az storage container create --account-name stitlabab2026 -n docs --auth-mode login
+az storage blob upload --account-name stitlabab2026 -c docs -f hello.txt -n hello.txt --auth-mode login
+az role assignment create --assignee test.user@ИМЯ.onmicrosoft.com --role "Storage Blob Data Reader" \
+  --scope $(az storage account show -n stitlabab2026 -g rg-it-lab --query id -o tsv)</code></pre></figure>
+
+  <h4>Шаг 5. Убрать за собой</h4>
+  <p>Когда закончите: <b>Resource groups → rg-it-lab → Delete resource group</b> → введите имя группы → <b>Delete</b>. Удалится всё внутри. Хорошая привычка — в <b>Cost Management → Budgets</b> создать бюджет на 1 € с письмом-предупреждением (<a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets" target="_blank" rel="noopener">как это сделать</a>).</p>
+  <p>Запишите в <code>04-azure/README.md</code>: что создали, какие роли кому выдали и почему именно такие, и чем Reader отличается от Storage Blob Data Reader.</p>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-k="it-4a"><span>Прошёл вводные модули по Azure на Microsoft Learn.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-4b"><span>Создал группу ресурсов, хранилище, контейнер и загрузил файл (или разобрал по картинкам).</span></label></li>
+    <li><label><input type="checkbox" data-k="it-4c"><span>Могу объяснить, как дать человеку доступ только на чтение и чем Reader отличается от Storage Blob Data Reader.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-4d"><span>Удалил группу ресурсов после практики.</span></label></li>
+  </ul>
+
+  <h3 id="chit-linux"><span class="sn">ИТ.5</span>Linux: файлы, логи, процессы</h3>
+  <div class="notes">
+  <p class="simple"><b>Проще говоря:</b> большинство серверов в мире работает на Linux, и управляют ими через терминал. WSL — бесплатная функция Windows, которая запускает настоящий Linux (Ubuntu) прямо внутри Windows, без виртуальной машины и без риска для системы.</p>
+  <p class="src">Источник: <a href="https://learn.microsoft.com/en-us/windows/wsl/install" target="_blank" rel="noopener">Install WSL — Microsoft Learn</a></p>
+  </div>
+  <h4>Шаг 1. Установить Linux: <code>wsl --install</code></h4>
+  <ol>
+    <li>Нажмите <b>Win + X</b> → <b>Terminal (Admin)</b> (от имени администратора) → Yes.</li>
+    <li>Введите <code>wsl --install</code> и нажмите Enter. Windows скачает и установит Ubuntu.</li>
+    <li>Перезагрузите компьютер, когда попросит.</li>
+    <li>После перезагрузки окно Ubuntu откроется само (или: Пуск → <b>Ubuntu</b>). Придумайте имя пользователя (маленькими латинскими буквами) и пароль. При вводе пароля символы не видны — это нормально.</li>
+  </ol>
+  <figure class="shot term"><div class="win"><div class="bar">Administrator: Windows PowerShell<span class="ctl">─ ☐ ✕</span></div><pre><span class="p">PS C:\Windows\system32&gt;</span> <span class="y hl">wsl --install</span>      <span class="pin">1</span>
+Installing: Virtual Machine Platform
+Virtual Machine Platform has been installed.
+Installing: Windows Subsystem for Linux
+Windows Subsystem for Linux has been installed.
+Installing: Ubuntu
+Ubuntu has been installed.
+<span class="hl">The requested operation is successful. Changes will not be effective until the system is rebooted.</span>   <span class="pin">2</span></pre></div>
+  <div class="win" style="margin-top:10px"><div class="bar">Ubuntu<span class="ctl">─ ☐ ✕</span></div><pre>Installing, this may take a few minutes...
+Please create a default UNIX user account. The username does not need to match your Windows username.
+<span class="hl">Enter new UNIX username: anna</span>                           <span class="pin">3</span>
+New password:                                         <span class="c">← символы не видны, так и задумано</span>
+Retype new password:
+passwd: password updated successfully
+Installation successful!
+<span class="p">anna@LAPTOP-ANNA:~$</span> _</pre></div><figcaption>1 — команда установки; 2 — нужна перезагрузка; 3 — первое включение Ubuntu: имя и пароль. Строка <code>anna@LAPTOP-ANNA:~$</code> значит: Linux готов и ждёт команд.</figcaption></figure>
+  <h4>Шаг 2. Восемь команд</h4>
+  <div class="tbl"><table><thead><tr><th>Команда</th><th>Что делает</th><th>Попробуйте</th></tr></thead><tbody>
+    <tr><td><code>ls</code></td><td>Показать файлы в папке</td><td><code>ls -l</code> — подробно, <code>ls -la</code> — со скрытыми</td></tr>
+    <tr><td><code>cd</code></td><td>Перейти в папку</td><td><code>cd /var/log</code>, <code>cd ~</code> — домой, <code>cd ..</code> — выше</td></tr>
+    <tr><td><code>cat</code></td><td>Вывести файл целиком</td><td><code>cat /etc/os-release</code> — какая версия Linux</td></tr>
+    <tr><td><code>grep</code></td><td>Найти строки со словом</td><td><code>grep -i error app.log</code></td></tr>
+    <tr><td><code>tail -f</code></td><td>Показывать новые строки файла по мере появления</td><td><code>tail -f app.log</code>, выход — Ctrl+C</td></tr>
+    <tr><td><code>ps</code></td><td>Список запущенных процессов</td><td><code>ps aux</code></td></tr>
+    <tr><td><code>top</code></td><td>Процессы вживую: кто ест процессор и память</td><td>выход — клавиша <b>q</b></td></tr>
+    <tr><td><code>curl</code></td><td>Отправить запрос к сайту из терминала</td><td><code>curl -I https://www.example.com</code></td></tr>
+  </tbody></table></div>
+  <h4>Шаг 3. Найти слово «error» в файле</h4>
+  <p>Создадим учебный лог-файл и поищем в нём ошибки. Скопируйте блок целиком в окно Ubuntu (вставка — правая кнопка мыши) и нажмите Enter:</p>
+  <figure class="code"><figcaption>Ubuntu: создать учебный лог</figcaption><pre><code>mkdir -p ~/lab &amp;&amp; cd ~/lab
+cat &gt; app.log &lt;&lt;'EOF'
+2026-12-01 09:14:02 INFO  Server started on port 8080
+2026-12-01 09:15:40 INFO  User anna.berzina logged in
+2026-12-01 09:16:05 ERROR Database connection timeout (10.0.2.20:5432)
+2026-12-01 09:16:06 WARN  Retrying connection 1/3
+2026-12-01 09:16:11 INFO  Database connection restored
+2026-12-01 09:20:33 Error Disk C: free space below 5%
+2026-12-01 09:22:10 INFO  User janis.ozols logged in
+2026-12-01 09:25:47 ERROR Printer PRN-2 not responding
+EOF
+ls -l</code></pre></figure>
+  <figure class="shot term"><div class="win"><div class="bar">anna@LAPTOP-ANNA: ~/lab<span class="ctl">─ ☐ ✕</span></div><pre><span class="p">anna@LAPTOP-ANNA:~/lab$</span> <span class="y">grep "ERROR" app.log</span>                <span class="c">← точное совпадение, с учётом регистра</span>
+2026-12-01 09:16:05 ERROR Database connection timeout (10.0.2.20:5432)
+2026-12-01 09:25:47 ERROR Printer PRN-2 not responding
+<span class="p">anna@LAPTOP-ANNA:~/lab$</span> <span class="y hl">grep -i "error" app.log</span>             <span class="pin">1</span>
+2026-12-01 09:16:05 ERROR Database connection timeout (10.0.2.20:5432)
+<span class="hl">2026-12-01 09:20:33 Error Disk C: free space below 5%</span>      <span class="pin">2</span>
+2026-12-01 09:25:47 ERROR Printer PRN-2 not responding
+<span class="p">anna@LAPTOP-ANNA:~/lab$</span> <span class="y">grep -c -i "error" app.log</span>
+<span class="hl">3</span>                                                     <span class="pin">3</span>
+<span class="p">anna@LAPTOP-ANNA:~/lab$</span> <span class="y">grep -n -i "error" app.log</span>
+3:2026-12-01 09:16:05 ERROR Database connection timeout (10.0.2.20:5432)
+6:2026-12-01 09:20:33 Error Disk C: free space below 5%
+8:2026-12-01 09:25:47 ERROR Printer PRN-2 not responding</pre></div><figcaption>1 — <code>-i</code> ищет без учёта больших и маленьких букв; 2 — эту строку без <code>-i</code> мы бы пропустили; 3 — <code>-c</code> считает строки; <code>-n</code> показывает номера строк. Это настоящий вывод этих команд.</figcaption></figure>
+  <h4>Шаг 4. Логи «вживую»: <code>tail -f</code></h4>
+  <ol>
+    <li>В первом окне Ubuntu: <code>cd ~/lab</code> и <code>tail -f app.log</code>. Курсор «зависнет» — команда ждёт новых строк.</li>
+    <li>Откройте второе окно Ubuntu (в Terminal — стрелка ˅ рядом с вкладкой → <b>Ubuntu</b>) и добавьте строку: <code>echo "$(date '+%F %T') ERROR VPN tunnel dropped" &gt;&gt; ~/lab/app.log</code>.</li>
+    <li>В первом окне строка появилась сама. Так администраторы смотрят, что происходит на сервере прямо сейчас. Остановить — <b>Ctrl + C</b>.</li>
+  </ol>
+  <figure class="shot term"><div class="win"><div class="bar">Ubuntu — вкладка 1<span class="ctl">─ ☐ ✕</span></div><pre><span class="p">anna@LAPTOP-ANNA:~/lab$</span> <span class="y">tail -f app.log</span>
+2026-12-01 09:22:10 INFO  User janis.ozols logged in
+2026-12-01 09:25:47 ERROR Printer PRN-2 not responding
+<span class="hl">2026-12-16 10:41:07 ERROR VPN tunnel dropped</span>                 <span class="pin">1</span>
+^C                                                      <span class="c">← Ctrl+C — выйти</span></pre></div><figcaption>1 — новая строка из второго окна появилась без повторного запуска команды.</figcaption></figure>
+  <h4>Шаг 5. Процессы и сайты: <code>ps</code>, <code>top</code>, <code>curl</code></h4>
+  <figure class="shot term"><div class="win"><div class="bar">anna@LAPTOP-ANNA: ~<span class="ctl">─ ☐ ✕</span></div><pre><span class="p">anna@LAPTOP-ANNA:~$</span> <span class="y">ps aux | head -4</span>
+USER   <span class="hl">PID</span> %CPU %MEM    VSZ   RSS TTY   STAT START  TIME COMMAND     <span class="pin">1</span>
+root     1  0.0  0.1 165948 11400 ?     Ss   10:12  0:00 /sbin/init
+root     2  0.0  0.0   2616  1460 ?     Sl   10:12  0:00 /init
+anna   412  0.0  0.0   6204  5144 pts/0 Ss   10:13  0:00 -bash
+<span class="p">anna@LAPTOP-ANNA:~$</span> <span class="y">curl -I https://www.example.com</span>
+<span class="hl">HTTP/2 200</span>                                                <span class="pin">2</span>
+content-type: text/html
+date: Wed, 16 Dec 2026 10:45:12 GMT</pre></div><figcaption>1 — у каждого процесса номер PID; завис процесс — <code>kill PID</code>; 2 — сайт ответил кодом 200 («всё хорошо»). 404 — нет такой страницы, 500 — ошибка на сервере, «Could not resolve host» — не работает DNS.</figcaption></figure>
+  <p><code>top</code> откройте сами: вверху — загрузка процессора и память, ниже процессы по убыванию нагрузки. Клавиша <b>M</b> сортирует по памяти, <b>q</b> — выход.</p>
+  <h4>Шаг 6. Скрипт в проект</h4>
+  <p>Сохраните поиск ошибок как маленькую программу и положите в GitHub. Диск Windows виден из Linux как <code>/mnt/c</code>, поэтому файл можно сразу сохранить в папку проекта.</p>
+  <figure class="code"><figcaption>05-linux/find-errors.sh</figcaption><pre><code>#!/usr/bin/env bash
+# Найти ошибки в лог-файле: ./find-errors.sh app.log
+file="${1:-app.log}"
+if [ ! -f "$file" ]; then echo "Нет файла: $file"; exit 1; fi
+echo "Ошибки в $file:"
+grep -n -i "error" "$file"
+echo "Всего: $(grep -c -i "error" "$file")"</code></pre></figure>
+  <figure class="code"><figcaption>Ubuntu: создать, запустить, скопировать в проект</figcaption><pre><code>cd ~/lab
+nano find-errors.sh            # вставить текст, сохранить: Ctrl+O, Enter; выйти: Ctrl+X
+chmod +x find-errors.sh        # разрешить запуск
+./find-errors.sh app.log
+cp find-errors.sh /mnt/c/Users/ИМЯ/Documents/GitHub/it-support-lab/05-linux/</code></pre></figure>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-k="it-5a"><span>Установил Ubuntu через <code>wsl --install</code>.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-5b"><span>Попробовал ls, cd, cat, grep, tail -f, ps, top, curl.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-5c"><span>Нашёл все строки с «error» в файле, включая написанные по-разному.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-5d"><span>Скрипт <code>find-errors.sh</code> в проекте на GitHub.</span></label></li>
+  </ul>
+
+  <h3 id="chit-intune"><span class="sn">ИТ.6</span>Intune: устройства, политики, программы</h3>
+  <div class="notes">
+  <p class="simple"><b>Проще говоря:</b> групповые политики работают, когда компьютер в офисной сети и в домене. А сотрудники работают из дома, кафе, с личных телефонов. Intune — «пульт управления» всеми рабочими устройствами через интернет.</p>
+  <ul>
+    <li><b>Регистрация (enrollment)</b> — устройство подключается к Intune. Новый ноутбук через <b>Autopilot</b> настраивается сам: сотрудник включает его дома, входит рабочей почтой — и через полчаса всё установлено.</li>
+    <li><b>Политики соответствия (compliance)</b> — правила «здорового» устройства: включено шифрование, есть пароль, Windows обновлена. Не соответствует — <b>условный доступ</b> в Entra ID не пустит к почте.</li>
+    <li><b>Профили конфигурации</b> — настройки: Wi-Fi, VPN, ограничения. Облачная замена GPO.</li>
+    <li><b>Программы</b> — Teams, Office, браузер ставятся сами по группе пользователя.</li>
+    <li><b>Удалённые действия</b> — потерянный ноутбук можно заблокировать или стереть; с личного телефона — удалить только рабочие данные.</li>
+  </ul>
+  <p class="src">Источник: <a href="https://learn.microsoft.com/en-us/intune/fundamentals/what-is-intune" target="_blank" rel="noopener">What is Microsoft Intune?</a></p>
+  </div>
+  <h4>Задание 1. Короткий обзор (бесплатно)</h4>
+  <p>Прочитайте <a href="https://learn.microsoft.com/en-us/intune/fundamentals/what-is-intune" target="_blank" rel="noopener">What is Microsoft Intune?</a> (~15 минут) и пройдите модуль <a href="https://learn.microsoft.com/en-us/training/modules/intro-to-endpoint-manager/" target="_blank" rel="noopener">Introduction to Microsoft Intune</a> (~30 минут). Видео про Intune — на бесплатном YouTube-канале Microsoft <a href="https://www.youtube.com/@MSFTMechanics" target="_blank" rel="noopener">Microsoft Mechanics</a> (поиск по каналу: Intune).</p>
+  <figure class="shot"><div class="win"><div class="bar"><span class="url">intune.microsoft.com</span></div><div class="azbar">Microsoft Intune admin center</div><div class="cols"><div class="nav"><div>Home</div><div>Dashboard</div><div class="on"><span class="pin">1</span>Devices</div><div><span class="pin">2</span>Apps</div><div>Endpoint security</div><div>Reports</div><div>Users</div><div>Groups</div></div><div class="main2">
+    <h6>Devices | All devices</h6>
+    <table class="tbl2"><tr><th>Device</th><th>OS</th><th>Compliance</th><th>Primary user</th></tr><tr><td>LAPTOP-ANNA</td><td>Windows</td><td class="ok2">Compliant</td><td>Anna Berzina</td></tr><tr><td class="hl"><span class="pin">3</span>LAPTOP-JANIS</td><td>Windows</td><td class="err2">Not compliant</td><td>Janis Ozols</td></tr><tr><td>iPhone-Anna</td><td>iOS</td><td class="ok2">Compliant</td><td>Anna Berzina</td></tr></table>
+    <div class="cmd" style="margin-top:8px;border:0"><span>Sync</span><span>Restart</span><span>Retire</span><span>Wipe</span></div>
+  </div></div></div><figcaption>Так выглядит работа в Intune: 1 — устройства и их состояние; 2 — программы для установки; 3 — ноутбук не соответствует правилам (например, выключено шифрование): условный доступ не пустит с него к почте, пока это не исправят. Внизу — удалённые действия.</figcaption></figure>
+  <h4>Задание 2. Объяснить в двух предложениях, зачем Intune компании</h4>
+  <p>Запишите в <code>06-intune/README.md</code>.</p>
+  <details class="sol"><summary>Показать пример ответа</summary><p>«Intune позволяет из облака управлять всеми рабочими ноутбуками и телефонами, где бы они ни находились: настраивать их, ставить программы, требовать шифрование и обновления. Так компания защищает данные — к почте пускают только безопасные устройства, а потерянное можно стереть — и быстрее готовит технику для новых сотрудников».</p></details>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-k="it-6a"><span>Прочитал обзор Intune и прошёл вводный модуль.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-6b"><span>Объяснил в двух предложениях, зачем нужен Intune.</span></label></li>
+  </ul>
+
+  <h3 id="chit-interview"><span class="sn">ИТ.7</span>Репетиция собеседования</h3>
+  <p>На собеседовании проверяют не столько знание всех команд, сколько <b>порядок мысли</b>. Используйте одну схему для любого вопроса «что вы сделаете, если…»:</p>
+  <div class="it-flow"><span>1. Уточнить</span><i>→</i><span>2. Проверить простое</span><i>→</i><span>3. Найти причину</span><i>→</i><span>4. Исправить</span><i>→</i><span>5. Записать</span><i>→</i><span>6. Передать дальше, если нужно</span></div>
+  <h4>Как репетировать</h4>
+  <ol>
+    <li>Прочитайте вопрос. Не подглядывая в пример, ответьте <b>вслух</b> и запишите себя на диктофон телефона: 1,5–2 минуты на вопрос.</li>
+    <li>Прослушайте: прошли ли вы все шесть шагов схемы? Назвали ли конкретные команды и инструменты?</li>
+    <li>Откройте пример ответа, сравните и запишите свою улучшенную версию в <code>07-interview/answers.md</code>.</li>
+    <li>Через 1, 3 и 7 дней повторите — уже без записей.</li>
+  </ol>
+  <div class="box task"><h4>Вопрос 1. Пользователь не может войти в компьютер. Что делаете?</h4>
+    <details class="sol"><summary>Показать пример ответа</summary><ol>
+      <li><b>Уточнить:</b> какой текст ошибки (попросить фото экрана)? Один компьютер или все? Только этот человек или и другие? Офис или дом, есть ли сеть?</li>
+      <li><b>Простое:</b> Caps Lock и раскладка клавиатуры, правильный логин (с доменом <code>LAB\</code>), не истёк ли пароль.</li>
+      <li><b>Причина:</b> в AD (dsa.msc или <code>Get-ADUser имя -Properties LockedOut, Enabled, PasswordExpired</code>) — заблокирована ли запись, отключена ли, истёк ли пароль. Ошибка «trust relationship failed» — сломалась связь компьютера с доменом. Компьютер вне сети пускает только по сохранённому, старому паролю.</li>
+      <li><b>Исправить:</b> после проверки личности — разблокировать, сбросить пароль со сменой при входе; при ошибке доверия — заново подключить компьютер к домену.</li>
+      <li><b>Записать</b> причину и решение в заявку. Если блокировки повторяются — искать, где сохранён старый пароль (телефон с почтой, подключённый диск).</li>
+      <li><b>Передать дальше,</b> если вход не работает у многих (контроллер домена, сеть), — системным администраторам.</li>
+    </ol></details>
+  </div>
+  <div class="box task"><h4>Вопрос 2. Не работает VPN. Что проверите?</h4>
+    <details class="sol"><summary>Показать пример ответа</summary><p>Иду по своему чек-листу из §ИТ.1: уточняю текст ошибки и что именно не работает (не подключается или подключается, но ресурсы недоступны) → проверяю обычный интернет без VPN → учётную запись, пароль, MFA и время на компьютере → сеть, из которой подключаются (гостиничный Wi-Fi может блокировать VPN) → версию и профиль клиента → при подключённом VPN: <code>ipconfig /all</code>, <code>nslookup</code> внутреннего имени, <code>ping</code> по IP. Записываю результат; если проблема у многих — передаю сетевой команде с результатами проверок.</p></details>
+  </div>
+  <div class="box task"><h4>Вопрос 3. Завтра выходит новый сотрудник. Что подготовите?</h4>
+    <details class="sol"><summary>Показать пример ответа</summary><p>Работаю по заявке от HR с данными и списком доступов. Учётная запись в AD/Entra ID по стандарту имён, временный пароль со сменой при входе → группы отдела (через них — доступ к папкам, Teams, приложениям) → лицензия Microsoft 365, проверка почтового ящика → ноутбук: зарегистрирован в Intune/Autopilot, программы и обновления стоят, тестовый вход → инструкция по MFA, пропуск, телефон, гарнитура → логин и пароль передаю безопасным способом → записываю в заявку. В первый день помогаю настроить MFA и проверяю, что всё открывается.</p></details>
+  </div>
+  <div class="box task"><h4>Вопрос 4. Сайт открывается не у всех. Как найдёте причину?</h4>
+    <details class="sol"><summary>Показать пример ответа</summary><ol>
+      <li><b>Уточнить:</b> у кого не открывается, у кого открывается? Что общего у первых: офис или дом, Wi-Fi или кабель, VPN, браузер, отдел? Какая ошибка — «сайт не найден» (DNS), «время ожидания истекло» (сеть), ошибка сертификата, 403 (права)?</li>
+      <li><b>Простое:</b> другой браузер или режим инкогнито, <code>ipconfig /flushdns</code>, тот же сайт с телефона через мобильный интернет.</li>
+      <li><b>Причина:</b> на компьютерах «с проблемой» и «без» сравнить <code>nslookup site.com</code> — если адреса разные, виноват DNS (разные DNS-серверы, старая запись в кэше после переезда сайта). Затем <code>ping</code>/<code>tracert</code> по IP, <code>curl -I</code> — отвечает ли сервер. Ещё прокси, фаервол, фильтр контента, неверное время на компьютере (сертификаты).</li>
+      <li><b>Исправить</b> найденное: DNS-запись, правило фаервола, настройки прокси.</li>
+      <li><b>Записать</b> общий признак и решение. <b>Передать</b> сетевой команде или владельцу сайта с результатами проверок, если причина у них.</li>
+    </ol></details>
+  </div>
+  <div class="box task"><h4>Вопрос 5. Расскажите о сложной проблеме, которую вы решили</h4>
+    <p>Готовьте историю заранее по схеме <b>STAR</b>: <b>S</b>ituation — что за ситуация; <b>T</b>ask — что требовалось от вас; <b>A</b>ction — что вы сделали по шагам (главная часть, больше половины рассказа); <b>R</b>esult — результат с фактом и чему научились. Историю можно взять из этой главы: например, как домен не находился из-за неверного DNS.</p>
+    <details class="sol"><summary>Показать пример ответа</summary><p>«<b>S:</b> Когда я поднимал учебный домен, второй компьютер не мог к нему подключиться: ошибка “An Active Directory Domain Controller for the domain could not be contacted”. <b>T:</b> Нужно было понять, почему компьютер не видит домен, хотя сеть работает. <b>A:</b> Сначала проверил простое: <code>ping 10.0.2.10</code> — сервер отвечал, значит сеть в порядке. Тогда проверил DNS: <code>nslookup lab.local</code> на клиенте не находил домен. В <code>ipconfig /all</code> увидел, что DNS-сервером указан шлюз, а не контроллер домена, — а клиенты ищут домен через DNS. Указал DNS-сервером 10.0.2.10, сделал <code>ipconfig /flushdns</code> — <code>nslookup</code> начал отвечать. <b>R:</b> Компьютер вошёл в домен за минуту. Я добавил это в чек-лист и теперь при любой проблеме с доменом первым делом проверяю DNS».</p></details>
+  </div>
+  <ul class="todo">
+    <li><label><input type="checkbox" data-k="it-7a"><span>Ответил вслух на все пять вопросов и прослушал запись.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-7b"><span>Каждый ответ проходит по схеме из шести шагов.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-7c"><span>Подготовил свою историю по STAR.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-7d"><span>Повторил ответы через 1, 3 и 7 дней.</span></label></li>
+  </ul>
+
+  <h4>Завершение проекта: README</h4>
+  <p>Главная страница репозитория — то, что увидит работодатель. Замените текст <code>README.md</code> и сделайте последний commit и push:</p>
+  <figure class="code"><figcaption>README.md</figcaption><pre><code># IT Support Lab
+
+Hands-on practice for an IT support / system administrator role.
+
+| Topic | What I did |
+|---|---|
+| [Networking](01-network) | ipconfig, ping, nslookup, tracert; checklists for "no internet" and VPN; PowerShell diagnostic script |
+| [Active Directory](02-active-directory) | Windows Server 2022 in VirtualBox, domain lab.local, users, groups, password reset, GPO |
+| [Entra ID &amp; M365](03-entra-m365) | Entra ID vs AD, onboarding and offboarding checklists |
+| [Azure](04-azure) | Resource group, Blob Storage, RBAC: read-only access for a colleague |
+| [Linux](05-linux) | WSL, core commands, log search script |
+| [Intune](06-intune) | Why companies use Intune |
+| [Interview](07-interview) | Troubleshooting answers: clarify, check basics, find cause, fix, document, escalate |</code></pre></figure>
+
+  <aside class="box fact"><h4>Интересный факт</h4><p>Самая частая заявка в службу поддержки почти любой компании — сброс пароля. Поэтому компании включают в Entra ID самостоятельный сброс пароля (SSPR): человек сбрасывает пароль сам, подтвердив личность через MFA, а поддержка занимается более сложными задачами.</p></aside>
+
+  <div class="box quiz"><h4>Проверь себя</h4>
+    <details><summary>Компьютер получил адрес 169.254.12.7. Что это значит?</summary><p>DHCP-сервер не ответил, и Windows назначила адрес сама. С таким адресом компьютер не выйдет ни к роутеру, ни в интернет. Проверить подключение (Wi-Fi/кабель), сделать <code>ipconfig /renew</code>, проверить роутер или DHCP-сервер.</p></details>
+    <details><summary><code>ping 8.8.8.8</code> работает, а сайты не открываются. Где проблема?</summary><p>В DNS: выход в интернет есть, но имена не превращаются в адреса. Проверить <code>nslookup</code>, какой DNS указан в <code>ipconfig /all</code>, сделать <code>ipconfig /flushdns</code>.</p></details>
+    <details><summary>Почему контроллеру домена нужен постоянный IP и почему клиенты должны использовать его как DNS?</summary><p>Компьютеры находят контроллер домена через записи DNS. Если адрес сервера меняется, записи устаревают. Если у клиента указан другой DNS (например, роутер), тот не знает записей домена, и клиент не найдёт контроллер.</p></details>
+    <details><summary>Чем отключение учётной записи отличается от удаления?</summary><p>Отключённая запись не может войти, но сохраняет группы, права и данные — её можно включить обратно. Удаление теряет всё это (вернуть можно, только если включена корзина AD).</p></details>
+    <details><summary>Почему права дают группе, а не каждому человеку?</summary><p>Новому сотруднику достаточно добавить его в группу, уволенного — убрать из неё. Сразу видно, у кого какой доступ, и ничего не «забывается» на отдельных людях.</p></details>
+  </div>
+
+  <h3 id="chit-test"><span class="sn">ИТ.8</span>Тест для самопроверки</h3>
+  <div class="quiz" data-quiz="24"></div>
+
+  <div class="box skills"><h4>Чек-лист навыков</h4><ul class="todo">
+    <li><label><input type="checkbox" data-k="it-s1"><span>По выводу <code>ipconfig /all</code> называю IP, маску, шлюз, DNS и понимаю, откуда они взялись.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-s2"><span>Ищу причину «нет интернета» по порядку: адрес → шлюз → 8.8.8.8 → DNS.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-s3"><span>Поднимаю домен AD с нуля и управляю пользователями, группами и GPO — окнами и PowerShell.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-s4"><span>Объясняю разницу AD и Entra ID, зачем лицензии и MFA.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-s5"><span>Выдаю доступ в Azure через роль с минимальными правами.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-s6"><span>Работаю в терминале Linux и ищу ошибки в логах.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-s7"><span>Отвечаю на вопросы собеседования по схеме из шести шагов.</span></label></li>
+    <li><label><input type="checkbox" data-k="it-s8"><span>Проект <code>it-support-lab</code> на GitHub заполнен, с README.</span></label></li>
+  </ul></div>
+</section>
+
 
 <div class="part-h" data-part="Подготовка">Подготовка</div>
 
@@ -4259,7 +5282,7 @@ Link to Swagger UI / OpenAPI file.
   const GLOSS = [["проб\\p{L}* (?:liveness|readiness)|liveness|readiness", "Пробы", "Проверки Kubernetes: liveness — «жив ли», readiness — «готов ли принимать запросы»."], ["внедрени\\p{L}* зависимост\\p{L}*", "Внедрение зависимостей", "Объект не создаёт нужных помощников сам, а получает их готовыми (обычно через конструктор)."], ["нагрузочн\\p{L}* тест\\p{L}*", "Нагрузочный тест", "Проверка, выдержит ли система много пользователей одновременно."], ["первичн\\p{L}* ключ\\p{L}*", "Первичный ключ", "Уникальный номер строки в таблице, как номер паспорта."], ["тест\\p{L}* JUnit|JUnit", "JUnit", "Самая популярная библиотека для тестов на Java: методы с @Test проверяют, что код работает правильно."], ["внешн\\p{L}* ключ\\p{L}*", "Внешний ключ", "Столбец, который ссылается на строку другой таблицы."], ["часов\\p{L}* пояс\\p{L}*", "Часовой пояс", "Правила местного времени региона, включая переход на летнее время. Для Латвии — Europe/Riga."], ["pull request\\p{L}*|PR", "Pull request", "Запрос «влейте мои изменения из ветки в основной код». На GitHub в нём обсуждают и проверяют код."], ["бин(?:ы|ов|ами|ам)?", "Бин", "Объект, который создаёт и хранит Spring и передаёт тем, кому он нужен."], ["аутентификаци\\p{L}*", "Аутентификация", "Проверка «кто вы?» — вход по логину и паролю."], ["OpenID Connect|OIDC", "OpenID Connect", "Надстройка над OAuth 2.0 для входа пользователей: сообщает, кто вошёл."], ["образ(?:а|ы|ов|е)?", "Образ", "Шаблон («рецепт с продуктами»), из которого запускают контейнеры."], ["рефакторинг\\p{L}*", "Рефакторинг", "Улучшение устройства кода без изменения того, что он делает."], ["микросервис\\p{L}*", "Микросервис", "Небольшая независимая программа со своей задачей и своей базой; вместе они образуют систему."], ["идемпотентн\\p{L}*", "Идемпотентность", "Повтор действия не меняет результат. Как кнопка лифта: нажать дважды — лифт приедет один раз."], ["компилятор\\p{L}*", "Компилятор", "Программа, которая переводит написанный человеком код в форму, понятную компьютеру."], ["репозитори\\p{L}*", "Репозиторий", "Папка проекта вместе со всей историей изменений. На GitHub — страница проекта."], ["авторизаци\\p{L}*", "Авторизация", "Проверка «что вам можно?» — права на действия."], ["библиотек\\p{L}*", "Библиотека", "Готовый чужой код, который подключают к своему проекту, чтобы не писать всё с нуля."], ["фреймворк\\p{L}*", "Фреймворк", "Большая библиотека, которая задаёт «каркас» приложения: вы заполняете его своим кодом, а остальное он делает сам."], ["Spring Security", "Spring Security", "Часть Spring, которая отвечает за вход и права доступа."], ["транзакци\\p{L}*", "Транзакция", "Группа действий с базой, которая выполняется целиком или не выполняется вовсе."], ["компонент\\p{L}*", "Компонент", "Кирпичик интерфейса со своей разметкой и логикой (Angular, React). У record «компонентами» называют его поля."], ["OAuth(?: 2\\.0)?", "OAuth 2.0", "Стандарт выдачи доступа: так работает «Войти через Google»."], ["контейнер\\p{L}*", "Контейнер", "Изолированная «коробка» с программой и всем, что ей нужно; запускается одинаково везде."], ["консьюмер\\p{L}*", "Консьюмер", "Программа, которая читает сообщения из Kafka."], ["Circuit Breaker", "Circuit Breaker", "«Предохранитель»: если сервис постоянно падает, временно перестать к нему обращаться."], ["терминал\\p{L}*", "Терминал", "Окно, где вводят команды текстом вместо нажатия кнопок. Как открыть — в §0.1."], ["аннотаци\\p{L}*", "Аннотация", "Метка со знаком @ над классом или методом (например, @Test). Подсказывает фреймворку, что с этим делать."], ["O-нотаци\\p{L}*", "O-нотация", "Способ сказать, как растёт время работы программы при росте данных: O(1) — не растёт, O(n) — растёт пропорционально."], ["Testcontainers", "Testcontainers", "Библиотека, которая на время теста сама запускает настоящую базу (или Kafka) в Docker."], ["GitHub Actions", "GitHub Actions", "Встроенный в GitHub «робот», который по каждому изменению сам собирает проект и запускает тесты."], ["фронтенд\\p{L}*", "Фронтенд", "Часть приложения, которую видит пользователь: страницы, кнопки, формы в браузере."], ["эндпоинт\\p{L}*", "Эндпоинт", "Конкретный адрес API вместе с методом, например GET /api/tasks."], ["валидаци\\p{L}*", "Валидация", "Проверка входных данных: не пустое ли поле, правильный ли формат."], ["Docker Compose", "Docker Compose", "Запуск нескольких контейнеров одной командой по файлу docker-compose.yml."], ["Kubernetes|K8s", "Kubernetes", "Система, которая запускает контейнеры на многих серверах и следит, чтобы всё работало."], ["Swagger\\p{L}*", "Swagger UI", "Страница, которая из описания OpenAPI делает кнопки для проверки API прямо в браузере."], ["ProblemDetail", "ProblemDetail", "Стандартный формат описания ошибки в ответе API (RFC 9457)."], ["миграци\\p{L}*", "Миграция", "Файл с изменением структуры базы (создать таблицу, добавить столбец), применяется по порядку."], ["инъекци\\p{L}*", "Инъекция", "Атака, когда ввод пользователя становится частью кода (SQL) и меняет его смысл."], ["OpenTelemetry", "OpenTelemetry", "Стандарт для трассировки: видно путь запроса через все сервисы."], ["монолит\\p{L}*", "Монолит", "Приложение, где вся логика в одной программе."], ["партици\\p{L}*", "Партиция", "Часть топика Kafka; порядок сообщений гарантирован внутри неё."], ["коммит\\p{L}*", "Коммит", "Сохранённый «снимок» изменений с подписью, что сделано. История проекта — цепочка коммитов."], ["сервер\\p{L}*", "Сервер", "Программа (или компьютер), которая принимает запросы и отвечает на них. «Кухня ресторана»."], ["бэкенд\\p{L}*", "Бэкенд", "Серверная часть приложения: логика, база данных, API. Пользователь её не видит."], ["прокси\\p{L}*", "Прокси", "Посредник, который принимает запрос и пересылает его дальше, например с порта 4200 на 8080."], ["индекс\\p{L}*", "Индекс", "В базе — «алфавитный указатель» для быстрого поиска строк. В списке — номер элемента."], ["сигнал\\p{L}*", "Сигнал", "В Angular — ячейка со значением: при изменении экран обновляется сам."], ["метрик\\p{L}*", "Метрика", "Числовой показатель работы: запросов в секунду, время ответа, число ошибок."], ["спринт\\p{L}*", "Спринт", "Короткий период работы команды (1–4 недели) с понятной целью."], ["лямбд\\p{L}*", "Лямбда", "Короткая безымянная функция: x -> x * 2 значит «возьми x и верни x·2»."], ["Spring Boot", "Spring Boot", "Фреймворк для быстрого создания серверов на Java: многое настраивает сам."], ["токен\\p{L}*", "Токен", "Цифровой «пропуск», который выдают после входа и прикладывают к каждому запросу."], ["топик\\p{L}*", "Топик", "«Канал» в Kafka, куда пишут события одного вида."], ["API Gateway", "API Gateway", "Единый вход в систему: принимает все запросы и направляет нужному сервису."], ["Stream API", "Stream API", "Способ обрабатывать списки как конвейер: отфильтровать, преобразовать, собрать — без ручных циклов."], ["BigDecimal", "BigDecimal", "Тип Java для точных десятичных чисел — для денег. double для денег не подходит: даёт ошибки округления."], ["ArrayDeque", "ArrayDeque", "Класс Java для стопки (стек) и очереди."], ["Playwright", "Playwright", "Инструмент, который сам открывает браузер и нажимает кнопки, как пользователь, — для e2e-тестов."], ["ветк\\p{L}*", "Ветка", "Отдельная линия изменений: в ней можно работать над задачей, не трогая основной код (main)."], ["PostgreSQL", "PostgreSQL", "Бесплатная и очень популярная реляционная база данных."], ["JavaScript", "JavaScript", "Язык программирования браузера: оживляет страницу."], ["TypeScript", "TypeScript", "JavaScript с типами: многие ошибки видны ещё до запуска."], ["Observable", "Observable", "Поток значений во времени, на который подписываются. Как подписка на рассылку."], ["Dockerfile", "Dockerfile", "Текстовый рецепт сборки образа: с чего начать, что положить, что запускать."], ["Deployment", "Deployment", "Объект Kubernetes: «держи N копий приложения и обновляй их»."], ["Prometheus", "Prometheus", "Система сбора метрик (числовых показателей) работы приложений."], ["кэш\\p{L}*", "Кэш", "Сохранённая копия данных, чтобы не загружать их заново."], ["Hibernate", "Hibernate", "Самая популярная реализация JPA: сама пишет SQL за вас."], ["хук\\p{L}*", "Хук", "Функция React, начинающаяся с use (useState, useEffect), — даёт компоненту состояние и другие возможности."], ["Terraform", "Terraform", "Инструмент «инфраструктура как код»: облачные ресурсы описываются файлами."], ["Optional", "Optional", "«Коробка», в которой значение может быть или не быть. Помогает не забыть случай «результата нет»."], ["Actuator", "Actuator", "Модуль Spring Boot, который даёт служебные адреса: здоровье, метрики (/actuator/health)."], ["GROUP BY", "GROUP BY", "Разложить строки по группам и для каждой посчитать итог (count, sum, avg)."], ["Node\\.js", "Node.js", "Программа, которая выполняет JavaScript вне браузера. Нужна для инструментов фронтенда."], ["Keycloak", "Keycloak", "Бесплатный сервер входа: хранит пользователей и роли, выдаёт токены."], ["HashMap", "HashMap", "Словарь «ключ → значение» в Java: очень быстро находит значение по ключу."], ["Mockito", "Mockito", "Библиотека для «заглушек»: подменяет настоящий объект упрощённым, чтобы тестировать код по частям."], ["OpenAPI", "OpenAPI", "Стандартный файл-описание API: какие есть адреса, что принимают и возвращают."], ["DBeaver", "DBeaver", "Бесплатная программа, чтобы смотреть таблицы базы и выполнять SQL-запросы."], ["Angular", "Angular", "Фреймворк от Google для больших веб-приложений на TypeScript."], ["kubectl", "kubectl", "Команда для управления Kubernetes из терминала."], ["Grafana", "Grafana", "Программа для графиков и дашбордов по метрикам."], ["Gradle", "Gradle", "Программа сборки: скачивает библиотеки, компилирует проект, запускает тесты. Команды — ./gradlew …"], ["record", "record", "Короткая запись класса-носителя данных в Java: поля, конструктор и сравнение создаются автоматически."], ["sealed", "sealed", "«Запечатанный» класс или интерфейс: заранее перечислено, кто может быть его наследником."], ["GitHub", "GitHub", "Сайт, где хранят Git-репозитории в интернете, работают командой и показывают код работодателям."], ["README", "README", "Главный файл описания проекта: что это, как запустить. GitHub показывает его на странице репозитория."], ["Flyway", "Flyway", "Инструмент, который применяет миграции базы по порядку и помнит, какие уже применены."], ["Docker", "Docker", "Программа для запуска приложений в контейнерах."], ["Outbox", "Outbox", "Сначала записать сообщение в свою базу, потом отдельно отправить — так ничего не теряется."], ["Maven", "Maven", "Ещё одна популярная программа сборки Java-проектов, как Gradle."], ["merge", "Merge", "Слияние: изменения из одной ветки переносятся в другую."], ["CI/CD", "CI/CD", "Автоматическая проверка (CI) и выкладка (CD) кода после каждого изменения."], ["HTTPS", "HTTPS", "HTTP с шифрованием: никто по дороге не прочитает и не подменит данные."], ["React", "React", "Библиотека для интерфейсов: компоненты — это функции, возвращающие разметку."], ["props", "props", "Входные данные компонента React от родителя, как параметры функции."], ["OWASP", "OWASP", "Некоммерческое сообщество по безопасности веб-приложений; его списки и шпаргалки — стандарт."], ["Kafka", "Kafka", "Система обмена сообщениями: хранит события по порядку, сервисы их читают."], ["Agile", "Agile", "Подход к работе короткими циклами с частой обратной связью."], ["Scrum", "Scrum", "Самый известный способ работать по Agile: спринты, роли, встречи."], ["REST", "REST", "Распространённый стиль API: ресурсы по адресам (/tasks/7) и действия через HTTP-методы GET, POST, PUT, DELETE."], ["HTTP", "HTTP", "Протокол, по которому браузер и сервер обмениваются запросами и ответами."], ["JSON", "JSON", "Текстовый формат данных: {\"name\": \"Анна\", \"age\": 30}. Им обмениваются фронтенд и сервер."], ["YAML", "YAML", "Формат файлов настроек: «ключ: значение», вложенность задаётся отступами пробелами."], ["CORS", "CORS", "Правило браузера: страница с одного адреса не может без разрешения обращаться к API на другом."], ["CRUD", "CRUD", "Четыре базовых действия с данными: создать, прочитать, изменить, удалить."], ["JOIN", "JOIN", "Склейка двух таблиц по общему значению, например задачи + их проекты."], ["NULL", "NULL", "«Значения нет». Не ноль и не пустая строка, а отсутствие значения."], ["N\\+1", "N+1", "Ошибка производительности: 1 запрос за списком и ещё по запросу на каждый элемент."], ["HTML", "HTML", "Язык разметки: из чего состоит страница — заголовки, кнопки, поля."], ["RxJS", "RxJS", "Библиотека для потоков событий во времени (ввод, ответы сервера)."], ["Vite", "Vite", "Быстрый инструмент для создания и запуска фронтенд-проекта (React)."], ["PKCE", "PKCE", "Защита входа для браузерных и мобильных приложений: украденный код нельзя использовать."], ["CSRF", "CSRF", "Атака, при которой чужой сайт отправляет запрос от имени вошедшего пользователя."], ["Helm", "Helm", "Менеджер «пакетов» для Kubernetes: устанавливает готовые наборы манифестов."], ["Saga", "Saga", "Длинная операция из шагов в разных сервисах; при ошибке шаги отменяются компенсациями."], ["SAFe", "SAFe", "Способ применять Agile в больших компаниях, где много команд работают вместе."], ["IDE", "IDE", "Программа для написания кода: подсвечивает ошибки, подсказывает и запускает программы. У нас — IntelliJ IDEA и VS Code."], ["JDK", "JDK", "Java Development Kit — набор для разработки на Java: компилятор и среда выполнения."], ["JVM", "JVM", "Java Virtual Machine — «виртуальный компьютер», который выполняет программы на Java одинаково на любой системе."], ["LTS", "LTS", "Long-Term Support — версия с долгой поддержкой: её годами исправляют, поэтому её выбирают для работы."], ["e2e", "e2e", "End-to-end — проверка всего сценария целиком: от нажатия кнопки в браузере до записи в базу."], ["Git", "Git", "Программа, которая запоминает историю изменений кода. Можно вернуться к любой версии."], ["API", "API", "Набор правил, по которым одна программа может обращаться к другой. «Меню ресторана»."], ["DTO", "DTO", "Простой объект для передачи данных между сервером и клиентом — отдельно от внутренних классов."], ["SQL", "SQL", "Язык запросов к базе данных: найти, добавить, изменить, удалить строки."], ["JPA", "JPA", "Стандарт Java для работы с базой через объекты: класс ↔ таблица, объект ↔ строка."], ["ORM", "ORM", "Подход «объекты вместо SQL»: библиотека переводит объекты в строки таблиц и обратно."], ["CSS", "CSS", "Язык стилей: как выглядит страница — цвета, размеры, отступы."], ["SPA", "SPA", "Single Page Application — сайт-приложение, который меняет содержимое без перезагрузки страницы."], ["JSX", "JSX", "Запись разметки, похожей на HTML, прямо в коде React."], ["npm", "npm", "Менеджер пакетов JavaScript: скачивает библиотеки (npm install)."], ["JWT", "JWT", "Популярный формат токена: внутри данные о пользователе и подпись от подделки."], ["IAM", "IAM", "Identity and Access Management — управление пользователями и их доступом."], ["XSS", "XSS", "Атака, при которой чужой JavaScript выполняется на вашей странице."], ["Pod", "Pod", "Самая маленькая единица в Kubernetes: один или несколько контейнеров вместе."], ["AWS", "AWS", "Amazon Web Services — крупнейшее облако: арендованные серверы, базы и сервисы."], ["MVP", "MVP", "Минимальная версия продукта, которая уже решает главную задачу."], ["ADR", "ADR", "Короткая запись о важном архитектурном решении: что решили и почему."], ["UTC", "UTC", "Всемирное время без летних переводов; в нём удобно хранить моменты."]];
   (function terms() {
     const re = new RegExp('(?<![\\p{L}\\p{N}_\\-/.])(?:' + GLOSS.map(g => '(' + g[0] + ')').join('|') + ')(?![\\p{L}\\p{N}_])', 'giu');
-    const SKIP = 'code,pre,a,button,h1,h2,h3,h4,h5,summary,.quiz,.term,figcaption,.tag,.th-tag,.ch-num,.toc,.side,.pager,.qz-q,.qz-opt';
+    const SKIP = 'code,pre,a,button,h1,h2,h3,h4,h5,summary,.quiz,.term,figcaption,.tag,.th-tag,.ch-num,.toc,.side,.pager,.qz-q,.qz-opt,.shot';
     const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT, {
       acceptNode: n => (!n.nodeValue.trim() || n.parentElement.closest(SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -4359,7 +5382,7 @@ Link to Swagger UI / OpenAPI file.
 
 
   // ---------- тесты: бесконечные попытки, результат в %, разбор; лучший результат — state['qzN'] ----------
-  const QUIZ = {"12": [{"q": "Что возвращает <code>useState(0)</code>?", "a": ["Число 0", "Массив: текущее значение и функцию для его изменения", "Объект с методами get и set", "Promise"], "c": 1, "why": "Обычно его сразу разбирают: <code>const [count, setCount] = useState(0)</code>."}, {"q": "Зачем элементам списка нужен <code>key</code>?", "a": ["Для стилей", "Чтобы React узнавал элементы между отрисовками", "Для сортировки", "Для доступности"], "c": 1, "why": "Стабильный key (id из данных) позволяет обновить только изменённые элементы и не перепутать их состояние."}, {"q": "Когда выполняется <code>useEffect(fn, [])</code>?", "a": ["Перед каждой отрисовкой", "Один раз после первой отрисовки компонента", "При каждом изменении любого state", "Никогда"], "c": 1, "why": "Пустой массив зависимостей — «после монтирования». В режиме разработки со StrictMode React специально запускает эффект дважды, чтобы найти ошибки очистки."}, {"q": "Можно ли вызывать хук внутри <code>if</code>?", "a": ["Да, если условие редко меняется", "Нет: хуки вызываются в одном и том же порядке на верхнем уровне компонента", "Только useEffect", "Только в классовых компонентах"], "c": 1, "why": "React сопоставляет состояние с хуками по порядку вызова. Условный хук этот порядок ломает."}, {"q": "<code>count</code> равен 0. В обработчике трижды вызвали <code>setCount(count + 1)</code>. Каким станет count?", "a": ["3", "1", "0", "Будет ошибка"], "c": 1, "why": "Все три вызова видят count = 0 из текущей отрисовки. Чтобы получить 3, используйте <code>setCount(c =&gt; c + 1)</code>."}, {"q": "Что такое props?", "a": ["Внутреннее состояние компонента", "Входные данные от родителя, доступные только для чтения", "Глобальные переменные", "CSS-свойства"], "c": 1, "why": "Менять props внутри компонента нельзя: данные текут сверху вниз, а изменения идут через функции-колбэки от родителя."}, {"q": "Для чего TanStack Query?", "a": ["Для стилей", "Для серверного состояния: загрузка, кэш, повтор, отмена, обновление", "Для маршрутов", "Для анимаций"], "c": 1, "why": "Он избавляет от ручного useEffect + useState для каждого запроса и даёт кэш по ключу запроса."}, {"q": "Чем по сути React отличается от Angular?", "a": ["React быстрее всегда", "React — библиотека интерфейса, маршруты, формы и HTTP берут отдельными библиотеками; Angular — фреймворк, где всё встроено", "Angular не поддерживает TypeScript", "React работает только на сервере"], "c": 1, "why": "Поэтому в React-проектах больше выбора и решений «как устроить», а в Angular — больше единообразия между проектами."}], "11": [{"q": "Что такое MVP?", "a": ["Первая версия со всеми задуманными функциями", "Минимальная версия, которая решает главную проблему и проверяет, нужен ли продукт", "Прототип только из макетов", "Версия для инвесторов"], "c": 1, "why": "MVP — способ быстро узнать, решает ли продукт реальную проблему, прежде чем тратить месяцы на функции, которые могут оказаться не нужны."}, {"q": "Как надёжнее всего не допустить двух записей на одно время?", "a": ["Проверить в Java, что слот свободен, и потом сохранить", "Ограничение в базе (exclusion constraint) и обработка ошибки", "Отключить кнопку на фронтенде после нажатия", "Сохранять записи раз в минуту пачкой"], "c": 1, "why": "Проверка в коде и вставка — две операции, между ними успеет вклиниться другой запрос. Ограничение в базе срабатывает атомарно для всех экземпляров приложения."}, {"q": "Какой статус HTTP вернуть, если выбранное время уже заняли?", "a": ["400 Bad Request", "404 Not Found", "409 Conflict", "500 Internal Server Error"], "c": 2, "why": "409 означает конфликт с текущим состоянием ресурса. Клиенту стоит обновить список слотов и выбрать другое время."}, {"q": "Как правильно хранить время записи?", "a": ["В местном времени мастера как текст", "В UTC (timestamptz), а переводить в местное только для показа", "В миллисекундах без часового пояса, «как на сервере»", "В часовом поясе браузера клиента"], "c": 1, "why": "UTC не знает перехода на летнее время и одинаков для всех серверов. Местное время зависит от зоны и правил, которые меняются."}, {"q": "Что делает <code>FOR UPDATE SKIP LOCKED</code>?", "a": ["Удаляет заблокированные строки", "Блокирует выбранные строки и пропускает те, что уже заблокированы другой транзакцией", "Ждёт, пока все блокировки снимутся", "Отключает блокировки"], "c": 1, "why": "Так несколько экземпляров приложения разбирают общую очередь задач, не мешая друг другу и не обрабатывая одно дважды."}, {"q": "Какой формат у user story?", "a": ["«Система должна…»", "«Как &lt;роль&gt;, я хочу &lt;действие&gt;, чтобы &lt;польза&gt;»", "«Если X, то Y»", "Номер задачи и срок"], "c": 1, "why": "Формат напоминает, для кого фича и зачем она. Критерии приёмки делают историю проверяемой."}, {"q": "Что значит contract-first?", "a": ["Сначала подписать договор с заказчиком", "Сначала описать API в OpenAPI, затем писать сервер и клиент по спецификации", "Сначала написать тесты", "Сначала развернуть инфраструктуру"], "c": 1, "why": "Фронтенд и бэкенд могут работать параллельно, клиент генерируется автоматически, а расхождения видны сразу."}, {"q": "Что даёт PWA мастеру?", "a": ["Публикацию в App Store без проверки", "Установку на телефон и работу кабинета с кэшем без сети", "Бесплатный хостинг", "Автоматические push в любой мессенджер"], "c": 1, "why": "Service worker кэширует приложение и данные; иконка на экране телефона открывает кабинет как обычное приложение."}], "1": [{"q": "Что компилятор автоматически создаёт для <code>record</code>?", "a": ["Канонический конструктор, методы доступа, equals, hashCode и toString", "Только геттеры и сеттеры", "Builder и конструктор без параметров", "Ничего, всё пишется вручную"], "c": 0, "why": "Record — носитель данных: поля final, а конструктор, методы доступа (<code>name()</code>, не <code>getName()</code>), equals, hashCode и toString генерируются. Сеттеров нет — record неизменяемый."}, {"q": "Что вернёт <code>List.of(1, 2, 3).stream().map(x -&gt; x * 2).filter(x -&gt; x &gt; 2).count()</code>?", "a": ["3", "2", "1", "6"], "c": 1, "why": "После map получаем 2, 4, 6. Фильтр «больше 2» оставляет 4 и 6 — это 2 элемента."}, {"q": "Что произойдёт при вызове <code>List.of(1, 2).add(3)</code>?", "a": ["Список станет [1, 2, 3]", "Вернётся false", "Будет UnsupportedOperationException", "Ошибка компиляции"], "c": 2, "why": "<code>List.of</code> создаёт неизменяемый список. Код компилируется, потому что add есть в интерфейсе List, но во время выполнения бросается UnsupportedOperationException."}, {"q": "В какой задаче виртуальные потоки дают наибольший выигрыш?", "a": ["Вычисление больших простых чисел", "Тысячи одновременных HTTP-запросов и запросов к базе", "Сортировка массива в памяти", "Обработка изображения на одном ядре"], "c": 1, "why": "Виртуальные потоки дёшевы, пока ждут ввода-вывода. Для вычислительных задач они не быстрее обычных: число ядер процессора не меняется."}, {"q": "Что означает <code>sealed interface Shape permits Circle, Rect</code>?", "a": ["Shape нельзя реализовать вообще", "Реализовать Shape могут только Circle и Rect", "Circle и Rect нельзя наследовать", "Shape становится final-классом"], "c": 1, "why": "sealed ограничивает список наследников. Благодаря этому компилятор знает все варианты и проверяет, что <code>switch</code> по Shape исчерпывающий."}, {"q": "Чем <code>orElseGet(supplier)</code> отличается от <code>orElse(value)</code> у Optional?", "a": ["Ничем", "orElseGet вычисляет запасное значение только если Optional пуст", "orElseGet бросает исключение при пустом Optional", "orElse работает только со строками"], "c": 1, "why": "Аргумент <code>orElse</code> вычисляется всегда, даже если значение есть. <code>orElseGet</code> вызывает функцию только при пустом Optional — это важно, если запасное значение дорого получить."}, {"q": "Что сравнивает <code>==</code> для двух объектов String?", "a": ["Содержимое строк", "Длину строк", "Ссылки — один ли это объект", "Хэш-коды"], "c": 2, "why": "<code>==</code> для объектов сравнивает ссылки. Содержимое строк сравнивают через <code>equals</code>."}, {"q": "Какая команда Git переносит коммиты ветки поверх другой ветки, переписывая историю?", "a": ["git merge", "git rebase", "git cherry", "git stash"], "c": 1, "why": "<code>rebase</code> переигрывает коммиты поверх новой базы и создаёт новые коммиты. <code>merge</code> историю не переписывает, а добавляет коммит слияния."}], "2": [{"q": "Какой запрос вернёт все проекты, даже без задач?", "a": ["project INNER JOIN task", "project LEFT JOIN task", "task LEFT JOIN project", "project CROSS JOIN task"], "c": 1, "why": "LEFT JOIN сохраняет все строки левой таблицы (project); у проектов без задач поля задачи будут NULL."}, {"q": "Есть индекс <code>(project_id, status)</code>. Какой фильтр использует его лучше всего?", "a": ["WHERE status = ?", "WHERE project_id = ? AND status = ?", "WHERE title = ?", "WHERE created_at &gt; ?"], "c": 1, "why": "Составной B-tree индекс работает по левому префиксу: (project_id) или (project_id, status). Только по status он обычно не помогает."}, {"q": "Что означает атомарность (A в ACID)?", "a": ["Транзакция выполняется быстро", "Все изменения транзакции применяются целиком или не применяются вовсе", "Данные шифруются", "Транзакции идут строго по очереди"], "c": 1, "why": "Атомарность — «всё или ничего». Последовательное выполнение — это про изоляцию, а не атомарность."}, {"q": "Чем <code>COUNT(column)</code> отличается от <code>COUNT(*)</code>?", "a": ["Ничем", "COUNT(column) не считает строки, где column равен NULL", "COUNT(*) не считает NULL", "COUNT(column) работает только с числами"], "c": 1, "why": "COUNT(*) считает все строки, COUNT(column) — только строки с не-NULL значением. Поэтому при LEFT JOIN считают COUNT(t.id)."}, {"q": "Чем HAVING отличается от WHERE?", "a": ["Ничем, это синонимы", "HAVING фильтрует группы после GROUP BY, WHERE — строки до группировки", "WHERE работает только с индексами", "HAVING быстрее"], "c": 1, "why": "WHERE отбрасывает строки до группировки, HAVING — готовые группы по агрегатам (например, HAVING COUNT(*) &gt; 5)."}, {"q": "Что такое проблема N+1?", "a": ["Ошибка индексации на N+1 строке", "Один запрос за списком и ещё по запросу на каждый элемент за связанными данными", "Лимит соединений с базой", "Переполнение первичного ключа"], "c": 1, "why": "Типичная ловушка JPA с ленивыми связями. Лечится JOIN FETCH, @EntityGraph или batch fetching."}, {"q": "Можно ли поменять уже применённую миграцию Flyway V1?", "a": ["Да, Flyway применит изменения сам", "Нет: изменится контрольная сумма и проверка упадёт — нужна новая миграция V2", "Да, если перезапустить приложение", "Только в PostgreSQL"], "c": 1, "why": "Flyway хранит контрольные суммы применённых миграций. Изменения схемы всегда идут новой версией."}, {"q": "Какая стратегия загрузки по умолчанию у <code>@OneToMany</code> в JPA?", "a": ["EAGER", "LAZY", "BATCH", "Зависит от базы"], "c": 1, "why": "Коллекции (@OneToMany, @ManyToMany) по умолчанию LAZY, а @ManyToOne и @OneToOne — EAGER."}], "3": [{"q": "Какой статус HTTP возвращают при успешном создании ресурса?", "a": ["200 OK", "201 Created", "204 No Content", "302 Found"], "c": 1, "why": "201 Created и заголовок Location с адресом нового ресурса."}, {"q": "Какой метод HTTP не идемпотентен?", "a": ["GET", "PUT", "DELETE", "POST"], "c": 3, "why": "Повторный POST обычно создаёт ещё один ресурс. GET, PUT и DELETE при повторе дают тот же результат."}, {"q": "Что нужно, чтобы аннотации вроде @NotBlank на DTO проверялись в контроллере?", "a": ["@Valid перед @RequestBody", "@Autowired", "@Transactional", "Ничего, проверка включена всегда"], "c": 0, "why": "Без @Valid (или @Validated) Spring не запускает Bean Validation для тела запроса."}, {"q": "Что поднимает @WebMvcTest?", "a": ["Весь контекст приложения и базу", "Только веб-слой: контроллеры, advice, MockMvc", "Только репозитории", "Настоящий HTTP-сервер на порту"], "c": 1, "why": "@WebMvcTest — срез веб-слоя. Сервисы подменяются моками, поэтому тест быстрый."}, {"q": "Какой способ внедрения зависимостей рекомендуется?", "a": ["@Autowired на поле", "Через конструктор", "Через статический метод", "Через сеттер всегда"], "c": 1, "why": "Через конструктор: поля final, зависимости видны, класс легко создать в тесте без Spring."}, {"q": "Как держать отдельные настройки для production?", "a": ["Менять application.yml перед каждым деплоем", "Профиль: application-prod.yml и spring.profiles.active=prod", "Писать настройки в коде", "Отдельная ветка Git"], "c": 1, "why": "Профили позволяют один артефакт запускать с разной конфигурацией. Секреты — через переменные окружения."}, {"q": "Что делает @RestControllerAdvice?", "a": ["Ускоряет контроллеры", "Обрабатывает исключения всех контроллеров в одном месте", "Создаёт REST-клиент", "Включает CORS"], "c": 1, "why": "Обработчики @ExceptionHandler в таком классе применяются ко всем контроллерам — так получается единый формат ошибок."}, {"q": "Зачем нужен Testcontainers?", "a": ["Генерировать тестовые данные", "Поднимать настоящие PostgreSQL, Kafka и др. в Docker на время тестов", "Запускать тесты параллельно", "Измерять покрытие"], "c": 1, "why": "Тесты идут против настоящей базы той же версии, что в production, а не против H2, которая ведёт себя иначе."}], "4": [{"q": "Какой оператор RxJS отменяет предыдущий запрос при новом значении?", "a": ["mergeMap", "concatMap", "switchMap", "exhaustMap"], "c": 2, "why": "switchMap переключается на новый внутренний поток и отписывается от старого. mergeMap выполняет всё параллельно, concatMap — по очереди, exhaustMap игнорирует новые, пока идёт текущий."}, {"q": "Как в Angular создать значение, вычисляемое из других сигналов?", "a": ["effect()", "computed()", "signal()", "input()"], "c": 1, "why": "computed() пересчитывается автоматически, когда меняются сигналы, которые он читает. effect() — для побочных действий, а не для значений."}, {"q": "Зачем в <code>@for</code> указывают <code>track</code>?", "a": ["Для сортировки", "Чтобы Angular узнавал элементы и перерисовывал только изменённые", "Для фильтрации", "Это необязательное украшение"], "c": 1, "why": "По track Angular сопоставляет элементы между обновлениями. В @for он обязателен."}, {"q": "Что произойдёт, если вызвать <code>http.get(url)</code> и не подписаться?", "a": ["Запрос уйдёт сразу", "Запрос не отправится", "Будет ошибка", "Запрос уйдёт при следующем рендере"], "c": 1, "why": "Observable из HttpClient «холодный»: запрос отправляется только при подписке (subscribe, async pipe, toSignal)."}, {"q": "Как подключить функциональный interceptor?", "a": ["@Injectable в providers", "provideHttpClient(withInterceptors([fn]))", "В angular.json", "Через @Component"], "c": 1, "why": "В приложениях на standalone-компонентах interceptors-функции передают в withInterceptors при provideHttpClient."}, {"q": "Что делает <code>debounceTime(300)</code>?", "a": ["Задерживает каждое значение на 300 мс", "Пропускает значение, только если после него 300 мс не было новых", "Выдаёт не чаще раза в 300 мс первое значение", "Ограничивает запрос 300 мс"], "c": 1, "why": "debounce ждёт паузу. «Не чаще раза в N мс» — это throttleTime."}, {"q": "Как называется тип <code>string | number</code> в TypeScript?", "a": ["Intersection", "Union", "Tuple", "Generic"], "c": 1, "why": "Union — «одно из». Intersection (<code>A &amp; B</code>) — «и то и другое одновременно»."}, {"q": "Чем standalone-компонент отличается от прежних?", "a": ["Не может иметь шаблон", "Не требует NgModule и сам перечисляет импорты", "Работает без TypeScript", "Не поддерживает DI"], "c": 1, "why": "Standalone-компоненты — стандарт современного Angular: зависимости указываются в поле imports самого компонента."}], "5": [{"q": "Пользователь вошёл, но у него нет прав на удаление. Какой статус?", "a": ["400", "401", "403", "404"], "c": 2, "why": "403 Forbidden — личность известна, прав нет. 401 — нет действительной аутентификации."}, {"q": "Какой поток OAuth рекомендован для SPA?", "a": ["Implicit", "Password", "Authorization Code + PKCE", "Client Credentials"], "c": 2, "why": "Implicit и Password больше не рекомендуются. PKCE защищает обмен кода для клиентов, которые не могут хранить секрет."}, {"q": "Что OpenID Connect добавляет к OAuth 2.0?", "a": ["Шифрование трафика", "Аутентификацию пользователя: ID token и userinfo", "Хранение паролей", "Rate limiting"], "c": 1, "why": "OAuth 2.0 — про доступ к ресурсам. OIDC добавляет вход: кто именно пользователь."}, {"q": "Лучшая защита от SQL-инъекций?", "a": ["Экранировать кавычки вручную", "Параметризованные запросы", "Скрывать текст ошибок", "Использовать HTTPS"], "c": 1, "why": "Параметры передаются базе отдельно от SQL и не могут стать кодом. Ручное экранирование легко ошибается."}, {"q": "Для чего нужен refresh token?", "a": ["Обновлять страницу", "Получать новый access token без повторного входа", "Хранить пароль", "Подписывать запросы"], "c": 1, "why": "Access token живёт коротко (минуты). Refresh token позволяет получить новый без участия пользователя."}, {"q": "Почему хранить токен в localStorage рискованно?", "a": ["Он слишком мал", "Его может прочитать любой скрипт на странице при XSS", "Его удаляет браузер каждый час", "Он не работает с HTTPS"], "c": 1, "why": "localStorage доступен из JavaScript. Безопаснее держать токен в памяти или использовать BFF с HttpOnly-cookie."}, {"q": "Что гарантирует подпись JWT?", "a": ["Секретность содержимого", "Целостность и подлинность: токен не подделан", "Что пользователь онлайн", "Что токен нельзя украсть"], "c": 1, "why": "Содержимое JWT (payload) читается любым — это Base64URL. Подпись лишь доказывает, что его выдал сервер и не меняли."}, {"q": "Какой поток для общения сервиса с сервисом без пользователя?", "a": ["Authorization Code", "Client Credentials", "Device Code", "Implicit"], "c": 1, "why": "Client Credentials: сервис получает токен по своему client_id и секрету."}], "6": [{"q": "Что происходит при провале readiness probe?", "a": ["Контейнер перезапускается", "Под убирается из Service и не получает трафик", "Удаляется Deployment", "Ничего"], "c": 1, "why": "Перезапуск — это реакция на провал liveness. Readiness только временно выводит под из балансировки."}, {"q": "Главная цель multi-stage сборки Docker?", "a": ["Ускорить запуск JVM", "Получить маленький итоговый образ без инструментов сборки", "Запустить несколько процессов", "Шифровать образ"], "c": 1, "why": "JDK, Gradle и исходники остаются в промежуточном образе; в итоговом — только JRE и jar."}, {"q": "Какой объект Kubernetes даёт постоянный адрес группе подов?", "a": ["Pod", "Service", "ConfigMap", "Node"], "c": 1, "why": "Поды пересоздаются с новыми IP. Service находит их по меткам и даёт стабильное имя и адрес."}, {"q": "Почему тег <code>latest</code> плох в production?", "a": ["Он медленнее", "Непонятно, какая версия развёрнута, и сложно откатиться", "Kubernetes его не поддерживает", "Он платный"], "c": 1, "why": "Неизменяемые теги (версия или SHA коммита) делают развёртывание воспроизводимым."}, {"q": "По принципам Twelve-Factor App где хранить конфигурацию?", "a": ["В коде", "В переменных окружения", "В базе данных", "В README"], "c": 1, "why": "Конфигурация отделена от кода и меняется между окружениями без пересборки."}, {"q": "Что делает <code>terraform plan</code>?", "a": ["Создаёт ресурсы", "Показывает, что изменится, ничего не меняя", "Удаляет ресурсы", "Форматирует код"], "c": 1, "why": "plan — предпросмотр. Изменения вносит apply, удаляет destroy."}, {"q": "p95 времени ответа равен 200 мс. Что это значит?", "a": ["Среднее время 200 мс", "95 % запросов выполнились не дольше 200 мс", "5 % запросов выполнились за 200 мс", "Максимум 200 мс"], "c": 1, "why": "Перцентили лучше среднего показывают, что чувствует большинство пользователей, и не прячут медленные хвосты."}, {"q": "Что делает <code>helm upgrade --install</code>?", "a": ["Только удаляет релиз", "Обновляет релиз, а если его нет — устанавливает", "Обновляет сам Helm", "Собирает образ"], "c": 1, "why": "Удобная идемпотентная команда для CI: одна и та же для первого и последующих развёртываний."}], "7": [{"q": "Какую проблему решает паттерн Outbox?", "a": ["Медленные запросы", "Двойную запись: данные в БД и событие в брокер не сохраняются атомарно", "Нехватку памяти", "Авторизацию"], "c": 1, "why": "Событие пишется в таблицу в той же транзакции, что и данные, а отдельный процесс публикует его."}, {"q": "Что делает Circuit Breaker в состоянии OPEN?", "a": ["Пропускает все вызовы", "Сразу отклоняет вызовы или отдаёт запасной ответ", "Повторяет вызов бесконечно", "Перезапускает сервис"], "c": 1, "why": "OPEN защищает систему от ожидания упавшего сервиса. Через время переходит в HALF_OPEN и пробует снова."}, {"q": "Почему консьюмер Kafka должен быть идемпотентным?", "a": ["Так быстрее", "Обычная гарантия — at-least-once: сообщение может прийти повторно", "Kafka теряет сообщения", "Этого требует Spring"], "c": 1, "why": "После сбоя или ребалансировки сообщение может быть прочитано ещё раз. Повторная обработка не должна портить данные."}, {"q": "В каком случае Kafka гарантирует порядок сообщений?", "a": ["Во всём топике", "Внутри одной партиции", "Никогда", "Только при одном консьюмере на кластер"], "c": 1, "why": "Порядок — внутри партиции. Сообщения с одним ключом попадают в одну партицию, поэтому ключ выбирают по сущности (например, apiId)."}, {"q": "Что утверждает закон Конвея?", "a": ["Число транзисторов удваивается каждые 2 года", "Системы повторяют структуру коммуникаций организации", "Добавление людей в опаздывающий проект задерживает его", "Сложность растёт квадратично"], "c": 1, "why": "Поэтому границы сервисов часто совпадают с границами команд. Остальные варианты — законы Мура и Брукса."}, {"q": "Когда разумнее начать с модульного монолита?", "a": ["Всегда — микросервисы устарели", "Маленькая команда и неясные границы предметной области", "Если нужен Kubernetes", "Если есть база данных"], "c": 1, "why": "Микросервисы окупаются при независимых командах и понятных границах. Иначе их цена — сеть, развёртывание, наблюдаемость — выше пользы."}, {"q": "Что делает API Gateway?", "a": ["Хранит данные", "Единая точка входа: маршрутизация, аутентификация, лимиты", "Компилирует сервисы", "Заменяет базу данных"], "c": 1, "why": "Клиенту не нужно знать адреса всех сервисов, а сквозные задачи решаются в одном месте."}, {"q": "Что такое Saga?", "a": ["Распределённая блокировка", "Цепочка локальных транзакций с компенсирующими действиями при сбое", "Тип базы данных", "Протокол OAuth"], "c": 1, "why": "Вместо одной распределённой транзакции каждый сервис делает свою, а при ошибке выполняются компенсации (например, «отменить резерв»)."}], "8": [{"q": "Что такое ART в SAFe?", "a": ["Automated Release Tool", "Agile Release Train — несколько команд, планирующих работу вместе", "Тип спринта", "Роль тестировщика"], "c": 1, "why": "Команда из вакансии называется API ART: несколько команд вокруг API-продуктов с общим PI Planning."}, {"q": "Средняя сложность поиска по ключу в HashMap?", "a": ["O(n)", "O(log n)", "O(1)", "O(n log n)"], "c": 2, "why": "В среднем O(1). При многих коллизиях в Java 8+ корзина превращается в дерево — O(log n) в худшем случае."}, {"q": "Сложность бинарного поиска в отсортированном массиве?", "a": ["O(1)", "O(log n)", "O(n)", "O(n²)"], "c": 1, "why": "Каждый шаг делит диапазон пополам."}, {"q": "Какой роли нет в Scrum Guide?", "a": ["Product Owner", "Scrum Master", "Developers", "Project Manager"], "c": 3, "why": "В Scrum три ответственности: Product Owner, Scrum Master и Developers."}, {"q": "Какая структура данных подходит для проверки скобок?", "a": ["Очередь", "Стек", "Хэш-таблица", "Куча"], "c": 1, "why": "Последняя открытая скобка должна закрыться первой — принцип LIFO, то есть стек."}, {"q": "Что из этого — ценность Agile-манифеста?", "a": ["Процессы и инструменты важнее людей", "Люди и взаимодействие важнее процессов и инструментов", "Документация важнее работающего продукта", "Следование плану важнее изменений"], "c": 1, "why": "Остальные варианты перевёрнуты: манифест ставит работающий продукт, сотрудничество с заказчиком и готовность к изменениям выше."}, {"q": "Что означает STAR в ответах на собеседовании?", "a": ["Skills, Talent, Ability, Result", "Situation, Task, Action, Result", "Start, Test, Analyze, Repeat", "Strategy, Team, Agile, Review"], "c": 1, "why": "Ситуация, задача, ваши действия и результат — структура рассказа об опыте."}, {"q": "Что такое Definition of Done?", "a": ["Дата окончания проекта", "Общий для команды критерий, когда задача считается готовой", "Список багов", "Отчёт менеджеру"], "c": 1, "why": "Например: код проверен, тесты зелёные, документация обновлена, задача развёрнута на стенд."}]};
+  const QUIZ = {"12": [{"q": "Что возвращает <code>useState(0)</code>?", "a": ["Число 0", "Массив: текущее значение и функцию для его изменения", "Объект с методами get и set", "Promise"], "c": 1, "why": "Обычно его сразу разбирают: <code>const [count, setCount] = useState(0)</code>."}, {"q": "Зачем элементам списка нужен <code>key</code>?", "a": ["Для стилей", "Чтобы React узнавал элементы между отрисовками", "Для сортировки", "Для доступности"], "c": 1, "why": "Стабильный key (id из данных) позволяет обновить только изменённые элементы и не перепутать их состояние."}, {"q": "Когда выполняется <code>useEffect(fn, [])</code>?", "a": ["Перед каждой отрисовкой", "Один раз после первой отрисовки компонента", "При каждом изменении любого state", "Никогда"], "c": 1, "why": "Пустой массив зависимостей — «после монтирования». В режиме разработки со StrictMode React специально запускает эффект дважды, чтобы найти ошибки очистки."}, {"q": "Можно ли вызывать хук внутри <code>if</code>?", "a": ["Да, если условие редко меняется", "Нет: хуки вызываются в одном и том же порядке на верхнем уровне компонента", "Только useEffect", "Только в классовых компонентах"], "c": 1, "why": "React сопоставляет состояние с хуками по порядку вызова. Условный хук этот порядок ломает."}, {"q": "<code>count</code> равен 0. В обработчике трижды вызвали <code>setCount(count + 1)</code>. Каким станет count?", "a": ["3", "1", "0", "Будет ошибка"], "c": 1, "why": "Все три вызова видят count = 0 из текущей отрисовки. Чтобы получить 3, используйте <code>setCount(c =&gt; c + 1)</code>."}, {"q": "Что такое props?", "a": ["Внутреннее состояние компонента", "Входные данные от родителя, доступные только для чтения", "Глобальные переменные", "CSS-свойства"], "c": 1, "why": "Менять props внутри компонента нельзя: данные текут сверху вниз, а изменения идут через функции-колбэки от родителя."}, {"q": "Для чего TanStack Query?", "a": ["Для стилей", "Для серверного состояния: загрузка, кэш, повтор, отмена, обновление", "Для маршрутов", "Для анимаций"], "c": 1, "why": "Он избавляет от ручного useEffect + useState для каждого запроса и даёт кэш по ключу запроса."}, {"q": "Чем по сути React отличается от Angular?", "a": ["React быстрее всегда", "React — библиотека интерфейса, маршруты, формы и HTTP берут отдельными библиотеками; Angular — фреймворк, где всё встроено", "Angular не поддерживает TypeScript", "React работает только на сервере"], "c": 1, "why": "Поэтому в React-проектах больше выбора и решений «как устроить», а в Angular — больше единообразия между проектами."}], "11": [{"q": "Что такое MVP?", "a": ["Первая версия со всеми задуманными функциями", "Минимальная версия, которая решает главную проблему и проверяет, нужен ли продукт", "Прототип только из макетов", "Версия для инвесторов"], "c": 1, "why": "MVP — способ быстро узнать, решает ли продукт реальную проблему, прежде чем тратить месяцы на функции, которые могут оказаться не нужны."}, {"q": "Как надёжнее всего не допустить двух записей на одно время?", "a": ["Проверить в Java, что слот свободен, и потом сохранить", "Ограничение в базе (exclusion constraint) и обработка ошибки", "Отключить кнопку на фронтенде после нажатия", "Сохранять записи раз в минуту пачкой"], "c": 1, "why": "Проверка в коде и вставка — две операции, между ними успеет вклиниться другой запрос. Ограничение в базе срабатывает атомарно для всех экземпляров приложения."}, {"q": "Какой статус HTTP вернуть, если выбранное время уже заняли?", "a": ["400 Bad Request", "404 Not Found", "409 Conflict", "500 Internal Server Error"], "c": 2, "why": "409 означает конфликт с текущим состоянием ресурса. Клиенту стоит обновить список слотов и выбрать другое время."}, {"q": "Как правильно хранить время записи?", "a": ["В местном времени мастера как текст", "В UTC (timestamptz), а переводить в местное только для показа", "В миллисекундах без часового пояса, «как на сервере»", "В часовом поясе браузера клиента"], "c": 1, "why": "UTC не знает перехода на летнее время и одинаков для всех серверов. Местное время зависит от зоны и правил, которые меняются."}, {"q": "Что делает <code>FOR UPDATE SKIP LOCKED</code>?", "a": ["Удаляет заблокированные строки", "Блокирует выбранные строки и пропускает те, что уже заблокированы другой транзакцией", "Ждёт, пока все блокировки снимутся", "Отключает блокировки"], "c": 1, "why": "Так несколько экземпляров приложения разбирают общую очередь задач, не мешая друг другу и не обрабатывая одно дважды."}, {"q": "Какой формат у user story?", "a": ["«Система должна…»", "«Как &lt;роль&gt;, я хочу &lt;действие&gt;, чтобы &lt;польза&gt;»", "«Если X, то Y»", "Номер задачи и срок"], "c": 1, "why": "Формат напоминает, для кого фича и зачем она. Критерии приёмки делают историю проверяемой."}, {"q": "Что значит contract-first?", "a": ["Сначала подписать договор с заказчиком", "Сначала описать API в OpenAPI, затем писать сервер и клиент по спецификации", "Сначала написать тесты", "Сначала развернуть инфраструктуру"], "c": 1, "why": "Фронтенд и бэкенд могут работать параллельно, клиент генерируется автоматически, а расхождения видны сразу."}, {"q": "Что даёт PWA мастеру?", "a": ["Публикацию в App Store без проверки", "Установку на телефон и работу кабинета с кэшем без сети", "Бесплатный хостинг", "Автоматические push в любой мессенджер"], "c": 1, "why": "Service worker кэширует приложение и данные; иконка на экране телефона открывает кабинет как обычное приложение."}], "1": [{"q": "Что компилятор автоматически создаёт для <code>record</code>?", "a": ["Канонический конструктор, методы доступа, equals, hashCode и toString", "Только геттеры и сеттеры", "Builder и конструктор без параметров", "Ничего, всё пишется вручную"], "c": 0, "why": "Record — носитель данных: поля final, а конструктор, методы доступа (<code>name()</code>, не <code>getName()</code>), equals, hashCode и toString генерируются. Сеттеров нет — record неизменяемый."}, {"q": "Что вернёт <code>List.of(1, 2, 3).stream().map(x -&gt; x * 2).filter(x -&gt; x &gt; 2).count()</code>?", "a": ["3", "2", "1", "6"], "c": 1, "why": "После map получаем 2, 4, 6. Фильтр «больше 2» оставляет 4 и 6 — это 2 элемента."}, {"q": "Что произойдёт при вызове <code>List.of(1, 2).add(3)</code>?", "a": ["Список станет [1, 2, 3]", "Вернётся false", "Будет UnsupportedOperationException", "Ошибка компиляции"], "c": 2, "why": "<code>List.of</code> создаёт неизменяемый список. Код компилируется, потому что add есть в интерфейсе List, но во время выполнения бросается UnsupportedOperationException."}, {"q": "В какой задаче виртуальные потоки дают наибольший выигрыш?", "a": ["Вычисление больших простых чисел", "Тысячи одновременных HTTP-запросов и запросов к базе", "Сортировка массива в памяти", "Обработка изображения на одном ядре"], "c": 1, "why": "Виртуальные потоки дёшевы, пока ждут ввода-вывода. Для вычислительных задач они не быстрее обычных: число ядер процессора не меняется."}, {"q": "Что означает <code>sealed interface Shape permits Circle, Rect</code>?", "a": ["Shape нельзя реализовать вообще", "Реализовать Shape могут только Circle и Rect", "Circle и Rect нельзя наследовать", "Shape становится final-классом"], "c": 1, "why": "sealed ограничивает список наследников. Благодаря этому компилятор знает все варианты и проверяет, что <code>switch</code> по Shape исчерпывающий."}, {"q": "Чем <code>orElseGet(supplier)</code> отличается от <code>orElse(value)</code> у Optional?", "a": ["Ничем", "orElseGet вычисляет запасное значение только если Optional пуст", "orElseGet бросает исключение при пустом Optional", "orElse работает только со строками"], "c": 1, "why": "Аргумент <code>orElse</code> вычисляется всегда, даже если значение есть. <code>orElseGet</code> вызывает функцию только при пустом Optional — это важно, если запасное значение дорого получить."}, {"q": "Что сравнивает <code>==</code> для двух объектов String?", "a": ["Содержимое строк", "Длину строк", "Ссылки — один ли это объект", "Хэш-коды"], "c": 2, "why": "<code>==</code> для объектов сравнивает ссылки. Содержимое строк сравнивают через <code>equals</code>."}, {"q": "Какая команда Git переносит коммиты ветки поверх другой ветки, переписывая историю?", "a": ["git merge", "git rebase", "git cherry", "git stash"], "c": 1, "why": "<code>rebase</code> переигрывает коммиты поверх новой базы и создаёт новые коммиты. <code>merge</code> историю не переписывает, а добавляет коммит слияния."}], "2": [{"q": "Какой запрос вернёт все проекты, даже без задач?", "a": ["project INNER JOIN task", "project LEFT JOIN task", "task LEFT JOIN project", "project CROSS JOIN task"], "c": 1, "why": "LEFT JOIN сохраняет все строки левой таблицы (project); у проектов без задач поля задачи будут NULL."}, {"q": "Есть индекс <code>(project_id, status)</code>. Какой фильтр использует его лучше всего?", "a": ["WHERE status = ?", "WHERE project_id = ? AND status = ?", "WHERE title = ?", "WHERE created_at &gt; ?"], "c": 1, "why": "Составной B-tree индекс работает по левому префиксу: (project_id) или (project_id, status). Только по status он обычно не помогает."}, {"q": "Что означает атомарность (A в ACID)?", "a": ["Транзакция выполняется быстро", "Все изменения транзакции применяются целиком или не применяются вовсе", "Данные шифруются", "Транзакции идут строго по очереди"], "c": 1, "why": "Атомарность — «всё или ничего». Последовательное выполнение — это про изоляцию, а не атомарность."}, {"q": "Чем <code>COUNT(column)</code> отличается от <code>COUNT(*)</code>?", "a": ["Ничем", "COUNT(column) не считает строки, где column равен NULL", "COUNT(*) не считает NULL", "COUNT(column) работает только с числами"], "c": 1, "why": "COUNT(*) считает все строки, COUNT(column) — только строки с не-NULL значением. Поэтому при LEFT JOIN считают COUNT(t.id)."}, {"q": "Чем HAVING отличается от WHERE?", "a": ["Ничем, это синонимы", "HAVING фильтрует группы после GROUP BY, WHERE — строки до группировки", "WHERE работает только с индексами", "HAVING быстрее"], "c": 1, "why": "WHERE отбрасывает строки до группировки, HAVING — готовые группы по агрегатам (например, HAVING COUNT(*) &gt; 5)."}, {"q": "Что такое проблема N+1?", "a": ["Ошибка индексации на N+1 строке", "Один запрос за списком и ещё по запросу на каждый элемент за связанными данными", "Лимит соединений с базой", "Переполнение первичного ключа"], "c": 1, "why": "Типичная ловушка JPA с ленивыми связями. Лечится JOIN FETCH, @EntityGraph или batch fetching."}, {"q": "Можно ли поменять уже применённую миграцию Flyway V1?", "a": ["Да, Flyway применит изменения сам", "Нет: изменится контрольная сумма и проверка упадёт — нужна новая миграция V2", "Да, если перезапустить приложение", "Только в PostgreSQL"], "c": 1, "why": "Flyway хранит контрольные суммы применённых миграций. Изменения схемы всегда идут новой версией."}, {"q": "Какая стратегия загрузки по умолчанию у <code>@OneToMany</code> в JPA?", "a": ["EAGER", "LAZY", "BATCH", "Зависит от базы"], "c": 1, "why": "Коллекции (@OneToMany, @ManyToMany) по умолчанию LAZY, а @ManyToOne и @OneToOne — EAGER."}], "3": [{"q": "Какой статус HTTP возвращают при успешном создании ресурса?", "a": ["200 OK", "201 Created", "204 No Content", "302 Found"], "c": 1, "why": "201 Created и заголовок Location с адресом нового ресурса."}, {"q": "Какой метод HTTP не идемпотентен?", "a": ["GET", "PUT", "DELETE", "POST"], "c": 3, "why": "Повторный POST обычно создаёт ещё один ресурс. GET, PUT и DELETE при повторе дают тот же результат."}, {"q": "Что нужно, чтобы аннотации вроде @NotBlank на DTO проверялись в контроллере?", "a": ["@Valid перед @RequestBody", "@Autowired", "@Transactional", "Ничего, проверка включена всегда"], "c": 0, "why": "Без @Valid (или @Validated) Spring не запускает Bean Validation для тела запроса."}, {"q": "Что поднимает @WebMvcTest?", "a": ["Весь контекст приложения и базу", "Только веб-слой: контроллеры, advice, MockMvc", "Только репозитории", "Настоящий HTTP-сервер на порту"], "c": 1, "why": "@WebMvcTest — срез веб-слоя. Сервисы подменяются моками, поэтому тест быстрый."}, {"q": "Какой способ внедрения зависимостей рекомендуется?", "a": ["@Autowired на поле", "Через конструктор", "Через статический метод", "Через сеттер всегда"], "c": 1, "why": "Через конструктор: поля final, зависимости видны, класс легко создать в тесте без Spring."}, {"q": "Как держать отдельные настройки для production?", "a": ["Менять application.yml перед каждым деплоем", "Профиль: application-prod.yml и spring.profiles.active=prod", "Писать настройки в коде", "Отдельная ветка Git"], "c": 1, "why": "Профили позволяют один артефакт запускать с разной конфигурацией. Секреты — через переменные окружения."}, {"q": "Что делает @RestControllerAdvice?", "a": ["Ускоряет контроллеры", "Обрабатывает исключения всех контроллеров в одном месте", "Создаёт REST-клиент", "Включает CORS"], "c": 1, "why": "Обработчики @ExceptionHandler в таком классе применяются ко всем контроллерам — так получается единый формат ошибок."}, {"q": "Зачем нужен Testcontainers?", "a": ["Генерировать тестовые данные", "Поднимать настоящие PostgreSQL, Kafka и др. в Docker на время тестов", "Запускать тесты параллельно", "Измерять покрытие"], "c": 1, "why": "Тесты идут против настоящей базы той же версии, что в production, а не против H2, которая ведёт себя иначе."}], "4": [{"q": "Какой оператор RxJS отменяет предыдущий запрос при новом значении?", "a": ["mergeMap", "concatMap", "switchMap", "exhaustMap"], "c": 2, "why": "switchMap переключается на новый внутренний поток и отписывается от старого. mergeMap выполняет всё параллельно, concatMap — по очереди, exhaustMap игнорирует новые, пока идёт текущий."}, {"q": "Как в Angular создать значение, вычисляемое из других сигналов?", "a": ["effect()", "computed()", "signal()", "input()"], "c": 1, "why": "computed() пересчитывается автоматически, когда меняются сигналы, которые он читает. effect() — для побочных действий, а не для значений."}, {"q": "Зачем в <code>@for</code> указывают <code>track</code>?", "a": ["Для сортировки", "Чтобы Angular узнавал элементы и перерисовывал только изменённые", "Для фильтрации", "Это необязательное украшение"], "c": 1, "why": "По track Angular сопоставляет элементы между обновлениями. В @for он обязателен."}, {"q": "Что произойдёт, если вызвать <code>http.get(url)</code> и не подписаться?", "a": ["Запрос уйдёт сразу", "Запрос не отправится", "Будет ошибка", "Запрос уйдёт при следующем рендере"], "c": 1, "why": "Observable из HttpClient «холодный»: запрос отправляется только при подписке (subscribe, async pipe, toSignal)."}, {"q": "Как подключить функциональный interceptor?", "a": ["@Injectable в providers", "provideHttpClient(withInterceptors([fn]))", "В angular.json", "Через @Component"], "c": 1, "why": "В приложениях на standalone-компонентах interceptors-функции передают в withInterceptors при provideHttpClient."}, {"q": "Что делает <code>debounceTime(300)</code>?", "a": ["Задерживает каждое значение на 300 мс", "Пропускает значение, только если после него 300 мс не было новых", "Выдаёт не чаще раза в 300 мс первое значение", "Ограничивает запрос 300 мс"], "c": 1, "why": "debounce ждёт паузу. «Не чаще раза в N мс» — это throttleTime."}, {"q": "Как называется тип <code>string | number</code> в TypeScript?", "a": ["Intersection", "Union", "Tuple", "Generic"], "c": 1, "why": "Union — «одно из». Intersection (<code>A &amp; B</code>) — «и то и другое одновременно»."}, {"q": "Чем standalone-компонент отличается от прежних?", "a": ["Не может иметь шаблон", "Не требует NgModule и сам перечисляет импорты", "Работает без TypeScript", "Не поддерживает DI"], "c": 1, "why": "Standalone-компоненты — стандарт современного Angular: зависимости указываются в поле imports самого компонента."}], "5": [{"q": "Пользователь вошёл, но у него нет прав на удаление. Какой статус?", "a": ["400", "401", "403", "404"], "c": 2, "why": "403 Forbidden — личность известна, прав нет. 401 — нет действительной аутентификации."}, {"q": "Какой поток OAuth рекомендован для SPA?", "a": ["Implicit", "Password", "Authorization Code + PKCE", "Client Credentials"], "c": 2, "why": "Implicit и Password больше не рекомендуются. PKCE защищает обмен кода для клиентов, которые не могут хранить секрет."}, {"q": "Что OpenID Connect добавляет к OAuth 2.0?", "a": ["Шифрование трафика", "Аутентификацию пользователя: ID token и userinfo", "Хранение паролей", "Rate limiting"], "c": 1, "why": "OAuth 2.0 — про доступ к ресурсам. OIDC добавляет вход: кто именно пользователь."}, {"q": "Лучшая защита от SQL-инъекций?", "a": ["Экранировать кавычки вручную", "Параметризованные запросы", "Скрывать текст ошибок", "Использовать HTTPS"], "c": 1, "why": "Параметры передаются базе отдельно от SQL и не могут стать кодом. Ручное экранирование легко ошибается."}, {"q": "Для чего нужен refresh token?", "a": ["Обновлять страницу", "Получать новый access token без повторного входа", "Хранить пароль", "Подписывать запросы"], "c": 1, "why": "Access token живёт коротко (минуты). Refresh token позволяет получить новый без участия пользователя."}, {"q": "Почему хранить токен в localStorage рискованно?", "a": ["Он слишком мал", "Его может прочитать любой скрипт на странице при XSS", "Его удаляет браузер каждый час", "Он не работает с HTTPS"], "c": 1, "why": "localStorage доступен из JavaScript. Безопаснее держать токен в памяти или использовать BFF с HttpOnly-cookie."}, {"q": "Что гарантирует подпись JWT?", "a": ["Секретность содержимого", "Целостность и подлинность: токен не подделан", "Что пользователь онлайн", "Что токен нельзя украсть"], "c": 1, "why": "Содержимое JWT (payload) читается любым — это Base64URL. Подпись лишь доказывает, что его выдал сервер и не меняли."}, {"q": "Какой поток для общения сервиса с сервисом без пользователя?", "a": ["Authorization Code", "Client Credentials", "Device Code", "Implicit"], "c": 1, "why": "Client Credentials: сервис получает токен по своему client_id и секрету."}], "6": [{"q": "Что происходит при провале readiness probe?", "a": ["Контейнер перезапускается", "Под убирается из Service и не получает трафик", "Удаляется Deployment", "Ничего"], "c": 1, "why": "Перезапуск — это реакция на провал liveness. Readiness только временно выводит под из балансировки."}, {"q": "Главная цель multi-stage сборки Docker?", "a": ["Ускорить запуск JVM", "Получить маленький итоговый образ без инструментов сборки", "Запустить несколько процессов", "Шифровать образ"], "c": 1, "why": "JDK, Gradle и исходники остаются в промежуточном образе; в итоговом — только JRE и jar."}, {"q": "Какой объект Kubernetes даёт постоянный адрес группе подов?", "a": ["Pod", "Service", "ConfigMap", "Node"], "c": 1, "why": "Поды пересоздаются с новыми IP. Service находит их по меткам и даёт стабильное имя и адрес."}, {"q": "Почему тег <code>latest</code> плох в production?", "a": ["Он медленнее", "Непонятно, какая версия развёрнута, и сложно откатиться", "Kubernetes его не поддерживает", "Он платный"], "c": 1, "why": "Неизменяемые теги (версия или SHA коммита) делают развёртывание воспроизводимым."}, {"q": "По принципам Twelve-Factor App где хранить конфигурацию?", "a": ["В коде", "В переменных окружения", "В базе данных", "В README"], "c": 1, "why": "Конфигурация отделена от кода и меняется между окружениями без пересборки."}, {"q": "Что делает <code>terraform plan</code>?", "a": ["Создаёт ресурсы", "Показывает, что изменится, ничего не меняя", "Удаляет ресурсы", "Форматирует код"], "c": 1, "why": "plan — предпросмотр. Изменения вносит apply, удаляет destroy."}, {"q": "p95 времени ответа равен 200 мс. Что это значит?", "a": ["Среднее время 200 мс", "95 % запросов выполнились не дольше 200 мс", "5 % запросов выполнились за 200 мс", "Максимум 200 мс"], "c": 1, "why": "Перцентили лучше среднего показывают, что чувствует большинство пользователей, и не прячут медленные хвосты."}, {"q": "Что делает <code>helm upgrade --install</code>?", "a": ["Только удаляет релиз", "Обновляет релиз, а если его нет — устанавливает", "Обновляет сам Helm", "Собирает образ"], "c": 1, "why": "Удобная идемпотентная команда для CI: одна и та же для первого и последующих развёртываний."}], "7": [{"q": "Какую проблему решает паттерн Outbox?", "a": ["Медленные запросы", "Двойную запись: данные в БД и событие в брокер не сохраняются атомарно", "Нехватку памяти", "Авторизацию"], "c": 1, "why": "Событие пишется в таблицу в той же транзакции, что и данные, а отдельный процесс публикует его."}, {"q": "Что делает Circuit Breaker в состоянии OPEN?", "a": ["Пропускает все вызовы", "Сразу отклоняет вызовы или отдаёт запасной ответ", "Повторяет вызов бесконечно", "Перезапускает сервис"], "c": 1, "why": "OPEN защищает систему от ожидания упавшего сервиса. Через время переходит в HALF_OPEN и пробует снова."}, {"q": "Почему консьюмер Kafka должен быть идемпотентным?", "a": ["Так быстрее", "Обычная гарантия — at-least-once: сообщение может прийти повторно", "Kafka теряет сообщения", "Этого требует Spring"], "c": 1, "why": "После сбоя или ребалансировки сообщение может быть прочитано ещё раз. Повторная обработка не должна портить данные."}, {"q": "В каком случае Kafka гарантирует порядок сообщений?", "a": ["Во всём топике", "Внутри одной партиции", "Никогда", "Только при одном консьюмере на кластер"], "c": 1, "why": "Порядок — внутри партиции. Сообщения с одним ключом попадают в одну партицию, поэтому ключ выбирают по сущности (например, apiId)."}, {"q": "Что утверждает закон Конвея?", "a": ["Число транзисторов удваивается каждые 2 года", "Системы повторяют структуру коммуникаций организации", "Добавление людей в опаздывающий проект задерживает его", "Сложность растёт квадратично"], "c": 1, "why": "Поэтому границы сервисов часто совпадают с границами команд. Остальные варианты — законы Мура и Брукса."}, {"q": "Когда разумнее начать с модульного монолита?", "a": ["Всегда — микросервисы устарели", "Маленькая команда и неясные границы предметной области", "Если нужен Kubernetes", "Если есть база данных"], "c": 1, "why": "Микросервисы окупаются при независимых командах и понятных границах. Иначе их цена — сеть, развёртывание, наблюдаемость — выше пользы."}, {"q": "Что делает API Gateway?", "a": ["Хранит данные", "Единая точка входа: маршрутизация, аутентификация, лимиты", "Компилирует сервисы", "Заменяет базу данных"], "c": 1, "why": "Клиенту не нужно знать адреса всех сервисов, а сквозные задачи решаются в одном месте."}, {"q": "Что такое Saga?", "a": ["Распределённая блокировка", "Цепочка локальных транзакций с компенсирующими действиями при сбое", "Тип базы данных", "Протокол OAuth"], "c": 1, "why": "Вместо одной распределённой транзакции каждый сервис делает свою, а при ошибке выполняются компенсации (например, «отменить резерв»)."}], "8": [{"q": "Что такое ART в SAFe?", "a": ["Automated Release Tool", "Agile Release Train — несколько команд, планирующих работу вместе", "Тип спринта", "Роль тестировщика"], "c": 1, "why": "Команда из вакансии называется API ART: несколько команд вокруг API-продуктов с общим PI Planning."}, {"q": "Средняя сложность поиска по ключу в HashMap?", "a": ["O(n)", "O(log n)", "O(1)", "O(n log n)"], "c": 2, "why": "В среднем O(1). При многих коллизиях в Java 8+ корзина превращается в дерево — O(log n) в худшем случае."}, {"q": "Сложность бинарного поиска в отсортированном массиве?", "a": ["O(1)", "O(log n)", "O(n)", "O(n²)"], "c": 1, "why": "Каждый шаг делит диапазон пополам."}, {"q": "Какой роли нет в Scrum Guide?", "a": ["Product Owner", "Scrum Master", "Developers", "Project Manager"], "c": 3, "why": "В Scrum три ответственности: Product Owner, Scrum Master и Developers."}, {"q": "Какая структура данных подходит для проверки скобок?", "a": ["Очередь", "Стек", "Хэш-таблица", "Куча"], "c": 1, "why": "Последняя открытая скобка должна закрыться первой — принцип LIFO, то есть стек."}, {"q": "Что из этого — ценность Agile-манифеста?", "a": ["Процессы и инструменты важнее людей", "Люди и взаимодействие важнее процессов и инструментов", "Документация важнее работающего продукта", "Следование плану важнее изменений"], "c": 1, "why": "Остальные варианты перевёрнуты: манифест ставит работающий продукт, сотрудничество с заказчиком и готовность к изменениям выше."}, {"q": "Что означает STAR в ответах на собеседовании?", "a": ["Skills, Talent, Ability, Result", "Situation, Task, Action, Result", "Start, Test, Analyze, Repeat", "Strategy, Team, Agile, Review"], "c": 1, "why": "Ситуация, задача, ваши действия и результат — структура рассказа об опыте."}, {"q": "Что такое Definition of Done?", "a": ["Дата окончания проекта", "Общий для команды критерий, когда задача считается готовой", "Список багов", "Отчёт менеджеру"], "c": 1, "why": "Например: код проверен, тесты зелёные, документация обновлена, задача развёрнута на стенд."}], "24": [{"q": "В выводе <code>ipconfig /all</code> какая строка показывает адрес роутера, через который компьютер выходит в интернет?", "a": ["IPv4 Address", "Default Gateway", "DHCP Server", "Physical Address"], "c": 1, "why": "Шлюз по умолчанию (Default Gateway) — «дверь» из локальной сети наружу, обычно роутер."}, {"q": "Компьютер получил адрес <code>169.254.33.10</code>. Что вероятнее всего?", "a": ["Всё в порядке, это адрес провайдера", "Не ответил DNS-сервер", "Не ответил DHCP-сервер, и Windows назначила адрес сама", "Включён VPN"], "c": 2, "why": "169.254.x.x (APIPA) Windows берёт себе сама, когда DHCP не выдал адрес."}, {"q": "<code>ping 8.8.8.8</code> отвечает, а <code>ping google.com</code> пишет, что узел не найден. Где искать причину?", "a": ["В DNS", "В DHCP", "В кабеле", "В роутере провайдера"], "c": 0, "why": "По IP связь есть, значит сеть и выход наружу работают; не работает перевод имени в адрес — это DNS."}, {"q": "Чем DHCP отличается от DNS?", "a": ["DHCP шифрует трафик, DNS его сжимает", "DHCP выдаёт адрес и сетевые настройки, DNS переводит имена в IP-адреса", "Это одно и то же в разных версиях Windows", "DHCP нужен только для Wi-Fi, DNS — только для кабеля"], "c": 1, "why": "DHCP — «администратор гостиницы», выдающий адрес при подключении; DNS — «телефонная книга» имён."}, {"q": "Какая команда покажет, на каком узле по пути к сайту обрывается связь?", "a": ["<code>ipconfig /all</code>", "<code>nslookup</code>", "<code>tracert</code>", "<code>gpupdate</code>"], "c": 2, "why": "tracert показывает каждый узел (hop) по пути; после места обрыва идут только звёздочки."}, {"q": "Почему контроллеру домена задают постоянный (статический) IP-адрес?", "a": ["Так быстрее работает интернет", "Компьютеры находят контроллер через DNS-записи, и его адрес не должен меняться", "Windows Server не умеет получать адрес по DHCP", "Чтобы не нужна была лицензия"], "c": 1, "why": "Если адрес DC изменится, записи DNS устареют и клиенты потеряют домен."}, {"q": "Сотрудник уходит в длительный отпуск и потом вернётся. Что сделать с учётной записью?", "a": ["Удалить", "Отключить (Disable Account)", "Сменить логин", "Убрать из всех групп и удалить"], "c": 1, "why": "Отключённая запись не может войти, но сохраняет группы и права — её легко включить обратно."}, {"q": "Куда привязать групповую политику, чтобы она касалась только пользователей отдела?", "a": ["К OU, в котором лежат пользователи отдела", "К группе безопасности напрямую", "К файлу на рабочем столе", "Только к домену целиком"], "c": 0, "why": "GPO привязывают (link) к сайту, домену или OU; удобнее всего — к OU отдела."}, {"q": "Какое утверждение про Entra ID верно?", "a": ["Это новое имя Windows Server", "Это облачный каталог учётных записей для Microsoft 365, Azure и облачных приложений", "Он полностью заменяет групповые политики на компьютерах в домене", "Он работает только внутри офисной сети"], "c": 1, "why": "Entra ID (бывший Azure AD) — облачный каталог; устройства в облаке настраивают через Intune."}, {"q": "Коллеге нужно только читать файлы в контейнере Azure Blob. Какую роль выдать на хранилище?", "a": ["Owner", "Contributor", "Storage Blob Data Reader", "Storage Blob Data Contributor"], "c": 2, "why": "Минимум прав: Reader на данные. Contributor и Owner дают менять и удалять."}, {"q": "Какая команда Linux найдёт строки со словом «error» в любом регистре (ERROR, Error, error)?", "a": ["<code>cat error app.log</code>", "<code>grep -i error app.log</code>", "<code>tail -f error</code>", "<code>ps error</code>"], "c": 1, "why": "Ключ -i у grep — без учёта регистра."}, {"q": "С чего начинать ответ на вопрос «пользователь не может войти в компьютер»?", "a": ["Сразу сбросить пароль", "Переустановить Windows", "Уточнить: текст ошибки, кто ещё затронут, что изменилось", "Передать вопрос администраторам"], "c": 2, "why": "Схема: уточнить → проверить простое → найти причину → исправить → записать → передать дальше."}]};
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const ruTimes = n => n % 10 === 1 && n % 100 !== 11 ? 'попытка' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'попытки' : 'попыток';
   const tries = {};
