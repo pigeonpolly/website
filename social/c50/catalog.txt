@@ -1,0 +1,32 @@
+# drive photos: key | blob | note
+scream | mcp-Google_Drive-blob-1797414560896-sghb4n.jpg | selfie screaming face, white headphones, gaming chair, hand claw. funny. tall 0.56
+candy | mcp-Google_Drive-blob-1797414561325-t29t4p.jpg | selfie showing candy-cane xmas earring, red lipstick
+leaves | mcp-Google_Drive-blob-1797414562778-jrf1oj.jpg | Alina throwing autumn leaves in park, square
+catdesk | mcp-Google_Drive-blob-1797414563809-xsn2wx.jpg | selfie at desk by snowy window, ginger cat on sill; laptop w/ person on screen (crop left)
+yellowjk | mcp-Google_Drive-blob-1797414564691-uy3zlm.jpg | night selfie in yellow jacket, collar up
+octopus | mcp-Google_Drive-blob-1797072413767-37cf8w.jpg | USED moods
+captain | mcp-Google_Drive-blob-1797072414834-f8f56o.jpg | USED moods
+robe | mcp-Google_Drive-blob-1797072412808-5ehzwd.jpg | selfie in floral robe, soft smile, close
+glasses2 | mcp-Google_Drive-blob-1797072416648-sb2p29.jpg | selfie adjusting glasses, comic wall behind (blurry letters 'bha' on wall art), yellow tee with UP text bottom -> crop top
+peace | mcp-Google_Drive-blob-1797072417513-lee14g.jpg | selfie V-sign at eye, red hair, paisley top
+gingham | mcp-Google_Drive-blob-1797072280610-v8swxs.jpg | selfie gingham off-shoulder top, calm
+tree | mcp-Google_Drive-blob-1797072282200-jhuw5p.jpg | USED moods
+mitten2 | mcp-Google_Drive-blob-1797414581313-7tu6od.jpg | Alina in glowing mitten frame looking UP at sky, snow, blue hour (similar to used mitten but different pose)
+rhodo | mcp-Google_Drive-blob-1797414581417-kh9ojj.jpg | selfie in front of orange rhododendron/azalea bush, summer
+leaves2 | mcp-Google_Drive-blob-1797414582024-icot16.jpg | throwing autumn leaves, portrait version (better)
+zoom | mcp-Google_Drive-blob-1797414581672-cxtkiy.jpg | selfie headphones, laptop video call w/ initials, cat on sill, wooden mannequin; has handwritten notes bottom -> SKIP (text)
+stairs | mcp-Google_Drive-blob-1797414581985-ugwajh.jpg | Alina walking up stairs in park, floral dress, summer, sunny
+curls | mcp-Google_Drive-blob-1797414581659-ail5yt.jpg | selfie curly hair, black top, moody grainy
+glitter | mcp-Google_Drive-blob-1797414594951-e3etdy.png | selfie yellow jacket, glitter under eyes, sparkly top; PNG w/ black bars top/bottom -> crop y 490..2060 (of 2556) -> square-ish
+mirror | mcp-Google_Drive-blob-1797414593835-48818w.jpg | hallway mirror, Alina w/ purple headphones, cotton ball lights, old wallpaper; meh
+plaid | mcp-Google_Drive-blob-1797414593826-qlowvt.jpg | selfie plaid blouse, red hair, serious
+ferry | SKIP people
+snail | SKIP text BANZAI
+redjk | mcp-Google_Drive-blob-1797414593677-tfzd8s.jpg | selfie red jacket, amber pendant, plain
+cake | mcp-Google_Drive-blob-1797414608161-w68uii.jpg | homemade cream cake topped with bear-shaped cookies, landscape 4:3 (food)
+reindeer | SKIP small shop text bg
+xmasroom | mcp-Google_Drive-blob-1797414610438-o5ibm8.jpg | cozy room: small xmas tree by bright window, garland lights on sofa, square
+kitten_tree | mcp-Google_Drive-blob-1797414624842-kthlha.jpg | ginger kitten peeking from leopard cat-tunnel under xmas tree, square
+SKIP Snapseed(1) raffaello text; IMG_6338 food+tv text; IMG_4693/8995/6675 other people
+bucket_art | mcp-Google_Drive-blob-1797414717901-6gu8s6.jpg | art detail: paint bucket w brush, autumn ochre bg; crop x<=1300 (SNOW label right)
+SKIP IMG_9640/9455/6616 sketchbook text+dates
