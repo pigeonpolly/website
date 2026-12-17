@@ -19,16 +19,19 @@ In July 2019, my anxiety was at its peak, and I was advised to find myself a hob
 And, of course, my first attempts weren’t exactly masterpieces. Take this egg, for example. But the very fact that I’d managed to create something filled me with delight. And when I realised that the whole world is made up of the simplest geometric shapes, I was filled with a passion to draw everything I saw around me. I literally began to look at the world around me in a different way. I’d be travelling to work and examining the objects around me, imagining where I’d start if I were to draw them.
 
 ![A pencil drawing of an egg, July 2019](https://www.pigeonpolly.com/images/substack/persimmon-egg-2019.jpg)
+*The very first egg, July 2019*
 
 I started experimenting with different media, including oil, acrylic, pastels and many others. Watercolour was among them. I shudder to think back on how I had to redraw a persimmon several times as part of an assignment for an online art school. It was a nightmare. I cried and said I’d never go back to watercolour again.
 
 ![My first watercolour persimmons, 2020](https://www.pigeonpolly.com/images/substack/persimmon-2020.jpg)
+*The persimmon I cried over, 2020*
 
 Yes… right now I’d love to go back and give my past self a hug. Because, firstly, let’s be honest, for a first watercolour painting, the result is quite interesting. And secondly, I already know that watercolour is going to be my main art medium.
 
 Yes, you heard right – I always have my watercolours with me now, and I’ve been painting with them for many years. I don’t fully understand how it came about myself, but I’ve come to love how quickly you can – and need to – work with them. I’ve found my own approach, and through trial and error I’ve gained experience that now helps me. I’ve discovered a real thrill in mixing colours. And I’ve got a mascot now – Polly the pigeon.
 
 ![Polly the pigeon on an autumn night train, watercolour](https://www.pigeonpolly.com/images/substack/polly-autumn-train.jpg)
+*Polly on a night train in October, 2025*
 
 Why am I even telling you all this? If you’re currently at the ‘never again in my life’ stage in something you’re only just starting to learn, give it a few more goes. Who knows where it might lead you.
 
@@ -36,6 +39,7 @@ Why am I even telling you all this? If you’re currently at the ‘never again 
 - Правки после DeepL: «come back to» → «come back with»; «in your line of work – which you’re only just getting to grips with» → «in something you’re only just starting to learn»; длинное тире.
 - Название книги переведено дословно. Если это книга Марка Кистлера, по-английски она называется *You Can Draw in 30 Days* — можно поставить так.
 - Осенняя Полли — «Night train in October» (2025).
+- Подписи к картинкам — короткие, добавлены по просьбе Алины.
 - Подзаголовок пустой (в Substack он необязательный).
 
 ## Оригинал (Алина)
