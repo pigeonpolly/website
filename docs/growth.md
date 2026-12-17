@@ -162,3 +162,4 @@
 ## Substack (17.12.2026)
 - Ребрендинг: решено проверить Substack + Pinterest (Patreon и Substack раньше не росли — не было трафика и ритма). Цель — 100 бесплатных подписчиков за 3 месяца, потом платные посты.
 - Заметка №1 «I Cried Over a Persimmon» — content/substack/2026-12-i-cried-over-a-persimmon.md (EN, допущения внизу). Пины №584–588 (`node tools/pins/sub2612.js`), в Notion Тип «Substack»; Pin Link — адрес заметки с `?utm_source=pinterest` после публикации.
+- Картинки заметок — site/images/substack/; страница для копирования в Substack: `python3 tools/substack_html.py content/substack/<файл>.md` → /files/substack/<файл>.html (noindex), открыть, выделить, вставить в редактор.

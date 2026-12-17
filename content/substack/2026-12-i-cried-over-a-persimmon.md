@@ -1,7 +1,7 @@
 # Substack: первая заметка (EN) — «I Cried Over a Persimmon»
 
 Пины к ней: №584–588 в Notion «🐸 ENG Media…» (Тип Substack). После публикации — адрес заметки в Pin Link всех пяти с `?utm_source=pinterest`.
-Картинки для заметки (по порядку): artbooks/persimmon/prep/y19_egg.jpg, persimmon_2020.jpg, cover.jpg (или persimmon_pages.jpg).
+Картинки уже вставлены (site/images/substack/). Чтобы перенести в Substack с картинками — открыть страницу-превью, выделить всё и вставить в редактор.
 
 ---
 
@@ -15,7 +15,8 @@ In July 2019 I found a book called *Learn to Draw in 30 Days*. It made me laugh.
 
 So the first thing I ever drew on purpose was an egg. A grey pencil egg with a shiny spot on top and a shadow that looked more like a puddle. I was very proud of it.
 
-*[image: the egg, July 2019]*
+![The first thing I drew on purpose: a pencil egg, July 2019](https://www.pigeonpolly.com/images/substack/persimmon-egg-2019.jpg)
+*The egg. July 2019.*
 
 Then came cubes, spheres, pyramids, more eggs. In April 2020 I tried oil paints for the first time: an astronaut, a lilac, Baby Yoda. My husband’s friend bought Baby Yoda, and with it she gave me a huge advance of confidence. Oil was fun, but slow. You wait for days until a layer dries.
 
@@ -29,7 +30,8 @@ At that time every watercolour I made ended the same way: me, a wet page, and th
 
 In May 2020 I painted three persimmons on a branch. I looked at them and I cried. Not a dramatic movie cry, just quiet, tired tears over a fruit. I hated how it looked. I said: that’s it, watercolour is not for me.
 
-*[image: the persimmon, May 2020]*
+![The watercolour persimmons I cried over, May 2020](https://www.pigeonpolly.com/images/substack/persimmon-2020.jpg)
+*The persimmon I cried over. May 2020.*
 
 Looking at it now, I want to hug that person. The persimmons are actually not bad. They are a bit muddy, a bit flat, but they are clearly persimmons, hanging on a clearly crooked branch. She just couldn’t see it yet.
 
@@ -41,7 +43,8 @@ I went back to watercolour. Then again. Then a pigeon moved into my sketchbook a
 
 In 2025 I painted persimmons again. Same fruit, a bright blue background, ink lines first, then colour. No tears this time. Just a very happy evening.
 
-*[image: the persimmons, 2025]*
+![Persimmons in my sketchbook, ink and watercolour on blue, 2025](https://www.pigeonpolly.com/images/substack/persimmon-2025.jpg)
+*Same fruit, 2025. No tears.*
 
 Today watercolour is the only thing I paint with. The medium I cried over became my favourite one.
 
