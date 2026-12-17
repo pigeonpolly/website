@@ -7,8 +7,9 @@ import html, re, sys, pathlib
 src = pathlib.Path(sys.argv[1])
 text = src.read_text(encoding='utf-8')
 title = re.search(r'^\*\*Title:\*\* (.+)$', text, re.M).group(1)
-subtitle = re.search(r'^\*\*Subtitle:\*\* (.+)$', text, re.M).group(1)
-body = text.split(re.search(r'^\*\*Subtitle:\*\*.*$', text, re.M).group(0), 1)[1]
+sm = re.search(r'^\*\*Subtitle:\*\* ?(.*)$', text, re.M)
+subtitle = sm.group(1).strip()
+body = text.split(sm.group(0), 1)[1]
 body = body.split('## Допущения', 1)[0].strip().strip('-').strip()
 
 
@@ -46,7 +47,7 @@ img{{max-width:100%;display:block}}figure{{margin:28px 0}}figcaption{{font-size:
 .tip{{font:15px/1.4 system-ui,sans-serif;background:#fff4d6;padding:12px 16px;border-radius:8px;margin-bottom:30px}}</style></head><body>
 <div class="tip">Скопируй всё ниже жёлтой плашки (выдели от заголовка до конца, Ctrl+C) и вставь в новый пост Substack. Заголовок и подзаголовок лучше вставить в их поля отдельно.</div>
 <h1>{html.escape(title)}</h1>
-<h3>{html.escape(subtitle)}</h3>
+{f'<h3>{html.escape(subtitle)}</h3>' if subtitle else ''}
 {chr(10).join(out)}
 </body></html>
 '''

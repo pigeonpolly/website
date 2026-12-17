@@ -57,8 +57,8 @@ const pins = {
 <img src="${P('cover_left.jpg')}" style="position:absolute;inset:0;width:1000px;height:1500px;object-fit:cover;object-position:50% 50%">
 <div style="position:absolute;left:70px;right:70px;top:380px;background:#F5EEE2;border-radius:10px;padding:64px 60px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-1.5deg)">
  <div style="position:absolute;left:50%;top:-22px;width:170px;height:46px;margin-left:-85px;background:rgba(240,225,190,.85);transform:rotate(3deg)"></div>
- <h1 style="font-size:64px;color:#2A1B1E;line-height:1.12">“Every watercolour ended with me, a wet page and the words <em style="color:#C9572C">never again.</em>”</h1>
- <p style="font-size:28px;margin-top:30px;color:#5a4a44">Five years later it’s the only thing I paint with.</p>
+ <h1 style="font-size:64px;color:#2A1B1E;line-height:1.12">“I cried and said I’d <em style="color:#C9572C">never go back</em> to watercolour again.”</h1>
+ <p style="font-size:28px;margin-top:30px;color:#5a4a44">Now I always have my watercolours with me.</p>
  <p class="k" style="margin-top:26px;color:#2A1B1E;font-size:40px">— Alina, Pigeon Polly</p>
 </div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent)"></div>
