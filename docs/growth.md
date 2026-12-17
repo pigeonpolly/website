@@ -158,3 +158,7 @@
 ## Палитры «из работ» (14.12.2026)
 - Раскладка как у пина «Heels in the snow» (шаблон `palside` в tools/pins/pins13.js, тема night): кикер, заголовок Fraunces, фото 560×1020 слева, 6 полос с HEX справа, внизу pigeonpolly.com, без номера, кикер «colors from my art». Только работы Алины, не фото быта (Алина 14.12: торт и зимняя улица — «Я же художник»).
 - №559–583: `SET=19 node tools/pins/pins13.js` (поле `file` → site/images/social/card-NNNN.jpg), арты — tools/pins/art19/, палитры — `python3 tools/pins/life_pal.py art19`; Notion — `node tools/pins/pins19-notion.js > tools/pins/pins19-cards.json` и `scf_create.py` (переделка — `scf_refresh.py`).
+
+## Substack (17.12.2026)
+- Ребрендинг: решено проверить Substack + Pinterest (Patreon и Substack раньше не росли — не было трафика и ритма). Цель — 100 бесплатных подписчиков за 3 месяца, потом платные посты.
+- Заметка №1 «I Cried Over a Persimmon» — content/substack/2026-12-i-cried-over-a-persimmon.md (EN, допущения внизу). Пины №584–588 (`node tools/pins/sub2612.js`), в Notion Тип «Substack»; Pin Link — адрес заметки с `?utm_source=pinterest` после публикации.
