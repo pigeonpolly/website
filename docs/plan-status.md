@@ -22,7 +22,7 @@
 - Нарисованные эмодзи (2026-11-15): подключены на всех страницах v2 (docs/site.md «Нарисованные эмодзи»), нарисованы все (493, волны 1–6); новое эмодзи на сайте — дорисовать строкой в ART. Дальше — волны по ~100 в порядке частоты (подсчёт: python-скрипт по src/site/worker/content, Extended Pictographic без ✓✕☰★→ и т. п.); потом — учебники (worker-страницы).
 
 ## Этапы (готовые — одной строкой)
-- 2026-12-17: Substack — заметка №1 «I Cried Over a Persimmon» + пины №584–588 (Тип Substack). docs/growth.md
+- 2026-12-17: Substack — заметка №1 «I Cried Over a Persimmon» + пины №584–588 (Тип Substack). Пост опубликован: pigeonpolly.substack.com/p/i-cried-over-a-persimmon; пины №589–591 — карточки Substack от Алины; у всех 584–591 Pin Link с ?utm_source=pinterest. docs/growth.md
 - 2026-12-16: /study/ — глава ИТ «IT-основы» первой: сети, AD, Entra, Azure, Linux, Intune, собеседование, схемы экранов. docs/site.md
 - 2026-12-11: аналитика — 4 вкладки (Обзор, Аудитория, Контент, Пути), фильтры кликом, отчёт партнёру PDF/CSV. docs/admin.md
 - 2026-12-02: блог — пометка «переведено с … языка / оригинал» под статьёй убрана совсем. docs/retired.md
