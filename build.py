@@ -121,6 +121,11 @@ PAGES = [
     # работа из магазина /prints/: Rolleicord, тушь + акварель (Алина 29.11.2026); вёрстка — как у календаря
     ("rolleicord", "Rolleicord · art print", "rolleicord.html",
      "Rolleicord: a vintage camera painted in ink and watercolour by Alina Otkinska. Buy the high-resolution file and print it at home: A5, 5x7, 8x10 and US Letter, RGB and CMYK."),
+    # ребрендинг «сайт вокруг проектов» (Алина 18.12.2026, вариант А): новая главная и первый проект — пока только Алине (worker/index.js PROJ_PREVIEW), docs/site.md «Проекты»
+    ("new-home", "New home · preview", "new-home.html",
+     "Pigeon Polly Art Lab: watercolour and ink projects by Alina Otkinska. Every painting has a story."),
+    ("polly-2027", "Polly meets 2027 · project", "polly-2027.html",
+     "Polly meets 2027: the New Year painting of Pigeon Polly by Alina Otkinska, with the story behind it and a game to find every reference."),
     # как сделан календарь 2027, который Алина дарит; до 31.12.2026 00:01 (Рига) открыт только ей — worker/index.js CAL27_OPEN, ссылка в меню — v2.js
     ("calendar-2027", "Calendar 2027 · how it was made", "calendar-2027.html",
      "How the 2027 wall calendar by Alina Otkinska was made: a hand-drawn ink and watercolour painting, photographed step by step from the first sketch to the print shop. Not AI, not stock."),
@@ -146,13 +151,15 @@ PAGES = [
      "Wobbleland: an island of eleven towns drawn in pixels. Explore the interactive map and meet every town with Polly as your guide."),
 ]
 # готовые, но пока не открытые страницы: не попадают в sitemap
-UNLISTED = {"blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop", "calendar-2027"}  # calendar-2027 — убрать отсюда после 1.01.2027 (тогда в sitemap и поиск)
+UNLISTED = {"new-home", "polly-2027", "blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop", "calendar-2027"}  # calendar-2027 — убрать отсюда после 1.01.2027 (тогда в sitemap и поиск)
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
-V2 = {"", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
+V2 = {"new-home", "polly-2027", "", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
 # ключ правок «Править страницу» (data-ppb): у новых страниц — прежний, с /preview/, чтобы сохранённые правки не потерялись
 EDIT_KEY = {"": "preview", "learn": "preview-learn", "books": "preview-guides", "sketchbook": "preview-about"}
-NOINDEX = {"norway/workshop"}
+NOINDEX = {"norway/workshop", "new-home", "polly-2027"}
+# шапка варианта А (3 пункта: Projects · Sketchbook · About me, остальное — в подвале); при запуске — перенести в src/layout-v2*.html (docs/site.md «Проекты»)
+V3 = {"new-home", "polly-2027"}
 # адреса в шаблонах и словарях content/i18n остались с /preview/ — build.py меняет их на настоящие в готовой странице (v2_urls)
 V2_HOME = "/preview/"
 V2_LEARN, V2_GUIDES = "/preview/learn/", "/preview/guides/"
@@ -820,6 +827,22 @@ def site_version():
     return new
 
 
+def v3_layout(t):
+    """Шапка варианта А: в меню только Projects · Sketchbook · About me (Алина 18.12.2026); всё остальное — в подвале."""
+    nav = ('<nav class="nv" aria-label="Main">\n'
+           '    <a class="nr-b" href="/prints/"><small>Room 811</small><span>Projects</span></a>\n'
+           '    <a class="nr-b" href="{{about}}"><small>Room 511</small><span>Sketchbook</span></a>\n'
+           '    <div class="nr"><button type="button" class="nr-b" aria-expanded="false"><small>Room 101</small><span>About me</span></button><div class="nr-d"><p class="nr-h"><em>Room 101</em></p><a class="nr-a" href="/about-me/">About me</a><a class="nr-a" href="/work-with-me/">Contact</a><a class="nr-a" href="/about-me/#am-desk">Have a chat</a></div></div>\n'
+           '  </nav>')
+    t, n = re.subn(r'<nav class="nv" aria-label="Main">.*?</nav>', lambda m: nav, t, count=1, flags=re.S)
+    dr = ('<a class="dr-nr dr-l" href="/prints/"><small>Room 811</small>Projects</a>\n'
+          '  <a class="dr-nr dr-l" href="{{about}}"><small>Room 511</small>Sketchbook</a>\n'
+          '  <details class="dr-nr"><summary><i class="dr-ar" aria-hidden="true"></i><small>Room 101</small>About me</summary><div><a class="nr-a" href="/about-me/">About me</a><a class="nr-a" href="/work-with-me/">Contact</a><a class="nr-a" href="/about-me/#am-desk">Have a chat</a></div></details>\n')
+    t, m = re.subn(r'<details class="dr-nr">.*?Director</summary>.*?</details>\n', lambda _: dr, t, count=1, flags=re.S)
+    assert n == 1 and m == 1, "v3_layout: шапка layout-v2.html изменилась"
+    return t.replace('<footer class="ft2">', '<footer class="ft2 ft3">', 1)
+
+
 def build():
     about_chat()
     ver = site_version()
@@ -864,7 +887,9 @@ def build():
             if lang != "en" and alt.exists():
                 page_body = alt.read_text()
             page_body = mark_editable(page_body, EDIT_KEY.get(path, path).replace("/", "-"))
-            if path in V2:
+            if path in V3:
+                page = v2_page(v3_layout(layout_v2), full_title, desc, canonical, path in NOINDEX, page_body)
+            elif path in V2:
                 page = v2_page(layout_v2, full_title, desc, canonical, path in NOINDEX, page_body)
             else:
                 page = v2_page(layout_v2_lab, full_title, desc, canonical, path in NOINDEX, section_tabs(path) + page_body).replace('<body class="inner v2s">', '<body class="inner v2s" data-p="%s">' % (path.replace("/", "-") or "home"), 1)  # Д, шаг 2: data-p — какая страница (игры не перекрашиваем)
