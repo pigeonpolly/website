@@ -197,7 +197,7 @@ _Пункты перенесены дословно из docs/_claude-old.md (э
 ## Проекты — ребрендинг «сайт вокруг проектов» (18.12.2026, вариант А)
 - Алина: у каждого арта — проектная история, продавать не все; в шапке только Projects (/prints/) · Sketchbook · About me, всё остальное (игры, блог, уроки…) — в подвале. Подвал тёмный (`.ft3`, site/assets/project.css).
 - Пока только Алине: /new-home/ (src/pages/new-home.html) и /polly-2027/ (src/pages/polly-2027.html) — замок в worker/index.js (как calendar-2027), UNLISTED + NOINDEX; шапка — build.py `v3_layout` (V3), общий стиль/скрипт — project.css/js (`pj-*`).
-- Игра «найди отсылки»: точки `.pj-rf[data-i]` (left/top в % от картины) + тексты `.pj-rt`; найденные — localStorage `pj-refs-<проект>`. Заглушки — `.pj-ph` с `data-ph` (жёлтая рамка).
+- Игра «найди отсылки» (Алина 18.12): точка `.pj-rf[data-i]` (left/top в % от картины) → 3 варианта `.pj-q` (верный — `li[data-ok]`) → история из `.pj-rt`; справа одно окно `.pj-stage` (подсказка/вопрос/история переключаются, страница не растёт); счёт «угадано с первого раза», localStorage `pj-quiz-<проект>`. Заглушки — `.pj-ph` с `data-ph` (жёлтая рамка).
 - Набор к запуску и что прислать — content/projects/polly-2027/README.md (+ facebook.md, pins.md, content/substack/2027-01-polly-meets-2027.md).
 
 ## Комнаты в шапке (16.11.2026)

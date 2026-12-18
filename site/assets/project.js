@@ -1,5 +1,5 @@
 // Проекты (docs/site.md «Проекты»): фильтры сетки проектов (/new-home/) и игра «найди отсылки» на странице проекта (/polly-2027/).
-// Отсылки — кнопки .pj-rf[data-i] на картине, тексты — скрытые .pj-rt[data-i] в странице (переводы — content/i18n); найденные — localStorage pj-refs-<проект>.
+// Отсылки — кнопки .pj-rf[data-i] на картине; к каждой в скрытом .pj-rt[data-i]: 3 варианта .pj-q (верный — data-ok) и история h4+p (переводы — content/i18n). Ответы — localStorage pj-quiz-<проект>.
 (function () {
   // фильтры: кнопка data-f (all, buy, free, game, polly) ↔ data-tags у карточки
   var fl = document.querySelector('.pj-fl');
@@ -15,34 +15,58 @@
   });
 
   var game = document.querySelector('.pj-game'); if (!game) return;
-  var KEY = 'pj-refs-' + game.getAttribute('data-p');
-  var dots = game.querySelectorAll('.pj-rf'), total = dots.length;
-  var list = game.querySelector('.pj-found'), cnt = game.querySelector('.pj-n'), bar = game.querySelector('.pj-bar i');
-  var left = game.querySelector('.pj-left'), win = game.querySelector('.pj-win');
-  var got = [];
-  try { got = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { got = []; }
-  function card(i, top) {
-    var t = game.querySelector('.pj-rt[data-i="' + i + '"]'); if (!t) return;
-    var d = document.createElement('div'); d.className = 'pj-card'; d.innerHTML = t.innerHTML;
-    if (top) list.insertBefore(d, list.firstChild); else list.appendChild(d);
+  // игра: точка → 3 варианта (.pj-q, верный — li[data-ok]) → история (h4+p из .pj-rt). Справа одно окно .pj-stage: подсказка / вопрос / история —
+  // переключаются, страница не удлиняется (Алина 18.12). Счёт — сколько угадано с первого раза.
+  var KEY = 'pj-quiz-' + game.getAttribute('data-p');
+  var dots = game.querySelectorAll('.pj-rf'), total = dots.length, bar = game.querySelector('.pj-bar i');
+  var hint = game.querySelector('.pj-hint'), ask = game.querySelector('.pj-ask'), opts = ask.querySelector('.pj-opts');
+  var show = game.querySelector('.pj-show'), win = game.querySelector('.pj-win');
+  var got = {}, cur = null, busy = null;
+  try { got = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { got = {}; }
+  if (Array.isArray(got)) got = {};
+  function rt(i) { return game.querySelector('.pj-rt[data-i="' + i + '"]'); }
+  function view(v) { hint.hidden = v !== 'hint'; ask.hidden = v !== 'ask'; show.hidden = v !== 'show'; }
+  function story(i) {
+    show.innerHTML = rt(i).innerHTML; var q = show.querySelector('.pj-q'); if (q) q.remove();
+    show.classList.toggle('miss', !got[i]); view('show');
   }
   function draw() {
-    cnt.textContent = got.length;
-    bar.style.width = (100 * got.length / total) + '%';
-    left.querySelector('b').textContent = total - got.length;
-    left.hidden = got.length >= total; win.hidden = got.length < total;
-    dots.forEach(function (b) { var ok = got.indexOf(b.getAttribute('data-i')) >= 0; b.classList.toggle('ok', ok); b.textContent = ok ? '✓' : '?'; });
+    var ids = Object.keys(got), ok = ids.filter(function (k) { return got[k]; }).length;
+    game.querySelectorAll('.pj-n').forEach(function (e) { e.textContent = ids.length; });
+    game.querySelectorAll('.pj-ok').forEach(function (e) { e.textContent = ok; });
+    bar.style.width = (100 * ids.length / total) + '%';
+    win.hidden = ids.length < total;
+    dots.forEach(function (b) {
+      var i = b.getAttribute('data-i'), done = i in got;
+      b.classList.toggle('ok', done && !!got[i]); b.classList.toggle('miss', done && !got[i]); b.classList.toggle('cur', i === cur);
+      b.textContent = !done ? '?' : got[i] ? '✓' : '✗';
+    });
+  }
+  function open(i) {
+    clearTimeout(busy); cur = i;
+    if (i in got) { story(i); draw(); return; }
+    opts.innerHTML = '';
+    Array.prototype.slice.call(rt(i).querySelectorAll('.pj-q li')).sort(function () { return Math.random() - .5; }).forEach(function (li) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pj-o'; b.innerHTML = li.innerHTML;
+      if (li.hasAttribute('data-ok')) b.setAttribute('data-ok', '');
+      opts.appendChild(b);
+    });
+    view('ask'); draw();
+  }
+  function answer(b) {
+    if (cur === null || cur in got) return;
+    var right = b.hasAttribute('data-ok'), i = cur;
+    opts.querySelectorAll('.pj-o').forEach(function (x) { x.disabled = true; if (x.hasAttribute('data-ok')) x.classList.add('yes'); });
+    if (!right) b.classList.add('no');
+    got[i] = right ? 1 : 0;
+    try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (x) {}
+    draw();
+    busy = setTimeout(function () { if (cur === i) story(i); }, right ? 700 : 1400);
   }
   game.querySelector('.pj-tot').textContent = total;
-  got.slice().reverse().forEach(function (i) { card(i, false); });
-  draw();
+  view('hint'); draw();
   game.addEventListener('click', function (e) {
-    var b = e.target.closest('.pj-rf'); if (!b) return;
-    var i = b.getAttribute('data-i');
-    if (got.indexOf(i) < 0) { got.push(i); try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (x) {} card(i, true); draw(); }
-    else { // уже найдена — подсветить её карточку
-      var t = game.querySelector('.pj-rt[data-i="' + i + '"] h4'), h = t ? t.textContent : '';
-      list.querySelectorAll('.pj-card').forEach(function (c) { if (c.querySelector('h4').textContent === h) { c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); c.animate && c.animate([{ background: '#FFF1D6' }, { background: '' }], 900); } });
-    }
+    var o = e.target.closest('.pj-o'); if (o) { answer(o); return; }
+    var b = e.target.closest('.pj-rf'); if (b) open(b.getAttribute('data-i'));
   });
 })();

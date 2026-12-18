@@ -124,7 +124,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/project.css?v=f11d33ba">
+<link rel="stylesheet" href="/assets/project.css?v=2782b318">
 <!-- /polly-2027/ — первый проект в новом формате (Алина 18.12.2026): история, игра «найди отсылки», процесс, палитра, серия, «забрать».
      Пока только Алине (worker/index.js). Заглушки — .pj-ph с data-ph. Отсылки: .pj-rf (data-x/y в % от картины — поправить по готовой картине) + .pj-rt с текстом.
      Смыслы деталей — память «newyear-2027-art». docs/site.md «Проекты» -->
@@ -149,7 +149,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 <section data-ppb="polly-2027.3" class="pj-sec alt" id="refs"><div class="w">
   <span class="pj-k">Game · find the references</span>
   <h2>What does <em>each thing</em> mean?</h2>
-  <p class="pj-lead">Every object in this painting stands for something from my year. Tap the circles to find out.</p>
+  <p class="pj-lead">Every object in this painting stands for something from my year. Tap a circle and guess what it means: only one answer is right.</p>
   <div class="pj-gg pj-game" data-p="polly-2027">
     <div class="pj-pic">
       <div class="pj-art pj-ph" data-ph="заглушка · финальная картина; точки поставить по ней">The painting will be here</div>
@@ -167,25 +167,28 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
       <button type="button" class="pj-rf" data-i="sam" style="left:52%;top:50%" aria-label="Reference">?</button>
     </div>
     <div class="pj-panel">
-      <b>Found <span class="pj-n">0</span> of <span class="pj-tot">12</span></b>
+      <b>Found <span class="pj-n">0</span> of <span class="pj-tot">12</span></b> · <span class="pj-sc">right first time: <b class="pj-ok">0</b></span>
       <div class="pj-bar"><i></i></div>
-      <div class="pj-found"></div>
-      <div class="pj-card dim pj-left"><h4>? ? ?</h4><p><b>12</b> more are hiding in the painting.</p></div>
-      <div class="pj-win pj-ph" data-ph="заглушка · что дарим за все 12" hidden><h4>You found them all!</h4><p>A small gift for you: a phone wallpaper with this painting.</p></div>
+      <div class="pj-stage" aria-live="polite">
+        <div class="pj-hint"><h4>Tap a circle</h4><p>Each circle hides one thing from my year. Guess what it means, then read the story.</p></div>
+        <div class="pj-ask" hidden><p class="pj-k">What does this stand for?</p><div class="pj-opts"></div></div>
+        <div class="pj-card pj-show" hidden></div>
+      </div>
+      <div class="pj-win pj-ph" data-ph="заглушка · что дарим за все 12" hidden><h4>You found them all!</h4><p class="pj-res"><b class="pj-ok">0</b> of 12 right first time.</p><p>A small gift for you: a phone wallpaper with this painting.</p></div>
     </div>
     <div hidden>
-      <div class="pj-rt" data-i="goat"><h4>The goat of the year</h4><p>2027 is the year of the Goat. This one decided to be our Christmas tree.</p></div>
-      <div class="pj-rt" data-i="robot"><h4>Robot Sel</h4><p>This year AI went past every boundary. So here it is, in our bed, wearing Polly’s sleep mask.</p></div>
-      <div class="pj-rt" data-i="laptop"><h4>No internet, 2027</h4><p>Blackouts and cyber attacks. Every year the laptop screen tells what the year was about: last year it was ballet.</p></div>
-      <div class="pj-rt" data-i="lunch"><h4>The lunch box</h4><p>I don’t work from home any more. The leftover salad goes to the office with me.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины или убрать точку" data-i="horse"><h4>The horse is leaving</h4><p>Alina’s words about this go here.</p></div>
-      <div class="pj-rt" data-i="mask"><h4>Sweet dreams</h4><p>Polly has worn this sleep mask every New Year since 2023.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="postcards"><h4>The box of postcards</h4><p>It has stood by Polly’s bed since 2023.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="fish"><h4>The fish</h4><p>A guest from last year’s New Year table.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="norsk"><h4>A Norwegian textbook</h4><p>I am learning Norwegian. Polly too, slowly.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="poe"><h4>Path of Exile</h4><p>Alina’s words about this go here.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="java"><h4>Books about Java</h4><p>Alina’s words about this go here.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="sam"><h4>Sam and Milka</h4><p>They came last year and stayed.</p></div>
+      <div class="pj-rt" data-i="goat"><ul class="pj-q"><li data-ok>The year of the Goat, 2027</li><li>Our cat ate the real tree</li><li>Goats are trendy this winter</li></ul><h4>The goat of the year</h4><p>2027 is the year of the Goat. This one decided to be our Christmas tree.</p></div>
+      <div class="pj-rt" data-i="robot"><ul class="pj-q"><li data-ok>AI went past every boundary</li><li>A new robot vacuum for Christmas</li><li>Polly’s new boyfriend</li></ul><h4>Robot Sel</h4><p>This year AI went past every boundary. So here it is, in our bed, wearing Polly’s sleep mask.</p></div>
+      <div class="pj-rt" data-i="laptop"><ul class="pj-q"><li data-ok>Blackouts and cyber attacks</li><li>Polly forgot to pay the bill</li><li>A digital detox for New Year</li></ul><h4>No internet, 2027</h4><p>Blackouts and cyber attacks. Every year the laptop screen tells what the year was about: last year it was ballet.</p></div>
+      <div class="pj-rt" data-i="lunch"><ul class="pj-q"><li data-ok>I work in an office now</li><li>A picnic in bed</li><li>Polly is on a diet</li></ul><h4>The lunch box</h4><p>I don’t work from home any more. The leftover salad goes to the office with me.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины или убрать точку" data-i="horse"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>The horse is leaving</h4><p>Alina’s words about this go here.</p></div>
+      <div class="pj-rt" data-i="mask"><ul class="pj-q"><li data-ok>Polly’s New Year mask since 2023</li><li>Polly is a superhero</li><li>A souvenir from a spa day</li></ul><h4>Sweet dreams</h4><p>Polly has worn this sleep mask every New Year since 2023.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="postcards"><ul class="pj-q"><li data-ok>It has stood by her bed since 2023</li><li>Polly collects stamps</li><li>Letters to Santa</li></ul><h4>The box of postcards</h4><p>It has stood by Polly’s bed since 2023.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="fish"><ul class="pj-q"><li data-ok>A guest from last year’s table</li><li>Polly’s new pet</li><li>Dinner for the cat</li></ul><h4>The fish</h4><p>A guest from last year’s New Year table.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="norsk"><ul class="pj-q"><li data-ok>I am learning Norwegian</li><li>A gift from Santa</li><li>Polly uses it as a pillow</li></ul><h4>A Norwegian textbook</h4><p>I am learning Norwegian. Polly too, slowly.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="poe"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Path of Exile</h4><p>Alina’s words about this go here.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="java"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Books about Java</h4><p>Alina’s words about this go here.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="sam"><ul class="pj-q"><li data-ok>They came last year and stayed</li><li>They are just passing by</li><li>Polly invited them by mistake</li></ul><h4>Sam and Milka</h4><p>They came last year and stayed.</p></div>
     </div>
   </div>
 </div></section>
@@ -220,7 +223,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div class="pj-btns"><a class="btn pri" href="/postcards/">Send a postcard</a><a class="btn" href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Follow on Substack</a></div>
   </div>
 </div></section>
-<script src="/assets/project.js?v=353ac427" defer></script>
+<script src="/assets/project.js?v=7620f464" defer></script>
 
 </main>
 <footer class="ft2 ft3"><div class="w">
@@ -236,7 +239,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>The Flock</h4><a href="/flock/" data-f>All birds</a><a href="/flock/news/" data-f>Flock news</a><a href="/challenge/" data-f>Daily Challenge</a><a href="/challenge/#sw-wall" data-f>Flock drawings</a><a href="/requests/" data-f>Draw this for me</a><a href="/garden/" data-f>Bird garden</a></div>
     <div><h4 data-f>Alina</h4><a href="/sketchbook/" data-f>Sketchbook</a><a href="/about-me/" data-f>About me</a><a href="/on-walls-and-pages/" data-f>On Walls &amp; Pages</a><a href="/projects/" data-f>Learning &amp; AI</a><a href="/work-with-me/" data-f>Work with me</a><a href="/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alina Otkinska · Pigeon Polly Art Lab · Riga</span><span class="ver" data-ver="303">v303 · 18.12 11:51</span><span><a href="/privacy/">Privacy</a></span></div>
+  <div class="bt"><span>© 2026 Alina Otkinska · Pigeon Polly Art Lab · Riga</span><span class="ver" data-ver="304">v304 · 18.12 12:08</span><span><a href="/privacy/">Privacy</a></span></div>
 </div></footer>
 </body>
 </html>

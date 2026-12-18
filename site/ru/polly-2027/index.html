@@ -124,7 +124,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/project.css?v=f11d33ba">
+<link rel="stylesheet" href="/assets/project.css?v=2782b318">
 <!-- /polly-2027/ — первый проект в новом формате (Алина 18.12.2026): история, игра «найди отсылки», процесс, палитра, серия, «забрать».
      Пока только Алине (worker/index.js). Заглушки — .pj-ph с data-ph. Отсылки: .pj-rf (data-x/y в % от картины — поправить по готовой картине) + .pj-rt с текстом.
      Смыслы деталей — память «newyear-2027-art». docs/site.md «Проекты» -->
@@ -149,7 +149,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 <section data-ppb="polly-2027.3" class="pj-sec alt" id="refs"><div class="w">
   <span class="pj-k">Игра · найди отсылки</span>
   <h2>Что значит <em>каждая вещь</em>?</h2>
-  <p class="pj-lead">Каждая вещь на картине — что-то из моего года. Нажимай на кружки, чтобы узнать.</p>
+  <p class="pj-lead">Каждая вещь на картине — что-то из моего года. Нажми на кружок и угадай, что она значит: верный ответ только один.</p>
   <div class="pj-gg pj-game" data-p="polly-2027">
     <div class="pj-pic">
       <div class="pj-art pj-ph" data-ph="заглушка · финальная картина; точки поставить по ней">Здесь будет картина</div>
@@ -167,25 +167,28 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
       <button type="button" class="pj-rf" data-i="sam" style="left:52%;top:50%" aria-label="Reference">?</button>
     </div>
     <div class="pj-panel">
-      <b>Найдено <span class="pj-n">0</span> из <span class="pj-tot">12</span></b>
+      <b>Найдено <span class="pj-n">0</span> из <span class="pj-tot">12</span></b> · <span class="pj-sc">угадано с первого раза: <b class="pj-ok">0</b></span>
       <div class="pj-bar"><i></i></div>
-      <div class="pj-found"></div>
-      <div class="pj-card dim pj-left"><h4>? ? ?</h4><p><b>12</b> ещё прячутся на картине.</p></div>
-      <div class="pj-win pj-ph" data-ph="заглушка · что дарим за все 12" hidden><h4>Все найдены!</h4><p>Маленький подарок: заставка на телефон с этой картиной.</p></div>
+      <div class="pj-stage" aria-live="polite">
+        <div class="pj-hint"><h4>Нажми на кружок</h4><p>В каждом кружке спрятано что-то из моего года. Угадай, что это значит, и прочитай историю.</p></div>
+        <div class="pj-ask" hidden><p class="pj-k">Что это значит?</p><div class="pj-opts"></div></div>
+        <div class="pj-card pj-show" hidden></div>
+      </div>
+      <div class="pj-win pj-ph" data-ph="заглушка · что дарим за все 12" hidden><h4>Все найдены!</h4><p class="pj-res"><b class="pj-ok">0</b> из 12 угадано с первого раза.</p><p>Маленький подарок: заставка на телефон с этой картиной.</p></div>
     </div>
     <div hidden>
-      <div class="pj-rt" data-i="goat"><h4>Коза года</h4><p>2027 — год Козы. А эта коза решила побыть нашей ёлкой.</p></div>
-      <div class="pj-rt" data-i="robot"><h4>Робот Sel</h4><p>В этом году ИИ перешёл все границы. Вот он и сидит у нас в кровати, в маске Полли для сна.</p></div>
-      <div class="pj-rt" data-i="laptop"><h4>Нет интернета, 2027</h4><p>Блекауты и кибератаки. Каждый год экран ноутбука рассказывает, каким был год: в прошлый раз там был балет.</p></div>
-      <div class="pj-rt" data-i="lunch"><h4>Ланч-бокс</h4><p>Теперь работаю не из дома. Оставшийся салат едет со мной в офис.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины или убрать точку" data-i="horse"><h4>Конь уходит</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt" data-i="mask"><h4>Sweet dreams</h4><p>Эта маска для сна на Полли каждый Новый год с 2023-го.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="postcards"><h4>Коробка с открытками</h4><p>Стоит у кровати Полли с 2023-го.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="fish"><h4>Рыба</h4><p>Гостья с прошлогоднего новогоднего стола.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="norsk"><h4>Учебник норвежского</h4><p>Учу норвежский. Полли тоже, потихоньку.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="poe"><h4>Path of Exile</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="java"><h4>Книги про Java</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="sam"><h4>Сэм и Милка</h4><p>Пришли в прошлом году и остались.</p></div>
+      <div class="pj-rt" data-i="goat"><ul class="pj-q"><li data-ok>2027 — год Козы</li><li>Настоящую ёлку съел кот</li><li>Этой зимой в моде козы</li></ul><h4>Коза года</h4><p>2027 — год Козы. А эта коза решила побыть нашей ёлкой.</p></div>
+      <div class="pj-rt" data-i="robot"><ul class="pj-q"><li data-ok>ИИ перешёл все границы</li><li>Новый робот-пылесос к Рождеству</li><li>Новый парень Полли</li></ul><h4>Робот Sel</h4><p>В этом году ИИ перешёл все границы. Вот он и сидит у нас в кровати, в маске Полли для сна.</p></div>
+      <div class="pj-rt" data-i="laptop"><ul class="pj-q"><li data-ok>Блекауты и кибератаки</li><li>Полли забыла оплатить счёт</li><li>Цифровой детокс на Новый год</li></ul><h4>Нет интернета, 2027</h4><p>Блекауты и кибератаки. Каждый год экран ноутбука рассказывает, каким был год: в прошлый раз там был балет.</p></div>
+      <div class="pj-rt" data-i="lunch"><ul class="pj-q"><li data-ok>Теперь работаю в офисе</li><li>Пикник в кровати</li><li>Полли на диете</li></ul><h4>Ланч-бокс</h4><p>Теперь работаю не из дома. Оставшийся салат едет со мной в офис.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины или убрать точку" data-i="horse"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Конь уходит</h4><p>Здесь будут слова Алины.</p></div>
+      <div class="pj-rt" data-i="mask"><ul class="pj-q"><li data-ok>Новогодняя маска Полли с 2023-го</li><li>Полли — супергерой</li><li>Сувенир из спа</li></ul><h4>Sweet dreams</h4><p>Эта маска для сна на Полли каждый Новый год с 2023-го.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="postcards"><ul class="pj-q"><li data-ok>Стоит у её кровати с 2023-го</li><li>Полли собирает марки</li><li>Письма Деду Морозу</li></ul><h4>Коробка с открытками</h4><p>Стоит у кровати Полли с 2023-го.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="fish"><ul class="pj-q"><li data-ok>Гостья с прошлогоднего стола</li><li>Новый питомец Полли</li><li>Ужин для кота</li></ul><h4>Рыба</h4><p>Гостья с прошлогоднего новогоднего стола.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="norsk"><ul class="pj-q"><li data-ok>Учу норвежский</li><li>Подарок от Деда Мороза</li><li>Полли спит на нём как на подушке</li></ul><h4>Учебник норвежского</h4><p>Учу норвежский. Полли тоже, потихоньку.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="poe"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Path of Exile</h4><p>Здесь будут слова Алины.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="java"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Книги про Java</h4><p>Здесь будут слова Алины.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="sam"><ul class="pj-q"><li data-ok>Пришли в прошлом году и остались</li><li>Просто зашли мимоходом</li><li>Полли пригласила их по ошибке</li></ul><h4>Сэм и Милка</h4><p>Пришли в прошлом году и остались.</p></div>
     </div>
   </div>
 </div></section>
@@ -220,7 +223,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div class="pj-btns"><a class="btn pri" href="/ru/postcards/">Отправить открытку</a><a class="btn" href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Подписаться в Substack</a></div>
   </div>
 </div></section>
-<script src="/assets/project.js?v=353ac427" defer></script>
+<script src="/assets/project.js?v=7620f464" defer></script>
 
 </main>
 <footer class="ft2 ft3"><div class="w">
@@ -236,7 +239,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/" data-f>Челлендж дня</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="303">v303 · 18.12 11:51</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="304">v304 · 18.12 12:08</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>

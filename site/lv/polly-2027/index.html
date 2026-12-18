@@ -124,7 +124,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/project.css?v=f11d33ba">
+<link rel="stylesheet" href="/assets/project.css?v=2782b318">
 <!-- /polly-2027/ — первый проект в новом формате (Алина 18.12.2026): история, игра «найди отсылки», процесс, палитра, серия, «забрать».
      Пока только Алине (worker/index.js). Заглушки — .pj-ph с data-ph. Отсылки: .pj-rf (data-x/y в % от картины — поправить по готовой картине) + .pj-rt с текстом.
      Смыслы деталей — память «newyear-2027-art». docs/site.md «Проекты» -->
@@ -149,7 +149,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 <section data-ppb="polly-2027.3" class="pj-sec alt" id="refs"><div class="w">
   <span class="pj-k">Spēle · atrodi atsauces</span>
   <h2>Ko nozīmē <em>katra lieta</em>?</h2>
-  <p class="pj-lead">Katra lieta gleznā ir kaut kas no mana gada. Spied uz aplīšiem, lai uzzinātu.</p>
+  <p class="pj-lead">Katra lieta gleznā ir kaut kas no mana gada. Spied uz aplīša un uzmini, ko tā nozīmē: pareiza ir tikai viena atbilde.</p>
   <div class="pj-gg pj-game" data-p="polly-2027">
     <div class="pj-pic">
       <div class="pj-art pj-ph" data-ph="заглушка · финальная картина; точки поставить по ней">Šeit būs glezna</div>
@@ -167,25 +167,28 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
       <button type="button" class="pj-rf" data-i="sam" style="left:52%;top:50%" aria-label="Reference">?</button>
     </div>
     <div class="pj-panel">
-      <b>Atrastas <span class="pj-n">0</span> no <span class="pj-tot">12</span></b>
+      <b>Atrastas <span class="pj-n">0</span> no <span class="pj-tot">12</span></b> · <span class="pj-sc">uzminētas ar pirmo reizi: <b class="pj-ok">0</b></span>
       <div class="pj-bar"><i></i></div>
-      <div class="pj-found"></div>
-      <div class="pj-card dim pj-left"><h4>? ? ?</h4><p><b>12</b> vēl slēpjas gleznā.</p></div>
-      <div class="pj-win pj-ph" data-ph="заглушка · что дарим за все 12" hidden><h4>Visas atrastas!</h4><p>Maza dāvana tev: telefona fons ar šo gleznu.</p></div>
+      <div class="pj-stage" aria-live="polite">
+        <div class="pj-hint"><h4>Spied uz aplīša</h4><p>Katrā aplītī paslēpts kaut kas no mana gada. Uzmini, ko tas nozīmē, un izlasi stāstu.</p></div>
+        <div class="pj-ask" hidden><p class="pj-k">Ko tas nozīmē?</p><div class="pj-opts"></div></div>
+        <div class="pj-card pj-show" hidden></div>
+      </div>
+      <div class="pj-win pj-ph" data-ph="заглушка · что дарим за все 12" hidden><h4>Visas atrastas!</h4><p class="pj-res"><b class="pj-ok">0</b> no 12 uzminētas ar pirmo reizi.</p><p>Maza dāvana tev: telefona fons ar šo gleznu.</p></div>
     </div>
     <div hidden>
-      <div class="pj-rt" data-i="goat"><h4>Gada kaza</h4><p>2027. ir Kazas gads. Šī kaza nolēma būt mūsu eglīte.</p></div>
-      <div class="pj-rt" data-i="robot"><h4>Robots Sel</h4><p>Šogad mākslīgais intelekts pārkāpa visas robežas. Lūk, viņš sēž mūsu gultā Pollijas miega maskā.</p></div>
-      <div class="pj-rt" data-i="laptop"><h4>Nav interneta, 2027</h4><p>Elektrības pārtraukumi un kiberuzbrukumi. Katru gadu klēpjdatora ekrāns stāsta, kāds bija gads: pagājušoreiz tur bija balets.</p></div>
-      <div class="pj-rt" data-i="lunch"><h4>Pusdienu kastīte</h4><p>Es vairs nestrādāju no mājām. Atlikušie salāti brauc man līdzi uz biroju.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины или убрать точку" data-i="horse"><h4>Zirgs aiziet</h4><p>Šeit būs Alīnas vārdi.</p></div>
-      <div class="pj-rt" data-i="mask"><h4>Sweet dreams</h4><p>Šī miega maska Pollijai ir katru Jauno gadu kopš 2023. gada.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="postcards"><h4>Pastkaršu kaste</h4><p>Tā stāv pie Pollijas gultas kopš 2023. gada.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="fish"><h4>Zivs</h4><p>Viešņa no pagājušā gada svētku galda.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="norsk"><h4>Norvēģu valodas mācību grāmata</h4><p>Mācos norvēģu valodu. Pollija arī, pamazām.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="poe"><h4>Path of Exile</h4><p>Šeit būs Alīnas vārdi.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="java"><h4>Grāmatas par Java</h4><p>Šeit būs Alīnas vārdi.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="sam"><h4>Sems un Milka</h4><p>Atnāca pagājušajā gadā un palika.</p></div>
+      <div class="pj-rt" data-i="goat"><ul class="pj-q"><li data-ok>2027. ir Kazas gads</li><li>Īsto eglīti apēda kaķis</li><li>Šoziem modē ir kazas</li></ul><h4>Gada kaza</h4><p>2027. ir Kazas gads. Šī kaza nolēma būt mūsu eglīte.</p></div>
+      <div class="pj-rt" data-i="robot"><ul class="pj-q"><li data-ok>Mākslīgais intelekts pārkāpa visas robežas</li><li>Jauns robotputekļsūcējs Ziemassvētkos</li><li>Pollijas jaunais puisis</li></ul><h4>Robots Sel</h4><p>Šogad mākslīgais intelekts pārkāpa visas robežas. Lūk, viņš sēž mūsu gultā Pollijas miega maskā.</p></div>
+      <div class="pj-rt" data-i="laptop"><ul class="pj-q"><li data-ok>Elektrības pārtraukumi un kiberuzbrukumi</li><li>Pollija aizmirsa samaksāt rēķinu</li><li>Digitālais detokss Jaunajā gadā</li></ul><h4>Nav interneta, 2027</h4><p>Elektrības pārtraukumi un kiberuzbrukumi. Katru gadu klēpjdatora ekrāns stāsta, kāds bija gads: pagājušoreiz tur bija balets.</p></div>
+      <div class="pj-rt" data-i="lunch"><ul class="pj-q"><li data-ok>Tagad strādāju birojā</li><li>Pikniks gultā</li><li>Pollija ir uz diētas</li></ul><h4>Pusdienu kastīte</h4><p>Es vairs nestrādāju no mājām. Atlikušie salāti brauc man līdzi uz biroju.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины или убрать точку" data-i="horse"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Zirgs aiziet</h4><p>Šeit būs Alīnas vārdi.</p></div>
+      <div class="pj-rt" data-i="mask"><ul class="pj-q"><li data-ok>Pollijas Jaungada maska kopš 2023. gada</li><li>Pollija ir supervaronis</li><li>Suvenīrs no SPA dienas</li></ul><h4>Sweet dreams</h4><p>Šī miega maska Pollijai ir katru Jauno gadu kopš 2023. gada.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="postcards"><ul class="pj-q"><li data-ok>Stāv pie viņas gultas kopš 2023. gada</li><li>Pollija krāj pastmarkas</li><li>Vēstules Ziemassvētku vecītim</li></ul><h4>Pastkaršu kaste</h4><p>Tā stāv pie Pollijas gultas kopš 2023. gada.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="fish"><ul class="pj-q"><li data-ok>Viešņa no pagājušā gada galda</li><li>Pollijas jaunais mājdzīvnieks</li><li>Vakariņas kaķim</li></ul><h4>Zivs</h4><p>Viešņa no pagājušā gada svētku galda.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="norsk"><ul class="pj-q"><li data-ok>Mācos norvēģu valodu</li><li>Dāvana no Ziemassvētku vecīša</li><li>Pollija to izmanto kā spilvenu</li></ul><h4>Norvēģu valodas mācību grāmata</h4><p>Mācos norvēģu valodu. Pollija arī, pamazām.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="poe"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Path of Exile</h4><p>Šeit būs Alīnas vārdi.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="java"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Grāmatas par Java</h4><p>Šeit būs Alīnas vārdi.</p></div>
+      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="sam"><ul class="pj-q"><li data-ok>Atnāca pagājušajā gadā un palika</li><li>Viņi tikai iegāja garāmejot</li><li>Pollija viņus uzaicināja kļūdas pēc</li></ul><h4>Sems un Milka</h4><p>Atnāca pagājušajā gadā un palika.</p></div>
     </div>
   </div>
 </div></section>
@@ -220,7 +223,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div class="pj-btns"><a class="btn pri" href="/lv/postcards/">Nosūtīt pastkarti</a><a class="btn" href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Sekot Substack</a></div>
   </div>
 </div></section>
-<script src="/assets/project.js?v=353ac427" defer></script>
+<script src="/assets/project.js?v=7620f464" defer></script>
 
 </main>
 <footer class="ft2 ft3"><div class="w">
@@ -236,7 +239,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Bars</h4><a href="/lv/flock/" data-f>Visi putniņi</a><a href="/lv/flock/news/" data-f>Bara ziņas</a><a href="/lv/challenge/" data-f>Dienas izaicinājums</a><a href="/lv/challenge/#sw-wall" data-f>Bara zīmējumi</a><a href="/lv/requests/" data-f>Uzzīmē man</a><a href="/lv/garden/" data-f>Putniņa dārzs</a></div>
     <div><h4 data-f>Alīna</h4><a href="/lv/sketchbook/" data-f>Skiču burtnīca</a><a href="/lv/about-me/" data-f>Par mani</a><a href="/lv/on-walls-and-pages/" data-f>Uz sienām un lapām</a><a href="/lv/projects/" data-f>Mācības un MI</a><a href="/lv/work-with-me/" data-f>Sadarbība</a><a href="/lv/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="303">v303 · 18.12 11:51</span><span><a href="/lv/privacy/">Privātums</a></span></div>
+  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="304">v304 · 18.12 12:08</span><span><a href="/lv/privacy/">Privātums</a></span></div>
 </div></footer>
 </body>
 </html>
