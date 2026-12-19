@@ -96,5 +96,6 @@ html:not(.is-admin) .pj-draft{display:none!important}
 .pj-pano{position:relative;overflow:hidden}.pj-pano img{filter:blur(1.5px) saturate(.85)}.pj-pano:after{content:"";position:absolute;inset:0;background:rgba(238,241,244,.25);pointer-events:none} /* фон главной чуть тише (Алина 19.12, вариант 1) */
 
 /* нижний край фона главной рассыпается на пиксели (Алина 19.12): маска — сплошная сверху + полоса пиксельного «растворения» внизу */
-.pj-pano{-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 111px) no-repeat,url(/images/v2/pixel-edge.svg) bottom/1440px 112px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 111px) no-repeat,url(/images/v2/pixel-edge.svg) bottom/1440px 112px repeat-x}
-@media (max-width:900px){.pj-pano{-webkit-mask-size:100% calc(100% - 69px),900px 70px;mask-size:100% calc(100% - 69px),900px 70px}}
+.pj-pano{-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 219px) no-repeat,url(/images/v2/pixel-edge.svg) bottom/1440px 220px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 219px) no-repeat,url(/images/v2/pixel-edge.svg) bottom/1440px 220px repeat-x}
+.pj-hero{background:linear-gradient(var(--bg) calc(100% - 240px),var(--sheet))} /* без шва между фоном героя и сеткой проектов */
+@media (max-width:900px){.pj-pano{-webkit-mask-size:100% calc(100% - 109px),720px 110px;mask-size:100% calc(100% - 109px),720px 110px}.pj-hero{background:linear-gradient(var(--bg) calc(100% - 140px),var(--sheet))}}
