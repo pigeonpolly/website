@@ -124,6 +124,8 @@ PAGES = [
     # ребрендинг «сайт вокруг проектов» (Алина 18.12.2026, вариант А): новая главная и первый проект — пока только Алине (worker/index.js PROJ_PREVIEW), docs/site.md «Проекты»
     ("new-home", "New home · preview", "new-home.html",
      "Pigeon Polly Art Lab: watercolour and ink projects by Alina Otkinska. Every painting has a story."),
+    ("polly-2026", "Polly meets 2026 · project", "polly-2026.html",
+     "Polly meets 2026: the New Year painting of Pigeon Polly, Sam, Milka the cat and the horse of the year by Alina Otkinska, with the story behind it and a game to find every reference."),
     ("polly-2027", "Polly meets 2027 · project", "polly-2027.html",
      "Polly meets 2027: the New Year painting of Pigeon Polly by Alina Otkinska, with the story behind it and a game to find every reference."),
     # как сделан календарь 2027, который Алина дарит; до 31.12.2026 00:01 (Рига) открыт только ей — worker/index.js CAL27_OPEN, ссылка в меню — v2.js
@@ -151,15 +153,15 @@ PAGES = [
      "Wobbleland: an island of eleven towns drawn in pixels. Explore the interactive map and meet every town with Polly as your guide."),
 ]
 # готовые, но пока не открытые страницы: не попадают в sitemap
-UNLISTED = {"new-home", "polly-2027", "blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop", "calendar-2027"}  # calendar-2027 — убрать отсюда после 1.01.2027 (тогда в sitemap и поиск)
+UNLISTED = {"new-home", "polly-2026", "polly-2027", "blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop", "calendar-2027"}  # calendar-2027 — убрать отсюда после 1.01.2027 (тогда в sitemap и поиск)
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
-V2 = {"new-home", "polly-2027", "", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
+V2 = {"new-home", "polly-2026", "polly-2027", "", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
 # ключ правок «Править страницу» (data-ppb): у новых страниц — прежний, с /preview/, чтобы сохранённые правки не потерялись
 EDIT_KEY = {"": "preview", "learn": "preview-learn", "books": "preview-guides", "sketchbook": "preview-about"}
-NOINDEX = {"norway/workshop", "new-home", "polly-2027"}
+NOINDEX = {"norway/workshop", "new-home", "polly-2026", "polly-2027"}
 # шапка варианта А (3 пункта: Projects · Sketchbook · About me, остальное — в подвале); при запуске — перенести в src/layout-v2*.html (docs/site.md «Проекты»)
-V3 = {"new-home", "polly-2027"}
+V3 = {"new-home", "polly-2026", "polly-2027"}
 # адреса в шаблонах и словарях content/i18n остались с /preview/ — build.py меняет их на настоящие в готовой странице (v2_urls)
 V2_HOME = "/preview/"
 V2_LEARN, V2_GUIDES = "/preview/learn/", "/preview/guides/"

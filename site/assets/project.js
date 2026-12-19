@@ -50,7 +50,7 @@
       b.textContent = !done ? '?' : got[i] ? '✓' : '✗';
     });
   }
-  function open(i) {
+  function openDot(i) {
     clearTimeout(busy); cur = i;
     if (i in got) { story(i); draw(); return; }
     opts.innerHTML = '';
@@ -75,6 +75,6 @@
   view('hint'); draw();
   game.addEventListener('click', function (e) {
     var o = e.target.closest('.pj-o'); if (o) { answer(o); return; }
-    var b = e.target.closest('.pj-rf'); if (b) open(b.getAttribute('data-i'));
+    var b = e.target.closest('.pj-rf'); if (b) openDot(b.getAttribute('data-i'));
   });
 })();
