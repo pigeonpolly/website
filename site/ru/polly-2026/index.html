@@ -123,90 +123,64 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/project.css?v=64496ecf">
+<link rel="stylesheet" href="/assets/project.css?v=f959ec3c">
 <!-- /polly-2026/ — проект на прошлогоднем арте (Алина 19.12.2026: поставить наверх главной, пока дорисовывается 2027). Картина — images/bird/2026-…jpg (1280×954), точки .pj-rf — по ней.
-     Смыслы деталей — от Алины (заглушки .pj-ph). Пока только Алине (worker/index.js). docs/site.md «Проекты» -->
+     Смыслы деталей и история — от Алины (19.12.2026). Нарисовано в Procreate — блока «процесс» нет. Открытка — дизайн ny-tree (/postcards/?d=ny-tree). docs/site.md «Проекты» -->
 <section data-ppb="polly-2026.1" class="pj-top"><div class="w">
   <div>
-    <div><span class="pj-k">Проект · серия о Полли · тушь и акварель</span>
+    <div><span class="pj-k">Проект · серия о Полли · нарисовано в Procreate</span>
       <h1>Полли встречает <em>2026</em></h1></div>
-    <p class="pj-lead pj-ph" data-ph="заглушка · 2 строки от Алины">Пятая новогодняя картина с Полли. В этот раз к ней в кровать пришли Сэм и Милка, а конь года заглянул в окно.</p>
+    <p class="pj-lead">Пятая новогодняя картина с Полли. В этот раз к ней в кровать пришли Сэм и Милка, а конь года заглянул в окно.</p>
   </div>
-  <nav class="pj-sub pj-draft" aria-label="On this page"><a href="#story">История</a><a href="#refs">Найти отсылки</a><a href="#process">Процесс</a><a href="#palette">Палитра</a><a href="#series">Вся серия</a><a href="#get">Забрать домой</a></nav>
+  <nav class="pj-sub" aria-label="On this page"><a href="#story">История</a><a href="#refs">Найти отсылки</a><a href="#palette">Палитра</a><a href="#series">Вся серия</a><a href="#get">Забрать домой</a></nav>
 </div></section>
 
-<!-- гостям, пока нет текстов Алины: картина и «игра скоро» (html:not(.is-admin)); Алине — всё, с заглушками -->
-<section data-ppb="polly-2026.2" class="pj-sec pj-pub"><div class="w">
-  <div class="pj-art" style="aspect-ratio:1280/954"><img src="/images/bird/2026-pigeon-polly-sam-milka-cat-and-horse-of-the-year-celebrates-new-year.jpg" alt="Polly, Sam and Milka the cat celebrate New Year in bed, the horse of the year looks in through the window" width="1280" height="954"></div>
-  <p class="pj-pubn"><b>🔍 12 спрятанных отсылок.</b> Каждая вещь на этой картине — что-то из моего года. Сейчас записываю истории, и игра откроется совсем скоро.</p>
-</div></section>
-
-<section data-ppb="polly-2026.3" class="pj-draft pj-sec" id="story"><div class="w">
+<section data-ppb="polly-2026.2" class="pj-sec" id="story"><div class="w">
   <span class="pj-k">История</span>
   <h2>Как эта картина <em>появилась</em></h2>
-  <div class="pj-story pj-ph" data-ph="заглушка · история Алины (она напишет сама)">
-    <p>Здесь будет история Алины об этой картине: почему Полли, почему снова в кровати, каким был этот год.</p>
-    <p>Несколько коротких абзацев, при желании с фото между ними.</p>
+  <div class="pj-story">
+    <p>Это уже стало традицией. Каждый год я рисую, как Полли провожает старый и встречает новый год. Обычно это в кровати, в кругу семьи и друзей, под вкусняшки и не только. Стараюсь добавить символ года.</p>
   </div>
 </div></section>
 
-<section data-ppb="polly-2026.4" class="pj-draft pj-sec alt" id="refs"><div class="w">
+<section data-ppb="polly-2026.3" class="pj-sec alt" id="refs"><div class="w">
   <span class="pj-k">Игра · найди отсылки</span>
   <h2>Что значит <em>каждая вещь</em>?</h2>
-  <p class="pj-lead">Каждая вещь на картине — что-то из моего года. Нажми на кружок и угадай, что она значит: верный ответ только один.</p>
+  <p class="pj-lead">Некоторые вещи на картине — что-то из моего года. Нажми на кружок и угадай, что это значит: верный ответ только один.</p>
   <div class="pj-gg pj-game" data-p="polly-2026">
     <div class="pj-pic">
       <div class="pj-art" style="aspect-ratio:1280/954"><img src="/images/bird/2026-pigeon-polly-sam-milka-cat-and-horse-of-the-year-celebrates-new-year.jpg" alt="Polly, Sam and Milka the cat celebrate New Year in bed, the horse of the year looks in through the window" width="1280" height="954" style="aspect-ratio:1280/954"></div>
+      <button type="button" class="pj-rf" data-i="shelf" style="left:30%;top:13%" aria-label="Reference">?</button>
       <button type="button" class="pj-rf" data-i="horse" style="left:7.5%;top:38%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="tree" style="left:19%;top:50%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="books" style="left:27%;top:12%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="doll" style="left:32%;top:12%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="aaa" style="left:74%;top:11%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="stocking" style="left:69%;top:28%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="glass" style="left:35%;top:46%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="sam" style="left:86%;top:40%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="radio" style="left:95%;top:57%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="milka" style="left:68%;top:57%" aria-label="Reference">?</button>
       <button type="button" class="pj-rf" data-i="laptop" style="left:24%;top:86%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="gift" style="left:9%;top:87%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="fish" style="left:63%;top:91%" aria-label="Reference">?</button>
     </div>
     <div class="pj-panel">
-      <b>Найдено <span class="pj-n">0</span> из <span class="pj-tot">12</span></b> · <span class="pj-sc">угадано с первого раза: <b class="pj-ok">0</b></span>
+      <b>Найдено <span class="pj-n">0</span> из <span class="pj-tot">4</span></b> · <span class="pj-sc">угадано с первого раза: <b class="pj-ok">0</b></span>
       <div class="pj-bar"><i></i></div>
       <div class="pj-stage" aria-live="polite">
         <div class="pj-hint"><h4>Нажми на кружок</h4><p>В каждом кружке спрятано что-то из моего года. Угадай, что это значит, и прочитай историю.</p></div>
         <div class="pj-ask" hidden><p class="pj-k">Что это значит?</p><div class="pj-opts"></div></div>
         <div class="pj-card pj-show" hidden></div>
       </div>
-      <div class="pj-win pj-ph" data-ph="заглушка · что дарим за все 12" hidden><h4>Все найдены!</h4><p class="pj-res"><b class="pj-ok">0</b> из 12 угадано с первого раза.</p><p>Маленький подарок: заставка на телефон с этой картиной.</p></div>
+      <div class="pj-win" hidden><h4>Все найдены!</h4><p class="pj-res"><b class="pj-ok">0</b> из 4 угадано с первого раза.</p></div>
     </div>
     <div hidden>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить текст" data-i="horse"><ul class="pj-q"><li data-ok>2026 — год Лошади</li><li>В гости зашёл соседский конь</li><li>Полли заказала коня в интернете</li></ul><h4>Конь года</h4><p>2026 — год Лошади, вот конь и пришёл посмотреть на наш Новый год через окно.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="tree"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Ёлка</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="books"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Книги на полке</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="doll"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Маленькая кукла</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="aaa"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>“A A A”</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="stocking"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Зелёный носок</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="glass"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Бокал шампанского</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="sam"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Сэм и Милка</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="radio"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Старое радио</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="laptop"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Балет на ноутбуке</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="gift"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Подарок</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="fish"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Рыба</h4><p>Здесь будут слова Алины.</p></div>
+      <div class="pj-rt" data-i="shelf"><ul class="pj-q"><li data-ok>Мои скетчбуки и фигурка из коллаборации «Друзей» и McDonald’s</li><li>Книги, которые Полли так и не дочитала</li><li>Подарки для соседей</li></ul><h4>Полка</h4><p>Это мои скетчбуки и фигурка из коллаборации сериала «Друзья» и McDonald’s. Да, я собрала всех.</p></div>
+      <div class="pj-rt" data-i="horse"><ul class="pj-q"><li data-ok>2026 — год Лошади</li><li>В гости зашёл соседский конь</li><li>Полли заказала коня в интернете</li></ul><h4>Конь года</h4><p>2026 — год Лошади, вот конь и пришёл посмотреть на наш Новый год через окно.</p></div>
+      <div class="pj-rt" data-i="milka"><ul class="pj-q"><li data-ok>Это кошка Милка</li><li>Подушка в форме кошки</li><li>Уличная кошка пришла за вкусняшками</li></ul><h4>Кошка Милка</h4><p>Это кошка Милка.</p></div>
+      <div class="pj-rt" data-i="laptop"><ul class="pj-q"><li data-ok>Отсылка к ситуации в мире</li><li>Полли записалась на балет</li><li>Любимое новогоднее шоу Полли</li></ul><h4>Балет на ноутбуке</h4><p>Балет на экране — отсылка к ситуации в мире.</p></div>
     </div>
   </div>
 </div></section>
 
-<section data-ppb="polly-2026.5" class="pj-draft pj-sec" id="process"><div class="w pj-two">
-  <div class="pj-box"><span class="pj-k">Процесс</span><h2>От карандаша <em>к краскам</em></h2>
-    <p class="pj-lead">Фото настоящего листа, по дням и часам.</p>
-    <div class="pj-mini pj-ph" data-ph="заглушка · фото процесса от Алины"><div></div><div></div><div></div></div></div>
-  <div class="pj-box" id="palette"><span class="pj-k">Палитра</span><h2>Цвета <em>этой ночи</em></h2>
+<section data-ppb="polly-2026.4" class="pj-sec" id="palette"><div class="w">
+  <div class="pj-box"><span class="pj-k">Палитра</span><h2>Цвета <em>этой ночи</em></h2>
     <p class="pj-lead">Шесть цветов с картины, чтобы нарисовать своё.</p>
-    <ul class="pj-pal pj-ph" data-ph="заглушка · цвета снять с картины"><li><i></i>#——</li><li><i></i>#——</li><li><i></i>#——</li><li><i></i>#——</li><li><i></i>#——</li><li><i></i>#——</li></ul></div>
+    <ul class="pj-pal"><li><i style="background:#3A354E"></i>#3A354E</li><li><i style="background:#4B6A7C"></i>#4B6A7C</li><li><i style="background:#D48946"></i>#D48946</li><li><i style="background:#4E641E"></i>#4E641E</li><li><i style="background:#E7D3AE"></i>#E7D3AE</li><li><i style="background:#9494E2"></i>#9494E2</li></ul></div>
 </div></section>
 
-<section data-ppb="polly-2026.6" class="pj-sec alt" id="series"><div class="w">
+<section data-ppb="polly-2026.5" class="pj-sec alt" id="series"><div class="w">
   <span class="pj-k">Вся серия</span>
   <h2>Новые года Полли, <em>2022 → 2027</em></h2>
   <p class="pj-note">та же кровать, и каждый год гостей чуть больше</p>
@@ -219,12 +193,12 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   </ul>
 </div></section>
 
-<section data-ppb="polly-2026.7" class="pj-draft pj-sec" id="get"><div class="w">
-  <div class="pj-box pj-get pj-ph" data-ph="заглушка · продаём или «остаётся со мной»? решит Алина">
+<section data-ppb="polly-2026.6" class="pj-sec" id="get"><div class="w">
+  <div class="pj-box pj-get">
     <span class="pj-k">Забрать домой</span>
-    <h2>Эта картина <em>остаётся со мной</em></h2>
-    <p class="pj-lead" style="margin:0 auto">Но её можно отправить другу открыткой или следить за следующим проектом.</p>
-    <div class="pj-btns"><a class="btn pri" href="/ru/postcards/">Отправить открытку</a><a class="btn" href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Подписаться в Substack</a></div>
+    <h2>Отправьте её <em>открыткой</em></h2>
+    <p class="pj-lead" style="margin:0 auto">У вас есть отличная возможность отправить эту картину цифровой открыткой. А ещё — подписаться на мой Substack, чтобы читать новости.</p>
+    <div class="pj-btns"><a class="btn pri" href="/ru/postcards/?d=ny-tree">Отправить открытку</a><a class="btn" href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Подписаться на Substack</a></div>
   </div>
 </div></section>
 <script src="/assets/project.js?v=8b1ea5cd" defer></script>
@@ -243,7 +217,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/" data-f>Челлендж дня</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="309">v309 · 19.12 11:02</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="310">v310 · 19.12 11:08</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>

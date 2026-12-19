@@ -46,3 +46,4 @@
 - 19.12.2026 — старая главная («Paint small, joyful things», полоса принтов #prints, «Notes from the studio», «Books to keep on your desk», «Let my paintings fly») и пункты шапки Games/Art Shop/Director → вариант А: главная о проектах (src/pages/preview.html), в шапке Projects · Sketchbook · About me, остальное — в тёмном подвале. Окошко с Полли, адвент, «Send a gift» и папка Лаборатории остались на главной. Временная /new-home/ удалена.
 - 19.12.2026 — окошко с новогодним видео Полли на главной (#xvid, polly-xmas.mp4/.jpg) — Алина: «это надо убрать».
 - 19.12.2026 — плашки под заголовком главной (.pj-chips: «12 hidden references», «six years of the series», «2027 is on my desk now») — Алина: «это тоже убирай».
+- 19.12.2026 — вторая кнопка «Read the story» в начале главной (вела туда же, что и «Find the references») — Алина: «оставь только красную».

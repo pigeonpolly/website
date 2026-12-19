@@ -248,6 +248,9 @@
     hero(document.getElementById('pc-hero'));
     const tok = (location.search.match(/[?&]c=(p[0-9a-f]{24})/) || [])[1];
     if (tok) view(tok); else gallery(document.getElementById('pc-main'));
+    // ?d=<id открытки> — сразу эта открытка в конструкторе (кнопка «Send it as a postcard» на страницах проектов, docs/site.md «Проекты»)
+    const dq = !tok && (location.search.match(/[?&]d=([\w-]+)/) || [])[1], dd = dq && DS.byId(dq);
+    if (dd) compose(dd);
     const go = () => { if (location.hash === '#inbox') inbox(); };
     addEventListener('hashchange', go);
     document.addEventListener('pp:whoami', () => { go(); const f = document.querySelector('.pc-form'); if (f && me() && f.querySelector('[data-pc-in]')) { const d = DS.byId(document.querySelector('.pc-prev').dataset.d); if (d) compose(d); } });
