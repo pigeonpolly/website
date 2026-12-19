@@ -2,7 +2,7 @@
 // Отсылки — кнопки .pj-rf[data-i] на картине; к каждой в скрытом .pj-rt[data-i]: 3 варианта .pj-q (верный — data-ok) и история h4+p (переводы — content/i18n). Ответы — localStorage pj-quiz-<проект>.
 (function () {
   // фильтры: кнопка data-f (all, buy, free, game, polly) ↔ data-tags у карточки. Видно 4 карточки, остальные — кнопкой «Show all projects» (Алина 19.12: не удлинять страницу)
-  var fl = document.querySelector('.pj-fl'), more = document.querySelector('.pj-more button'), f = 'all', open = false, SHOW = 4;
+  var fl = document.querySelector('.pj-fl'), more = document.querySelector('.pj-more button:not(.pj-less)'), less = document.querySelector('.pj-more .pj-less'), f = 'all', open = false, SHOW = 4;
   function grid() {
     var n = 0;
     document.querySelectorAll('.pj-grid .pj-c').forEach(function (c) {
@@ -12,6 +12,7 @@
     });
     var em = document.querySelector('.pj-grid .pj-empty'); if (em) em.hidden = n > 0;
     if (more) { more.hidden = open || n <= SHOW; more.querySelector('span').textContent = '(' + n + ')'; }
+    if (less) less.hidden = !open || n <= SHOW;
   }
   if (fl) fl.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-f]'); if (!b) return;
@@ -20,6 +21,8 @@
     grid();
   });
   if (more) more.addEventListener('click', function () { open = true; grid(); });
+  // «Свернуть» — снова 4 карточки, вернуться к началу сетки (Алина 19.12)
+  if (less) less.addEventListener('click', function () { open = false; grid(); var g = document.getElementById('projects'); if (g && g.getBoundingClientRect().top < 0) g.scrollIntoView({ behavior: 'smooth' }); });
   if (fl) grid();
 
   var game = document.querySelector('.pj-game'); if (!game) return;

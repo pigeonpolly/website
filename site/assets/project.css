@@ -13,8 +13,6 @@
 .pj-sec{padding:64px 0}.pj-sec.alt{background:var(--sheet,#fff)}
 .pj-sec h2{font-size:44px;margin:8px 0 10px}.pj-sec h2 em{font-style:italic;color:var(--acc);font-weight:300}
 .pj-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.pj-chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0;padding:0;list-style:none}
-.pj-chips li{font-size:13px;padding:5px 13px;border-radius:20px;background:var(--sheet,#fff);border:1px solid var(--line)}
 /* главная: герой с полароидом и кривой плашкой */
 .pj-hero{padding:60px 0 70px}.pj-hero .w{display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:center}
 .pj-hero h1{font-size:62px;line-height:1.02;margin:12px 0 18px}.pj-hero h1 em{font-style:italic;color:var(--acc);font-weight:300}
@@ -95,3 +93,4 @@
 html:not(.is-admin) .pj-ph{outline:0;background:none}html:not(.is-admin) .pj-ph::before{display:none}
 html:not(.is-admin) .pj-draft{display:none!important}html.is-admin .pj-pub{display:none}
 .pj-pub .pj-art{max-width:900px;margin:0 auto}.pj-pubn{max-width:640px;margin:22px auto 0;text-align:center;font-size:18px;line-height:1.55}
+.pj-hero .pj-btns .btn:not(.pri),html[data-season] .pj-hero .pj-btns .btn:not(.pri){background:#FFFFFF;opacity:1;backdrop-filter:none} /* «Read the story» — сплошная белая (Алина 19.12) */
