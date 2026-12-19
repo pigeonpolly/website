@@ -38,7 +38,7 @@
 .pj-note{font:700 22px Caveat,cursive;color:var(--acc)}
 .pj-strip{display:flex;gap:18px;margin-top:26px;align-items:flex-end;list-style:none;padding:0}
 .pj-strip li{flex:1;background:#fff;padding:8px 8px 32px;box-shadow:0 8px 20px rgba(0,0,0,.12);position:relative}
-.pj-strip img,.pj-strip .pj-im{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#E7E2DA}
+.pj-strip img,.pj-strip .pj-im{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:#E7E2DA}
 .pj-strip span{position:absolute;bottom:5px;left:10px;font:700 20px Caveat,cursive;color:var(--acc)}
 .pj-strip li.now{outline:3px solid var(--acc);outline-offset:4px}
 /* страница проекта */
@@ -85,10 +85,11 @@
 /* сезонный фон главной (Алина 19.12): полоса арта под героем, полароид немного заходит на неё */
 .pj-hero{padding-bottom:0;position:relative}.pj-hero>.w{position:relative;z-index:2}
 .pj-pano{height:300px;margin-top:-150px;z-index:1}
-.pj-ed{position:absolute;right:max(24px,calc(50% - 600px));top:28px;z-index:3;font:700 24px Caveat,cursive;color:var(--acc);transform:rotate(4deg)}
+
 .pj-more{text-align:center;margin-top:26px}
-@media (max-width:900px){.pj-pano{height:190px;margin-top:-30px}.pj-ed{top:6px;left:18px;right:auto;font-size:20px;transform:rotate(-3deg)}}
-.pj-soon{opacity:.85}.pj-soon .pj-im{font:700 24px Caveat,cursive;color:var(--acc)}.pj-soon:hover{transform:none}
+@media (max-width:900px){.pj-pano{height:190px;margin-top:-30px}}
+.pj-soon{opacity:.85}.pj-soon:hover{transform:none}
 /* 19.12.2026, вариант А для всех: заглушки и черновые блоки видит только Алина (html.is-admin — account.js) */
 html:not(.is-admin) .pj-ph{outline:0;background:none}html:not(.is-admin) .pj-ph::before{display:none}
 html:not(.is-admin) .pj-draft{display:none!important}
+#projects .pj-lead{max-width:none} /* подзаголовок сетки проектов — одной строкой (Алина 19.12) */

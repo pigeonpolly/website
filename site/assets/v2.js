@@ -3,22 +3,15 @@
   const html = document.documentElement, lang = html.lang || 'en', L = { en: 0, ru: 1, lv: 2 }[lang] ?? 0;
   const pre = lang === 'en' ? '' : '/' + lang;
   if (Date.now() >= Date.UTC(2026, 11, 30, 22, 1)) html.classList.add('cal27'); // календарь 2027 в магазине /prints/ — всем с 31.12.2026 00:01 по Риге (как CAL27_OPEN в worker/index.js)
-  const T = {
-    winter: { tag: ['winter edition', 'зимний выпуск', 'ziemas izdevums'], note: ['rooftops and towers ❄', 'крыши и башни ❄', 'jumti un torņi ❄'] },
-    spring: { tag: ['spring edition', 'весенний выпуск', 'pavasara izdevums'], note: ['on my desk: strawberries ❀', 'на моём столе: земляника ❀', 'uz mana galda: zemenes ❀'] },
-    summer: { tag: ['summer edition', 'летний выпуск', 'vasaras izdevums'], note: ['Polly, summer lover ☀', 'Полли обожает лето ☀', 'Pollijs mīl vasaru ☀'] },
-    autumn: { tag: ['autumn edition', 'осенний выпуск', 'rudens izdevums'], note: ['Polly on the train ✿', 'Полли в поезде ✿', 'Pollijs vilcienā ✿'] },
-  };
   const COL = { winter: '#9E1B22', spring: '#BE2F3A', summer: '#1F7FAE', autumn: '#22405F' };
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   function season(s, save) {
-    if (!T[s]) return;
+    if (!COL[s]) return;
     html.setAttribute('data-season', s);
     if (save) try { localStorage.setItem('pp_season', s); } catch (e) {}
     document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s ? 'true' : 'false'));
     document.querySelectorAll('.sea-b i').forEach(i => { i.style.background = COL[s]; });
-    document.querySelectorAll('[data-sv]').forEach(el => { el.textContent = T[s][el.dataset.sv][L]; });
     const img = document.getElementById('v2-hero');
     if (img) { img.srcset = `/images/v2/hero-${s}-900.jpg 900w, /images/v2/hero-${s}.jpg 1800w`; img.src = `/images/v2/hero-${s}.jpg`; }
   }

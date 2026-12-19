@@ -45,7 +45,7 @@
 <script src="/assets/news.js?v=77ed546d" defer></script>
 <script src="/assets/search.js?v=fd80358d" defer></script>
 <script src="/assets/emoji-art.js?v=6375cb5b" defer></script>
-<script src="/assets/v2.js?v=f0d613ce" defer></script>
+<script src="/assets/v2.js?v=c23132a9" defer></script>
 <script src="/assets/mailbox.js?v=273c163b" defer></script>
 <script src="/assets/polly.js?v=9e485c1b" defer></script>
 </head>
@@ -123,7 +123,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/project.css?v=f959ec3c">
+<link rel="stylesheet" href="/assets/project.css?v=92c20b1c">
 <!-- Главная «сайт вокруг проектов» (вариант А, Алина 18.12.2026; для всех с 19.12.2026). Шапка — build.py v3_layout. docs/site.md «Проекты» -->
 <section data-ppb="preview.1" class="pj-hero"><div class="w">
   <figure class="pj-pol">
@@ -138,34 +138,18 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div class="pj-btns"><a class="btn pri" href="/polly-2026/#refs">Find the references</a></div>
   </div>
 </div>
-<!-- сезонный фоновый арт, как на старой главной: картинку и подписи меняет v2.js по сезону (#v2-hero, data-sv) -->
-<span class="pj-ed" data-sv="tag">winter edition</span>
-<div data-ppb="preview.2" class="pano pj-pano"><img id="v2-hero" src="/images/v2/hero-winter.jpg" srcset="/images/v2/hero-winter-900.jpg 900w, /images/v2/hero-winter.jpg 1800w" sizes="100vw" alt="Watercolour by Alina Otkinska" fetchpriority="high"><span class="cap2" data-sv="note">rooftops and towers ❄</span></div>
+<!-- сезонный фоновый арт: картинку меняет v2.js по сезону (#v2-hero); подписи сезона убраны (Алина 19.12) -->
+<div data-ppb="preview.2" class="pano pj-pano"><img id="v2-hero" src="/images/v2/hero-winter.jpg" srcset="/images/v2/hero-winter-900.jpg 900w, /images/v2/hero-winter.jpg 1800w" sizes="100vw" alt="Watercolour by Alina Otkinska" fetchpriority="high"></div>
 </section>
 
-<!-- праздничное: адвент (ноябрь–10.01) и «Отправить подарок» — со старой главной 19.12.2026; окошко с видео убрано (Алина 19.12) -->
-<section data-ppb="preview.3" class="pj-xmas"><div class="w">
-<div data-ppb="preview.4" class="xrow"><a class="adv-go" href="/advent/" id="advpromo"><span aria-hidden="true">🎄</span> <i class="adv-l">Advent calendar</i><i class="adv-s">Advent</i></a><a class="gift-go" href="/postcards/"><span aria-hidden="true">🎁</span> Send a gift</a></div>
-</div>
-<style>a.gift-go,a.gift-go:visited,a.gift-go:hover{color:#FFFFFF!important}.gift-go,.adv-go{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font:700 16px/1 Karla,sans-serif;text-decoration:none;transition:transform .15s ease}.gift-go{background:#9E1B22;color:#FFF6E5;box-shadow:0 8px 20px rgba(158,27,34,.28)}.gift-go:hover,.adv-go:hover{transform:translateY(-2px) rotate(-1deg)}.gift-go span,.adv-go span{font-size:20px}.gift-go span{animation:gift-wig 2.4s ease-in-out infinite}@keyframes gift-wig{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-14deg)}93%{transform:rotate(12deg)}}
-a.adv-go i{font-style:normal}.adv-s{display:none}a.adv-go,a.adv-go:visited{color:#9E1B22;background:#FFFFFF;border:2px solid #9E1B22;padding:10px 20px;box-shadow:0 8px 20px rgba(158,27,34,.14)}
-.xrow{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
-@media (max-width:420px){.adv-l{display:none}.adv-s{display:inline}}
-@media (max-width:560px){.xrow{gap:8px}.gift-go,a.adv-go{font-size:14px;gap:6px;padding:11px 13px;white-space:nowrap}a.adv-go{padding:9px 11px}.gift-go span,.adv-go span{font-size:17px}}
-@media (prefers-reduced-motion:reduce){.gift-go span{animation:none}}</style>
-<style>.pj-xmas{padding:26px 0 34px}.pj-xmas .xrow:empty{display:none}</style>
-<script>/* ссылка на адвент видна до 1 января включительно, потом прячется */
-(function () { var a = document.getElementById('advpromo'), c = null; if (!a) return; var n = new Date(), m = n.getMonth(), d = n.getDate(); var on = m === 10 || m === 11 || (m === 0 && d <= 10); if (c) c.style.display = on ? 'none' : ''; a.style.display = on ? '' : 'none'; })();</script>
-</section>
-
-<section data-ppb="preview.5" class="pj-sec alt" id="projects"><div class="w">
+<section data-ppb="preview.3" class="pj-sec alt" id="projects"><div class="w">
   <span class="pj-k">All projects</span>
   <h2>Every painting <em>has a story</em></h2>
   <p class="pj-lead">Some you can print at home, some are just here to be looked at.</p>
   <div class="pj-fl" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="buy" aria-pressed="false">Can be printed</button><button type="button" data-f="free" aria-pressed="false">Free</button><button type="button" data-f="game" aria-pressed="false">With a game</button><button type="button" data-f="polly" aria-pressed="false">Polly</button></div>
   <div class="pj-grid">
     <a class="pj-c" href="/polly-2026/" data-tags="story game polly"><div class="pj-im"><img src="/images/bird/2026-pigeon-polly-sam-milka-cat-and-horse-of-the-year-celebrates-new-year-800.jpg" alt="Polly, Sam, Milka and the horse of the year" loading="lazy"></div><div class="pj-tx"><span class="pj-k">2026 · Polly series</span><h3>Polly meets 2026</h3><p>Sam, Milka and the horse of the year.</p><span class="pj-tag story">Story</span><span class="pj-tag game">Game</span></div></a>
-    <div class="pj-c pj-soon" data-tags="polly"><div class="pj-im">on my desk now</div><div class="pj-tx"><span class="pj-k">2027 · Polly series</span><h3>Polly meets 2027</h3><p>I am still painting it. Opens in January.</p><span class="pj-tag story">Soon</span></div></div>
+    <div class="pj-c pj-soon" data-tags="polly"><div class="pj-im"><img src="/images/projects/2027-soon.svg" alt="Milka’s painty paw prints across a sketch of 2027" width="400" height="300" loading="lazy"></div><div class="pj-tx"><span class="pj-k">2027 · Polly series</span><h3>Polly meets 2027</h3><p>Milka and I are trying to finish it, but we keep getting covered in paint. Opens in January.</p><span class="pj-tag story">Soon</span></div></div>
     <a class="pj-c" href="/rolleicord/" data-tags="buy"><div class="pj-im"><img src="/images/rolleicord/t/print.jpg" alt="Rolleicord camera in ink and watercolour" loading="lazy"></div><div class="pj-tx"><span class="pj-k">2026 · from life</span><h3>Rolleicord</h3><p>Light leaking into film, in orange and teal.</p><span class="pj-tag buy">Print · A5, US</span></div></a>
     <a class="pj-c" href="/persimmon/" data-tags="buy"><div class="pj-im"><img src="/images/persimmon/t/cover.jpg" alt="The artbook I Cried Over a Persimmon" loading="lazy"></div><div class="pj-tx"><span class="pj-k">2019–2026 · artbook</span><h3>I Cried Over a Persimmon</h3><p>Seven years of learning to paint.</p><span class="pj-tag buy">PDF book</span></div></a>
     <a class="pj-c" href="/autumn-leaves/" data-tags="buy polly"><div class="pj-im"><img src="/images/autumn-leaves/t/print.jpg" alt="Polly on an autumn train with a cup of tea" loading="lazy"></div><div class="pj-tx"><span class="pj-k">2025 · Polly series</span><h3>Autumn leaves</h3><p>A cup of tea on a night train.</p><span class="pj-tag buy">Print · A5</span></div></a>
@@ -176,7 +160,7 @@ a.adv-go i{font-style:normal}.adv-s{display:none}a.adv-go,a.adv-go:visited{color
   <div class="pj-more"><button type="button" class="btn" hidden>Show all projects <span></span></button><button type="button" class="btn pj-less" hidden>Show less ↑</button></div>
 </div></section>
 
-<section data-ppb="preview.6" class="pj-sec"><div class="w">
+<section data-ppb="preview.4" class="pj-sec"><div class="w">
   <span class="pj-k">Series</span>
   <h2>Polly’s New Years, <em>2022 → 2027</em></h2>
   <p class="pj-note">same bed, a little more company every year</p>
@@ -185,12 +169,13 @@ a.adv-go i{font-style:normal}.adv-s{display:none}a.adv-go,a.adv-go:visited{color
     <li><img src="/images/bird/2023-pigeon-polly-celebrates-new-year-800.jpg" alt="Polly celebrates New Year, 2023" loading="lazy"><span>2023</span></li>
     <li><img src="/images/bird/2025-pigeon-polly-celebrates-new-year-800.jpg" alt="Polly celebrates New Year, 2025" loading="lazy"><span>2025</span></li>
     <li class="now"><a href="/polly-2026/"><img src="/images/bird/2026-pigeon-polly-sam-milka-cat-and-horse-of-the-year-celebrates-new-year-800.jpg" alt="Polly, Sam, Milka and the horse of the year, 2026" loading="lazy"></a><span>2026</span></li>
-    <li><div class="pj-im">soon</div><span>2027</span></li>
+    <li><img src="/images/projects/2027-soon.svg" alt="Milka’s painty paw prints across a sketch of 2027" width="400" height="300" loading="lazy"><span>2027 · soon</span></li>
   </ul>
+  <div class="pj-more pj-strip-go"><a class="btn" href="/sketchbook/#sk-bird">All Polly paintings in the sketchbook →</a></div>
 </div></section>
 <script src="/assets/project.js?v=8b1ea5cd" defer></script>
 
-<section data-ppb="preview.7" class="lab3" id="lab"><div class="w">
+<section data-ppb="preview.5" class="lab3" id="lab"><div class="w">
   <div class="hd4"><span class="k">Psst… there’s another side</span><h2>Top secret: <em>the Lab</em></h2><span class="hand">open the folder to peek inside</span></div>
   <div class="fold"><div class="bk"></div><span class="tb">case file · the lab</span>
     <div class="ins">
@@ -218,7 +203,7 @@ a.adv-go i{font-style:normal}.adv-s{display:none}a.adv-go,a.adv-go:visited{color
     <div><h4 data-f>The Flock</h4><a href="/flock/" data-f>All birds</a><a href="/flock/news/" data-f>Flock news</a><a href="/challenge/" data-f>Daily Challenge</a><a href="/challenge/#sw-wall" data-f>Flock drawings</a><a href="/requests/" data-f>Draw this for me</a><a href="/garden/" data-f>Bird garden</a></div>
     <div><h4 data-f>Alina</h4><a href="/sketchbook/" data-f>Sketchbook</a><a href="/about-me/" data-f>About me</a><a href="/on-walls-and-pages/" data-f>On Walls &amp; Pages</a><a href="/projects/" data-f>Learning &amp; AI</a><a href="/work-with-me/" data-f>Work with me</a><a href="/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alina Otkinska · Pigeon Polly Art Lab · Riga</span><span class="ver" data-ver="310">v310 · 19.12 11:08</span><span><a href="/privacy/">Privacy</a></span></div>
+  <div class="bt"><span>© 2026 Alina Otkinska · Pigeon Polly Art Lab · Riga</span><span class="ver" data-ver="311">v311 · 19.12 11:10</span><span><a href="/privacy/">Privacy</a></span></div>
 </div></footer>
 </body>
 </html>
