@@ -93,3 +93,4 @@
 html:not(.is-admin) .pj-ph{outline:0;background:none}html:not(.is-admin) .pj-ph::before{display:none}
 html:not(.is-admin) .pj-draft{display:none!important}
 #projects .pj-lead{max-width:none} /* подзаголовок сетки проектов — одной строкой (Алина 19.12) */
+.pj-pano{position:relative;overflow:hidden}.pj-pano img{filter:blur(1.5px) saturate(.85)}.pj-pano:after{content:"";position:absolute;inset:0;background:rgba(238,241,244,.25);pointer-events:none} /* фон главной чуть тише (Алина 19.12, вариант 1) */
