@@ -124,7 +124,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/project.css?v=2782b318">
+<link rel="stylesheet" href="/assets/project.css?v=9c210213">
 <!-- /new-home/ — новая главная «сайт вокруг проектов» (Алина 18.12.2026, вариант А). Пока только Алине (worker/index.js); заглушки — .pj-ph с data-ph.
      При запуске: заменить src/pages/preview.html этим содержимым и шапку — build.py v3_layout. docs/site.md «Проекты» -->
 <section data-ppb="new-home.1" class="pj-hero"><div class="w">
@@ -140,9 +140,13 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <ul class="pj-chips"><li>🔍 12 paslēptas atsauces</li><li>🎨 iekšā palete</li><li>📖 seši sērijas gadi</li></ul>
     <div class="pj-btns"><a class="btn pri" href="/lv/polly-2027/#refs">Atrast atsauces</a><a class="btn" href="/lv/polly-2027/#story">Lasīt stāstu</a></div>
   </div>
-</div></section>
+</div>
+<!-- сезонный фоновый арт, как на старой главной: картинку и подписи меняет v2.js по сезону (#v2-hero, data-sv) -->
+<span class="pj-ed" data-sv="tag">winter edition</span>
+<div data-ppb="new-home.2" class="pano pj-pano"><img id="v2-hero" src="/images/v2/hero-winter.jpg" srcset="/images/v2/hero-winter-900.jpg 900w, /images/v2/hero-winter.jpg 1800w" sizes="100vw" alt="Alīnas Otkinskas akvarelis" fetchpriority="high"><span class="cap2" data-sv="note">rooftops and towers ❄</span></div>
+</section>
 
-<section data-ppb="new-home.2" class="pj-sec alt" id="projects"><div class="w">
+<section data-ppb="new-home.3" class="pj-sec alt" id="projects"><div class="w">
   <span class="pj-k">Visi projekti</span>
   <h2>Katrai gleznai <em>ir savs stāsts</em></h2>
   <p class="pj-lead">Dažas var izdrukāt mājās, citas ir šeit vienkārši, lai uz tām skatītos.</p>
@@ -156,9 +160,10 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <a class="pj-c" href="/lv/world-breakfasts/" data-tags="free"><div class="pj-im"><img src="/images/world-breakfasts/01.jpg" alt="World Breakfasts colouring book" loading="lazy"></div><div class="pj-tx"><span class="pj-k">krāsojamā grāmata</span><h3>World Breakfasts</h3><p>Brokastis no visas pasaules — izkrāsot.</p><span class="pj-tag free">Free</span></div></a>
     <p class="pj-empty" hidden>Šeit vēl nekā nav.</p>
   </div>
+  <div class="pj-more"><button type="button" class="btn" hidden>Rādīt visus projektus <span></span></button></div>
 </div></section>
 
-<section data-ppb="new-home.3" class="pj-sec"><div class="w">
+<section data-ppb="new-home.4" class="pj-sec"><div class="w">
   <span class="pj-k">Sērija</span>
   <h2>Pollijas Jaunie gadi, <em>2022 → 2027</em></h2>
   <p class="pj-note">tā pati gulta, un katru gadu mazliet vairāk viesu</p>
@@ -170,7 +175,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <li class="now"><a href="/lv/polly-2027/"><div class="pj-im pj-ph" data-ph="заглушка">drīz</div></a><span>2027</span></li>
   </ul>
 </div></section>
-<script src="/assets/project.js?v=7620f464" defer></script>
+<script src="/assets/project.js?v=b6e495b8" defer></script>
 
 </main>
 <footer class="ft2 ft3"><div class="w">
@@ -186,7 +191,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Bars</h4><a href="/lv/flock/" data-f>Visi putniņi</a><a href="/lv/flock/news/" data-f>Bara ziņas</a><a href="/lv/challenge/" data-f>Dienas izaicinājums</a><a href="/lv/challenge/#sw-wall" data-f>Bara zīmējumi</a><a href="/lv/requests/" data-f>Uzzīmē man</a><a href="/lv/garden/" data-f>Putniņa dārzs</a></div>
     <div><h4 data-f>Alīna</h4><a href="/lv/sketchbook/" data-f>Skiču burtnīca</a><a href="/lv/about-me/" data-f>Par mani</a><a href="/lv/on-walls-and-pages/" data-f>Uz sienām un lapām</a><a href="/lv/projects/" data-f>Mācības un MI</a><a href="/lv/work-with-me/" data-f>Sadarbība</a><a href="/lv/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="304">v304 · 18.12 12:08</span><span><a href="/lv/privacy/">Privātums</a></span></div>
+  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="305">v305 · 19.12 08:15</span><span><a href="/lv/privacy/">Privātums</a></span></div>
 </div></footer>
 </body>
 </html>

@@ -84,3 +84,9 @@
 .pj-stage{min-height:236px;margin-top:4px}.pj-stage .pj-card{margin:0}.pj-hint{color:var(--mut);padding:6px 2px}.pj-hint h4{font:400 21px Fraunces,serif;color:var(--ink);margin:0 0 6px}
 .pj-ask{margin:0}.pj-win{margin-top:12px}
 @media (max-width:900px){.pj-stage{min-height:250px}}
+/* сезонный фон главной (Алина 19.12): полоса арта под героем, полароид немного заходит на неё */
+.pj-hero{padding-bottom:0;position:relative}.pj-hero>.w{position:relative;z-index:2}
+.pj-pano{height:300px;margin-top:-150px;z-index:1}
+.pj-ed{position:absolute;right:max(24px,calc(50% - 600px));top:28px;z-index:3;font:700 24px Caveat,cursive;color:var(--acc);transform:rotate(4deg)}
+.pj-more{text-align:center;margin-top:26px}
+@media (max-width:900px){.pj-pano{height:190px;margin-top:-30px}.pj-ed{top:6px;left:18px;right:auto;font-size:20px;transform:rotate(-3deg)}}

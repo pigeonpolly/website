@@ -1,18 +1,26 @@
 // Проекты (docs/site.md «Проекты»): фильтры сетки проектов (/new-home/) и игра «найди отсылки» на странице проекта (/polly-2027/).
 // Отсылки — кнопки .pj-rf[data-i] на картине; к каждой в скрытом .pj-rt[data-i]: 3 варианта .pj-q (верный — data-ok) и история h4+p (переводы — content/i18n). Ответы — localStorage pj-quiz-<проект>.
 (function () {
-  // фильтры: кнопка data-f (all, buy, free, game, polly) ↔ data-tags у карточки
-  var fl = document.querySelector('.pj-fl');
-  if (fl) fl.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-f]'); if (!b) return;
-    var f = b.getAttribute('data-f'), n = 0;
-    fl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  // фильтры: кнопка data-f (all, buy, free, game, polly) ↔ data-tags у карточки. Видно 4 карточки, остальные — кнопкой «Show all projects» (Алина 19.12: не удлинять страницу)
+  var fl = document.querySelector('.pj-fl'), more = document.querySelector('.pj-more button'), f = 'all', open = false, SHOW = 4;
+  function grid() {
+    var n = 0;
     document.querySelectorAll('.pj-grid .pj-c').forEach(function (c) {
       var on = f === 'all' || (' ' + c.getAttribute('data-tags') + ' ').indexOf(' ' + f + ' ') >= 0;
-      c.hidden = !on; if (on) n++;
+      if (on) n++;
+      c.hidden = !on || (!open && n > SHOW);
     });
     var em = document.querySelector('.pj-grid .pj-empty'); if (em) em.hidden = n > 0;
+    if (more) { more.hidden = open || n <= SHOW; more.querySelector('span').textContent = '(' + n + ')'; }
+  }
+  if (fl) fl.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-f]'); if (!b) return;
+    f = b.getAttribute('data-f'); open = false;
+    fl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    grid();
   });
+  if (more) more.addEventListener('click', function () { open = true; grid(); });
+  if (fl) grid();
 
   var game = document.querySelector('.pj-game'); if (!game) return;
   // игра: точка → 3 варианта (.pj-q, верный — li[data-ok]) → история (h4+p из .pj-rt). Справа одно окно .pj-stage: подсказка / вопрос / история —
