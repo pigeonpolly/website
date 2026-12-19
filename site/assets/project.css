@@ -91,3 +91,7 @@
 .pj-more{text-align:center;margin-top:26px}
 @media (max-width:900px){.pj-pano{height:190px;margin-top:-30px}.pj-ed{top:6px;left:18px;right:auto;font-size:20px;transform:rotate(-3deg)}}
 .pj-soon{opacity:.85}.pj-soon .pj-im{font:700 24px Caveat,cursive;color:var(--acc)}.pj-soon:hover{transform:none}
+/* 19.12.2026, вариант А для всех: заглушки и черновые блоки видит только Алина (html.is-admin — account.js) */
+html:not(.is-admin) .pj-ph{outline:0;background:none}html:not(.is-admin) .pj-ph::before{display:none}
+html:not(.is-admin) .pj-draft{display:none!important}html.is-admin .pj-pub{display:none}
+.pj-pub .pj-art{max-width:900px;margin:0 auto}.pj-pubn{max-width:640px;margin:22px auto 0;text-align:center;font-size:18px;line-height:1.55}

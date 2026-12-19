@@ -122,8 +122,6 @@ PAGES = [
     ("rolleicord", "Rolleicord · art print", "rolleicord.html",
      "Rolleicord: a vintage camera painted in ink and watercolour by Alina Otkinska. Buy the high-resolution file and print it at home: A5, 5x7, 8x10 and US Letter, RGB and CMYK."),
     # ребрендинг «сайт вокруг проектов» (Алина 18.12.2026, вариант А): новая главная и первый проект — пока только Алине (worker/index.js PROJ_PREVIEW), docs/site.md «Проекты»
-    ("new-home", "New home · preview", "new-home.html",
-     "Pigeon Polly Art Lab: watercolour and ink projects by Alina Otkinska. Every painting has a story."),
     ("polly-2026", "Polly meets 2026 · project", "polly-2026.html",
      "Polly meets 2026: the New Year painting of Pigeon Polly, Sam, Milka the cat and the horse of the year by Alina Otkinska, with the story behind it and a game to find every reference."),
     ("polly-2027", "Polly meets 2027 · project", "polly-2027.html",
@@ -153,15 +151,14 @@ PAGES = [
      "Wobbleland: an island of eleven towns drawn in pixels. Explore the interactive map and meet every town with Polly as your guide."),
 ]
 # готовые, но пока не открытые страницы: не попадают в sitemap
-UNLISTED = {"new-home", "polly-2026", "polly-2027", "blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop", "calendar-2027"}  # calendar-2027 — убрать отсюда после 1.01.2027 (тогда в sitemap и поиск)
+UNLISTED = {"polly-2027", "blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop", "calendar-2027"}  # calendar-2027 — убрать отсюда после 1.01.2027 (тогда в sitemap и поиск)
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
-V2 = {"new-home", "polly-2026", "polly-2027", "", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
+V2 = {"polly-2026", "polly-2027", "", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
 # ключ правок «Править страницу» (data-ppb): у новых страниц — прежний, с /preview/, чтобы сохранённые правки не потерялись
 EDIT_KEY = {"": "preview", "learn": "preview-learn", "books": "preview-guides", "sketchbook": "preview-about"}
-NOINDEX = {"norway/workshop", "new-home", "polly-2026", "polly-2027"}
+NOINDEX = {"norway/workshop", "polly-2027"}
 # шапка варианта А (3 пункта: Projects · Sketchbook · About me, остальное — в подвале); при запуске — перенести в src/layout-v2*.html (docs/site.md «Проекты»)
-V3 = {"new-home", "polly-2026", "polly-2027"}
 # адреса в шаблонах и словарях content/i18n остались с /preview/ — build.py меняет их на настоящие в готовой странице (v2_urls)
 V2_HOME = "/preview/"
 V2_LEARN, V2_GUIDES = "/preview/learn/", "/preview/guides/"
@@ -853,6 +850,8 @@ def build():
     titos_cases()
     layout_v2 = (SRC / "layout-v2.html").read_text()
     layout_v2_lab = (SRC / "layout-v2-lab.html").read_text()
+    # вариант А (Алина 19.12.2026: «включай»): на всех страницах в шапке только Projects · Sketchbook · About me, остальное — в тёмном подвале
+    layout_v2, layout_v2_lab = v3_layout(layout_v2), v3_layout(layout_v2_lab)
     # Полли клюёт семечки, пока грузится страница — сразу после <body …> в обоих шаблонах
     loader = (SRC / "polly-loader.html").read_text()
     layout_v2, layout_v2_lab = (re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + loader, t, count=1)
@@ -889,9 +888,7 @@ def build():
             if lang != "en" and alt.exists():
                 page_body = alt.read_text()
             page_body = mark_editable(page_body, EDIT_KEY.get(path, path).replace("/", "-"))
-            if path in V3:
-                page = v2_page(v3_layout(layout_v2), full_title, desc, canonical, path in NOINDEX, page_body)
-            elif path in V2:
+            if path in V2:
                 page = v2_page(layout_v2, full_title, desc, canonical, path in NOINDEX, page_body)
             else:
                 page = v2_page(layout_v2_lab, full_title, desc, canonical, path in NOINDEX, section_tabs(path) + page_body).replace('<body class="inner v2s">', '<body class="inner v2s" data-p="%s">' % (path.replace("/", "-") or "home"), 1)  # Д, шаг 2: data-p — какая страница (игры не перекрашиваем)
