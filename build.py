@@ -104,8 +104,8 @@ PAGES = [
     ("norway/workshop", "Workshop · Room 811", "norway-workshop.html",
      "A private workshop in Room 811: new things being made for Polly in Norway."),
     # магазин артов для печати (товары на Ko-fi); Room 811 в меню вместо «Polly in Norway» (Алина 29.11.2026)
-    ("prints", "Art prints · shop", "prints.html",
-     "Buy reproductions of hand-painted ink and watercolour art by Alina Otkinska as high-resolution files: print at home or in any print shop. Not AI, not stock."),
+    ("prints", "Projects", "prints.html",
+     "Art projects by Alina Otkinska: every painting comes with its story. Printable files, free postcards and paintings to look at. Not AI, not stock."),
     # работа из магазина /prints/ с плашкой «Бесплатно»: раскраска World Breakfasts (PDF в Drive, Алина 29.11.2026)
     ("world-breakfasts", "World Breakfasts · free coloring book", "world-breakfasts.html",
      "World Breakfasts: a free coloring book by Alina Otkinska with breakfasts from Italy, Cuba, China, England, Spain and more, drawn by hand in ink. Download the PDF and print it at home."),
