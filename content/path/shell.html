@@ -546,7 +546,7 @@ function video(v) {
   try {
    const r = await fetch(m.src, { cache: 'force-cache' }); if (!r.ok) throw new Error(r.status);
    const plain = await openBox(PRIV, m, await r.arrayBuffer());
-   box.innerHTML = `<video controls playsinline autoplay src="${URL.createObjectURL(new Blob([plain], { type: m.mime }))}"></video>`;
+   box.innerHTML = `<video controls playsinline autoplay src="${URL.createObjectURL(new Blob([plain], { type: m.mime }))}#t=0.45"></video>`;
   } catch (e) { box.innerHTML = '<p class="err">Не получилось открыть видео. Обнови страницу.</p>'; }
  });
 }
