@@ -29,6 +29,7 @@ import { avisApi, avisCron, AVIS_TABLES, AVIS_RULES, AVIS_RANGE, AVIS_INT, AVIS_
 import { nederlandsApi, nederlandsOk, NEDERLANDS_TABLES } from './nederlands.js'; // личный учебник нидерландского /nederlands/ (docs/site.md «Учебник нидерландского»)
 import { postcardsApi, postcardCron, postcardNews, POSTCARD_TABLES, POSTCARD_RULES, POSTCARD_RANGE, POSTCARD_INT } from './postcards.js'; // 💌 открытки /postcards/ (docs/postcards.md)
 import { mixingApi, MIXING_TABLES } from './mixing.js'; // «Смешивание цветов»: мои краски в профиле (docs/palettes.md)
+import { pathApi, PATH_TABLES } from './path.js'; // «Путь Полли» — закрытая вики Алины /polly-path/ (docs/path.md)
 import { notebookApi, NOTEBOOK_TABLES } from './notebook.js'; // 📒 блокнот в учебниках (docs/site.md «Блокнот в учебниках»)
 import { artpillApi, artpillDrop, artpillExport, ARTPILL_TABLES } from './artpill.js'; // «Art-Pill by Polly»: скетчбуки ИИ и отзывы (docs/artpill.md)
 import { schoolApi, schoolNews, schoolCron, SCHOOL_TABLES, SCHOOL_ALTER, SCHOOL_RULES, SCHOOL_RANGE, SCHOOL_INT, inkOn, INK_YEAR } from './school.js'; // «Школа Полли»: сдача работ и проверка (docs/challenge.md)
@@ -213,6 +214,11 @@ async function pageFetch(req, env, url, p) {
     if (!env.DB) return errorPage(env, url, 503);
     await ensureSchema(env);
     return englishApi(req, env, url, studyHelpers(env));
+  }
+  if (p === '/polly-path' || p === '/polly-path/') { // «Путь Полли» — закрытая вики Алины: страница из worker, только админу (worker/path.js)
+    if (!env.DB) return errorPage(env, url, 503);
+    await ensureSchema(env);
+    return pathApi(req, env, url, studyHelpers(env));
   }
   if (p === '/norsk/avis' || p === '/norsk/avis/') { // «Morgenavis»: страница только для Алины (worker/avis.js)
     if (!env.DB) return errorPage(env, url, 503);
@@ -744,6 +750,7 @@ async function ensureSchemaRun(env) {
     ...POSTCARD_TABLES.map(sql => prep(sql)), // открытки: postcards, postcard_block (worker/postcards.js)
     ...MIXING_TABLES.map(sql => prep(sql)), // смешивание цветов: mix_prefs (worker/mixing.js)
     ...NOTEBOOK_TABLES.map(sql => prep(sql)), // блокнот в учебниках: textbook_notes (worker/notebook.js)
+    ...PATH_TABLES.map(sql => prep(sql)), // «Путь Полли»: path_state (worker/path.js)
     ...AVIS_TABLES.map(sql => prep(sql)), // «Morgenavis»: avis_src, avis (worker/avis.js)
     ...LANG_TABLES.map(sql => prep(sql)), // закрытые языки: lang_ok (worker/langs.js)
     ...NORSK_TABLES.map(sql => prep(sql)), // учебник норвежского: norsk_progress, norsk_access (worker/norsk.js)
@@ -1861,6 +1868,7 @@ async function route(req, env, url) {
   if (p.startsWith('/api/postcards/')) { const r = await postcardsApi(req, env, url, mailHelpers(env)); if (r) return r; }
   if (p === '/api/mixing') { const r = await mixingApi(req, env, url, studyHelpers(env)); if (r) return r; }
   if (p === '/api/notebook') { const r = await notebookApi(req, env, url, studyHelpers(env)); if (r) return r; }
+  if (p === '/api/path') { const r = await pathApi(req, env, url, studyHelpers(env)); if (r) return r; }
   if (p === '/api/avis' || p.startsWith('/api/avis/')) { const r = await avisApi(req, env, url, studyHelpers(env)); if (r) return r; }
   if (p === '/api/norsk' || p === '/api/norsk/access' || p === '/api/norsk/tts') { const r = await norskApi(req, env, url, studyHelpers(env)); if (r) return r; }
   if (p === '/api/nederlands' || p === '/api/nederlands/access' || p === '/api/nederlands/tts') { const r = await nederlandsApi(req, env, url, studyHelpers(env)); if (r) return r; }

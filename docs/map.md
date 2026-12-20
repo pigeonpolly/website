@@ -34,6 +34,8 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `worker/norsk-page.js` (1279K) — Собрано tools/norsk_page.py из content/norsk/ — руками не править.: NORSK_HTML
 - `worker/norsk.js` (8K) — Личный учебник норвежского (букмол) A1–C2 (/norsk/, docs/site.md «Учебник норвежского») — : AUDIO, LOCKED, MAX, NORSK_NICKS, TTS_VOICE, TTS_MODELS, tts, page, wav, norskOk, norskApi
 - `worker/notebook.js` (5K) — 📒 Блокнот в учебниках (/study/, /english/, /norsk/, /nederlands/; docs/site.md «Блокнот в : BOOKS, NOTEBOOK_TABLES, cleanPage, metaOf, notebookApi
+- `worker/path.js` (3K) — «Путь Полли» /polly-path/, закрытая вики Алины (docs/path.md); страница + /api/path, таблица path_state: PATH_TABLES, pathApi
+- `worker/path-page.js` (433K) — Собрано tools/path_page.py (content/path/shell.html + зашифрованный бук) — руками не править.: PATH_HTML
 - `worker/notes.js` (11K) — 📣 Рассылка (10.11.2026, docs/bird.md «Рассылка»): сообщение от Алины на 3 языках (+ файл д: NOTE_FILE_MAX, LANGS, SITE, NOTE_ALTER, NOTE_TABLES, audWhere, fileOut, pickL, audIds, audRange, noteHistory, noteNews
 - `worker/pancakes.js` (12K) — «Блинная Полли» (/pancakes/, site/assets/pancakes.js, docs/games.md): Полли печёт блины жи: PAN_UPS, TOP, PAN_ALTER, PAN_BADGES, PAN_COND, PAN_INT, today, upsOf, price, pancakesApi
 - `worker/pause.js` (3K) — ⏸ Пауза сайта (docs/admin.md «Пауза»): meta site_pause = '1' — посетители на любой страниц: TTL, pauseOn, pauseApi, pauseGate
@@ -211,6 +213,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `tools/norsk_gender/words_other.py` (26K) — Не-существительные A1–A2 (букмол) для второго PDF: TOPICS
 - `tools/norsk_level.py` (2K) — Уровень норвежского слова по учебнику /norsk/ (content/norsk/a1…c2.js, поле words).: ART, ROOT, norm, load
 - `tools/norsk_page.py` (4K) — Учебник норвежского /norsk/ (worker/norsk.js): content/norsk/shell.html + extra.js + уроки: ROOT, keys, notebook
+- `tools/path_page.py` (13K) — «Путь Полли» /polly-path/: markdown бука → зашифрованная страница worker/path-page.js; --newkey, --media (docs/path.md): ROOT, MEDIA
 - `tools/og_cards.js` (31K) — Картинки превью ссылок 1200×630 (og:image) для разделов сайта на EN/RU/LV → site/images/og: ACC, ROOT, COPY, fileUrl, html
 - `tools/ornaments/make.py` (24K) — Вырезные ёлочные украшения с пиксельной Полли (20.11.2026, docs/coloring.md «Ёлочные украш: HERE, BALL_COLS, FILES, cut, fold
 - `tools/ornaments/render.js` (953B) — PDF и картинки листов: node tools/ornaments/render.js (после make.py) → out/<id>.pdf, out/

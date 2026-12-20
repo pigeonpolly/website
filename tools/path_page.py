@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""«Путь Полли» — закрытая вики Алины: /polly-path/ (worker/path.js, docs/path.md).
+
+Собирает worker/path-page.js из content/path/shell.html и бука — markdown-экспорта дока
+«Pigeon Polly: брендбук и план на 6 месяцев». Бук в репозиторий НЕ кладём (репозиторий публичный):
+текст шифруется AES-256-GCM случайным ключом, ключ завёрнут открытым ключом RSA-OAEP из
+content/path/key.json. Закрытый ключ лежит там же, зашифрованный паролем Алины (PBKDF2-SHA256),
+поэтому новый бук можно собрать без пароля — открыть его сможет только она.
+
+  python3 tools/path_page.py путь/к/буку.md            # пересобрать страницу
+  PATH_PASS='…' python3 tools/path_page.py --newkey    # один раз: новая пара ключей (старые сборки не откроются)
+  python3 tools/path_page.py --media файл.mp4 имя «Название»  # видео → site/assets/path/имя.bin (шифр) + content/path/media.json
+"""
+import base64, datetime, html, json, os, re, sys, unicodedata
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KEY = os.path.join(ROOT, 'content', 'path', 'key.json')
+MEDIA = os.path.join(ROOT, 'content', 'path', 'media.json')
+SHELL = os.path.join(ROOT, 'content', 'path', 'shell.html')
+OUT = os.path.join(ROOT, 'worker', 'path-page.js')
+ITER = 310000
+DOC_URL = 'https://claude.ai/artifact/373pt13W42tCEdLf6jh8a6'
+OAEP = padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
+b64 = lambda b: base64.b64encode(b).decode()
+
+
+def norm_pass(s):  # так же в shell.html: регистр и лишние пробелы не важны
+    return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', s).strip().lower())
+
+
+def new_key():
+    pw = os.environ.get('PATH_PASS', '')
+    if len(pw) < 12:
+        sys.exit('PATH_PASS: пароль от 12 символов')
+    priv = rsa.generate_private_key(public_exponent=65537, key_size=3072)
+    der = priv.private_bytes(serialization.Encoding.DER, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
+    pub = priv.public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
+    salt, iv = os.urandom(16), os.urandom(12)
+    k = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(norm_pass(pw).encode())
+    os.makedirs(os.path.dirname(KEY), exist_ok=True)
+    json.dump({'pub': b64(pub), 'priv': b64(AESGCM(k).encrypt(iv, der, None)), 'salt': b64(salt), 'iv': b64(iv), 'iter': ITER},
+              open(KEY, 'w'), indent=1)
+    print('ключ записан:', os.path.relpath(KEY, ROOT))
+
+
+def pub_key():
+    k = json.load(open(KEY))
+    return k, serialization.load_der_public_key(base64.b64decode(k['pub']))
+
+
+def seal(data):  # → {iv, ct, k}: AES-GCM + ключ, завёрнутый RSA-OAEP
+    k, pub = pub_key()
+    aes, iv = os.urandom(32), os.urandom(12)
+    return {'iv': b64(iv), 'ct': b64(AESGCM(aes).encrypt(iv, data, None)), 'k': b64(pub.encrypt(aes, OAEP))}
+
+
+def add_media(src, name, title):
+    if not re.fullmatch(r'[a-z0-9-]{2,40}', name):
+        sys.exit('имя: латиница, цифры, дефис')
+    k, pub = pub_key()
+    aes, iv = os.urandom(32), os.urandom(12)
+    data = open(src, 'rb').read()
+    d = os.path.join(ROOT, 'site', 'assets', 'path')
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, name + '.bin'), 'wb').write(AESGCM(aes).encrypt(iv, data, None))
+    media = json.load(open(MEDIA)) if os.path.exists(MEDIA) else []
+    media = [m for m in media if m['name'] != name] + [{'name': name, 'title': title, 'src': '/assets/path/%s.bin' % name,
+              'mime': 'video/mp4' if src.endswith('.mp4') else 'application/octet-stream', 'iv': b64(iv), 'k': b64(pub.encrypt(aes, OAEP)), 'bytes': len(data)}]
+    json.dump(media, open(MEDIA, 'w'), ensure_ascii=False, indent=1)
+    print('видео:', name, len(data) // 1024, 'КБ')
+
+
+# ---------- markdown → html (только то, что бывает в экспорте дока) ----------
+def inline(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+    s = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', lambda m: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (m.group(2).replace('"', '%22'), m.group(1)), s)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
+    return s
+
+
+def cells(line):
+    line = line.strip()
+    if line.startswith('|'): line = line[1:]
+    if line.endswith('|'): line = line[:-1]
+    return [c.strip() for c in re.split(r'(?<!\\)\|', line)]
+
+
+def md_blocks(lines):
+    out, para, i = [], [], 0
+    def flush():
+        if para:
+            out.append('<p>%s</p>' % inline(' '.join(para)))
+            para.clear()
+    while i < len(lines):
+        ln = lines[i].rstrip()
+        if not ln.strip():
+            flush(); i += 1; continue
+        m = re.match(r'^(#{1,4})\s+(.*)$', ln)
+        if m:
+            flush(); out.append(('h', len(m.group(1)), m.group(2).strip())); i += 1; continue
+        if ln.startswith('|'):
+            flush(); rows = []
+            while i < len(lines) and lines[i].strip().startswith('|'):
+                rows.append(cells(lines[i])); i += 1
+            rows = [r for r in rows if not all(re.fullmatch(r':?-{2,}:?', c or '-') for c in r)]
+            if rows:
+                h = ''.join('<th>%s</th>' % inline(c) for c in rows[0])
+                b = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % inline(c) for c in r) for r in rows[1:])
+                out.append(('table', rows, '<div class="tw"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (h, b)))
+            continue
+        if ln.startswith('>'):
+            flush(); q = []
+            while i < len(lines) and lines[i].startswith('>'):
+                q.append(lines[i][1:].strip()); i += 1
+            out.append('<blockquote>%s</blockquote>' % ''.join('<p>%s</p>' % inline(x) for x in q if x))
+            continue
+        m = re.match(r'^(\s*)([-*]|\d+\.)\s+(.*)$', ln)
+        if m:
+            flush(); ordered = m.group(2)[0].isdigit(); items = []
+            while i < len(lines):
+                m2 = re.match(r'^(\s*)([-*]|\d+\.)\s+(.*)$', lines[i].rstrip())
+                if not m2: break
+                items.append(m2.group(3)); i += 1
+            tag = 'ol' if ordered else 'ul'
+            out.append('<%s>%s</%s>' % (tag, ''.join('<li>%s</li>' % inline(x) for x in items), tag))
+            continue
+        if re.fullmatch(r'-{3,}|\*{3,}', ln.strip()):
+            flush(); out.append('<hr>'); i += 1; continue
+        para.append(ln.strip()); i += 1
+    flush()
+    return out
+
+
+def num(s):  # «1 350 €», «≈ 120 €», «8%» → число или None
+    m = re.search(r'-?\d[\d\s  ]*(?:[.,]\d+)?', s or '')
+    if not m: return None
+    return float(re.sub(r'[\s  ]', '', m.group(0)).replace(',', '.'))
+
+
+DAYS = {'Пн': 0, 'Вт': 1, 'Ср': 2, 'Чт': 3, 'Пт': 4, 'Сб': 5, 'Вс': 6}
+MONTHS = {'Январь': '2027-01', 'Февраль': '2027-02', 'Март': '2027-03', 'Апрель': '2027-04', 'Май': '2027-05', 'Июнь': '2027-06'}
+
+
+def build(md_path):
+    md = open(md_path, encoding='utf-8').read().replace('\r\n', '\n')
+    blocks = md_blocks(md.split('\n'))
+    sections, cur, h2n, tables = [], None, 0, []
+    for b in blocks:
+        if isinstance(b, tuple) and b[0] == 'h':
+            lvl, title = b[1], re.sub(r'\*\*', '', b[2])
+            if lvl == 1: continue
+            if lvl == 2:
+                h2n += 1
+                cur = {'id': 's%02d' % h2n, 'title': title, 'parts': [], 'subs': []}
+                sections.append(cur); continue
+            if cur is None: continue
+            sid = '%s-%d' % (cur['id'], len(cur['subs']) + 1)
+            cur['subs'].append({'id': sid, 'title': title})
+            cur['parts'].append('<h3 id="%s">%s</h3>' % (sid, inline(title))); continue
+        if cur is None: continue  # строка с датой и автором под заголовком
+        if isinstance(b, tuple) and b[0] == 'table':
+            tables.append((cur['title'], cur['subs'][-1]['title'] if cur['subs'] else '', b[1]))
+            cur['parts'].append(b[2])
+        else:
+            cur['parts'].append(b)
+    # «раздел «Метрики»» → ссылка на раздел
+    names = [(s['title'], s['id']) for s in sections] + [(x['title'], x['id']) for s in sections for x in s['subs']]
+    def xref(m):
+        t = m.group(1)
+        if len(t) < 4: return m.group(0)
+        for name, sid in names:
+            if name.lower().startswith(t.lower()) or t.lower().startswith(name.lower()):
+                return '<a href="#book/%s" class="xref">«%s»</a>' % (sid, t)
+        return m.group(0)
+    for s in sections:
+        h = ''.join(s.pop('parts'))
+        s['html'] = re.sub(r'(?<![\w>])«([^«»<]{4,60})»(?![^<]*</a>)', xref, h)
+        s['text'] = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s['html']))).strip()
+
+    def table(sec_start, sub_start=None, head=None):
+        for sec, sub, rows in tables:
+            if not sec.startswith(sec_start): continue
+            if sub_start is not None and not sub.startswith(sub_start): continue
+            if head and not rows[0][0].startswith(head): continue
+            return rows
+        return []
+
+    weeks = []
+    for r in table('План на 26', 'Неделя за', '#')[1:]:
+        if len(r) < 4 or num(r[0]) is None: continue
+        ig, lst = (r[3].split('/') + [''])[:2]
+        weeks.append({'n': int(num(r[0])), 'dates': r[1], 'tasks': inline(r[2]), 'ig': num(ig), 'list': num(lst)})
+    rhythm = []
+    for r in table('План на 26', 'Ритм каждой недели', 'Когда')[1:]:
+        if len(r) < 3: continue
+        days = [DAYS[d] for d in re.findall(r'Пн|Вт|Ср|Чт|Пт|Сб|Вс', r[0])]
+        rhythm.append({'days': days, 'when': r[0], 'what': inline(r[1]), 'time': r[2]})
+    modes = []
+    for r in table('Режимы недели', '', 'Режим')[1:]:
+        if len(r) < 4: continue
+        modes.append({'icon': r[0][:1], 'name': r[0][1:].strip(), 'when': r[1], 'keep': inline(r[2]), 'time': r[3]})
+    gates = []
+    for r in table('Метрики', 'Ворота', 'Ворота')[1:]:
+        if len(r) < 6: continue
+        w = re.search(r'неделя\s+(\d+)', r[1])
+        gates.append({'name': r[0], 'when': r[1], 'week': int(w.group(1)) if w else None, 'ig': num(r[2]), 'list': num(r[3]),
+                      'paid': num(r[4]), 'money': r[5]})
+    fin = []
+    for r in table('Финансовый баланс', '', 'Месяц')[1:]:
+        m = re.match(r'(\S+),\s*план', r[0])
+        if not m or m.group(1) not in MONTHS or len(r) < 11: continue
+        fin.append({'m': MONTHS[m.group(1)], 'label': m.group(1), 'kofi': num(r[1]), 'substack': num(r[2]), 'auction': num(r[3]),
+                    'ads': num(r[4]), 'total': num(r[5]), 'fees': num(r[6]), 'tax': num(r[7]), 'cost': num(r[8]), 'net': num(r[9])})
+    media = json.load(open(MEDIA)) if os.path.exists(MEDIA) else []
+    payload = {'v': 1, 'built': datetime.date.today().isoformat(), 'doc': DOC_URL, 'sections': sections, 'weeks': weeks,
+               'rhythm': rhythm, 'modes': modes, 'gates': gates, 'fin': fin, 'media': media}
+    k, _ = pub_key()
+    box = seal(json.dumps(payload, ensure_ascii=False, separators=(',', ':')).encode())
+    data = {'key': {x: k[x] for x in ('priv', 'salt', 'iv', 'iter')}, 'box': box}
+    shell = open(SHELL, encoding='utf-8').read()
+    if '/*DATA*/null' not in shell:
+        sys.exit('shell.html: нет /*DATA*/null')
+    page = shell.replace('/*DATA*/null', json.dumps(data, separators=(',', ':')))
+    open(OUT, 'w', encoding='utf-8').write('// Собрано tools/path_page.py (content/path/shell.html + зашифрованный бук) — руками не править.\n'
+                                           'export const PATH_HTML = %s;\n' % json.dumps(page, ensure_ascii=False))
+    print('разделов %d, недель %d, ворот %d, месяцев %d, видео %d → %s (%d КБ)' % (
+        len(sections), len(weeks), len(gates), len(fin), len(media), os.path.relpath(OUT, ROOT), os.path.getsize(OUT) // 1024))
+    for name, got in (('недели', weeks), ('ритм', rhythm), ('режимы', modes), ('ворота', gates), ('финансы', fin)):
+        if not got: print('⚠ не нашлась таблица:', name)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a[:1] == ['--newkey']: new_key()
+    elif a[:1] == ['--media'] and len(a) >= 3: add_media(a[1], a[2], a[3] if len(a) > 3 else a[2])
+    elif len(a) == 1: build(a[0])
+    else: sys.exit(__doc__)
