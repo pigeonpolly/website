@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 529, страниц 76, маршрутов 222, таблиц 84, ключей meta 74, имён 6686, разделов доков 290
+# файлов 531, страниц 76, маршрутов 222, таблиц 84, ключей meta 74, имён 6707, разделов доков 290
 file	build.py	build.py	0	986 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -76,9 +76,9 @@ file	docs/ink.md	docs/ink.md	0	52 строк, 29 КБ
 file	docs/map.md	docs/map.md	0	418 строк, 83 КБ
 file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
-file	docs/path.md	docs/path.md	0	13 строк, 4 КБ
+file	docs/path.md	docs/path.md	0	14 строк, 5 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	314 строк, 102 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	315 строк, 102 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
@@ -361,7 +361,9 @@ file	tools/palette_names.py	tools/palette_names.py	0	23 строк, 5 КБ
 file	tools/palette_overrides.py	tools/palette_overrides.py	0	16 строк, 6 КБ
 file	tools/palette_titles.py	tools/palette_titles.py	0	129 строк, 13 КБ
 file	tools/palettes.py	tools/palettes.py	0	134 строк, 8 КБ
-file	tools/path_page.py	tools/path_page.py	0	243 строк, 13 КБ
+file	tools/path_page.py	tools/path_page.py	0	256 строк, 14 КБ
+file	tools/path_sklad.py	tools/path_sklad.py	0	129 строк, 7 КБ
+file	tools/path_sklad_cards.js	tools/path_sklad_cards.js	0	57 строк, 4 КБ
 file	tools/pins/cal-data.js	tools/pins/cal-data.js	0	67 строк, 8 КБ
 file	tools/pins/cal.js	tools/pins/cal.js	0	232 строк, 22 КБ
 file	tools/pins/cover.js	tools/pins/cover.js	0	54 строк, 5 КБ
@@ -512,7 +514,7 @@ file	worker/norsk.js	worker/norsk.js	0	97 строк, 8 КБ
 file	worker/notebook.js	worker/notebook.js	0	66 строк, 5 КБ
 file	worker/notes.js	worker/notes.js	0	129 строк, 11 КБ
 file	worker/pancakes.js	worker/pancakes.js	0	122 строк, 12 КБ
-file	worker/path-page.js	worker/path-page.js	0	2 строк, 476 КБ
+file	worker/path-page.js	worker/path-page.js	0	2 строк, 641 КБ
 file	worker/path.js	worker/path.js	0	38 строк, 3 КБ
 file	worker/pause.js	worker/pause.js	0	40 строк, 3 КБ
 file	worker/pins.js	worker/pins.js	0	52 строк, 4 КБ
@@ -5296,26 +5298,47 @@ sym	to_lab	tools/palettes.py	16	fn
 sym	to_hex	tools/palettes.py	25	fn
 sym	kmeans	tools/palettes.py	35	fn
 sym	palette	tools/palettes.py	53	fn
-sym	ROOT	tools/path_page.py	20	const
-sym	KEY	tools/path_page.py	21	const
-sym	MEDIA	tools/path_page.py	22	const
-sym	SHELL	tools/path_page.py	23	const
-sym	OUT	tools/path_page.py	24	const
-sym	ITER	tools/path_page.py	25	const
-sym	DOC_URL	tools/path_page.py	26	const
-sym	OAEP	tools/path_page.py	27	const
-sym	norm_pass	tools/path_page.py	31	fn
-sym	new_key	tools/path_page.py	35	fn
-sym	pub_key	tools/path_page.py	50	fn
-sym	seal	tools/path_page.py	55	fn
-sym	add_media	tools/path_page.py	61	fn
-sym	inline	tools/path_page.py	78	fn
-sym	cells	tools/path_page.py	87	fn
-sym	md_blocks	tools/path_page.py	94	fn
-sym	num	tools/path_page.py	140	fn
-sym	DAYS	tools/path_page.py	146	const
-sym	MONTHS	tools/path_page.py	147	const
-sym	build	tools/path_page.py	150	fn
+sym	ROOT	tools/path_page.py	21	const
+sym	KEY	tools/path_page.py	22	const
+sym	MEDIA	tools/path_page.py	23	const
+sym	SKLAD	tools/path_page.py	24	const
+sym	SHELL	tools/path_page.py	25	const
+sym	OUT	tools/path_page.py	26	const
+sym	ITER	tools/path_page.py	27	const
+sym	DOC_URL	tools/path_page.py	28	const
+sym	OAEP	tools/path_page.py	29	const
+sym	norm_pass	tools/path_page.py	33	fn
+sym	new_key	tools/path_page.py	37	fn
+sym	pub_key	tools/path_page.py	52	fn
+sym	seal	tools/path_page.py	57	fn
+sym	add_sklad	tools/path_page.py	63	fn
+sym	add_media	tools/path_page.py	71	fn
+sym	inline	tools/path_page.py	88	fn
+sym	cells	tools/path_page.py	97	fn
+sym	md_blocks	tools/path_page.py	104	fn
+sym	num	tools/path_page.py	150	fn
+sym	DAYS	tools/path_page.py	156	const
+sym	MONTHS	tools/path_page.py	157	const
+sym	build	tools/path_page.py	160	fn
+sym	API	tools/path_sklad.py	14	const
+sym	SITE	tools/path_sklad.py	15	const
+sym	ICON	tools/path_sklad.py	16	const
+sym	DRIVE_NAME	tools/path_sklad.py	17	const
+sym	call	tools/path_sklad.py	20	fn
+sym	rt	tools/path_sklad.py	34	fn
+sym	plain	tools/path_sklad.py	38	fn
+sym	blocks	tools/path_sklad.py	42	fn
+sym	props	tools/path_sklad.py	60	fn
+sym	rows	tools/path_sklad.py	82	fn
+sym	push	tools/path_sklad.py	93	fn
+sym	pull	tools/path_sklad.py	109	fn
+sym	fs	tools/path_sklad_cards.js	3	const
+sym	ROOT	tools/path_sklad_cards.js	5	const
+sym	PAL	tools/path_sklad_cards.js	6	const
+sym	OUT	tools/path_sklad_cards.js	7	const
+sym	esc	tools/path_sklad_cards.js	8	const
+sym	KEYS	tools/path_sklad_cards.js	9	const
+sym	CSS	tools/path_sklad_cards.js	13	const
 sym	fs	tools/pins/cal.js	7	const
 sym	ROOT	tools/pins/cal.js	9	const
 sym	ART	tools/pins/cal.js	10	const

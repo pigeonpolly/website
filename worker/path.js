@@ -6,7 +6,7 @@ import { PATH_HTML } from './path-page.js';
 export const PATH_TABLES = [
   'CREATE TABLE IF NOT EXISTS path_state (user_id INTEGER PRIMARY KEY, state TEXT, updated_at INTEGER)',
 ];
-const MAX = 800000, PARTS = ['diary', 'fin', 'cushion', 'done', 'wdone', 'mode', 'ex', 't']; // MAX — символов JSON; PARTS — разделы состояния (content/path/shell.html blank())
+const MAX = 800000, PARTS = ['diary', 'fin', 'cushion', 'done', 'wdone', 'mode', 'ex', 'sk', 't']; // MAX — символов JSON; PARTS — разделы состояния (content/path/shell.html blank())
 
 const LOCKED = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Страница закрыта</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E7E1D3;color:#2A1B1E;font:17px/1.6 system-ui,sans-serif;padding:16px;text-align:center}a{color:#2E6A70}</style></head>

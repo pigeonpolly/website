@@ -75,7 +75,7 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **lang_ok** (worker/langs.js): `user_id` int, `lang` text, PK (user_id, lang) — кому открыт закрытый язык
 - **norsk_access** (worker/norsk.js): `user_id` int PK, `added_at` int
 - **textbook_notes** (worker/notebook.js): `user_id` int nn, `book` text nn, `page_id` text nn, `data` text, `t` int nn; PRIMARY KEY (user_id, book, page_id)
-- **path_state** (worker/path.js): `user_id` int PK, `state` text, `updated_at` int — состояние вики «Путь Полли» (дневник, деньги, отметки; JSON до 800 КБ)
+- **path_state** (worker/path.js): `user_id` int PK, `state` text, `updated_at` int — состояние вики «Путь Полли» (дневник, деньги, отметки, `sk` — выложенные посты склада; JSON до 800 КБ)
 - **notes** (worker/notes.js): `id` int PK auto, `L` text nn, `file_key` text, `file_name` text, `file_size` int =0, `file_type` text, `aud` text =\'all\', `days` int =0, `total` int =0, `mail_id` int, `created_at` int
 - **note_to** (worker/notes.js): `note_id` int nn, `user_id` int nn, `seen_at` int =0; PRIMARY KEY (note_id, user_id)
 - **pan_runs** (worker/pancakes.js): `id` text PK, `user_id` int nn, `started` int nn, `level` int =0, `washed` int =0, `stars` int =0, `base` int =0, `spare` int =0

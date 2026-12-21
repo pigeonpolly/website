@@ -59,6 +59,13 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px 80px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:0 1px 0 rgba(42,27,30,.04);grid-column:span 12;min-width:0}
 .c6{grid-column:span 6}.c4{grid-column:span 4}.c8{grid-column:span 8}
+.skpost h3{margin:16px 0 4px}.skhow{background:var(--paper);border-radius:12px;padding:10px 14px;font-size:15px}
+.skimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.skimgs a{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--paper)}
+.skimgs img{width:100%;height:100%;object-fit:cover;display:block}
+.skimgs span{position:absolute;left:6px;top:6px;background:rgba(42,27,30,.75);color:#fff;font-size:12px;border-radius:999px;padding:1px 7px}
+pre.cap{white-space:pre-wrap;word-break:break-word;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--paper);border-radius:12px;padding:14px 16px;margin:10px 0 0;max-height:420px;overflow:auto}
+.skbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 @media (max-width:860px){.c6,.c4,.c8{grid-column:span 12}}
 .kicker{font:600 12px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--pers);margin-bottom:8px}
 .hero{background:var(--ink);color:var(--card);border:0;position:relative;overflow:hidden}
@@ -244,6 +251,8 @@ async function openBox(priv, box, ct) {
 let PRIV = null, P = null;
 async function start(priv) {
  P = JSON.parse(new TextDecoder().decode(await openBox(priv, DATA.box)));
+ P.sklad = [];
+ if (DATA.sklad) try { P.sklad = JSON.parse(new TextDecoder().decode(await openBox(priv, DATA.sklad))); } catch (e) {}
  PRIV = priv;
  $('#lock').hidden = true; $('#app').hidden = false;
  $('#built').textContent = 'Бук собран ' + P.built.split('-').reverse().join('.');
@@ -266,7 +275,7 @@ $('#forget').addEventListener('click', async () => { await idb('readwrite', st =
 
 // ---------- состояние: сервер /api/path + копия в браузере ----------
 let S = blank(), timer = 0, online = true;
-function blank() { return { diary: {}, fin: {}, cushion: {}, done: {}, wdone: {}, mode: {}, ex: { w: {}, letter: '', ideas: [], critic: [], proof: [], wins: [] }, t: 0 }; }
+function blank() { return { diary: {}, fin: {}, cushion: {}, done: {}, wdone: {}, mode: {}, sk: {}, ex: { w: {}, letter: '', ideas: [], critic: [], proof: [], wins: [] }, t: 0 }; }
 function fix(s) { const b = blank(); s = s && typeof s === 'object' ? s : {}; for (const k in b) if (s[k] === undefined) s[k] = b[k]; for (const k in b.ex) if (s.ex[k] === undefined) s.ex[k] = b.ex[k]; return s; }
 async function loadState() {
  let local = null; try { local = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {}
@@ -350,15 +359,58 @@ function today(v) {
   ${plan ? `<ul class="list"><li class="${wd ? 'done' : ''}"><button class="check ${wd ? 'on' : ''}" id="wdone" aria-label="Сделано"></button><div class="li-main">${plan.tasks}</div></li>${tail ? `<li><button class="check" id="tdone" aria-label="Сделано"></button><div class="li-main"><span class="small muted">Хвост недели ${pv}:</span> ${pw.tasks}</div><button class="btn small ghost" id="tdrop">Отпустить</button></li>` : ''}</ul>
   <p class="small muted">План недели: Instagram ${fmt(plan.ig)} · рассылка ${fmt(plan.list)}</p>` : '<p>План на 26 недель закончился — время второго круга.</p>'}
  </section>
+ <section class="card" id="sklad"></section>
  <section class="card"><div class="kicker">Быстрые ссылки</div><div class="links">${LINKS.map(l => `<a href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[0])}<small>${esc(l[1])}</small></a>`).join('')}
   <a href="#ex">Трудный день<small>4 действия на 2 минуты</small></a></div>
-  <p class="small muted" style="margin:12px 0 0">Склад готовых постов появится после твоих правок бука — здесь будет кнопка «Взять пост на сегодня».</p></section>
+  </section>
  </div>`;
  v.querySelectorAll('#modes .chip').forEach(b => b.onclick = () => { S.mode[wkey(n)] = b.dataset.m; save(); route(); });
  v.querySelectorAll('#todo .check').forEach(b => b.onclick = () => { const x = S.done[d] || (S.done[d] = {}); x[b.dataset.i] = !x[b.dataset.i]; save(); route(); });
  const wb = $('#wdone', v); if (wb) wb.onclick = () => { S.wdone[wkey(n)] = !wd; save(); route(); };
  const tb = $('#tdone', v); if (tb) tb.onclick = () => { S.wdone[wkey(pv)] = true; save(); route(); };
  const td = $('#tdrop', v); if (td) td.onclick = () => { S.wdone[wkey(pv)] = 'x'; save(); route(); };
+ skladCard($('#sklad', v), n, dow, d);
+}
+
+// ---------- склад постов (Notion «Склад Полли» → tools/path_sklad.py → шифр) ----------
+const SK_DAY = ['Карусель', 'Письмо', 'Скетч', 'Карусель', 'Reel', 'Скетч', 'Селфи']; // по ритму недели: Пн…Вс
+const SK_KINDS = ['Неделя', 'Карусель', 'Письмо', 'Reel', 'Скетч', 'Селфи', 'Пин'];
+const SK_NAME = { 'Неделя': 'Пост недели', 'Карусель': 'Карусель', 'Письмо': 'Письмо', 'Reel': 'Reel', 'Скетч': 'Скетч', 'Селфи': 'Селфи', 'Пин': 'Пин' };
+let skPick = null, skOff = 0;
+const seasonOf = d => ['Зима', 'Зима', 'Весна', 'Весна', 'Весна', 'Лето', 'Лето', 'Лето', '', '', '', 'Зима'][+d.slice(5, 7) - 1];
+const skTaken = x => !!S.sk[x.id] || x.status === 'выложено';
+function skList(kind, n, d) {
+ const sk = P.sklad || [], sea = seasonOf(d), wk = Math.min(Math.max(n, 1), 26);
+ if (kind === 'Неделя') {
+  const own = sk.filter(x => x.line === 'Выживание' && !skTaken(x));
+  return own.filter(x => x.week === wk).concat(own.filter(x => x.week < wk).sort((a, b) => b.week - a.week), own.filter(x => x.week > wk).sort((a, b) => a.week - b.week));
+ }
+ const ok = sk.filter(x => x.line === 'Запас' && x.kind === kind && !skTaken(x) && (x.season === 'Круглый год' || x.season === sea));
+ return ok.filter(x => x.season === sea).concat(ok.filter(x => x.season !== sea));
+}
+function skladCard(el, n, dow, d) {
+ const sk = P.sklad || [];
+ if (!sk.length) { el.innerHTML = '<div class="kicker">Склад постов</div><p class="muted">Склад ещё не собран. Попроси Claude: «пересобери склад в вики».</p>'; return; }
+ const wk = Math.min(Math.max(n, 1), 26), weekItem = sk.find(x => x.line === 'Выживание' && x.week === wk);
+ const kind = skPick || (weekItem && !skTaken(weekItem) ? 'Неделя' : SK_DAY[dow]);
+ const list = skList(kind, n, d), x = list.length ? list[skOff % list.length] : null;
+ const left = k => skList(k, n, d).length, surv = sk.filter(y => y.line === 'Выживание'), survDone = surv.filter(skTaken).length;
+ el.innerHTML = `<div class="kicker">Склад · взять пост на сегодня</div>
+  <div class="chips" id="skk">${SK_KINDS.map(k => `<button class="chip ${k === kind ? 'on' : ''}" data-k="${k}">${SK_NAME[k]} · ${left(k)}</button>`).join('')}</div>
+  ${x ? `<div class="skpost"><h3>${esc(x.title)}</h3>
+   <p class="small muted">${x.week ? 'Неделя ' + x.week + ' · ' : ''}${esc(x.kind)} · ${esc((x.nets || []).join(', '))} · ${esc(x.fmt)}${x.season !== 'Круглый год' ? ' · ' + esc(x.season.toLowerCase()) : ''}</p>
+   ${x.how ? `<p class="skhow">${esc(x.how)}</p>` : ''}
+   ${(x.imgs || []).length ? `<div class="skimgs">${x.imgs.map((p, i) => `<a href="/images/${esc(p)}" target="_blank" rel="noopener" title="Открыть, чтобы сохранить"><img src="/images/${esc(p)}" alt="Кадр ${i + 1}" loading="lazy"><span>${i + 1}</span></a>`).join('')}</div><p class="small muted">Нажми на кадр, чтобы открыть и сохранить.</p>` : ''}
+   ${x.kind !== 'Пин' ? `<pre class="cap" id="skcap">${esc(x.caption)}</pre>` : ''}
+   <div class="skbtn">${x.kind !== 'Пин' ? '<button class="btn small" id="skcopy">Скопировать текст</button>' : ''}<button class="btn small soft" id="skdone">Выложила ✓</button>${list.length > 1 ? '<button class="btn small ghost" id="sknext">Другой</button>' : ''}
+   ${x.drive ? `<a class="btn small ghost" href="${esc(x.drive)}" target="_blank" rel="noopener">Фото с Drive</a>` : ''}${x.pin ? `<a class="btn small ghost" href="${esc(x.pin)}" target="_blank" rel="noopener">Пин в базе</a>` : ''}<a class="btn small ghost" href="${esc(x.url)}" target="_blank" rel="noopener">В Notion</a></div></div>`
+  : '<p class="muted">В этом виде всё выложено. Выбери другой или попроси Claude пополнить склад.</p>'}
+  <p class="small muted" style="margin:12px 0 0">Выживание: выложено ${survDone} из ${surv.length}. Отметки живут здесь; в Notion статус меняй, если выкладываешь оттуда.</p>`;
+ el.querySelectorAll('#skk .chip').forEach(b => b.onclick = () => { skPick = b.dataset.k; skOff = 0; skladCard(el, n, dow, d); });
+ if (!x) return;
+ const c = $('#skcopy', el); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(x.caption); c.textContent = 'Скопировано ✓'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#skcap', el)); getSelection().removeAllRanges(); getSelection().addRange(r); c.textContent = 'Выделено — скопируй'; } };
+ $('#skdone', el).onclick = () => { S.sk[x.id] = d; save(); skOff = 0; skladCard(el, n, dow, d); };
+ const nx = $('#sknext', el); if (nx) nx.onclick = () => { skOff++; skladCard(el, n, dow, d); };
 }
 
 function book(v, arg) {

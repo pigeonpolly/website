@@ -10,6 +10,7 @@ content/path/key.json. Закрытый ключ лежит там же, заш�
   python3 tools/path_page.py путь/к/буку.md            # пересобрать страницу
   PATH_PASS='…' python3 tools/path_page.py --newkey    # один раз: новая пара ключей (старые сборки не откроются)
   python3 tools/path_page.py --media файл.mp4 имя «Название»  # видео → site/assets/path/имя.bin (шифр) + content/path/media.json
+  python3 tools/path_page.py --sklad склад.json  # выгрузка tools/path_sklad.py pull → content/path/sklad.json (шифр); потом пересобрать страницу
 """
 import base64, datetime, html, json, os, re, sys, unicodedata
 from cryptography.hazmat.primitives import hashes, serialization
@@ -20,6 +21,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.path.join(ROOT, 'content', 'path', 'key.json')
 MEDIA = os.path.join(ROOT, 'content', 'path', 'media.json')
+SKLAD = os.path.join(ROOT, 'content', 'path', 'sklad.json')  # склад постов в шифре (tools/path_sklad.py → --sklad)
 SHELL = os.path.join(ROOT, 'content', 'path', 'shell.html')
 OUT = os.path.join(ROOT, 'worker', 'path-page.js')
 ITER = 310000
@@ -56,6 +58,14 @@ def seal(data):  # → {iv, ct, k}: AES-GCM + ключ, завёрнутый RSA
     k, pub = pub_key()
     aes, iv = os.urandom(32), os.urandom(12)
     return {'iv': b64(iv), 'ct': b64(AESGCM(aes).encrypt(iv, data, None)), 'k': b64(pub.encrypt(aes, OAEP))}
+
+
+def add_sklad(src):  # склад постов из Notion (tools/path_sklad.py pull) → шифр в content/path/sklad.json
+    keep = ('id', 'title', 'line', 'kind', 'fmt', 'season', 'status', 'nets', 'week', 'caption', 'how', 'imgs', 'drive', 'pin', 'url')
+    rows = [{k: r.get(k) for k in keep} for r in json.load(open(src))]
+    json.dump({'built': datetime.date.today().isoformat(), 'n': len(rows),
+               'box': seal(json.dumps(rows, ensure_ascii=False, separators=(',', ':')).encode())}, open(SKLAD, 'w'))
+    print('склад: %d постов → %s' % (len(rows), os.path.relpath(SKLAD, ROOT)))
 
 
 def add_media(src, name, title):
@@ -223,14 +233,16 @@ def build(md_path):
     k, _ = pub_key()
     box = seal(json.dumps(payload, ensure_ascii=False, separators=(',', ':')).encode())
     data = {'key': {x: k[x] for x in ('priv', 'salt', 'iv', 'iter')}, 'box': box}
+    sk = json.load(open(SKLAD)) if os.path.exists(SKLAD) else None
+    if sk: data['sklad'] = sk['box']
     shell = open(SHELL, encoding='utf-8').read()
     if '/*DATA*/null' not in shell:
         sys.exit('shell.html: нет /*DATA*/null')
     page = shell.replace('/*DATA*/null', json.dumps(data, separators=(',', ':')))
     open(OUT, 'w', encoding='utf-8').write('// Собрано tools/path_page.py (content/path/shell.html + зашифрованный бук) — руками не править.\n'
                                            'export const PATH_HTML = %s;\n' % json.dumps(page, ensure_ascii=False))
-    print('разделов %d, недель %d, ворот %d, месяцев %d, видео %d → %s (%d КБ)' % (
-        len(sections), len(weeks), len(gates), len(fin), len(media), os.path.relpath(OUT, ROOT), os.path.getsize(OUT) // 1024))
+    print('разделов %d, недель %d, ворот %d, месяцев %d, видео %d, склад %s → %s (%d КБ)' % (
+        len(sections), len(weeks), len(gates), len(fin), len(media), sk['n'] if sk else 'нет', os.path.relpath(OUT, ROOT), os.path.getsize(OUT) // 1024))
     for name, got in (('недели', weeks), ('ритм', rhythm), ('режимы', modes), ('ворота', gates), ('финансы', fin)):
         if not got: print('⚠ не нашлась таблица:', name)
 
@@ -239,5 +251,6 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['--newkey']: new_key()
     elif a[:1] == ['--media'] and len(a) >= 3: add_media(a[1], a[2], a[3] if len(a) > 3 else a[2])
+    elif a[:1] == ['--sklad'] and len(a) == 2: add_sklad(a[1])
     elif len(a) == 1: build(a[0])
     else: sys.exit(__doc__)
