@@ -210,7 +210,7 @@ def build(md_path):
         if len(r) < 6: continue
         w = re.search(r'неделя\s+(\d+)', r[1])
         gates.append({'name': r[0], 'when': r[1], 'week': int(w.group(1)) if w else None, 'ig': num(r[2]), 'list': num(r[3]),
-                      'paid': num(r[4]), 'money': r[5]})
+                      'paid': num(r[4]), 'money': r[5], 'hit': num(r[6]) if len(r) > 6 else None})
     fin = []
     for r in table('Финансовый баланс', '', 'Месяц')[1:]:
         m = re.match(r'(\S+),\s*план', r[0])

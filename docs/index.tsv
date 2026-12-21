@@ -76,9 +76,9 @@ file	docs/ink.md	docs/ink.md	0	52 строк, 29 КБ
 file	docs/map.md	docs/map.md	0	418 строк, 83 КБ
 file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
-file	docs/path.md	docs/path.md	0	12 строк, 3 КБ
+file	docs/path.md	docs/path.md	0	13 строк, 4 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	312 строк, 101 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	314 строк, 102 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
@@ -512,7 +512,7 @@ file	worker/norsk.js	worker/norsk.js	0	97 строк, 8 КБ
 file	worker/notebook.js	worker/notebook.js	0	66 строк, 5 КБ
 file	worker/notes.js	worker/notes.js	0	129 строк, 11 КБ
 file	worker/pancakes.js	worker/pancakes.js	0	122 строк, 12 КБ
-file	worker/path-page.js	worker/path-page.js	0	2 строк, 434 КБ
+file	worker/path-page.js	worker/path-page.js	0	2 строк, 476 КБ
 file	worker/path.js	worker/path.js	0	38 строк, 3 КБ
 file	worker/pause.js	worker/pause.js	0	40 строк, 3 КБ
 file	worker/pins.js	worker/pins.js	0	52 строк, 4 КБ

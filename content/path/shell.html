@@ -296,7 +296,7 @@ const utcOf = d => { const [y, m, dd] = d.split('-').map(Number); return Date.UT
 const weekOf = d => { const n = Math.floor((utcOf(d) - START) / 864e5 / 7) + 1; return n < 1 ? 0 : n; };
 const dowOf = d => (new Date(utcOf(d)).getUTCDay() + 6) % 7;
 const DOW = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье'];
-const phaseOf = n => n < 1 ? 'Разгон: подготовка' : n <= 8 ? 'Фаза 1 · Фундамент' : n <= 17 ? 'Фаза 2 · Рост и аукционы' : n <= 26 ? 'Фаза 3 · Проверка' : 'Второй круг';
+const phaseOf = n => n < 1 ? 'Разгон: подготовка' : n <= 8 ? 'Фаза 1 · Фундамент' : n <= 17 ? 'Фаза 2 · Рост' : n <= 26 ? 'Фаза 3 · Проверка' : 'Второй круг';
 const wkey = n => 'w' + String(n).padStart(2, '0');
 const weekRow = n => (P.weeks || []).find(w => w.n === n);
 const lastDiary = () => { const ks = Object.keys(S.diary).sort(); for (let i = ks.length - 1; i >= 0; i--) { const d = S.diary[ks[i]]; if (d && (d.ig || d.list || d.money)) return Object.assign({ w: +ks[i].slice(1) }, d); } return null; };
@@ -340,7 +340,7 @@ function today(v) {
   ${sig ? `<p class="signal">${sig}</p>` : ''}
  </section>
  <section class="card c4"><div class="kicker">Следующие ворота</div>${next ? `<h3 style="margin-top:0">${esc(next.name.replace(/,.*/, ''))} · ${esc(next.when)}</h3>
-  ${meter('Instagram', last && last.ig, next.ig)}${meter('Рассылка', last && last.list, next.list)}
+  ${meter('Instagram', last && last.ig, next.ig)}${meter('Рассылка', last && last.list, next.list)}${next.hit ? `<p class="small muted" style="margin:6px 0 0">Это «пол». С хитом было бы ${fmt(next.hit)} в Instagram.</p>` : ''}
   <p class="small muted">${last ? 'Цифры из дневника, неделя ' + last.w + '.' : 'Впиши первые цифры в «Дневник» в воскресенье.'}</p>` : ''}</section>
  <section class="card c6"><div class="kicker">Сегодня</div>
   ${mode === 'g' ? `<ul class="list" id="todo">${tasks.length ? tasks.map((r, i) => `<li class="${done[i] ? 'done' : ''}"><button class="check ${done[i] ? 'on' : ''}" data-i="${i}" aria-label="Сделано"></button><div class="li-main">${r.what}</div><span class="li-time">${esc(r.time)}</span></li>`).join('') : '<li>Свободный день. Если есть силы — 15 минут на работу месяца.</li>'}</ul>${anytime.map(r => `<p class="small muted" style="margin:10px 0 0">${esc(r.when[0].toUpperCase() + r.when.slice(1))}: ${r.what} · ${esc(r.time)}</p>`).join('')}`
@@ -392,7 +392,7 @@ function plan(v) {
    <div>${w.tasks}${gates[w.n] ? `<span class="gate">ворота ${esc(gates[w.n])}</span>` : ''}${done === true ? ' <span class="saved">✓ сделано</span>' : done === 'x' ? ' <span class="small muted">отпущено</span>' : ''}</div>
    <div class="nums">план <b>${fmt(w.ig)}</b> / <b>${fmt(w.list)}</b>${d.ig || d.list ? `<br>факт <b>${fmt(d.ig)}</b> / <b>${fmt(d.list)}</b>` : ''}</div></div>`;
  }
- v.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="kicker">26 недель · 4 января — 4 июля 2027</div><p style="margin:0">Цифры — Instagram / рассылка. Текущая неделя обведена. Задачи сверх ритма отмечаются на вкладке «Сегодня».</p><p style="margin:10px 0 0"><a class="btn small soft" href="#plan" id="tonow">К текущей неделе</a> <a class="btn small ghost" href="#book/${(P.sections.find(s => s.title.startsWith('Метрики')) || {}).id || ''}">Что делать, если отстаю</a></p></div><div class="weeks">${html}</div>`;
+ v.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="kicker">26 недель · 4 января — 4 июля 2027</div><p style="margin:0">Цифры — Instagram / рассылка, линия «пол»: реальный темп без хита. Текущая неделя обведена. Задачи сверх ритма отмечаются на вкладке «Сегодня».</p><p style="margin:10px 0 0"><a class="btn small soft" href="#plan" id="tonow">К текущей неделе</a> <a class="btn small ghost" href="#book/${(P.sections.find(s => s.title.startsWith('Метрики')) || {}).id || ''}">Что делать, если отстаю</a></p></div><div class="weeks">${html}</div>`;
  $('#tonow', v).onclick = e => { e.preventDefault(); const el = $('#now', v); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
 }
 
@@ -487,11 +487,12 @@ function money(v) {
    <p>${c.total ? verdict(pct(c.after, plAfter)) : '<span class="small muted">Пришли Claude скриншоты Ko-fi, Substack и аукциона — или впиши суммы сама.</span>'}</p>
   </section>
   <section class="card c4"><div class="kicker">Шкалы</div>
-   ${meter('К цели месяца', c.after, GOAL, ' €')}
+   ${meter('К плану месяца', c.after, plAfter || 0, ' €')}
+   ${meter('К мечте 1 350 €', c.after, GOAL, ' €')}
    ${meter('Подушка', +cu.saved || 0, +cu.target || 0, ' €')}
    <div class="form" style="margin-top:10px"><div class="f"><label>Подушка: цель, €</label><input inputmode="decimal" id="ct" value="${esc(cu.target || '')}" placeholder="сумма"></div><div class="f"><label>Отложено, €</label><input inputmode="decimal" id="cs" value="${esc(cu.saved || '')}"></div></div>
    <p class="small muted">Правило решения — в буке, раздел «<a href="#book/${(P.sections.find(s => s.title.startsWith('Метрики')) || {}).id || ''}">Метрики</a>».</p></section>
-  <section class="card"><div class="kicker">Все месяцы</div><div class="tw"><table><thead><tr><th>Месяц</th><th>План, оборот</th><th>Факт, оборот</th><th>После комиссий</th><th>На руки</th><th>% к цели</th></tr></thead><tbody>
+  <section class="card"><div class="kicker">Все месяцы</div><div class="tw"><table><thead><tr><th>Месяц</th><th>План, оборот</th><th>Факт, оборот</th><th>После комиссий</th><th>На руки</th><th>% к мечте</th></tr></thead><tbody>
    ${months.map(m => { const p = (P.fin || []).find(x => x.m === m), ff = S.fin[m], cc = ff ? calc(ff) : null; return `<tr><td>${esc(mname(m))}</td><td>${p ? eur(p.total) : '—'}</td><td>${cc && cc.total ? eur(cc.total) : '—'}</td><td>${cc && cc.total ? eur(cc.after) : '—'}</td><td>${cc && cc.total ? eur(cc.net) : '—'}</td><td>${cc && cc.total ? Math.round(cc.after / GOAL * 100) + '%' : p ? Math.round((p.total - p.fees) / GOAL * 100) + '% план' : '—'}</td></tr>`; }).join('')}
   </tbody></table></div></section></div>`;
   $('#mm', v).onchange = e => { if (e.target.value === '+') { const [y, m] = months[months.length - 1].split('-').map(Number); cur = m === 12 ? (y + 1) + '-01' : y + '-' + String(m + 1).padStart(2, '0'); S.fin[cur] = S.fin[cur] || {}; months.push(cur); save(); } else cur = e.target.value; render(); };
