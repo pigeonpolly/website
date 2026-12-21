@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 531, страниц 76, маршрутов 222, таблиц 84, ключей meta 74, имён 6717, разделов доков 290
+# файлов 531, страниц 76, маршрутов 222, таблиц 84, ключей meta 74, имён 6721, разделов доков 290
 file	build.py	build.py	0	986 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -76,13 +76,13 @@ file	docs/ink.md	docs/ink.md	0	52 строк, 29 КБ
 file	docs/map.md	docs/map.md	0	418 строк, 83 КБ
 file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
-file	docs/path.md	docs/path.md	0	15 строк, 8 КБ
+file	docs/path.md	docs/path.md	0	20 строк, 11 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	316 строк, 103 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	317 строк, 104 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
-file	docs/retired.md	docs/retired.md	0	52 строк, 12 КБ
+file	docs/retired.md	docs/retired.md	0	53 строк, 13 КБ
 file	docs/rooms.md	docs/rooms.md	0	34 строк, 12 КБ
 file	docs/shop.md	docs/shop.md	0	67 строк, 36 КБ
 file	docs/site.md	docs/site.md	0	260 строк, 111 КБ
@@ -361,7 +361,7 @@ file	tools/palette_names.py	tools/palette_names.py	0	23 строк, 5 КБ
 file	tools/palette_overrides.py	tools/palette_overrides.py	0	16 строк, 6 КБ
 file	tools/palette_titles.py	tools/palette_titles.py	0	129 строк, 13 КБ
 file	tools/palettes.py	tools/palettes.py	0	134 строк, 8 КБ
-file	tools/path_page.py	tools/path_page.py	0	323 строк, 19 КБ
+file	tools/path_page.py	tools/path_page.py	0	371 строк, 22 КБ
 file	tools/path_sklad.py	tools/path_sklad.py	0	173 строк, 9 КБ
 file	tools/path_sklad_cards.js	tools/path_sklad_cards.js	0	57 строк, 4 КБ
 file	tools/pins/cal-data.js	tools/pins/cal-data.js	0	67 строк, 8 КБ
@@ -514,7 +514,7 @@ file	worker/norsk.js	worker/norsk.js	0	97 строк, 8 КБ
 file	worker/notebook.js	worker/notebook.js	0	66 строк, 5 КБ
 file	worker/notes.js	worker/notes.js	0	129 строк, 11 КБ
 file	worker/pancakes.js	worker/pancakes.js	0	122 строк, 12 КБ
-file	worker/path-page.js	worker/path-page.js	0	2 строк, 669 КБ
+file	worker/path-page.js	worker/path-page.js	0	2 строк, 767 КБ
 file	worker/path.js	worker/path.js	0	38 строк, 3 КБ
 file	worker/pause.js	worker/pause.js	0	40 строк, 3 КБ
 file	worker/pins.js	worker/pins.js	0	52 строк, 4 КБ
@@ -5321,12 +5321,16 @@ sym	lum	tools/path_page.py	103	fn
 sym	fancy_table	tools/path_page.py	108	fn
 sym	gallery	tools/path_page.py	130	fn
 sym	inline	tools/path_page.py	140	fn
-sym	cells	tools/path_page.py	150	fn
-sym	md_blocks	tools/path_page.py	157	fn
-sym	num	tools/path_page.py	203	fn
-sym	DAYS	tools/path_page.py	209	const
-sym	MONTHS	tools/path_page.py	210	const
-sym	build	tools/path_page.py	213	fn
+sym	unbr	tools/path_page.py	150	fn
+sym	cells	tools/path_page.py	154	fn
+sym	md_blocks	tools/path_page.py	161	fn
+sym	num	tools/path_page.py	207	fn
+sym	MONTHS	tools/path_page.py	213	const
+sym	GEN	tools/path_page.py	214	const
+sym	iso	tools/path_page.py	218	fn
+sym	span	tools/path_page.py	222	fn
+sym	calendar	tools/path_page.py	233	fn
+sym	build	tools/path_page.py	249	fn
 sym	API	tools/path_sklad.py	18	const
 sym	SITE	tools/path_sklad.py	19	const
 sym	ICON	tools/path_sklad.py	20	const

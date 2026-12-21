@@ -54,6 +54,8 @@ nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs a{flex:none;padding:8px 15px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;border:1.5px solid transparent}
 nav.tabs a:hover{border-color:var(--line)}
 nav.tabs a.on{background:var(--ink);color:var(--card)}
+nav.tabs .narrow{display:none}
+@media (max-width:600px){nav.tabs{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:2px;padding:8px 10px 10px}nav.tabs a{padding:7px 4px;font-size:clamp(11.5px,3.25vw,13.5px);text-align:center;letter-spacing:-.01em}nav.tabs a.on{padding:7px 8px}nav.tabs .wide{display:none}nav.tabs .narrow{display:inline}}
 main{max-width:1180px;margin:0 auto;padding:22px 18px 80px}
 /* карточки */
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
@@ -85,6 +87,7 @@ pre.cap{white-space:pre-wrap;word-break:break-word;font:15px/1.5 Inter,system-ui
 .check{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--grey);background:#fff;display:grid;place-items:center;padding:0;margin-top:1px}
 .check.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .check.on::after{content:"✓";font-weight:700;font-size:15px}
+.check.rest{border:0;background:none}
 .li-main{flex:1;min-width:0}.li-time{color:var(--ink2);font-size:14px;white-space:nowrap}
 .done .li-main{text-decoration:line-through;text-decoration-color:rgba(42,27,30,.35);color:var(--ink2)}
 /* прогресс */
@@ -162,17 +165,38 @@ tbody tr:nth-child(even) td{background:rgba(231,225,211,.22)}
 mark{background:rgba(217,146,101,.45);color:inherit;border-radius:3px;padding:0 2px}
 .hit{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fff;margin:8px 0}
 .hit b{font-family:var(--serif);font-weight:600}
-/* план */
-.weeks{display:grid;gap:10px}
-.wk{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.wk.now{border:2px solid var(--pers);box-shadow:0 6px 24px rgba(180,85,58,.15)}
-.wk.past{opacity:.72}
-.wk .num{font:600 26px/1 var(--serif);color:var(--pers)}.wk .num small{display:block;font:12px/1.2 var(--sans);color:var(--ink2);margin-top:4px}
-.wk .nums{text-align:right;font-size:14px;color:var(--ink2);white-space:nowrap}
-.wk .nums b{color:var(--ink);font-weight:650}
-.phase{margin:22px 0 4px;font:500 22px/1.2 var(--serif)}
-.gate{display:inline-block;background:var(--mand);color:var(--ink);font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:2px}
-@media (max-width:600px){.wk{grid-template-columns:48px 1fr}.wk .nums{grid-column:2;text-align:left}}
+/* дела: метки, календарь, шаги продукта */
+.kb{display:inline-block;font:650 11px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:99px;margin:0 7px 4px 0;vertical-align:2px;white-space:nowrap}
+.k-ig{background:#D6EBEC;color:#1D4C50}.k-mail{background:#F6E0CB;color:#7A3E16}.k-cl{background:var(--ink);color:var(--card)}.k-auc{background:#F4D3CF;color:#7E1714}.k-rest{background:#DCEBDD;color:#24502F}.k-art{background:#ECDDEB;color:#5B2F5A}.k-do{background:#E9E3D7;color:var(--ink2)}
+.en{font:italic 16px/1.4 var(--serif);color:var(--ink2);margin-top:5px}
+.cp{border:0;background:none;color:var(--link);text-decoration:underline;font:13px var(--sans);padding:2px 4px;min-height:30px}
+.phr{margin-top:8px}
+.skin{margin-top:10px;border:1px dashed rgba(42,27,30,.25);border-radius:12px;padding:2px 14px 14px;background:#fff}
+.skin .skpost h3{margin-top:12px}
+.clcard{background:#F3F6F4}.col{align-self:start}
+.hero a.lt{color:#F3CBA9}
+.skipnote{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.subnav{margin:0 0 16px}.subnav .chip{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}.subnav .chip.on{color:var(--ink)}
+.calhead h2{margin-bottom:.3em}
+.days{display:grid;gap:10px;margin-top:16px}
+.day{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;scroll-margin-top:130px}
+.day.now{border:2px solid var(--pers);box-shadow:0 6px 24px rgba(180,85,58,.15)}
+.day.past{opacity:.72}
+.dnum b{display:block;font:600 30px/1 var(--serif);color:var(--pers)}.dnum small{display:block;color:var(--ink2);font-size:13px;margin-top:3px}.dnum i{display:inline-block;font:650 11px/1 var(--sans);font-style:normal;text-transform:uppercase;letter-spacing:.05em;background:var(--pers);color:#fff;border-radius:99px;padding:3px 6px;margin-top:6px}
+.steps{list-style:none;padding:0;margin:0}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}.step:first-child{border-top:0}
+.step .sn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 17px var(--serif);background:#E9E3D7;color:var(--ink)}
+.step.now .sn{background:var(--pers);color:#fff}.step.past .sn{background:var(--ok);color:#fff}.step.past{opacity:.75}
+.step.now{background:#FBF1E8;margin:0 -20px;padding:16px 20px;border-radius:12px}
+.step h3{margin:6px 0 6px;font-size:21px}.step h3 small{font:600 14px var(--sans);color:var(--ink2);margin-left:4px}
+.step p{margin:.2em 0}.step dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:10px 0 0;font-size:15px}.step dt{font-weight:650;color:var(--ink2)}.step dd{margin:0}
+.st{display:inline-block;font:650 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;border-radius:99px;padding:4px 8px;vertical-align:3px}.st-now{background:var(--pers);color:#fff}.st-past{background:#DCEBDD;color:#24502F}.st-next{background:#E9E3D7;color:var(--ink2)}
+.prodtext p{max-width:76ch}.prodtext p.lead strong:first-child{display:block;font:500 clamp(22px,2.6vw,28px)/1.25 var(--serif);margin-bottom:.45em}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.bks a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-decoration:none;color:var(--ink)}.bks a:hover{border-color:var(--pers)}
+.bks img,.bks .ph0{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,#EFE6D6,#E2D3BD)}
+.bks span{display:block;padding:9px 12px 11px;font:500 16px/1.25 var(--serif)}.bks span i{font-style:normal;color:var(--grey);margin-right:6px;font-family:var(--sans);font-size:13px}
+@media (max-width:600px){.day{grid-template-columns:44px minmax(0,1fr);padding:10px 12px;gap:10px}.dnum b{font-size:24px}.step{grid-template-columns:38px minmax(0,1fr);gap:10px}.step .sn{width:32px;height:32px}.step.now{margin:0 -14px;padding:14px}}
 /* формы */
 .form{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .f label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
@@ -230,7 +254,7 @@ footer button{background:none;border:0;color:var(--link);text-decoration:underli
  <header class="top">
   <div class="bar"><span class="stamp"><i>ПП</i></span><div class="brand">Путь Полли<small id="wkline"></small></div><span class="sync" id="sync"></span></div>
   <nav class="tabs" id="tabs" aria-label="Разделы">
-   <a href="#today" data-t="today">Сегодня</a><a href="#book" data-t="book">Бук</a><a href="#plan" data-t="plan">План</a><a href="#diary" data-t="diary">Дневник</a><a href="#money" data-t="money">Деньги</a><a href="#ex" data-t="ex">Упражнения</a><a href="#video" data-t="video">Видео</a>
+   <a href="#today" data-t="today">Сегодня</a><a href="#cal" data-t="cal">Календарь</a><a href="#product" data-t="product"><span class="wide">Главный продукт</span><span class="narrow">Продукт</span></a><a href="#diary" data-t="diary">Дневник</a><a href="#ref" data-t="ref">Справка</a>
   </nav>
  </header>
  <main id="view"></main>
@@ -291,6 +315,7 @@ async function start(priv) {
  P = JSON.parse(new TextDecoder().decode(await openBox(priv, DATA.box)));
  P.sklad = [];
  if (DATA.sklad) try { P.sklad = JSON.parse(new TextDecoder().decode(await openBox(priv, DATA.sklad))); } catch (e) {}
+ P.cal = P.cal || []; P.cal.forEach((x, i) => { x.i = i; x.sk = x.sk || []; });
  PRIV = priv;
  $('#lock').hidden = true; $('#app').hidden = false;
  $('#built').textContent = 'Бук собран ' + P.built.split('-').reverse().join('.');
@@ -353,70 +378,164 @@ const verdict = p => p == null ? '' : p >= 90 ? '<span class="verdict v-ok">Ид
 const meter = (label, f, goal, extra) => { const p = goal ? Math.max(0, Math.min(100, (f || 0) / goal * 100)) : 0; return `<div class="meter"><div class="row"><span>${label}</span><span><b>${fmt(f)}</b> / ${fmt(goal)}${extra || ''}</span></div><div class="track"><div class="fill ${p >= 90 ? 'ok' : p >= 60 ? 'mid' : ''}" style="width:${p}%"></div></div></div>`; };
 
 // ---------- вкладки ----------
-const TABS = { today, book, plan, diary, money, ex, video };
+const TABS = { today, cal, product, diary, ref, book, ex, video };
+const ALIAS = { plan: 'cal', money: 'diary' }, NAVOF = { book: 'ref', ex: 'ref', video: 'ref' };
 const TABART = {  // полоса-картинка сверху вкладок: работа, кадр, подпись
- plan: ['photos2/winter_field.jpg', '50% 55%', 'Полгода — по одной неделе'],
+ product: ['bird/2022-pigeon-polly-started-own-small-business-800.jpg', '50% 45%', 'Маленький бизнес Полли'],
  diary: ['sketchbook/sketchbook-3.jpg', '50% 50%', 'Small days, kept'],
- money: ['bird/2022-pigeon-polly-started-own-small-business-800.jpg', '50% 45%', 'Маленький бизнес Полли'],
  ex: ['photos2/yoga.jpg', '50% 45%', 'Трудный день тоже считается'],
  video: ['bird/2023-pigeon-polly-thinking-about-relocation-to-mars-800.jpg', '50% 40%', 'Посмотреть в трудную неделю'],
 };
+const REFNAV = [['ref', 'Обзор'], ['book', 'Бук'], ['ex', 'Упражнения'], ['video', 'Видео']];
 function route() {
- const h = location.hash.slice(1) || 'today', [t, arg] = h.split('/');
- const tab = TABS[t] ? t : 'today';
- document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === tab));
- const v = $('#view'); v.innerHTML = ''; TABS[tab](v, arg);
+ const h = location.hash.slice(1) || 'today', [t0, a0] = h.split('/'), t = ALIAS[t0] || t0;
+ const tab = TABS[t] ? t : 'today', nav = NAVOF[tab] || tab, arg = a0 || (t0 === 'money' ? 'money' : '');
+ document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === nav));
+ const v = $('#view'); v.innerHTML = '';
+ if (!(tab === 'book' && arg)) scrollTo(0, 0);
+ TABS[tab](v, arg);
  if (TABART[tab]) v.insertAdjacentHTML('afterbegin', `<figure class="tabart" style="--pos:${TABART[tab][1]}"><img src="/images/${TABART[tab][0]}" alt=""><figcaption>${TABART[tab][2]}</figcaption></figure>`);
+ if (nav === 'ref') v.insertAdjacentHTML('afterbegin', `<div class="chips subnav">${REFNAV.map(([k, l]) => `<a class="chip ${k === tab ? 'on' : ''}" href="#${k}">${l}</a>`).join('')}</div>`);
  const n = weekOf(riga());
  $('#wkline').textContent = (n ? 'неделя ' + Math.min(n, 26) + ' из 26' : 'до старта ' + Math.ceil((START - utcOf(riga())) / 864e5) + ' дн.') + ' · ' + phaseOf(n);
- if (tab !== 'book' || !arg) scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
 
-function today(v) {
- const d = riga(), n = weekOf(d), dow = dowOf(d), w = weekRow(n), mode = S.mode[wkey(n)] || 'g';
- const modes = P.modes || [], mi = { g: 0, y: 1, b: 2, p: 3 }[mode], mrow = modes[mi];
- const tasks = (P.rhythm || []).filter(r => r.days.includes(dow)), anytime = (P.rhythm || []).filter(r => !r.days.length);
- const done = S.done[d] || {}, wd = S.wdone[wkey(n)] === true;
- const last = lastDiary(), next = (P.gates || []).find(g => g.week >= Math.max(n, 1)) || (P.gates || []).slice(-1)[0];
- const plan = w || weekRow(Math.min(Math.max(n, 0), 26));
+// ---------- календарь: дела по дням (бук → «Календарь по дням») ----------
+const CLK = ['Claude', 'Пак', 'Деньги'], IGK = ['Пост', 'Карусель', 'Reel', 'Скетч', 'Селфи', 'Совместный пост', 'Челлендж'], MAILK = ['Письмо', 'Глава'];
+const NET = { 'Пост': 'Instagram', 'Карусель': 'Instagram', 'Reel': 'Instagram', 'Скетч': 'Instagram', 'Совместный пост': 'Instagram', 'Селфи': 'сторис', 'Челлендж': 'сторис', 'Письмо': 'Substack', 'Глава': 'Substack, платно', 'Пак': 'фото → Claude', 'Деньги': 'скриншоты → Claude' };
+const isCl = x => CLK.includes(x.k);
+const kcls = k => CLK.includes(k) ? 'k-cl' : IGK.includes(k) ? 'k-ig' : MAILK.includes(k) ? 'k-mail' : k === 'Аукцион' ? 'k-auc' : k === 'Отдых' ? 'k-rest' : k === 'Работа месяца' ? 'k-art' : 'k-do';
+const badge = k => `<span class="kb ${kcls(k)}">${esc(k)}${NET[k] ? ' · ' + esc(NET[k]) : ''}</span>`;
+const hkey = x => 'c' + Array.from(x.k + '|' + x.t).reduce((h, c) => (h * 33 + c.charCodeAt(0)) >>> 0, 5381).toString(36);
+const isDone = x => !!(S.done[x.d] || {})[hkey(x)];
+const dm = d => +d.slice(8, 10) + '.' + d.slice(5, 7);
+const dmy = d => d.split('-').reverse().join('.');
+const addDays = (d, k) => new Date(utcOf(d) + k * 864e5).toISOString().slice(0, 10);
+const calDay = d => (P.cal || []).filter(x => x.d === d);
+const MON = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const DOW2 = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+const plural = (n, f) => f[n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2];
+// режим недели: что из своих дел сегодня можно пропустить (Claude-дела остаются, аукцион и глава — никогда)
+const SKIP = { y: ['Reel'], b: ['Пост', 'Карусель', 'Reel', 'Скетч', 'Селфи', 'Совместный пост', 'Челлендж', 'Дело', 'Работа месяца'], p: ['Пост', 'Карусель', 'Reel', 'Скетч', 'Селфи', 'Совместный пост', 'Челлендж', 'Дело', 'Работа месяца', 'Письмо', 'Пак', 'Деньги'] };
+const skipped = (x, mode) => !isCl(x) && ((SKIP[mode] || []).includes(x.k) || (mode === 'y' && x.k === 'Скетч' && dowOf(x.d) === 2));
+// фраза для Claude: Алина копирует её в чат (docs/path.md → «Фразы из вики»)
+const phrase = x => x.k === 'Пак' ? `Пак на месяц (Путь Полли, ${dm(x.d)}). Прикладываю фото работы, селфи с ней и пару строк о ней.`
+ : x.k === 'Деньги' ? `Путь Полли, ${dm(x.d)}: ${x.t}. Прикладываю скриншоты — посчитай месяц и скажи, что вписать в «Дневник → Деньги».`
+ : `Путь Полли, дело на ${dm(x.d)}: ${x.t}${x.sk.length ? ' (склад: ' + x.sk.join(', ') + ')' : ''}.`;
+const QLINK = { 'Календарь': '#cal', 'Нет сил?': '#today/nosil', 'Главный продукт': '#product' };
+const linkify = t => esc(t).replace(/«([^«»]{4,60})»/g, (m, q) => {
+ const s = QLINK[q] ? null : (P.sections || []).find(x => x.title.startsWith(q)), href = QLINK[q] || (s && '#book/' + s.id);
+ return href ? `<a href="${href}">${m}</a>` : m;
+});
+async function copy(btn, text) {
+ const was = btn.textContent;
+ try { await navigator.clipboard.writeText(text); btn.textContent = 'Скопировано ✓'; } catch (e) { prompt('Скопируй:', text); }
+ setTimeout(() => { btn.textContent = was; }, 1800);
+}
+function itemLi(x, o) {  // o: { open: склад развёрнут, from: подпись «с 3.01» }
+ const on = isDone(x), cl = isCl(x);
+ return `<li class="it ${on ? 'done' : ''}" data-i="${x.i}">${x.k === 'Отдых' ? '<span class="check rest" aria-hidden="true"></span>' : `<button class="check ${on ? 'on' : ''}" aria-label="${cl ? 'Отправила Claude' : 'Сделано'}" title="${cl ? 'Отправила Claude' : 'Сделано'}"></button>`}
+  <div class="li-main">${badge(x.k)}${o.from ? `<span class="small muted">с ${dm(x.d)} · </span>` : ''}${linkify(x.t)}
+   ${x.en ? `<div class="en">EN: «${esc(x.en)}» <button class="cp" data-cp="en">копировать</button></div>` : ''}
+   ${cl ? `<div class="phr"><button class="btn small" data-cp="ph">Скопировать фразу для Claude</button></div>` : ''}
+   ${x.sk.map(c => o.open ? `<div class="skin" data-code="${esc(c)}"></div>` : `<div class="phr"><button class="btn small ghost" data-skopen="${esc(c)}">Готовый пост из склада: показать</button><div class="skin" data-code="${esc(c)}" hidden></div></div>`).join('')}
+  </div>${x.m ? `<span class="li-time">${esc(x.m)}${/^\d+$/.test(x.m) ? ' мин' : ''}</span>` : ''}</li>`;
+}
+function wireItems(root) {
+ root.querySelectorAll('li.it').forEach(li => {
+  const x = P.cal[+li.dataset.i], chk = $('button.check', li);
+  if (chk) chk.onclick = () => { const o = S.done[x.d] || (S.done[x.d] = {}), k = hkey(x); if (o[k]) delete o[k]; else o[k] = true; save(); li.classList.toggle('done', !!o[k]); chk.classList.toggle('on', !!o[k]); };
+  li.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => copy(b, b.dataset.cp === 'en' ? x.en : phrase(x)));
+  li.querySelectorAll('.skin:not([hidden])').forEach(box => skInline(box, box.dataset.code, x));
+  li.querySelectorAll('[data-skopen]').forEach(b => b.onclick = () => { const box = b.nextElementSibling; box.hidden = !box.hidden; b.textContent = box.hidden ? 'Готовый пост из склада: показать' : 'Скрыть пост'; if (!box.hidden && !box.innerHTML) skInline(box, box.dataset.code, x); });
+ });
+}
+
+function today(v, arg) {
+ const d = riga(), n = weekOf(d), dow = dowOf(d), mode = S.mode[wkey(n)] || 'g';
+ const modes = P.modes || [], mi = 'gybp'.indexOf(mode), mrow = modes[mi];
+ const items = calDay(d), mine = items.filter(x => !isCl(x)), keep = mine.filter(x => !skipped(x, mode)), skip = mine.filter(x => skipped(x, mode));
+ const old = (P.cal || []).filter(x => isCl(x) && x.d < d && x.d >= addDays(d, -3) && !isDone(x)), cl = old.concat(items.filter(isCl));
+ const mins = keep.reduce((a, x) => a + (parseInt(x.m, 10) || 0), 0), rest = keep.length > 0 && keep.every(x => x.k === 'Отдых');
+ const tom = calDay(addDays(d, 1)), st = (P.product || {}).steps || [], step = st.find(s => s.to >= d);
+ const first = (P.cal || [])[0], last = (P.cal || []).slice(-1)[0];
  const secB = '#book/' + ((P.sections || []).find(x => x.title.startsWith('Метрики')) || {}).id;
- const pv = n - 1, pd = S.diary[wkey(pv)], pw = weekRow(pv), tail = n >= 1 && pw && pw.tasks && !S.wdone[wkey(pv)] && (mode === 'g' || mode === 'y');
+ const pv = n - 1, pd = S.diary[wkey(pv)], pw = weekRow(pv);
  let sig = '';
  if (pd && (pd.ig || pd.list)) {
   const q = [pct(pd.ig, (pw || {}).ig), pct(pd.list, (pw || {}).list)].filter(x => x != null), m = q.length ? Math.min(...q) : null;
   sig = m == null ? '' : m >= 90 ? 'Прошлая неделя по плану — ничего не меняй.' : m >= 60 ? `Прошлая неделя: ${m}% плана. Поменяй <b>одну</b> вещь (обычно — крючок первого кадра или время поста), остальное как было. <a href="${secB}">Подробнее</a>` : `Прошлая неделя: ${m}% плана. <a href="${secB}">План Б</a>: меньше тем, больше повторов того, что зашло.`;
  } else if (n >= 2) sig = 'Дневник за прошлую неделю пуст — впиши три цифры, и здесь появится подсказка.';
  if (pd && +pd.energy && +pd.energy <= 2 && !S.mode[wkey(n)]) sig += (sig ? '<br>' : '') + 'Энергия была ' + pd.energy + ' из 5 — возьми 🔵 Минимум, это тоже по плану.';
+ const art = weekArt(n);
+ const head = !items.length ? (first && d < first.d ? 'Календарь начнётся ' + dmy(first.d) : last && d > last.d ? 'Полгода позади' : 'Сегодня свободно')
+  : rest ? 'Сегодня отдых' : keep.length ? `Сегодня ${keep.length} ${plural(keep.length, ['дело', 'дела', 'дел'])}${mins ? ' · ≈ ' + mins + ' мин' : ''}` : 'Сегодня можно отдыхать';
  v.innerHTML = `<div class="grid">
- <section class="card hero c8${weekArt(n) ? ' art' : ''}"${weekArt(n) ? ` style="background-image:linear-gradient(100deg,rgba(42,27,30,.94) 38%,rgba(42,27,30,.55)),url('/images/${esc(weekArt(n))}')"` : ''}><div class="kicker">${esc(DOW[dow])} · ${d.split('-').reverse().join('.')}</div>
-  <h2>${n ? 'Неделя ' + Math.min(n, 26) : 'Разгон до 4 января'}${w ? ' · ' + esc(w.dates) : ''}</h2>
-  <p>${esc(phaseOf(n))}. Режим недели:</p>
+ <section class="card hero${art ? ' art' : ''}"${art ? ` style="background-image:linear-gradient(100deg,rgba(42,27,30,.94) 42%,rgba(42,27,30,.55)),url('/images/${esc(art)}')"` : ''}><div class="kicker">${esc(DOW[dow])} · ${dmy(d)} · ${n ? 'неделя ' + Math.min(n, 26) : 'разгон'}</div>
+  <h2>${esc(head)}</h2>
+  ${step ? `<p>Главный продукт: <a class="lt" href="#product">${d >= step.from ? 'сейчас — ' : 'следующий шаг — '}${esc(step.name)}, ${esc(step.when)}</a></p>` : ''}
+  <p class="small" style="margin-top:14px">Сколько сил на этой неделе:</p>
   <div class="chips" id="modes">${modes.map((m, i) => `<button class="chip ${i === mi ? 'on' : ''}" data-m="${'gybp'[i]}">${esc(m.icon + ' ' + m.name)} · ${esc(m.time)}</button>`).join('')}</div>
   ${sig ? `<p class="signal">${sig}</p>` : ''}
  </section>
- <section class="card c4"><div class="kicker">Следующие ворота</div>${next ? `<h3 style="margin-top:0">${esc(next.name.replace(/,.*/, ''))} · ${esc(next.when)}</h3>
-  ${meter('Instagram', last && last.ig, next.ig)}${meter('Рассылка', last && last.list, next.list)}${next.hit ? `<p class="small muted" style="margin:6px 0 0">Это «пол». С хитом было бы ${fmt(next.hit)} в Instagram.</p>` : ''}
-  <p class="small muted">${last ? 'Цифры из дневника, неделя ' + last.w + '.' : 'Впиши первые цифры в «Дневник» в воскресенье.'}</p>` : ''}</section>
- <section class="card c6"><div class="kicker">Сегодня</div>
-  ${mode === 'g' ? `<ul class="list" id="todo">${tasks.length ? tasks.map((r, i) => `<li class="${done[i] ? 'done' : ''}"><button class="check ${done[i] ? 'on' : ''}" data-i="${i}" aria-label="Сделано"></button><div class="li-main">${r.what}</div><span class="li-time">${esc(r.time)}</span></li>`).join('') : '<li>Свободный день. Если есть силы — 15 минут на работу месяца.</li>'}</ul>${anytime.map(r => `<p class="small muted" style="margin:10px 0 0">${esc(r.when[0].toUpperCase() + r.when.slice(1))}: ${r.what} · ${esc(r.time)}</p>`).join('')}`
-  : `<p><b>${esc(mrow ? mrow.icon + ' ' + mrow.name : '')}</b> — остаётся только:</p><p>${mrow ? mrow.keep : ''}</p><p class="small muted">Пины и письма выходят из запаса. Лёгкая неделя считается так же, как полная.</p>`}
+ <section class="card c6 col"><div class="kicker">Сделай сама</div>
+  ${keep.length ? `<ul class="list" id="mine">${keep.map(x => itemLi(x, { open: true })).join('')}</ul>` : `<p class="muted">${rest ? 'Ничего не нужно. Это тоже по плану.' : 'Своих дел сегодня нет.'}</p>`}
+  ${skip.length ? `<p class="small muted skipnote">${esc(mrow ? mrow.icon + ' ' + mrow.name : '')}: сегодня пропускаешь ${skip.map(x => esc(x.k.toLowerCase())).join(', ')}. Захочешь — <a href="#today/nosil">возьми готовый пост</a>.</p>` : ''}
  </section>
- <section class="card c6"><div class="kicker">Сверх ритма на этой неделе</div>
-  ${plan ? `<ul class="list"><li class="${wd ? 'done' : ''}"><button class="check ${wd ? 'on' : ''}" id="wdone" aria-label="Сделано"></button><div class="li-main">${plan.tasks}</div></li>${tail ? `<li><button class="check" id="tdone" aria-label="Сделано"></button><div class="li-main"><span class="small muted">Хвост недели ${pv}:</span> ${pw.tasks}</div><button class="btn small ghost" id="tdrop">Отпустить</button></li>` : ''}</ul>
-  <p class="small muted">План недели: Instagram ${fmt(plan.ig)} · рассылка ${fmt(plan.list)}</p>` : '<p>План на 26 недель закончился — время второго круга.</p>'}
+ <section class="card c6 col clcard"><div class="kicker">Сделает Claude</div>
+  ${cl.length ? `<p class="small muted" style="margin-top:0">Нажми «Скопировать фразу», открой <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>, вставь и отправь. Он сделает и пришлёт готовое. Галочка — «отправила».</p><ul class="list" id="cl">${cl.map(x => itemLi(x, { from: x.d < d })).join('')}</ul>` : '<p class="muted">Сегодня Claude ничего не нужно.</p>'}
  </section>
- <section class="card" id="sklad"></section>
- <section class="card"><div class="kicker">Быстрые ссылки</div><div class="links">${LINKS.map(l => `<a href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[0])}<small>${esc(l[1])}</small></a>`).join('')}
-  <a href="#ex">Трудный день<small>4 действия на 2 минуты</small></a></div>
-  </section>
+ ${tom.length ? `<section class="card"><div class="kicker">Завтра · ${esc(DOW[(dow + 1) % 7])} ${dm(addDays(d, 1))}</div><ul class="list small">${tom.map(x => `<li><div class="li-main">${badge(x.k)}${linkify(x.t)}</div>${x.m ? `<span class="li-time">${esc(x.m)}${/^\d+$/.test(x.m) ? ' мин' : ''}</span>` : ''}</li>`).join('')}</ul><p style="margin:10px 0 0"><a class="btn small ghost" href="#cal">Весь календарь</a></p></section>` : ''}
+ <section class="card" id="nosil"></section>
+ <section class="card"><div class="kicker">Ссылки</div><div class="links">${LINKS.filter(l => ['Instagram', 'Substack', 'Claude', 'Meta Business Suite', 'Ko-fi'].includes(l[0])).map(l => `<a href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[0])}<small>${esc(l[1])}</small></a>`).join('')}<a href="#ex">Трудный день<small>4 действия на 2 минуты</small></a><a href="#ref">Все ссылки<small>и бук — в «Справке»</small></a></div></section>
  </div>`;
  v.querySelectorAll('#modes .chip').forEach(b => b.onclick = () => { S.mode[wkey(n)] = b.dataset.m; save(); route(); });
- v.querySelectorAll('#todo .check').forEach(b => b.onclick = () => { const x = S.done[d] || (S.done[d] = {}); x[b.dataset.i] = !x[b.dataset.i]; save(); route(); });
- const wb = $('#wdone', v); if (wb) wb.onclick = () => { S.wdone[wkey(n)] = !wd; save(); route(); };
- const tb = $('#tdone', v); if (tb) tb.onclick = () => { S.wdone[wkey(pv)] = true; save(); route(); };
- const td = $('#tdrop', v); if (td) td.onclick = () => { S.wdone[wkey(pv)] = 'x'; save(); route(); };
- skladCard($('#sklad', v), n, dow, d);
+ wireItems(v);
+ skladCard($('#nosil', v), n, dow, d);
+ if (arg === 'nosil') setTimeout(() => $('#nosil', v).scrollIntoView({ block: 'start' }), 30);
+}
+
+let calF = 'all', calM = '';
+function cal(v, arg) {
+ const all = P.cal || [], d0 = riga(), months = [...new Set(all.map(x => x.d.slice(0, 7)))];
+ if (arg === 'mail') calF = 'mail';
+ if (!months.includes(calM)) calM = months.includes(d0.slice(0, 7)) ? d0.slice(0, 7) : d0 < (months[0] || '') ? months[0] : months[months.length - 1];
+ const F = { all: () => true, me: x => !isCl(x), cl: isCl, mail: x => MAILK.includes(x.k), ig: x => IGK.includes(x.k) };
+ const FL = [['all', 'Всё'], ['me', 'Ты'], ['cl', 'Claude'], ['mail', 'Письма Substack'], ['ig', 'Instagram']];
+ const list = all.filter(F[calF]).filter(x => calF === 'mail' || x.d.startsWith(calM)), days = [...new Set(list.map(x => x.d))];
+ const mlabel = m => MON[+m.slice(5) - 1].slice(0, 3) + (m.endsWith('-12') || m.endsWith('-01') ? ' ' + m.slice(0, 4) : '');
+ v.innerHTML = `<section class="card calhead"><div class="kicker">${dmy(all[0].d)} — ${dmy(all[all.length - 1].d)}</div>
+  <h2>${calF === 'mail' ? 'Письма Substack по датам' : MON[+calM.slice(5) - 1] + ' ' + calM.slice(0, 4)}</h2>
+  <p class="small muted" style="margin:0">${calF === 'mail' ? 'По вторникам — письмо всем; раз в месяц — платная «Глава». Черновик каждого письма Claude делает накануне.' : 'Галочки общие с «Сегодня». Тёмная метка — дело для Claude: там кнопка с готовой фразой.'}</p>
+  <div class="chips" id="cf">${FL.map(([k, l]) => `<button class="chip ${k === calF ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+  ${calF === 'mail' ? '' : `<div class="chips" id="cm">${months.map(m => `<button class="chip ${m === calM ? 'on' : ''}" data-m="${m}">${mlabel(m)}</button>`).join('')}</div>`}
+  <p style="margin:12px 0 0"><button class="btn small soft" id="tonow">К сегодня</button></p></section>
+  <div class="days">${days.map(dd => `<section class="day ${dd === d0 ? 'now' : dd < d0 ? 'past' : ''}" id="d-${dd}"><div class="dnum"><b>${+dd.slice(8)}</b><small>${DOW2[dowOf(dd)]}${calF === 'mail' ? ' · ' + MON[+dd.slice(5, 7) - 1].slice(0, 3).toLowerCase() : ''}</small>${dd === d0 ? '<i>сегодня</i>' : ''}</div>
+   <ul class="list">${list.filter(x => x.d === dd).map(x => itemLi(x, {})).join('')}</ul></section>`).join('') || '<p class="muted">В этом месяце по фильтру пусто.</p>'}</div>`;
+ v.querySelectorAll('#cf .chip').forEach(b => b.onclick = () => { calF = b.dataset.f; location.hash === '#cal' ? route() : location.hash = 'cal'; });
+ v.querySelectorAll('#cm .chip').forEach(b => b.onclick = () => { calM = b.dataset.m; route(); });
+ $('#tonow', v).onclick = () => { const go = () => { const el = document.getElementById('d-' + d0) || $('.day:not(.past)', $('#view')); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }; if (calF !== 'mail' && calM !== d0.slice(0, 7) && months.includes(d0.slice(0, 7))) { calM = d0.slice(0, 7); route(); setTimeout(go, 30); } else go(); };
+ wireItems(v);
+}
+
+function product(v) {
+ const pr = P.product || {}, st = pr.steps || [], d = riga();
+ const stat = s => !s.from ? 'next' : d > s.to ? 'past' : d >= s.from ? 'now' : 'next';
+ const ci = st.findIndex(s => stat(s) !== 'past'), cur = st[ci];
+ const left = cur && cur.from && d < cur.from ? Math.round((utcOf(cur.from) - utcOf(d)) / 864e5) : 0;
+ const letters = (P.cal || []).filter(x => MAILK.includes(x.k)), nextL = letters.find(x => x.d >= d);
+ const SL = { past: 'сделано', now: 'идёт сейчас', next: 'впереди' };
+ v.innerHTML = `<div class="grid">
+ <section class="card hero c8"><div class="kicker">Главный продукт · шаг ${ci < 0 ? st.length : ci + 1} из ${st.length}</div>
+  ${cur ? `<h2>${stat(cur) === 'now' ? 'Сейчас: ' + esc(cur.name) : 'Следующий шаг: ' + esc(cur.name)}</h2><p>${esc(cur.when)}${left ? ' · через ' + left + ' ' + plural(left, ['день', 'дня', 'дней']) : ''}</p><p class="small">Ты: ${cur.you}</p>` : '<h2>Все шаги пройдены</h2>'}
+ </section>
+ <section class="card c4"><div class="kicker">Ближайшее письмо Substack</div>${nextL ? `<h3 style="margin-top:0">${esc(DOW[dowOf(nextL.d)])}, ${dm(nextL.d)}</h3><p>${linkify(nextL.t)}</p>` : '<p class="muted">Писем впереди нет.</p>'}<p style="margin:0"><a class="btn small soft" href="#cal/mail">Все темы писем</a></p></section>
+ <section class="card prodtext">${pr.html || ''}</section>
+ <section class="card"><div class="kicker">Шаг за шагом · что первым, что потом</div><ol class="steps">${st.map((s, i) => `<li class="step ${stat(s)}"><div class="sn">${stat(s) === 'past' ? '✓' : i + 1}</div><div><h3>${esc(s.name)} <small>${esc(s.when)}</small> <span class="st st-${stat(s)}">${SL[stat(s)]}</span></h3>
+  <p>${s.what}</p><dl><dt>Ты</dt><dd>${s.you}</dd><dt>Claude</dt><dd>${s.claude}</dd><dt>Уже есть</dt><dd>${s.need}</dd></dl></div></li>`).join('')}</ol></section>
+ <p class="small muted" style="grid-column:1/-1;margin:0">Не нравится такой главный продукт — напиши Claude, распишет другой вариант с теми же шагами.</p>
+ </div>`;
 }
 
 // ---------- склад постов (Notion «Склад Полли» → tools/path_sklad.py → шифр) ----------
@@ -426,37 +545,28 @@ const SK_NAME = { 'Неделя': 'Пост недели', 'Карусель': '
 let skPick = null, skOff = 0;
 const seasonOf = d => ['Зима', 'Зима', 'Весна', 'Весна', 'Весна', 'Лето', 'Лето', 'Лето', '', '', '', 'Зима'][+d.slice(5, 7) - 1];
 const skTaken = x => !!S.sk[x.id] || x.status === 'выложено';
+const skBooked = d => new Set((P.cal || []).filter(x => x.d >= d).flatMap(x => x.sk));  // посты, которые календарь уже поставил на даты
 function skList(kind, n, d) {
- const sk = P.sklad || [], sea = seasonOf(d), wk = Math.min(Math.max(n, 1), 26);
+ const sk = P.sklad || [], sea = seasonOf(d), wk = Math.min(Math.max(n, 1), 26), booked = skBooked(d);
  if (kind === 'Неделя') {
-  const own = sk.filter(x => x.line === 'Выживание' && !skTaken(x));
+  const own = sk.filter(x => x.line === 'Выживание' && !skTaken(x) && !booked.has(x.id));
   return own.filter(x => x.week === wk).concat(own.filter(x => x.week < wk).sort((a, b) => b.week - a.week), own.filter(x => x.week > wk).sort((a, b) => a.week - b.week));
  }
- const ok = sk.filter(x => x.line === 'Запас' && x.kind === kind && !skTaken(x) && (x.season === 'Круглый год' || x.season === sea));
+ const ok = sk.filter(x => x.line === 'Запас' && x.kind === kind && !skTaken(x) && !booked.has(x.id) && (x.season === 'Круглый год' || x.season === sea));
  return ok.filter(x => x.season === sea).concat(ok.filter(x => x.season !== sea));
 }
-function skladCard(el, n, dow, d) {
- const sk = P.sklad || [];
- if (!sk.length) { el.innerHTML = '<div class="kicker">Склад постов</div><p class="muted">Склад ещё не собран. Попроси Claude: «пересобери склад в вики».</p>'; return; }
- const wk = Math.min(Math.max(n, 1), 26), weekItem = sk.find(x => x.line === 'Выживание' && x.week === wk);
- const kind = skPick || (weekItem && !skTaken(weekItem) ? 'Неделя' : SK_DAY[dow]);
- const list = skList(kind, n, d), x = list.length ? list[skOff % list.length] : null;
- const left = k => skList(k, n, d).length, surv = sk.filter(y => y.line === 'Выживание'), survDone = surv.filter(skTaken).length;
- el.innerHTML = `<div class="kicker">Склад · взять пост на сегодня</div>
-  <div class="chips" id="skk">${SK_KINDS.map(k => `<button class="chip ${k === kind ? 'on' : ''}" data-k="${k}">${SK_NAME[k]} · ${left(k)}</button>`).join('')}</div>
-  ${x ? `<div class="skpost"><h3>${esc(x.title)}</h3>
-   <p class="small muted">${x.week ? 'Неделя ' + x.week + ' · ' : ''}${esc(x.kind)} · ${esc((x.nets || []).join(', '))} · ${esc(x.fmt)}${x.season !== 'Круглый год' ? ' · ' + esc(x.season.toLowerCase()) : ''}</p>
+function skPost(el, x, d, o) {  // один пост склада: кадры, подпись, скачать, «Выложила»; o.next — «Другой», o.done — после отметки
+ const taken = S.sk[x.id];
+ el.innerHTML = `<div class="skpost"><h3>${esc(x.title)}</h3>
+   <p class="small muted">${esc(x.id)} · ${x.week ? 'неделя ' + x.week + ' · ' : ''}${esc(x.kind)} · ${esc((x.nets || []).join(', '))} · ${esc(x.fmt)}${x.season !== 'Круглый год' ? ' · ' + esc(x.season.toLowerCase()) : ''}${taken ? ' · <b>выложено ' + esc(dm(taken)) + '</b>' : ''}</p>
    ${x.how ? `<p class="skhow">${esc(x.how)}</p>` : ''}
    ${(x.imgs || []).length ? `<div class="skimgs n${Math.min(x.imgs.length, 3)}">${x.imgs.map((p, i) => `<a href="/images/${esc(p)}" target="_blank" rel="noopener" title="Открыть, чтобы сохранить"><img src="/images/${esc(p)}" alt="Кадр ${i + 1}" loading="lazy"><span>${i + 1}</span></a>`).join('')}</div><p class="small muted">«Скачать картинки» — все кадры сразу, по порядку (на телефоне — «Сохранить изображения»). Или нажми на кадр.</p>` : ''}
-   ${x.kind !== 'Пин' ? `<pre class="cap" id="skcap">${esc(x.caption)}</pre>` : ''}
-   <div class="skbtn">${(x.imgs || []).length ? `<button class="btn small" id="skdl">Скачать картинки (${x.imgs.length})</button>` : ''}${x.kind !== 'Пин' ? '<button class="btn small" id="skcopy">Скопировать текст</button>' : ''}<button class="btn small soft" id="skdone">Выложила ✓</button>${list.length > 1 ? '<button class="btn small ghost" id="sknext">Другой</button>' : ''}
-   ${x.drive ? `<a class="btn small ghost" href="${esc(x.drive)}" target="_blank" rel="noopener">Фото с Drive</a>` : ''}${x.pin ? `<a class="btn small ghost" href="${esc(x.pin)}" target="_blank" rel="noopener">Пин в базе</a>` : ''}<a class="btn small ghost" href="${esc(x.url)}" target="_blank" rel="noopener">В Notion</a></div></div>`
-  : '<p class="muted">В этом виде всё выложено. Выбери другой или попроси Claude пополнить склад.</p>'}
-  <p class="small muted" style="margin:12px 0 0">Выживание: выложено ${survDone} из ${surv.length}. Отметки живут здесь; в Notion статус меняй, если выкладываешь оттуда.</p>`;
- el.querySelectorAll('#skk .chip').forEach(b => b.onclick = () => { skPick = b.dataset.k; skOff = 0; skladCard(el, n, dow, d); });
- if (!x) return;
- const c = $('#skcopy', el); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(x.caption); c.textContent = 'Скопировано ✓'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#skcap', el)); getSelection().removeAllRanges(); getSelection().addRange(r); c.textContent = 'Выделено — скопируй'; } };
- const dl = $('#skdl', el); if (dl) {
+   ${x.kind !== 'Пин' ? `<pre class="cap">${esc(x.caption)}</pre>` : ''}
+   <div class="skbtn">${(x.imgs || []).length ? `<button class="btn small" data-a="dl">Скачать картинки (${x.imgs.length})</button>` : ''}${x.kind !== 'Пин' ? '<button class="btn small" data-a="copy">Скопировать текст</button>' : ''}${taken ? '<button class="btn small ghost" data-a="undo">Снять отметку</button>' : '<button class="btn small soft" data-a="done">Выложила ✓</button>'}${o.next ? '<button class="btn small ghost" data-a="next">Другой</button>' : ''}
+   ${x.drive ? `<a class="btn small ghost" href="${esc(x.drive)}" target="_blank" rel="noopener">Фото с Drive</a>` : ''}${x.pin ? `<a class="btn small ghost" href="${esc(x.pin)}" target="_blank" rel="noopener">Пин в базе</a>` : ''}<a class="btn small ghost" href="${esc(x.url)}" target="_blank" rel="noopener">В Notion</a></div></div>`;
+ const btn = a => $(`[data-a="${a}"]`, el);
+ if (btn('copy')) btn('copy').onclick = () => copy(btn('copy'), x.caption);
+ const dl = btn('dl'); if (dl) {
   const files = Promise.all(x.imgs.map(async (p, i) => {  // заранее: на телефоне «поделиться» работает только сразу после нажатия
    const r = await fetch('/images/' + p); if (!r.ok) throw new Error(r.status);
    const b = await r.blob();
@@ -475,8 +585,39 @@ function skladCard(el, n, dow, d) {
    dl.textContent = 'Скачано ✓';
   };
  }
- $('#skdone', el).onclick = () => { S.sk[x.id] = d; save(); skOff = 0; skladCard(el, n, dow, d); };
- const nx = $('#sknext', el); if (nx) nx.onclick = () => { skOff++; skladCard(el, n, dow, d); };
+ if (btn('done')) btn('done').onclick = () => { S.sk[x.id] = d; save(); o.done ? o.done() : skPost(el, x, d, o); };
+ if (btn('undo')) btn('undo').onclick = () => { delete S.sk[x.id]; save(); skPost(el, x, d, o); };
+ if (btn('next')) btn('next').onclick = o.next;
+}
+function skInline(box, code, item) {  // пост склада, который календарь поставил на день
+ const x = (P.sklad || []).find(y => y.id === code);
+ if (!x) { box.innerHTML = `<p class="small muted">Пост ${esc(code)} не нашёлся в складе — напиши Claude.</p>`; return; }
+ skPost(box, x, item.d, { done: () => { (S.done[item.d] || (S.done[item.d] = {}))[hkey(item)] = true; save(); route(); } });
+}
+function skladCard(el, n, dow, d) {
+ const sk = P.sklad || [];
+ if (!sk.length) { el.innerHTML = '<div class="kicker">Нет сил?</div><p class="muted">Склад ещё не собран. Попроси Claude: «пересобери склад в вики».</p>'; return; }
+ const wk = Math.min(Math.max(n, 1), 26), weekItem = sk.find(x => x.line === 'Выживание' && x.week === wk);
+ const kind = skPick || (weekItem && !skTaken(weekItem) ? 'Неделя' : SK_DAY[dow]);
+ const list = skList(kind, n, d), x = list.length ? list[skOff % list.length] : null;
+ const left = k => skList(k, n, d).length, surv = sk.filter(y => y.line === 'Выживание'), survDone = surv.filter(skTaken).length;
+ el.innerHTML = `<div class="kicker">Нет сил? · готовый пост из склада</div>
+  <p class="small muted" style="margin-top:0">Вместо любого поста дня. Посты, которые календарь уже поставил на даты, здесь не показываются.</p>
+  <div class="chips" id="skk">${SK_KINDS.map(k => `<button class="chip ${k === kind ? 'on' : ''}" data-k="${k}">${SK_NAME[k]} · ${left(k)}</button>`).join('')}</div>
+  <div id="skone">${x ? '' : '<p class="muted">В этом виде всё выложено. Выбери другой или попроси Claude пополнить склад.</p>'}</div>
+  <p class="small muted" style="margin:12px 0 0">Выживание: выложено ${survDone} из ${surv.length}. Отметки живут здесь; в Notion статус меняй, если выкладываешь оттуда.</p>`;
+ el.querySelectorAll('#skk .chip').forEach(b => b.onclick = () => { skPick = b.dataset.k; skOff = 0; skladCard(el, n, dow, d); });
+ if (x) skPost($('#skone', el), x, d, { next: list.length > 1 ? () => { skOff++; skladCard(el, n, dow, d); } : null, done: () => { skOff = 0; skladCard(el, n, dow, d); } });
+}
+
+function ref(v) {
+ const secs = P.sections || [];
+ v.innerHTML = `<div class="grid">
+ <section class="card"><div class="kicker">Справка</div><h2>То, что не нужно каждый день</h2><p class="muted" style="margin-top:0">Бук — брендбук и стратегия целиком. Упражнения — когда трудно. Видео — посмотреть в тяжёлую неделю.</p>
+  <div class="links"><a href="#book">Бук<small>${secs.length} ${plural(secs.length, ['раздел', 'раздела', 'разделов'])}, поиск</small></a><a href="#ex">Упражнения<small>трудный день, победы, идеи</small></a><a href="#video">Видео<small>презентация и YouTube</small></a><a href="${esc(P.doc)}" target="_blank" rel="noopener">Бук в Claude<small>правки текста</small></a></div></section>
+ <section class="card"><div class="kicker">Бук · разделы</div><div class="bks">${secs.map((s, k) => `<a href="#book/${s.id}">${s.hero ? `<img src="/images/${esc(s.hero)}" alt="" loading="lazy" style="object-position:${esc(s.pos || '50% 50%')}">` : '<div class="ph0"></div>'}<span><i>${k + 1}</i>${esc(s.title)}</span></a>`).join('')}</div></section>
+ <section class="card"><div class="kicker">Все ссылки</div><div class="links">${LINKS.map(l => `<a href="${esc(l[2])}" target="_blank" rel="noopener">${esc(l[0])}<small>${esc(l[1])}</small></a>`).join('')}</div></section>
+ </div>`;
 }
 
 function book(v, arg) {
@@ -499,20 +640,6 @@ function book(v, arg) {
  };
  ['#q', '#q2'].forEach(id => { const el = $(id, v); if (el) el.oninput = () => search(el.value); });
  if (arg && arg.includes('-')) { const el = document.getElementById(arg); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 30); } else scrollTo(0, 0);
-}
-
-function plan(v) {
- const n = weekOf(riga()), gates = {}; (P.gates || []).forEach(g => { if (g.week != null) gates[g.week] = g.name.replace(/,.*/, ''); });
- let last = '', html = '';
- for (const w of P.weeks || []) {
-  const ph = phaseOf(w.n); if (ph !== last) { html += `<div class="phase">${esc(ph)}</div>`; last = ph; }
-  const d = S.diary[wkey(w.n)] || {}, done = S.wdone[wkey(w.n)];
-  html += `<div class="wk ${w.n === n ? 'now' : w.n < n ? 'past' : ''}" ${w.n === n ? 'id="now"' : ''}><div class="num">${w.n}<small>${esc(w.dates)}</small></div>
-   <div>${w.tasks}${gates[w.n] ? `<span class="gate">ворота ${esc(gates[w.n])}</span>` : ''}${done === true ? ' <span class="saved">✓ сделано</span>' : done === 'x' ? ' <span class="small muted">отпущено</span>' : ''}</div>
-   <div class="nums">план <b>${fmt(w.ig)}</b> / <b>${fmt(w.list)}</b>${d.ig || d.list ? `<br>факт <b>${fmt(d.ig)}</b> / <b>${fmt(d.list)}</b>` : ''}</div></div>`;
- }
- v.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="kicker">26 недель · 4 января — 4 июля 2027</div><p style="margin:0">Цифры — Instagram / рассылка, линия «пол»: реальный темп без хита. Текущая неделя обведена. Задачи сверх ритма отмечаются на вкладке «Сегодня».</p><p style="margin:10px 0 0"><a class="btn small soft" href="#plan" id="tonow">К текущей неделе</a> <a class="btn small ghost" href="#book/${(P.sections.find(s => s.title.startsWith('Метрики')) || {}).id || ''}">Что делать, если отстаю</a></p></div><div class="weeks">${html}</div>`;
- $('#tonow', v).onclick = e => { e.preventDefault(); const el = $('#now', v); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
 }
 
 function chart(el, title, key) {
@@ -542,7 +669,18 @@ function chart(el, title, key) {
  rect.addEventListener('pointerleave', () => tip.style.opacity = 0);
 }
 
-function diary(v) {
+function diary(v, arg) {  // дневник недели + деньги месяца на одной вкладке
+ v.innerHTML = `<div class="chips subnav"><a class="chip ${arg !== 'money' ? 'on' : ''}" href="#diary">Неделя · воскресенье</a><a class="chip ${arg === 'money' ? 'on' : ''}" href="#money">Деньги · 1-е число</a></div><div id="dpart"></div><div id="mpart" style="margin-top:16px;scroll-margin-top:130px"></div>`;
+ diaryPart($('#dpart', v)); money($('#mpart', v));
+ if (arg === 'money') setTimeout(() => $('#mpart', v).scrollIntoView({ block: 'start' }), 30);
+}
+function gatesCard(el) {
+ const n = weekOf(riga()), last = lastDiary(), next = (P.gates || []).find(g => g.week >= Math.max(n, 1)) || (P.gates || []).slice(-1)[0];
+ el.innerHTML = `<div class="kicker">Следующие ворота</div>${next ? `<h3 style="margin-top:0">${esc(next.name.replace(/,.*/, ''))} · ${esc(next.when)}</h3>
+  ${meter('Instagram', last && last.ig, next.ig)}${meter('Рассылка', last && last.list, next.list)}${next.hit ? `<p class="small muted" style="margin:6px 0 0">Это «пол». С хитом было бы ${fmt(next.hit)} в Instagram.</p>` : ''}
+  <p class="small muted">${last ? 'Цифры из дневника, неделя ' + last.w + '.' : 'Впиши первые цифры в воскресенье — шкалы заполнятся.'}</p>` : ''}`;
+}
+function diaryPart(v) {
  const n = Math.min(Math.max(weekOf(riga()), 0), 26);
  const weeks = Array.from({ length: 27 }, (_, i) => i);
  const render = w => {
@@ -568,11 +706,11 @@ function diary(v) {
   v.querySelectorAll('#nm .chip').forEach(b => b.onclick = () => { S.mode[wkey(w + 1)] = b.dataset.m; save(); render(w); });
  };
  const charts = () => {
-  chart($('#c1', v), 'Подписчики Instagram', 'ig'); chart($('#c2', v), 'Адреса в рассылке', 'list');
+  chart($('#c1', v), 'Подписчики Instagram', 'ig'); chart($('#c2', v), 'Адреса в рассылке', 'list'); gatesCard($('#gates', v));
   const rows = Object.keys(S.diary).sort().map(k => { const d = S.diary[k], w = +k.slice(1); return d.ig || d.list || d.money || d.win ? `<tr><td>${w}</td><td>${fmt(d.ig)}</td><td>${fmt(d.list)}</td><td>${eur(d.money)}</td><td>${d.energy || '—'}</td><td>${esc(d.phrase || '')}</td><td>${esc(d.win || '')}</td></tr>` : ''; }).join('');
   $('#dtab', v).innerHTML = rows ? `<div class="tw"><table><thead><tr><th>Нед.</th><th>Instagram</th><th>Рассылка</th><th>Деньги</th><th>Энергия</th><th>Вывод</th><th>Победа</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="muted">Записей пока нет.</p>';
  };
- v.innerHTML = `<div class="grid"><section class="card"><div class="kicker">Воскресенье · 5 минут</div><h2>Дневник недели</h2><div id="dform"></div></section>
+ v.innerHTML = `<div class="grid"><section class="card c8"><div class="kicker">Воскресенье · 5 минут</div><h2>Дневник недели</h2><div id="dform"></div></section><section class="card c4" id="gates"></section>
   <section class="card c6"><div class="kicker">Подписчики Instagram</div><div id="c1"></div></section>
   <section class="card c6"><div class="kicker">Адреса в рассылке</div><div id="c2"></div></section>
   <section class="card"><div class="kicker">Все записи</div><div id="dtab"></div></section></div>`;

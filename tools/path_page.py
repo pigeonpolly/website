@@ -138,13 +138,17 @@ def gallery(art):
 
 
 def inline(s):
-    s = html.escape(s, quote=False)
+    s = html.escape(unbr(s), quote=False)
     s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
     s = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', lambda m: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (m.group(2).replace('"', '%22'), m.group(1)), s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
     s = re.sub(r'(?<![\w/#&"=])#([0-9A-Fa-f]{6})\b', r'<span class="hx"><i style="background:#\1"></i>#\1</span>', s)
     return s
+
+
+def unbr(s):  # экспорт дока экранирует квадратные скобки: \\[S01\\] → [S01]
+    return re.sub(r'\\([\[\]])', r'\1', s)
 
 
 def cells(line):
@@ -206,8 +210,40 @@ def num(s):  # «1 350 €», «≈ 120 €», «8%» → число или None
     return float(re.sub(r'[\s  ]', '', m.group(0)).replace(',', '.'))
 
 
-DAYS = {'Пн': 0, 'Вт': 1, 'Ср': 2, 'Чт': 3, 'Пт': 4, 'Сб': 5, 'Вс': 6}
 MONTHS = {'Январь': '2027-01', 'Февраль': '2027-02', 'Март': '2027-03', 'Апрель': '2027-04', 'Май': '2027-05', 'Июнь': '2027-06'}
+GEN = {'января': 1, 'февраля': 2, 'марта': 3, 'апреля': 4, 'мая': 5, 'июня': 6, 'июля': 7, 'августа': 8, 'декабря': 12}
+CAL, PROD = 'Календарь по дням', 'Главный продукт по шагам'  # свои вкладки, не в «Справке»
+
+
+def iso(day, mon):  # декабрь — 2026, остальное — 2027
+    return '%d-%02d-%02d' % (2026 if mon == 12 else 2027, mon, day)
+
+
+def span(s):  # «4–17 января», «2 марта», «28 июня – 4 июля» → (начало, конец)
+    pts = re.findall(r'(\d{1,2})(?:\s+([а-я]+))?', s)
+    mons, nxt = [], None
+    for d, m in reversed(pts):
+        nxt = GEN.get(m, nxt)
+        mons.append((int(d), nxt))
+    mons.reverse()
+    if not mons or None in [m for _, m in mons]: return None, None
+    return iso(*mons[0]), iso(*mons[-1])
+
+
+def calendar(tables):  # Дата | Что | Тема | Мин; пустая дата — тот же день
+    out, cur = [], None
+    for sec, sub, rows in tables:
+        if not sec.startswith(CAL) or not rows or rows[0][0] != 'Дата': continue
+        for r in rows[1:]:
+            if len(r) < 3: continue
+            m = re.search(r'(\d{1,2})\.(\d{2})', r[0])
+            if m: cur = iso(int(m.group(1)), int(m.group(2)))
+            if not cur or not r[1]: continue
+            t, _, en = unbr(r[2]).partition(' · EN: ')
+            codes = re.findall(r'\[([A-Z]\d{2})\]', t)
+            t = re.sub(r'\s*\[[A-Z]\d{2}\]', '', t).strip()
+            out.append({'d': cur, 'k': r[1], 't': t, 'en': en.strip().strip('“”"'), 'm': r[3] if len(r) > 3 else '', 'sk': codes})
+    return out
 
 
 def build(md_path):
@@ -230,11 +266,18 @@ def build(md_path):
             cur['subs'].append({'id': sid, 'title': title})
             cur['parts'].append('<h3 id="%s">%s</h3>' % (sid, inline(title))); continue
         if cur is None: continue  # строка с датой и автором под заголовком
+        if cur['title'].startswith(CAL) or (cur['title'].startswith(PROD) and isinstance(b, tuple) and b[0] == 'table'):
+            if isinstance(b, tuple) and b[0] == 'table': tables.append((cur['title'], cur['subs'][-1]['title'] if cur['subs'] else '', b[1]))
+            continue
         if isinstance(b, tuple) and b[0] == 'table':
             tables.append((cur['title'], cur['subs'][-1]['title'] if cur['subs'] else '', b[1]))
             cur['parts'].append(fancy_table(b[1], cur['_art']) or b[2])
         else:
             cur['parts'].append(b)
+    prod = next((x for x in sections if x['title'].startswith(PROD)), None)
+    sections = [x for x in sections if not x['title'].startswith((CAL, PROD))]
+    prod_html = ''.join(prod['parts']) if prod else ''
+    if prod_html.startswith('<p><strong>'): prod_html = '<p class="lead">' + prod_html[3:]
     # «раздел «Метрики»» → ссылка на раздел
     names = [(s['title'], s['id']) for s in sections] + [(x['title'], x['id']) for s in sections for x in s['subs']]
     def xref(m):
@@ -268,11 +311,6 @@ def build(md_path):
         if len(r) < 4 or num(r[0]) is None: continue
         ig, lst = (r[3].split('/') + [''])[:2]
         weeks.append({'n': int(num(r[0])), 'dates': r[1], 'tasks': inline(r[2]), 'ig': num(ig), 'list': num(lst)})
-    rhythm = []
-    for r in table('План на 26', 'Ритм каждой недели', 'Когда')[1:]:
-        if len(r) < 3: continue
-        days = [DAYS[d] for d in re.findall(r'Пн|Вт|Ср|Чт|Пт|Сб|Вс', r[0])]
-        rhythm.append({'days': days, 'when': r[0], 'what': inline(r[1]), 'time': r[2]})
     modes = []
     for r in table('Режимы недели', '', 'Режим')[1:]:
         if len(r) < 4: continue
@@ -289,9 +327,16 @@ def build(md_path):
         if not m or m.group(1) not in MONTHS or len(r) < 11: continue
         fin.append({'m': MONTHS[m.group(1)], 'label': m.group(1), 'kofi': num(r[1]), 'substack': num(r[2]), 'auction': num(r[3]),
                     'ads': num(r[4]), 'total': num(r[5]), 'fees': num(r[6]), 'tax': num(r[7]), 'cost': num(r[8]), 'net': num(r[9])})
+    steps = []
+    for r in table(PROD, '', 'Шаг')[1:]:
+        if len(r) < 6: continue
+        a, z = span(r[1])
+        steps.append({'name': r[0], 'when': r[1], 'from': a, 'to': z, 'what': inline(r[2]), 'you': inline(r[3]), 'claude': inline(r[4]), 'need': inline(r[5])})
+    cal = calendar(tables)
     media = json.load(open(MEDIA)) if os.path.exists(MEDIA) else []
     payload = {'v': 1, 'built': datetime.date.today().isoformat(), 'doc': DOC_URL, 'sections': sections, 'weeks': weeks,
-               'rhythm': rhythm, 'modes': modes, 'gates': gates, 'fin': fin, 'media': media}
+               'modes': modes, 'gates': gates, 'fin': fin, 'media': media,
+               'cal': cal, 'product': {'html': prod_html, 'steps': steps}}
     k, _ = pub_key()
     box = seal(json.dumps(payload, ensure_ascii=False, separators=(',', ':')).encode())
     data = {'key': {x: k[x] for x in ('priv', 'salt', 'iv', 'iter')}, 'box': box}
@@ -303,9 +348,12 @@ def build(md_path):
     page = shell.replace('/*DATA*/null', json.dumps(data, separators=(',', ':')))
     open(OUT, 'w', encoding='utf-8').write('// Собрано tools/path_page.py (content/path/shell.html + зашифрованный бук) — руками не править.\n'
                                            'export const PATH_HTML = %s;\n' % json.dumps(page, ensure_ascii=False))
-    print('разделов %d, недель %d, ворот %d, месяцев %d, видео %d, склад %s → %s (%d КБ)' % (
-        len(sections), len(weeks), len(gates), len(fin), len(media), sk['n'] if sk else 'нет', os.path.relpath(OUT, ROOT), os.path.getsize(OUT) // 1024))
-    for name, got in (('недели', weeks), ('ритм', rhythm), ('режимы', modes), ('ворота', gates), ('финансы', fin)):
+    days = sorted({x['d'] for x in cal})
+    print('разделов %d, недель %d, ворот %d, месяцев %d, видео %d, склад %s, календарь %d дел / %d дней (%s — %s), шагов продукта %d → %s (%d КБ)' % (
+        len(sections), len(weeks), len(gates), len(fin), len(media), sk['n'] if sk else 'нет', len(cal), len(days),
+        days[0] if days else '—', days[-1] if days else '—', len(steps), os.path.relpath(OUT, ROOT), os.path.getsize(OUT) // 1024))
+    if any(x['from'] is None for x in steps): print('⚠ шаг продукта без дат:', [x['name'] for x in steps if x['from'] is None])
+    for name, got in (('недели', weeks), ('режимы', modes), ('ворота', gates), ('финансы', fin), ('календарь', cal), ('шаги продукта', steps)):
         if not got: print('⚠ не нашлась таблица:', name)
 
 
