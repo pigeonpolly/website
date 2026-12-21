@@ -1,0 +1,243 @@
+{
+ "sections": {
+  "f802a5ec09": {
+   "hero": "bird/2026-pigeon-polly-fancy-life-800.jpg",
+   "pos": "50% 35%",
+   "gal": "Полли — твоя жизнь, нарисованная",
+   "gallery": [
+    "bird/2026-pigeon-polly-keeps-busy-living-800.jpg",
+    "bird/2024-pigeon-polly-bath-relax-800.jpg",
+    "bird/2026-pigeon-polly-accidentaly-drinked-brush-watercolor-water-800.jpg",
+    "bird/2026-pigeon-polly-seven-years-later-800.jpg"
+   ]
+  },
+  "ea15805534": {
+   "hero": "bird/2026-pigeon-polly-keeps-busy-living-800.jpg",
+   "pos": "50% 40%"
+  },
+  "a661886bf2": {
+   "hero": "bird/2026-pigeon-polly-is-hiding-something-800.jpg",
+   "pos": "50% 45%"
+  },
+  "d4937d4058": {
+   "hero": "sketchbook/sketchbook-13.jpg",
+   "pos": "50% 50%",
+   "gal": "Семь лет Полли",
+   "gallery": [
+    [
+     "bird/2019-pigeon-polly-writing-diploma-800.jpg",
+     "2019"
+    ],
+    [
+     "bird/2022-pigeon-polly-graphic-designer-800.jpg",
+     "2022"
+    ],
+    [
+     "bird/2023-pigeon-polly-thinking-about-relocation-to-mars-800.jpg",
+     "2023"
+    ],
+    [
+     "bird/2024-pigeon-polly-bath-relax-800.jpg",
+     "2024"
+    ],
+    [
+     "bird/2025-pigeon-polly-romantizing-coffee-and-trains-in-autumn-vibes-800.jpg",
+     "2025"
+    ],
+    [
+     "bird/2026-pigeon-polly-fancy-life-800.jpg",
+     "2026"
+    ],
+    [
+     "snail/2023-mr-chew-australian-postal-snail-introduction-800.jpg",
+     "Mr. Chew"
+    ],
+    [
+     "sketchbook/sketchbook-5.jpg",
+     "скетчбук"
+    ]
+   ]
+  },
+  "e29a27e918": {
+   "hero": "bird/2026-pigeon-polly-seven-years-later-800.jpg",
+   "pos": "50% 40%"
+  },
+  "4e268c425e": {
+   "hero": "substack/persimmon-2025.jpg",
+   "pos": "50% 50%",
+   "gal": "Хурма: 2020 → 2025",
+   "gallery": [
+    [
+     "substack/persimmon-2020.jpg",
+     "2020"
+    ],
+    [
+     "substack/persimmon-2025.jpg",
+     "2025"
+    ]
+   ]
+  },
+  "16689b99b4": {
+   "hero": "photos/palette.jpg",
+   "pos": "50% 55%",
+   "specimen": true,
+   "gal": "Мудборд",
+   "gallery": [
+    "photos2/cat_lights.jpg",
+    "sklad/pal-studio-cat_lights.jpg",
+    "photos2/winter_field.jpg",
+    "sketchbook/sketchbook-7.jpg",
+    "photos2/tools_spread.jpg",
+    "sklad/life/life-sketchbook-tram.jpg",
+    "social/src/p27-ducks.jpg",
+    "sklad/pal-studio-impasto_flowers.jpg"
+   ]
+  },
+  "db9e1a36f0": {
+   "hero": "sklad/life/life-sketchbook-tram.jpg",
+   "pos": "50% 40%"
+  },
+  "2013b2656c": {
+   "hero": "snail/2023-mr-chew-delivery-800.jpg",
+   "pos": "50% 45%"
+  },
+  "39e8110e66": {
+   "hero": "bird/2023-pigeon-polly-thinking-about-relocation-to-mars-800.jpg",
+   "pos": "50% 40%"
+  },
+  "ce0baf9ef4": {
+   "hero": "sketchbook/sketchbook-5.jpg",
+   "pos": "50% 50%"
+  },
+  "84198b19f6": {
+   "hero": "sketchbook/sketchbook-9.jpg",
+   "pos": "50% 45%"
+  },
+  "3cc6633ae1": {
+   "hero": "bird/2022-pigeon-polly-graphic-designer-800.jpg",
+   "pos": "50% 40%"
+  },
+  "319e2d2769": {
+   "hero": "snail/2025-mr-chew-travel-edition-can-you-find-polly-800.jpg",
+   "pos": "50% 45%"
+  },
+  "8433f0f25a": {
+   "hero": "photos2/cat_lights.jpg",
+   "pos": "50% 50%",
+   "gal": "Одна работа → пин-палитра, пин-арт, пин-список",
+   "gallery": [
+    "photos2/cat_lights.jpg",
+    "sklad/pal-studio-cat_lights.jpg",
+    "pins/pin-450.jpg",
+    "social/card-0487.jpg"
+   ]
+  },
+  "15cebab7d2": {
+   "hero": "persimmon/cover.jpg",
+   "pos": "50% 40%",
+   "gal": "Что уже есть",
+   "gallery": [
+    [
+     "persimmon/cover.jpg",
+     "Артбук"
+    ],
+    [
+     "palette-book/cover.jpg",
+     "172 палитры"
+    ],
+    [
+     "rolleicord/print.jpg",
+     "Принт"
+    ],
+    [
+     "e-books/ink-sketching.jpg",
+     "E-книга"
+    ]
+   ]
+  },
+  "18e9b0cbf8": {
+   "hero": "social/src/p27-tubes4.jpg",
+   "pos": "50% 45%"
+  },
+  "b9b9bc0c4a": {
+   "hero": "bird/2022-pigeon-polly-started-own-small-business-800.jpg",
+   "pos": "50% 45%"
+  },
+  "afbc578d94": {
+   "hero": "snail/2025-sometimes-mr-chew-wants-to-be-retired-800.jpg",
+   "pos": "50% 45%"
+  },
+  "8030941e8f": {
+   "hero": "photos2/winter_field.jpg",
+   "pos": "50% 50%"
+  },
+  "52d12e5405": {
+   "hero": "bird/2024-pigeon-polly-bath-relax-800.jpg",
+   "pos": "50% 45%"
+  },
+  "93601b6d51": {
+   "hero": "sketchbook/sketchbook-12.jpg",
+   "pos": "50% 50%"
+  },
+  "7772c6a82a": {
+   "hero": "sketchbook/sketchbook-7.jpg",
+   "pos": "50% 40%"
+  },
+  "fe102b7585": {
+   "hero": "sketchbook/sketchbook-20.jpg",
+   "pos": "50% 50%"
+  },
+  "44cc60a140": {
+   "hero": "social/src/new-6744.jpg",
+   "pos": "50% 50%"
+  },
+  "06de830a5e": {
+   "hero": "bird/2026-pigeon-polly-fired-changing-remote-work-to-office-job-after-6-years-800.jpg",
+   "pos": "50% 40%"
+  },
+  "b08f941da1": {
+   "hero": "bird/2026-pigeon-polly-and-rat-tuna-are-scared-of-last-news-about-drones-and-hantavirus-800.jpg",
+   "pos": "50% 45%"
+  },
+  "d103e52200": {
+   "hero": "photos2/yoga.jpg",
+   "pos": "50% 45%"
+  },
+  "71f1346a1c": {
+   "hero": "snail/2024-mr-chew-dnd-edition-800.jpg",
+   "pos": "50% 45%"
+  },
+  "52a3ff4869": {
+   "hero": "photos2/tools_spread.jpg",
+   "pos": "50% 50%"
+  }
+ },
+ "rows": {
+  "36df8a6198": "bird/2026-pigeon-polly-fancy-life-800.jpg",
+  "647d0d5bef": "snail/2023-mr-chew-australian-postal-snail-introduction-800.jpg",
+  "98755e14f7": "sklad/life/selfie-amiartist.jpg",
+  "c982f49108": "photos2/selfie_easel.jpg",
+  "f936731e1c": "photos2/tools_spread.jpg",
+  "b7158e32a3": "sketchbook/sketchbook-7.jpg",
+  "ee4be3d144": "social/src/p27-roof-bird.jpg",
+  "8946f7c267": "social/card-0487.jpg",
+  "263b5d1c85": "pins/pin-450.jpg",
+  "025930bbcf": "pins/pin-576.jpg",
+  "30754e26d6": "photos2/tram_man.jpg",
+  "769b924d7a": "snail/2023-mr-chew-australian-postal-snail-introduction-800.jpg",
+  "3a7e09b7c2": "bird/2026-pigeon-polly-seven-years-later-800.jpg",
+  "fae4057234": "sketchbook/sketchbook-13.jpg",
+  "e4f1174a51": "persimmon/cover.jpg",
+  "d4235cb306": "palette-book/cover.jpg",
+  "b2a6205241": "rolleicord/print.jpg",
+  "4d5339714c": "norsk-lv/card-001.jpg",
+  "9d363d42af": "bird/2026-pigeon-polly-is-hiding-something-800.jpg",
+  "b3eee09dc2": "snail/2023-mr-chew-delivery-800.jpg",
+  "b7114d8728": "substack/persimmon-2025.jpg",
+  "d5e578b83b": "social/src/new-6744.jpg",
+  "8b5dd053d3": "bird/2022-pigeon-polly-celebrates-new-year-first-time-in-the-bed-800.jpg",
+  "c0f9d93a0d": "photos2/tram_man.jpg",
+  "aa8f275ebf": "photos2/windowsill_riga.jpg",
+  "78c0e8cab0": "bird/2024-pigeon-polly-bath-relax-800.jpg"
+ }
+}

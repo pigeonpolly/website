@@ -63,6 +63,8 @@ main{max-width:1180px;margin:0 auto;padding:22px 18px 80px}
 .skimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
 .skimgs a{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--paper)}
 .skimgs img{width:100%;height:100%;object-fit:cover;display:block}
+.skimgs.n1{display:block}.skimgs.n1 a{aspect-ratio:auto;width:fit-content;max-width:100%}.skimgs.n1 img{width:auto;height:auto;max-width:100%;max-height:440px}
+.skimgs.n2{grid-template-columns:repeat(2,minmax(0,220px))}.skimgs.n2 a{aspect-ratio:4/5}
 .skimgs span{position:absolute;left:6px;top:6px;background:rgba(42,27,30,.75);color:#fff;font-size:12px;border-radius:999px;padding:1px 7px}
 pre.cap{white-space:pre-wrap;word-break:break-word;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--paper);border-radius:12px;padding:14px 16px;margin:10px 0 0;max-height:420px;overflow:auto}
 .skbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -115,6 +117,42 @@ pre.cap{white-space:pre-wrap;word-break:break-word;font:15px/1.5 Inter,system-ui
 .page blockquote p{margin:0}
 .page strong{font-weight:650}
 .page h3{scroll-margin-top:140px}
+.sxh{position:relative;margin:-26px calc(-1*clamp(18px,4vw,44px)) 24px;height:clamp(210px,34vw,360px);border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:var(--ink)}
+.sxh img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
+.sxh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,27,30,0) 35%,rgba(42,27,30,.82))}
+.sxh figcaption{position:absolute;left:clamp(18px,4vw,44px);right:clamp(18px,4vw,44px);bottom:18px;z-index:1;color:var(--card)}
+.sxh figcaption span{font:600 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#F3CBA9}
+.tabart{position:relative;margin:0 0 18px;height:clamp(120px,16vw,190px);border-radius:var(--r);overflow:hidden;background:var(--ink)}
+.tabart img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block;opacity:.92}
+.tabart::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,27,30,.85),rgba(42,27,30,.1) 60%)}
+.tabart figcaption{position:absolute;left:22px;bottom:18px;z-index:1;color:var(--card);font:italic 500 clamp(22px,3vw,32px)/1.1 var(--serif)}
+.sxh h2{color:var(--card);margin:.25em 0 0;font-size:clamp(28px,4.6vw,46px);text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.page p.lead{font-size:17px}.page p.lead strong:first-child{display:block;font:500 clamp(22px,2.6vw,28px)/1.25 var(--serif);letter-spacing:-.01em;margin-bottom:.45em;color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 22px}.gal.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal .kicker{grid-column:1/-1;margin:0}
+.gal figure{margin:0}.gal a{display:block;border-radius:12px;overflow:hidden;background:var(--paper);aspect-ratio:4/5;box-shadow:0 6px 18px rgba(42,27,30,.12)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.gal a:hover img{transform:scale(1.04)}
+.gal figcaption{font:500 13px/1.3 var(--serif);color:var(--ink2);margin-top:6px;text-align:center}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:16px 0}
+.sw{all:unset;cursor:pointer;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(42,27,30,.07);transition:transform .2s}
+.sw:hover{transform:translateY(-2px)}.sw:focus-visible{outline:2px solid var(--link)}
+.swc{height:110px;background:var(--c);display:flex;align-items:flex-end;padding:10px}
+.swc code{font:600 12px/1 var(--sans);letter-spacing:.06em;color:rgba(42,27,30,.75);background:none}.sw.dk .swc code{color:rgba(251,248,241,.85)}
+.sw b{font:500 18px/1.2 var(--serif);padding:10px 12px 2px}.sw small{padding:0 12px 12px;color:var(--ink2);font-size:13px;line-height:1.35}
+.sw.ok .swc code::after{content:" ✓ скопировано"}
+.spec{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin:12px 0}.spec>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.spec small{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.spec .s1{font:500 clamp(30px,4vw,44px)/1.05 var(--serif);margin:.35em 0 .1em;letter-spacing:-.02em}.spec .s2{font:italic 400 22px/1.2 var(--serif);color:var(--pers);margin:0}
+.spec .s3{font-size:17px;line-height:1.5;margin:.6em 0 .2em}.spec .s4{font:italic 18px var(--serif);color:var(--ink2);margin:0}
+.prop{display:flex;height:40px;border-radius:12px;overflow:hidden;margin:0 0 18px;border:1px solid var(--line)}.prop span{display:flex;align-items:center;padding:0 10px;font-size:12px;white-space:nowrap;overflow:hidden}
+.hx{white-space:nowrap}.hx i{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.08em;margin-right:.25em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:16px 0}
+.rc{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(42,27,30,.07);display:flex;flex-direction:column}
+.rc img,.rc .rc-ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:linear-gradient(135deg,#EFE6D6,#E2D3BD)}
+.rc figcaption{padding:12px 14px 14px}.rc figcaption b{display:block;font:500 19px/1.2 var(--serif);margin-bottom:6px}
+.rc figcaption p{margin:.25em 0;font-size:14px;line-height:1.45;max-width:none}.rc figcaption i{font-style:normal;color:var(--grey);font-size:12px;text-transform:uppercase;letter-spacing:.08em;display:block}
+.hero.art{background-size:cover;background-position:var(--pos,50% 40%)}
+@media (max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.spec{grid-template-columns:1fr}.swc{height:80px}}
 .tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:#fff}
 table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
 th{background:#F3EDE2;text-align:left;font-weight:650;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:bottom}
@@ -308,6 +346,7 @@ const DOW = ['понедельник', 'вторник', 'среда', 'четв
 const phaseOf = n => n < 1 ? 'Разгон: подготовка' : n <= 8 ? 'Фаза 1 · Фундамент' : n <= 17 ? 'Фаза 2 · Рост' : n <= 26 ? 'Фаза 3 · Проверка' : 'Второй круг';
 const wkey = n => 'w' + String(n).padStart(2, '0');
 const weekRow = n => (P.weeks || []).find(w => w.n === n);
+const weekArt = n => { const x = (P.sklad || []).find(y => y.line === 'Выживание' && y.week === Math.min(Math.max(n, 1), 26)); return x && x.imgs && x.imgs[0]; };
 const lastDiary = () => { const ks = Object.keys(S.diary).sort(); for (let i = ks.length - 1; i >= 0; i--) { const d = S.diary[ks[i]]; if (d && (d.ig || d.list || d.money)) return Object.assign({ w: +ks[i].slice(1) }, d); } return null; };
 const pct = (f, p) => !p || f == null || f === '' ? null : Math.round(f / p * 100);
 const verdict = p => p == null ? '' : p >= 90 ? '<span class="verdict v-ok">Иду по плану</span>' : p >= 60 ? '<span class="verdict v-mid">Отстаю — меняем одну вещь</span>' : '<span class="verdict v-bad">Сильно отстаю — смотри план Б</span>';
@@ -315,11 +354,19 @@ const meter = (label, f, goal, extra) => { const p = goal ? Math.max(0, Math.min
 
 // ---------- вкладки ----------
 const TABS = { today, book, plan, diary, money, ex, video };
+const TABART = {  // полоса-картинка сверху вкладок: работа, кадр, подпись
+ plan: ['photos2/winter_field.jpg', '50% 55%', 'Полгода — по одной неделе'],
+ diary: ['sketchbook/sketchbook-3.jpg', '50% 50%', 'Small days, kept'],
+ money: ['bird/2022-pigeon-polly-started-own-small-business-800.jpg', '50% 45%', 'Маленький бизнес Полли'],
+ ex: ['photos2/yoga.jpg', '50% 45%', 'Трудный день тоже считается'],
+ video: ['bird/2023-pigeon-polly-thinking-about-relocation-to-mars-800.jpg', '50% 40%', 'Посмотреть в трудную неделю'],
+};
 function route() {
  const h = location.hash.slice(1) || 'today', [t, arg] = h.split('/');
  const tab = TABS[t] ? t : 'today';
  document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === tab));
  const v = $('#view'); v.innerHTML = ''; TABS[tab](v, arg);
+ if (TABART[tab]) v.insertAdjacentHTML('afterbegin', `<figure class="tabart" style="--pos:${TABART[tab][1]}"><img src="/images/${TABART[tab][0]}" alt=""><figcaption>${TABART[tab][2]}</figcaption></figure>`);
  const n = weekOf(riga());
  $('#wkline').textContent = (n ? 'неделя ' + Math.min(n, 26) + ' из 26' : 'до старта ' + Math.ceil((START - utcOf(riga())) / 864e5) + ' дн.') + ' · ' + phaseOf(n);
  if (tab !== 'book' || !arg) scrollTo(0, 0);
@@ -342,7 +389,7 @@ function today(v) {
  } else if (n >= 2) sig = 'Дневник за прошлую неделю пуст — впиши три цифры, и здесь появится подсказка.';
  if (pd && +pd.energy && +pd.energy <= 2 && !S.mode[wkey(n)]) sig += (sig ? '<br>' : '') + 'Энергия была ' + pd.energy + ' из 5 — возьми 🔵 Минимум, это тоже по плану.';
  v.innerHTML = `<div class="grid">
- <section class="card hero c8"><div class="kicker">${esc(DOW[dow])} · ${d.split('-').reverse().join('.')}</div>
+ <section class="card hero c8${weekArt(n) ? ' art' : ''}"${weekArt(n) ? ` style="background-image:linear-gradient(100deg,rgba(42,27,30,.94) 38%,rgba(42,27,30,.55)),url('/images/${esc(weekArt(n))}')"` : ''}><div class="kicker">${esc(DOW[dow])} · ${d.split('-').reverse().join('.')}</div>
   <h2>${n ? 'Неделя ' + Math.min(n, 26) : 'Разгон до 4 января'}${w ? ' · ' + esc(w.dates) : ''}</h2>
   <p>${esc(phaseOf(n))}. Режим недели:</p>
   <div class="chips" id="modes">${modes.map((m, i) => `<button class="chip ${i === mi ? 'on' : ''}" data-m="${'gybp'[i]}">${esc(m.icon + ' ' + m.name)} · ${esc(m.time)}</button>`).join('')}</div>
@@ -400,15 +447,34 @@ function skladCard(el, n, dow, d) {
   ${x ? `<div class="skpost"><h3>${esc(x.title)}</h3>
    <p class="small muted">${x.week ? 'Неделя ' + x.week + ' · ' : ''}${esc(x.kind)} · ${esc((x.nets || []).join(', '))} · ${esc(x.fmt)}${x.season !== 'Круглый год' ? ' · ' + esc(x.season.toLowerCase()) : ''}</p>
    ${x.how ? `<p class="skhow">${esc(x.how)}</p>` : ''}
-   ${(x.imgs || []).length ? `<div class="skimgs">${x.imgs.map((p, i) => `<a href="/images/${esc(p)}" target="_blank" rel="noopener" title="Открыть, чтобы сохранить"><img src="/images/${esc(p)}" alt="Кадр ${i + 1}" loading="lazy"><span>${i + 1}</span></a>`).join('')}</div><p class="small muted">Нажми на кадр, чтобы открыть и сохранить.</p>` : ''}
+   ${(x.imgs || []).length ? `<div class="skimgs n${Math.min(x.imgs.length, 3)}">${x.imgs.map((p, i) => `<a href="/images/${esc(p)}" target="_blank" rel="noopener" title="Открыть, чтобы сохранить"><img src="/images/${esc(p)}" alt="Кадр ${i + 1}" loading="lazy"><span>${i + 1}</span></a>`).join('')}</div><p class="small muted">«Скачать картинки» — все кадры сразу, по порядку (на телефоне — «Сохранить изображения»). Или нажми на кадр.</p>` : ''}
    ${x.kind !== 'Пин' ? `<pre class="cap" id="skcap">${esc(x.caption)}</pre>` : ''}
-   <div class="skbtn">${x.kind !== 'Пин' ? '<button class="btn small" id="skcopy">Скопировать текст</button>' : ''}<button class="btn small soft" id="skdone">Выложила ✓</button>${list.length > 1 ? '<button class="btn small ghost" id="sknext">Другой</button>' : ''}
+   <div class="skbtn">${(x.imgs || []).length ? `<button class="btn small" id="skdl">Скачать картинки (${x.imgs.length})</button>` : ''}${x.kind !== 'Пин' ? '<button class="btn small" id="skcopy">Скопировать текст</button>' : ''}<button class="btn small soft" id="skdone">Выложила ✓</button>${list.length > 1 ? '<button class="btn small ghost" id="sknext">Другой</button>' : ''}
    ${x.drive ? `<a class="btn small ghost" href="${esc(x.drive)}" target="_blank" rel="noopener">Фото с Drive</a>` : ''}${x.pin ? `<a class="btn small ghost" href="${esc(x.pin)}" target="_blank" rel="noopener">Пин в базе</a>` : ''}<a class="btn small ghost" href="${esc(x.url)}" target="_blank" rel="noopener">В Notion</a></div></div>`
   : '<p class="muted">В этом виде всё выложено. Выбери другой или попроси Claude пополнить склад.</p>'}
   <p class="small muted" style="margin:12px 0 0">Выживание: выложено ${survDone} из ${surv.length}. Отметки живут здесь; в Notion статус меняй, если выкладываешь оттуда.</p>`;
  el.querySelectorAll('#skk .chip').forEach(b => b.onclick = () => { skPick = b.dataset.k; skOff = 0; skladCard(el, n, dow, d); });
  if (!x) return;
  const c = $('#skcopy', el); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(x.caption); c.textContent = 'Скопировано ✓'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('#skcap', el)); getSelection().removeAllRanges(); getSelection().addRange(r); c.textContent = 'Выделено — скопируй'; } };
+ const dl = $('#skdl', el); if (dl) {
+  const files = Promise.all(x.imgs.map(async (p, i) => {  // заранее: на телефоне «поделиться» работает только сразу после нажатия
+   const r = await fetch('/images/' + p); if (!r.ok) throw new Error(r.status);
+   const b = await r.blob();
+   return new File([b], `${x.id}-${String(i + 1).padStart(2, '0')}-${p.split('/').pop()}`, { type: b.type || 'image/jpeg' });
+  }));
+  files.catch(() => {});
+  dl.onclick = async () => {
+   let fs; try { fs = await files; } catch (e) { dl.textContent = 'Не скачалось — нажми на кадры'; return; }
+   if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: fs })) {
+    try { await navigator.share({ files: fs }); dl.textContent = 'Готово ✓'; return; } catch (e) { if (e.name === 'AbortError') return; }
+   }
+   fs.forEach((f, i) => setTimeout(() => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+   }, i * 350));
+   dl.textContent = 'Скачано ✓';
+  };
+ }
  $('#skdone', el).onclick = () => { S.sk[x.id] = d; save(); skOff = 0; skladCard(el, n, dow, d); };
  const nx = $('#sknext', el); if (nx) nx.onclick = () => { skOff++; skladCard(el, n, dow, d); };
 }
@@ -419,9 +485,10 @@ function book(v, arg) {
  v.innerHTML = `<div class="book"><aside class="toc"><input type="search" id="q" placeholder="Поиск по буку"><nav id="toc">${secs.map((x, k) => `<a href="#book/${x.id}" class="${x === s ? 'on' : ''}"><span class="n">${k + 1}</span>${esc(x.title)}</a>`).join('')}</nav></aside>
   <div><select class="tocsel" id="tsel">${secs.map((x, k) => `<option value="${x.id}" ${x === s ? 'selected' : ''}>${k + 1}. ${esc(x.title)}</option>`).join('')}</select>
   <input type="search" class="bsearch" id="q2" placeholder="Поиск по буку">
-  <article class="page" id="page"><h2>${esc(s.title)}</h2>${s.html}
+  <article class="page" id="page">${s.hero ? `<figure class="sxh" style="--pos:${esc(s.pos || '50% 50%')}"><img src="/images/${esc(s.hero)}" alt=""><figcaption><span>${String(i + 1).padStart(2, '0')} / ${secs.length}</span><h2>${esc(s.title)}</h2></figcaption></figure>` : `<h2>${esc(s.title)}</h2>`}${s.html}
    <div class="pager">${i > 0 ? `<a class="btn ghost small" href="#book/${secs[i - 1].id}">← ${esc(secs[i - 1].title)}</a>` : '<span></span>'}${i < secs.length - 1 ? `<a class="btn small" href="#book/${secs[i + 1].id}">${esc(secs[i + 1].title)} →</a>` : ''}</div></article></div></div>`;
  $('#tsel', v).onchange = e => location.hash = 'book/' + e.target.value;
+ v.querySelectorAll('.sw').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.hex); b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1500); } catch (e) {} });
  const search = q => {
   q = q.trim().toLowerCase(); const page = $('#page', v);
   if (q.length < 3) { if (page.dataset.s) route(); return; }

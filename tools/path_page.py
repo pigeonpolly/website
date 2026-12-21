@@ -10,9 +10,10 @@ content/path/key.json. Закрытый ключ лежит там же, заш�
   python3 tools/path_page.py путь/к/буку.md            # пересобрать страницу
   PATH_PASS='…' python3 tools/path_page.py --newkey    # один раз: новая пара ключей (старые сборки не откроются)
   python3 tools/path_page.py --media файл.mp4 имя «Название»  # видео → site/assets/path/имя.bin (шифр) + content/path/media.json
+  python3 tools/path_page.py --art-keys путь/к/буку.md  # ключи разделов и первых ячеек таблиц для content/path/art.json
   python3 tools/path_page.py --sklad склад.json  # выгрузка tools/path_sklad.py pull → content/path/sklad.json (шифр); потом пересобрать страницу
 """
-import base64, datetime, html, json, os, re, sys, unicodedata
+import base64, datetime, hashlib, html, json, os, re, sys, unicodedata
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -23,6 +24,7 @@ KEY = os.path.join(ROOT, 'content', 'path', 'key.json')
 MEDIA = os.path.join(ROOT, 'content', 'path', 'media.json')
 SKLAD = os.path.join(ROOT, 'content', 'path', 'sklad.json')  # склад постов в шифре (tools/path_sklad.py → --sklad)
 SHELL = os.path.join(ROOT, 'content', 'path', 'shell.html')
+ART = os.path.join(ROOT, 'content', 'path', 'art.json')  # картинки бука: ключ — akey(заголовка раздела / первой ячейки строки), текста бука тут нет
 OUT = os.path.join(ROOT, 'worker', 'path-page.js')
 ITER = 310000
 DOC_URL = 'https://claude.ai/artifact/373pt13W42tCEdLf6jh8a6'
@@ -85,12 +87,63 @@ def add_media(src, name, title):
 
 
 # ---------- markdown → html (только то, что бывает в экспорте дока) ----------
+def akey(t):  # ключ для art.json: хэш без самого текста
+    t = re.sub(r'[*\\`«»"’\']', '', t)
+    return hashlib.sha1(re.sub(r'\s+', ' ', t).strip().lower().encode()).hexdigest()[:10]
+
+
+ARTMAP = json.load(open(ART)) if os.path.exists(ART) else {'sections': {}, 'rows': {}}
+SPECIMEN = ('<div class="spec"><div><small>Заголовки · Fraunces</small><p class="s1">Small days, kept.</p>'
+            '<p class="s2"><em>Slow mail from Mr. Chew</em></p></div><div><small>Текст · Inter</small>'
+            '<p class="s3">Hi from Riga, where the tram is late and the coffee isn’t.</p><p class="s4">— Alina &amp; Polly</p></div></div>'
+            '<div class="prop"><span style="flex:60;background:#E7E1D3">бумага 60%</span>'
+            '<span style="flex:30;background:#2A1B1E;color:#FBF8F1">тушь 30%</span><span style="flex:10;background:#D99265">10%</span></div>')
+
+
+def lum(hx):
+    r, g, b = (int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return .2126 * r + .7152 * g + .0722 * b
+
+
+def fancy_table(rows, art=None):  # палитра → образцы цветов; таблица с картинками в art.json → карточки
+    head = rows[0]
+    up = [h.strip().upper() for h in head]
+    if 'HEX' in up:
+        hi = up.index('HEX'); ni = 1 if hi == 0 else 0; out = ''
+        for r in rows[1:]:
+            hx = (r[hi] if hi < len(r) else '').strip()
+            if not re.fullmatch(r'#[0-9A-Fa-f]{6}', hx): return None
+            rest = ' · '.join(inline(r[j]) for j in range(len(r)) if j not in (hi, ni) and r[j])
+            out += ('<button class="sw%s" data-hex="%s" style="--c:%s" title="Скопировать %s"><span class="swc"><code>%s</code></span>'
+                    '<b>%s</b><small>%s</small></button>') % (' dk' if lum(hx) < .45 else '', hx, hx, hx, hx.upper(), inline(r[ni]), rest)
+        return '<div class="swatches">%s</div>' % out + (SPECIMEN if art and art.get('specimen') else '')
+    imgs = [ARTMAP['rows'].get(akey(r[0])) for r in rows[1:]]
+    if sum(1 for x in imgs if x) < max(2, (len(imgs) + 1) // 2): return None
+    out = ''
+    for r, img in zip(rows[1:], imgs):
+        pic = '<img src="/images/%s" alt="" loading="lazy">' % img if img else '<span class="rc-ph"></span>'
+        more = ''.join('<p><i>%s</i> %s</p>' % (inline(head[j]), inline(r[j])) for j in range(1, len(r)) if r[j] and r[j] not in ('—', '-') and j < len(head))
+        out += '<figure class="rc">%s<figcaption><b>%s</b>%s</figcaption></figure>' % (pic, inline(r[0]), more)
+    return '<div class="rcards">%s</div>' % out
+
+
+def gallery(art):
+    items = []
+    for g in art.get('gallery', []):
+        pth, cap = (g, '') if isinstance(g, str) else (g[0], g[1])
+        items.append('<figure><a href="/images/%s" target="_blank" rel="noopener"><img src="/images/%s" alt="" loading="lazy"></a>%s</figure>'
+                     % (pth, pth, '<figcaption>%s</figcaption>' % html.escape(cap) if cap else ''))
+    if not items: return ''
+    return '<div class="gal%s">%s%s</div>' % (' g' + str(min(len(items), 4)), '<div class="kicker">%s</div>' % html.escape(art['gal']) if art.get('gal') else '', ''.join(items))
+
+
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
     s = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', lambda m: '<a href="%s" target="_blank" rel="noopener">%s</a>' % (m.group(2).replace('"', '%22'), m.group(1)), s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', s)
+    s = re.sub(r'(?<![\w/#&"=])#([0-9A-Fa-f]{6})\b', r'<span class="hx"><i style="background:#\1"></i>#\1</span>', s)
     return s
 
 
@@ -168,6 +221,9 @@ def build(md_path):
             if lvl == 2:
                 h2n += 1
                 cur = {'id': 's%02d' % h2n, 'title': title, 'parts': [], 'subs': []}
+                art = ARTMAP['sections'].get(akey(title), {})
+                if art.get('hero'): cur['hero'] = art['hero']; cur['pos'] = art.get('pos', '50% 50%')
+                cur['_art'] = art
                 sections.append(cur); continue
             if cur is None: continue
             sid = '%s-%d' % (cur['id'], len(cur['subs']) + 1)
@@ -176,7 +232,7 @@ def build(md_path):
         if cur is None: continue  # строка с датой и автором под заголовком
         if isinstance(b, tuple) and b[0] == 'table':
             tables.append((cur['title'], cur['subs'][-1]['title'] if cur['subs'] else '', b[1]))
-            cur['parts'].append(b[2])
+            cur['parts'].append(fancy_table(b[1], cur['_art']) or b[2])
         else:
             cur['parts'].append(b)
     # «раздел «Метрики»» → ссылка на раздел
@@ -189,7 +245,13 @@ def build(md_path):
                 return '<a href="#book/%s" class="xref">«%s»</a>' % (sid, t)
         return m.group(0)
     for s in sections:
+        art = s.pop('_art')
         h = ''.join(s.pop('parts'))
+        if h.startswith('<p><strong>'): h = '<p class="lead">' + h[3:]  # первая фраза раздела — крупно
+        g = gallery(art)
+        if g:
+            k = h.find('</p>') + 4 if h.startswith('<p') else 0
+            h = h[:k] + g + h[k:]
         s['html'] = re.sub(r'(?<![\w>])«([^«»<]{4,60})»(?![^<]*</a>)', xref, h)
         s['text'] = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s['html']))).strip()
 
@@ -252,5 +314,10 @@ if __name__ == '__main__':
     if a[:1] == ['--newkey']: new_key()
     elif a[:1] == ['--media'] and len(a) >= 3: add_media(a[1], a[2], a[3] if len(a) > 3 else a[2])
     elif a[:1] == ['--sklad'] and len(a) == 2: add_sklad(a[1])
+    elif a[:1] == ['--art-keys'] and len(a) == 2:
+        for b in md_blocks(open(a[1], encoding='utf-8').read().split('\n')):
+            if isinstance(b, tuple) and b[0] == 'h' and b[1] == 2: print('S', akey(re.sub(r'\*\*', '', b[2])), b[2])
+            if isinstance(b, tuple) and b[0] == 'table':
+                for r in b[1][1:]: print('  R', akey(r[0]), r[0][:60])
     elif len(a) == 1: build(a[0])
     else: sys.exit(__doc__)

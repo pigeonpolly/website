@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 531, страниц 76, маршрутов 222, таблиц 84, ключей meta 74, имён 6707, разделов доков 290
+# файлов 531, страниц 76, маршрутов 222, таблиц 84, ключей meta 74, имён 6717, разделов доков 290
 file	build.py	build.py	0	986 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -76,9 +76,9 @@ file	docs/ink.md	docs/ink.md	0	52 строк, 29 КБ
 file	docs/map.md	docs/map.md	0	418 строк, 83 КБ
 file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
-file	docs/path.md	docs/path.md	0	14 строк, 5 КБ
+file	docs/path.md	docs/path.md	0	15 строк, 8 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	315 строк, 102 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	316 строк, 103 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
@@ -91,7 +91,7 @@ file	docs/titos.md	docs/titos.md	0	153 строк, 25 КБ
 file	docs/wobbleland.md	docs/wobbleland.md	0	42 строк, 13 КБ
 file	site/assets/about-admin.js	site/assets/about-admin.js	0	47 строк, 6 КБ
 file	site/assets/about-desk.js	site/assets/about-desk.js	0	738 строк, 52 КБ
-file	site/assets/account.js	site/assets/account.js	0	434 строк, 43 КБ
+file	site/assets/account.js	site/assets/account.js	0	435 строк, 43 КБ
 file	site/assets/admin-v2.css	site/assets/admin-v2.css	0	342 строк, 33 КБ
 file	site/assets/admin.js	site/assets/admin.js	0	1588 строк, 239 КБ
 file	site/assets/advent-admin.js	site/assets/advent-admin.js	0	403 строк, 32 КБ
@@ -361,8 +361,8 @@ file	tools/palette_names.py	tools/palette_names.py	0	23 строк, 5 КБ
 file	tools/palette_overrides.py	tools/palette_overrides.py	0	16 строк, 6 КБ
 file	tools/palette_titles.py	tools/palette_titles.py	0	129 строк, 13 КБ
 file	tools/palettes.py	tools/palettes.py	0	134 строк, 8 КБ
-file	tools/path_page.py	tools/path_page.py	0	256 строк, 14 КБ
-file	tools/path_sklad.py	tools/path_sklad.py	0	129 строк, 7 КБ
+file	tools/path_page.py	tools/path_page.py	0	323 строк, 19 КБ
+file	tools/path_sklad.py	tools/path_sklad.py	0	173 строк, 9 КБ
 file	tools/path_sklad_cards.js	tools/path_sklad_cards.js	0	57 строк, 4 КБ
 file	tools/pins/cal-data.js	tools/pins/cal-data.js	0	67 строк, 8 КБ
 file	tools/pins/cal.js	tools/pins/cal.js	0	232 строк, 22 КБ
@@ -514,7 +514,7 @@ file	worker/norsk.js	worker/norsk.js	0	97 строк, 8 КБ
 file	worker/notebook.js	worker/notebook.js	0	66 строк, 5 КБ
 file	worker/notes.js	worker/notes.js	0	129 строк, 11 КБ
 file	worker/pancakes.js	worker/pancakes.js	0	122 строк, 12 КБ
-file	worker/path-page.js	worker/path-page.js	0	2 строк, 641 КБ
+file	worker/path-page.js	worker/path-page.js	0	2 строк, 669 КБ
 file	worker/path.js	worker/path.js	0	38 строк, 3 КБ
 file	worker/pause.js	worker/pause.js	0	40 строк, 3 КБ
 file	worker/pins.js	worker/pins.js	0	52 строк, 4 КБ
@@ -1894,42 +1894,42 @@ sym	btn	site/assets/about-desk.js	734	const
 sym	el	site/assets/account.js	3	const
 sym	lang	site/assets/account.js	5	const
 sym	pre	site/assets/account.js	7	const
-sym	esc	site/assets/account.js	86	const
-sym	info	site/assets/account.js	87	const
-sym	toast	site/assets/account.js	89	const
-sym	devH	site/assets/account.js	98	fn
-sym	PPDevH	site/assets/account.js	106	win
-sym	check	site/assets/account.js	107	fn
-sym	PPWho	site/assets/account.js	117	win
-sym	pinAsk	site/assets/account.js	124	fn
-sym	openSignIn	site/assets/account.js	141	fn
-sym	setButtons	site/assets/account.js	150	fn
-sym	PPAccount	site/assets/account.js	158	win
-sym	saveWho	site/assets/account.js	160	fn
-sym	first	site/assets/account.js	169	const
-sym	askNick	site/assets/account.js	174	fn
-sym	avaBg	site/assets/account.js	222	fn
-sym	render	site/assets/account.js	239	fn
-sym	ALINA_MAIL	site/assets/account.js	291	const
-sym	IN_APP	site/assets/account.js	292	const
-sym	resetTok	site/assets/account.js	293	const
-sym	funnelSent	site/assets/account.js	295	const
-sym	funnel	site/assets/account.js	296	const
-sym	api	site/assets/account.js	297	const
-sym	EK	site/assets/account.js	302	const
-sym	errText	site/assets/account.js	303	const
-sym	loadPw	site/assets/account.js	304	const
-sym	pwField	site/assets/account.js	305	const
-sym	hp	site/assets/account.js	306	const
-sym	pwBox	site/assets/account.js	307	fn
-sym	wireEyes	site/assets/account.js	320	fn
-sym	wireAuth	site/assets/account.js	326	fn
-sym	pwDialog	site/assets/account.js	360	fn
-sym	logoutAll	site/assets/account.js	393	fn
-sym	editPage	site/assets/account.js	399	fn
-sym	adminStrip	site/assets/account.js	404	fn
-sym	login	site/assets/account.js	418	fn
-sym	google	site/assets/account.js	422	fn
+sym	esc	site/assets/account.js	87	const
+sym	info	site/assets/account.js	88	const
+sym	toast	site/assets/account.js	90	const
+sym	devH	site/assets/account.js	99	fn
+sym	PPDevH	site/assets/account.js	107	win
+sym	check	site/assets/account.js	108	fn
+sym	PPWho	site/assets/account.js	118	win
+sym	pinAsk	site/assets/account.js	125	fn
+sym	openSignIn	site/assets/account.js	142	fn
+sym	setButtons	site/assets/account.js	151	fn
+sym	PPAccount	site/assets/account.js	159	win
+sym	saveWho	site/assets/account.js	161	fn
+sym	first	site/assets/account.js	170	const
+sym	askNick	site/assets/account.js	175	fn
+sym	avaBg	site/assets/account.js	223	fn
+sym	render	site/assets/account.js	240	fn
+sym	ALINA_MAIL	site/assets/account.js	292	const
+sym	IN_APP	site/assets/account.js	293	const
+sym	resetTok	site/assets/account.js	294	const
+sym	funnelSent	site/assets/account.js	296	const
+sym	funnel	site/assets/account.js	297	const
+sym	api	site/assets/account.js	298	const
+sym	EK	site/assets/account.js	303	const
+sym	errText	site/assets/account.js	304	const
+sym	loadPw	site/assets/account.js	305	const
+sym	pwField	site/assets/account.js	306	const
+sym	hp	site/assets/account.js	307	const
+sym	pwBox	site/assets/account.js	308	fn
+sym	wireEyes	site/assets/account.js	321	fn
+sym	wireAuth	site/assets/account.js	327	fn
+sym	pwDialog	site/assets/account.js	361	fn
+sym	logoutAll	site/assets/account.js	394	fn
+sym	editPage	site/assets/account.js	400	fn
+sym	adminStrip	site/assets/account.js	405	fn
+sym	login	site/assets/account.js	419	fn
+sym	google	site/assets/account.js	423	fn
 sym	main	site/assets/admin.js	3	const
 sym	esc	site/assets/admin.js	5	const
 sym	api	site/assets/admin.js	6	const
@@ -5298,40 +5298,50 @@ sym	to_lab	tools/palettes.py	16	fn
 sym	to_hex	tools/palettes.py	25	fn
 sym	kmeans	tools/palettes.py	35	fn
 sym	palette	tools/palettes.py	53	fn
-sym	ROOT	tools/path_page.py	21	const
-sym	KEY	tools/path_page.py	22	const
-sym	MEDIA	tools/path_page.py	23	const
-sym	SKLAD	tools/path_page.py	24	const
-sym	SHELL	tools/path_page.py	25	const
-sym	OUT	tools/path_page.py	26	const
-sym	ITER	tools/path_page.py	27	const
-sym	DOC_URL	tools/path_page.py	28	const
-sym	OAEP	tools/path_page.py	29	const
-sym	norm_pass	tools/path_page.py	33	fn
-sym	new_key	tools/path_page.py	37	fn
-sym	pub_key	tools/path_page.py	52	fn
-sym	seal	tools/path_page.py	57	fn
-sym	add_sklad	tools/path_page.py	63	fn
-sym	add_media	tools/path_page.py	71	fn
-sym	inline	tools/path_page.py	88	fn
-sym	cells	tools/path_page.py	97	fn
-sym	md_blocks	tools/path_page.py	104	fn
-sym	num	tools/path_page.py	150	fn
-sym	DAYS	tools/path_page.py	156	const
-sym	MONTHS	tools/path_page.py	157	const
-sym	build	tools/path_page.py	160	fn
-sym	API	tools/path_sklad.py	14	const
-sym	SITE	tools/path_sklad.py	15	const
-sym	ICON	tools/path_sklad.py	16	const
-sym	DRIVE_NAME	tools/path_sklad.py	17	const
-sym	call	tools/path_sklad.py	20	fn
-sym	rt	tools/path_sklad.py	34	fn
-sym	plain	tools/path_sklad.py	38	fn
-sym	blocks	tools/path_sklad.py	42	fn
-sym	props	tools/path_sklad.py	60	fn
-sym	rows	tools/path_sklad.py	82	fn
-sym	push	tools/path_sklad.py	93	fn
-sym	pull	tools/path_sklad.py	109	fn
+sym	ROOT	tools/path_page.py	22	const
+sym	KEY	tools/path_page.py	23	const
+sym	MEDIA	tools/path_page.py	24	const
+sym	SKLAD	tools/path_page.py	25	const
+sym	SHELL	tools/path_page.py	26	const
+sym	ART	tools/path_page.py	27	const
+sym	OUT	tools/path_page.py	28	const
+sym	ITER	tools/path_page.py	29	const
+sym	DOC_URL	tools/path_page.py	30	const
+sym	OAEP	tools/path_page.py	31	const
+sym	norm_pass	tools/path_page.py	35	fn
+sym	new_key	tools/path_page.py	39	fn
+sym	pub_key	tools/path_page.py	54	fn
+sym	seal	tools/path_page.py	59	fn
+sym	add_sklad	tools/path_page.py	65	fn
+sym	add_media	tools/path_page.py	73	fn
+sym	akey	tools/path_page.py	90	fn
+sym	ARTMAP	tools/path_page.py	95	const
+sym	SPECIMEN	tools/path_page.py	96	const
+sym	lum	tools/path_page.py	103	fn
+sym	fancy_table	tools/path_page.py	108	fn
+sym	gallery	tools/path_page.py	130	fn
+sym	inline	tools/path_page.py	140	fn
+sym	cells	tools/path_page.py	150	fn
+sym	md_blocks	tools/path_page.py	157	fn
+sym	num	tools/path_page.py	203	fn
+sym	DAYS	tools/path_page.py	209	const
+sym	MONTHS	tools/path_page.py	210	const
+sym	build	tools/path_page.py	213	fn
+sym	API	tools/path_sklad.py	18	const
+sym	SITE	tools/path_sklad.py	19	const
+sym	ICON	tools/path_sklad.py	20	const
+sym	ROOT	tools/path_sklad.py	21	const
+sym	DRIVE_NAME	tools/path_sklad.py	22	const
+sym	call	tools/path_sklad.py	25	fn
+sym	upload	tools/path_sklad.py	39	fn
+sym	rt	tools/path_sklad.py	62	fn
+sym	plain	tools/path_sklad.py	66	fn
+sym	blocks	tools/path_sklad.py	70	fn
+sym	props	tools/path_sklad.py	91	fn
+sym	rows	tools/path_sklad.py	113	fn
+sym	push	tools/path_sklad.py	124	fn
+sym	pull	tools/path_sklad.py	141	fn
+sym	replace	tools/path_sklad.py	158	fn
 sym	fs	tools/path_sklad_cards.js	3	const
 sym	ROOT	tools/path_sklad_cards.js	5	const
 sym	PAL	tools/path_sklad_cards.js	6	const
@@ -7893,7 +7903,7 @@ doc	Палитра из своего фото	docs/palettes.md	35	h2
 doc	Картины и палитры, добавленные с сайта	docs/palettes.md	40	h2
 doc	Смешивание цветов	docs/palettes.md	67	h2
 doc	«Путь Полли» — закрытая вики Алины	docs/path.md	1	h1
-doc	Как устроено	docs/path.md	5	h2
+doc	Как устроено	docs/path.md	6	h2
 doc	Пины на декабрь 2026: три штуки + тексты	docs/pinterest-dec2026.md	1	h1
 doc	Пин 1 — список тем (бумажная карточка, фото скетчбука на подоконнике)	docs/pinterest-dec2026.md	11	h2
 doc	Пин 2 — одна тема (акварель с чашками какао)	docs/pinterest-dec2026.md	22	h2

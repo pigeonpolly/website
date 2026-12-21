@@ -20,6 +20,7 @@
     menu: ['Account', 'Аккаунт', 'Konts'],
     admin: ['admin', 'админ', 'admins'],
     cabinet: ['Admin', 'Админка', 'Admin panelis'],
+    path: ['Polly’s Path', 'Путь Полли', 'Pollijas ceļš'],
     nTitle: ['Meet your bird! Now pick a nickname', 'Знакомься со своей птичкой! Теперь выбери ник', 'Iepazīsties ar savu putniņu! Tagad izvēlies segvārdu'],
     nTitleCat: ['You are a cat! Now pick a nickname', 'Ты котик! Теперь выбери ник', 'Tu esi kaķītis! Tagad izvēlies segvārdu'],
     nTitleCrow: ['You are a crow with a treasure! Now pick a nickname', 'Ты ворона с сокровищем! Теперь выбери ник', 'Tu esi vārna ar dārgumu! Tagad izvēlies segvārdu'],
@@ -255,7 +256,7 @@
           ${u.nick ? [['/bird/', '🪺', 'space'], ['/bird/#learn', '📚', 'learnT'], ['/bird/#room', '🏠', 'room'], ['/shop/', '🛍', 'shop']]
             .map(([h, i, k]) => `<a role="menuitem" href="${pre}${h}"><i aria-hidden="true">${i}</i>${t(k)}</a>`).join('') // учебники — на полке во вкладке «Учёба» (cabinet.js BOOK), конвертик — колокольчик 🔔 (news.js)
             :`<a role="menuitem" href="${pre}/challenge/">${t('nick')}</a>`}
-          ${u.admin ? `<hr><a role="menuitem" href="/admin/"><i aria-hidden="true">⚙</i>${t('cabinet')}</a>` : ''}
+          ${u.admin ? `<hr><a role="menuitem" href="/admin/"><i aria-hidden="true">⚙</i>${t('cabinet')}</a><a role="menuitem" href="/polly-path/"><i aria-hidden="true">🕊</i>${t('path')}</a>` : ''}
           <hr><button type="button" role="menuitem" data-out>${t('out')}</button>
         </div>`;
       if (u.admin && document.querySelector('[data-ppb-hidden]')) document.documentElement.classList.add('pp-admin');
@@ -400,7 +401,7 @@
     const go = () => window.PPEdit && window.PPEdit.toggle();
     if (window.PPEdit) go(); else { const sc = document.createElement('script'); sc.src = '/assets/site-edit.js'; sc.onload = go; document.head.appendChild(sc); }
   }
-  // админ-полоска (в полоске цифр над шапкой, её видит только админ): «✏️ Править страницу» и «⚙ В кабинете: …» — нужный раздел для этой страницы
+  // админ-полоска (в полоске цифр над шапкой, её видит только админ): «🕊 Путь Полли» (закрытая вики), «✏️ Править страницу» и «⚙ В кабинете: …» — нужный раздел для этой страницы
   function adminStrip() {
     const bar = document.querySelector('.statbar-in');
     if (!bar || bar.querySelector('.sb-adm') || /^\/admin\//.test(location.pathname)) return;
@@ -410,7 +411,7 @@
         [/^\/flock\//, '#birds', 'Птицы'], [/^\/(rain|potions)\//, '#games', 'Правила игр'], [/^\/bird\//, '#birds', 'Птицы'], [/^\/blog(-editor)?\//, '/blog-editor/', 'Блог']]
         .map(([re, h, n]) => re.test(path) && [h[0] === '#' ? '/admin/' + h : h, n]).find(Boolean) || ['/admin/', 'Входящие'];
     const box = document.createElement('span'); box.className = 'sb-adm';
-    box.innerHTML = `${document.querySelector('[data-ppb]') ? '<button type="button" data-sb-edit>✏️ Править страницу</button>' : ''}<a href="${href}">⚙ В кабинете: ${esc(name)}</a>`;
+    box.innerHTML = `<a href="/polly-path/">🕊 Путь Полли</a>${document.querySelector('[data-ppb]') ? '<button type="button" data-sb-edit>✏️ Править страницу</button>' : ''}<a href="${href}">⚙ В кабинете: ${esc(name)}</a>`;
     bar.prepend(box);
     const b = box.querySelector('[data-sb-edit]'); if (b) b.addEventListener('click', editPage);
   }
