@@ -11,8 +11,6 @@
     if (save) try { localStorage.setItem('pp_season', s); } catch (e) {}
     document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s ? 'true' : 'false'));
     document.querySelectorAll('.sea-b i').forEach(i => { i.style.background = COL[s]; });
-    const img = document.getElementById('v2-hero');
-    if (img) { img.srcset = `/images/v2/hero-${s}-900.jpg 900w, /images/v2/hero-${s}.jpg 1800w`; img.src = `/images/v2/hero-${s}.jpg`; }
   }
   document.querySelectorAll('.switch button').forEach(b => {
     (b.querySelector('i') || b).style.background = COL[b.dataset.s];
