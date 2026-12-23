@@ -26,7 +26,7 @@
   var KEY = 'pj-quiz-' + game.getAttribute('data-p');
   var dots = game.querySelectorAll('.pj-rf'), total = dots.length, bar = game.querySelector('.pj-bar i');
   var hint = game.querySelector('.pj-hint'), ask = game.querySelector('.pj-ask'), opts = ask.querySelector('.pj-opts');
-  var show = game.querySelector('.pj-show'), win = game.querySelector('.pj-win');
+  var show = game.querySelector('.pj-show'), win = game.querySelector('.pj-win'), again = game.querySelector('.pj-again');
   var got = {}, cur = null, busy = null;
   try { got = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { got = {}; }
   if (Array.isArray(got)) got = {};
@@ -42,6 +42,7 @@
     game.querySelectorAll('.pj-ok').forEach(function (e) { e.textContent = ok; });
     bar.style.width = (100 * ids.length / total) + '%';
     win.hidden = ids.length < total;
+    if (again) again.hidden = !ids.length;
     dots.forEach(function (b) {
       var i = b.getAttribute('data-i'), done = i in got;
       b.classList.toggle('ok', done && !!got[i]); b.classList.toggle('miss', done && !got[i]); b.classList.toggle('cur', i === cur);
@@ -71,6 +72,13 @@
     draw();
     busy = setTimeout(function () { if (cur === i) story(i); }, right ? 700 : 1400);
   }
+  // «Пройти снова» — видна, как только открыта хоть одна точка: ответы стираются, игра с начала (Алина 23.12)
+  if (again) again.addEventListener('click', function () {
+    clearTimeout(busy); got = {}; cur = null;
+    try { localStorage.removeItem(KEY); } catch (x) {}
+    view('hint'); draw(); dots[0].focus({ preventScroll: true });
+    var pic = game.querySelector('.pj-pic'); if (pic.getBoundingClientRect().top < 0) pic.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
   game.querySelector('.pj-tot').textContent = total;
   view('hint'); draw();
   game.addEventListener('click', function (e) {
