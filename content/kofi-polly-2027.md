@@ -29,6 +29,6 @@ This is a digital download: nothing will be shipped. For personal use only, plea
 **Теги:** new year, pigeon, watercolour, art print, printable, year of the goat, cozy, funny animals, ink drawing
 **Файлы для загрузки:** 6 PDF из папки polly-2027-print (у Алины, в публичный репозиторий не кладём)
 **Картинки товара:** polly-2027-print/kofi/polly-2027-kofi-1…6.jpg (1 — обложка)
-**Цена:** решает Алина.
-**Ko-fi:** — (ждём ссылку) → src/pages/polly-2027.html, кнопка с data-kofi в блоке #get
-**Важно:** ссылка на /polly-2027/ заработает для всех только после открытия страницы. До этого товар не публиковать или убрать строку со ссылкой.
+**Цена:** €14.99+ (Алина).
+**Ko-fi:** https://ko-fi.com/s/bc468ce88d (Алина 23.12.2026, от €14.99) — кнопка в блоке #get
+**Важно:** товар уже опубликован и ведёт на /polly-2027/, а страница пока закрыта для гостей — открыть.
