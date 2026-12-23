@@ -2,7 +2,6 @@
 (function () {
   const html = document.documentElement, lang = html.lang || 'en', L = { en: 0, ru: 1, lv: 2 }[lang] ?? 0;
   const pre = lang === 'en' ? '' : '/' + lang;
-  if (Date.now() >= Date.UTC(2026, 11, 30, 22, 1)) html.classList.add('cal27'); // календарь 2027 в магазине /prints/ — всем с 31.12.2026 00:01 по Риге (как CAL27_OPEN в worker/index.js)
   const COL = { winter: '#9E1B22', spring: '#BE2F3A', summer: '#1F7FAE', autumn: '#22405F' };
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

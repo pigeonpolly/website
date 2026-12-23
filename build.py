@@ -126,7 +126,7 @@ PAGES = [
      "Polly meets 2026: the New Year painting of Pigeon Polly, Sam, Milka the cat and the horse of the year by Alina Otkinska, with the story behind it and a game to find every reference."),
     ("polly-2027", "Polly meets 2027 · project", "polly-2027.html",
      "Polly meets 2027: the New Year painting of Pigeon Polly by Alina Otkinska, with the story behind it and a game to find every reference."),
-    # как сделан календарь 2027, который Алина дарит; до 31.12.2026 00:01 (Рига) открыт только ей — worker/index.js CAL27_OPEN, ссылка в меню — v2.js
+    # как сделан календарь 2027, который Алина дарит; открыт всем с 23.12.2026
     ("calendar-2027", "Calendar 2027 · how it was made", "calendar-2027.html",
      "How the 2027 wall calendar by Alina Otkinska was made: a hand-drawn ink and watercolour painting, photographed step by step from the first sketch to the print shop. Not AI, not stock."),
     ("freebies", "Freebies", "freebies.html",
@@ -151,7 +151,7 @@ PAGES = [
      "Wobbleland: an island of eleven towns drawn in pixels. Explore the interactive map and meet every town with Polly as your guide."),
 ]
 # готовые, но пока не открытые страницы: не попадают в sitemap
-UNLISTED = {"polly-2027", "blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop", "calendar-2027"}  # calendar-2027 — убрать отсюда после 1.01.2027 (тогда в sitemap и поиск)
+UNLISTED = {"polly-2027", "blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop"}
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
 V2 = {"polly-2026", "polly-2027", "", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
