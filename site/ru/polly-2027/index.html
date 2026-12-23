@@ -7,7 +7,6 @@
 <meta name="p:domain_verify" content="41461638610c02fdcf8386d46f7dd813">
 <title>Полли встречает 2027 · проект · Pigeon Polly Art Lab</title>
 <meta name="description" content="Polly meets 2027: the New Year painting of Pigeon Polly by Alina Otkinska, with the story behind it and a game to find every reference.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.pigeonpolly.com/ru/polly-2027/">
 <link rel="alternate" hreflang="en" href="https://www.pigeonpolly.com/polly-2027/"><link rel="alternate" hreflang="lv" href="https://www.pigeonpolly.com/lv/polly-2027/"><link rel="alternate" hreflang="ru" href="https://www.pigeonpolly.com/ru/polly-2027/"><link rel="alternate" hreflang="x-default" href="https://www.pigeonpolly.com/polly-2027/">
 <script>/* язык: последний выбранный в переключателе (pp_lang) — на всех следующих заходах */(function(){try{var h=document.documentElement.lang,s=localStorage.getItem('pp_lang');if(!s)localStorage.setItem('pp_lang',h);else if(s!==h){var a=document.querySelector('link[rel=alternate][hreflang="'+s+'"]'),u=a&&new URL(a.href);if(u&&u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem('pp_lang',a.getAttribute('hreflang'))}catch(e){}})})();</script>
@@ -124,15 +123,15 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/project.css?v=f2679e50">
+<link rel="stylesheet" href="/assets/project.css?v=2a779daf">
 <!-- /polly-2027/ — первый проект в новом формате (Алина 18.12.2026): история, игра «найди отсылки», процесс, палитра, серия, «забрать».
-     Пока только Алине (worker/index.js). Заглушки — .pj-ph с data-ph. Отсылки: .pj-rf (data-x/y в % от картины — поправить по готовой картине) + .pj-rt с текстом.
+     Открыта всем. Отсылки: .pj-rf (data-x/y в % от картины — поправить по готовой картине) + .pj-rt с текстом.
      Смыслы деталей — память «newyear-2027-art». docs/site.md «Проекты» -->
 <section data-ppb="polly-2027.1" class="pj-top"><div class="w">
   <div>
     <div><span class="pj-k">Проект · серия о Полли · тушь и акварель</span>
       <h1>Полли встречает <em>2027</em></h1></div>
-    <p class="pj-lead pj-ph" data-ph="заглушка · 2 строки от Алины">Шестая новогодняя картина с Полли. Год блекаутов, новой работы в офисе и ИИ, который без приглашения уселся к нам на кровать.</p>
+    <p class="pj-lead">Как и в прошлые годы, я сделала арт и для 2027-го. Это год Козы, и мы надеемся, что он принесёт много хорошего.</p>
   </div>
   <nav class="pj-sub" aria-label="On this page"><a href="#story">История</a><a href="#refs">Найти отсылки</a><a href="#process">Процесс</a><a href="#palette">Палитра</a><a href="#series">Вся серия</a><a href="#get">Забрать домой</a></nav>
 </div></section>
@@ -140,9 +139,8 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 <section data-ppb="polly-2027.2" class="pj-sec" id="story"><div class="w">
   <span class="pj-k">История</span>
   <h2>Как эта картина <em>появилась</em></h2>
-  <div class="pj-story pj-ph" data-ph="заглушка · история Алины (она напишет сама)">
-    <p>Здесь будет история Алины об этой картине: почему Полли, почему снова в кровати, каким был этот год.</p>
-    <p>Несколько коротких абзацев, при желании с фото между ними.</p>
+  <div class="pj-story">
+    <p>В этом году было много событий, и некоторые из них удостоились своей отсылки на картине.</p>
   </div>
 </div></section>
 
@@ -152,54 +150,66 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <p class="pj-lead">Каждая вещь на картине — что-то из моего года. Нажми на кружок и угадай, что она значит: верный ответ только один.</p>
   <div class="pj-gg pj-game" data-p="polly-2027">
     <div class="pj-pic">
-      <div class="pj-art pj-ph" data-ph="заглушка · финальная картина; точки поставить по ней">Здесь будет картина</div>
-      <button type="button" class="pj-rf" data-i="goat" style="left:66%;top:24%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="robot" style="left:44%;top:33%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="laptop" style="left:82%;top:57%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="lunch" style="left:22%;top:70%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="horse" style="left:88%;top:29%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="mask" style="left:30%;top:22%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="postcards" style="left:70%;top:58%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="fish" style="left:73%;top:46%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="norsk" style="left:8%;top:68%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="poe" style="left:18%;top:16%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="java" style="left:57%;top:10%" aria-label="Reference">?</button>
-      <button type="button" class="pj-rf" data-i="sam" style="left:52%;top:50%" aria-label="Reference">?</button>
+      <div class="pj-art" style="aspect-ratio:1600/1107"><img src="/images/polly-2027/art.jpg" alt="Голубь Полли встречает 2027 год в кровати с Сэмом, Милкой и роботом, рядом стоит коза, наряженная как ёлка" width="1600" height="1107" style="aspect-ratio:1600/1107"></div>
+      <button type="button" class="pj-rf" data-i="poe" style="left:22%;top:19.5%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="robot" style="left:50.8%;top:43%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="norsk" style="left:20%;top:75%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="tarot" style="left:4%;top:85%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="lunch" style="left:42%;top:92%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="badge" style="left:44%;top:56%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="dolls" style="left:57.5%;top:12%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="java" style="left:73%;top:5%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="goat" style="left:76.5%;top:33%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="horse" style="left:92%;top:23%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="makeup" style="left:93%;top:40%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="laptop" style="left:79%;top:67%" aria-label="Reference">?</button>
+      <button type="button" class="pj-rf" data-i="fish" style="left:95%;top:81%" aria-label="Reference">?</button>
     </div>
     <div class="pj-panel">
-      <b>Найдено <span class="pj-n">0</span> из <span class="pj-tot">12</span></b> · <span class="pj-sc">угадано с первого раза: <b class="pj-ok">0</b></span>
+      <b>Найдено <span class="pj-n">0</span> из <span class="pj-tot">13</span></b> · <span class="pj-sc">угадано с первого раза: <b class="pj-ok">0</b></span>
       <div class="pj-bar"><i></i></div>
       <div class="pj-stage" aria-live="polite">
         <div class="pj-hint"><h4>Нажми на кружок</h4><p>В каждом кружке спрятано что-то из моего года. Угадай, что это значит, и прочитай историю.</p></div>
         <div class="pj-ask" hidden><p class="pj-k">Что это значит?</p><div class="pj-opts"></div></div>
         <div class="pj-card pj-show" hidden></div>
       </div>
-      <div class="pj-win pj-ph" data-ph="заглушка · что дарим за все 12" hidden><h4>Все найдены!</h4><p class="pj-res"><b class="pj-ok">0</b> из 12 угадано с первого раза.</p><p>Маленький подарок: заставка на телефон с этой картиной.</p></div>
+      <div class="pj-win" hidden><h4>Все найдены!</h4><p class="pj-res"><b class="pj-ok">0</b> из 12 угадано с первого раза.</p><p>Маленький подарок: обои на телефон. Выбирай:</p><div class="pj-gift"><a href="/images/polly-2027/wallpaper-friends.jpg" download="polly-2027-friends.jpg"><img src="/images/polly-2027/t/wallpaper-friends.jpg" alt="" width="300" height="650" loading="lazy"><span>Полли, Сэм и робот</span></a><a href="/images/polly-2027/wallpaper-goat.jpg" download="polly-2027-goat.jpg"><img src="/images/polly-2027/t/wallpaper-goat.jpg" alt="" width="300" height="650" loading="lazy"><span>Коза, соло</span></a></div></div>
     </div>
     <div hidden>
-      <div class="pj-rt" data-i="goat"><ul class="pj-q"><li data-ok>2027 — год Козы</li><li>Настоящую ёлку съел кот</li><li>Этой зимой в моде козы</li></ul><h4>Коза года</h4><p>2027 — год Козы. А эта коза решила побыть нашей ёлкой.</p></div>
-      <div class="pj-rt" data-i="robot"><ul class="pj-q"><li data-ok>ИИ перешёл все границы</li><li>Новый робот-пылесос к Рождеству</li><li>Новый парень Полли</li></ul><h4>Робот Sel</h4><p>В этом году ИИ перешёл все границы. Вот он и сидит у нас в кровати, в маске Полли для сна.</p></div>
-      <div class="pj-rt" data-i="laptop"><ul class="pj-q"><li data-ok>Блекауты и кибератаки</li><li>Полли забыла оплатить счёт</li><li>Цифровой детокс на Новый год</li></ul><h4>Нет интернета, 2027</h4><p>Блекауты и кибератаки. Каждый год экран ноутбука рассказывает, каким был год: в прошлый раз там был балет.</p></div>
-      <div class="pj-rt" data-i="lunch"><ul class="pj-q"><li data-ok>Теперь работаю в офисе</li><li>Пикник в кровати</li><li>Полли на диете</li></ul><h4>Ланч-бокс</h4><p>Теперь работаю не из дома. Оставшийся салат едет со мной в офис.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины или убрать точку" data-i="horse"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Конь уходит</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt" data-i="mask"><ul class="pj-q"><li data-ok>Новогодняя маска Полли с 2023-го</li><li>Полли — супергерой</li><li>Сувенир из спа</li></ul><h4>Sweet dreams</h4><p>Эта маска для сна на Полли каждый Новый год с 2023-го.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="postcards"><ul class="pj-q"><li data-ok>Стоит у её кровати с 2023-го</li><li>Полли собирает марки</li><li>Письма Деду Морозу</li></ul><h4>Коробка с открытками</h4><p>Стоит у кровати Полли с 2023-го.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="fish"><ul class="pj-q"><li data-ok>Гостья с прошлогоднего стола</li><li>Новый питомец Полли</li><li>Ужин для кота</li></ul><h4>Рыба</h4><p>Гостья с прошлогоднего новогоднего стола.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="norsk"><ul class="pj-q"><li data-ok>Учу норвежский</li><li>Подарок от Деда Мороза</li><li>Полли спит на нём как на подушке</li></ul><h4>Учебник норвежского</h4><p>Учу норвежский. Полли тоже, потихоньку.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="poe"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Path of Exile</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · текст Алины" data-i="java"><ul class="pj-q"><li data-ok>[Alina’s answer]</li><li>[wrong answer 1]</li><li>[wrong answer 2]</li></ul><h4>Книги про Java</h4><p>Здесь будут слова Алины.</p></div>
-      <div class="pj-rt pj-ph" data-ph="заглушка · проверить смысл" data-i="sam"><ul class="pj-q"><li data-ok>Пришли в прошлом году и остались</li><li>Просто зашли мимоходом</li><li>Полли пригласила их по ошибке</li></ul><h4>Сэм и Милка</h4><p>Пришли в прошлом году и остались.</p></div>
+      <div class="pj-rt" data-i="poe"><ul class="pj-q"><li data-ok>Сэму в игре выпал очень редкий лут</li><li>Полли открыла свой паб</li><li>Соседи съезжают</li></ul><h4>Path of Exile</h4><p>В этом году чайка Сэм играл в Path of Exile и получил очень редкий лут.</p></div>
+      <div class="pj-rt" data-i="robot"><ul class="pj-q"><li data-ok>ИИ теперь привычен, как радио на кухне</li><li>Новый робот-пылесос к Рождеству</li><li>Новый парень Полли</li></ul><h4>Робот</h4><p>В этом году ИИ и роботизация скакнули так, что вообще непонятно, куда это всё приведёт. Но нельзя не заметить, что ИИ стал таким же привычным, как когда-то радио на кухне.</p></div>
+      <div class="pj-rt" data-i="norsk"><ul class="pj-q"><li data-ok>Учу норвежский</li><li>Подарок от Деда Мороза</li><li>Полли спит на нём как на подушке</li></ul><h4>Учебник норвежского</h4><p>Я активно учу норвежский.</p></div>
+      <div class="pj-rt" data-i="tarot"><ul class="pj-q"><li data-ok>Минутное увлечение, которое осталось</li><li>Полли готовится к вечеру покера</li><li>Очень нарядная закладка</li></ul><h4>Карты Таро</h4><p>Я практикую Таро. Думала, что это будет сиюминутное увлечение, но всё чаще к нему возвращаюсь.</p></div>
+      <div class="pj-rt" data-i="lunch"><ul class="pj-q"><li data-ok>Обед с собой в офис</li><li>Пикник в кровати</li><li>Полли на диете</li></ul><h4>Ланч-бокс</h4><p>Теперь я работаю в офисе, и приходится думать, что брать с собой на обед.</p></div>
+      <div class="pj-rt" data-i="badge"><ul class="pj-q"><li data-ok>У меня теперь работа офлайн</li><li>Полли забывает, как её зовут</li><li>Сувенир с птичьей конференции</li></ul><h4>Hello, Polly</h4><p>Да, я нашла работу офлайн.</p></div>
+      <div class="pj-rt" data-i="dolls"><ul class="pj-q"><li data-ok>Игрушки из двух блайнд-боксов</li><li>Портреты наших соседей</li><li>Шпионы, которых прислала коза</li></ul><h4>Две грустные милашки</h4><p>Я открыла два блайнд-бокса, а внутри оказались грустные игрушки-милашки.</p></div>
+      <div class="pj-rt" data-i="java"><ul class="pj-q"><li data-ok>Сэм занимается программированием</li><li>Кофе Полли на чёрный день</li><li>Путеводитель по острову Ява</li></ul><h4>Java</h4><p>Сэм активно занимается программированием.</p></div>
+      <div class="pj-rt" data-i="goat"><ul class="pj-q"><li data-ok>2027 — год Козы</li><li>Настоящую ёлку съел кот</li><li>Этой зимой в моде козы</li></ul><h4>Коза года</h4><p>2027 — год Козы, что тут ещё сказать.</p></div>
+      <div class="pj-rt" data-i="horse"><h4>В наших сердцах</h4><p>Этот год забрал несколько близких людей. Кепка и сумка на колёсах останутся в наших сердцах.</p></div>
+      <div class="pj-rt" data-i="makeup"><ul class="pj-q"><li data-ok>Освоенный макияж</li><li>Коробка конфет</li><li>Пуговицы для снеговика</li></ul><h4>Палетка теней</h4><p>В этом году я преуспела в макияже и неплохо набила в нём руку.</p></div>
+      <div class="pj-rt" data-i="laptop"><ul class="pj-q"><li data-ok>Блекауты и кибератаки</li><li>Полли забыла оплатить счёт</li><li>Цифровой детокс на Новый год</li></ul><h4>Нет интернета, 2027</h4><p>Постоянные блекауты и кибератаки.</p></div>
+      <div class="pj-rt" data-i="fish"><ul class="pj-q"><li data-ok>Кошкина игрушка на зарядке</li><li>Новый питомец Полли</li><li>Остатки ужина</li></ul><h4>Механическая рыба</h4><p>Кошка то и дело играла с механической рыбой. Да, теперь рыбу приходится заряжать.</p></div>
     </div>
   </div>
 </div></section>
 
-<section data-ppb="polly-2027.4" class="pj-sec" id="process"><div class="w pj-two">
-  <div class="pj-box"><span class="pj-k">Процесс</span><h2>От карандаша <em>к краскам</em></h2>
-    <p class="pj-lead">Фото настоящего листа, по дням и часам.</p>
-    <div class="pj-mini pj-ph" data-ph="заглушка · фото процесса от Алины"><div></div><div></div><div></div></div></div>
-  <div class="pj-box" id="palette"><span class="pj-k">Палитра</span><h2>Цвета <em>этой ночи</em></h2>
+<section data-ppb="polly-2027.4" class="pj-sec" id="process"><div class="w">
+  <span class="pj-k">Процесс</span><h2>От карандаша <em>к краскам</em></h2>
+  <p class="pj-lead">От первых линий до последних деталей: фото настоящего листа и неспешная прогулка по нему.</p>
+  <div class="pj-proc">
+    <video src="/images/polly-2027/process.mp4" poster="/images/polly-2027/process.jpg" width="720" height="1280" muted loop playsinline controls preload="none"></video>
+    <ol class="pj-steps">
+      <li><a href="/images/polly-2027/step-1.jpg" target="_blank" rel="noopener"><img src="/images/polly-2027/t/step-1.jpg" alt="" width="800" height="560" loading="lazy"><span>Первые линии</span></a></li>
+      <li><a href="/images/polly-2027/step-2.jpg" target="_blank" rel="noopener"><img src="/images/polly-2027/t/step-2.jpg" alt="" width="800" height="560" loading="lazy"><span>Все занимают места</span></a></li>
+      <li><a href="/images/polly-2027/step-3.jpg" target="_blank" rel="noopener"><img src="/images/polly-2027/t/step-3.jpg" alt="" width="800" height="560" loading="lazy"><span>Весь набросок карандашом</span></a></li>
+      <li><a href="/images/polly-2027/step-4.jpg" target="_blank" rel="noopener"><img src="/images/polly-2027/t/step-4.jpg" alt="" width="800" height="560" loading="lazy"><span>Стена, одеяло и Полли</span></a></li>
+      <li><a href="/images/polly-2027/step-5.jpg" target="_blank" rel="noopener"><img src="/images/polly-2027/t/step-5.jpg" alt="" width="800" height="560" loading="lazy"><span>Краски у козы и робота</span></a></li>
+      <li><a href="/images/polly-2027/art.jpg" target="_blank" rel="noopener"><img src="/images/polly-2027/t/art.jpg" alt="" width="800" height="553" loading="lazy"><span>Готово</span></a></li>
+    </ol>
+  </div>
+  <div class="pj-box" id="palette" style="margin-top:44px"><span class="pj-k">Палитра</span><h2>Цвета <em>этой ночи</em></h2>
     <p class="pj-lead">Шесть цветов с картины, чтобы нарисовать своё.</p>
-    <ul class="pj-pal pj-ph" data-ph="заглушка · цвета снять с картины"><li><i></i>#——</li><li><i></i>#——</li><li><i></i>#——</li><li><i></i>#——</li><li><i></i>#——</li><li><i></i>#——</li></ul></div>
+    <ul class="pj-pal"><li><i style="background:#483D5B"></i>#483D5B</li><li><i style="background:#415884"></i>#415884</li><li><i style="background:#A75285"></i>#A75285</li><li><i style="background:#FFB300"></i>#FFB300</li><li><i style="background:#DE430B"></i>#DE430B</li><li><i style="background:#ECB2D8"></i>#ECB2D8</li></ul></div>
 </div></section>
 
 <section data-ppb="polly-2027.5" class="pj-sec alt" id="series"><div class="w">
@@ -210,20 +220,20 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <li><img src="/images/bird/2022-pigeon-polly-celebrates-new-year-first-time-in-the-bed-800.jpg" alt="Polly celebrates New Year in bed, 2022" loading="lazy"><span>2022</span></li>
     <li><img src="/images/bird/2023-pigeon-polly-celebrates-new-year-800.jpg" alt="Polly celebrates New Year, 2023" loading="lazy"><span>2023</span></li>
     <li><img src="/images/bird/2025-pigeon-polly-celebrates-new-year-800.jpg" alt="Polly celebrates New Year, 2025" loading="lazy"><span>2025</span></li>
-    <li><img src="/images/bird/2026-pigeon-polly-sam-milka-cat-and-horse-of-the-year-celebrates-new-year-800.jpg" alt="Polly, Sam, Milka and the horse of the year, 2026" loading="lazy"><span>2026</span></li>
-    <li class="now"><div class="pj-im pj-ph" data-ph="заглушка"></div><span>2027</span></li>
+    <li><a href="/ru/polly-2026/"><img src="/images/bird/2026-pigeon-polly-sam-milka-cat-and-horse-of-the-year-celebrates-new-year-800.jpg" alt="Polly, Sam, Milka and the horse of the year, 2026" loading="lazy"></a><span>2026</span></li>
+    <li class="now"><img src="/images/polly-2027/t/art.jpg" alt="Полли, Сэм, Милка, робот и коза года, 2027" loading="lazy"><span>2027</span></li>
   </ul>
 </div></section>
 
 <section data-ppb="polly-2027.6" class="pj-sec" id="get"><div class="w">
-  <div class="pj-box pj-get pj-ph" data-ph="заглушка · продаём или «остаётся со мной»? решит Алина">
+  <div class="pj-box pj-get">
     <span class="pj-k">Забрать домой</span>
-    <h2>Эта картина <em>остаётся со мной</em></h2>
-    <p class="pj-lead" style="margin:0 auto">Но её можно отправить другу открыткой или следить за следующим проектом.</p>
-    <div class="pj-btns"><a class="btn pri" href="/ru/postcards/">Отправить открытку</a><a class="btn" href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Подписаться в Substack</a></div>
+    <h2>Распечатайте <em>на стену</em></h2>
+    <p class="pj-lead" style="margin:0 auto">Файл картины в высоком разрешении: A3, A5 и 5×7 дюймов, в RGB для домашнего принтера и в CMYK для типографии.</p>
+    <div class="pj-btns"><a class="btn pri" href="https://ko-fi.com/s/bc468ce88d" target="_blank" rel="noopener">Купить файл на Ko-fi</a><a class="btn" href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Подписаться в Substack</a></div>
   </div>
 </div></section>
-<script src="/assets/project.js?v=8b1ea5cd" defer></script>
+<script src="/assets/project.js?v=0439a60f" defer></script>
 
 </main>
 <footer class="ft2 ft3"><div class="w">
@@ -239,7 +249,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/" data-f>Челлендж дня</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="324">v324 · 23.12 11:42</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="327">v327 · 23.12 15:45</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>

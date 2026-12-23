@@ -151,13 +151,13 @@ PAGES = [
      "Wobbleland: an island of eleven towns drawn in pixels. Explore the interactive map and meet every town with Polly as your guide."),
 ]
 # готовые, но пока не открытые страницы: не попадают в sitemap
-UNLISTED = {"polly-2027", "blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop"}
+UNLISTED = {"blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop"}
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
 V2 = {"polly-2026", "polly-2027", "", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
 # ключ правок «Править страницу» (data-ppb): у новых страниц — прежний, с /preview/, чтобы сохранённые правки не потерялись
 EDIT_KEY = {"": "preview", "learn": "preview-learn", "books": "preview-guides", "sketchbook": "preview-about"}
-NOINDEX = {"norway/workshop", "polly-2027"}
+NOINDEX = {"norway/workshop"}
 # шапка варианта А (3 пункта: Projects · Sketchbook · About me, остальное — в подвале); при запуске — перенести в src/layout-v2*.html (docs/site.md «Проекты»)
 # адреса в шаблонах и словарях content/i18n остались с /preview/ — build.py меняет их на настоящие в готовой странице (v2_urls)
 V2_HOME = "/preview/"

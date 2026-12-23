@@ -1,28 +1,23 @@
 // Проекты (docs/site.md «Проекты»): фильтры сетки проектов (/new-home/) и игра «найди отсылки» на странице проекта (/polly-2027/).
 // Отсылки — кнопки .pj-rf[data-i] на картине; к каждой в скрытом .pj-rt[data-i]: 3 варианта .pj-q (верный — data-ok) и история h4+p (переводы — content/i18n). Ответы — localStorage pj-quiz-<проект>.
 (function () {
-  // фильтры: кнопка data-f (all, buy, free, game, polly) ↔ data-tags у карточки. Видно 4 карточки, остальные — кнопкой «Show all projects» (Алина 19.12: не удлинять страницу)
-  var fl = document.querySelector('.pj-fl'), more = document.querySelector('.pj-more button:not(.pj-less)'), less = document.querySelector('.pj-more .pj-less'), f = 'all', open = false, SHOW = 4;
+  // фильтры: кнопка data-f (all, buy, free, game, polly) ↔ data-tags у карточки. Видно 4 карточки, остальные — на /prints/, туда ведёт кнопка-ссылка (Алина 23.12)
+  var fl = document.querySelector('.pj-fl'), f = 'all', SHOW = 4;
   function grid() {
     var n = 0;
     document.querySelectorAll('.pj-grid .pj-c').forEach(function (c) {
       var on = f === 'all' || (' ' + c.getAttribute('data-tags') + ' ').indexOf(' ' + f + ' ') >= 0;
       if (on) n++;
-      c.hidden = !on || (!open && n > SHOW);
+      c.hidden = !on || n > SHOW;
     });
     var em = document.querySelector('.pj-grid .pj-empty'); if (em) em.hidden = n > 0;
-    if (more) { more.hidden = open || n <= SHOW; more.querySelector('span').textContent = '(' + n + ')'; }
-    if (less) less.hidden = !open || n <= SHOW;
   }
   if (fl) fl.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-f]'); if (!b) return;
-    f = b.getAttribute('data-f'); open = false;
+    f = b.getAttribute('data-f');
     fl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     grid();
   });
-  if (more) more.addEventListener('click', function () { open = true; grid(); });
-  // «Свернуть» — снова 4 карточки, вернуться к началу сетки (Алина 19.12)
-  if (less) less.addEventListener('click', function () { open = false; grid(); var g = document.getElementById('projects'); if (g && g.getBoundingClientRect().top < 0) g.scrollIntoView({ behavior: 'smooth' }); });
   if (fl) grid();
 
   var game = document.querySelector('.pj-game'); if (!game) return;
@@ -42,7 +37,7 @@
     show.classList.toggle('miss', !got[i]); view('show');
   }
   function draw() {
-    var ids = Object.keys(got), ok = ids.filter(function (k) { return got[k]; }).length;
+    var ids = Object.keys(got), ok = ids.filter(function (k) { return got[k] === 1; }).length;
     game.querySelectorAll('.pj-n').forEach(function (e) { e.textContent = ids.length; });
     game.querySelectorAll('.pj-ok').forEach(function (e) { e.textContent = ok; });
     bar.style.width = (100 * ids.length / total) + '%';
@@ -50,11 +45,13 @@
     dots.forEach(function (b) {
       var i = b.getAttribute('data-i'), done = i in got;
       b.classList.toggle('ok', done && !!got[i]); b.classList.toggle('miss', done && !got[i]); b.classList.toggle('cur', i === cur);
-      b.textContent = !done ? '?' : got[i] ? '✓' : '✗';
+      b.textContent = !done ? '?' : got[i] === 2 ? '♡' : got[i] ? '✓' : '✗';
     });
   }
   function openDot(i) {
     clearTimeout(busy); cur = i;
+    // точка без вариантов (.pj-q) — тихая: сразу история, без угадывания и счёта (got = 2)
+    if (!(i in got) && !rt(i).querySelector('.pj-q')) { got[i] = 2; try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (x) {} }
     if (i in got) { story(i); draw(); return; }
     opts.innerHTML = '';
     Array.prototype.slice.call(rt(i).querySelectorAll('.pj-q li')).sort(function () { return Math.random() - .5; }).forEach(function (li) {

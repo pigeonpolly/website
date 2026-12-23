@@ -240,13 +240,6 @@ async function pageFetch(req, env, url, p) {
     const u2 = new URL((wv[1] || '') + '/learn/watch/', url);
     return await sitePage(new Request(u2, req), env, u2);
   }
-  // проект /polly-2027/ — пока только Алине, до готового арта (docs/site.md «Проекты»)
-  if (/^\/(?:ru\/|lv\/)?polly-2027(?:\/index\.html)?\/?$/.test(p)) {
-    const u = env.DB ? await currentUser(req, env).catch(() => null) : null;
-    if (!(u && await isAdmin(u, env).catch(() => false))) {
-      return new Response(LOCKED, { status: 403, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' } });
-    }
-  }
   // /norway/workshop/ — личная «Мастерская» Room 811 (пустая комната для черновиков): открыта только Алине (как /norsk/avis)
   if (/^\/(?:ru\/|lv\/)?norway\/workshop(?:\/index\.html)?\/?$/.test(p)) {
     const u = env.DB ? await currentUser(req, env).catch(() => null) : null;
