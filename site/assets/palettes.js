@@ -364,7 +364,14 @@
       isAdmin().then(a => a && trash(f, () => delArt(p.key, f)));
       return f;
     };
-    added1().then(x => x.added.filter(p => p.gallery === name && !p.palette).reverse().forEach(p => gal.prepend(fig(p))));
+    added1().then(x => {
+      const own = x.added.filter(p => p.gallery === name && !p.palette).reverse(); if (!own.length) return;
+      own.forEach(p => gal.prepend(fig(p)));
+      // новые годы — первыми: по «(2027)» в подписи; без года — остаётся наверху; внутри года порядок прежний
+      const yr = f => +(f.querySelector('figcaption')?.textContent.match(/^\s*\((\d{4})\)/)?.[1] || 9999);
+      const figs = [...gal.querySelectorAll(':scope > figure')], srt = [...figs].sort((a, b) => yr(b) - yr(a));
+      if (srt.some((f, i) => f !== figs[i])) srt.forEach(f => gal.append(f));
+    });
     isAdmin().then(async a => {
       if (!a) return;
       const x = await added1();
