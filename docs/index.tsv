@@ -85,7 +85,7 @@ file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
 file	docs/retired.md	docs/retired.md	0	53 строк, 13 КБ
 file	docs/rooms.md	docs/rooms.md	0	34 строк, 12 КБ
 file	docs/shop.md	docs/shop.md	0	67 строк, 36 КБ
-file	docs/site.md	docs/site.md	0	260 строк, 111 КБ
+file	docs/site.md	docs/site.md	0	261 строк, 112 КБ
 file	docs/titos-cast.md	docs/titos-cast.md	0	48 строк, 7 КБ
 file	docs/titos.md	docs/titos.md	0	153 строк, 25 КБ
 file	docs/wobbleland.md	docs/wobbleland.md	0	42 строк, 13 КБ
@@ -269,7 +269,7 @@ file	src/pages/potions.html	src/pages/potions.html	0	11 строк, 1 КБ
 file	src/pages/preview-about.html	src/pages/preview-about.html	0	36 строк, 3 КБ
 file	src/pages/preview-guides.html	src/pages/preview-guides.html	0	20 строк, 1 КБ
 file	src/pages/preview-learn.html	src/pages/preview-learn.html	0	8 строк, 1 КБ
-file	src/pages/preview.html	src/pages/preview.html	0	65 строк, 8 КБ
+file	src/pages/preview.html	src/pages/preview.html	0	66 строк, 8 КБ
 file	src/pages/prints.html	src/pages/prints.html	0	88 строк, 7 КБ
 file	src/pages/privacy.html	src/pages/privacy.html	0	61 строк, 10 КБ
 file	src/pages/privacy.lv.html	src/pages/privacy.lv.html	0	61 строк, 10 КБ
@@ -7968,12 +7968,12 @@ doc	Учебник нидерландского /nederlands/ (личный)	docs
 doc	Учебник норвежского /norsk/ (личный)	docs/site.md	134	h2
 doc	Редизайн 2.0 (/preview/)	docs/site.md	167	h2
 doc	Проекты — ребрендинг «сайт вокруг проектов» (18.12.2026, вариант А)	docs/site.md	197	h2
-doc	Комнаты в шапке (16.11.2026)	docs/site.md	204	h2
-doc	Скетчбук /sketchbook/ (11.11.2026, была «Обо мне» /about/)	docs/site.md	210	h2
-doc	Главная: принты вместо бесплатных уроков (29.11.2026)	docs/site.md	220	h2
-doc	/learn/: курсы, шпаргалки, «для своих» (13.11.2026)	docs/site.md	226	h2
-doc	Нарисованные эмодзи	docs/site.md	240	h2
-doc	Подвал: отзыв Google	docs/site.md	247	h2
+doc	Комнаты в шапке (16.11.2026)	docs/site.md	205	h2
+doc	Скетчбук /sketchbook/ (11.11.2026, была «Обо мне» /about/)	docs/site.md	211	h2
+doc	Главная: принты вместо бесплатных уроков (29.11.2026)	docs/site.md	221	h2
+doc	/learn/: курсы, шпаргалки, «для своих» (13.11.2026)	docs/site.md	227	h2
+doc	Нарисованные эмодзи	docs/site.md	241	h2
+doc	Подвал: отзыв Google	docs/site.md	248	h2
 doc	Жители Воббленда для дел Титоса	docs/titos-cast.md	1	h1
 doc	Детектив Титос (этап 8)	docs/titos.md	1	h1
 doc	ТЗ (от Алины, этап 8)	docs/titos.md	3	h2

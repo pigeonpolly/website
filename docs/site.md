@@ -199,6 +199,7 @@ _Пункты перенесены дословно из docs/_claude-old.md (э
 - Пока только Алине: /new-home/ (src/pages/new-home.html) и /polly-2027/ (src/pages/polly-2027.html) — замок в worker/index.js (как calendar-2027), UNLISTED + NOINDEX; шапка — build.py `v3_layout` (V3), общий стиль/скрипт — project.css/js (`pj-*`).
 - Игра «найди отсылки» (Алина 18.12): точка `.pj-rf[data-i]` (left/top в % от картины) → 3 варианта `.pj-q` (верный — `li[data-ok]`) → история из `.pj-rt`; справа одно окно `.pj-stage` (подсказка/вопрос/история переключаются, страница не растёт); счёт «угадано с первого раза», localStorage `pj-quiz-<проект>`. Заглушки — `.pj-ph` с `data-ph` (жёлтая рамка).
 - Главная /new-home/ (19.12): сезонный фон как на старой главной (`.pano.pj-pano`, #v2-hero и data-sv меняет v2.js), в сетке видно 4 проекта, остальные — кнопкой «Show all projects (N)» (project.js `SHOW`).
+- **Новый проект — всегда первой карточкой в сетке на главной** (`.pj-grid` в src/pages/preview.html; Алина 23.12.2026) и на /prints/: сетки отдельные, сами не пополняются. 23.12 первым стоит календарь 2027.
 - Набор к запуску и что прислать — content/projects/polly-2027/README.md (+ facebook.md, pins.md, content/substack/2027-01-polly-meets-2027.md).
 
 ## Комнаты в шапке (16.11.2026)
