@@ -20,3 +20,10 @@
 2. Тексты — вместо заглушек (снять класс `pj-ph`), переводы через tools/i18n_add.py; палитру снять с картины (tools/palettes.py).
 3. Substack (DeepL близко к тексту) → `python3 tools/substack_html.py content/substack/2027-01-polly-meets-2027.md`; пост FB → Notion «📘 ENG Facebook Posts»; пины → `node tools/pins/…` по `pins.md`, Notion «🐸 ENG Media…».
 4. Запуск: /new-home/ → главная, шапка `v3_layout` → src/layout-v2*.html для всех страниц, убрать из UNLISTED/NOINDEX и замок в worker; карточка проекта в /prints/.
+
+## Сделано 23.12.2026 (локально, НЕ запушено)
+- Скан обработан: края, цвет теплее, стена и батарея темнее. Файлы печати A3/A5/5×7 (RGB + CMYK FOGRA39, вылет 3 мм) — у Алины, Downloads/polly-2027-print; в репозиторий не кладём (публичный).
+- /polly-2027/: картина, 12 точек по ней, палитра, 2027 в полке серии, блок «Print it for your wall» (кнопка ждёт ссылку Ko-fi). Текст товара — content/kofi-polly-2027.md.
+- Коробки Postcards на картине нет — вместо неё точка «Tarot cards» (заглушка).
+- Ждём Алину: пасхалки (Таро, конь, Exile, Java + проверить рыбу, Norsk, Сэма и Милку), история, 2 строки, фото процесса, подарок за 12, ссылка Ko-fi.
+- Полная сборка на компьютере Алины не проходит (Node не может писать site/assets/catalog.json) — перед пушем собрать полностью.
