@@ -1,23 +1,15 @@
-# Пины Pinterest — проект «Polly meets 2027» (ЗАГОТОВКА)
+# Пины «Polly meets 2027» — готовы 23.12.2026
 
-10 пинов 1000×1500, EN. Картинки делаются, когда придёт готовая картина (генератор `tools/pins/polly2027.js` по образцу `tools/pins/sub2612.js`).
-Все ведут на страницу проекта: `https://www.pigeonpolly.com/polly-2027/?utm_source=pinterest&utm_medium=pin&utm_campaign=polly2027`
-Notion — только «🐸 ENG Media Contet for Social Media» (память `notion-pins-db`), «Pinterest выставлено» = `__NO__`; доски — из существующих вариантов колонки.
-Правила: палитра — только стиль pins12 (память `palette-pin-style`); без пошаговых «как нарисовать»; арт «Город коз» не брать; бесплатное обещать только если правда лежит.
+№592–601: картинки site/images/social/card-0592…0601.jpg, тексты tools/pins/polly2027.json, генератор tools/pins/polly2027.py. Notion «🐸 ENG Media Contet for Social Media». Публикует Алина.
+Пина про коня нет: это память об ушедших, только со словами Алины.
 
-| № | Идея (картинка) | Pin Title | Pin Description (кратко) |
-|---|---|---|---|
-| 1 | Вся картина, кривая плашка «12 hidden references» | Can you find all 12 hidden stories in this painting? | A cozy New Year painting of Polly the pigeon. Every object stands for something from the artist’s year. Tap and find them all on the website. |
-| 2 | Крупно коза-ёлка | When the goat of the year decides to be the Christmas tree | 2027 is the year of the Goat… The whole painting and its story are on the website. |
-| 3 | Крупно робот в маске + Полли косится | POV: AI sat down on your bed uninvited | A funny New Year illustration about AI going past every boundary… |
-| 4 | Ноутбук «No internet 2027» | Every year the laptop screen tells what the year was about | 2026 — ballet, 2027 — no internet. Find the other references… |
-| 5 | Ланч-бокс с оливье | Relatable artist life: back to the office after New Year | The leftover salad goes to work with me… |
-| 6 | Полка серии 2022 → 2027 | Six years of painting the same New Year scene | Same bed, a little more company every year. See the whole series… |
-| 7 | Палитра (стиль pins12) «Colours of this night» | New Year night color palette from a watercolour painting | Six colours with HEX from the painting… |
-| 8 | 2026 vs 2027 рядом | Then the horse, now the goat: a yearly art tradition | … |
-| 9 | Деталь + «I hid twelve little stories in my painting» | Illustration with hidden meanings: a cozy art game | … |
-| 10 | Цитата Алины из истории на фоне детали | [строка из истории Алины] | … |
-
-## Допущения
-- Пин про коня (память) не делаем без слов Алины.
-- Доски предварительно: Cozy Christmas Aesthetic, Relatable Artist Memes, Aesthetic Color Palettes — сверить со схемой Notion перед загрузкой.
+- 592. Полли встречает 2027: Картина целиком: найди 14 историй — Cozy Christmas Aesthetic
+- 593. Полли встречает 2027: Мем: коза года вместо ёлки — Cozy Christmas Aesthetic
+- 594. Полли встречает 2027: Мем POV: робот в кровати забрал маску для сна — Relatable Artist Memes
+- 595. Полли встречает 2027: Мем: планы на Новый год — торт, кровать, нет интернета — Relatable Artist Memes
+- 596. Полли встречает 2027: Мем: праздники кончились, а салат нет (ланчбокс) — Relatable Artist Memes
+- 597. Полли встречает 2027: Серия: Новый год Полли 2022 → 2027 — Pigeon Aesthetic
+- 598. Полли встречает 2027: Палитра «Новогодняя ночь, фиолетовый и золото», 6 цветов — Aesthetic Color Palettes
+- 599. Полли встречает 2027: 2026 и 2027: год Лошади и год Козы — Comic Art & Illustration
+- 600. Полли встречает 2027: Процесс: от карандаша к акварели — Artist Studio & Aesthetic
+- 601. Полли встречает 2027: Печатный файл: картина в раме — Digital Art Prints

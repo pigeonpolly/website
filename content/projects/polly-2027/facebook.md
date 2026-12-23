@@ -1,15 +1,13 @@
-# Facebook EN — пост о проекте «Polly meets 2027» (ЗАГОТОВКА)
+# Facebook EN — пост о проекте «Polly meets 2027» (готов 23.12.2026)
 
-Правила (docs/growth.md «Facebook EN»): живой английский, крючок первой строкой, детали из картины, поворот, вопрос в конце, почти без эмодзи, 1–2 абзаца, ссылок в тексте нет («на сайте есть…»). Блок «Threads (RU)» — тот же текст по-русски, до 500 знаков.
-Куда: Notion «📘 ENG Facebook Posts», новый номер FB… — добавить, когда придут картина и история. Картинка — сама картина (без спойлеров с ответами).
+Notion «📘 ENG Facebook Posts», FB579. Картинка — сама картина: site/images/polly-2027/art.jpg. Публикует Алина.
 
-## Черновик (поправить по истории Алины)
-Every New Year, Polly the pigeon stays in bed. This is the sixth year I paint it, and the bed gets more crowded every time. This year a goat decided to be our Christmas tree, a robot sat down next to Polly and took her sleep mask, and the laptop just says “No internet”.
+## Facebook (EN)
+This year the goat is the Christmas tree. It has the star on its head, lights all around and a bit of straw in its mouth, and it looks as surprised about this as everyone else. I paint how Polly the pigeon meets the New Year in bed, and each time the bed gets more crowded. Now there is a robot in it too, and it has already taken the “Sweet dreams” sleep mask. A lot happened to me this year, and some of it earned its own place in the painting. The honey cake is there because we make one for the holidays, and I remember it from my earliest childhood. The lunch box is there because I work in an office now and have to think about what to take for lunch. There are 14 of these little references, all in ink and watercolour. On my website you can tap them one by one and guess what they mean. 2027 is the year of the Goat, and I hope it brings a lot of good.
 
-Every object here stands for something that happened to me this year. [поворот из истории Алины]. I hid twelve of them, and on my website you can tap each one and find out what it means. Which one did you spot first?
+What did you notice first?
+
+#newyear2027 #yearofthegoat #watercolorpainting #pigeonpolly
 
 ## Threads (RU)
-Каждый Новый год голубь Полли встречает в кровати. Рисую это шестой год, и с каждым годом в кровати теснее. В этот раз коза стала ёлкой, робот уселся рядом и забрал маску для сна, а на ноутбуке «Нет интернета». Каждая вещь здесь — что-то из моего года. [поворот]. Я спрятала двенадцать отсылок, на сайте можно нажать на каждую. Какую вы заметили первой?
-
-## Допущения
-- «Каждая вещь — что-то из моего года» и «12 отсылок» — по обсуждению 18.12; поправить, если число точек изменится.
+В этом году коза у нас вместо ёлки: звезда на голове, гирлянда, во рту солома. Каждый Новый год я рисую, как голубь Полли встречает его в кровати, и с каждым разом там теснее. Теперь там ещё и робот, и маску для сна он уже забрал. Медовик на картине, потому что мы печём его на праздники с моего детства. Ланчбокс, потому что я теперь работаю в офисе. Всего 14 отсылок, на сайте можно нажать на каждую и угадать, что она значит. Что вы заметили первым?
