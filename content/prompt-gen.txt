@@ -1,0 +1,263 @@
+# Колода /drawing-prompt-generator/: работы Алины, к каждой три темы. Сборка: python3 tools/prompt_gen.py → site/assets/prompt-gen-data.js
+# @ ключ | картинка (от site/images/) | ссылка | название EN | RU | LV | (необязательно) откуда брать цвета: x0,y0,x1,y1 в долях
+# строка темы: EN | RU | LV
+@ diploma | bird/2019-pigeon-polly-writing-diploma-800.jpg | /art-portfolio/bird/ | Polly writes a diploma | Полли пишет диплом | Pollijs raksta diplomdarbu
+A desk the night before a deadline | Стол в ночь перед сдачей | Galds naktī pirms termiņa
+Crumpled sweet wrappers | Смятые фантики | Saburzīti konfekšu papīrīši
+Someone lit only by a laptop | Кто-то в свете ноутбука | Kāds klēpjdatora gaismā
+@ muertos | bird/2022-pigeon-polly-celebrates-dia-de-muertos-800.jpg | /art-portfolio/bird/ | Día de Muertos | Día de Muertos | Día de Muertos
+A pet as a friendly skeleton | Питомец в виде доброго скелета | Mājdzīvnieks kā draudzīgs skelets
+A candle that has nearly burned out | Почти догоревшая свеча | Gandrīz izdegusi svece
+A border of repeating patterns | Рамка из повторяющихся узоров | Rāmis no rakstiem, kas atkārtojas
+@ ny22 | bird/2022-pigeon-polly-celebrates-new-year-first-time-in-the-bed-800.jpg | /art-portfolio/bird/ | New Year in bed, 2022 | Новый год в кровати, 2022 | Jaunais gads gultā, 2022
+Dinner in bed | Ужин в кровати | Vakariņas gultā
+A bowl of tangerines | Миска мандаринов | Bļoda ar mandarīniem
+A tired guest in a party hat | Усталый гость в праздничном колпаке | Noguris viesis svētku cepurē
+@ designer | bird/2022-pigeon-polly-graphic-designer-800.jpg | /art-portfolio/bird/ | Polly the graphic designer | Полли — графический дизайнер | Pollijs, grafikas dizaineris
+A pencil bigger than its owner | Карандаш больше своего хозяина | Zīmulis, lielāks par savu saimnieku
+Every tool from your drawer | Все инструменты из твоего ящика | Visi rīki no tavas atvilktnes
+A bird with brushes for a tail | Птица с кистями вместо хвоста | Putns ar otām astes vietā
+@ van | bird/2022-pigeon-polly-started-own-small-business-800.jpg | /art-portfolio/bird/ | Polly opens a business | Полли открывает своё дело | Pollijs atver savu biznesu
+A van that sells one strange thing | Фургон, где продают одну странную вещь | Busiņš, kurā pārdod vienu dīvainu lietu
+A chalkboard menu | Меню на грифельной доске | Ēdienkarte uz krīta tāfeles
+Ice cream on a roof | Мороженое на крыше | Saldējums uz jumta
+@ summer | bird/2022-pigeon-polly-summer-lover-800.jpg | /art-portfolio/bird/ | Polly loves summer | Полли любит лето | Pollijs mīl vasaru
+Someone reading under a huge hat | Кто-то читает под огромной шляпой | Kāds lasa zem milzīgas cepures
+A lifebuoy left on the sand | Спасательный круг на песке | Glābšanas riņķis smiltīs
+What is in your beach bag | Что лежит в твоей пляжной сумке | Kas ir tavā pludmales somā
+@ ny23 | bird/2023-pigeon-polly-celebrates-new-year-800.jpg | /art-portfolio/bird/ | New Year in bed, 2023 | Новый год в кровати, 2023 | Jaunais gads gultā, 2023
+A slice of cake with one bite missing | Надкусанный кусок торта | Iekosts kūkas gabals
+A bedside table with an alarm clock | Тумбочка с будильником | Naktsgaldiņš ar modinātāju
+A blanket with deep folds | Одеяло в глубоких складках | Sega ar dziļām krokām
+@ mars | bird/2023-pigeon-polly-thinking-about-relocation-to-mars-800.jpg | /art-portfolio/bird/ | Thinking about Mars | Мысли о переезде на Марс | Domas par pārcelšanos uz Marsu
+A garden on another planet | Сад на другой планете | Dārzs uz citas planētas
+A spacesuit for your pet | Скафандр для твоего питомца | Skafandrs tavam mājdzīvniekam
+The three things you would take to Mars | Три вещи, которые поедут с тобой на Марс | Trīs lietas, ko ņemtu līdzi uz Marsu
+@ bath | bird/2024-pigeon-polly-bath-relax-800.jpg | /art-portfolio/bird/ | Polly in the bath | Полли в ванне | Pollijs vannā
+A bathtub with feet of its own | Ванна на собственных ножках | Vanna ar savām kājām
+A rubber duck with a serious face | Резиновая уточка с серьёзным лицом | Gumijas pīlīte ar nopietnu seju
+Plants on a windowsill | Растения на подоконнике | Augi uz palodzes
+@ ny25 | bird/2025-pigeon-polly-celebrates-new-year-800.jpg | /art-portfolio/bird/ | New Year in bed, 2025 | Новый год в кровати, 2025 | Jaunais gads gultā, 2025
+A salad seen from above | Салат, вид сверху | Salāti, skats no augšas
+A page torn off a calendar | Оторванный лист календаря | No kalendāra noplēsta lapa
+Something green peeking in from the edge | Что-то зелёное выглядывает из-за края | Kaut kas zaļš, kas lūr no malas
+@ train | autumn-leaves/t/print.jpg | /autumn-leaves/ | Autumn leaves, a cup of tea | Осенние листья и чашка чая | Rudens lapas un tējas krūze
+What is inside the suitcase | Что лежит в чемодане | Kas ir čemodānā
+A window with fields running past | Окно, за которым бегут поля | Logs, aiz kura skrien lauki
+Someone wrapped in a blanket | Кто-то завёрнут в плед | Kāds ietinies segā
+@ paintwater | bird/2026-pigeon-polly-accidentaly-drinked-brush-watercolor-water-800.jpg | /art-portfolio/bird/ | Polly drank the paint water | Полли и вода от красок | Pollijs un krāsu ūdens | .02,.25,.95,.88
+Two cups that are easy to mix up | Две чашки, которые легко перепутать | Divas krūzes, kuras viegli sajaukt
+Your face after a wrong sip | Твоё лицо после неправильного глотка | Tava seja pēc nepareizā malka
+A tower far behind a window | Башня далеко за окном | Tornis tālu aiz loga
+@ fancy | bird/2026-pigeon-polly-fancy-life-800.jpg | /art-portfolio/bird/ | Fancy life | Красивая жизнь | Skaistā dzīve
+Animals on the morning bus | Звери в утреннем автобусе | Zvēri rīta autobusā
+Someone hidden behind a newspaper | Кто-то спрятался за газетой | Kāds paslēpies aiz avīzes
+A bag with a silly logo | Сумка с дурацким логотипом | Soma ar muļķīgu logotipu
+@ fired | bird/2026-pigeon-polly-fired-changing-remote-work-to-office-job-after-6-years-800.jpg | /art-portfolio/bird/ | Polly changes jobs | Полли меняет работу | Pollijs maina darbu
+Your whole job in one cardboard box | Вся твоя работа в одной коробке | Viss tavs darbs vienā kastē
+A spilled coffee cup | Опрокинутый стаканчик кофе | Apgāzta kafijas glāze
+A cactus that travels everywhere | Кактус, который везде ездит с хозяином | Kaktuss, kas visur ceļo līdzi
+@ hiding | bird/2026-pigeon-polly-is-hiding-something-800.jpg | /art-portfolio/bird/ | Polly is hiding something | Полли что-то скрывает | Pollijs kaut ko slēpj
+A mirror that shows too little | Зеркало, которое показывает не всё | Spogulis, kas parāda ne visu
+A dressing gown on a grand occasion | Халат для торжественного случая | Halāts svinīgam gadījumam
+A room lit by one torch | Комната при свете факела | Istaba lāpas gaismā
+@ busy | bird/2026-pigeon-polly-keeps-busy-living-800.jpg | /art-portfolio/bird/ | Polly keeps busy living | У Полли много дел | Pollijam daudz darāmā
+A washing machine in the middle of a cycle | Стиральная машина посреди стирки | Veļasmašīna mazgāšanas vidū
+A shelf of bottles and jars | Полка с флаконами и банками | Plaukts ar pudelēm un burciņām
+Old wallpaper with a repeating pattern | Старые обои с узором | Vecas tapetes ar rakstu
+@ ny26 | bird/2026-pigeon-polly-sam-milka-cat-and-horse-of-the-year-celebrates-new-year-800.jpg | /polly-2026/ | Polly meets 2026 | Полли встречает 2026 | Pollijs sagaida 2026
+A big guest in a small room | Большой гость в маленькой комнате | Liels viesis mazā istabā
+A cat asleep where it should not be | Кошка спит, где не положено | Kaķis guļ, kur nedrīkst
+A tree lit from the inside | Ёлка, которая светится изнутри | Egle, kas mirdz no iekšpuses
+@ seven | bird/2026-pigeon-polly-seven-years-later-800.jpg | /art-portfolio/bird/ | Seven years later | Семь лет спустя | Pēc septiņiem gadiem
+You, seven years from now | Ты через семь лет | Tu pēc septiņiem gadiem
+A wall of framed papers | Стена с бумагами в рамках | Siena ar ierāmētiem papīriem
+A mug that has seen everything | Кружка, которая всё повидала | Krūze, kas visu redzējusi
+@ ny27 | polly-2027/t/art.jpg | /polly-2027/ | Polly meets 2027 | Полли встречает 2027 | Pollijs sagaida 2027
+A robot at a family dinner | Робот за семейным ужином | Robots ģimenes vakariņās
+A goat dressed as a Christmas tree | Коза, наряженная ёлкой | Kaza, izpušķota kā eglīte
+Food packed in a lunch box | Еда в ланч-боксе | Ēdiens pusdienu kastītē
+@ postal | snail/2023-mr-chew-australian-postal-snail-introduction-800.jpg | /art-portfolio/snail/ | Mr. Chew, postal snail | Мистер Чу, почтовая улитка | Misters Čū, pasta gliemezis
+A letter that took ten years to arrive | Письмо, которое шло десять лет | Vēstule, kas ceļoja desmit gadus
+A road sign in the middle of nowhere | Дорожный указатель посреди пустоты | Ceļrādītājs nekurienes vidū
+A parcel tied with string | Посылка, перевязанная бечёвкой | Ar auklu pārsieta paka
+@ coffeepot | snail/2023-mr-chew-coffee-passion-800.jpg | /art-portfolio/snail/ | Coffee passion | Кофейная страсть | Kafijas kaislība
+A snail with a new kind of shell | Улитка с необычным панцирем | Gliemezis ar neparastu čaulu
+Coffee stains turned into animals | Кофейные пятна, которые стали зверями | Kafijas traipi, kas kļuvuši par zvēriem
+A glass jug with light in it | Стеклянный кувшин, полный света | Stikla krūka, pilna gaismas
+@ delivery | snail/2023-mr-chew-delivery-800.jpg | /art-portfolio/snail/ | Mr. Chew delivery | Доставка мистера Чу | Mistera Čū piegāde
+Something heavy held up by balloons | Что-то тяжёлое на воздушных шарах | Kaut kas smags, ko nes baloni
+Clouds in only two colours | Облака только двумя цветами | Mākoņi tikai divās krāsās
+A courier who is afraid of heights | Курьер, который боится высоты | Kurjers, kuram bail no augstuma
+@ spotlight | snail/2023-mr-chew-lgbtq-edition-800.jpg | /art-portfolio/snail/ | Mr. Chew on stage | Мистер Чу на сцене | Misters Čū uz skatuves
+A singer in a single spotlight | Певец в луче прожектора | Dziedātājs prožektora gaismā
+A rainbow on something round | Радуга на чём-то круглом | Varavīksne uz kaut kā apaļa
+A microphone and its long cable | Микрофон и его длинный провод | Mikrofons un tā garais vads
+@ pumpkinpot | snail/2024-halloween-edition-800.jpg | /art-portfolio/snail/ | Halloween edition | Хэллоуинский выпуск | Helovīna izlaidums
+Soup cooked inside a pumpkin | Суп, сваренный в тыкве | Zupa, kas vārīta ķirbī
+A hat with a personality | Шляпа с характером | Cepure ar raksturu
+A caramel apple | Яблоко в карамели | Ābols karamelē
+@ sack | snail/2024-mr-chew-celebrates-new-year-800.jpg | /art-portfolio/snail/ | Mr. Chew celebrates New Year | Мистер Чу встречает Новый год | Misters Čū sagaida Jauno gadu
+A sack with too many presents | Мешок, где слишком много подарков | Maiss, kurā par daudz dāvanu
+A string of lights in a knot | Спутанная гирлянда | Sapinusies lampiņu virtene
+A scarf that is far too long | Слишком длинный шарф | Pārāk gara šalle
+@ dnd | snail/2024-mr-chew-dnd-edition-800.jpg | /art-portfolio/snail/ | Mr. Chew plays D&D | Мистер Чу играет в D&D | Misters Čū spēlē D&D
+A cauldron that boils over | Котёл, который бежит через край | Katls, kas vārās pāri malām
+A potion and its label | Зелье и его этикетка | Mikstūra un tās etiķete
+A dice with something living inside | Игральный кубик, в котором кто-то живёт | Spēļu kauliņš, kurā kāds dzīvo
+@ gardening | snail/2024-mr-chew-gardening-edition-800.jpg | /art-portfolio/snail/ | Mr. Chew the gardener | Мистер Чу — садовник | Misters Čū, dārznieks
+A croissant in the wrong place | Круассан не на своём месте | Kruasāns nepareizajā vietā
+Garden tools hanging on a wall | Садовые инструменты на стене | Dārza rīki pie sienas
+A cactus with a mood | Кактус с настроением | Kaktuss ar garastāvokli
+@ candy | snail/2024-mr-chew-rainbow-candy-edition-800.jpg | /art-portfolio/snail/ | Rainbow candy | Радужная карамель | Varavīksnes konfekte
+A unicorn made from another animal | Единорог из другого животного | Vienradzis no cita dzīvnieka
+Your favourite sweet, very large | Твоя любимая сладость, очень крупно | Tavs mīļākais saldums, ļoti liels
+A tail made of a rainbow | Хвост из радуги | Aste no varavīksnes
+@ steampunk | snail/2024-mr-chew-steamphunk-edition-800.jpg | /art-portfolio/snail/ | Steampunk Mr. Chew | Стимпанк мистер Чу | Stimpanka misters Čū
+A machine that does something useless | Машина, которая делает что-то бесполезное | Mašīna, kas dara kaut ko nevajadzīgu
+Pipes, valves and one light bulb | Трубы, вентили и одна лампочка | Caurules, ventiļi un viena spuldzīte
+Smoke with a funny shape | Дым смешной формы | Smieklīgas formas dūmi
+@ latte | snail/2025-mr-chew-opened-pumpkin-spice-latte-season-800.jpg | /art-portfolio/snail/ | Pumpkin spice season | Сезон тыквенного латте | Ķirbju latte sezona
+A drink with far too much cream | Напиток, где слишком много сливок | Dzēriens ar pārāk daudz putukrējuma
+A pumpkin in a denim jacket | Тыква в джинсовой куртке | Ķirbis džinsa jakā
+A spider web and its owner | Паутина и её хозяин | Zirnekļtīkls un tā saimnieks
+@ travel | snail/2025-mr-chew-travel-edition-can-you-find-polly-800.jpg | /art-portfolio/snail/ | Mr. Chew travels | Мистер Чу путешествует | Misters Čū ceļo
+A suitcase with someone living in it | Чемодан, в котором кто-то живёт | Čemodāns, kurā kāds dzīvo
+A map of your walk to the shop | Карта твоей дороги до магазина | Karte ar tavu ceļu uz veikalu
+Stickers from places that do not exist | Наклейки из мест, которых нет | Uzlīmes no vietām, kuru nav
+@ retired | snail/2025-sometimes-mr-chew-wants-to-be-retired-800.jpg | /art-portfolio/snail/ | Mr. Chew wants to retire | Мистер Чу хочет на пенсию | Misters Čū grib pensijā
+A basket of green apples | Корзина зелёных яблок | Grozs ar zaļiem āboliem
+Knitting that got out of hand | Вязание, которое вышло из-под контроля | Adījums, kas izgājis no rokām
+You at eighty | Ты в восемьдесят лет | Tu astoņdesmit gados
+@ press | sketchbook/sketchbook-11-800.jpg | /art-portfolio/sketchbook/ | Coffee press | Рычажная кофеварка | Sviras kafijas automāts | .4,.2,.74,.85
+One kitchen gadget, all its parts | Один кухонный прибор со всеми деталями | Viena virtuves ierīce ar visām detaļām
+A polka-dot cup | Чашка в горошек | Punktaina krūzīte
+Something made of shiny metal | Что-то из блестящего металла | Kaut kas no spīdīga metāla
+@ cafe | sketchbook/sketchbook-12-800.jpg | /art-portfolio/sketchbook/ | At the café | В кафе | Kafejnīcā | .22,.2,.9,.92
+The counter of your favourite café | Стойка твоего любимого кафе | Tavas mīļākās kafejnīcas lete
+Your table right now, seen from your seat | Твой стол прямо сейчас, с твоего места | Tavs galds tieši tagad, no tavas vietas
+A room where only the wall has colour | Комната, где раскрашена только стена | Istaba, kur krāsaina ir tikai siena
+@ kitchen | sketchbook/sketchbook-13-800.jpg | /art-portfolio/sketchbook/ | Something is frying | Что-то жарится | Kaut kas cepas | .2,.2,.88,.82
+Something frying in a pan | Что-то жарится на сковороде | Kaut kas cepas pannā
+Three bottles standing in a row | Три бутылки в ряд | Trīs pudeles rindā
+Kitchen tiles, each one different | Кухонная плитка, и каждая разная | Virtuves flīzes, katra citāda
+@ merida | sketchbook/sketchbook-14-800.jpg | /art-portfolio/sketchbook/ | A street in Mérida | Улица в Мериде | Iela Meridā | .05,.1,.92,.85
+A bright wall and a grey pavement | Яркая стена и серый тротуар | Spilgta siena un pelēka ietve
+Someone sitting on the kerb | Кто-то сидит на бордюре | Kāds sēž uz ietves malas
+A window with a patterned grille | Окно с узорной решёткой | Logs ar rakstainām restēm
+@ berries | sketchbook/sketchbook-15-800.jpg | /art-portfolio/sketchbook/ | Autumn berries | Осенние ягоды | Rudens ogas
+Berries on a dark background | Ягоды на тёмном фоне | Ogas uz tumša fona
+One leaf that has dried and curled | Один засохший скрученный лист | Viena izkaltusi, sarullējusies lapa
+A branch from your last walk | Ветка с твоей последней прогулки | Zars no tavas pēdējās pastaigas
+@ forest | sketchbook/sketchbook-16-800.jpg | /art-portfolio/sketchbook/ | Wild strawberries | Земляника | Meža zemenes
+One red thing in a green place | Одно красное пятно в зелёном месте | Viens sarkans plankums zaļā vietā
+Ferns with soft edges | Папоротник с мягкими краями | Papardes ar mīkstām malām
+What a beetle sees in the grass | Что видит жук в траве | Ko vabole redz zālē
+@ persimmon | sketchbook/sketchbook-17-800.jpg | /persimmon/ | Persimmons | Хурма | Hurmas | .2,.15,.8,.76
+The same fruit from six sides | Один и тот же фрукт с шести сторон | Viens un tas pats auglis no sešām pusēm
+Something orange on something blue | Что-то оранжевое на чём-то синем | Kaut kas oranžs uz kaut kā zila
+The last thing that made you cry | Из-за чего были последние слёзы | Kas tevi pēdējo reizi saraudināja
+@ table | sketchbook/sketchbook-18-800.jpg | /art-portfolio/sketchbook/ | New Year table | Новогодний стол | Jaungada galds | .17,.15,.85,.88
+A festive table, one dish at a time | Праздничный стол, блюдо за блюдом | Svētku galds, ēdiens pēc ēdiena
+A sparkler in the dark | Бенгальский огонь в темноте | Brīnumsvecīte tumsā
+A cat attacking a decoration | Кот нападает на украшение | Kaķis uzbrūk rotājumam
+@ tube | sketchbook/sketchbook-19-800.jpg | /art-portfolio/sketchbook/ | A tube of paint | Тюбик краски | Krāsas tūbiņa | .25,.35,.8,.72
+A squeezed-out tube | Выдавленный тюбик | Izspiesta tūbiņa
+One small thing and its shadow | Одна маленькая вещь и её тень | Viena maza lieta un tās ēna
+Your most used tool | Инструмент, который чаще всего в твоих руках | Tavs visbiežāk lietotais rīks
+@ port | sketchbook/sketchbook-20-800.jpg | /art-portfolio/sketchbook/ | A road and a striped tower | Дорога и полосатая башня | Ceļš un svītrains tornis | .2,.28,.8,.8
+A lighthouse where there is no sea | Маяк там, где нет моря | Bāka tur, kur nav jūras
+The road you know by heart | Дорога, знакомая наизусть | Ceļš, ko zini no galvas
+Wires against the sky | Провода на фоне неба | Vadi pret debesīm
+@ cup | sketchbook/sketchbook-21-800.jpg | /art-portfolio/sketchbook/ | A cup of brushes | Чашка с кистями | Krūze ar otām
+A cup that holds anything but tea | Чашка, в которой что угодно, кроме чая | Krūze, kurā ir viss, tikai ne tēja
+Old brushes with messy hair | Старые растрёпанные кисти | Vecas, izspūrušas otas
+A moustache on something without a face | Усы на том, у чего нет лица | Ūsas kaut kam, kam nav sejas
+@ rooster | sketchbook/sketchbook-22-800.jpg | /art-portfolio/sketchbook/ | Rooster lollipop | Петушок на палочке | Gailītis uz kociņa | .32,.36,.75,.85
+A sweet from your childhood | Сладость из детства | Saldums no bērnības
+Something see-through | Что-то прозрачное | Kaut kas caurspīdīgs
+A snack that looks like an animal | Еда в форме животного | Ēdiens dzīvnieka formā
+@ snowwindow | sketchbook/sketchbook-5-800.jpg | /art-portfolio/sketchbook/ | Coffee and snow | Кофе и снег | Kafija un sniegs | .2,.2,.82,.8
+A tiny house in a lot of snow | Крошечный дом среди снега | Maza mājiņa lielā sniegā
+Breakfast by the window | Завтрак у окна | Brokastis pie loga
+One candle and what it lights up | Одна свеча и всё, что она освещает | Viena svece un viss, ko tā apgaismo
+@ banana | sketchbook/sketchbook-6-800.jpg | /art-portfolio/sketchbook/ | Banana on wheels | Банан на колёсах | Banāns uz riteņiem | .25,.22,.8,.8
+A fruit on wheels | Фрукт на колёсах | Auglis uz riteņiem
+Something parked in the wrong place | Что-то припарковано не там | Kaut kas novietots nepareizā vietā
+A vehicle built from your lunch | Транспорт из твоего обеда | Transports no tavām pusdienām
+@ roofs | sketchbook/sketchbook-7-800.jpg | /art-portfolio/sketchbook/ | Roofs and towers | Крыши и башни | Jumti un torņi
+Roofs with antennas | Крыши с антеннами | Jumti ar antenām
+The highest building you can see | Самое высокое здание, которое тебе видно | Augstākā ēka, ko tu redzi
+A big sky over a small town | Большое небо над маленьким городом | Lielas debesis virs mazas pilsētas
+@ house | sketchbook/sketchbook-8-800.jpg | /art-portfolio/sketchbook/ | An old house | Старый дом | Veca māja | .34,.38,.72,.88
+A house that leans a little | Дом, который немного покосился | Māja, kas mazliet sasvērusies
+Who lives behind that window | Кто живёт за этим окном | Kas dzīvo aiz tā loga
+Chimneys, as many as you like | Печные трубы, сколько захочется | Skursteņi, cik vien gribas
+@ evening | sketchbook/sketchbook-9-800.jpg | /art-portfolio/sketchbook/ | A quiet evening | Тихий вечер | Kluss vakars | .22,.18,.8,.88
+Someone in the doorway with a snack | Кто-то в дверях с едой | Kāds durvīs ar uzkodu
+A shelf of books you have not read | Полка непрочитанных книг | Plaukts ar neizlasītām grāmatām
+Two people busy with different things | Двое, и каждый занят своим | Divi cilvēki, katrs ar savu nodarbi
+@ poirot | sketchbook/sketchbook-10-800.jpg | /art-portfolio/sketchbook/ | Hercule Poirot | Эркюль Пуаро | Erkils Puaro
+A moustache worth a portrait | Усы, достойные портрета | Ūsas, kas pelnījušas portretu
+Your favourite detective | Твой любимый детектив | Tavs mīļākais detektīvs
+A hat and nothing under it | Шляпа, под которой никого | Cepure, zem kuras neviena nav
+@ pumpkinblue | halloween/halloween-in-blue-800.jpg | /art-portfolio/halloween/ | Pumpkin in blue | Тыква в голубом | Ķirbis zilā
+A vegetable in its best clothes | Овощ в лучшем наряде | Dārzenis savās labākajās drēbēs
+An old oval portrait | Старинный овальный портрет | Sens ovāls portrets
+A collar with lace | Кружевной воротник | Mežģīņu apkakle
+@ pumpkinlady | halloween/halloween-lady-800.jpg | /art-portfolio/halloween/ | Pumpkin lady | Тыквенная леди | Ķirbju lēdija
+A golden frame with a surprise inside | Золотая рама с сюрпризом | Zelta rāmis ar pārsteigumu
+A dress for a pumpkin ball | Платье для тыквенного бала | Kleita ķirbju ballei
+The family portrait nobody hangs up | Семейный портрет, который никто не вешает | Ģimenes portrets, ko neviens nekar pie sienas
+@ pumpkinpoirot | halloween/halloween-poirot-800.jpg | /art-portfolio/halloween/ | Pumpkin Poirot | Тыква Пуаро | Ķirbis Puaro
+A detective made of food | Детектив из еды | Detektīvs no ēdiena
+A walking stick with a bird on it | Трость с птицей | Spieķis ar putnu
+Something with a very smug face | Что-то с очень довольным лицом | Kaut kas ar ļoti pašapmierinātu seju
+@ titos | detective/2024-detective-mr-titos-in-the-office-late-night-800.jpg | /art-portfolio/detective/ | Detective Titos works late | Детектив Титос работает допоздна | Detektīvs Titoss strādā vēlu
+A desk under one lamp | Стол под одной лампой | Galds zem vienas lampas
+A clue somebody missed | Улика, которую не заметили | Pierādījums, ko kāds palaidis garām
+A board with strings and photos | Доска с нитками и фотографиями | Tāfele ar diegiem un fotogrāfijām
+@ rolleicord | rolleicord/t/print.jpg | /rolleicord/ | Rolleicord | Rolleicord | Rolleicord
+An old camera with its strap | Старый фотоаппарат с ремешком | Vecs fotoaparāts ar siksniņu
+A machine surrounded by splashes | Механизм среди брызг краски | Mehānisms krāsu šļakatās
+The last photo in your phone | Последнее фото в твоём телефоне | Pēdējā fotogrāfija tavā telefonā
+@ street | calendar-2027/t/11.jpg | /calendar-2027/ | A whole year on one street | Целый год на одной улице | Viss gads vienā ielā | .06,.05,.96,.95
+A house where every window has a story | Дом, где у каждого окна своя история | Māja, kur katram logam savs stāsts
+One street, half in snow and half in summer | Улица: половина в снегу, половина летом | Iela: puse sniegā, puse vasarā
+A neighbour you only see through the window | Сосед, которого видно только в окне | Kaimiņš, kuru redzi tikai logā
+@ breakfast | world-breakfasts/t/01.jpg | /world-breakfasts/ | World Breakfasts | Завтраки мира | Pasaules brokastis | .2,.16,.78,.86
+Your breakfast today | Твой сегодняшний завтрак | Tavas šodienas brokastis
+Kitchen tools hanging on a wall | Кухонная утварь на стене | Virtuves rīki pie sienas
+A breakfast from a country you have never visited | Завтрак страны, где тебе ещё не довелось побывать | Brokastis no valsts, kurā vēl neesi viesojies
+@ takesover | prompt-gen/takes-over.jpg | /art-portfolio/bird/ | Polly takes over | Полли берёт всё в свои руки | Pollijs ņem visu savās rokās | .04,.08,.95,.93
+Someone painting the season by hand | Кто-то красит время года вручную | Kāds ar otu pārkrāso gadalaiku
+A bucket with something odd inside | Ведро с чем-то странным | Spainis ar kaut ko dīvainu
+A snowman who came too early | Снеговик, который пришёл слишком рано | Sniegavīrs, kas atnācis par agru
+@ halloweenbath | prompt-gen/halloween-bath.jpg | /art-portfolio/bird/ | Polly is ready for Halloween | Полли и Хэллоуин | Pollijs un Helovīns
+A costume that is still drying | Костюм, который ещё сохнет | Kostīms, kas vēl žūst
+A bathroom at midnight | Ванная комната в полночь | Vannasistaba pusnaktī
+A pumpkin used as a lamp | Тыква вместо лампы | Ķirbis lampas vietā
+# не в колоде: - файл или ключ | почему
+- bird/2023-pigeon-polly-against-war-800.jpg | работа о войне, не для игры
+- bird/2026-pigeon-polly-and-rat-tuna-are-scared-of-last-news-about-drones-and-hantavirus-800.jpg | комикс, много текста
+- snail/2023-mr-chew-be-careful-on-the-road-800.jpg | похожа на другие работы с улиткой
+- snail/2023-mr-chew-be-careful-on-the-road-ii-800.jpg | похожа на другие работы с улиткой
+- snail/2023-mr-chew-booklyne-nine-nine-edition-800.jpg | по мотивам чужого сериала
+- snail/2023-mr-chew-halloween-edition-800.jpg | хэллоуинская улитка уже есть
+- snail/2023-mr-chew-take-away-coffee-800.jpg | кофейная улитка уже есть
+- snail/2024-mr-chew-celebrates-valentines-day-800.jpg | можно добавить к февралю
+- sketchbook/sketchbook-1-800.jpg | быстрые портреты людей
+- sketchbook/sketchbook-2-800.jpg | быстрые портреты людей
+- sketchbook/sketchbook-3-800.jpg | мелкие наброски, не видно на карточке
+- sketchbook/sketchbook-4-800.jpg | узкая панорама, мелко
+- halloween/halloween-cup-800.jpg | обрезанный файл
+- palette-book/t/cover.jpg | обложка из работ, которые уже в колоде
+- persimmon/t/cover.jpg | хурма есть отдельной картиной
+- polly-2027/t/card.jpg | та же работа, что polly-2027/t/art.jpg
+- world-breakfasts/01.jpg | та же работа, что world-breakfasts/t/01.jpg
+- bird/2027-pigeon-polly-sam-robot-and-goat-of-the-year-celebrates-new-year-800.jpg | та же работа, что polly-2027/t/art.jpg
+- bird/2025-pigeon-polly-romantizing-coffee-and-trains-in-autumn-vibes-800.jpg | та же работа, что autumn-leaves/t/print.jpg
+- art-mx2s859hg86 | в колоде: takesover
+- art-mx2s3xztg9x | в колоде: takesover
+- art-mwevgqe55j9 | в колоде: halloweenbath
+- art-mwdfqztpxlk | в колоде: halloweenbath

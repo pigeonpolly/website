@@ -1,35 +1,38 @@
 <link rel="stylesheet" href="/assets/prompt-gen.css">
-<!-- генератор тем для рисования: ссылка только в подвале, трафик извне (Алина, 24.12.2026). Цвета — из картин Алины; ведёт к артам и Substack. Всё рисует site/assets/prompt-gen.js -->
+<!-- «Вытяни картину»: колода работ Алины, под картиной три темы и три палитры. Ссылка только в подвале, трафик извне (Алина, 24.12.2026). Колода — content/prompt-gen.txt → tools/prompt_gen.py; рисует site/assets/prompt-gen.js -->
 <section class="ls dpg"><div class="w">
   <div class="dpg-hd"><h1>Drawing prompt <em>generator</em></h1>
-    <p>Press the button and get something to draw, with three colours taken from one of my paintings.</p></div>
-  <div class="dpg-app" id="dpg-app"><p class="dpg-wait">Shuffling the ideas…</p></div>
+    <p>Pull a card. You get one of my paintings, three things to draw that go with it, and three palettes taken from it.</p></div>
+  <div class="dpg-app" id="dpg-app"><p class="dpg-wait">Shuffling the deck…</p></div>
   <aside class="dpg-sub"><div><h2>I paint too, <em>and write about it</em></h2>
     <p>New paintings, the stories behind them and what went wrong on the way. My letters are on Substack.</p></div>
     <a class="btn pri" href="https://pigeonpolly.substack.com/?utm_source=site&amp;utm_medium=prompt-generator" target="_blank" rel="noopener">Read my letters</a></aside>
   <div class="dpg-more">
     <div><h2>Twelve ideas <em>if you’d rather pick</em></h2>
       <ul>
-        <li>Your mug, with whatever is left in it</li>
-        <li>A pigeon waiting for a tram</li>
-        <li>One shoe, drawn without lifting the pen</li>
-        <li>The view from the nearest window</li>
-        <li>A lemon that is having a bad day</li>
-        <li>Your keys and everything attached to them</li>
-        <li>A cat in the wrong place</li>
-        <li>An old camera on a messy desk</li>
-        <li>Breakfast on another planet</li>
-        <li>A plant that needs watering</li>
-        <li>Somebody asleep on a train</li>
-        <li>A very small house with one lit window</li>
+        <li>What is inside the suitcase</li>
+        <li>A garden on another planet</li>
+        <li>Your whole job in one cardboard box</li>
+        <li>A fruit on wheels</li>
+        <li>A lighthouse where there is no sea</li>
+        <li>Animals on the morning bus</li>
+        <li>A letter that took ten years to arrive</li>
+        <li>Something heavy held up by balloons</li>
+        <li>A machine that does something useless</li>
+        <li>You, seven years from now</li>
+        <li>Who lives behind that window</li>
+        <li>A clue somebody missed</li>
       </ul></div>
     <div><h2>How it <em>works</em></h2>
       <h3>Where do the prompts come from?</h3>
-      <p>The page mixes ready-made lists of subjects, twists and places. No AI runs when you press the button, and you don’t need an account.</p>
-      <h3>Do I have to use the three colours?</h3>
-      <p>No. They are there so you don’t spend ten minutes choosing. Any three close ones will do, or just a pencil.</p>
-      <h3>I don’t like the prompt</h3>
-      <p>Press again, nobody is counting. If you want one small thing for every day, there is a <a href="/prompts/">list for the whole month</a>.</p></div>
+      <p>Every painting in the deck has three prompts written for it in advance. No AI runs when you pull a card, and you don’t need an account.</p>
+      <h3>Will I get the same painting twice?</h3>
+      <p>Not until you have seen the whole deck. Your browser remembers which cards are already out.</p>
+      <h3>Do I have to copy the painting?</h3>
+      <p>No, please draw your own thing. The painting is there for the mood, and the palettes save you ten minutes of choosing.</p>
+      <h3>I want one prompt for every day</h3>
+      <p>There is a <a href="/prompts/">list for the whole month</a>.</p></div>
   </div>
 </div></section>
+<script src="/assets/prompt-gen-data.js" defer></script>
 <script src="/assets/prompt-gen.js" defer></script>

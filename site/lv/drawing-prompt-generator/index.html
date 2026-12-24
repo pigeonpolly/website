@@ -6,23 +6,23 @@
 <!-- подтверждение домена в Pinterest (Rich Pins и статистика по сайту); тег должен быть на главной -->
 <meta name="p:domain_verify" content="41461638610c02fdcf8386d46f7dd813">
 <title>Zīmēšanas tematu ģenerators · Pigeon Polly Art Lab</title>
-<meta name="description" content="Bezmaksas zīmēšanas tematu ģenerators: nospied pogu un saņem ātru ideju, tematu ar pavērsienu vai ainu, trīs krāsas no Alīnas Otkinskas darba un taimeri. Bez reģistrācijas.">
+<meta name="description" content="Bezmaksas zīmēšanas tematu ģenerators: izvelc kārti ar Alīnas Otkinskas darbu un saņem trīs tematus zīmēšanai un trīs krāsu paletes no tā. Bez reģistrācijas.">
 <link rel="canonical" href="https://www.pigeonpolly.com/lv/drawing-prompt-generator/">
 <link rel="alternate" hreflang="en" href="https://www.pigeonpolly.com/drawing-prompt-generator/"><link rel="alternate" hreflang="lv" href="https://www.pigeonpolly.com/lv/drawing-prompt-generator/"><link rel="alternate" hreflang="ru" href="https://www.pigeonpolly.com/ru/drawing-prompt-generator/"><link rel="alternate" hreflang="x-default" href="https://www.pigeonpolly.com/drawing-prompt-generator/">
 <script>/* язык: последний выбранный в переключателе (pp_lang) — на всех следующих заходах */(function(){try{var h=document.documentElement.lang,s=localStorage.getItem('pp_lang');if(!s)localStorage.setItem('pp_lang',h);else if(s!==h){var a=document.querySelector('link[rel=alternate][hreflang="'+s+'"]'),u=a&&new URL(a.href);if(u&&u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem('pp_lang',a.getAttribute('hreflang'))}catch(e){}})})();</script>
 <script>/* сезон: по дате (дек–фев зима, мар–май весна, июн–авг лето, сен–ноя осень) или выбранный вручную (pp_season) */(function(){var m=new Date().getMonth(),s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][m];try{var v=localStorage.getItem('pp_season');if(/^(winter|spring|summer|autumn)$/.test(v||''))s=v}catch(e){}document.documentElement.setAttribute('data-season',s)})();</script>
 <meta property="og:title" content="Zīmēšanas tematu ģenerators · Pigeon Polly Art Lab">
-<meta property="og:description" content="Bezmaksas zīmēšanas tematu ģenerators: nospied pogu un saņem ātru ideju, tematu ar pavērsienu vai ainu, trīs krāsas no Alīnas Otkinskas darba un taimeri. Bez reģistrācijas.">
+<meta property="og:description" content="Bezmaksas zīmēšanas tematu ģenerators: izvelc kārti ar Alīnas Otkinskas darbu un saņem trīs tematus zīmēšanai un trīs krāsu paletes no tā. Bez reģistrācijas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.pigeonpolly.com/lv/drawing-prompt-generator/">
 <meta property="og:locale" content="lv_LV"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:site_name" content="Pigeon Polly Art Lab">
-<meta property="og:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-lv.jpg?v=33d97e26">
+<meta property="og:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-lv.jpg?v=ff95dc16">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zīmēšanas tematu ģenerators · Pigeon Polly Art Lab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-lv.jpg?v=33d97e26">
+<meta name="twitter:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-lv.jpg?v=ff95dc16">
 <link rel="icon" href="/assets/favicon.png?v=3" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,41 +123,44 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/prompt-gen.css?v=13271150">
-<!-- генератор тем для рисования: ссылка только в подвале, трафик извне (Алина, 24.12.2026). Цвета — из картин Алины; ведёт к артам и Substack. Всё рисует site/assets/prompt-gen.js -->
+<link rel="stylesheet" href="/assets/prompt-gen.css?v=b8b65d89">
+<!-- «Вытяни картину»: колода работ Алины, под картиной три темы и три палитры. Ссылка только в подвале, трафик извне (Алина, 24.12.2026). Колода — content/prompt-gen.txt → tools/prompt_gen.py; рисует site/assets/prompt-gen.js -->
 <section data-ppb="drawing-prompt-generator.1" class="ls dpg"><div class="w">
   <div class="dpg-hd"><h1>Zīmēšanas tematu <em>ģenerators</em></h1>
-    <p>Nospied pogu un saņem, ko zīmēt, un trīs krāsas no kāda mana darba.</p></div>
-  <div class="dpg-app" id="dpg-app"><p class="dpg-wait">Jaucu idejas…</p></div>
+    <p>Izvelc kārti. Uz tās ir viens no maniem darbiem, zem tā trīs temati zīmēšanai un trīs paletes no šī darba.</p></div>
+  <div class="dpg-app" id="dpg-app"><p class="dpg-wait">Jaucu kārtis…</p></div>
   <aside class="dpg-sub"><div><h2>Es arī zīmēju <em>un par to rakstu</em></h2>
     <p>Jauni darbi, to stāsti un kas pa ceļam nogāja greizi. Manas vēstules ir Substack, angļu valodā.</p></div>
     <a class="btn pri" href="https://pigeonpolly.substack.com/?utm_source=site&amp;utm_medium=prompt-generator" target="_blank" rel="noopener">Lasīt manas vēstules</a></aside>
   <div class="dpg-more">
     <div><h2>Divpadsmit ideju, <em>ja gribas izvēlēties</em></h2>
       <ul>
-        <li>Tava krūze un tas, kas tajā palicis</li>
-        <li>Balodis gaida tramvaju</li>
-        <li>Viens zābaks, neatraujot pildspalvu</li>
-        <li>Skats pa tuvāko logu</li>
-        <li>Citrons, kuram ir slikta diena</li>
-        <li>Tavas atslēgas un viss, kas pie tām karājas</li>
-        <li>Kaķis nepareizajā vietā</li>
-        <li>Vecs fotoaparāts uz nekārtīga galda</li>
-        <li>Brokastis uz citas planētas</li>
-        <li>Augs, kuru laiks apliet</li>
-        <li>Kāds guļ vilcienā</li>
-        <li>Ļoti maza māja ar vienu gaišu logu</li>
+        <li>Kas ir čemodānā</li>
+        <li>Dārzs uz citas planētas</li>
+        <li>Viss tavs darbs vienā kastē</li>
+        <li>Auglis uz riteņiem</li>
+        <li>Bāka tur, kur nav jūras</li>
+        <li>Zvēri rīta autobusā</li>
+        <li>Vēstule, kas ceļoja desmit gadus</li>
+        <li>Kaut kas smags, ko nes baloni</li>
+        <li>Mašīna, kas dara kaut ko nevajadzīgu</li>
+        <li>Tu pēc septiņiem gadiem</li>
+        <li>Kas dzīvo aiz tā loga</li>
+        <li>Pierādījums, ko kāds palaidis garām</li>
       </ul></div>
     <div><h2>Kā tas <em>darbojas</em></h2>
       <h3>No kurienes rodas temati?</h3>
-      <p>Lapa sajauc gatavus priekšmetu, pavērsienu un vietu sarakstus. Poga nedarbina MI, un konts nav vajadzīgs.</p>
-      <h3>Vai jāizmanto tieši šīs trīs krāsas?</h3>
-      <p>Nē. Tās ir tāpēc, lai nebūtu desmit minūtes jāizvēlas. Derēs jebkuras trīs līdzīgas vai vienkārši zīmulis.</p>
-      <h3>Temats nepatīk</h3>
-      <p>Nospied vēlreiz, neviens neskaita. Ja gribas vienu mazu tematu katrai dienai, ir <a href="/lv/prompts/">saraksts visam mēnesim</a>.</p></div>
+      <p>Katram darbam kavā jau iepriekš uzrakstīti trīs temati. Velkot kārti, MI nedarbojas, un konts nav vajadzīgs.</p>
+      <h3>Vai darbs var atkārtoties?</h3>
+      <p>Nē, kamēr nav redzēta visa kava. Pārlūks atceras, kuras kārtis jau bijušas.</p>
+      <h3>Vai darbs jākopē?</h3>
+      <p>Nē, zīmē savu. Darbs ir noskaņai, bet paletes ietaupa desmit minūtes izvēles.</p>
+      <h3>Gribu vienu tematu katrai dienai</h3>
+      <p>Ir <a href="/lv/prompts/">saraksts visam mēnesim</a>.</p></div>
   </div>
 </div></section>
-<script src="/assets/prompt-gen.js?v=78dca99f" defer></script>
+<script src="/assets/prompt-gen-data.js?v=268c5341" defer></script>
+<script src="/assets/prompt-gen.js?v=4c582c31" defer></script>
 
 </main>
 <footer class="ft2 ft3"><div class="w">
@@ -173,7 +176,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Bars</h4><a href="/lv/flock/" data-f>Visi putniņi</a><a href="/lv/flock/news/" data-f>Bara ziņas</a><a href="/lv/challenge/#sw-wall" data-f>Bara zīmējumi</a><a href="/lv/requests/" data-f>Uzzīmē man</a><a href="/lv/garden/" data-f>Putniņa dārzs</a></div>
     <div><h4 data-f>Alīna</h4><a href="/lv/sketchbook/" data-f>Skiču burtnīca</a><a href="/lv/about-me/" data-f>Par mani</a><a href="/lv/on-walls-and-pages/" data-f>Uz sienām un lapām</a><a href="/lv/projects/" data-f>Mācības un MI</a><a href="/lv/work-with-me/" data-f>Sadarbība</a><a href="/lv/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="339">v339 · 24.12 21:22</span><span><a href="/lv/privacy/">Privātums</a></span></div>
+  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="340">v340 · 24.12 21:34</span><span><a href="/lv/privacy/">Privātums</a></span></div>
 </div></footer>
 </body>
 </html>

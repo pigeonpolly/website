@@ -26,6 +26,7 @@ description: Алина прислала новый рисунок/арт/фот
 | Заставка | `walls` в `tools/pins/cal-data.js` + `wpos`, `node tools/pins/cal.js wall` | docs/freebies.md |
 | Раскраска | `site/assets/coloring.json`, PDF; авто-контуры из цвета — нельзя (docs/retired.md) | docs/coloring.md |
 | Открытка | строка в postcard-designs.js + GIF `tools/postcard_gifs.py` | docs/postcards.md |
+| Колода «Вытяни картину» (всегда, без вопроса) | `python3 tools/prompt_gen.py new` → если подходит, 3 темы на 3 языках в `content/prompt-gen.txt`, собрать; нет — строка `-` с причиной | docs/challenge.md → Генератор тем |
 | Пины | `art-pins` §2, но в Notion — в пиновую базу из `social-content-factory` §5–6 (перед загрузкой notion-fetch: названия баз менялись) | docs/growth.md |
 | Facebook | только в отдельную FB-базу из `social-content-factory`; без головоломок, раскрасок, «пошагово»; текст = картинка | docs/growth.md |
 

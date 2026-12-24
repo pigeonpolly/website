@@ -6,23 +6,23 @@
 <!-- подтверждение домена в Pinterest (Rich Pins и статистика по сайту); тег должен быть на главной -->
 <meta name="p:domain_verify" content="41461638610c02fdcf8386d46f7dd813">
 <title>Генератор тем для рисования · Pigeon Polly Art Lab</title>
-<meta name="description" content="Бесплатный генератор тем для рисования: нажми кнопку и получи быструю идею, тему с поворотом или сценку, три цвета с работы Алины Откинской и таймер. Без регистрации.">
+<meta name="description" content="Бесплатный генератор тем для рисования: вытяни карту с картиной Алины Откинской и получи три темы для рисования и три палитры с неё. Без регистрации.">
 <link rel="canonical" href="https://www.pigeonpolly.com/ru/drawing-prompt-generator/">
 <link rel="alternate" hreflang="en" href="https://www.pigeonpolly.com/drawing-prompt-generator/"><link rel="alternate" hreflang="lv" href="https://www.pigeonpolly.com/lv/drawing-prompt-generator/"><link rel="alternate" hreflang="ru" href="https://www.pigeonpolly.com/ru/drawing-prompt-generator/"><link rel="alternate" hreflang="x-default" href="https://www.pigeonpolly.com/drawing-prompt-generator/">
 <script>/* язык: последний выбранный в переключателе (pp_lang) — на всех следующих заходах */(function(){try{var h=document.documentElement.lang,s=localStorage.getItem('pp_lang');if(!s)localStorage.setItem('pp_lang',h);else if(s!==h){var a=document.querySelector('link[rel=alternate][hreflang="'+s+'"]'),u=a&&new URL(a.href);if(u&&u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem('pp_lang',a.getAttribute('hreflang'))}catch(e){}})})();</script>
 <script>/* сезон: по дате (дек–фев зима, мар–май весна, июн–авг лето, сен–ноя осень) или выбранный вручную (pp_season) */(function(){var m=new Date().getMonth(),s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][m];try{var v=localStorage.getItem('pp_season');if(/^(winter|spring|summer|autumn)$/.test(v||''))s=v}catch(e){}document.documentElement.setAttribute('data-season',s)})();</script>
 <meta property="og:title" content="Генератор тем для рисования · Pigeon Polly Art Lab">
-<meta property="og:description" content="Бесплатный генератор тем для рисования: нажми кнопку и получи быструю идею, тему с поворотом или сценку, три цвета с работы Алины Откинской и таймер. Без регистрации.">
+<meta property="og:description" content="Бесплатный генератор тем для рисования: вытяни карту с картиной Алины Откинской и получи три темы для рисования и три палитры с неё. Без регистрации.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.pigeonpolly.com/ru/drawing-prompt-generator/">
 <meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="lv_LV">
 <meta property="og:site_name" content="Pigeon Polly Art Lab">
-<meta property="og:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-ru.jpg?v=dba7703a">
+<meta property="og:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-ru.jpg?v=1511bbc5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Генератор тем для рисования · Pigeon Polly Art Lab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-ru.jpg?v=dba7703a">
+<meta name="twitter:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-ru.jpg?v=1511bbc5">
 <link rel="icon" href="/assets/favicon.png?v=3" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,41 +123,44 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/prompt-gen.css?v=13271150">
-<!-- генератор тем для рисования: ссылка только в подвале, трафик извне (Алина, 24.12.2026). Цвета — из картин Алины; ведёт к артам и Substack. Всё рисует site/assets/prompt-gen.js -->
+<link rel="stylesheet" href="/assets/prompt-gen.css?v=b8b65d89">
+<!-- «Вытяни картину»: колода работ Алины, под картиной три темы и три палитры. Ссылка только в подвале, трафик извне (Алина, 24.12.2026). Колода — content/prompt-gen.txt → tools/prompt_gen.py; рисует site/assets/prompt-gen.js -->
 <section data-ppb="drawing-prompt-generator.1" class="ls dpg"><div class="w">
   <div class="dpg-hd"><h1>Генератор тем <em>для рисования</em></h1>
-    <p>Нажми кнопку и получи, что нарисовать, а к теме — три цвета с одной из моих работ.</p></div>
-  <div class="dpg-app" id="dpg-app"><p class="dpg-wait">Перемешиваю идеи…</p></div>
+    <p>Вытяни карту. На ней одна из моих картин, а под ней три темы для рисования и три палитры с этой картины.</p></div>
+  <div class="dpg-app" id="dpg-app"><p class="dpg-wait">Тасую колоду…</p></div>
   <aside class="dpg-sub"><div><h2>Я тоже рисую <em>и пишу об этом</em></h2>
     <p>Новые работы, их истории и что по дороге пошло не так. Мои письма — на Substack, на английском.</p></div>
     <a class="btn pri" href="https://pigeonpolly.substack.com/?utm_source=site&amp;utm_medium=prompt-generator" target="_blank" rel="noopener">Читать мои письма</a></aside>
   <div class="dpg-more">
     <div><h2>Двенадцать идей, <em>если хочется выбрать</em></h2>
       <ul>
-        <li>Твоя кружка и то, что в ней осталось</li>
-        <li>Голубь ждёт трамвай</li>
-        <li>Один ботинок, не отрывая ручки</li>
-        <li>Вид из ближайшего окна</li>
-        <li>Лимон, у которого плохой день</li>
-        <li>Твои ключи и всё, что на них висит</li>
-        <li>Кот не на своём месте</li>
-        <li>Старый фотоаппарат на заваленном столе</li>
-        <li>Завтрак на другой планете</li>
-        <li>Цветок, который пора полить</li>
-        <li>Кто-то спит в поезде</li>
-        <li>Очень маленький дом с одним светлым окном</li>
+        <li>Что лежит в чемодане</li>
+        <li>Сад на другой планете</li>
+        <li>Вся твоя работа в одной коробке</li>
+        <li>Фрукт на колёсах</li>
+        <li>Маяк там, где нет моря</li>
+        <li>Звери в утреннем автобусе</li>
+        <li>Письмо, которое шло десять лет</li>
+        <li>Что-то тяжёлое на воздушных шарах</li>
+        <li>Машина, которая делает что-то бесполезное</li>
+        <li>Ты через семь лет</li>
+        <li>Кто живёт за этим окном</li>
+        <li>Улика, которую не заметили</li>
       </ul></div>
     <div><h2>Как это <em>работает</em></h2>
       <h3>Откуда берутся темы?</h3>
-      <p>Страница перемешивает готовые списки предметов, поворотов и мест. Кнопка не запускает ИИ, и аккаунт не нужен.</p>
-      <h3>Обязательно брать эти три цвета?</h3>
-      <p>Нет. Они нужны, чтобы не выбирать по десять минут. Подойдут любые три похожих или просто карандаш.</p>
-      <h3>Тема не нравится</h3>
-      <p>Нажми ещё раз, никто не считает. А если хочется по одной маленькой теме на каждый день, есть <a href="/ru/prompts/">список на весь месяц</a>.</p></div>
+      <p>К каждой картине в колоде заранее написаны три темы. Когда тянешь карту, ИИ не работает, и аккаунт не нужен.</p>
+      <h3>Может ли картина повториться?</h3>
+      <p>Нет, пока не выйдет вся колода. Браузер помнит, какие карты уже были.</p>
+      <h3>Нужно ли копировать картину?</h3>
+      <p>Нет, рисуй своё. Картина нужна для настроения, а палитры экономят десять минут выбора.</p>
+      <h3>Хочу по одной теме на каждый день</h3>
+      <p>Есть <a href="/ru/prompts/">список на весь месяц</a>.</p></div>
   </div>
 </div></section>
-<script src="/assets/prompt-gen.js?v=78dca99f" defer></script>
+<script src="/assets/prompt-gen-data.js?v=268c5341" defer></script>
+<script src="/assets/prompt-gen.js?v=4c582c31" defer></script>
 
 </main>
 <footer class="ft2 ft3"><div class="w">
@@ -173,7 +176,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="339">v339 · 24.12 21:22</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="340">v340 · 24.12 21:34</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>

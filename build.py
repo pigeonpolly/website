@@ -35,7 +35,7 @@ PAGES = [
      "Thirty small drawing prompts for this month: three colours, a timer of five to fifteen minutes and a free printable list."),
     # генератор тем: ссылка только в подвале, людей ведём извне (Алина, 24.12.2026)
     ("drawing-prompt-generator", "Drawing prompt generator", "drawing-prompt-generator.html",
-     "Free drawing prompt generator: press the button for a quick idea, a twist or a little scene, with three colours from a painting by Alina Otkinska and a timer. No account."),
+     "Free drawing prompt generator: pull a card with a painting by Alina Otkinska and get three things to draw and three colour palettes taken from it. No account needed."),
     ("e-books", "E-Books", "e-books.html", "E-books by Alina Otkinska."),
     ("on-walls-and-pages", "On Walls & Pages", "on-walls-and-pages.html",
      "Exhibitions and publications of Pigeon Polly art: on gallery walls and printed pages."),

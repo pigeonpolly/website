@@ -6,23 +6,23 @@
 <!-- подтверждение домена в Pinterest (Rich Pins и статистика по сайту); тег должен быть на главной -->
 <meta name="p:domain_verify" content="41461638610c02fdcf8386d46f7dd813">
 <title>Drawing prompt generator · Pigeon Polly Art Lab</title>
-<meta name="description" content="Free drawing prompt generator: press the button for a quick idea, a twist or a little scene, with three colours from a painting by Alina Otkinska and a timer. No account.">
+<meta name="description" content="Free drawing prompt generator: pull a card with a painting by Alina Otkinska and get three things to draw and three colour palettes taken from it. No account needed.">
 <link rel="canonical" href="https://www.pigeonpolly.com/drawing-prompt-generator/">
 <link rel="alternate" hreflang="en" href="https://www.pigeonpolly.com/drawing-prompt-generator/"><link rel="alternate" hreflang="lv" href="https://www.pigeonpolly.com/lv/drawing-prompt-generator/"><link rel="alternate" hreflang="ru" href="https://www.pigeonpolly.com/ru/drawing-prompt-generator/"><link rel="alternate" hreflang="x-default" href="https://www.pigeonpolly.com/drawing-prompt-generator/">
 <script>/* язык: последний выбранный в переключателе (pp_lang) — на всех следующих заходах */(function(){try{var h=document.documentElement.lang,s=localStorage.getItem('pp_lang');if(!s)localStorage.setItem('pp_lang',h);else if(s!==h){var a=document.querySelector('link[rel=alternate][hreflang="'+s+'"]'),u=a&&new URL(a.href);if(u&&u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a[hreflang]');if(a)try{localStorage.setItem('pp_lang',a.getAttribute('hreflang'))}catch(e){}})})();</script>
 <script>/* сезон: по дате (дек–фев зима, мар–май весна, июн–авг лето, сен–ноя осень) или выбранный вручную (pp_season) */(function(){var m=new Date().getMonth(),s=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][m];try{var v=localStorage.getItem('pp_season');if(/^(winter|spring|summer|autumn)$/.test(v||''))s=v}catch(e){}document.documentElement.setAttribute('data-season',s)})();</script>
 <meta property="og:title" content="Drawing prompt generator · Pigeon Polly Art Lab">
-<meta property="og:description" content="Free drawing prompt generator: press the button for a quick idea, a twist or a little scene, with three colours from a painting by Alina Otkinska and a timer. No account.">
+<meta property="og:description" content="Free drawing prompt generator: pull a card with a painting by Alina Otkinska and get three things to draw and three colour palettes taken from it. No account needed.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.pigeonpolly.com/drawing-prompt-generator/">
 <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="lv_LV">
 <meta property="og:site_name" content="Pigeon Polly Art Lab">
-<meta property="og:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-en.jpg?v=136b1c57">
+<meta property="og:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-en.jpg?v=12917c1a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Drawing prompt generator · Pigeon Polly Art Lab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-en.jpg?v=136b1c57">
+<meta name="twitter:image" content="https://www.pigeonpolly.com/images/og/drawing-prompt-generator-en.jpg?v=12917c1a">
 <link rel="icon" href="/assets/favicon.png?v=3" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,41 +123,44 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/prompt-gen.css?v=13271150">
-<!-- генератор тем для рисования: ссылка только в подвале, трафик извне (Алина, 24.12.2026). Цвета — из картин Алины; ведёт к артам и Substack. Всё рисует site/assets/prompt-gen.js -->
+<link rel="stylesheet" href="/assets/prompt-gen.css?v=b8b65d89">
+<!-- «Вытяни картину»: колода работ Алины, под картиной три темы и три палитры. Ссылка только в подвале, трафик извне (Алина, 24.12.2026). Колода — content/prompt-gen.txt → tools/prompt_gen.py; рисует site/assets/prompt-gen.js -->
 <section data-ppb="drawing-prompt-generator.1" class="ls dpg"><div class="w">
   <div class="dpg-hd"><h1>Drawing prompt <em>generator</em></h1>
-    <p>Press the button and get something to draw, with three colours taken from one of my paintings.</p></div>
-  <div class="dpg-app" id="dpg-app"><p class="dpg-wait">Shuffling the ideas…</p></div>
+    <p>Pull a card. You get one of my paintings, three things to draw that go with it, and three palettes taken from it.</p></div>
+  <div class="dpg-app" id="dpg-app"><p class="dpg-wait">Shuffling the deck…</p></div>
   <aside class="dpg-sub"><div><h2>I paint too, <em>and write about it</em></h2>
     <p>New paintings, the stories behind them and what went wrong on the way. My letters are on Substack.</p></div>
     <a class="btn pri" href="https://pigeonpolly.substack.com/?utm_source=site&amp;utm_medium=prompt-generator" target="_blank" rel="noopener">Read my letters</a></aside>
   <div class="dpg-more">
     <div><h2>Twelve ideas <em>if you’d rather pick</em></h2>
       <ul>
-        <li>Your mug, with whatever is left in it</li>
-        <li>A pigeon waiting for a tram</li>
-        <li>One shoe, drawn without lifting the pen</li>
-        <li>The view from the nearest window</li>
-        <li>A lemon that is having a bad day</li>
-        <li>Your keys and everything attached to them</li>
-        <li>A cat in the wrong place</li>
-        <li>An old camera on a messy desk</li>
-        <li>Breakfast on another planet</li>
-        <li>A plant that needs watering</li>
-        <li>Somebody asleep on a train</li>
-        <li>A very small house with one lit window</li>
+        <li>What is inside the suitcase</li>
+        <li>A garden on another planet</li>
+        <li>Your whole job in one cardboard box</li>
+        <li>A fruit on wheels</li>
+        <li>A lighthouse where there is no sea</li>
+        <li>Animals on the morning bus</li>
+        <li>A letter that took ten years to arrive</li>
+        <li>Something heavy held up by balloons</li>
+        <li>A machine that does something useless</li>
+        <li>You, seven years from now</li>
+        <li>Who lives behind that window</li>
+        <li>A clue somebody missed</li>
       </ul></div>
     <div><h2>How it <em>works</em></h2>
       <h3>Where do the prompts come from?</h3>
-      <p>The page mixes ready-made lists of subjects, twists and places. No AI runs when you press the button, and you don’t need an account.</p>
-      <h3>Do I have to use the three colours?</h3>
-      <p>No. They are there so you don’t spend ten minutes choosing. Any three close ones will do, or just a pencil.</p>
-      <h3>I don’t like the prompt</h3>
-      <p>Press again, nobody is counting. If you want one small thing for every day, there is a <a href="/prompts/">list for the whole month</a>.</p></div>
+      <p>Every painting in the deck has three prompts written for it in advance. No AI runs when you pull a card, and you don’t need an account.</p>
+      <h3>Will I get the same painting twice?</h3>
+      <p>Not until you have seen the whole deck. Your browser remembers which cards are already out.</p>
+      <h3>Do I have to copy the painting?</h3>
+      <p>No, please draw your own thing. The painting is there for the mood, and the palettes save you ten minutes of choosing.</p>
+      <h3>I want one prompt for every day</h3>
+      <p>There is a <a href="/prompts/">list for the whole month</a>.</p></div>
   </div>
 </div></section>
-<script src="/assets/prompt-gen.js?v=78dca99f" defer></script>
+<script src="/assets/prompt-gen-data.js?v=268c5341" defer></script>
+<script src="/assets/prompt-gen.js?v=4c582c31" defer></script>
 
 </main>
 <footer class="ft2 ft3"><div class="w">
@@ -173,7 +176,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>The Flock</h4><a href="/flock/" data-f>All birds</a><a href="/flock/news/" data-f>Flock news</a><a href="/challenge/#sw-wall" data-f>Flock drawings</a><a href="/requests/" data-f>Draw this for me</a><a href="/garden/" data-f>Bird garden</a></div>
     <div><h4 data-f>Alina</h4><a href="/sketchbook/" data-f>Sketchbook</a><a href="/about-me/" data-f>About me</a><a href="/on-walls-and-pages/" data-f>On Walls &amp; Pages</a><a href="/projects/" data-f>Learning &amp; AI</a><a href="/work-with-me/" data-f>Work with me</a><a href="/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alina Otkinska · Pigeon Polly Art Lab · Riga</span><span class="ver" data-ver="339">v339 · 24.12 21:22</span><span><a href="/privacy/">Privacy</a></span></div>
+  <div class="bt"><span>© 2026 Alina Otkinska · Pigeon Polly Art Lab · Riga</span><span class="ver" data-ver="340">v340 · 24.12 21:34</span><span><a href="/privacy/">Privacy</a></span></div>
 </div></footer>
 </body>
 </html>
