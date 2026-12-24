@@ -1,0 +1,43 @@
+/* /drawing-prompt-generator/ — генератор тем (docs/challenge.md «Генератор тем») */
+.dpg{padding:54px 0 70px}
+.dpg-hd{max-width:720px;margin:0 0 28px}
+.dpg-hd h1{font-size:clamp(2.5rem,6vw,4.4rem)}
+.dpg-hd p{margin-top:16px;font-size:1.1rem;color:var(--mut)}
+.dpg-app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;background:var(--sheet);border:1px solid var(--line);min-height:440px}
+.dpg-wait{padding:40px;color:var(--mut)}
+.dpg-l{padding:clamp(22px,3.4vw,44px);display:flex;flex-direction:column;gap:24px}
+.dpg-md{display:flex;flex-wrap:wrap;gap:4px 22px}
+.dpg-md button{font:700 15px Karla,'Nunito Sans',sans-serif;background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:8px 0;cursor:pointer}
+.dpg-md button[aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+.v2 .dpg-t{font-size:clamp(1.9rem,3.5vw,3rem);line-height:1.12;min-height:3.36em;overflow-wrap:anywhere}
+.dpg-c{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+.dpg-c li{font-size:.9rem;color:var(--mut)}
+.dpg-c i{display:block;width:78px;height:58px;margin-bottom:6px;border-radius:46% 54% 58% 42%/56% 44% 56% 44%}
+.dpg-c li:nth-child(2) i{border-radius:55% 45% 42% 58%/45% 58% 42% 55%}
+.dpg-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.dpg-x{display:flex;flex-wrap:wrap;gap:4px 22px}
+.dpg-x button{font:500 15px Karla,'Nunito Sans',sans-serif;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:10px 0;cursor:pointer}
+.dpg-x button:hover{color:var(--acc)}
+.dpg-art{margin:0;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.dpg-art .dpg-im{flex:1;display:grid;place-items:center;padding:clamp(16px,2.4vw,30px);min-height:300px}
+.v2 .dpg-art img{max-height:400px;width:auto;max-width:100%;height:auto}
+.dpg-art figcaption{padding:0 clamp(16px,2.4vw,30px) 26px;color:var(--mut)}
+.dpg-art figcaption a{color:var(--acc);font-weight:700;display:inline-block;padding:6px 0}
+.dpg-sub{display:flex;align-items:center;justify-content:space-between;gap:26px;margin:56px 0;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dpg-sub h2,.dpg-more h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.dpg-sub p{margin-top:10px;max-width:560px;color:var(--mut)}
+.dpg-more{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.dpg-more ul{margin:20px 0 0;list-style:none}
+.dpg-more li{padding:9px 0;border-bottom:1px solid var(--line)}
+.v2 .dpg-more h3{font:700 1.05rem Karla,'Nunito Sans',sans-serif;letter-spacing:0;margin:22px 0 6px}
+.dpg-more p{color:var(--mut)}
+.dpg-more p a{text-decoration:underline;color:var(--ink)}
+@media(max-width:860px){
+  .dpg{padding:30px 0 50px}
+  .dpg-app,.dpg-more{grid-template-columns:1fr}
+  .dpg-art{border-left:0;border-top:1px solid var(--line)}
+  .dpg-art .dpg-im{min-height:0}
+  .dpg-b .btn{flex:1 1 auto;justify-content:center}
+  .dpg-sub{flex-direction:column;align-items:flex-start;margin:40px 0}
+  .dpg-more{gap:40px}
+}

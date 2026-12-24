@@ -33,6 +33,9 @@ PAGES = [
      "A daily sketch challenge with Pigeon Polly: one subject, a few colours, a few minutes."),
     ("prompts", "Monthly drawing prompts", "prompts.html",
      "Thirty small drawing prompts for this month: three colours, a timer of five to fifteen minutes and a free printable list."),
+    # генератор тем: ссылка только в подвале, людей ведём извне (Алина, 24.12.2026)
+    ("drawing-prompt-generator", "Drawing prompt generator", "drawing-prompt-generator.html",
+     "Free drawing prompt generator: press the button for a quick idea, a twist or a little scene, with three colours from a painting by Alina Otkinska and a timer. No account."),
     ("e-books", "E-Books", "e-books.html", "E-books by Alina Otkinska."),
     ("on-walls-and-pages", "On Walls & Pages", "on-walls-and-pages.html",
      "Exhibitions and publications of Pigeon Polly art: on gallery walls and printed pages."),
@@ -153,7 +156,7 @@ PAGES = [
 # готовые, но пока не открытые страницы: не попадают в sitemap
 UNLISTED = {"blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop"}
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
-V2 = {"polly-2026", "polly-2027", "", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
+V2 = {"polly-2026", "polly-2027", "", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "drawing-prompt-generator", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
 # ключ правок «Править страницу» (data-ppb): у новых страниц — прежний, с /preview/, чтобы сохранённые правки не потерялись
 EDIT_KEY = {"": "preview", "learn": "preview-learn", "books": "preview-guides", "sketchbook": "preview-about"}

@@ -4,8 +4,8 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 538, страниц 76, маршрутов 222, таблиц 84, ключей meta 74, имён 6743, разделов доков 293
-file	build.py	build.py	0	986 строк, 72 КБ
+# файлов 541, страниц 77, маршрутов 222, таблиц 84, ключей meta 74, имён 6764, разделов доков 294
+file	build.py	build.py	0	989 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
 file	content/english/b1.js	content/english/b1.js	0	262 строк, 69 КБ
@@ -63,7 +63,7 @@ file	docs/bird.md	docs/bird.md	0	125 строк, 69 КБ
 file	docs/blog.md	docs/blog.md	0	123 строк, 40 КБ
 file	docs/brew.md	docs/brew.md	0	100 строк, 11 КБ
 file	docs/cards.md	docs/cards.md	0	104 строк, 20 КБ
-file	docs/challenge.md	docs/challenge.md	0	152 строк, 64 КБ
+file	docs/challenge.md	docs/challenge.md	0	158 строк, 65 КБ
 file	docs/coloring.md	docs/coloring.md	0	7 строк, 2 КБ
 file	docs/db.md	docs/db.md	0	172 строк, 19 КБ
 file	docs/flock.md	docs/flock.md	0	35 строк, 16 КБ
@@ -78,7 +78,7 @@ file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
 file	docs/path.md	docs/path.md	0	20 строк, 11 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	321 строк, 105 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	322 строк, 105 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
@@ -174,6 +174,8 @@ file	site/assets/prints.css	site/assets/prints.css	0	38 строк, 3 КБ
 file	site/assets/prints.js	site/assets/prints.js	0	39 строк, 3 КБ
 file	site/assets/project.css	site/assets/project.css	0	115 строк, 12 КБ
 file	site/assets/project.js	site/assets/project.js	0	100 строк, 6 КБ
+file	site/assets/prompt-gen.css	site/assets/prompt-gen.css	0	43 строк, 3 КБ
+file	site/assets/prompt-gen.js	site/assets/prompt-gen.js	0	125 строк, 15 КБ
 file	site/assets/prompts.css	site/assets/prompts.css	0	121 строк, 9 КБ
 file	site/assets/prompts.js	site/assets/prompts.js	0	289 строк, 19 КБ
 file	site/assets/pw-rules.js	site/assets/pw-rules.js	0	25 строк, 2 КБ
@@ -241,6 +243,7 @@ file	src/pages/calendar-2027.html	src/pages/calendar-2027.html	0	76 строк, 
 file	src/pages/challenge.html	src/pages/challenge.html	0	116 строк, 7 КБ
 file	src/pages/color-mixing.html	src/pages/color-mixing.html	0	9 строк, 1 КБ
 file	src/pages/detective.html	src/pages/detective.html	0	7 строк, 0 КБ
+file	src/pages/drawing-prompt-generator.html	src/pages/drawing-prompt-generator.html	0	35 строк, 2 КБ
 file	src/pages/e-books.html	src/pages/e-books.html	0	7 строк, 0 КБ
 file	src/pages/flock-news.html	src/pages/flock-news.html	0	7 строк, 0 КБ
 file	src/pages/flock.html	src/pages/flock.html	0	8 строк, 0 КБ
@@ -354,7 +357,7 @@ file	tools/norsk_level.py	tools/norsk_level.py	0	45 строк, 2 КБ
 file	tools/norsk_page.py	tools/norsk_page.py	0	32 строк, 4 КБ
 file	tools/norsk_tts.py	tools/norsk_tts.py	0	87 строк, 4 КБ
 file	tools/norsk_tts_texts.js	tools/norsk_tts_texts.js	0	16 строк, 2 КБ
-file	tools/og_cards.js	tools/og_cards.js	0	275 строк, 30 КБ
+file	tools/og_cards.js	tools/og_cards.js	0	279 строк, 30 КБ
 file	tools/ornaments/make.py	tools/ornaments/make.py	0	294 строк, 24 КБ
 file	tools/ornaments/render.js	tools/ornaments/render.js	0	14 строк, 1 КБ
 file	tools/paint_brands.js	tools/paint_brands.js	0	143 строк, 15 КБ
@@ -559,6 +562,7 @@ page	/calendar-2027/	src/pages/calendar-2027.html	0	en,ru,lv; v2; скрипты
 page	/challenge/	src/pages/challenge.html	0	en,ru,lv; скрипты: carousel.js, catalog-ui.js, challenge-data.js, challenge-theme.js, challenge.js, client, extra-palettes.js, sketch-wall.js; lab-шаблон
 page	/color-mixing/	src/pages/color-mixing.html	0	en,ru,lv; скрипты: mixing.js, spectral.min.js; lab-шаблон
 page	/art-portfolio/detective/	src/pages/detective.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
+page	/drawing-prompt-generator/	src/pages/drawing-prompt-generator.html	0	en,ru,lv; v2; скрипты: prompt-gen.js
 page	/e-books/	src/pages/e-books.html	0	en,ru,lv; lab-шаблон
 page	/flock/news/	src/pages/flock-news.html	0	en,ru,lv; скрипты: flock-news.js; lab-шаблон
 page	/flock/	src/pages/flock.html	0	en,ru,lv; скрипты: flock-list.js, flock.js; lab-шаблон
@@ -1005,62 +1009,62 @@ sym	CONTENT	build.py	19	const
 sym	OUT	build.py	20	const
 sym	SITE_URL	build.py	21	const
 sym	PAGES	build.py	24	const
-sym	UNLISTED	build.py	154	const
-sym	EDIT_KEY	build.py	159	const
-sym	NOINDEX	build.py	160	const
-sym	V2_HOME	build.py	163	const
-sym	V2_URLS	build.py	166	const
-sym	v2_urls	build.py	170	fn
-sym	v2_page	build.py	177	fn
-sym	PORTFOLIO	build.py	186	const
-sym	SOCIAL	build.py	197	const
-sym	SECTIONS	build.py	208	const
-sym	SECTION_HUB	build.py	235	const
-sym	TAB_ALIAS	build.py	237	const
-sym	CRUMB_ONLY	build.py	239	const
-sym	MENU_HIDE	build.py	243	const
-sym	NAV	build.py	244	const
-sym	SEASONAL	build.py	252	const
-sym	section_of	build.py	255	fn
-sym	section_tabs	build.py	266	fn
-sym	href	build.py	280	fn
-sym	nav_link	build.py	287	fn
-sym	nav_subs	build.py	294	fn
-sym	nav_html	build.py	298	fn
-sym	footer_html	build.py	323	fn
-sym	GALLERY_LABELS	build.py	334	const
-sym	POLLY_ROWS	build.py	343	const
-sym	POLLY_COL	build.py	346	const
-sym	POLLY_SVG	build.py	347	const
-sym	wall_html	build.py	352	fn
-sym	gallery_html	build.py	370	fn
-sym	SK_T	build.py	393	const
-sym	SK_SHELF	build.py	398	const
-sym	sketchbook_html	build.py	401	fn
-sym	bust	build.py	445	fn
-sym	ebooks_html	build.py	458	fn
-sym	scope_css	build.py	474	fn
-sym	block_html	build.py	503	fn
-sym	mark_editable	build.py	510	fn
-sym	projects_html	build.py	521	fn
-sym	cv_html	build.py	581	fn
-sym	LANGS	build.py	609	const
-sym	localize	build.py	612	fn
-sym	lang_bits	build.py	624	fn
-sym	OG_LOCALE	build.py	636	const
-sym	og_meta	build.py	639	fn
-sym	LANG_NAMES	build.py	657	const
-sym	lang_dd	build.py	660	fn
-sym	wobbleland_data	build.py	667	fn
-sym	rooms_data	build.py	698	fn
-sym	search_entry	build.py	704	fn
-sym	titos_cases	build.py	720	fn
-sym	about_chat	build.py	763	fn
-sym	v2_shelf	build.py	770	fn
-sym	v2_books	build.py	786	fn
-sym	site_version	build.py	804	fn
-sym	v3_layout	build.py	829	fn
-sym	build	build.py	845	fn
+sym	UNLISTED	build.py	157	const
+sym	EDIT_KEY	build.py	162	const
+sym	NOINDEX	build.py	163	const
+sym	V2_HOME	build.py	166	const
+sym	V2_URLS	build.py	169	const
+sym	v2_urls	build.py	173	fn
+sym	v2_page	build.py	180	fn
+sym	PORTFOLIO	build.py	189	const
+sym	SOCIAL	build.py	200	const
+sym	SECTIONS	build.py	211	const
+sym	SECTION_HUB	build.py	238	const
+sym	TAB_ALIAS	build.py	240	const
+sym	CRUMB_ONLY	build.py	242	const
+sym	MENU_HIDE	build.py	246	const
+sym	NAV	build.py	247	const
+sym	SEASONAL	build.py	255	const
+sym	section_of	build.py	258	fn
+sym	section_tabs	build.py	269	fn
+sym	href	build.py	283	fn
+sym	nav_link	build.py	290	fn
+sym	nav_subs	build.py	297	fn
+sym	nav_html	build.py	301	fn
+sym	footer_html	build.py	326	fn
+sym	GALLERY_LABELS	build.py	337	const
+sym	POLLY_ROWS	build.py	346	const
+sym	POLLY_COL	build.py	349	const
+sym	POLLY_SVG	build.py	350	const
+sym	wall_html	build.py	355	fn
+sym	gallery_html	build.py	373	fn
+sym	SK_T	build.py	396	const
+sym	SK_SHELF	build.py	401	const
+sym	sketchbook_html	build.py	404	fn
+sym	bust	build.py	448	fn
+sym	ebooks_html	build.py	461	fn
+sym	scope_css	build.py	477	fn
+sym	block_html	build.py	506	fn
+sym	mark_editable	build.py	513	fn
+sym	projects_html	build.py	524	fn
+sym	cv_html	build.py	584	fn
+sym	LANGS	build.py	612	const
+sym	localize	build.py	615	fn
+sym	lang_bits	build.py	627	fn
+sym	OG_LOCALE	build.py	639	const
+sym	og_meta	build.py	642	fn
+sym	LANG_NAMES	build.py	660	const
+sym	lang_dd	build.py	663	fn
+sym	wobbleland_data	build.py	670	fn
+sym	rooms_data	build.py	701	fn
+sym	search_entry	build.py	707	fn
+sym	titos_cases	build.py	723	fn
+sym	about_chat	build.py	766	fn
+sym	v2_shelf	build.py	773	fn
+sym	v2_books	build.py	789	fn
+sym	site_version	build.py	807	fn
+sym	v3_layout	build.py	832	fn
+sym	build	build.py	848	fn
 sym	esc	content/english/engine.js	6	const
 sym	fmt	content/english/engine.js	7	const
 sym	shuffle	content/english/engine.js	8	const
@@ -3871,6 +3875,27 @@ sym	story	site/assets/project.js	38	fn
 sym	draw	site/assets/project.js	42	fn
 sym	openDot	site/assets/project.js	64	fn
 sym	answer	site/assets/project.js	77	fn
+sym	app	site/assets/prompt-gen.js	3	const
+sym	lang	site/assets/prompt-gen.js	5	const
+sym	URL_SHORT	site/assets/prompt-gen.js	6	const
+sym	ARTS	site/assets/prompt-gen.js	8	const
+sym	THINGS	site/assets/prompt-gen.js	22	const
+sym	TWISTS	site/assets/prompt-gen.js	31	const
+sym	WHO	site/assets/prompt-gen.js	38	const
+sym	DOES	site/assets/prompt-gen.js	40	const
+sym	WHERE	site/assets/prompt-gen.js	42	const
+sym	MODES	site/assets/prompt-gen.js	44	const
+sym	rnd	site/assets/prompt-gen.js	54	const
+sym	text	site/assets/prompt-gen.js	55	const
+sym	st	site/assets/prompt-gen.js	57	const
+sym	roll	site/assets/prompt-gen.js	58	fn
+sym	fromHash	site/assets/prompt-gen.js	62	fn
+sym	hash	site/assets/prompt-gen.js	69	const
+sym	stopTimer	site/assets/prompt-gen.js	77	fn
+sym	draw	site/assets/prompt-gen.js	78	fn
+sym	flash	site/assets/prompt-gen.js	88	fn
+sym	wrap	site/assets/prompt-gen.js	90	fn
+sym	save	site/assets/prompt-gen.js	91	fn
 sym	LI	site/assets/prompts.js	6	const
 sym	now	site/assets/prompts.js	7	const
 sym	first	site/assets/prompts.js	8	const
@@ -5247,12 +5272,12 @@ sym	out	tools/norsk_tts_texts.js	10	const
 sym	fs	tools/og_cards.js	6	const
 sym	ROOT	tools/og_cards.js	8	const
 sym	CARDS	tools/og_cards.js	12	const
-sym	COPY	tools/og_cards.js	194	const
-sym	esc	tools/og_cards.js	196	const
-sym	fileUrl	tools/og_cards.js	197	const
-sym	ACC	tools/og_cards.js	200	const
-sym	NOTE	tools/og_cards.js	201	const
-sym	html	tools/og_cards.js	202	fn
+sym	COPY	tools/og_cards.js	198	const
+sym	esc	tools/og_cards.js	200	const
+sym	fileUrl	tools/og_cards.js	201	const
+sym	ACC	tools/og_cards.js	204	const
+sym	NOTE	tools/og_cards.js	205	const
+sym	html	tools/og_cards.js	206	fn
 sym	HERE	tools/ornaments/make.py	6	const
 sym	beanie	tools/ornaments/make.py	17	fn
 sym	antlers	tools/ornaments/make.py	22	fn
@@ -7826,19 +7851,20 @@ doc	Птичье таро 2027 — убрано 28.11.2026	docs/cards.md	101	h2
 doc	Daily Challenge, стена работ, бейджи, ЭКСТРА	docs/challenge.md	1	h1
 doc	Кратко	docs/challenge.md	3	h2
 doc	Оглавление	docs/challenge.md	13	h2
-doc	Тема дня, календарь, таймер, карточка	docs/challenge.md	25	h2
-doc	Стена работ (#works)	docs/challenge.md	40	h2
-doc	Бейджи и уровни	docs/challenge.md	56	h2
-doc	«Смотри на мир как художник» (/polly-helps/)	docs/challenge.md	61	h2
-doc	Страница челленджа	docs/challenge.md	73	h2
-doc	День ЭКСТРА и палитры ЭКСТРА	docs/challenge.md	79	h2
-doc	Карусели	docs/challenge.md	87	h2
-doc	Подбор тем (этап 3)	docs/challenge.md	92	h2
-doc	ТЗ (этап 3, до 1.11.2026)	docs/challenge.md	94	h3
-doc	Как устроено	docs/challenge.md	111	h3
-doc	Разметка (часть 1)	docs/challenge.md	113	h4
-doc	Темы, цвета и Ч/Б с 1.11.2026 (18.10.2026, по просьбе Алины)	docs/challenge.md	120	h4
-doc	Генератор, план в D1, сайт, кабинет (части 2–5)	docs/challenge.md	129	h4
+doc	Тема дня, календарь, таймер, карточка	docs/challenge.md	26	h2
+doc	Стена работ (#works)	docs/challenge.md	41	h2
+doc	Бейджи и уровни	docs/challenge.md	57	h2
+doc	«Смотри на мир как художник» (/polly-helps/)	docs/challenge.md	62	h2
+doc	Страница челленджа	docs/challenge.md	74	h2
+doc	День ЭКСТРА и палитры ЭКСТРА	docs/challenge.md	80	h2
+doc	Карусели	docs/challenge.md	88	h2
+doc	Подбор тем (этап 3)	docs/challenge.md	93	h2
+doc	ТЗ (этап 3, до 1.11.2026)	docs/challenge.md	95	h3
+doc	Как устроено	docs/challenge.md	112	h3
+doc	Разметка (часть 1)	docs/challenge.md	114	h4
+doc	Темы, цвета и Ч/Б с 1.11.2026 (18.10.2026, по просьбе Алины)	docs/challenge.md	121	h4
+doc	Генератор, план в D1, сайт, кабинет (части 2–5)	docs/challenge.md	130	h4
+doc	Генератор тем (/drawing-prompt-generator/)	docs/challenge.md	155	h2
 doc	Раскраски (Уроки → Раскраски)	docs/coloring.md	1	h1
 doc	База D1 и ключи meta	docs/db.md	1	h1
 doc	Таблицы (86)	docs/db.md	5	h2
@@ -7947,9 +7973,9 @@ doc	Пин 3 — челлендж (акварель: кот в гирлянде)
 doc	Порядок	docs/pinterest-dec2026.md	48	h2
 doc	Статус плана	docs/plan-status.md	1	h1
 doc	Открыто	docs/plan-status.md	6	h2
-doc	Этапы (готовые — одной строкой)	docs/plan-status.md	27	h2
-doc	Решения Алины	docs/plan-status.md	194	h2
-doc	Допущения (по открытым этапам)	docs/plan-status.md	202	h2
+doc	Этапы (готовые — одной строкой)	docs/plan-status.md	28	h2
+doc	Решения Алины	docs/plan-status.md	195	h2
+doc	Допущения (по открытым этапам)	docs/plan-status.md	203	h2
 doc	Полли-питомец	docs/polly-pet.md	1	h1
 doc	Кратко	docs/polly-pet.md	3	h2
 doc	Оглавление	docs/polly-pet.md	9	h2
