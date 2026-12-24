@@ -1,6 +1,7 @@
 // 🕊 Личный Telegram-бот Алины «Polly's Post» (docs/admin.md «Telegram-бот»): утром — сводка по сайту и темы для Substack (worker/trends.js), команды /stats /trends /errors.
 // Ключ — секрет Cloudflare TELEGRAM_BOT_TOKEN. Бот слушает только один чат (meta tg_chat): его привязывает одноразовая ссылка из кабинета → «🕊 Telegram».
-// POST /api/tg/hook — вебхук Telegram (заголовок с секретом); GET/POST /api/admin/tg — кабинет; tgCron — каждые 15 минут, пишет раз в сутки после 9:00 по Риге.
+// POST /api/tg/hook — вебхук Telegram (заголовок с секретом); GET/POST /api/admin/tg — кабинет; tgCron — каждые 15 минут, пишет раз в сутки после 6:00 по Риге.
+import { makeNorsk } from './tg-norsk.js'; // 🇳🇴 слова, новость и вопрос дня
 const SITE = 'https://www.pigeonpolly.com', HOUR = 6, TTL = 15 * 60000;
 const J = (s, d) => { try { return JSON.parse(s) ?? d; } catch (e) { return d; } };
 const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
@@ -20,9 +21,12 @@ async function tg(env, method, body) { // в ошибке — только от�
 }
 const say = (env, chat, text, extra) => tg(env, 'sendMessage', { chat_id: chat, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...extra });
 
-// меню команд обновляется само: cron сверяет его с meta tg_menu, переподключать бота после правок не нужно
-const MENU = [{ command: 'stats', description: 'Сводка за вчера' }, { command: 'trends', description: 'Темы для Substack' }, { command: 'errors', description: 'Ошибки сайта' }];
-async function setMenu(env, h) { await tg(env, 'setMyCommands', { commands: MENU }); await h.setMeta('tg_menu', JSON.stringify(MENU)); }
+const no = makeNorsk({ tg, say, esc, SITE });
+// меню команд и вебхук обновляются сами: cron сверяет их с meta tg_menu, переподключать бота после правок не нужно
+const MENU = [{ command: 'stats', description: 'Сводка за вчера' }, { command: 'trends', description: 'Темы для Substack' }, { command: 'ord', description: '🇳🇴 Слово' }, { command: 'nyhet', description: '🇳🇴 Новость' }, { command: 'prat', description: '🇳🇴 Вопрос' }, { command: 'errors', description: 'Ошибки сайта' }];
+const UPDATES = ['message', 'callback_query'], SETUP = JSON.stringify([MENU, UPDATES]);
+const setHook = async (env, more) => tg(env, 'setWebhook', { url: SITE + '/api/tg/hook', secret_token: await hookSecret(env), allowed_updates: UPDATES, ...more });
+async function setMenu(env, h) { await tg(env, 'setMyCommands', { commands: MENU }); await h.setMeta('tg_menu', SETUP); }
 
 // ---------- сводка ----------
 // полоски — в <pre>: там все знаки одной ширины; строка до 28 знаков, чтобы не переносилась на телефоне
@@ -80,10 +84,13 @@ export async function tgCron(env, h) {
   if (!token(env)) return;
   const chat = await h.getMeta('tg_chat'), now = Date.now(), day = riga(now);
   if (!chat) return;
-  if ((await h.getMeta('tg_menu')) !== JSON.stringify(MENU)) await setMenu(env, h).catch(e => h.healthErr('telegram меню', e));
+  if ((await h.getMeta('tg_menu')) !== SETUP) await setHook(env).then(() => setMenu(env, h)).catch(e => h.healthErr('telegram меню', e));
   if (rigaHour(now) < HOUR) return;
   const s = J(await h.getMeta('tg_day'), {}), st = s.day === day ? s : { day, tries: 0 };
-  if (st.stats || st.tries >= 3) return st.trends || st.tt >= 3 ? undefined : trendsStep(env, h, chat, st); // не вышло — ещё две попытки через 15 минут, сводка приходит один раз
+  if (st.stats || st.tries >= 3) {
+    const hour = rigaHour(now), rest = st.trends || st.tt >= 3;
+    return rest || hour >= 10 ? no.cron(env, h, chat, day, hour, rest) : trendsStep(env, h, chat, st);
+  } // не вышло — ещё две попытки через 15 минут, сводка приходит один раз
   st.tries++; await h.setMeta('tg_day', JSON.stringify(st));
   const err = await errorsText(h, Number(await h.getMeta('tg_err_at')) || 0);
   await say(env, chat, (await statsText(env, h)) + (err ? '\n\n' + err : ''), MORE);
@@ -91,10 +98,10 @@ export async function tgCron(env, h) {
 }
 
 // ---------- вебхук и кабинет ----------
-const HELP = '/stats — сводка за вчера\n/trends — темы для Substack\n/errors — ошибки сайта за сутки';
+const HELP = '/stats — сводка за вчера\n/trends — темы для Substack\n/ord — слово по-норвежски\n/nyhet — новость на норвежском\n/prat — вопрос на норвежском\n/errors — ошибки сайта за сутки';
 async function onUpdate(env, h, u) {
-  const m = u.message; if (!m || !m.chat || m.chat.type !== 'private') return;
-  const chat = String(m.chat.id), owner = await h.getMeta('tg_chat'), text = String(m.text || '').trim();
+  const q = u.callback_query, m = q ? q.message : u.message; if (!m || !m.chat || m.chat.type !== 'private') return;
+  const chat = String(m.chat.id), owner = await h.getMeta('tg_chat'), text = q ? '' : String(m.text || '').trim(), day = riga(Date.now());
   const code = (text.match(/^\/start ([a-f0-9]{32})$/) || [])[1];
   if (code) {
     const c = J(await h.getMeta('tg_code'), null);
@@ -103,6 +110,15 @@ async function onUpdate(env, h, u) {
     return say(env, chat, `🕊 Курлык! Бот подключён и отвечает только вам.\nКаждое утро после ${HOUR}:00 — сводка по сайту и темы для Substack.\n\n${HELP}`);
   }
   if (!owner || owner !== chat) return; // чужим не отвечаем
+  if (u.update_id) { // Telegram повторил то же сообщение, пока мы думали; сверяем со списком, а не «больше последнего»: после недели тишины номера начинаются заново
+    const seen = J(await h.getMeta('tg_upd'), []); if (seen.includes(u.update_id)) return;
+    await h.setMeta('tg_upd', JSON.stringify([...seen, u.update_id].slice(-30)));
+  }
+  if (q) return no.button(env, h, chat, q, day);
+  if (/^\/ord\b/.test(text)) return no.sendWord(env, h, chat, day);
+  if (/^\/prat\b/.test(text)) return no.sendAsk(env, h, chat, day, true);
+  if (/^\/nyhet\b/.test(text)) { if (!(await no.sendNews(env, h, chat, day))) await say(env, chat, 'Сегодняшняя газета ещё не готова, новость придёт сама.'); return; }
+  if (await no.text(env, h, chat, text, day)) return;
   if (/^\/stats\b/.test(text)) return say(env, chat, await statsText(env, h), MORE);
   if (/^\/trends\b/.test(text)) return say(env, chat, (await h.getMeta('tg_trends')) || `Первые темы придут утром после ${HOUR}:00.`);
   if (/^\/errors\b/.test(text)) return say(env, chat, (await errorsText(h, Date.now() - 86400000)) || '✅ За сутки ошибок нет.');
@@ -122,7 +138,7 @@ export async function tgApi(req, env, url, h) {
     if (b.off) { await h.setMeta('tg_chat', ''); await h.setMeta('tg_code', ''); return h.json({ token: true, on: false }); }
     try {
       const bot = await tg(env, 'getMe');
-      await tg(env, 'setWebhook', { url: SITE + '/api/tg/hook', secret_token: await hookSecret(env), allowed_updates: ['message'], drop_pending_updates: true });
+      await setHook(env, { drop_pending_updates: true });
       await setMenu(env, h);
       const code = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
       await h.setMeta('tg_code', JSON.stringify({ code, at: Date.now() }));

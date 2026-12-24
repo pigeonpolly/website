@@ -52,6 +52,10 @@ export async function norskApi(req, env, url, h) {
   const b = await req.json().catch(() => ({}));
   const src = (b && typeof b.state === 'object' && b.state) || {}, state = {};
   for (const k of PARTS) if (src[k] !== undefined) state[k] = src[k];
+  if (state.v && typeof state.v === 'object') { // учебник был открыт, пока слово повторяли в Telegram-боте: более свежая отметка слова остаётся
+    const r = await env.DB.prepare('SELECT state FROM norsk_progress WHERE user_id = ?').bind(u.id).first(); let was = {}; try { was = JSON.parse((r && r.state) || '{}') || {}; } catch (e) { was = {}; }
+    if ((was.rv || 0) === (state.rv || 0)) for (const [k, v] of Object.entries(was.v || {})) if (state.v[k] && (v.at || 0) > (state.v[k].at || 0)) state.v[k] = v;
+  }
   const s = JSON.stringify(state);
   if (s.length > MAX) h.fail(413, 'too big');
   await env.DB.prepare(`INSERT INTO norsk_progress (user_id, state, updated_at) VALUES (?, ?, ?)

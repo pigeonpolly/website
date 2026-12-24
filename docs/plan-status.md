@@ -322,3 +322,4 @@
 - 2026-12-24: подвал — Челлендж, темы месяца, Substack; пины №682–691 на заметку «New Year’s in bed». docs/growth.md
 - 2026-12-24: 20 пинов №692–711 на «Вытяни картину» (/drawing-prompt-generator/), Notion «ENG Media». Публикует Алина. docs/growth.md
 - 2026-12-24: личный Telegram-бот Алины (утром сводка и «О чём писать в Substack», worker/trends.js; пин дня убран), кабинет → «🕊 Telegram». Ждём: Алина нажимает «Подключить». docs/admin.md → Telegram-бот.
+- 2026-12-24: 🇳🇴 норвежский в Telegram-боте, A2: слова 10/14/18, новость Morgenavis утром, вопрос в 20 с проверкой (worker/tg-norsk.js). Вживую не проверены ответы Gemini. docs/admin.md → Telegram-бот

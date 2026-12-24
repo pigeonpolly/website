@@ -114,7 +114,7 @@ export async function ask(env, prompt, schema, ok, temp = 0.4) {
   throw Object.assign(new Error(err), { code: err, why });
 }
 // быстрый вызов для страницы (перевод по нажатию): сначала лёгкая модель, всего не дольше ~25 с
-async function quick(env, prompt, schema, ok) {
+export async function quick(env, prompt, schema, ok) {
   const key = await geminiKey(env); if (!key) return null;
   const t0 = Date.now();
   for (const model of GEMINI_MODELS) {
@@ -145,7 +145,7 @@ Return JSON: "no" = dictionary form (nouns with en/ei/et, verbs with å; a phras
   await env.DB.prepare('INSERT OR REPLACE INTO avis_tr (k, no, ru, at) VALUES (?, ?, ?, ?)').bind(k, out.no, out.ru, Date.now()).run().catch(() => {});
   return out;
 }
-async function trTextSrv(env, texts) { // абзацы статьи → такие же абзацы по-русски (кэш по тексту)
+export async function trTextSrv(env, texts) { // абзацы статьи → такие же абзацы по-русски (кэш по тексту)
   const h = [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(texts.join('\n\u0001\n'))))].map(b => b.toString(16).padStart(2, '0')).join('');
   const c = await env.DB.prepare('SELECT data FROM avis_ru WHERE h = ?').bind(h).first().catch(() => null);
   if (c) return JSON.parse(c.data);
@@ -316,6 +316,13 @@ async function step(env, day, level) {
   if (st.pending === 'news') return buildNews(env, day, level, await getSrc(env, day));
   if (st.tales === 'pending') return addTales(env, st, await getSrc(env, day));
   return st;
+}
+
+// выпуск A для Telegram-бота (worker/tg-norsk.js): набор новостей делает avisCron; пересказ A — он же, если A — уровень по умолчанию, иначе собираем здесь (build)
+export async function avisA(env, day, build) {
+  const st = await state(env, day, 'A', day);
+  if (!st.pending) return st;
+  return build && st.pending === 'news' && (await getLevel(env)) !== 'A' ? step(env, day, 'A') : null;
 }
 
 // cron (AVIS_CRON, каждые 15 мин): с avisHour по Риге — по шагу, пока выпуск уровня по умолчанию не готов; старше 30 дней — удалить

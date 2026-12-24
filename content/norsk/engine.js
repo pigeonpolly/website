@@ -94,7 +94,7 @@
     if ((a.rv || 0) !== (b.rv || 0)) return (a.rv || 0) > (b.rv || 0) ? a : b; // после сброса старый прогресс не возвращается с другого устройства
     const m = { ...b, ...a };
     m.d = { ...(b.d || {}) }; for (const [k, v] of Object.entries(a.d || {})) m.d[k] = Math.max(v, m.d[k] || 0);
-    m.v = { ...(b.v || {}), ...(a.v || {}) };
+    m.v = { ...(b.v || {}), ...(a.v || {}) }; for (const [k, v] of Object.entries(b.v || {})) if ((v.at || 0) > ((m.v[k] || {}).at || 0)) m.v[k] = v; // слово повторяли в Telegram-боте (worker/tg-norsk.js) — его отметка свежее
     m.w = { ...(b.w || {}), ...(a.w || {}) };
     m.a = { ...(b.a || {}), ...(a.a || {}) };
     m.days = [...new Set([...(b.days || []), ...(a.days || [])])].sort((x, y) => x - y).slice(-120);
@@ -333,7 +333,7 @@
     S.c.mk = (S.c.mk || 0) + 1;
     const u = byId(view.dataset.unit);
     for (const nd of needsOf(it)) { const w = ((u && u.words) || []).find(x => nd.split('/').some(a => a.toLowerCase() === x[0].toLowerCase())); if (w) addWord(w[0], w[1], w[2], u.id); }
-    for (const [k, v] of Object.entries(S.v)) if (uses(t, v.w)) { v.u = (v.u || 0) + 1; if (v.due <= today()) { v.l = Math.min(6, (v.l || 0) + 1); v.due = today() + STEPS[v.l]; S.c.rev = (S.c.rev || 0) + 1; } if (k === it.dk && !v.my) v.my = t.slice(0, 300); }
+    for (const [k, v] of Object.entries(S.v)) if (uses(t, v.w)) { v.u = (v.u || 0) + 1; if (v.due <= today()) { v.l = Math.min(6, (v.l || 0) + 1); v.due = today() + STEPS[v.l]; v.at = Date.now(); S.c.rev = (S.c.rev || 0) + 1; } if (k === it.dk && !v.my) v.my = t.slice(0, 300); }
   }
   const HOW = { gap: 'Впишите слово (или несколько) в пропуск.', choice: 'Выберите вариант.', tf: 'Верно или неверно по тексту?', order: 'Соберите осмысленное предложение из слов.', fix: 'В предложении ошибка — исправьте его прямо в строке.', tr: 'Переведите на норвежский. Принимаются и другие верные варианты — если не засчиталось, нажмите «Мой вариант тоже верен».', sp: 'Говорение: нажмите 🎤 и скажите по-норвежски. Засчитывается, если прозвучало почти всё.', ls: 'Диктант: послушайте и запишите предложение. Можно слушать сколько угодно раз.', lc: 'Послушайте слово и выберите перевод.', mk: 'Напишите своё предложение (или два) по-норвежски. Нужные слова засчитываются и с окончаниями. После проверки — пример.' };
   const NAMES_T = { gap: 'Вставьте', choice: 'Выберите', tf: 'Верно / неверно', order: 'Конструктор предложений', fix: 'Найдите ошибку', tr: 'Перевод', mk: 'Своими словами', ls: 'Диктант', lc: 'Слово на слух', sp: 'Говорение' };
@@ -1018,7 +1018,7 @@
   function grade(k, ok) {
     const v = S.v[k]; if (!v) return;
     S.c.rev = (S.c.rev || 0) + 1;
-    if (ok) { v.l = Math.min(6, (v.l || 0) + 1); v.due = today() + STEPS[v.l]; } else { v.l = Math.max(0, (v.l || 0) - 1); v.due = today(); queue.push(k); }
+    if (ok) { v.l = Math.min(6, (v.l || 0) + 1); v.due = today() + STEPS[v.l]; } else { v.l = Math.max(0, (v.l || 0) - 1); v.due = today(); queue.push(k); } v.at = Date.now();
     touch(); save(); refresh();
   }
   function useCard(k) {

@@ -24,7 +24,7 @@ import { shiftApi, SHIFT_TABLES, SHIFT_ALTER, SHIFT_RULES, SHIFT_RANGE, SHIFT_IN
 import { studyApi, studyOk, STUDY_TABLES } from './study.js'; // личный учебник /study/ для Mr.Pepe и Алины (docs/site.md «Учебник»)
 import { englishApi, englishOk, ENGLISH_TABLES } from './english.js'; // личный учебник английского /english/ (docs/site.md «Учебник английского»)
 import { norskApi, norskOk, NORSK_TABLES } from './norsk.js'; // личный учебник норвежского /norsk/ (docs/site.md «Учебник норвежского»)
-import { avisApi, avisCron, AVIS_TABLES, AVIS_RULES, AVIS_RANGE, AVIS_INT, AVIS_CRON, LOCKED } from './avis.js'; // «Morgenavis» — утренняя газета на норвежском для Алины /norsk/avis/ (docs/site.md «Morgenavis»)
+import { avisApi, avisCron, AVIS_TABLES, AVIS_RULES, AVIS_RANGE, AVIS_INT, AVIS_CRON, LOCKED, avisA, trTextSrv, quick as avisQuick } from './avis.js'; // «Morgenavis» — утренняя газета на норвежском для Алины /norsk/avis/ (docs/site.md «Morgenavis»)
 import { nederlandsApi, nederlandsOk, NEDERLANDS_TABLES } from './nederlands.js'; // личный учебник нидерландского /nederlands/ (docs/site.md «Учебник нидерландского»)
 import { postcardsApi, postcardCron, postcardNews, POSTCARD_TABLES, POSTCARD_RULES, POSTCARD_RANGE, POSTCARD_INT } from './postcards.js'; // 💌 открытки /postcards/ (docs/postcards.md)
 import { mixingApi, MIXING_TABLES } from './mixing.js'; // «Смешивание цветов»: мои краски в профиле (docs/palettes.md)
@@ -638,7 +638,14 @@ const cardHelpers = env => ({ json, fail, currentUser, needUser, isAdmin, rigaDa
 const titosHelpers = env => ({ ...cardHelpers(env), unit: () => gameUnit(env), btnOf, top: (uid, n) => topScore(env, 'titos', uid, n), award: (uid, kind, ref, n) => award(env, uid, kind, ref, n), stamp: (uid, task) => stamp(env, uid, task) });
 const flockHelpers = env => ({ json, fail, currentUser, needUser, rigaDay, flockEvent: flockEvent(env), streakOf: rows => streaks(streakDays(rows)).current });
 const studyHelpers = env => ({ json, fail, currentUser, needUser, isAdmin, adminIdentity, healthErr: (where, e) => healthErr(env, where, e) });
-const tgHelpers = env => ({ trends: o => buildTrends(env, o), secName: p => { const k = String(p || '/').replace(/^\/(ru|lv)(?=\/|$)/, '').split('/')[1] || ''; return (DASH_SECS[k] || [k])[0]; }, json, fail, needUser, isAdmin, getMeta: k => getMeta(env, k), setMeta: (k, v) => setMeta(env, k, v), healthErr: (w, e) => healthErr(env, w, e) });
+// аккаунт Алины со словарём учебника норвежского (для Telegram-бота): её админских аккаунтов может быть несколько — берём тот, где учебником пользовались последним
+async function tgOwner(env) {
+  const old = Number(await getMeta(env, 'tg_uid')); if (old) return old;
+  const rows = (await env.DB.prepare('SELECT u.id, u.email, u.sub FROM users u JOIN norsk_progress n ON n.user_id = u.id ORDER BY n.updated_at DESC').all()).results;
+  for (const u of rows) if (await adminIdentity(u, env)) { await setMeta(env, 'tg_uid', String(u.id)); return u.id; }
+  return (await loadSec(env)).ids[0] || null; // учебником ещё не пользовались
+}
+const tgHelpers = env => ({ ownerId: () => tgOwner(env), avisA: (day, build) => avisA(env, day, build), avisRu: t => trTextSrv(env, t), quick: (...a) => avisQuick(env, ...a), trends: o => buildTrends(env, o), secName: p => { const k = String(p || '/').replace(/^\/(ru|lv)(?=\/|$)/, '').split('/')[1] || ''; return (DASH_SECS[k] || [k])[0]; }, json, fail, needUser, isAdmin, getMeta: k => getMeta(env, k), setMeta: (k, v) => setMeta(env, k, v), healthErr: (w, e) => healthErr(env, w, e) });
 const newsHelpers = env => ({ json, fail, needUser, isAdmin, rigaMs, getMeta: k => getMeta(env, k) });
 const wlHelpers = env => ({ ...authHelpers(env), surprise: (uid, kind) => surpriseKI(env, new Request('https://www.pigeonpolly.com/'), uid, kind),
   award: async (uid, ref, n) => { const r = await award(env, uid, 'holiday', ref, n); if (r) await env.DB.prepare("UPDATE button_log SET seen = 0 WHERE user_id = ? AND kind = 'holiday' AND ref = ?").bind(uid, ref).run(); return r; }, btnFor: async (kind, item) => RULES.wlBtn >= 0 ? RULES.wlBtn : baseNow(kind, item, ((await catalog(env, new Request('https://www.pigeonpolly.com/'))).prices || {})[kind + '|' + item]) || 30 }); // праздники Воббленда: вещь уже есть — другая того же вида, вещей вида больше нет — пуговки
