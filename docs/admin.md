@@ -192,6 +192,5 @@ _Пункты перенесены дословно из docs/_claude-old.md (э
 ## Telegram-бот
 - Личный бот Алины «Polly's Post» (24.12.2026): `worker/telegram.js`, кабинет → «⚙️ Сервис» → «🕊 Telegram» (`site/assets/telegram-admin.js`). Ключ — секрет Cloudflare `TELEGRAM_BOT_TOKEN`, в код и чат не класть.
 - Привязка: кнопка в кабинете ставит вебхук `/api/tg/hook` и даёт одноразовую ссылку на 15 минут; бот отвечает только чату из meta `tg_chat`. Новый ключ в Cloudflare → «Подключить заново».
-- После 9:00 по Риге, раз в сутки (`tgCron` в запуске */15): сводка за вчера, новые ошибки из `health_log` и пин дня. Команды `/pin`, `/stats`, `/errors`. Метки: `tg_day`, `tg_err_at`, `tg_code`, `tg_pins_done`.
-- Пины — `site/assets/tg-pins/`, собирает `python3 tools/pins/tg_queue.py` из невыложенных в Notion: запускать после каждой новой пачки пинов. Кнопка «✅ Выложено» галочку в Notion не ставит.
+- После 9:00 по Риге, раз в сутки (`tgCron` в запуске */15): сводка за вчера и новые ошибки из `health_log`. Команды `/stats`, `/errors`. Метки: `tg_day`, `tg_err_at`, `tg_code`.
 - Проверка без сети: `node tools/telegram_check.js`.

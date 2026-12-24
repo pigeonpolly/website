@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 548, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6807, разделов доков 296
+# файлов 547, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6799, разделов доков 296
 file	build.py	build.py	0	989 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -56,7 +56,7 @@ file	content/shared/keys.js	content/shared/keys.js	0	65 строк, 5 КБ
 file	content/shared/notebook.js	content/shared/notebook.js	0	587 строк, 49 КБ
 file	content/shared/uttale.js	content/shared/uttale.js	0	117 строк, 14 КБ · СОБРАН, руками не править
 file	docs/a1-pack.md	docs/a1-pack.md	0	10 строк, 2 КБ
-file	docs/admin.md	docs/admin.md	0	197 строк, 56 КБ
+file	docs/admin.md	docs/admin.md	0	196 строк, 55 КБ
 file	docs/artpill.md	docs/artpill.md	0	66 строк, 12 КБ
 file	docs/basics.md	docs/basics.md	0	47 строк, 9 КБ
 file	docs/bird.md	docs/bird.md	0	125 строк, 69 КБ
@@ -82,7 +82,7 @@ file	docs/plan-status.md	docs/plan-status.md	0	324 строк, 106 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
-file	docs/retired.md	docs/retired.md	0	54 строк, 13 КБ
+file	docs/retired.md	docs/retired.md	0	55 строк, 13 КБ
 file	docs/rooms.md	docs/rooms.md	0	34 строк, 12 КБ
 file	docs/shop.md	docs/shop.md	0	67 строк, 36 КБ
 file	docs/site.md	docs/site.md	0	266 строк, 114 КБ
@@ -453,7 +453,6 @@ file	tools/pins/site5-data.js	tools/pins/site5-data.js	0	391 строк, 104 К�
 file	tools/pins/site5.js	tools/pins/site5.js	0	181 строк, 16 КБ
 file	tools/pins/site5_shots.js	tools/pins/site5_shots.js	0	60 строк, 3 КБ
 file	tools/pins/sub2612.js	tools/pins/sub2612.js	0	116 строк, 9 КБ
-file	tools/pins/tg_queue.py	tools/pins/tg_queue.py	0	39 строк, 3 КБ
 file	tools/pins/thanks26-more.js	tools/pins/thanks26-more.js	0	188 строк, 27 КБ
 file	tools/pins/thanks26.js	tools/pins/thanks26.js	0	96 строк, 10 КБ
 file	tools/pins/videos-data.js	tools/pins/videos-data.js	0	260 строк, 31 КБ
@@ -478,7 +477,7 @@ file	tools/sec.py	tools/sec.py	0	62 строк, 2 КБ
 file	tools/shots.py	tools/shots.py	0	149 строк, 8 КБ
 file	tools/study_page.py	tools/study_page.py	0	14 строк, 1 КБ
 file	tools/substack_html.py	tools/substack_html.py	0	57 строк, 3 КБ
-file	tools/telegram_check.js	tools/telegram_check.js	0	44 строк, 6 КБ
+file	tools/telegram_check.js	tools/telegram_check.js	0	35 строк, 4 КБ
 file	tools/titos_cast.py	tools/titos_cast.py	0	37 строк, 2 КБ
 file	tools/titos_check.py	tools/titos_check.py	0	267 строк, 16 КБ
 file	tools/titos_clicks.py	tools/titos_clicks.py	0	74 строк, 4 КБ
@@ -543,7 +542,7 @@ file	worker/study-page.js	worker/study-page.js	0	2 строк, 934 КБ · СО�
 file	worker/study.js	worker/study.js	0	43 строк, 3 КБ
 file	worker/tarot-data.js	worker/tarot-data.js	0	91 строк, 108 КБ
 file	worker/tarot.js	worker/tarot.js	0	11 строк, 1 КБ
-file	worker/telegram.js	worker/telegram.js	0	143 строк, 13 КБ
+file	worker/telegram.js	worker/telegram.js	0	99 строк, 8 КБ
 file	worker/titos-sort.js	worker/titos-sort.js	0	87 строк, 13 КБ
 file	worker/titos.js	worker/titos.js	0	396 строк, 31 КБ
 file	worker/top.js	worker/top.js	0	67 строк, 5 КБ
@@ -6186,7 +6185,6 @@ sym	path	tools/pins/sub2612.js	5	const
 sym	css	tools/pins/sub2612.js	10	const
 sym	PAL	tools/pins/sub2612.js	27	const
 sym	pins	tools/pins/sub2612.js	30	const
-sym	req	tools/pins/tg_queue.py	7	fn
 sym	PALS	tools/pins/thanks26-more.js	3	const
 sym	fs	tools/pins/thanks26.js	4	const
 sym	ROOT	tools/pins/thanks26.js	6	const
@@ -7701,28 +7699,21 @@ sym	TAROT_SPREADS	worker/tarot-data.js	8	const
 sym	TAROT_PREP	worker/tarot-data.js	10	const
 sym	TAROT	worker/tarot-data.js	12	const
 sym	tarotApi	worker/tarot.js	6	fn
-sym	SITE	worker/telegram.js	5	const
-sym	esc	worker/telegram.js	7	const
-sym	token	worker/telegram.js	8	const
-sym	riga	worker/telegram.js	9	const
-sym	rigaHour	worker/telegram.js	10	const
-sym	plus	worker/telegram.js	11	const
-sym	hookSecret	worker/telegram.js	12	const
-sym	tg	worker/telegram.js	14	fn
-sym	say	worker/telegram.js	22	const
-sym	SEASON	worker/telegram.js	25	const
-sym	FEAST	worker/telegram.js	26	const
-sym	within	worker/telegram.js	29	const
-sym	pickPin	worker/telegram.js	30	fn
-sym	asset	worker/telegram.js	41	const
-sym	doneSet	worker/telegram.js	42	const
-sym	sendPin	worker/telegram.js	43	fn
-sym	statsText	worker/telegram.js	56	fn
-sym	errorsText	worker/telegram.js	75	fn
-sym	tgCron	worker/telegram.js	80	fn
-sym	HELP	worker/telegram.js	96	const
-sym	onUpdate	worker/telegram.js	97	fn
-sym	tgApi	worker/telegram.js	121	fn
+sym	SITE	worker/telegram.js	4	const
+sym	esc	worker/telegram.js	6	const
+sym	token	worker/telegram.js	7	const
+sym	riga	worker/telegram.js	8	const
+sym	rigaHour	worker/telegram.js	9	const
+sym	plus	worker/telegram.js	10	const
+sym	hookSecret	worker/telegram.js	11	const
+sym	tg	worker/telegram.js	13	fn
+sym	say	worker/telegram.js	21	const
+sym	statsText	worker/telegram.js	24	fn
+sym	errorsText	worker/telegram.js	43	fn
+sym	tgCron	worker/telegram.js	48	fn
+sym	HELP	worker/telegram.js	61	const
+sym	onUpdate	worker/telegram.js	62	fn
+sym	tgApi	worker/telegram.js	77	fn
 sym	ARCHIVE	worker/titos-sort.js	7	const
 sym	LI	worker/titos-sort.js	33	const
 sym	NO	worker/titos-sort.js	34	const
