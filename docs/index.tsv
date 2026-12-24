@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 537, страниц 76, маршрутов 222, таблиц 84, ключей meta 74, имён 6742, разделов доков 292
+# файлов 538, страниц 76, маршрутов 222, таблиц 84, ключей meta 74, имён 6743, разделов доков 293
 file	build.py	build.py	0	986 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -69,7 +69,7 @@ file	docs/db.md	docs/db.md	0	172 строк, 19 КБ
 file	docs/flock.md	docs/flock.md	0	35 строк, 16 КБ
 file	docs/freebies.md	docs/freebies.md	0	29 строк, 13 КБ
 file	docs/games.md	docs/games.md	0	100 строк, 40 КБ
-file	docs/growth.md	docs/growth.md	0	172 строк, 47 КБ
+file	docs/growth.md	docs/growth.md	0	176 строк, 48 КБ
 file	docs/history.md	docs/history.md	0	105 строк, 25 КБ
 file	docs/index.md	docs/index.md	0	44 строк, 5 КБ
 file	docs/ink.md	docs/ink.md	0	52 строк, 29 КБ
@@ -78,14 +78,14 @@ file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
 file	docs/path.md	docs/path.md	0	20 строк, 11 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	320 строк, 105 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	321 строк, 105 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
 file	docs/retired.md	docs/retired.md	0	54 строк, 13 КБ
 file	docs/rooms.md	docs/rooms.md	0	34 строк, 12 КБ
 file	docs/shop.md	docs/shop.md	0	67 строк, 36 КБ
-file	docs/site.md	docs/site.md	0	265 строк, 113 КБ
+file	docs/site.md	docs/site.md	0	266 строк, 114 КБ
 file	docs/titos-cast.md	docs/titos-cast.md	0	48 строк, 7 КБ
 file	docs/titos.md	docs/titos.md	0	153 строк, 25 КБ
 file	docs/wobbleland.md	docs/wobbleland.md	0	42 строк, 13 КБ
@@ -225,7 +225,7 @@ file	src/layout-v2.html	src/layout-v2.html	0	105 строк, 13 КБ
 file	src/pages/404.html	src/pages/404.html	0	9 строк, 1 КБ
 file	src/pages/500.html	src/pages/500.html	0	9 строк, 1 КБ
 file	src/pages/503.html	src/pages/503.html	0	9 строк, 1 КБ
-file	src/pages/about-me.html	src/pages/about-me.html	0	39 строк, 4 КБ
+file	src/pages/about-me.html	src/pages/about-me.html	0	40 строк, 4 КБ
 file	src/pages/admin.html	src/pages/admin.html	0	32 строк, 2 КБ
 file	src/pages/advent.html	src/pages/advent.html	0	47 строк, 3 КБ
 file	src/pages/ai-art.html	src/pages/ai-art.html	0	7 строк, 0 КБ
@@ -267,7 +267,7 @@ file	src/pages/polly-office.lv.html	src/pages/polly-office.lv.html	0	17 стро
 file	src/pages/polly-office.ru.html	src/pages/polly-office.ru.html	0	17 строк, 1 КБ
 file	src/pages/postcards.html	src/pages/postcards.html	0	15 строк, 1 КБ
 file	src/pages/potions.html	src/pages/potions.html	0	11 строк, 1 КБ
-file	src/pages/preview-about.html	src/pages/preview-about.html	0	36 строк, 3 КБ
+file	src/pages/preview-about.html	src/pages/preview-about.html	0	37 строк, 3 КБ
 file	src/pages/preview-guides.html	src/pages/preview-guides.html	0	20 строк, 1 КБ
 file	src/pages/preview-learn.html	src/pages/preview-learn.html	0	8 строк, 1 КБ
 file	src/pages/preview.html	src/pages/preview.html	0	65 строк, 8 КБ
@@ -382,6 +382,7 @@ file	tools/pins/holidays27.js	tools/pins/holidays27.js	0	168 строк, 17 КБ
 file	tools/pins/igtwin.py	tools/pins/igtwin.py	0	11 строк, 1 КБ
 file	tools/pins/life_pal.py	tools/pins/life_pal.py	0	24 строк, 2 КБ
 file	tools/pins/nails.js	tools/pins/nails.js	0	61 строк, 6 КБ
+file	tools/pins/newyears.py	tools/pins/newyears.py	0	44 строк, 10 КБ
 file	tools/pins/notion_create.py	tools/pins/notion_create.py	0	30 строк, 2 КБ
 file	tools/pins/pins10-data.js	tools/pins/pins10-data.js	0	160 строк, 31 КБ
 file	tools/pins/pins10.js	tools/pins/pins10.js	0	103 строк, 11 КБ
@@ -5525,6 +5526,7 @@ sym	skin	tools/pins/nails.js	12	const
 sym	pin	tools/pins/nails.js	13	const
 sym	finger	tools/pins/nails.js	21	const
 sym	html	tools/pins/nails.js	33	const
+sym	shot	tools/pins/newyears.py	19	fn
 sym	SEL	tools/pins/notion_create.py	6	const
 sym	rt	tools/pins/notion_create.py	7	fn
 sym	props	tools/pins/notion_create.py	8	fn
@@ -7886,6 +7888,7 @@ doc	Палитры «из работ» (14.12.2026)	docs/growth.md	158	h2
 doc	Substack (17.12.2026)	docs/growth.md	162	h2
 doc	Пины и пост «Polly meets 2027» (23.12.2026)	docs/growth.md	167	h2
 doc	80 пинов на две картины: Полли 2027 и город коз (24.12.2026)	docs/growth.md	170	h2
+doc	Пины на заметку «New Year’s in bed» (24.12.2026)	docs/growth.md	174	h2
 doc	История: устаревшее и заменённое	docs/history.md	1	h1
 doc	Кратко	docs/history.md	3	h2
 doc	Оглавление	docs/history.md	9	h2
@@ -7986,24 +7989,24 @@ doc	Сайт: меню, шапка, главная, общие страницы	
 doc	Кратко	docs/site.md	3	h2
 doc	Оглавление	docs/site.md	9	h2
 doc	Общие страницы	docs/site.md	17	h2
-doc	Меню и шапка	docs/site.md	26	h2
-doc	Главная	docs/site.md	49	h2
-doc	Сборка	docs/site.md	68	h2
-doc	Полли на загрузке (11.11.2026)	docs/site.md	74	h2
-doc	Учебник английского /english/ (личный)	docs/site.md	79	h2
-doc	Учебник /study/ (личный)	docs/site.md	97	h2
-doc	Блокнот в учебниках (/study/, /english/, /norsk/, /nederlands/)	docs/site.md	112	h2
-doc	Кнопки особых букв (/norsk/, /nederlands/)	docs/site.md	120	h2
-doc	Учебник нидерландского /nederlands/ (личный)	docs/site.md	124	h2
-doc	Учебник норвежского /norsk/ (личный)	docs/site.md	136	h2
-doc	Редизайн 2.0 (/preview/)	docs/site.md	169	h2
-doc	Проекты — ребрендинг «сайт вокруг проектов» (18.12.2026, вариант А)	docs/site.md	199	h2
-doc	Комнаты в шапке (16.11.2026)	docs/site.md	209	h2
-doc	Скетчбук /sketchbook/ (11.11.2026, была «Обо мне» /about/)	docs/site.md	215	h2
-doc	Главная: принты вместо бесплатных уроков (29.11.2026)	docs/site.md	225	h2
-doc	/learn/: курсы, шпаргалки, «для своих» (13.11.2026)	docs/site.md	231	h2
-doc	Нарисованные эмодзи	docs/site.md	245	h2
-doc	Подвал: отзыв Google	docs/site.md	252	h2
+doc	Меню и шапка	docs/site.md	27	h2
+doc	Главная	docs/site.md	50	h2
+doc	Сборка	docs/site.md	69	h2
+doc	Полли на загрузке (11.11.2026)	docs/site.md	75	h2
+doc	Учебник английского /english/ (личный)	docs/site.md	80	h2
+doc	Учебник /study/ (личный)	docs/site.md	98	h2
+doc	Блокнот в учебниках (/study/, /english/, /norsk/, /nederlands/)	docs/site.md	113	h2
+doc	Кнопки особых букв (/norsk/, /nederlands/)	docs/site.md	121	h2
+doc	Учебник нидерландского /nederlands/ (личный)	docs/site.md	125	h2
+doc	Учебник норвежского /norsk/ (личный)	docs/site.md	137	h2
+doc	Редизайн 2.0 (/preview/)	docs/site.md	170	h2
+doc	Проекты — ребрендинг «сайт вокруг проектов» (18.12.2026, вариант А)	docs/site.md	200	h2
+doc	Комнаты в шапке (16.11.2026)	docs/site.md	210	h2
+doc	Скетчбук /sketchbook/ (11.11.2026, была «Обо мне» /about/)	docs/site.md	216	h2
+doc	Главная: принты вместо бесплатных уроков (29.11.2026)	docs/site.md	226	h2
+doc	/learn/: курсы, шпаргалки, «для своих» (13.11.2026)	docs/site.md	232	h2
+doc	Нарисованные эмодзи	docs/site.md	246	h2
+doc	Подвал: отзыв Google	docs/site.md	253	h2
 doc	Жители Воббленда для дел Титоса	docs/titos-cast.md	1	h1
 doc	Детектив Титос (этап 8)	docs/titos.md	1	h1
 doc	ТЗ (от Алины, этап 8)	docs/titos.md	3	h2

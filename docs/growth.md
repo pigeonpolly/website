@@ -170,3 +170,7 @@
 ## 80 пинов на две картины: Полли 2027 и город коз (24.12.2026)
 - Алина: по 10 на доски Drawing Prompts, Color Palettes, Easy Watercolor, Pigeon Aesthetic для каждой картины. №602–641 — Полли 2027 (→ /polly-2027/, `utm_campaign=polly2027`), №642–681 — козы (→ /calendar-2027/, `utm_campaign=goats2027`). Порядок внутри каждой сорока: темы, палитры, акварель, голуби.
 - Генератор: `arts27_crops.py` → `arts27_pal.py` → `arts27.py <временная папка> [№…]` в tools/pins (тексты — `arts27_data.py`, итог — `arts27.json`). Вырезки — только из печатных файлов: мастер Полли в Downloads/polly-2027-print, PDF календаря на рабочем столе Алины; с фото сайта крупные планы мутные. Надпись сама подбирает размер; красная рамка на карточке = текст не влез.
+
+## Пины на заметку «New Year’s in bed» (24.12.2026)
+- №682–691, Тип «Substack», ссылка pigeonpolly.substack.com/p/new-years-in-bed (`utm_campaign=newyears`). 682–687 — карточки Substack от Алины, 688–691 — свои (`python tools/pins/newyears.py <временная папка с crops>`, тексты в нём же, итог newyears.json).
+- Рабочая база пинов в Notion — `collection://69634395-245b-8362-aa6e-07febe1124f0` (старая 95d59f84… недоступна).
