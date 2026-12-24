@@ -1031,7 +1031,7 @@ async function fullBackup(env) {
     // коллекционные карточки: сами карточки, коллекции и владельцы (user_id — как в challenge.users)
     cards: { cards: await all('SELECT * FROM cards').catch(() => []), sets: await all('SELECT * FROM card_sets').catch(() => []), owners: await all('SELECT card_id, user_id, price, bought_at FROM card_owner').catch(() => []) }, // картины, добавленные в «Мой скетчбук»/«Палитры» с сайта (картинки — art/ в files)
     // челлендж: аккаунты (ник, e-mail, бейджи, серии) и работы на стене
-    challenge: { users: await all('SELECT id, sub, email, nick, consent, banned, created_at, best, badges, months, mcount, picks, last_seen, avatar FROM users'), gifts: await all('SELECT * FROM gifts').catch(() => []), works, meta: await all('SELECT * FROM meta WHERE key NOT IN (\'backup_token\', \'blog_salt\', \'gemini_key\', \'visit_salt\', \'admin_pin\', \'recovery_hash\', \'pin_fail\') AND key NOT LIKE \'rc_fail:%\'') }, // секреты и защита админки в копию не попадают
+    challenge: { users: await all('SELECT id, sub, email, nick, consent, banned, created_at, best, badges, months, mcount, picks, last_seen, avatar FROM users'), gifts: await all('SELECT * FROM gifts').catch(() => []), works, meta: await all('SELECT * FROM meta WHERE key NOT IN (\'backup_token\', \'blog_salt\', \'gemini_key\', \'visit_salt\', \'admin_pin\', \'recovery_hash\', \'pin_fail\', \'tg_chat\', \'tg_code\') AND key NOT LIKE \'rc_fail:%\'') }, // секреты и защита админки в копию не попадают
     // все файлы, которые надо скачать вместе с копией
     files: [...media.map(k => ({ path: 'media/' + k, url: '/media/' + k })), ...works.map(w => ({ path: `challenge/works/${w.day}-${w.id}.jpg`, url: '/api/img/' + w.id }))],
   };

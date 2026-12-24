@@ -64,6 +64,7 @@
     { id: 'flock', hide: 1, ic: '📊', name: 'Обзор', open: 'analytics', by: 'page' },
     { id: 'rules', ic: '📜', name: 'Правила', group: 'service', about: 'Что сайт делает сам (автопилот) и все числа: пуговки, бейджи, игры.' },
     { id: 'backup', ic: '💾', name: 'Копии', group: 'service', about: 'Полная копия сайта: скачать, настроить автокопию, восстановить.' },
+    { id: 'telegram', ic: '🕊', name: 'Telegram', group: 'service', about: 'Личный бот: утром сводка по сайту и пин дня.' },
     { id: 'security', ic: '🔐', name: 'Защита', group: 'service', about: 'PIN админа и код восстановления на случай, если потеряете Google.' },
     { id: 'edits', ic: '🧩', name: 'Правки страниц', group: 'service', about: 'Блоки, которые вы поменяли или скрыли прямо на сайте («✏️ Править страницу»), — здесь их можно вернуть как было.', count: 'edits' },
     { id: 'gemini', hide: 1, ic: '🔑', name: 'Ключ Gemini', href: '/blog-editor/#gemini' },
@@ -78,6 +79,7 @@
     guides: () => window.PPGuidesAdmin ? window.PPGuidesAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился guides-admin.js</p>'), // 🎬 Видео и книги (guides-admin.js)
     runes: () => window.PPRunesAdmin ? window.PPRunesAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился runes-admin.js</p>'), // 🔮 Руны (runes-admin.js)
     tarot: () => window.PPTarotAdmin ? window.PPTarotAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился tarot-admin.js</p>'), // 🃏 Таро (tarot-admin.js)
+    telegram: () => window.PPTelegramAdmin ? window.PPTelegramAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился telegram-admin.js</p>'), // 🕊 личный бот (telegram-admin.js)
     ideas: () => window.PPIdeasAdmin ? window.PPIdeasAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился ideas-admin.js</p>'), // 💡 Темы для блога (ideas-admin.js)
     broadcast: () => window.PPBroadcast ? window.PPBroadcast.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился broadcast-admin.js</p>'), // 📢 Рассылка (broadcast-admin.js)
     mail: () => window.PPMailAdmin ? window.PPMailAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился mail-admin.js</p>'), // ✉️ Письма (mail-admin.js)
