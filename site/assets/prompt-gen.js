@@ -73,8 +73,10 @@
       x.fillStyle = '#FBF4E8'; let z = 78, ls; do { x.font = `400 ${z}px Fraunces, serif`; ls = wrap(x, s, 940); z -= 4; } while (ls.length > 2 && z > 40);
       const lh = (z + 4) * 1.12, y0 = 932 - (ls.length - 1) * lh / 2 + (z + 4) * .3; ls.forEach((l, i) => x.fillText(l, 540, y0 + i * lh));
       p.forEach((q, i) => { const px = 70 + i * 191; x.fillStyle = q; x.beginPath(); x.roundRect ? x.roundRect(px, 1050, 176, 130, 20) : x.rect(px, 1050, 176, 130); x.fill(); x.fillStyle = '#D9CBBE'; x.font = '700 24px Karla, sans-serif'; x.fillText(q, px + 88, 1216); });
-      x.fillStyle = '#FBF4E8'; x.font = 'italic 400 30px Fraunces, serif'; x.fillText('art by Alina Otkinska · Pigeon Polly', 540, 1272);
-      x.fillStyle = '#D9CBBE'; x.font = '700 25px Karla, sans-serif'; x.fillText('pigeonpolly.com/drawing-prompt-generator', 540, 1312);
+      // подпись — одной мелкой строкой у нижнего края (Алина, 24.12.2026)
+      const f1 = 'italic 400 23px Fraunces, serif', f2 = '700 21px Karla, sans-serif', by = 'art by Alina Otkinska', at = 'pigeonpolly.com/drawing-prompt-generator', gap = 28;
+      x.font = f1; const w1 = x.measureText(by).width; x.font = f2; const x0 = (1080 - w1 - gap - x.measureText(at).width) / 2;
+      x.textAlign = 'left'; x.fillStyle = '#CDBFB2'; x.font = f1; x.fillText(by, x0, 1318); x.font = f2; x.fillText(at, x0 + w1 + gap, 1318);
       const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .93));
       if (!IOS) return download(blob);
       // айфон: обычная загрузка кладёт файл в «Файлы», поэтому — системное окно с «Сохранить изображение», а если его нет — картинка, которую можно удержать

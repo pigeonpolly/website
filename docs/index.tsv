@@ -176,7 +176,7 @@ file	site/assets/project.css	site/assets/project.css	0	115 строк, 12 КБ
 file	site/assets/project.js	site/assets/project.js	0	100 строк, 6 КБ
 file	site/assets/prompt-gen-data.js	site/assets/prompt-gen-data.js	0	62 строк, 42 КБ
 file	site/assets/prompt-gen.css	site/assets/prompt-gen.css	0	67 строк, 5 КБ
-file	site/assets/prompt-gen.js	site/assets/prompt-gen.js	0	117 строк, 11 КБ
+file	site/assets/prompt-gen.js	site/assets/prompt-gen.js	0	119 строк, 11 КБ
 file	site/assets/prompts.css	site/assets/prompts.css	0	121 строк, 9 КБ
 file	site/assets/prompts.js	site/assets/prompts.js	0	289 строк, 19 КБ
 file	site/assets/pw-rules.js	site/assets/pw-rules.js	0	25 строк, 2 КБ
@@ -3892,10 +3892,10 @@ sym	mark	site/assets/prompt-gen.js	55	fn
 sym	flash	site/assets/prompt-gen.js	59	fn
 sym	wrap	site/assets/prompt-gen.js	61	fn
 sym	save	site/assets/prompt-gen.js	62	fn
-sym	download	site/assets/prompt-gen.js	87	fn
-sym	sheet	site/assets/prompt-gen.js	91	fn
-sym	byHash	site/assets/prompt-gen.js	104	const
-sym	a0	site/assets/prompt-gen.js	115	const
+sym	download	site/assets/prompt-gen.js	89	fn
+sym	sheet	site/assets/prompt-gen.js	93	fn
+sym	byHash	site/assets/prompt-gen.js	106	const
+sym	a0	site/assets/prompt-gen.js	117	const
 sym	LI	site/assets/prompts.js	6	const
 sym	now	site/assets/prompts.js	7	const
 sym	first	site/assets/prompts.js	8	const
