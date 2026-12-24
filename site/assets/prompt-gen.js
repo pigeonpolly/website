@@ -9,8 +9,10 @@
     things: ['Three things <em>to draw</em>', 'Три темы <em>для рисования</em>', 'Trīs temati <em>zīmēšanai</em>'], pals: ['Three palettes <em>from it</em>', 'Три палитры <em>с неё</em>', 'Trīs paletes <em>no tā</em>'],
     p0: ['As painted', 'Как на картине', 'Kā darbā'], p1: ['Bright', 'Яркая', 'Spilgtā'], p2: ['Quiet', 'Тихая', 'Klusinātā'],
     save: ['Save my choice as a picture', 'Сохранить выбор картинкой', 'Saglabāt izvēli kā attēlu'], link: ['Copy the link', 'Скопировать ссылку', 'Kopēt saiti'], copied: ['Link copied', 'Ссылка скопирована', 'Saite nokopēta'],
+    hold: ['Press and hold the picture, then choose “Save to Photos”.', 'Удерживай картинку и выбери «Сохранить в Фото».', 'Turi pirkstu uz attēla un izvēlies “Saglabāt fotoattēlos”.'], photos: ['Save to Photos', 'Сохранить в Фото', 'Saglabāt fotoattēlos'], close: ['Close', 'Закрыть', 'Aizvērt'],
     idea: ['TODAY I DRAW', 'СЕГОДНЯ РИСУЮ', 'ŠODIEN ZĪMĒJU'], fail: ['Could not save. Try a screenshot.', 'Не вышло сохранить. Можно сделать снимок экрана.', 'Neizdevās saglabāt. Var uzņemt ekrānattēlu.'],
   };
+  const NAME = 'drawing-prompt.jpg', IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const t = (k, n) => W[k][L].replace('{n}', n);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const series = a => a.src.split('/')[2]; // папка картинки: серии чередуются
@@ -73,9 +75,31 @@
       p.forEach((q, i) => { const px = 70 + i * 191; x.fillStyle = q; x.beginPath(); x.roundRect ? x.roundRect(px, 1050, 176, 130, 20) : x.rect(px, 1050, 176, 130); x.fill(); x.fillStyle = '#D9CBBE'; x.font = '700 24px Karla, sans-serif'; x.fillText(q, px + 88, 1216); });
       x.fillStyle = '#FBF4E8'; x.font = 'italic 400 30px Fraunces, serif'; x.fillText('art by Alina Otkinska · Pigeon Polly', 540, 1272);
       x.fillStyle = '#D9CBBE'; x.font = '700 25px Karla, sans-serif'; x.fillText('pigeonpolly.com/drawing-prompt-generator', 540, 1312);
-      const blob = await new Promise(r => c.toBlob(r, 'image/png')), u = URL.createObjectURL(blob), d = document.createElement('a');
-      d.href = u; d.download = 'drawing-prompt.png'; document.body.appendChild(d); d.click(); d.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .93));
+      if (!IOS) return download(blob);
+      // айфон: обычная загрузка кладёт файл в «Файлы», поэтому — системное окно с «Сохранить изображение», а если его нет — картинка, которую можно удержать
+      const file = new File([blob], NAME, { type: 'image/jpeg' });
+      const can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+      if (can) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      sheet(c.toDataURL('image/jpeg', .93), can && file, b);
     } catch (e) { flash(b, t('fail')); }
+  }
+  function download(blob) {
+    const u = URL.createObjectURL(blob), d = document.createElement('a');
+    d.href = u; d.download = NAME; document.body.appendChild(d); d.click(); d.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+  }
+  function sheet(src, file, back) {
+    const w = document.createElement('dialog');
+    w.className = 'dpg-dlg'; w.setAttribute('aria-label', t('save'));
+    w.innerHTML = `<img src="${src}" alt="${esc(cur.t[ti][L])}"><p>${t('hold')}</p>${file ? `<button type="button" class="btn pri" data-x="go">${t('photos')}</button>` : ''}<button type="button" class="dpg-x" data-x="close">${t('close')}</button>`;
+    document.body.appendChild(w);
+    w.addEventListener('close', () => { w.remove(); back.focus(); });
+    w.addEventListener('click', async e => {
+      const x = e.target.dataset.x;
+      if (x === 'close' || e.target === w) return w.close();
+      if (x === 'go') { try { await navigator.share({ files: [file] }); w.close(); } catch (err) { /* окно закрыли: картинку можно удержать */ } }
+    });
+    w.showModal();
   }
   const byHash = () => D.find(a => '#' + a.id === location.hash);
   app.addEventListener('click', async e => {

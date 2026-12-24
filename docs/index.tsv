@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 543, страниц 77, маршрутов 222, таблиц 84, ключей meta 74, имён 6766, разделов доков 294
+# файлов 543, страниц 77, маршрутов 222, таблиц 84, ключей meta 74, имён 6769, разделов доков 294
 file	build.py	build.py	0	989 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -63,7 +63,7 @@ file	docs/bird.md	docs/bird.md	0	125 строк, 69 КБ
 file	docs/blog.md	docs/blog.md	0	123 строк, 40 КБ
 file	docs/brew.md	docs/brew.md	0	100 строк, 11 КБ
 file	docs/cards.md	docs/cards.md	0	104 строк, 20 КБ
-file	docs/challenge.md	docs/challenge.md	0	161 строк, 66 КБ
+file	docs/challenge.md	docs/challenge.md	0	162 строк, 66 КБ
 file	docs/coloring.md	docs/coloring.md	0	7 строк, 2 КБ
 file	docs/db.md	docs/db.md	0	172 строк, 19 КБ
 file	docs/flock.md	docs/flock.md	0	35 строк, 16 КБ
@@ -175,8 +175,8 @@ file	site/assets/prints.js	site/assets/prints.js	0	39 строк, 3 КБ
 file	site/assets/project.css	site/assets/project.css	0	115 строк, 12 КБ
 file	site/assets/project.js	site/assets/project.js	0	100 строк, 6 КБ
 file	site/assets/prompt-gen-data.js	site/assets/prompt-gen-data.js	0	62 строк, 42 КБ
-file	site/assets/prompt-gen.css	site/assets/prompt-gen.css	0	61 строк, 5 КБ
-file	site/assets/prompt-gen.js	site/assets/prompt-gen.js	0	93 строк, 9 КБ
+file	site/assets/prompt-gen.css	site/assets/prompt-gen.css	0	67 строк, 5 КБ
+file	site/assets/prompt-gen.js	site/assets/prompt-gen.js	0	117 строк, 11 КБ
 file	site/assets/prompts.css	site/assets/prompts.css	0	121 строк, 9 КБ
 file	site/assets/prompts.js	site/assets/prompts.js	0	289 строк, 19 КБ
 file	site/assets/pw-rules.js	site/assets/pw-rules.js	0	25 строк, 2 КБ
@@ -3879,20 +3879,23 @@ sym	openDot	site/assets/project.js	64	fn
 sym	answer	site/assets/project.js	77	fn
 sym	app	site/assets/prompt-gen.js	3	const
 sym	lang	site/assets/prompt-gen.js	5	const
-sym	esc	site/assets/prompt-gen.js	15	const
-sym	series	site/assets/prompt-gen.js	16	const
-sym	cur	site/assets/prompt-gen.js	17	const
-sym	load	site/assets/prompt-gen.js	20	const
-sym	out	site/assets/prompt-gen.js	21	fn
-sym	next	site/assets/prompt-gen.js	22	fn
-sym	deck	site/assets/prompt-gen.js	33	fn
-sym	show	site/assets/prompt-gen.js	37	fn
-sym	mark	site/assets/prompt-gen.js	53	fn
-sym	flash	site/assets/prompt-gen.js	57	fn
-sym	wrap	site/assets/prompt-gen.js	59	fn
-sym	save	site/assets/prompt-gen.js	60	fn
-sym	byHash	site/assets/prompt-gen.js	80	const
-sym	a0	site/assets/prompt-gen.js	91	const
+sym	NAME	site/assets/prompt-gen.js	15	const
+sym	esc	site/assets/prompt-gen.js	17	const
+sym	series	site/assets/prompt-gen.js	18	const
+sym	cur	site/assets/prompt-gen.js	19	const
+sym	load	site/assets/prompt-gen.js	22	const
+sym	out	site/assets/prompt-gen.js	23	fn
+sym	next	site/assets/prompt-gen.js	24	fn
+sym	deck	site/assets/prompt-gen.js	35	fn
+sym	show	site/assets/prompt-gen.js	39	fn
+sym	mark	site/assets/prompt-gen.js	55	fn
+sym	flash	site/assets/prompt-gen.js	59	fn
+sym	wrap	site/assets/prompt-gen.js	61	fn
+sym	save	site/assets/prompt-gen.js	62	fn
+sym	download	site/assets/prompt-gen.js	87	fn
+sym	sheet	site/assets/prompt-gen.js	91	fn
+sym	byHash	site/assets/prompt-gen.js	104	const
+sym	a0	site/assets/prompt-gen.js	115	const
 sym	LI	site/assets/prompts.js	6	const
 sym	now	site/assets/prompts.js	7	const
 sym	first	site/assets/prompts.js	8	const
