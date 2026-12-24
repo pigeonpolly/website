@@ -112,3 +112,4 @@ html:not(.is-admin) .pj-draft{display:none!important}
 /* арт целиком в начале проекта, с лупой (loupe.js); по высоте помещается на экран */
 .pj-top-art{margin:30px auto 0;width:min(100%,calc((100vh - 130px)*var(--r)))}.pj-top-art img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 18px 44px rgba(31,35,38,.22)}
 @media (max-width:900px){.pj-top-art{width:100%;margin-top:22px}}
+.pj-goal{margin:10px 0 0;font-size:15px;color:var(--mut)}.pj-goal[hidden],.pj-win [hidden]{display:none}

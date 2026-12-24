@@ -123,8 +123,8 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/calendar-2027.css?v=748b8d5a">
-<link rel="stylesheet" href="/assets/project.css?v=044a76c9">
+<link rel="stylesheet" href="/assets/calendar-2027.css?v=bf5ac26f">
+<link rel="stylesheet" href="/assets/project.css?v=13ca15d0">
 <!-- /polly-2027/ — первый проект в новом формате (Алина 18.12.2026): история, игра «найди отсылки», процесс, палитра, серия, «забрать».
      Открыта всем. Отсылки: .pj-rf (data-x/y в % от картины — поправить по готовой картине) + .pj-rt с текстом.
      Смыслы деталей — память «newyear-2027-art». docs/site.md «Проекты» -->
@@ -141,7 +141,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <span class="pj-k">Spēle · atrodi atsauces</span>
   <h2>Ko nozīmē <em>katra lieta</em>?</h2>
   <p class="pj-lead">Katra lieta gleznā ir kaut kas no mana gada. Spied uz aplīša un uzmini, ko tā nozīmē: pareiza ir tikai viena atbilde.</p>
-  <div class="pj-gg pj-game" data-p="polly-2027">
+  <div class="pj-gg pj-game" data-p="polly-2027" data-gift="7">
     <div class="pj-pic">
       <div class="pj-art" style="aspect-ratio:1600/1107"><img src="/images/polly-2027/art.jpg?v=2" alt="Balodis Pollija sagaida 2027. gadu gultā kopā ar Semu, Milku un robotu, blakus stāv kaza, izrotāta kā Ziemassvētku eglīte" width="1600" height="1107" style="aspect-ratio:1600/1107"></div>
       <button type="button" class="pj-rf" data-i="poe" style="left:22%;top:19.5%" aria-label="Reference">?</button>
@@ -162,12 +162,13 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div class="pj-panel">
       <b>Atrastas <span class="pj-n">0</span> no <span class="pj-tot">14</span></b> · <span class="pj-sc">uzminētas ar pirmo reizi: <b class="pj-ok">0</b></span>
       <div class="pj-bar"><i></i></div>
+      <p class="pj-goal">🎁 Par 7 pareizām atbildēm — dāvana: telefona fons.</p>
       <div class="pj-stage" aria-live="polite">
         <div class="pj-hint"><h4>Spied uz aplīša</h4><p>Katrā aplītī paslēpts kaut kas no mana gada. Uzmini, ko tas nozīmē, un izlasi stāstu.</p></div>
         <div class="pj-ask" hidden><p class="pj-k">Ko tas nozīmē?</p><div class="pj-opts"></div></div>
         <div class="pj-card pj-show" hidden></div>
       </div>
-      <div class="pj-win" hidden><h4>Visas atrastas!</h4><p class="pj-res"><b class="pj-ok">0</b> no 13 uzminētas ar pirmo reizi.</p><p>Maza dāvana tev: telefona fons. Izvēlies savu:</p><div class="pj-gift"><a href="/images/polly-2027/wallpaper-friends.jpg?v=2" download="polly-2027-friends.jpg"><img src="/images/polly-2027/t/wallpaper-friends.jpg?v=2" alt="" width="300" height="650" loading="lazy"><span>Pollija, Sems un robots</span></a><a href="/images/polly-2027/wallpaper-goat.jpg?v=2" download="polly-2027-goat.jpg"><img src="/images/polly-2027/t/wallpaper-goat.jpg?v=2" alt="" width="300" height="650" loading="lazy"><span>Kaza, solo</span></a></div></div>
+      <div class="pj-win" hidden><h4 class="pj-half" hidden>Dāvana ir tava!</h4><div class="pj-all"><h4>Visas atrastas!</h4><p class="pj-res"><b class="pj-ok">0</b> no 13 uzminētas ar pirmo reizi.</p></div><p class="pj-few" hidden>Mazliet pietrūka: dāvana atveras par 7 pareizām atbildēm. Izspēlē vēlreiz un paņem to!</p><div class="pj-prize"><p>Maza dāvana tev: telefona fons. Izvēlies savu:</p><div class="pj-gift"><a href="/images/polly-2027/wallpaper-friends.jpg?v=2" download="polly-2027-friends.jpg"><img src="/images/polly-2027/t/wallpaper-friends.jpg?v=2" alt="" width="300" height="650" loading="lazy"><span>Pollija, Sems un robots</span></a><a href="/images/polly-2027/wallpaper-goat.jpg?v=2" download="polly-2027-goat.jpg"><img src="/images/polly-2027/t/wallpaper-goat.jpg?v=2" alt="" width="300" height="650" loading="lazy"><span>Kaza, solo</span></a></div></div></div>
       <button type="button" class="pj-again" hidden>↻ Spēlēt vēlreiz</button>
     </div>
     <div hidden>
@@ -232,7 +233,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 <div data-ppb="polly-2027.6" class="c27-z" id="c27-z" hidden><button type="button" class="c27-zx" aria-label="Aizvērt">✕</button><img alt=""></div>
 <script src="/assets/loupe.js?v=be65257d" defer></script>
 <script src="/assets/calendar-2027.js?v=b9328e5b" defer></script>
-<script src="/assets/project.js?v=973f95c6" defer></script>
+<script src="/assets/project.js?v=562c284d" defer></script>
 
 </main>
 <footer class="ft2 ft3"><div class="w">
@@ -248,7 +249,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Bars</h4><a href="/lv/flock/" data-f>Visi putniņi</a><a href="/lv/flock/news/" data-f>Bara ziņas</a><a href="/lv/challenge/" data-f>Dienas izaicinājums</a><a href="/lv/challenge/#sw-wall" data-f>Bara zīmējumi</a><a href="/lv/requests/" data-f>Uzzīmē man</a><a href="/lv/garden/" data-f>Putniņa dārzs</a></div>
     <div><h4 data-f>Alīna</h4><a href="/lv/sketchbook/" data-f>Skiču burtnīca</a><a href="/lv/about-me/" data-f>Par mani</a><a href="/lv/on-walls-and-pages/" data-f>Uz sienām un lapām</a><a href="/lv/projects/" data-f>Mācības un MI</a><a href="/lv/work-with-me/" data-f>Sadarbība</a><a href="/lv/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="335">v335 · 23.12 16:37</span><span><a href="/lv/privacy/">Privātums</a></span></div>
+  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="336">v336 · 24.12 10:08</span><span><a href="/lv/privacy/">Privātums</a></span></div>
 </div></footer>
 </body>
 </html>

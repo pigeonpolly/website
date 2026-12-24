@@ -28,6 +28,9 @@
   var hint = game.querySelector('.pj-hint'), ask = game.querySelector('.pj-ask'), opts = ask.querySelector('.pj-opts');
   var show = game.querySelector('.pj-show'), win = game.querySelector('.pj-win'), again = game.querySelector('.pj-again');
   var got = {}, cur = null, busy = null;
+  // подарок (data-gift = сколько верных нужно; 2027 — 7 из 13, половина): открывается сразу, как набрано, и остаётся после «Пройти снова» (Алина 24.12)
+  var need = +game.getAttribute('data-gift') || 0, prize = false;
+  try { prize = localStorage.getItem(KEY + '-gift') === '1'; } catch (e) {}
   try { got = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { got = {}; }
   if (Array.isArray(got)) got = {};
   function rt(i) { return game.querySelector('.pj-rt[data-i="' + i + '"]'); }
@@ -41,7 +44,16 @@
     game.querySelectorAll('.pj-n').forEach(function (e) { e.textContent = ids.length; });
     game.querySelectorAll('.pj-ok').forEach(function (e) { e.textContent = ok; });
     bar.style.width = (100 * ids.length / total) + '%';
-    win.hidden = ids.length < total;
+    var all = ids.length >= total;
+    if (need && !prize && ok >= need) { prize = true; try { localStorage.setItem(KEY + '-gift', '1'); } catch (x) {} }
+    win.hidden = !all && !prize;
+    if (need) {
+      win.querySelector('.pj-all').hidden = !all;
+      win.querySelector('.pj-half').hidden = all;
+      win.querySelector('.pj-few').hidden = prize;
+      win.querySelector('.pj-prize').hidden = !prize;
+      game.querySelector('.pj-goal').hidden = prize || all;
+    }
     if (again) again.hidden = !ids.length;
     dots.forEach(function (b) {
       var i = b.getAttribute('data-i'), done = i in got;

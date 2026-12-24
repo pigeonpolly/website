@@ -123,8 +123,8 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/calendar-2027.css?v=748b8d5a">
-<link rel="stylesheet" href="/assets/project.css?v=044a76c9">
+<link rel="stylesheet" href="/assets/calendar-2027.css?v=bf5ac26f">
+<link rel="stylesheet" href="/assets/project.css?v=13ca15d0">
 <!-- /polly-2027/ — первый проект в новом формате (Алина 18.12.2026): история, игра «найди отсылки», процесс, палитра, серия, «забрать».
      Открыта всем. Отсылки: .pj-rf (data-x/y в % от картины — поправить по готовой картине) + .pj-rt с текстом.
      Смыслы деталей — память «newyear-2027-art». docs/site.md «Проекты» -->
@@ -141,7 +141,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <span class="pj-k">Игра · найди отсылки</span>
   <h2>Что значит <em>каждая вещь</em>?</h2>
   <p class="pj-lead">Каждая вещь на картине — что-то из моего года. Нажми на кружок и угадай, что она значит: верный ответ только один.</p>
-  <div class="pj-gg pj-game" data-p="polly-2027">
+  <div class="pj-gg pj-game" data-p="polly-2027" data-gift="7">
     <div class="pj-pic">
       <div class="pj-art" style="aspect-ratio:1600/1107"><img src="/images/polly-2027/art.jpg?v=2" alt="Голубь Полли встречает 2027 год в кровати с Сэмом, Милкой и роботом, рядом стоит коза, наряженная как ёлка" width="1600" height="1107" style="aspect-ratio:1600/1107"></div>
       <button type="button" class="pj-rf" data-i="poe" style="left:22%;top:19.5%" aria-label="Reference">?</button>
@@ -162,12 +162,13 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div class="pj-panel">
       <b>Найдено <span class="pj-n">0</span> из <span class="pj-tot">14</span></b> · <span class="pj-sc">угадано с первого раза: <b class="pj-ok">0</b></span>
       <div class="pj-bar"><i></i></div>
+      <p class="pj-goal">🎁 За 7 верных ответов — подарок: обои на телефон.</p>
       <div class="pj-stage" aria-live="polite">
         <div class="pj-hint"><h4>Нажми на кружок</h4><p>В каждом кружке спрятано что-то из моего года. Угадай, что это значит, и прочитай историю.</p></div>
         <div class="pj-ask" hidden><p class="pj-k">Что это значит?</p><div class="pj-opts"></div></div>
         <div class="pj-card pj-show" hidden></div>
       </div>
-      <div class="pj-win" hidden><h4>Все найдены!</h4><p class="pj-res"><b class="pj-ok">0</b> из 13 угадано с первого раза.</p><p>Маленький подарок: обои на телефон. Выбирай:</p><div class="pj-gift"><a href="/images/polly-2027/wallpaper-friends.jpg?v=2" download="polly-2027-friends.jpg"><img src="/images/polly-2027/t/wallpaper-friends.jpg?v=2" alt="" width="300" height="650" loading="lazy"><span>Полли, Сэм и робот</span></a><a href="/images/polly-2027/wallpaper-goat.jpg?v=2" download="polly-2027-goat.jpg"><img src="/images/polly-2027/t/wallpaper-goat.jpg?v=2" alt="" width="300" height="650" loading="lazy"><span>Коза, соло</span></a></div></div>
+      <div class="pj-win" hidden><h4 class="pj-half" hidden>Подарок твой!</h4><div class="pj-all"><h4>Все найдены!</h4><p class="pj-res"><b class="pj-ok">0</b> из 13 угадано с первого раза.</p></div><p class="pj-few" hidden>Чуть-чуть не хватило: подарок открывается за 7 верных ответов. Пройди снова и забери его!</p><div class="pj-prize"><p>Маленький подарок: обои на телефон. Выбирай:</p><div class="pj-gift"><a href="/images/polly-2027/wallpaper-friends.jpg?v=2" download="polly-2027-friends.jpg"><img src="/images/polly-2027/t/wallpaper-friends.jpg?v=2" alt="" width="300" height="650" loading="lazy"><span>Полли, Сэм и робот</span></a><a href="/images/polly-2027/wallpaper-goat.jpg?v=2" download="polly-2027-goat.jpg"><img src="/images/polly-2027/t/wallpaper-goat.jpg?v=2" alt="" width="300" height="650" loading="lazy"><span>Коза, соло</span></a></div></div></div>
       <button type="button" class="pj-again" hidden>↻ Пройти снова</button>
     </div>
     <div hidden>
@@ -232,7 +233,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 <div data-ppb="polly-2027.6" class="c27-z" id="c27-z" hidden><button type="button" class="c27-zx" aria-label="Закрыть">✕</button><img alt=""></div>
 <script src="/assets/loupe.js?v=be65257d" defer></script>
 <script src="/assets/calendar-2027.js?v=b9328e5b" defer></script>
-<script src="/assets/project.js?v=973f95c6" defer></script>
+<script src="/assets/project.js?v=562c284d" defer></script>
 
 </main>
 <footer class="ft2 ft3"><div class="w">
@@ -248,7 +249,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/" data-f>Челлендж дня</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="335">v335 · 23.12 16:37</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="336">v336 · 24.12 10:08</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>
