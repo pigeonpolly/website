@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 548, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6818, разделов доков 296
+# файлов 548, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6820, разделов доков 296
 file	build.py	build.py	0	989 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -542,7 +542,7 @@ file	worker/study-page.js	worker/study-page.js	0	2 строк, 934 КБ · СО�
 file	worker/study.js	worker/study.js	0	43 строк, 3 КБ
 file	worker/tarot-data.js	worker/tarot-data.js	0	91 строк, 108 КБ
 file	worker/tarot.js	worker/tarot.js	0	11 строк, 1 КБ
-file	worker/telegram.js	worker/telegram.js	0	127 строк, 12 КБ
+file	worker/telegram.js	worker/telegram.js	0	133 строк, 12 КБ
 file	worker/titos-sort.js	worker/titos-sort.js	0	87 строк, 13 КБ
 file	worker/titos.js	worker/titos.js	0	396 строк, 31 КБ
 file	worker/top.js	worker/top.js	0	67 строк, 5 КБ
@@ -7709,20 +7709,22 @@ sym	plus	worker/telegram.js	10	const
 sym	hookSecret	worker/telegram.js	11	const
 sym	tg	worker/telegram.js	13	fn
 sym	say	worker/telegram.js	21	const
-sym	cut	worker/telegram.js	25	const
-sym	bars	worker/telegram.js	26	const
-sym	word	worker/telegram.js	27	const
-sym	WD	worker/telegram.js	28	const
-sym	wd	worker/telegram.js	29	const
-sym	statsText	worker/telegram.js	30	fn
-sym	MORE	worker/telegram.js	52	const
-sym	errorsText	worker/telegram.js	53	fn
-sym	trendsText	worker/telegram.js	59	fn
-sym	trendsStep	worker/telegram.js	68	fn
-sym	tgCron	worker/telegram.js	75	fn
-sym	HELP	worker/telegram.js	88	const
-sym	onUpdate	worker/telegram.js	89	fn
-sym	tgApi	worker/telegram.js	105	fn
+sym	MENU	worker/telegram.js	24	const
+sym	setMenu	worker/telegram.js	25	fn
+sym	cut	worker/telegram.js	29	const
+sym	bars	worker/telegram.js	30	const
+sym	word	worker/telegram.js	31	const
+sym	WD	worker/telegram.js	32	const
+sym	wd	worker/telegram.js	33	const
+sym	statsText	worker/telegram.js	34	fn
+sym	MORE	worker/telegram.js	56	const
+sym	errorsText	worker/telegram.js	57	fn
+sym	trendsText	worker/telegram.js	63	fn
+sym	trendsStep	worker/telegram.js	72	fn
+sym	tgCron	worker/telegram.js	79	fn
+sym	HELP	worker/telegram.js	94	const
+sym	onUpdate	worker/telegram.js	95	fn
+sym	tgApi	worker/telegram.js	111	fn
 sym	ARCHIVE	worker/titos-sort.js	7	const
 sym	LI	worker/titos-sort.js	33	const
 sym	NO	worker/titos-sort.js	34	const

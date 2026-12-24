@@ -20,6 +20,10 @@ async function tg(env, method, body) { // в ошибке — только от�
 }
 const say = (env, chat, text, extra) => tg(env, 'sendMessage', { chat_id: chat, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...extra });
 
+// меню команд обновляется само: cron сверяет его с meta tg_menu, переподключать бота после правок не нужно
+const MENU = [{ command: 'stats', description: 'Сводка за вчера' }, { command: 'trends', description: 'Темы для Substack' }, { command: 'errors', description: 'Ошибки сайта' }];
+async function setMenu(env, h) { await tg(env, 'setMyCommands', { commands: MENU }); await h.setMeta('tg_menu', JSON.stringify(MENU)); }
+
 // ---------- сводка ----------
 // полоски — в <pre>: там все знаки одной ширины; строка до 28 знаков, чтобы не переносилась на телефоне
 const cut = (x, n) => { x = [...String(x)]; return (x.length > n ? x.slice(0, n - 1).join('') + '…' : x.join('')).padEnd(n); };
@@ -75,7 +79,9 @@ async function trendsStep(env, h, chat, st) { // своим запуском п�
 export async function tgCron(env, h) {
   if (!token(env)) return;
   const chat = await h.getMeta('tg_chat'), now = Date.now(), day = riga(now);
-  if (!chat || rigaHour(now) < HOUR) return;
+  if (!chat) return;
+  if ((await h.getMeta('tg_menu')) !== JSON.stringify(MENU)) await setMenu(env, h).catch(e => h.healthErr('telegram меню', e));
+  if (rigaHour(now) < HOUR) return;
   const s = J(await h.getMeta('tg_day'), {}), st = s.day === day ? s : { day, tries: 0 };
   if (st.stats || st.tries >= 3) return st.trends || st.tt >= 3 ? undefined : trendsStep(env, h, chat, st); // не вышло — ещё две попытки через 15 минут, сводка приходит один раз
   st.tries++; await h.setMeta('tg_day', JSON.stringify(st));
@@ -117,7 +123,7 @@ export async function tgApi(req, env, url, h) {
     try {
       const bot = await tg(env, 'getMe');
       await tg(env, 'setWebhook', { url: SITE + '/api/tg/hook', secret_token: await hookSecret(env), allowed_updates: ['message'], drop_pending_updates: true });
-      await tg(env, 'setMyCommands', { commands: [{ command: 'stats', description: 'Сводка за вчера' }, { command: 'trends', description: 'Темы для Substack' }, { command: 'errors', description: 'Ошибки сайта' }] });
+      await setMenu(env, h);
       const code = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
       await h.setMeta('tg_code', JSON.stringify({ code, at: Date.now() }));
       return h.json({ token: true, link: `https://t.me/${bot.username}?start=${code}`, bot: bot.username });
