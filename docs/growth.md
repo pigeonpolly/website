@@ -174,3 +174,8 @@
 ## Пины на заметку «New Year’s in bed» (24.12.2026)
 - №682–691, Тип «Substack», ссылка pigeonpolly.substack.com/p/new-years-in-bed (`utm_campaign=newyears`). 682–687 — карточки Substack от Алины, 688–691 — свои (`python tools/pins/newyears.py <временная папка с crops>`, тексты в нём же, итог newyears.json).
 - Рабочая база пинов в Notion — `collection://69634395-245b-8362-aa6e-07febe1124f0` (старая 95d59f84… недоступна).
+
+### Пины к «Вытяни картину» (№692–711, 24.12.2026)
+- 20 пинов на /drawing-prompt-generator/ (`utm_campaign=pullacard`), ссылка с `#<id карты>` сразу открывает ту самую картину; у общих пинов (695, 700, 706) — без карты.
+- `node tools/pins/pullacard.js [№…]` — шаблоны `list` (арт целиком + 12 тем), `pal` (арт уходит в тёмный фон + 6 цветов с HEX), `fan`/`grid`/`pick`/`one` (колода); итог `pullacard.json` → `python3 tools/pins/scf_create.py tools/pins/pullacard.json 692 711`.
+- «Город коз» в пинах колоды не брать до 01.01.2027.
