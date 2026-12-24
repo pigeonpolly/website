@@ -64,7 +64,7 @@
     { id: 'flock', hide: 1, ic: '📊', name: 'Обзор', open: 'analytics', by: 'page' },
     { id: 'rules', ic: '📜', name: 'Правила', group: 'service', about: 'Что сайт делает сам (автопилот) и все числа: пуговки, бейджи, игры.' },
     { id: 'backup', ic: '💾', name: 'Копии', group: 'service', about: 'Полная копия сайта: скачать, настроить автокопию, восстановить.' },
-    { id: 'telegram', ic: '🕊', name: 'Telegram', group: 'service', about: 'Личный бот: утром сводка по сайту.' },
+    { id: 'telegram', ic: '🕊', name: 'Telegram', group: 'service', about: 'Личный бот: утром сводка по сайту и темы для Substack.' },
     { id: 'security', ic: '🔐', name: 'Защита', group: 'service', about: 'PIN админа и код восстановления на случай, если потеряете Google.' },
     { id: 'edits', ic: '🧩', name: 'Правки страниц', group: 'service', about: 'Блоки, которые вы поменяли или скрыли прямо на сайте («✏️ Править страницу»), — здесь их можно вернуть как было.', count: 'edits' },
     { id: 'gemini', hide: 1, ic: '🔑', name: 'Ключ Gemini', href: '/blog-editor/#gemini' },

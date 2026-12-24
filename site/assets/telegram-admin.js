@@ -7,7 +7,7 @@
     let d; try { d = await api(); } catch (e) { main.innerHTML = `<p class="be-note">Не загрузилось: ${esc(e.message)}</p>`; return; }
     if (!d.token) { main.innerHTML = '<section class="adm-box"><h3>Ключ бота не найден</h3><p class="be-note">Сайт не видит TELEGRAM_BOT_TOKEN в настройках Cloudflare. Проверьте имя и нажмите там Deploy.</p></section>'; return; }
     main.innerHTML = `<section class="adm-box"><h3>${d.on ? '✅ Бот подключён' : 'Подключить бота'}</h3>
-      <p class="be-note">${d.on ? 'Каждое утро после 9:00 приходит сводка по сайту. Отвечает бот только вам.' : 'Нажмите кнопку, потом откройте бота и нажмите в нём Start. Ссылка работает 15 минут и один раз.'}</p>
+      <p class="be-note">${d.on ? 'Каждое утро после 9:00 приходят сводка по сайту и темы для Substack. Отвечает бот только вам.' : 'Нажмите кнопку, потом откройте бота и нажмите в нём Start. Ссылка работает 15 минут и один раз.'}</p>
       <div class="adm-quick"><button type="button" class="pill-btn pill-fill" data-on>${d.on ? 'Подключить заново' : 'Подключить'}</button>${d.on ? '<button type="button" class="pill-btn" data-off>Отключить</button>' : ''}</div>
       <p class="be-note" data-msg aria-live="polite"></p></section>`;
     const msg = main.querySelector('[data-msg]'), off = main.querySelector('[data-off]'), on = main.querySelector('[data-on]');

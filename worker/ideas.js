@@ -24,7 +24,7 @@ const PAGES = {
 const SITE = 'https://www.pigeonpolly.com';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-async function suggest(q) {
+export async function suggest(q) {
   const r = await fetch(`https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(5000) });
   if (!r.ok) return [];
   const d = await r.json().catch(() => null);
@@ -65,7 +65,7 @@ const ARTICLE = { type: 'OBJECT', required: ['t_ru', 'd_ru', 'b_ru', 't_en', 'd_
   t_ru: { type: 'STRING' }, d_ru: { type: 'STRING' }, b_ru: { type: 'STRING' }, t_en: { type: 'STRING' }, d_en: { type: 'STRING' }, b_en: { type: 'STRING' },
   tags_en: { type: 'ARRAY', items: { type: 'STRING' } } } };
 
-async function ask(env, key, prompt, schema = IDEAS, ok = out => Array.isArray(out) && out.length) {
+export async function ask(env, key, prompt, schema = IDEAS, ok = out => Array.isArray(out) && out.length) {
   let err = 'ai';
   for (const model of GEMINI_MODELS.slice().reverse()) { // для идей — сначала модель поумнее, лёгкие — запасные
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {

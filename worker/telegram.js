@@ -1,4 +1,4 @@
-// 🕊 Личный Telegram-бот Алины «Polly's Post» (docs/admin.md «Telegram-бот»): утром — сводка по сайту, команды /stats /errors.
+// 🕊 Личный Telegram-бот Алины «Polly's Post» (docs/admin.md «Telegram-бот»): утром — сводка по сайту и темы для Substack (worker/trends.js), команды /stats /trends /errors.
 // Ключ — секрет Cloudflare TELEGRAM_BOT_TOKEN. Бот слушает только один чат (meta tg_chat): его привязывает одноразовая ссылка из кабинета → «🕊 Telegram».
 // POST /api/tg/hook — вебхук Telegram (заголовок с секретом); GET/POST /api/admin/tg — кабинет; tgCron — каждые 15 минут, пишет раз в сутки после 9:00 по Риге.
 const SITE = 'https://www.pigeonpolly.com', HOUR = 9, TTL = 15 * 60000;
@@ -18,7 +18,7 @@ async function tg(env, method, body) { // в ошибке — только от�
   if (!d.ok) throw new Error(`Telegram ${method}: ${d.error_code || r.status} ${d.description || ''}`);
   return d.result;
 }
-const say = (env, chat, text, extra) => tg(env, 'sendMessage', { chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...extra });
+const say = (env, chat, text, extra) => tg(env, 'sendMessage', { chat_id: chat, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...extra });
 
 // ---------- сводка ----------
 // полоски — в <pre>: там все знаки одной ширины; строка до 28 знаков, чтобы не переносилась на телефоне
@@ -55,12 +55,29 @@ async function errorsText(h, since) {
   return e.length ? '⚠️ <b>Ошибки на сайте</b>\n' + e.slice(-8).map(x => `• ${esc(x.w)}${x.n > 1 ? ` (×${x.n})` : ''}: ${esc(String(x.m).slice(0, 160))}`).join('\n') + '\nПерешлите это Claude.' : '';
 }
 
+// ---------- темы для Substack ----------
+export function trendsText(d, day) {
+  const L = [`✍️ <b>О чём писать в Substack</b> · ${wd(day)}, ${dm(day)}`];
+  d.topics.forEach((x, i) => L.push(`<b>${i + 1}. ${esc(x.t)}</b>\n${esc(x.a)}\n❓ <i>${esc(x.q)}</i>\n📈 ${esc(x.w)}`));
+  if (d.posts.length) L.push('🔥 <b>Что сейчас читают</b>\n' + d.posts.map(p => `• <a href="${esc(p.u).replace(/"/g, '&quot;')}">${esc(p.t)}</a>\n   ❤️ ${p.likes}  💬 ${p.talk}`).join('\n'));
+  else L.push('Новых заметных постов об искусстве в Substack сегодня не нашлось.');
+  if (d.searches.length) L.push('🔎 <b>Что ищут в Google</b>\n' + d.searches.map(s => '• ' + esc(s)).join('\n'));
+  if (!d.topics.length) L.push('Темы сегодня придумать не получилось, но данные выше свежие.');
+  return L.join('\n\n');
+}
+async function trendsStep(env, h, chat, st) { // своим запуском после сводки; третья попытка — без Gemini, только данные
+  st.tt = (st.tt || 0) + 1; await h.setMeta('tg_day', JSON.stringify(st));
+  const d = await h.trends({ last: J(await h.getMeta('tg_trends_keep'), {}), noAi: st.tt >= 3 }), text = trendsText(d, st.day);
+  await say(env, chat, text);
+  st.trends = 1; await h.setMeta('tg_day', JSON.stringify(st)); await h.setMeta('tg_trends_keep', JSON.stringify(d.keep)); await h.setMeta('tg_trends', text);
+}
+
 export async function tgCron(env, h) {
   if (!token(env)) return;
   const chat = await h.getMeta('tg_chat'), now = Date.now(), day = riga(now);
   if (!chat || rigaHour(now) < HOUR) return;
   const s = J(await h.getMeta('tg_day'), {}), st = s.day === day ? s : { day, tries: 0 };
-  if (st.stats || st.tries >= 3) return; // не вышло — ещё две попытки через 15 минут, сводка приходит один раз
+  if (st.stats || st.tries >= 3) return st.trends || st.tt >= 3 ? undefined : trendsStep(env, h, chat, st); // не вышло — ещё две попытки через 15 минут, сводка приходит один раз
   st.tries++; await h.setMeta('tg_day', JSON.stringify(st));
   const err = await errorsText(h, Number(await h.getMeta('tg_err_at')) || 0);
   await say(env, chat, (await statsText(env, h)) + (err ? '\n\n' + err : ''), MORE);
@@ -68,7 +85,7 @@ export async function tgCron(env, h) {
 }
 
 // ---------- вебхук и кабинет ----------
-const HELP = '/stats — сводка за вчера\n/errors — ошибки сайта за сутки';
+const HELP = '/stats — сводка за вчера\n/trends — темы для Substack\n/errors — ошибки сайта за сутки';
 async function onUpdate(env, h, u) {
   const m = u.message; if (!m || !m.chat || m.chat.type !== 'private') return;
   const chat = String(m.chat.id), owner = await h.getMeta('tg_chat'), text = String(m.text || '').trim();
@@ -77,10 +94,11 @@ async function onUpdate(env, h, u) {
     const c = J(await h.getMeta('tg_code'), null);
     if (!c || c.code !== code || Date.now() - c.at > TTL) return owner === chat ? say(env, chat, 'Бот уже подключён.\n\n' + HELP) : undefined;
     await h.setMeta('tg_code', ''); await h.setMeta('tg_chat', chat); await h.setMeta('tg_err_at', String(Date.now()));
-    return say(env, chat, `🕊 Курлык! Бот подключён и отвечает только вам.\nКаждое утро после ${HOUR}:00 — сводка по сайту.\n\n${HELP}`);
+    return say(env, chat, `🕊 Курлык! Бот подключён и отвечает только вам.\nКаждое утро после ${HOUR}:00 — сводка по сайту и темы для Substack.\n\n${HELP}`);
   }
   if (!owner || owner !== chat) return; // чужим не отвечаем
   if (/^\/stats\b/.test(text)) return say(env, chat, await statsText(env, h), MORE);
+  if (/^\/trends\b/.test(text)) return say(env, chat, (await h.getMeta('tg_trends')) || `Первые темы придут утром после ${HOUR}:00.`);
   if (/^\/errors\b/.test(text)) return say(env, chat, (await errorsText(h, Date.now() - 86400000)) || '✅ За сутки ошибок нет.');
   return say(env, chat, HELP);
 }
@@ -99,7 +117,7 @@ export async function tgApi(req, env, url, h) {
     try {
       const bot = await tg(env, 'getMe');
       await tg(env, 'setWebhook', { url: SITE + '/api/tg/hook', secret_token: await hookSecret(env), allowed_updates: ['message'], drop_pending_updates: true });
-      await tg(env, 'setMyCommands', { commands: [{ command: 'stats', description: 'Сводка за вчера' }, { command: 'errors', description: 'Ошибки сайта' }] });
+      await tg(env, 'setMyCommands', { commands: [{ command: 'stats', description: 'Сводка за вчера' }, { command: 'trends', description: 'Темы для Substack' }, { command: 'errors', description: 'Ошибки сайта' }] });
       const code = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
       await h.setMeta('tg_code', JSON.stringify({ code, at: Date.now() }));
       return h.json({ token: true, link: `https://t.me/${bot.username}?start=${code}`, bot: bot.username });

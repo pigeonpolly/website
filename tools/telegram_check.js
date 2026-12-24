@@ -28,8 +28,13 @@ const R = path.resolve(__dirname, '..');
   set('2027-01-10T07:05:00Z'); fail = 'sendMessage'; await assert.rejects(tgCron(env, h), e => !/SECRET/.test(e.message)); fail = '';
   meta.health_log = JSON.stringify([{ at: Date.now(), w: 'тест', m: '<b>', n: 2 }]); meta.tg_err_at = '0';
   calls.length = 0; await tgCron(env, h); assert.deepEqual(calls.map(c => c[0]), ['sendMessage']); assert(calls[0][1].text.includes('тест (×2): &lt;b&gt;'));
-  calls.length = 0; await tgCron(env, h); assert.equal(calls.length, 0);
-  set('2027-01-11T07:05:00Z'); fail = 'sendMessage'; for (let i = 0; i < 3; i++) await assert.rejects(tgCron(env, h)); calls.length = 0; await tgCron(env, h); assert.equal(calls.length, 0); fail = '';
+  // темы для Substack: следующим запуском, один раз; сбой — третья попытка без Gemini
+  const T = { posts: [{ t: 'A <b>', u: 'https://x.y/"a', likes: 5, talk: 1 }], searches: ['q'], topics: [{ t: 'T', a: 'a', q: 'q', w: 'w' }], keep: { seen: ['u'] } }; const asked = [];
+  h.trends = async o => { asked.push(o.noAi); if (!o.noAi) throw new Error('ai'); return T; };
+  calls.length = 0; for (let i = 0; i < 2; i++) await assert.rejects(tgCron(env, h)); await tgCron(env, h); await tgCron(env, h);
+  assert.deepEqual(asked, [false, false, true]); assert.equal(calls.length, 1); assert(calls[0][1].text.includes('A &lt;b&gt;') && calls[0][1].text.includes('&quot;a')); assert.equal(meta.tg_trends, calls[0][1].text);
+  await msg('/trends'); assert.equal(calls[0][1].text, meta.tg_trends);
+  set('2027-01-11T07:05:00Z'); fail = 'sendMessage'; for (let i = 0; i < 6; i++) await assert.rejects(tgCron(env, h)); calls.length = 0; await tgCron(env, h); assert.equal(calls.length, 0); fail = '';
   assert.equal(errs.length, 0, errs.join());
   Date.now = real; console.log('OK');
 })().catch(e => { console.error('ОШИБКА', e); process.exit(1); });
