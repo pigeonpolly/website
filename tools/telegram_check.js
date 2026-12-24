@@ -23,9 +23,9 @@ const R = path.resolve(__dirname, '..');
   await msg('/stats', 8); assert.equal(calls.length, 0); // чужой
   await msg('/stats'); assert(calls[0][1].text.includes('<b>2 посетителя</b>') && calls[0][1].text.includes('/&lt;x&gt;/ ') && calls[0][1].text.split('&lt;x&gt;').length === 2); console.log(calls[0][1].text);
   await msg('/errors'); assert(/нет/.test(calls[0][1].text));
-  // утро: до девяти тихо, сбой — повтор через 15 минут, удачная сводка — один раз, не больше трёх попыток
-  set('2027-01-10T06:50:00Z'); meta.tg_menu = 'старое'; calls.length = 0; await tgCron(env, h); assert.deepEqual(calls.map(c => c[0]), ['setMyCommands']); calls.length = 0; await tgCron(env, h); assert.equal(calls.length, 0);
-  set('2027-01-10T07:05:00Z'); fail = 'sendMessage'; await assert.rejects(tgCron(env, h), e => !/SECRET/.test(e.message)); fail = '';
+  // утро: до шести тихо, сбой — повтор через 15 минут, удачная сводка — один раз, не больше трёх попыток
+  set('2027-01-10T03:50:00Z'); meta.tg_menu = 'старое'; calls.length = 0; await tgCron(env, h); assert.deepEqual(calls.map(c => c[0]), ['setMyCommands']); calls.length = 0; await tgCron(env, h); assert.equal(calls.length, 0);
+  set('2027-01-10T04:05:00Z'); fail = 'sendMessage'; await assert.rejects(tgCron(env, h), e => !/SECRET/.test(e.message)); fail = '';
   meta.health_log = JSON.stringify([{ at: Date.now(), w: 'тест', m: '<b>', n: 2 }]); meta.tg_err_at = '0';
   calls.length = 0; await tgCron(env, h); assert.deepEqual(calls.map(c => c[0]), ['sendMessage']); assert(calls[0][1].text.includes('тест (×2): &lt;b&gt;'));
   // темы для Substack: следующим запуском, один раз; сбой — третья попытка без Gemini

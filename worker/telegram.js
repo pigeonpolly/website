@@ -1,7 +1,7 @@
 // 🕊 Личный Telegram-бот Алины «Polly's Post» (docs/admin.md «Telegram-бот»): утром — сводка по сайту и темы для Substack (worker/trends.js), команды /stats /trends /errors.
 // Ключ — секрет Cloudflare TELEGRAM_BOT_TOKEN. Бот слушает только один чат (meta tg_chat): его привязывает одноразовая ссылка из кабинета → «🕊 Telegram».
 // POST /api/tg/hook — вебхук Telegram (заголовок с секретом); GET/POST /api/admin/tg — кабинет; tgCron — каждые 15 минут, пишет раз в сутки после 9:00 по Риге.
-const SITE = 'https://www.pigeonpolly.com', HOUR = 9, TTL = 15 * 60000;
+const SITE = 'https://www.pigeonpolly.com', HOUR = 6, TTL = 15 * 60000;
 const J = (s, d) => { try { return JSON.parse(s) ?? d; } catch (e) { return d; } };
 const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const token = env => String(env.TELEGRAM_BOT_TOKEN || '').trim();
