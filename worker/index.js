@@ -41,7 +41,7 @@ import { runesApi } from './runes.js'; // 🔮 Руны в кабинете — 
 import { tarotApi } from './tarot.js'; // 🃏 Таро в кабинете — только админ (docs/admin.md «Таро»)
 import { weekApi, outClick, WEEK_TABLES } from './week.js';
 import { tableApi, readHit, stayHit, ANALYTICS_TABLES, ANALYTICS_ALTER } from './analytics.js';
-import { dashApi } from './dash.js'; // кабинет → «📊 Аналитика»: 4 вкладки (docs/admin.md) // кабинет → «📊 Аналитика» одной таблицей + чтение статей (docs/admin.md) // кабинет → «🗓 Неделя» и переходы на Amazon (docs/admin.md)
+import { dashApi, DASH_SECS } from './dash.js'; // кабинет → «📊 Аналитика»: 4 вкладки (docs/admin.md) // кабинет → «📊 Аналитика» одной таблицей + чтение статей (docs/admin.md) // кабинет → «🗓 Неделя» и переходы на Amazon (docs/admin.md)
 import { ideasApi } from './ideas.js';
 import { tgApi, tgCron } from './telegram.js'; // 🕊 личный Telegram-бот Алины (docs/admin.md «Telegram-бот»)
 import { langGate, langAdminApi, LANG_TABLES } from './langs.js'; // закрытые языки: кабинет → «🐦 Все птицы» (docs/admin.md)
@@ -637,7 +637,7 @@ const cardHelpers = env => ({ json, fail, currentUser, needUser, isAdmin, rigaDa
 const titosHelpers = env => ({ ...cardHelpers(env), unit: () => gameUnit(env), btnOf, top: (uid, n) => topScore(env, 'titos', uid, n), award: (uid, kind, ref, n) => award(env, uid, kind, ref, n), stamp: (uid, task) => stamp(env, uid, task) });
 const flockHelpers = env => ({ json, fail, currentUser, needUser, rigaDay, flockEvent: flockEvent(env), streakOf: rows => streaks(streakDays(rows)).current });
 const studyHelpers = env => ({ json, fail, currentUser, needUser, isAdmin, adminIdentity, healthErr: (where, e) => healthErr(env, where, e) });
-const tgHelpers = env => ({ json, fail, needUser, isAdmin, getMeta: k => getMeta(env, k), setMeta: (k, v) => setMeta(env, k, v), healthErr: (w, e) => healthErr(env, w, e) });
+const tgHelpers = env => ({ secName: p => { const k = String(p || '/').replace(/^\/(ru|lv)(?=\/|$)/, '').split('/')[1] || ''; return (DASH_SECS[k] || [k])[0]; }, json, fail, needUser, isAdmin, getMeta: k => getMeta(env, k), setMeta: (k, v) => setMeta(env, k, v), healthErr: (w, e) => healthErr(env, w, e) });
 const newsHelpers = env => ({ json, fail, needUser, isAdmin, rigaMs, getMeta: k => getMeta(env, k) });
 const wlHelpers = env => ({ ...authHelpers(env), surprise: (uid, kind) => surpriseKI(env, new Request('https://www.pigeonpolly.com/'), uid, kind),
   award: async (uid, ref, n) => { const r = await award(env, uid, 'holiday', ref, n); if (r) await env.DB.prepare("UPDATE button_log SET seen = 0 WHERE user_id = ? AND kind = 'holiday' AND ref = ?").bind(uid, ref).run(); return r; }, btnFor: async (kind, item) => RULES.wlBtn >= 0 ? RULES.wlBtn : baseNow(kind, item, ((await catalog(env, new Request('https://www.pigeonpolly.com/'))).prices || {})[kind + '|' + item]) || 30 }); // праздники Воббленда: вещь уже есть — другая того же вида, вещей вида больше нет — пуговки

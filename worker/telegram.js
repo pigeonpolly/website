@@ -21,25 +21,35 @@ async function tg(env, method, body) { // в ошибке — только от�
 const say = (env, chat, text, extra) => tg(env, 'sendMessage', { chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...extra });
 
 // ---------- сводка ----------
+// полоски — в <pre>: там все знаки одной ширины; строка до 28 знаков, чтобы не переносилась на телефоне
+const cut = (x, n) => { x = [...String(x)]; return (x.length > n ? x.slice(0, n - 1).join('') + '…' : x.join('')).padEnd(n); };
+const bars = (rows, w) => { const max = Math.max(1, ...rows.map(r => r[1])); return '<pre>' + rows.map(([k, n, mark]) => `${esc(cut(k, w))} ${(n ? '█'.repeat(Math.max(1, Math.round(n / max * 8))) : '').padEnd(8)} ${n}${mark || ''}`).join('\n') + '</pre>'; };
+const word = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
+const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const wd = d => WD[new Date(d + 'T12:00:00Z').getUTCDay()], dm = d => `${Number(d.slice(8))} ${MON[Number(d.slice(5, 7)) - 1]}`;
 export async function statsText(env, h) {
   const day = plus(riga(Date.now()), -1), t = Date.now() / 1000;
   const one = async (sql, ...a) => Number((await env.DB.prepare(sql).bind(...a).first())?.n) || 0, all = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results;
-  const [v, w, src, top, birds, com, wait] = await Promise.all([
-    one('SELECT COUNT(DISTINCT vid) AS n FROM visits WHERE day = ?', day),
-    one('SELECT COUNT(DISTINCT day || vid) AS n FROM visits WHERE day >= ? AND day < ?', plus(day, -7), day),
-    all("SELECT src, COUNT(DISTINCT vid) AS n FROM visits WHERE day = ? AND entry = 1 AND src IS NOT NULL AND src != '' GROUP BY src ORDER BY n DESC LIMIT 4", day),
-    all('SELECT path, COUNT(DISTINCT vid) AS n FROM visits WHERE day = ? GROUP BY path ORDER BY n DESC LIMIT 4', day),
+  const [days, src, seen, birds, com, wait] = await Promise.all([
+    all('SELECT day, COUNT(DISTINCT vid) AS n FROM visits WHERE day >= ? AND day <= ? GROUP BY day', plus(day, -7), day),
+    all("SELECT src, COUNT(DISTINCT vid) AS n FROM visits WHERE day = ? AND entry = 1 AND src IS NOT NULL AND src != '' GROUP BY src ORDER BY n DESC LIMIT 5", day),
+    all('SELECT DISTINCT path, vid FROM visits WHERE day = ? LIMIT 20000', day),
     one('SELECT COUNT(*) AS n FROM users WHERE created_at > ?', t - 86400),
     one('SELECT COUNT(*) AS n FROM blog_comments WHERE created_at > ?', t - 86400).catch(() => 0),
     one("SELECT COUNT(*) AS n FROM blog_comments WHERE status = 'pending'").catch(() => 0)]);
-  const L = [`🕊 <b>Сайт вчера, ${day.slice(8)}.${day.slice(5, 7)}</b>`, `👀 Посетителей: <b>${v}</b> (в среднем за неделю ${Math.round(w / 7)})`];
-  if (src.length) L.push('Откуда: ' + src.map(x => `${esc(x.src)} ${x.n}`).join(', '));
-  if (top.length) L.push('Смотрели: ' + top.map(x => `${esc(x.path)} ${x.n}`).join(', '));
-  if (birds) L.push(`🐦 Новых птичек за сутки: ${birds}`);
-  if (com) L.push(`💬 Новых комментариев за сутки: ${com}`);
-  if (wait) L.push(`⏳ Ждут проверки: ${wait}`);
-  return L.join('\n');
+  const N = Object.fromEntries(days.map(x => [x.day, x.n])), v = N[day] || 0, prev = [7, 6, 5, 4, 3, 2, 1].map(i => N[plus(day, -i)] || 0), avg = Math.round(prev.reduce((a, b) => a + b, 0) / 7), diff = v - avg;
+  const secs = new Map(); // разделы: языки вместе, человек в разделе — один раз
+  for (const x of seen) { const k = h.secName(x.path); if (!secs.has(k)) secs.set(k, new Set()); secs.get(k).add(x.vid); }
+  const top = [...secs].map(([k, s]) => [k, s.size]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const L = [`🕊 <b>Сайт вчера</b> · ${wd(day)}, ${dm(day)}`, `👀 <b>${v} ${word(v, 'посетитель', 'посетителя', 'посетителей')}</b>\n${diff > 0 ? `📈 на ${diff} больше обычного` : diff < 0 ? `📉 на ${-diff} меньше обычного` : '➖ как обычно'} (${avg})`,
+    '📅 <b>По дням</b>\n' + bars([6, 5, 4, 3, 2, 1, 0].map(i => { const d = plus(day, -i); return [`${wd(d)} ${d.slice(8)}`, N[d] || 0, i ? '' : ' ←']; }), 5)];
+  if (src.length) L.push('🚪 <b>Откуда пришли</b>\n' + bars(src.map(x => [x.src[0].toUpperCase() + x.src.slice(1), x.n]), 16));
+  if (top.length) L.push('🖼 <b>Что смотрели</b>\n' + bars(top, 16));
+  const more = [birds && `🐦 Новых птичек: <b>${birds}</b>`, com && `💬 Новых комментариев: <b>${com}</b>`, wait && `⏳ Ждут проверки: <b>${wait}</b>`].filter(Boolean);
+  if (more.length) L.push(more.join('\n'));
+  return L.join('\n\n');
 }
+const MORE = { reply_markup: { inline_keyboard: [[{ text: '📊 Подробнее в кабинете', url: SITE + '/admin/#analytics' }]] } };
 async function errorsText(h, since) {
   const e = J(await h.getMeta('health_log'), []).filter(x => x.at > since);
   return e.length ? '⚠️ <b>Ошибки на сайте</b>\n' + e.slice(-8).map(x => `• ${esc(x.w)}${x.n > 1 ? ` (×${x.n})` : ''}: ${esc(String(x.m).slice(0, 160))}`).join('\n') + '\nПерешлите это Claude.' : '';
@@ -53,7 +63,7 @@ export async function tgCron(env, h) {
   if (st.stats || st.tries >= 3) return; // не вышло — ещё две попытки через 15 минут, сводка приходит один раз
   st.tries++; await h.setMeta('tg_day', JSON.stringify(st));
   const err = await errorsText(h, Number(await h.getMeta('tg_err_at')) || 0);
-  await say(env, chat, (await statsText(env, h)) + (err ? '\n\n' + err : ''));
+  await say(env, chat, (await statsText(env, h)) + (err ? '\n\n' + err : ''), MORE);
   st.stats = 1; await h.setMeta('tg_day', JSON.stringify(st)); await h.setMeta('tg_err_at', String(now));
 }
 
@@ -70,7 +80,7 @@ async function onUpdate(env, h, u) {
     return say(env, chat, `🕊 Курлык! Бот подключён и отвечает только вам.\nКаждое утро после ${HOUR}:00 — сводка по сайту.\n\n${HELP}`);
   }
   if (!owner || owner !== chat) return; // чужим не отвечаем
-  if (/^\/stats\b/.test(text)) return say(env, chat, await statsText(env, h));
+  if (/^\/stats\b/.test(text)) return say(env, chat, await statsText(env, h), MORE);
   if (/^\/errors\b/.test(text)) return say(env, chat, (await errorsText(h, Date.now() - 86400000)) || '✅ За сутки ошибок нет.');
   return say(env, chat, HELP);
 }
