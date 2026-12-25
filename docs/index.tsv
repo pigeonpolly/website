@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 552, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6838, разделов доков 297
+# файлов 553, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6839, разделов доков 297
 file	build.py	build.py	0	989 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -69,7 +69,7 @@ file	docs/db.md	docs/db.md	0	172 строк, 19 КБ
 file	docs/flock.md	docs/flock.md	0	35 строк, 16 КБ
 file	docs/freebies.md	docs/freebies.md	0	29 строк, 13 КБ
 file	docs/games.md	docs/games.md	0	100 строк, 40 КБ
-file	docs/growth.md	docs/growth.md	0	188 строк, 50 КБ
+file	docs/growth.md	docs/growth.md	0	189 строк, 50 КБ
 file	docs/history.md	docs/history.md	0	105 строк, 25 КБ
 file	docs/index.md	docs/index.md	0	44 строк, 5 КБ
 file	docs/ink.md	docs/ink.md	0	52 строк, 29 КБ
@@ -174,7 +174,7 @@ file	site/assets/prints.css	site/assets/prints.css	0	38 строк, 3 КБ
 file	site/assets/prints.js	site/assets/prints.js	0	39 строк, 3 КБ
 file	site/assets/project.css	site/assets/project.css	0	115 строк, 12 КБ
 file	site/assets/project.js	site/assets/project.js	0	100 строк, 6 КБ
-file	site/assets/prompt-gen-data.js	site/assets/prompt-gen-data.js	0	72 строк, 49 КБ
+file	site/assets/prompt-gen-data.js	site/assets/prompt-gen-data.js	0	80 строк, 55 КБ
 file	site/assets/prompt-gen.css	site/assets/prompt-gen.css	0	67 строк, 5 КБ
 file	site/assets/prompt-gen.js	site/assets/prompt-gen.js	0	119 строк, 11 КБ
 file	site/assets/prompts.css	site/assets/prompts.css	0	121 строк, 9 КБ
@@ -387,6 +387,7 @@ file	tools/pins/holidays27.js	tools/pins/holidays27.js	0	168 строк, 17 КБ
 file	tools/pins/igtwin.py	tools/pins/igtwin.py	0	11 строк, 1 КБ
 file	tools/pins/life_pal.py	tools/pins/life_pal.py	0	24 строк, 2 КБ
 file	tools/pins/nails.js	tools/pins/nails.js	0	61 строк, 6 КБ
+file	tools/pins/new_pins.py	tools/pins/new_pins.py	0	21 строк, 2 КБ
 file	tools/pins/newyears.py	tools/pins/newyears.py	0	44 строк, 10 КБ
 file	tools/pins/notion_create.py	tools/pins/notion_create.py	0	30 строк, 2 КБ
 file	tools/pins/pins10-data.js	tools/pins/pins10-data.js	0	160 строк, 31 КБ
@@ -472,7 +473,7 @@ file	tools/rooms/props.py	tools/rooms/props.py	0	46 строк, 4 КБ
 file	tools/rooms/scenes.py	tools/rooms/scenes.py	0	274 строк, 19 КБ
 file	tools/rooms/scenes_cases.py	tools/rooms/scenes_cases.py	0	1362 строк, 80 КБ
 file	tools/rooms/shift.py	tools/rooms/shift.py	0	469 строк, 30 КБ
-file	tools/sb_import.py	tools/sb_import.py	0	42 строк, 3 КБ
+file	tools/sb_import.py	tools/sb_import.py	0	49 строк, 3 КБ
 file	tools/school_cover.js	tools/school_cover.js	0	31 строк, 3 КБ
 file	tools/sec.py	tools/sec.py	0	62 строк, 2 КБ
 file	tools/shots.py	tools/shots.py	0	149 строк, 8 КБ
@@ -5566,6 +5567,7 @@ sym	skin	tools/pins/nails.js	12	const
 sym	pin	tools/pins/nails.js	13	const
 sym	finger	tools/pins/nails.js	21	const
 sym	html	tools/pins/nails.js	33	const
+sym	rq	tools/pins/new_pins.py	6	fn
 sym	shot	tools/pins/newyears.py	19	fn
 sym	SEL	tools/pins/notion_create.py	6	const
 sym	rt	tools/pins/notion_create.py	7	fn
@@ -6459,8 +6461,8 @@ sym	sleep	tools/rooms/shift.py	420	fn
 sym	FRAMES	tools/rooms/shift.py	423	const
 sym	add	tools/rooms/shift.py	424	fn
 sym	PROPS	tools/rooms/shift.py	446	const
-sym	ROOT	tools/sb_import.py	13	const
-sym	one	tools/sb_import.py	24	fn
+sym	ROOT	tools/sb_import.py	14	const
+sym	one	tools/sb_import.py	26	fn
 sym	fs	tools/school_cover.js	3	const
 sym	ROOT	tools/school_cover.js	5	const
 sym	art	tools/school_cover.js	6	const
@@ -7998,13 +8000,13 @@ doc	Приятная почта от Полли (28.11.2026)	docs/growth.md	132	
 doc	Шапки профилей под продажу артов (29.11.2026)	docs/growth.md	143	h2
 doc	Pinterest: разбор 11.11–11.12.2026 и план на 2027 (11.12.2026)	docs/growth.md	146	h2
 doc	Pinterest: разбор 25.11–25.12.2026 (25.12.2026)	docs/growth.md	152	h2
-doc	Пины = посты Instagram (13.12.2026)	docs/growth.md	159	h2
-doc	Палитры «из работ» (14.12.2026)	docs/growth.md	165	h2
-doc	Substack (17.12.2026)	docs/growth.md	169	h2
-doc	Пины и пост «Polly meets 2027» (23.12.2026)	docs/growth.md	174	h2
-doc	80 пинов на две картины: Полли 2027 и город коз (24.12.2026)	docs/growth.md	177	h2
-doc	Пины на заметку «New Year’s in bed» (24.12.2026)	docs/growth.md	181	h2
-doc	Пины к «Вытяни картину» (№692–711, 24.12.2026)	docs/growth.md	185	h3
+doc	Пины = посты Instagram (13.12.2026)	docs/growth.md	160	h2
+doc	Палитры «из работ» (14.12.2026)	docs/growth.md	166	h2
+doc	Substack (17.12.2026)	docs/growth.md	170	h2
+doc	Пины и пост «Polly meets 2027» (23.12.2026)	docs/growth.md	175	h2
+doc	80 пинов на две картины: Полли 2027 и город коз (24.12.2026)	docs/growth.md	178	h2
+doc	Пины на заметку «New Year’s in bed» (24.12.2026)	docs/growth.md	182	h2
+doc	Пины к «Вытяни картину» (№692–711, 24.12.2026)	docs/growth.md	186	h3
 doc	История: устаревшее и заменённое	docs/history.md	1	h1
 doc	Кратко	docs/history.md	3	h2
 doc	Оглавление	docs/history.md	9	h2
