@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 553, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6839, разделов доков 297
+# файлов 553, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6840, разделов доков 297
 file	build.py	build.py	0	989 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -58,7 +58,7 @@ file	content/shared/uttale.js	content/shared/uttale.js	0	117 строк, 14 КБ
 file	docs/a1-pack.md	docs/a1-pack.md	0	10 строк, 2 КБ
 file	docs/admin.md	docs/admin.md	0	198 строк, 57 КБ
 file	docs/artpill.md	docs/artpill.md	0	66 строк, 12 КБ
-file	docs/basics.md	docs/basics.md	0	47 строк, 9 КБ
+file	docs/basics.md	docs/basics.md	0	48 строк, 10 КБ
 file	docs/bird.md	docs/bird.md	0	125 строк, 69 КБ
 file	docs/blog.md	docs/blog.md	0	123 строк, 40 КБ
 file	docs/brew.md	docs/brew.md	0	100 строк, 11 КБ
@@ -195,7 +195,7 @@ file	site/assets/search.js	site/assets/search.js	0	62 строк, 5 КБ
 file	site/assets/shift-music.js	site/assets/shift-music.js	0	151 строк, 11 КБ
 file	site/assets/shift.js	site/assets/shift.js	0	408 строк, 30 КБ
 file	site/assets/site-edit.js	site/assets/site-edit.js	0	288 строк, 24 КБ
-file	site/assets/site.js	site/assets/site.js	0	283 строк, 18 КБ
+file	site/assets/site.js	site/assets/site.js	0	291 строк, 18 КБ
 file	site/assets/sketch-wall.js	site/assets/sketch-wall.js	0	955 строк, 120 КБ
 file	site/assets/sketchbook.js	site/assets/sketchbook.js	0	150 строк, 15 КБ
 file	site/assets/spectral.min.js	site/assets/spectral.min.js	0	2 строк, 12 КБ
@@ -4382,19 +4382,20 @@ sym	nav	site/assets/site.js	4	const
 sym	narrow	site/assets/site.js	22	const
 sym	shelf	site/assets/site.js	70	const
 sym	form	site/assets/site.js	83	const
-sym	links	site/assets/site.js	127	const
-sym	box	site/assets/site.js	128	const
-sym	img	site/assets/site.js	137	const
-sym	show	site/assets/site.js	140	const
-sym	open	site/assets/site.js	147	const
-sym	close	site/assets/site.js	148	const
-sym	x0	site/assets/site.js	167	const
-sym	sb	site/assets/site.js	176	const
-sym	PPStay	site/assets/site.js	209	win
-sym	PPOut	site/assets/site.js	245	win
-sym	over	site/assets/site.js	262	const
-sym	busy	site/assets/site.js	271	const
-sym	fit	site/assets/site.js	272	const
+sym	again	site/assets/site.js	127	const
+sym	links	site/assets/site.js	135	const
+sym	box	site/assets/site.js	136	const
+sym	img	site/assets/site.js	145	const
+sym	show	site/assets/site.js	148	const
+sym	open	site/assets/site.js	155	const
+sym	close	site/assets/site.js	156	const
+sym	x0	site/assets/site.js	175	const
+sym	sb	site/assets/site.js	184	const
+sym	PPStay	site/assets/site.js	217	win
+sym	PPOut	site/assets/site.js	253	win
+sym	over	site/assets/site.js	270	const
+sym	busy	site/assets/site.js	279	const
+sym	fit	site/assets/site.js	280	const
 sym	app	site/assets/sketch-wall.js	4	const
 sym	locale	site/assets/sketch-wall.js	6	const
 sym	pl	site/assets/sketch-wall.js	119	fn

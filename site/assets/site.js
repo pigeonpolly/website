@@ -123,6 +123,14 @@
     e.preventDefault();
     location.href = ({ ru: '/ru', lv: '/lv' }[document.documentElement.lang] || '') + '/bird/?nick=' + encodeURIComponent(b.dataset.profile);
   });
+  // Картина галереи не открылась (во время выкладки браузер мог на сутки запомнить «404») — один раз просим её заново мимо кэша
+  const again = (im) => {
+    if (im.tagName !== 'IMG' || im.src.includes('?again=') || !im.closest('.gallery, .lightbox') || !/\/images\//.test(im.src)) return;
+    im.src = im.src.split('?')[0] + '?again=' + Date.now();
+  };
+  addEventListener('error', (e) => { if (e.target instanceof Element) again(e.target); }, true);
+  document.querySelectorAll('.gallery img').forEach((im) => { if (im.complete && im.src && !im.naturalWidth) again(im); });
+
   // Просмотр картинок: любые ссылки a[data-lightbox], в том числе догруженные позже (стена рисунков)
   let links = [];
   const box = document.createElement('div');

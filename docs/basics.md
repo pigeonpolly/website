@@ -45,3 +45,4 @@
 2. `python3 tools/index.py` — если менял код, маршруты или доки; затем `python3 tools/index.py check` (индекс свеж).
 3. `cd site && python3 -m http.server 8766`, Playwright (`/opt/pw-browsers/chromium`), 390 и 1440: скриншоты, без ошибок консоли и горизонтальной прокрутки.
 4. `git add -A && git commit && git push origin main`.
+- 25.12.2026: картинка галереи или просмотра не открылась (браузер запомнил 404 во время выкладки, кэш /images/* — сутки) — site.js один раз просит её заново с `?again=`.
