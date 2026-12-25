@@ -238,6 +238,46 @@ A costume that is still drying | Костюм, который ещё сохне�
 A bathroom at midnight | Ванная комната в полночь | Vannasistaba pusnaktī
 A pumpkin used as a lamp | Тыква вместо лампы | Ķirbis lampas vietā
 # не в колоде: - файл или ключ | почему
+@ sbcat | sb2026d/sb2026d-7683-800.jpg | /art-portfolio/sketchbook-2026-4/ | A cat at rest | Кот отдыхает | Kaķis atpūšas | .2,.3,.85,.85
+A cat in unexpected colours | Кот в неожиданных цветах | Kaķis negaidītās krāsās
+A shadow that is brighter than the thing itself | Тень ярче самого предмета | Ēna, kas košāka par pašu priekšmetu
+Someone who has no plans today | Кто-то без планов на сегодня | Kāds, kam šodien nav plānu
+@ sbwindows | sb2026d/sb2026d-7687-800.jpg | /art-portfolio/sketchbook-2026-4/ | Lit windows | Окна горят | Logos deg gaisma | .1,.2,.92,.88
+Three windows, three different lives | Три окна, три разные жизни | Trīs logi, trīs dažādas dzīves
+A plant on a windowsill | Растение на подоконнике | Augs uz palodzes
+A grey wall with one warm spot | Серая стена с одним тёплым пятном | Pelēka siena ar vienu siltu plankumu
+@ sbhorse | sb2026d/sb2026d-7688-800.jpg | /art-portfolio/sketchbook-2026-4/ | A horse at the desk | Лошадь за столом | Zirgs pie galda | .18,.2,.9,.88
+An animal at an office job | Зверь на офисной работе | Dzīvnieks biroja darbā
+A desk in the middle of the day | Рабочий стол посреди дня | Darba galds dienas vidū
+A portrait in one colour | Портрет одним цветом | Portrets vienā krāsā
+@ sbroofs | sb2026d/sb2026d-7693-800.jpg | /art-portfolio/sketchbook-2026-4/ | Rooftops | Крыши | Jumti | .1,.2,.92,.88
+A city seen from above its roofs | Город с высоты крыш | Pilsēta no jumtu augstuma
+Antennas and wires | Антенны и провода | Antenas un vadi
+A tower with a clock | Башня с часами | Tornis ar pulksteni
+@ sbcrooked | sb2026d/sb2026d-7695-800.jpg | /art-portfolio/sketchbook-2026-4/ | A house on a house | Дом на доме | Māja uz mājas | .2,.05,.85,.95
+Houses stacked on top of each other | Дома, поставленные друг на друга | Mājas, saliktas cita uz citas
+A balcony in a strange place | Балкон в странном месте | Balkons dīvainā vietā
+A garden at the foot of a tower | Сад у подножия башни | Dārzs torņa pakājē
+@ sblobster | sb2026d/sb2026d-7698-800.jpg | /art-portfolio/sketchbook-2026-4/ | A lobster appears | Появляется лобстер | Parādās omārs | .12,.2,.98,.88
+An animal walking into the page | Зверь, который входит в кадр | Dzīvnieks, kas ienāk lapā
+Claws, close up | Клешни крупным планом | Spīles tuvplānā
+A background made only of splashes | Фон из одних брызг | Fons tikai no šļakatām
+@ sbtramstop | sb2026d/sb2026d-7704-800.jpg | /art-portfolio/sketchbook-2026-4/ | Waiting for the tram | В ожидании трамвая | Gaidot tramvaju | .12,.2,.98,.9
+Someone seen from behind at a stop | Кто-то со спины на остановке | Kāds no muguras pieturā
+Rails that lead out of the page | Рельсы, уходящие за край листа | Sliedes, kas aiziet aiz lapas malas
+A long shadow on the pavement | Длинная тень на асфальте | Gara ēna uz ietves
+@ sbolives | sb2026d/sb2026d-7709-800.jpg | /art-portfolio/sketchbook-2026-4/ | Three olives | Три оливки | Trīs olīvas | .2,.3,.75,.85
+Three of the same thing in a row | Три одинаковых предмета в ряд | Trīs vienādi priekšmeti rindā
+A tiny snack, drawn huge | Маленькая закуска, но огромная | Maza uzkoda, uzzīmēta milzīga
+Something shiny on a dark blue spot | Что-то блестящее на синем пятне | Kaut kas spīdīgs uz tumši zila plankuma
+@ sbbottles | sb2026d/sb2026d-7710-800.jpg | /art-portfolio/sketchbook-2026-4/ | Bottles on a shelf | Бутылки на полке | Pudeles plauktā | .12,.2,.92,.88
+A bottle with a mystery inside | Бутылка с загадкой внутри | Pudele ar noslēpumu iekšā
+Coloured liquid behind glass | Цветная жидкость за стеклом | Krāsains šķidrums aiz stikla
+A label for something that does not exist | Этикетка для того, чего не бывает | Etiķete kaut kam, kā nav
+@ sbforestroad | sb2026d/sb2026d-7714-800.jpg | /art-portfolio/sketchbook-2026-4/ | A road through the forest | Дорога через лес | Ceļš cauri mežam | .2,.1,.9,.95
+A road that disappears among the trees | Дорога, которая теряется среди деревьев | Ceļš, kas pazūd starp kokiem
+Trees taller than the page | Деревья выше листа | Koki, augstāki par lapu
+A landscape in two colours | Пейзаж в двух цветах | Ainava divās krāsās
 - bird/2023-pigeon-polly-against-war-800.jpg | работа о войне, не для игры
 - bird/2026-pigeon-polly-and-rat-tuna-are-scared-of-last-news-about-drones-and-hantavirus-800.jpg | комикс, много текста
 - snail/2023-mr-chew-be-careful-on-the-road-800.jpg | похожа на другие работы с улиткой
@@ -261,3 +301,25 @@ A pumpkin used as a lamp | Тыква вместо лампы | Ķirbis lampas v
 - art-mx2s3xztg9x | в колоде: takesover
 - art-mwevgqe55j9 | в колоде: halloweenbath
 - art-mwdfqztpxlk | в колоде: halloweenbath
+- sb2026d/sb2026d-7684-800.jpg | выкраска красок
+- sb2026d/sb2026d-7685-800.jpg | половина разворота
+- sb2026d/sb2026d-7686-800.jpg | та же стена с окнами, что sbwindows
+- sb2026d/sb2026d-7689-800.jpg | похоже на другие рисунки с инструментами, есть надписи
+- sb2026d/sb2026d-7690-800.jpg | есть надписи
+- sb2026d/sb2026d-7691-800.jpg | похоже на другие натюрморты
+- sb2026d/sb2026d-7692-800.jpg | тот же разворот, что sbroofs
+- sb2026d/sb2026d-7694-800.jpg | тот же разворот, что sbcrooked
+- sb2026d/sb2026d-7696-800.jpg | половина разворота
+- sb2026d/sb2026d-7697-800.jpg | вторая половина того же разворота
+- sb2026d/sb2026d-7699-800.jpg | тот же разворот, что sblobster
+- sb2026d/sb2026d-7700-800.jpg | пожар, тяжёлая тема
+- sb2026d/sb2026d-7701-800.jpg | пожар, тяжёлая тема
+- sb2026d/sb2026d-7702-800.jpg | схема с надписями
+- sb2026d/sb2026d-7703-800.jpg | абстрактный фон
+- sb2026d/sb2026d-7705-800.jpg | тот же разворот, что sbtramstop
+- sb2026d/sb2026d-7706-800.jpg | в колоде уже есть ягоды
+- sb2026d/sb2026d-7707-800.jpg | Полли с кофе в окне уже есть в колоде
+- sb2026d/sb2026d-7708-800.jpg | тыквы уже есть в колоде
+- sb2026d/sb2026d-7711-800.jpg | тыквы уже есть в колоде
+- sb2026d/sb2026d-7712-800.jpg | страница с текстом песни
+- sb2026d/sb2026d-7713-800.jpg | страница с текстом песни
