@@ -82,7 +82,7 @@ file	docs/plan-status.md	docs/plan-status.md	0	325 строк, 106 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
-file	docs/retired.md	docs/retired.md	0	55 строк, 13 КБ
+file	docs/retired.md	docs/retired.md	0	56 строк, 14 КБ
 file	docs/rooms.md	docs/rooms.md	0	34 строк, 12 КБ
 file	docs/shop.md	docs/shop.md	0	67 строк, 36 КБ
 file	docs/site.md	docs/site.md	0	267 строк, 115 КБ
@@ -113,7 +113,7 @@ file	site/assets/brew-room.js	site/assets/brew-room.js	0	330 строк, 31 КБ
 file	site/assets/brew.css	site/assets/brew.css	0	43 строк, 4 КБ
 file	site/assets/broadcast-admin.js	site/assets/broadcast-admin.js	0	125 строк, 14 КБ
 file	site/assets/cabinet.js	site/assets/cabinet.js	0	216 строк, 21 КБ
-file	site/assets/calendar-2027.css	site/assets/calendar-2027.css	0	117 строк, 9 КБ
+file	site/assets/calendar-2027.css	site/assets/calendar-2027.css	0	110 строк, 9 КБ
 file	site/assets/calendar-2027.js	site/assets/calendar-2027.js	0	19 строк, 2 КБ
 file	site/assets/can-do.js	site/assets/can-do.js	0	43 строк, 5 КБ
 file	site/assets/cards-admin.js	site/assets/cards-admin.js	0	161 строк, 18 КБ
@@ -241,7 +241,7 @@ file	src/pages/autumn-leaves.html	src/pages/autumn-leaves.html	0	54 строк, 
 file	src/pages/bird.html	src/pages/bird.html	0	17 строк, 1 КБ
 file	src/pages/blog-editor.html	src/pages/blog-editor.html	0	8 строк, 0 КБ
 file	src/pages/blog.html	src/pages/blog.html	0	8 строк, 0 КБ
-file	src/pages/calendar-2027.html	src/pages/calendar-2027.html	0	76 строк, 11 КБ
+file	src/pages/calendar-2027.html	src/pages/calendar-2027.html	0	65 строк, 10 КБ
 file	src/pages/challenge.html	src/pages/challenge.html	0	116 строк, 7 КБ
 file	src/pages/color-mixing.html	src/pages/color-mixing.html	0	9 строк, 1 КБ
 file	src/pages/detective.html	src/pages/detective.html	0	7 строк, 0 КБ

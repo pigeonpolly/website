@@ -71,13 +71,6 @@
   .tb-day{font-size:12px;letter-spacing:.08em;margin-bottom:18px}.tb-q{font-size:23px;padding:16px 18px}
 }
 
-.c27-why{padding:40px 0}
-.c27-why-g{display:grid;grid-template-columns:1.3fr .7fr;gap:56px;align-items:center}
-.c27-why h2{font-size:clamp(34px,4vw,52px);margin-bottom:18px}
-.c27-why p{font-size:17px;line-height:1.7;color:var(--mut);margin:0 0 14px;max-width:36em}
-.c27-pol{margin:0;background:#fff;padding:12px 12px 0;border:1px solid #E7DFD4;box-shadow:0 16px 36px rgba(31,35,38,.15);transform:rotate(1.6deg);max-width:300px;justify-self:center}
-.c27-pol img{width:100%;height:auto;display:block}
-.c27-pol figcaption{font:700 20px Caveat,cursive;color:var(--acc);text-align:center;padding:8px 0 10px}
 
 .c27-get{padding:40px 0 90px}
 .c27-card{max-width:720px;margin:0 auto;text-align:center;background:var(--sheet);border:1px solid var(--line);border-radius:24px;padding:44px 32px}
@@ -103,7 +96,7 @@
   .tl-i:nth-child(odd) .tl-t{text-align:left}
 
   .c27-hero{padding:40px 0 10px}
-  .c27-hero .w,.c27-why-g{grid-template-columns:1fr;gap:36px}
+  .c27-hero .w{grid-template-columns:1fr;gap:36px}
   .c27-fl{grid-template-columns:1fr 1fr}
   .c27-ctas .btn{justify-content:center}
 }
