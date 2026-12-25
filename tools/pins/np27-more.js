@@ -84,8 +84,9 @@ module.exports = ({ add, rows, SE, ALT, deck, S, D, F, n }) => {
   for (const b in BK) if (files[b].length !== BK[b][1]) console.log('⚠ разворотов', b, files[b].length);
   const TT = [' The whole sketchbook is on my site, page by page.', ' You can flip through the full book on my site.', ' The other spreads from this book are on my site.', ' See the full sketchbook on my site.'], W = ['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
   rows('sketch.txt').forEach(([b, s, cols, t, title, x, g, sub, ru], k) => {
+    if (b[0] === '-') { n++; return; }
     const [url, N, yr] = BK[b], it = g.split(';').map(q => { const [no, ...cap] = q.split('='); return [files[b][no.trim() - 1], cap.join('=').trim()]; });
     const M = [`Flip through all *${N} spreads* on my site`, `This book has *${N} spreads*, all on my site`, `See the *full sketchbook* on my site: ${N} spreads`, `The whole book is on my site, *all ${N} spreads*`];
-    add(n++, S, it.length > 4 ? 'ways' : 'zig', { th: pick(['cream', 'night', 'sky', 'sage', 'plum', 'blush', 'teal', 'rust'], k), t, cols: +cols, m: sub ? 'Read the letter *free on Substack*' : pick(M, k), g: it }, sub ? ru : `Скетчбук ${yr}: ${ru}`, title, x + (sub ? '' : pick(TT, k)), `${W[it.length]} open sketchbook spreads: ${it.map(q => q[1][0].toLowerCase() + q[1].slice(1)).join(', ')}`, sub ? 'https://pigeonpolly.substack.com/p/' + sub : url, SE[s]);
+    add(n++, S, it.length > 4 ? 'ways' : 'big', { th: pick(['cream', 'night', 'sky', 'sage', 'plum', 'blush', 'teal', 'rust'], k), t, cols: +cols, m: sub ? 'Read the letter *free on Substack*' : pick(M, k), g: it }, sub ? ru : `Скетчбук ${yr}: ${ru}`, title, x + (sub ? '' : pick(TT, k)), `${W[it.length]} open sketchbook spreads: ${it.map(q => q[1][0].toLowerCase() + q[1].slice(1)).join(', ')}`, sub ? 'https://pigeonpolly.substack.com/p/' + sub : url, SE[s]);
   });
 };
