@@ -302,7 +302,7 @@ A tower of paper cups | Башня из бумажных стаканчиков 
 Flowers on the last day in the vase | Цветы в последний день в вазе | Ziedi pēdējā dienā vāzē
 A flower with thorns first, petals second | Цветок, у которого главное шипы | Zieds, kurā galvenais ir ērkšķi
 A background in two moods | Фон в двух настроениях | Fons divās noskaņās
-@ sbeclair | sb2026c/sb2026c-7724-800.jpg | /art-portfolio/sketchbook-2026-3/ | Tea and an éclair | Чай и эклер | Tēja un eklērs | .1,.15,.85,.85
+@ sbeclair | sb2026c/sb2026c-7724-800.jpg | /art-portfolio/sketchbook-2026-3/ | A pink cup and a pastry | Розовая чашка и пирожное | Rozā krūze un kūka | .1,.15,.85,.85
 A dessert that is already half eaten | Десерт, который уже наполовину съеден | Deserts, kas jau pa pusei apēsts
 A cup with a pattern | Чашка с узором | Krūze ar rakstu
 Only one side of the page in colour | Цвет только на одной половине листа | Krāsa tikai vienā lapas pusē
