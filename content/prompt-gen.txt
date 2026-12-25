@@ -278,99 +278,99 @@ A label for something that does not exist | Этикетка для того, ч
 A road that disappears among the trees | Дорога, которая теряется среди деревьев | Ceļš, kas pazūd starp kokiem
 Trees taller than the page | Деревья выше листа | Koki, augstāki par lapu
 A landscape in two colours | Пейзаж в двух цветах | Ainava divās krāsās
-@ sbcoffeeshop | sb2026c/sb2026c-7715-800.jpg | /art-portfolio/sketchbook-2026-3/ | A table by the coffee machine | Столик у кофемашины | Galdiņš pie kafijas automāta | .1,.15,.85,.85
+@ sbcoffeeshop | sb2026b/sb2026b-7715-800.jpg | /art-portfolio/sketchbook-2026-2/ | A table by the coffee machine | Столик у кофемашины | Galdiņš pie kafijas automāta | .1,.15,.85,.85
 A lamp hanging over a table | Лампа над столом | Lampa virs galda
 Something open next to a cup | Что-то раскрытое рядом с чашкой | Kaut kas atvērts blakus krūzei
 A shelf with too many cups | Полка, где слишком много чашек | Plaukts ar pārāk daudz krūzēm
-@ sbclover | sb2026c/sb2026c-7716-800.jpg | /art-portfolio/sketchbook-2026-3/ | Clover, twice | Клевер, два раза | Āboliņš, divreiz | .1,.15,.85,.85
+@ sbclover | sb2026b/sb2026b-7716-800.jpg | /art-portfolio/sketchbook-2026-2/ | Clover, twice | Клевер, два раза | Āboliņš, divreiz | .1,.15,.85,.85
 One plant: in colour and as a white shape | Одно растение: в цвете и белым силуэтом | Viens augs: krāsās un kā balts siluets
 A weed drawn like a rare flower | Сорняк, нарисованный как редкий цветок | Nezāle, uzzīmēta kā rets zieds
 A leaf, a bud and a flower on one page | Лист, бутон и цветок на одной странице | Lapa, pumpurs un zieds vienā lapā
-@ sbtree | sb2026c/sb2026c-7717-800.jpg | /art-portfolio/sketchbook-2026-3/ | A tree by the water | Дерево у воды | Koks pie ūdens | .1,.15,.85,.85
+@ sbtree | sb2026b/sb2026b-7717-800.jpg | /art-portfolio/sketchbook-2026-2/ | A tree by the water | Дерево у воды | Koks pie ūdens | .1,.15,.85,.85
 A branch that frames the view | Ветка, которая обрамляет вид | Zars, kas ierāmē skatu
 The shade under a big tree | Тень под большим деревом | Ēna zem liela koka
 The far bank of a river | Дальний берег реки | Upes tālais krasts
-@ sbbasket | sb2026c/sb2026c-7720-800.jpg | /art-portfolio/sketchbook-2026-3/ | A basket of groceries | Корзина с покупками | Grozs ar pirkumiem | .1,.15,.85,.85
+@ sbbasket | sb2026b/sb2026b-7720-800.jpg | /art-portfolio/sketchbook-2026-2/ | A basket of groceries | Корзина с покупками | Grozs ar pirkumiem | .1,.15,.85,.85
 Everything you would take on a picnic | Всё, что пригодится на пикнике | Viss, ko ņemtu līdzi piknikā
 A bunch of something green | Пучок чего-то зелёного | Kaut kā zaļa saišķis
 A still life seen from above | Натюрморт, вид сверху | Klusā daba, skats no augšas
-@ sbcounter | sb2026c/sb2026c-7721-800.jpg | /art-portfolio/sketchbook-2026-3/ | Behind the counter | За стойкой | Aiz letes | .1,.15,.85,.85
+@ sbcounter | sb2026b/sb2026b-7721-800.jpg | /art-portfolio/sketchbook-2026-2/ | Behind the counter | За стойкой | Aiz letes | .1,.15,.85,.85
 A menu for a café that does not exist | Меню кофейни, которой нет | Ēdienkarte kafejnīcai, kuras nav
 A display case with pastries | Витрина с выпечкой | Vitrīna ar kūkām
 A tower of paper cups | Башня из бумажных стаканчиков | Papīra glāzīšu tornis
-@ sbroses | sb2026c/sb2026c-7722-800.jpg | /art-portfolio/sketchbook-2026-3/ | Three roses | Три розы | Trīs rozes | .1,.15,.85,.85
+@ sbroses | sb2026b/sb2026b-7722-800.jpg | /art-portfolio/sketchbook-2026-2/ | Three roses | Три розы | Trīs rozes | .1,.15,.85,.85
 Flowers on the last day in the vase | Цветы в последний день в вазе | Ziedi pēdējā dienā vāzē
 A flower with thorns first, petals second | Цветок, у которого главное шипы | Zieds, kurā galvenais ir ērkšķi
 A background in two moods | Фон в двух настроениях | Fons divās noskaņās
-@ sbeclair | sb2026c/sb2026c-7724-800.jpg | /art-portfolio/sketchbook-2026-3/ | A pink cup and a pastry | Розовая чашка и пирожное | Rozā krūze un kūka | .1,.15,.85,.85
+@ sbeclair | sb2026b/sb2026b-7724-800.jpg | /art-portfolio/sketchbook-2026-2/ | A pink cup and a pastry | Розовая чашка и пирожное | Rozā krūze un kūka | .1,.15,.85,.85
 A dessert that is already half eaten | Десерт, который уже наполовину съеден | Deserts, kas jau pa pusei apēsts
 A cup with a pattern | Чашка с узором | Krūze ar rakstu
 Only one side of the page in colour | Цвет только на одной половине листа | Krāsa tikai vienā lapas pusē
-@ sbginger | sb2026c/sb2026c-7725-800.jpg | /art-portfolio/sketchbook-2026-3/ | A tin of ginger mints | Жестянка имбирных леденцов | Ingvera konfekšu kārbiņa | .1,.15,.85,.85
+@ sbginger | sb2026b/sb2026b-7725-800.jpg | /art-portfolio/sketchbook-2026-2/ | A tin of ginger mints | Жестянка имбирных леденцов | Ingvera konfekšu kārbiņa | .1,.15,.85,.85
 A tin you would never throw away | Жестянка, которую жалко выбросить | Kārbiņa, ko žēl izmest
 A root that looks like an animal | Корень, похожий на зверя | Sakne, kas līdzinās dzīvniekam
 Orange next to violet | Оранжевый рядом с фиолетовым | Oranžs blakus violetam
-@ sbtins | sb2026b/sb2026b-7727-800.jpg | /art-portfolio/sketchbook-2026-2/ | Plants in tin cans | Растения в жестянках | Augi skārdenēs | .1,.15,.85,.85
+@ sbtins | sb2025b/sb2025b-7727-800.jpg | /art-portfolio/sketchbook-2025-2/ | Plants in tin cans | Растения в жестянках | Augi skārdenēs | .1,.15,.85,.85
 A plant in something that is not a pot | Растение не в горшке, а в чём-то другом | Augs kaut kur citur, nevis podā
 A label with one word on it | Этикетка с одним словом | Etiķete ar vienu vārdu
 Leaves that climb out of the page | Листья, которые вылезают за край страницы | Lapas, kas kāpj ārā no lapas malām
-@ sbdunk | sb2026b/sb2026b-7728-800.jpg | /art-portfolio/sketchbook-2026-2/ | A biscuit goes for a swim | Печенье идёт купаться | Cepums dodas peldēt | .1,.15,.85,.85
+@ sbdunk | sb2025b/sb2025b-7728-800.jpg | /art-portfolio/sketchbook-2025-2/ | A biscuit goes for a swim | Печенье идёт купаться | Cepums dodas peldēt | .1,.15,.85,.85
 A hand holding something small | Рука, которая держит что-то маленькое | Roka, kas tur kaut ko mazu
 A cup with flowers painted on it | Чашка с нарисованными цветами | Krūze ar uzzīmētiem ziediem
 The second before a splash | За секунду до брызг | Sekunde pirms šļakatām
-@ sbbread | sb2026b/sb2026b-7731-800.jpg | /art-portfolio/sketchbook-2026-2/ | Bread, onions, a bottle | Хлеб, лук и бутылка | Maize, sīpoli un pudele | .1,.15,.85,.85
+@ sbbread | sb2025b/sb2025b-7731-800.jpg | /art-portfolio/sketchbook-2025-2/ | Bread, onions, a bottle | Хлеб, лук и бутылка | Maize, sīpoli un pudele | .1,.15,.85,.85
 A lunch from a hundred years ago | Обед, как сто лет назад | Pusdienas kā pirms simt gadiem
 Crumpled paper around something tasty | Мятая бумага вокруг чего-то вкусного | Saburzīts papīrs ap kaut ko garšīgu
 Light through green glass | Свет через зелёное стекло | Gaisma caur zaļu stiklu
-@ sbgrinder | sb2026b/sb2026b-7732-800.jpg | /art-portfolio/sketchbook-2026-2/ | A coffee grinder | Кофемолка | Kafijas dzirnaviņas | .1,.15,.85,.85
+@ sbgrinder | sb2025b/sb2025b-7732-800.jpg | /art-portfolio/sketchbook-2025-2/ | A coffee grinder | Кофемолка | Kafijas dzirnaviņas | .1,.15,.85,.85
 A thing with a handle you can turn | Вещь с ручкой, которую можно крутить | Lieta ar rokturi, ko var griezt
 White things on a white table | Белое на белом столе | Balts uz balta galda
 One red spot in a blue picture | Одно красное пятно в синей картине | Viens sarkans plankums zilā gleznā
-@ sbpotato | sb2026b/sb2026b-7733-800.jpg | /art-portfolio/sketchbook-2026-2/ | I potatoe you | Картошка с признанием | Kartupelis ar atzīšanos | .1,.15,.85,.85
+@ sbpotato | sb2025b/sb2025b-7733-800.jpg | /art-portfolio/sketchbook-2025-2/ | I potatoe you | Картошка с признанием | Kartupelis ar atzīšanos | .1,.15,.85,.85
 A vegetable with a message | Овощ с посланием | Dārzenis ar vēstījumu
 A valentine for a friend who loves to eat | Валентинка для того, кто любит поесть | Valentīnkarte kādam, kurš mīl paēst
 The most ordinary thing, painted like a jewel | Самая обычная вещь, как драгоценность | Visparastākā lieta, uzgleznota kā dārgakmens
-@ sbpartycats | sb2026b/sb2026b-7734-800.jpg | /art-portfolio/sketchbook-2026-2/ | Cats in party hats | Коты в колпаках | Kaķi svētku cepurēs | .1,.15,.85,.85
+@ sbpartycats | sb2025b/sb2025b-7734-800.jpg | /art-portfolio/sketchbook-2025-2/ | Cats in party hats | Коты в колпаках | Kaķi svētku cepurēs | .1,.15,.85,.85
 An animal at a birthday party | Зверь на дне рождения | Dzīvnieks dzimšanas dienā
 A cat in a colour cats do not have | Кот цвета, которого у котов не бывает | Kaķis krāsā, kādas kaķiem nav
 Someone standing on someone's head | Кто-то стоит у кого-то на голове | Kāds stāv kādam uz galvas
-@ sbpancakes | sb2026b/sb2026b-7736-800.jpg | /art-portfolio/sketchbook-2026-2/ | Pancakes and a big mug | Блинчики и большая кружка | Pankūkas un liela krūze | .1,.15,.85,.85
+@ sbpancakes | sb2025b/sb2025b-7736-800.jpg | /art-portfolio/sketchbook-2025-2/ | Pancakes and a big mug | Блинчики и большая кружка | Pankūkas un liela krūze | .1,.15,.85,.85
 A tower of food | Башня из еды | Ēdiena tornis
 Butter that is just starting to melt | Масло, которое только начало таять | Sviests, kas tikko sāk kust
 Breakfast for a very slow morning | Завтрак для очень медленного утра | Brokastis ļoti lēnam rītam
-@ sbstamp | sb2026b/sb2026b-7738-800.jpg | /art-portfolio/sketchbook-2026-2/ | An old stamp with numbers | Старый штамп с цифрами | Vecs zīmogs ar cipariem | .1,.15,.85,.85
+@ sbstamp | sb2025b/sb2025b-7738-800.jpg | /art-portfolio/sketchbook-2025-2/ | An old stamp with numbers | Старый штамп с цифрами | Vecs zīmogs ar cipariem | .1,.15,.85,.85
 An old tool and its long shadow | Старый инструмент и его длинная тень | Vecs darbarīks un tā garā ēna
 A thing nobody uses any more | Вещь, которой больше не пользуются | Lieta, ko vairs neviens nelieto
 A secret code made of nine numbers | Секретный код из девяти цифр | Slepens kods no deviņiem cipariem
-@ sblaundry | sb2026b/sb2026b-7740-800.jpg | /art-portfolio/sketchbook-2026-2/ | Laundry day | День стирки | Veļas diena | .1,.15,.85,.85
+@ sblaundry | sb2025b/sb2025b-7740-800.jpg | /art-portfolio/sketchbook-2025-2/ | Laundry day | День стирки | Veļas diena | .1,.15,.85,.85
 Four round windows in a row | Четыре круглых окна в ряд | Četri apaļi logi rindā
 What a sock sees inside the machine | Что видит носок внутри машины | Ko zeķe redz veļasmašīnā
 Bottles with labels you made up | Бутылки с выдуманными этикетками | Pudeles ar izdomātām etiķetēm
-@ sbchimney | sb2026b/sb2026b-7742-800.jpg | /art-portfolio/sketchbook-2026-2/ | A bird on the chimney | Птица на трубе | Putns uz skursteņa | .1,.15,.85,.85
+@ sbchimney | sb2025b/sb2025b-7742-800.jpg | /art-portfolio/sketchbook-2025-2/ | A bird on the chimney | Птица на трубе | Putns uz skursteņa | .1,.15,.85,.85
 The best seat in town | Лучшее место в городе | Labākā vieta pilsētā
 A roof and a lot of sky | Крыша и много неба | Jumts un daudz debesu
 Bare branches next to a warm brick | Голые ветки рядом с тёплым кирпичом | Kaili zari blakus siltam ķieģelim
-@ sbfish | sb2026b/sb2026b-7744-800.jpg | /art-portfolio/sketchbook-2026-2/ | Private property | Частная собственность | Privātīpašums | .1,.15,.85,.85
+@ sbfish | sb2025b/sb2025b-7744-800.jpg | /art-portfolio/sketchbook-2025-2/ | Private property | Частная собственность | Privātīpašums | .1,.15,.85,.85
 A fish that likes to be alone | Рыба, которая любит быть одна | Zivs, kurai patīk būt vienai
 A sign at the door of a tiny home | Табличка у входа в крошечный дом | Zīme pie mazas mājas durvīm
 Someone looking out of a hole | Кто-то выглядывает из норки | Kāds skatās ārā no alas
-@ sbbench | sb2026b/sb2026b-7745-800.jpg | /art-portfolio/sketchbook-2026-2/ | A bench above the water | Скамейка над водой | Soliņš virs ūdens | .1,.15,.85,.85
+@ sbbench | sb2025b/sb2025b-7745-800.jpg | /art-portfolio/sketchbook-2025-2/ | A bench above the water | Скамейка над водой | Soliņš virs ūdens | .1,.15,.85,.85
 An empty bench and who has just left it | Пустая скамейка и тот, кто с неё только что встал | Tukšs soliņš un tas, kurš tikko aizgājis
 A bush without leaves | Куст без листьев | Krūms bez lapām
 A quiet day in three colours | Тихий день в трёх цветах | Klusa diena trijās krāsās
-@ sbdessert | sb2026b/sb2026b-7747-800.jpg | /art-portfolio/sketchbook-2026-2/ | Dessert in a glass | Десерт в стакане | Deserts glāzē | .1,.15,.85,.85
+@ sbdessert | sb2025b/sb2025b-7747-800.jpg | /art-portfolio/sketchbook-2025-2/ | Dessert in a glass | Десерт в стакане | Deserts glāzē | .1,.15,.85,.85
 Something in layers | Что-то слоями | Kaut kas kārtās
 Red berries on top | Красные ягоды сверху | Sarkanas ogas virspusē
 A dessert with your name | Десерт, названный в твою честь | Deserts, kas nosaukts tavā vārdā
-@ sbtreetops | sb2026b/sb2026b-7753-800.jpg | /art-portfolio/sketchbook-2026-2/ | Look up | Посмотри вверх | Paskaties augšup | .1,.15,.85,.85
+@ sbtreetops | sb2025b/sb2025b-7753-800.jpg | /art-portfolio/sketchbook-2025-2/ | Look up | Посмотри вверх | Paskaties augšup | .1,.15,.85,.85
 What you see lying on the grass | Что видно, если лечь на траву | Ko redz, guļot zālē
 Tall things from below | Высокое, если смотреть снизу | Augstas lietas no apakšas
 Sun through leaves | Солнце сквозь листья | Saule caur lapām
-@ sbredbush | sb2026b/sb2026b-7754-800.jpg | /art-portfolio/sketchbook-2026-2/ | A red bush in the forest | Красный куст в лесу | Sarkans krūms mežā | .1,.15,.85,.85
+@ sbredbush | sb2025b/sb2025b-7754-800.jpg | /art-portfolio/sketchbook-2025-2/ | A red bush in the forest | Красный куст в лесу | Sarkans krūms mežā | .1,.15,.85,.85
 The only bright thing in a grey forest | Единственное яркое в сером лесу | Vienīgais spilgtais pelēkā mežā
 Trees that disappear in the fog | Деревья, которые тают в тумане | Koki, kas izgaist miglā
 Tiny berries, lots of them | Крошечные ягоды, и много | Sīkas ogas, un daudz
-@ sbclouds | sb2026b/sb2026b-7755-800.jpg | /art-portfolio/sketchbook-2026-2/ | Clouds over a field | Облака над полем | Mākoņi virs lauka | .1,.15,.85,.85
+@ sbclouds | sb2025b/sb2025b-7755-800.jpg | /art-portfolio/sketchbook-2025-2/ | Clouds over a field | Облака над полем | Mākoņi virs lauka | .1,.15,.85,.85
 A page that is almost all sky | Страница, где почти всё небо | Lapa, kurā gandrīz viss ir debesis
 Ten minutes before the rain | За десять минут до дождя | Desmit minūtes pirms lietus
 A thin strip of land at the bottom | Тонкая полоска земли внизу | Šaura zemes strēle apakšā
@@ -419,20 +419,20 @@ A thin strip of land at the bottom | Тонкая полоска земли вн
 - sb2026d/sb2026d-7711-800.jpg | тыквы уже есть в колоде
 - sb2026d/sb2026d-7712-800.jpg | страница с текстом песни
 - sb2026d/sb2026d-7713-800.jpg | страница с текстом песни
-- sb2026c/sb2026c-7718-800.jpg | в колоде: table
-- sb2026c/sb2026c-7719-800.jpg | в колоде: snowwindow
-- sb2026c/sb2026c-7723-800.jpg | страница с надписями
-- sb2026b/sb2026b-7726-800.jpg | страница с надписями
-- sb2026b/sb2026b-7729-800.jpg | в колоде: press
-- sb2026b/sb2026b-7730-800.jpg | в колоде: coffeepot
-- sb2026b/sb2026b-7735-800.jpg | в колоде: cafe
-- sb2026b/sb2026b-7737-800.jpg | фигура человека
-- sb2026b/sb2026b-7739-800.jpg | портреты
-- sb2026b/sb2026b-7741-800.jpg | в колоде: kitchen
-- sb2026b/sb2026b-7743-800.jpg | похоже на sbcounter
-- sb2026b/sb2026b-7746-800.jpg | похоже на другие натюрморты
-- sb2026b/sb2026b-7748-800.jpg | в колоде: persimmon
-- sb2026b/sb2026b-7749-800.jpg | похоже на другие натюрморты
-- sb2026b/sb2026b-7750-800.jpg | мелкие детали интерьера
-- sb2026b/sb2026b-7751-800.jpg | в колоде: tube
-- sb2026b/sb2026b-7752-800.jpg | похоже на другие натюрморты
+- sb2026b/sb2026b-7718-800.jpg | в колоде: table
+- sb2026b/sb2026b-7719-800.jpg | в колоде: snowwindow
+- sb2026b/sb2026b-7723-800.jpg | страница с надписями
+- sb2025b/sb2025b-7726-800.jpg | страница с надписями
+- sb2025b/sb2025b-7729-800.jpg | в колоде: press
+- sb2025b/sb2025b-7730-800.jpg | в колоде: coffeepot
+- sb2025b/sb2025b-7735-800.jpg | в колоде: cafe
+- sb2025b/sb2025b-7737-800.jpg | фигура человека
+- sb2025b/sb2025b-7739-800.jpg | портреты
+- sb2025b/sb2025b-7741-800.jpg | в колоде: kitchen
+- sb2025b/sb2025b-7743-800.jpg | похоже на sbcounter
+- sb2025b/sb2025b-7746-800.jpg | похоже на другие натюрморты
+- sb2025b/sb2025b-7748-800.jpg | в колоде: persimmon
+- sb2025b/sb2025b-7749-800.jpg | похоже на другие натюрморты
+- sb2025b/sb2025b-7750-800.jpg | мелкие детали интерьера
+- sb2025b/sb2025b-7751-800.jpg | в колоде: tube
+- sb2025b/sb2025b-7752-800.jpg | похоже на другие натюрморты
