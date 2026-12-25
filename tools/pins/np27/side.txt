@@ -1,0 +1,51 @@
+// Палитра «кадр слева, цвета справа» (образец — №190–192). арт | центр кадра 0–1 | заголовок | по-русски | Pin Title | описание | сезон | что на картинке
+ny22|.33|Santa Hat Pigeon|голубь в новогоднем колпаке|Cozy Holiday Color Palette: Pigeon in a Santa Hat|Dusty violet, warm brown and a little red hat. A quiet kind of holiday.|W|a violet pigeon in a Santa hat
+designer|.62|Paint on the Apron|художник в краске|Artist Studio Color Palette: Teal, Rust and Beige|She is covered in paint and she is happy about it. Teal, rust and paper beige.|Y|a pigeon artist covered in paint, holding brushes
+ny23|.42|Pink Sleep Mask|розовая маска для сна|Cozy Night Color Palette: Dark Violet, Teal and Pink|She woke up, she looked around, she stayed. Dark violet, teal and one pink mask.|W|a sleepy pigeon in a pink sleep mask
+mars|.57|First Day on Mars|первый день на Марсе|Space Color Palette: Night Blue, Rust and Helmet White|A white helmet, a dark sky, rusty ground. A good palette for people who want to leave.|Y|a pigeon in a space suit
+bath|.75|Foam Up to Here|пена до ушей|Bathroom Blue Color Palette: Teal, Navy and Mint|Blue tiles, blue pigeon, white foam. The calmest palette I have.|Y|a blue pigeon in a bubble bath
+train|.42|Window Seat|место у окна|Autumn Train Color Palette: Brown, Orange and Dusty Blue|A warm jacket, a hot drink and a window seat.|A|a pigeon with a hot drink on a train
+paintwater|.42|Not My Tea|это не мой чай|Muted Violet and Orange Color Palette from Watercolor|The green glass was not tea. Violet, orange and one bad surprise.|Y|a pigeon drinking green paint water
+fired|.28|Last Day, Big Box|последний день|Blue and Orange Color Palette: Office Goodbye|Blue feathers, an orange scarf and a box with a cactus.|Y|a pigeon carrying a box from the office
+hiding|.72|Pink Coat, Dark Room|розовое пальто|Dusty Pink and Charcoal Color Palette from Watercolor|A pink coat, a plum collar and a dark wall behind her.|A|a pigeon in a pink coat
+ny26|.2|Horse Behind the Tree|конь за ёлкой|Christmas Tree Color Palette with Violet and Gold|Green tree, small lights, violet room and a horse with a lot of teeth.|W|a Christmas tree with lights and a smiling horse
+seven|.84|Raspberry Beanie|малиновая шапка|Blue and Raspberry Color Palette from a Watercolor|Many blues and one raspberry hat. The hat wins.|W|a blue pigeon in a raspberry beanie
+postal|.55|Letter for You|письмо для тебя|Vintage Mail Color Palette: Honey, Brown and Grey|A snail with a letter. Honey shell, soft grey, old paper.|Y|a snail postman with a letter
+delivery|.62|Violet Balloons|фиолетовые шары|Sky Blue and Violet Color Palette with Orange|Sky blue, violet balloons and orange beaks. Light enough to fly.|S|a snail with violet balloons in a blue sky
+spotlight|.62|Pink Glasses on Stage|розовые очки на сцене|Stage Light Color Palette: Dark Violet, Amber and Pink|One spotlight, pink glasses, a violet tie.|Y|a snail in pink glasses at a microphone
+pumpkinpot|.68|Snail Witch|улитка-ведьма|Soft Halloween Color Palette: Plum, Sand and Blue Grey|Halloween, but gentle. Plum hat, sandy snail, foggy blue.|A|a snail in a plum witch hat
+dnd|.42|Wizard in the Dark|волшебник в темноте|Dark Fantasy Color Palette: Violet, Green and Black|A violet hat, green smoke, almost no light.|A|a snail wizard in a violet hat
+dnd|.82|Fish in a Potion|рыбка в зелье|Potion Green Color Palette for Fantasy Art|A green bottle that lights the whole table. Yes, there is a fish in it.|A|a glowing green potion bottle
+gardening|.92|Cactus Corner|кактусовый угол|Garden Shed Color Palette: Brick, Clay and Cactus Green|Bricks, clay pots and one cactus who watches.|P|a cactus and garden pots near a brick wall
+candy|.68|Moody Unicorn|хмурый единорог|Unicorn Color Palette: Pink, Violet and Yellow|Pink, violet, a yellow horn and no interest in rainbows.|Y|a pink unicorn snail
+latte|.62|Coffee with Lightning|кофе с молнией|Cozy October Color Palette: Navy, Denim and Red|A dark wall, a denim shell and a red cup.|A|a snail with a red cup of coffee
+travel|.35|Tourist with a Camera|турист с камерой|Travel Color Palette: Teal, Sage and Leather Brown|A blue camera, a small map and a very patient tourist.|S|a snail with a blue camera
+travel|.7|Cactus on a Suitcase|кактус на чемодане|Vintage Suitcase Color Palette: Leather, Red and Green|Old leather, a red handle and a cactus on top.|S|a leather suitcase with a cactus on top
+berries|.42|Cloudberries at Night|морошка ночью|Dark Botanical Color Palette: Navy, Ochre and Coral|Coral berries, ochre leaves and a blue that is almost black.|A|coral berries and ochre leaves on dark blue
+persimmon|.4|Persimmon on Blue|хурма на синем|Orange and Turquoise Color Palette from Persimmons|Orange looks louder next to turquoise. I use this trick a lot.|A|orange persimmons on turquoise
+cup|.5|Brushes in a Pink Cup|кисти в розовой чашке|Dusty Rose Color Palette from an Artist's Cup|I do not drink from this cup. Mostly.|Y|paint brushes in a pink cup
+pumpkinpoirot|.5|Pumpkin with a Mustache|тыква с усами|Muted Autumn Color Palette: Pumpkin, Grey and Olive|A grey hat, a black mustache and a very serious orange.|A|a pumpkin with a hat and a mustache
+halloweenbath|.85|Vampire Pigeon|голубь-вампир|Gothic Color Palette: Black, Plum and Hot Pink|Black, plum and a pink rug, because vampires have taste.|A|a vampire pigeon in the dark
+sbroofs|.4|Blue Clock Tower|голубая башня|Old Town Color Palette: Teal, Rust and Grey|A blue tower with rusty doors. The clock is there if you look for it.|A|a blue tower with rusty arched windows
+sbbottles|.83|Something Red in a Bottle|красное в бутылке|Violet and Cherry Color Palette from Watercolor Bottles|A round bottle, a red drink and a violet wall.|Y|a round bottle with red liquid on violet
+sbbottles|.17|Bottle of Yellow|бутылка жёлтого|Yellow and Violet Color Palette from Watercolor|Yellow and violet are opposites and they know it.|Y|a yellow bottle on a violet background
+sbcactus|.42|The Red Cactus|красный кактус|Red and Violet Color Palette from Markers|A red cactus on a violet table. No green was used.|S|a red cactus on a violet table
+sbgreenlion|.75|Worried Green|тревожный зелёный|Acid Green and Navy Color Palette for Bold Art|Bright green hair, dark blue shirt and a lot on his mind.|Y|a worried green monster in a navy shirt
+sbpoison|.68|Poison Apple|отравленное яблоко|Fairy Tale Color Palette: Apple Red and Navy|Red apples, a checked cloth and one apple you should not take.|A|a poison apple above a basket of red apples
+sbbreadly|.65|Mr. Breadly|мистер Бредли|Mustard Yellow and Brown Color Palette|He is a bread. He has a shirt. Mustard, toast and dark crust.|Y|a bread character in a checked yellow shirt
+sbsunflowers|.24|Sunflowers, Blue Vase|подсолнухи в синей вазе|Sunflower Color Palette: Yellow, Ochre and Blue|Yellow flowers in a blue vase. It never gets old.|S|sunflowers in a blue vase
+sbgentleman|.26|Gentleman Pigeon|голубь-джентльмен|Teal and Brick Red Color Palette from a Pigeon Portrait|A teal head, a grey jacket and a brick striped tie.|Y|a pigeon in a jacket and a striped tie
+sbgull|.25|Gull at Work|чайка на работе|Coastal Color Palette: Grey, Sand and Bright Blue|Grey feathers, sandy paper and very blue pants.|S|a gull in blue pants with a badge
+sbbackpack|.25|Backpack with Pins|рюкзак со значками|Teal and Rust Color Palette from a Backpack|An old teal backpack with rusty pockets. It has seen things.|A|a teal and rust backpack with pins
+sbbee|.27|Bee in a Fur Coat|пчела в шубе|Bumblebee Color Palette: Black, Yellow and Lilac|The bee brought the yellow, I brought the lilac.|S|a bumblebee on lilac
+sbtiredfish|.25|Tired Pink Fish|уставшая рыба|Pink and Navy Color Palette from a Funny Fish|She has not slept since Tuesday. Pink, violet and deep sea blue.|Y|a tired pink fish on dark blue
+sbtiredfish|.75|Tentacle|щупальце|Magenta and Cream Color Palette from an Octopus|One tentacle in magenta on a cream page.|Y|a magenta octopus tentacle on cream
+sbstrawhat|.75|Straw Hat Polly|Полли в соломенной шляпе|Red and Violet Summer Color Palette with Straw Yellow|A violet pigeon on hot red, in a straw hat.|S|a violet pigeon in a straw hat on red
+sbhike|.75|Big Violet Mug|большая фиолетовая кружка|Violet and Tea Brown Color Palette|A violet mug, dark tea and a small lemon.|A|a big violet mug of tea with lemon
+sbpicnic|.7|Duck with Tea|утка с чаем|Fresh Picnic Color Palette: Grass Green and Orange|Grass, bread and orange feet. A palette for a day outside.|S|a white duck with a cup of tea on grass
+sbducks|.28|Agent Duck|утка-агент|Film Noir Color Palette: Night Violet and Yellow|A grey hat, a wet night and a very yellow beak.|A|a duck in a grey hat in the rain
+pumpkinblue|.5|Pumpkin in Blue Lace|тыква в голубых кружевах|Vintage Halloween Color Palette: Orange and Pale Blue|An orange face, a pale blue collar and a pearl frame.|A|a pumpkin portrait in a pale blue dress
+sbdessert|.5|Raspberry Glass|малина в стакане|Raspberry Color Palette: Pink, Red and Cream|A small glass of raspberries. Pink on pink on red.|S|a raspberry dessert in a glass
+sbterrace|.5|Striped Awning|полосатый навес|Summer Cafe Color Palette: Pink, Turquoise and Wood|A pink awning, a turquoise wall and an empty table.|S|a cafe terrace with a pink striped awning
+sbcrooked|.5|Crooked Houses|кривые домики|Old Street Color Palette: Turquoise, Rust and Violet|Houses on top of houses. They lean on each other.|A|crooked old houses stacked on top of each other
+sbclover|.28|White Clover at Night|белый клевер|Deep Blue and Ochre Color Palette from a White Clover|One white flower on the darkest blue I could mix.|P|a white clover on deep blue

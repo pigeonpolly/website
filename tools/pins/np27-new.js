@@ -1,6 +1,8 @@
 // №613+: замены скетчбуков (solo — один разворот крупно) и тизеры (tease — видны 10 тем из 30, остальные на сайте по ссылке).
 const fs = require('fs'), path = require('path');
-module.exports = ({ add, sb, S, D }) => {
+const dir = path.join(__dirname, 'np27'), rows = f => fs.readFileSync(path.join(dir, f), 'utf8').split('\n').filter(l => l && !l.startsWith('//')).map(l => l.split('|').map(x => x.trim()));
+const lists = () => rows('tease.txt').map(([id, a, t, , , , , l]) => ({ n: id, k: 'full', d: { a, t, l: l.split(';').map(x => x.trim()) } }));
+module.exports = ({ add, sb, S, D, C, SE, ALT, deck }) => {
   const src = fs.readFileSync(path.join(__dirname, 'scf2612w-data.js'), 'utf8');
   const days = id => { const m = src.match(new RegExp(`S\\('${id}'.*?\\], (\\[.*?\\]),`)), l = eval(m[1]); if (l.length !== 30) throw id; return l; };
   let n = 613;
@@ -16,4 +18,32 @@ module.exports = ({ add, sb, S, D }) => {
   te('chew-coffee', 'coffeepot', '30 days of *coffee*', '30 дней кофе', '30 Day Coffee Drawing Challenge for Your Sketchbook', 'The first cup, a sleepy face, a failed latte heart. One small coffee scene a day.', 'Snail with a coffee pot, with a list of coffee drawing prompts');
   te('chew-stage', 'spotlight', '30 days to *the big show*', 'большое шоу', '30 Day Theatre Drawing Challenge: The Big Show', 'A poster, an audition and shaking antennae. One small scene a day until the big show.', 'Snail on a stage in a spotlight, with a list of theatre drawing prompts');
   te('polly-icecream', 'van', 'Open an *ice cream van*', 'фургон с мороженым', '30 Day Summer Drawing Challenge: Open an Ice Cream Van', 'A crazy idea, an old yellow van and no customers yet. One small summer scene a day.', 'Pigeon with an ice cream van, with a list of summer drawing prompts', 'Лето');
+  // Остальные истории
+  [['polly-train', 'train', '30 days *on a train*', 'путешествие на поезде', '30 Day Travel Drawing Challenge: A Slow Train Story', 'A ticket in a beret, a heavy suitcase, a window seat. One small scene a day.', 'A'],
+    ['polly-spa', 'bath', '30 days *of rest*', 'месяц отдыха', '30 Day Slow Living Drawing Challenge: A Month of Rest', 'A challenge for people who are tired of challenges. One slow little scene a day.', 'W'],
+    ['polly-office', 'fired', '30 days *back at the office*', 'снова в офис', '30 Day Office Life Drawing Challenge: Back to Work', 'A box, a cactus and people who talk near the printer. One small scene a day.', 'Y'],
+    ['polly-designer', 'designer', '30 days *with clients*', 'будни дизайнера', '30 Day Drawing Challenge for Graphic Designers', 'Make the logo bigger. Now draw that feeling. One small scene a day.', 'Y'],
+    ['polly-thesis', 'diploma', '30 days *before the deadline*', 'Полли пишет диплом', '30 Day Student Life Drawing Challenge: The Thesis', 'A blank page, a pile of books, one sentence. One small scene a day until the diploma.', 'P'],
+    ['polly-fancy', 'fancy', 'Two friends, *30 fancy days*', 'красивая жизнь', '30 Day Funny Drawing Challenge: A Fancy Life', 'Nobody here is rich, but everybody has a bag. One small scene a day.', 'Y'],
+    ['polly-studio', 'paintwater', '30 days *in a studio*', 'месяц в мастерской', '30 Day Artist Life Drawing Challenge', 'Paint water, bad light and one good day. One small studio scene a day.', 'Y'],
+    ['polly-seven', 'seven', 'Seven years *in 30 drawings*', '7 лет рисования', '30 Day Art Journey Drawing Challenge: Then and Now', 'My own seven years of drawing, cut into 30 small scenes. Draw yours next to them.', 'Y'],
+    ['polly-books', 'summer', '30 days *with a book*', 'месяц чтения', '30 Day Bookish Drawing Challenge: A Reading Month', 'For people who buy more books than they read. One small bookish scene a day.', 'S'],
+    ['chew-retired', 'retired', 'Try *retirement* for 30 days', 'пенсия на пробу', '30 Day Cozy Drawing Challenge: Retired for a Month', 'Knitting, apples and no alarm. One small slow scene a day.', 'A'],
+    ['chew-balloons', 'delivery', '30 days *in the air*', 'полёт на шарах', '30 Day Balloon Journey Drawing Challenge', 'One snail, a few violet balloons and no brakes. One small scene a day.', 'S'],
+    ['chew-garden', 'gardening', '30 days *in a garden*', 'сад мистера Чу', '30 Day Garden Drawing Challenge for Spring', 'Seeds, pots and one cactus with opinions. One small garden scene a day.', 'P'],
+    ['chew-inventor', 'steampunk', '30 days *of inventing*', 'мистер Чу изобретает', '30 Day Steampunk Drawing Challenge: The Inventor', 'Something will explode, but only on paper. One small scene a day.', 'Y'],
+    ['chew-love', 'valentine', '30 days *in love*', 'мистер Чу влюбился', '30 Day Love Story Drawing Challenge', 'A snail falls in love. It takes a while, he is a snail. One small scene a day.', 'W'],
+    ['chew-roadtrip', 'travel', '30 days *on the road*', 'мистер Чу в дороге', '30 Day Road Trip Drawing Challenge for Sketchbooks', 'A camera, a suitcase and a cactus who came along. One small scene a day.', 'S'],
+  ].forEach(([id, a, t, ru, title, x, s]) => te(id, a, t, ru, title, x, ALT[a] + ', with a list of drawing prompts', SE[s]));
+  // Новые списки: полные — site/images/freebies/list/<id>.jpg (node np27.js … full)
+  rows('tease.txt').forEach(([id, a, t, ru, title, x, s, l]) => add(n++, D, 'tease', { a, t, l: l.split(';').map(q => q.trim()), m: 'The other *20 ideas* are free on my site', fs: t.length > 38 ? 66 : 74 }, 'Тизер, 10 из 30 тем: ' + ru, title, x + ' The first 10 ideas are here, the other 20 are on a free page on my site.', ALT[a] + ', with a list of drawing prompts', '/freebies/?f=list-' + id, SE[s]));
+  // Скетчбуки: один разворот крупно
+  const BK = { sb2022: ['2022-2023', 61, '2022–2023'], sb2024: ['2024', 75, '2024'], sb2025a: ['2025-1', 58, '2025, №1'], sb2025b: ['2025-2', 30, '2025, №2'], sb2026a: ['2026-1', 68, '2026, №1'], sb2026d: ['2026-4', 32, '2026, №4'] }, CL = JSON.parse(fs.readFileSync(path.join(dir, 'solo-cols.json')));
+  const TT = [' The whole sketchbook is on my site, page by page.', ' You can flip through the full book on my site.', ' The other spreads from this book are on my site.', ' See the full sketchbook on my site.'];
+  rows('solo.txt').forEach(([f, t, s, ru, title, x, se, alt], i) => { const b = f.split('-')[0], [u, N, y] = BK[b];
+    so(`${b}/${f}.jpg`, ...CL[f], t, s, [`All *${N} spreads* of this book are on my site`, `Flip through all *${N} spreads* on my site`, `This book has *${N} spreads*, see them on my site`][i % 3], `Скетчбук ${y}: ${ru}`, title, x + TT[i % 4], 'Open sketchbook with ' + alt, `/art-portfolio/sketchbook-${u}/`, SE[se]); });
+  // Палитры: кадр слева, цвета справа
+  const M = ['Two more palettes *from this painting* on my site', 'Get *two more palettes* from this painting, free'];
+  rows('side.txt').forEach(([a, , t, ru, title, x, s, alt], i) => add(n++, C, 'side', { a: 's' + i, t, m: M[i % 2], fs: t.length > 21 ? 70 : 84 }, 'Палитра с кадром: ' + ru, title, x + ' Six colors with HEX codes, all taken from my own painting. Two more palettes from it are on my site, free.', 'Color palette with six HEX codes next to a painting of ' + alt, deck(a), SE[s]));
 };
+module.exports.lists = lists;
