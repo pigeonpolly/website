@@ -34,6 +34,7 @@ module.exports = sb => {
   let n = 233;
   rows('pal.txt').filter(r => !r[6]).forEach(([id, alt, t, title, x, s]) => pal(n++, id, null, id, t, 'Палитра: ' + t, title, x, alt, SE[s]));
   require('./np27-more.js')({ add, rows, SE, ALT, sb, deck, S, D, F, n });
+  require('./np27-new.js')({ add, sb, S, D });
   return P;
 };
 function fs(d) { return require('fs').readdirSync(require('path').join(__dirname, '../../site/images', d)).map(f => d + '/' + f); }
