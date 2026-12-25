@@ -278,6 +278,38 @@ A label for something that does not exist | Этикетка для того, ч
 A road that disappears among the trees | Дорога, которая теряется среди деревьев | Ceļš, kas pazūd starp kokiem
 Trees taller than the page | Деревья выше листа | Koki, augstāki par lapu
 A landscape in two colours | Пейзаж в двух цветах | Ainava divās krāsās
+@ sbcoffeeshop | sb2026c/sb2026c-7715-800.jpg | /art-portfolio/sketchbook-2026-3/ | A table by the coffee machine | Столик у кофемашины | Galdiņš pie kafijas automāta | .1,.15,.85,.85
+A lamp hanging over a table | Лампа над столом | Lampa virs galda
+Something open next to a cup | Что-то раскрытое рядом с чашкой | Kaut kas atvērts blakus krūzei
+A shelf with too many cups | Полка, где слишком много чашек | Plaukts ar pārāk daudz krūzēm
+@ sbclover | sb2026c/sb2026c-7716-800.jpg | /art-portfolio/sketchbook-2026-3/ | Clover, twice | Клевер, два раза | Āboliņš, divreiz | .1,.15,.85,.85
+One plant: in colour and as a white shape | Одно растение: в цвете и белым силуэтом | Viens augs: krāsās un kā balts siluets
+A weed drawn like a rare flower | Сорняк, нарисованный как редкий цветок | Nezāle, uzzīmēta kā rets zieds
+A leaf, a bud and a flower on one page | Лист, бутон и цветок на одной странице | Lapa, pumpurs un zieds vienā lapā
+@ sbtree | sb2026c/sb2026c-7717-800.jpg | /art-portfolio/sketchbook-2026-3/ | A tree by the water | Дерево у воды | Koks pie ūdens | .1,.15,.85,.85
+A branch that frames the view | Ветка, которая обрамляет вид | Zars, kas ierāmē skatu
+The shade under a big tree | Тень под большим деревом | Ēna zem liela koka
+The far bank of a river | Дальний берег реки | Upes tālais krasts
+@ sbbasket | sb2026c/sb2026c-7720-800.jpg | /art-portfolio/sketchbook-2026-3/ | A basket of groceries | Корзина с покупками | Grozs ar pirkumiem | .1,.15,.85,.85
+Everything you would take on a picnic | Всё, что пригодится на пикнике | Viss, ko ņemtu līdzi piknikā
+A bunch of something green | Пучок чего-то зелёного | Kaut kā zaļa saišķis
+A still life seen from above | Натюрморт, вид сверху | Klusā daba, skats no augšas
+@ sbcounter | sb2026c/sb2026c-7721-800.jpg | /art-portfolio/sketchbook-2026-3/ | Behind the counter | За стойкой | Aiz letes | .1,.15,.85,.85
+A menu for a café that does not exist | Меню кофейни, которой нет | Ēdienkarte kafejnīcai, kuras nav
+A display case with pastries | Витрина с выпечкой | Vitrīna ar kūkām
+A tower of paper cups | Башня из бумажных стаканчиков | Papīra glāzīšu tornis
+@ sbroses | sb2026c/sb2026c-7722-800.jpg | /art-portfolio/sketchbook-2026-3/ | Three roses | Три розы | Trīs rozes | .1,.15,.85,.85
+Flowers on the last day in the vase | Цветы в последний день в вазе | Ziedi pēdējā dienā vāzē
+A flower with thorns first, petals second | Цветок, у которого главное шипы | Zieds, kurā galvenais ir ērkšķi
+A background in two moods | Фон в двух настроениях | Fons divās noskaņās
+@ sbeclair | sb2026c/sb2026c-7724-800.jpg | /art-portfolio/sketchbook-2026-3/ | Tea and an éclair | Чай и эклер | Tēja un eklērs | .1,.15,.85,.85
+A dessert that is already half eaten | Десерт, который уже наполовину съеден | Deserts, kas jau pa pusei apēsts
+A cup with a pattern | Чашка с узором | Krūze ar rakstu
+Only one side of the page in colour | Цвет только на одной половине листа | Krāsa tikai vienā lapas pusē
+@ sbginger | sb2026c/sb2026c-7725-800.jpg | /art-portfolio/sketchbook-2026-3/ | A tin of ginger mints | Жестянка имбирных леденцов | Ingvera konfekšu kārbiņa | .1,.15,.85,.85
+A tin you would never throw away | Жестянка, которую жалко выбросить | Kārbiņa, ko žēl izmest
+A root that looks like an animal | Корень, похожий на зверя | Sakne, kas līdzinās dzīvniekam
+Orange next to violet | Оранжевый рядом с фиолетовым | Oranžs blakus violetam
 - bird/2023-pigeon-polly-against-war-800.jpg | работа о войне, не для игры
 - bird/2026-pigeon-polly-and-rat-tuna-are-scared-of-last-news-about-drones-and-hantavirus-800.jpg | комикс, много текста
 - snail/2023-mr-chew-be-careful-on-the-road-800.jpg | похожа на другие работы с улиткой
@@ -323,3 +355,6 @@ A landscape in two colours | Пейзаж в двух цветах | Ainava div�
 - sb2026d/sb2026d-7711-800.jpg | тыквы уже есть в колоде
 - sb2026d/sb2026d-7712-800.jpg | страница с текстом песни
 - sb2026d/sb2026d-7713-800.jpg | страница с текстом песни
+- sb2026c/sb2026c-7718-800.jpg | в колоде: table
+- sb2026c/sb2026c-7719-800.jpg | в колоде: snowwindow
+- sb2026c/sb2026c-7723-800.jpg | страница с надписями

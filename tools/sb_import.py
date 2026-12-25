@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Фото страниц годового скетчбука (HEIC/JPG) -> галерея sbXXXX, по порядку имён файлов.
 
-  python3 tools/sb_import.py <галерея> <папка с фото> [--rot 7694,7695] [--crop 0.11,0.92]
---rot: номера кадров, где рисунок лежит на боку (поворот на 90° по часовой); --crop: сколько пустого стола оставить (по короткой стороне).
+  python3 tools/sb_import.py <галерея> <папка с фото> [--rot 7694,7695] [--rotl 7715,…|all] [--crop 0.11,0.92 | --box 0,0.1,1,0.96]
+--rot: номера кадров, где рисунок лежит на боку (поворот на 90° по часовой); --crop: сколько пустого стола оставить (по короткой стороне);
+--rotl: поворот против часовой; --box: вместо --crop вырез x0,y0,x1,y1 в долях для вертикальных кадров (горизонтальные целиком).
 Нужен pip install pillow-heif. Уже добавленные кадры пропускает. Потом python3 build.py.
 """
 import argparse, io, json, pathlib, re
@@ -13,9 +14,10 @@ from PIL import Image, ImageCms, ImageOps
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 a = argparse.ArgumentParser(); a.add_argument("gal"); a.add_argument("src")
 a.add_argument("--rot", default=""); a.add_argument("--crop", default="0.11,0.92")
+a.add_argument("--rotl", default=""); a.add_argument("--box", default="")
 a = a.parse_args()
 pillow_heif.register_heif_opener()
-rot, (lo, hi) = set(a.rot.split(",")), map(float, a.crop.split(","))
+rot, rotl, (lo, hi) = set(a.rot.split(",")), set(a.rotl.split(",")), map(float, a.crop.split(","))
 out = ROOT / "site/images" / a.gal; out.mkdir(parents=True, exist_ok=True)
 data = ROOT / "content/galleries" / f"{a.gal}.json"
 items = json.loads(data.read_text()) if data.exists() else []
@@ -27,8 +29,13 @@ def one(f):
     if icc:  # iPhone снимает в Display P3 — иначе цвета на сайте блёклые
         im = ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile("sRGB"))
     w, h = im.size
-    im = im.crop((0, int(h * lo), w, int(h * hi)) if w > h else (int(w * (1 - hi)), 0, int(w * (1 - lo)), h))
+    if a.box:
+        b = [float(x) for x in a.box.split(",")]
+        if h > w: im = im.crop((int(w * b[0]), int(h * b[1]), int(w * b[2]), int(h * b[3])))
+    else:
+        im = im.crop((0, int(h * lo), w, int(h * hi)) if w > h else (int(w * (1 - hi)), 0, int(w * (1 - lo)), h))
     if num in rot: im = im.transpose(Image.ROTATE_270)
+    if num in rotl: im = im.transpose(Image.ROTATE_90)
     im.info.clear(); name = f"{a.gal}-{num}"
     for suf, size, q in (("", 1600, 84), ("-800", 800, 80)):
         t = im.copy(); t.thumbnail((size, size), Image.LANCZOS); t.save(out / f"{name}{suf}.jpg", quality=q, progressive=True, optimize=True)
