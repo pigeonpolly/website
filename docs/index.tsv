@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 562, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6878, разделов доков 297
+# файлов 562, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6879, разделов доков 297
 file	build.py	build.py	0	989 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -397,7 +397,7 @@ file	tools/pins/np27.js	tools/pins/np27.js	0	75 строк, 18 КБ
 file	tools/pins/np27/pal-all.py	tools/pins/np27/pal-all.py	0	39 строк, 3 КБ
 file	tools/pins/np27/pal.py	tools/pins/np27/pal.py	0	34 строк, 3 КБ
 file	tools/pins/np28.js	tools/pins/np28.js	0	88 строк, 31 КБ
-file	tools/pins/np29.js	tools/pins/np29.js	0	31 строк, 8 КБ
+file	tools/pins/np29.js	tools/pins/np29.js	0	32 строк, 8 КБ
 file	tools/pins/np29.py	tools/pins/np29.py	0	45 строк, 4 КБ
 file	tools/pins/pins10-data.js	tools/pins/pins10-data.js	0	160 строк, 31 КБ
 file	tools/pins/pins10.js	tools/pins/pins10.js	0	103 строк, 11 КБ
@@ -5617,6 +5617,7 @@ sym	site	tools/pins/np29.js	5	const
 sym	box	tools/pins/np29.js	6	const
 sym	sh	tools/pins/np29.js	7	const
 sym	LAB	tools/pins/np29.js	8	const
+sym	NO	tools/pins/np29.js	22	const
 sym	noise	tools/pins/np29.py	8	fn
 sym	blob	tools/pins/np29.py	10	fn
 sym	patch	tools/pins/np29.py	17	fn
