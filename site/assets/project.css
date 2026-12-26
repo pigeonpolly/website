@@ -44,9 +44,6 @@
 /* страница проекта */
 .pj-top{padding:46px 0 0}.pj-top .w>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end}
 .pj-top h1{font-size:64px;margin:10px 0 0}.pj-top h1 em{font-style:italic;color:var(--acc);font-weight:300}
-.pj-sub{display:flex;gap:26px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:16px 0;margin-top:26px;font:700 13px Karla,sans-serif}
-.pj-sub a{color:var(--mut)}.pj-sub a:hover{color:var(--acc)}
-.pj-story{max-width:44em;font-size:18px;line-height:1.7}.pj-story p{margin:0 0 1em}
 .pj-gg{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;margin-top:24px;align-items:start}
 .pj-pic{position:relative}
 .pj-rf{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);border:2.5px solid var(--acc);color:var(--acc);font:700 16px/1 Karla,sans-serif;cursor:pointer;box-shadow:0 0 0 6px rgba(158,27,34,.18);animation:pj-pulse 2.4s infinite;padding:0}
@@ -71,7 +68,7 @@
   .pj-grid{grid-template-columns:1fr 1fr;gap:12px}.pj-c h3{font-size:18px}
   .pj-strip{overflow-x:auto;padding-bottom:8px}.pj-strip li{min-width:42%}
   .pj-new{right:-8px;top:-20px;font-size:21px}
-  .pj-sec{padding:44px 0}.pj-sub{gap:14px;font-size:12px}
+  .pj-sec{padding:44px 0}
 }
 .pj-rf.miss{background:#5B6472;border-color:#5B6472;color:#fff;animation:none}.pj-rf.cur{background:#E0A800;border-color:#E0A800;color:#2a1d00;animation:none}
 .pj-rf.ok{background:#2F7A45;border-color:#2F7A45}
