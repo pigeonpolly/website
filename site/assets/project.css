@@ -113,3 +113,19 @@ html:not(.is-admin) .pj-draft{display:none!important}
 .pj-top-art{margin:30px auto 0;width:min(100%,calc((100vh - 130px)*var(--r)))}.pj-top-art img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 18px 44px rgba(31,35,38,.22)}
 @media (max-width:900px){.pj-top-art{width:100%;margin-top:22px}}
 .pj-goal{margin:10px 0 0;font-size:15px;color:var(--mut)}.pj-goal[hidden],.pj-win [hidden]{display:none}
+
+/* этапы на страницах остальных работ (Алина 26.12.2026: «как в Polly 2027»): p3 — портретные фото по 3, p2t — второе фото высокое, s2/s3 — развороты книг без видео.
+   .w2 — кадр на 2 колонки, .r — прижать обрезку вправо. Под фото: .pj-day (день) и .pj-t (текст) */
+.pj-proc.solo{grid-template-columns:1fr}
+@media (min-width:901px){.pj-proc video{position:sticky;top:96px}}
+.pj-steps.p3,.pj-steps.s3{grid-template-columns:repeat(3,1fr)}
+.pj-steps a[data-c27z]{display:block;cursor:zoom-in}
+.pj-steps.p3 img{aspect-ratio:3/4}.pj-steps.p3 .w2{grid-column:span 2}.pj-steps.p3 .w2 img{aspect-ratio:1.545}.pj-steps.p3 .r img{object-position:100% 50%}
+.pj-steps.s2 img,.pj-steps.s3 img{aspect-ratio:16/9}
+.pj-day{margin:9px 0 0;font:700 21px/1.15 Caveat,cursive;color:var(--acc)}.pj-steps .pj-day span{display:inline;margin:0;font:inherit}
+.pj-t{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--mut)}.pj-t b{color:var(--acc);margin-right:4px}
+@media (min-width:901px){.pj-steps.p2t li:nth-child(2){grid-column:2;grid-row:1/span 2}.pj-steps.p2t li:nth-child(2) img{aspect-ratio:9/16}}
+@media (max-width:900px){.pj-steps.p3{grid-template-columns:repeat(2,1fr)}.pj-steps.p3 .w2{grid-column:auto}.pj-steps.p3 .w2 img{aspect-ratio:3/4}.pj-steps.s2,.pj-steps.s3,.pj-steps.p2t{grid-template-columns:1fr}.pj-day{font-size:19px}.pj-t{font-size:14px}}
+@media (max-width:560px){.pj-pal{flex-wrap:wrap}.pj-pal li{flex:1 0 28%}}
+.pj-lead+.pj-note{margin-top:14px}
+@media (max-width:900px){.pj-steps.p3 li:last-child:nth-child(odd){grid-column:1/-1}}

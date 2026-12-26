@@ -1537,5 +1537,13 @@
   "<li>A machine that does something useless</li>": "<li>Mašīna, kas dara kaut ko nevajadzīgu</li>",
   "<li>You, seven years from now</li>": "<li>Tu pēc septiņiem gadiem</li>",
   "<li>Who lives behind that window</li>": "<li>Kas dzīvo aiz tā loga</li>",
-  "<li>A clue somebody missed</li>": "<li>Pierādījums, ko kāds palaidis garām</li>"
+  "<li>A clue somebody missed</li>": "<li>Pierādījums, ko kāds palaidis garām</li>",
+  ">Up close<": ">Tuvplānā<",
+  ">Colours <em>of this street</em><": ">Šīs ielas <em>krāsas</em><",
+  ">Colours <em>of this camera</em><": ">Šīs kameras <em>krāsas</em><",
+  ">Colours <em>of this autumn</em><": ">Šī rudens <em>krāsas</em><",
+  ">Colours <em>of this breakfast</em><": ">Šo brokastu <em>krāsas</em><",
+  ">Colours <em>of this cover</em><": ">Šī vāka <em>krāsas</em><",
+  "<span class=\"pj-k\">Process</span>": "<span class=\"pj-k\">Process</span>",
+  "<p class=\"pj-lead\">Tap a picture to see it bigger.</p>": "<p class=\"pj-lead\">Pieskarieties attēlam, lai to palielinātu.</p>"
 }

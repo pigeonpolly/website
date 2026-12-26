@@ -123,9 +123,10 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/calendar-2027.css?v=2b63a20e">
+<link rel="stylesheet" href="/assets/calendar-2027.css?v=8bd0953c">
+<link rel="stylesheet" href="/assets/project.css?v=0709523f">
 <!-- /rolleicord/ — страница работы из магазина /prints/ (Алина 29.11.2026): фото оригинала + кнопка Ko-fi. Вёрстка и скрипт — общие со страницей календаря
-     (calendar-2027.css/js, классы c27-*, tl-*). Ссылка на товар — data-kofi у .c27-kofi (пусто — «скоро»). Фото — site/images/rolleicord/, docs/freebies.md -->
+     (calendar-2027.css/js, классы c27-*). Ссылка на товар — data-kofi у .c27-kofi (пусто — «скоро»). Фото — site/images/rolleicord/, docs/freebies.md -->
 <section data-ppb="rolleicord.1" class="c27-hero"><div class="w">
   <div class="c27-hero-tx">
     <span class="k">принт · тушь и акварель</span>
@@ -153,18 +154,25 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   </ul>
 </div></section>
 
-<section data-ppb="rolleicord.3" class="c27-steps" id="c27-steps"><div class="w">
-  <div class="hd5"><h2>Оригинал <em>крупно</em></h2>
-    <p>Настоящие фото картины с моего телефона. Нажмите на фото, чтобы увеличить.</p></div>
-  <ol class="tl">
-    <li class="tl-i tl-new"><p class="tl-day"><span>11 июня</span> — готовый лист</p><div class="tl-c"><a class="tl-ph" href="/images/rolleicord/01.jpg" data-c27z><img src="/images/rolleicord/t/01.jpg" alt="The Rolleicord painting held up in the studio" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>23:07</b> Весь лист в мастерской, поздно вечером.</p></div></li>
-    <li class="tl-i"><div class="tl-c"><a class="tl-ph" href="/images/rolleicord/02.jpg" data-c27z><img src="/images/rolleicord/t/02.jpg" alt="The Rolleicord painting with framed pictures behind it" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>23:08</b> В мастерской, за ним — картины в рамках.</p></div></li>
-    <li class="tl-i"><div class="tl-c"><a class="tl-ph" href="/images/rolleicord/03.jpg" data-c27z><img src="/images/rolleicord/t/03.jpg" alt="The painting held in hand under the desk lamp" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>23:19</b> Под настольной лампой разводы светятся оранжевым.</p></div></li>
-    <li class="tl-i tl-new"><p class="tl-day"><span>12 июня</span> — утренний свет</p><div class="tl-c"><a class="tl-ph" href="/images/rolleicord/04.jpg" data-c27z><img src="/images/rolleicord/t/04.jpg" alt="Close-up of the camera lenses painted in ink" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>07:12</b> Крупно: каждый винтик и каждая буква — тушь и тонкая кисть.</p></div></li>
-    <li class="tl-i"><div class="tl-c"><a class="tl-ph" href="/images/rolleicord/05.jpg" data-c27z><img src="/images/rolleicord/t/05.jpg" alt="Close-up of watercolour blooms next to the camera" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>07:12</b> Акварельные разводы оставлены такими, как высохли.</p></div></li>
-    <li class="tl-i"><div class="tl-c"><a class="tl-ph" href="/images/rolleicord/06.jpg" data-c27z><img src="/images/rolleicord/t/06.jpg" alt="Close-up of the Rolleicord name plate and lenses" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>07:12</b> Табличка с названием и два объектива.</p></div></li>
-    <li class="tl-i"><div class="tl-c"><a class="tl-ph" href="/images/rolleicord/07.jpg" data-c27z><img src="/images/rolleicord/t/07.jpg" alt="The whole painting in daylight" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>07:12</b> Весь лист при дневном свете — с него и сделан файл для печати.</p></div></li>
-  </ol>
+<section data-ppb="rolleicord.3" class="pj-sec" id="c27-steps"><div class="w">
+  <span class="pj-k">Вблизи</span>
+  <h2>Оригинал <em>крупно</em></h2>
+  <p class="pj-lead">Настоящие фото картины с моего телефона. Нажмите на фото, чтобы увеличить.</p>
+  <div class="pj-proc">
+    <video src="/images/rolleicord/process.mp4" poster="/images/rolleicord/process.jpg" width="720" height="1280" muted loop playsinline controls preload="none"></video>
+    <ol class="pj-steps p3">
+      <li><a href="/images/rolleicord/01.jpg" data-c27z><img src="/images/rolleicord/t/01.jpg" srcset="/images/rolleicord/t/01.jpg 480w, /images/rolleicord/01.jpg 1125w" sizes="(max-width: 900px) 46vw, 380px" alt="The Rolleicord painting held up in the studio" width="1125" height="1500" loading="lazy"></a><p class="pj-day"><span>11 июня</span> — готовый лист</p><p class="pj-t"><b>23:07</b> Весь лист в мастерской, поздно вечером.</p></li>
+      <li><a href="/images/rolleicord/02.jpg" data-c27z><img src="/images/rolleicord/t/02.jpg" srcset="/images/rolleicord/t/02.jpg 480w, /images/rolleicord/02.jpg 1125w" sizes="(max-width: 900px) 46vw, 380px" alt="The Rolleicord painting with framed pictures behind it" width="1125" height="1500" loading="lazy"></a><p class="pj-t"><b>23:08</b> В мастерской, за ним — картины в рамках.</p></li>
+      <li><a href="/images/rolleicord/03.jpg" data-c27z><img src="/images/rolleicord/t/03.jpg" srcset="/images/rolleicord/t/03.jpg 480w, /images/rolleicord/03.jpg 1125w" sizes="(max-width: 900px) 46vw, 380px" alt="The painting held in hand under the desk lamp" width="1125" height="1500" loading="lazy"></a><p class="pj-t"><b>23:19</b> Под настольной лампой разводы светятся оранжевым.</p></li>
+      <li><a href="/images/rolleicord/04.jpg" data-c27z><img src="/images/rolleicord/t/04.jpg" srcset="/images/rolleicord/t/04.jpg 480w, /images/rolleicord/04.jpg 1125w" sizes="(max-width: 900px) 46vw, 380px" alt="Close-up of the camera lenses painted in ink" width="1125" height="1500" loading="lazy"></a><p class="pj-day"><span>12 июня</span> — утренний свет</p><p class="pj-t"><b>07:12</b> Крупно: каждый винтик и каждая буква — тушь и тонкая кисть.</p></li>
+      <li class="w2"><a href="/images/rolleicord/05.jpg" data-c27z><img src="/images/rolleicord/t/05.jpg" srcset="/images/rolleicord/t/05.jpg 480w, /images/rolleicord/05.jpg 1125w" sizes="(max-width: 900px) 92vw, 700px" alt="Close-up of watercolour blooms next to the camera" width="1125" height="1500" loading="lazy"></a><p class="pj-t"><b>07:12</b> Акварельные разводы оставлены такими, как высохли.</p></li>
+      <li class="w2"><a href="/images/rolleicord/06.jpg" data-c27z><img src="/images/rolleicord/t/06.jpg" srcset="/images/rolleicord/t/06.jpg 480w, /images/rolleicord/06.jpg 1125w" sizes="(max-width: 900px) 92vw, 700px" alt="Close-up of the Rolleicord name plate and lenses" width="1125" height="1500" loading="lazy"></a><p class="pj-t"><b>07:12</b> Табличка с названием и два объектива.</p></li>
+      <li><a href="/images/rolleicord/07.jpg" data-c27z><img src="/images/rolleicord/t/07.jpg" srcset="/images/rolleicord/t/07.jpg 480w, /images/rolleicord/07.jpg 1125w" sizes="(max-width: 900px) 46vw, 380px" alt="The whole painting in daylight" width="1125" height="1500" loading="lazy"></a><p class="pj-t"><b>07:12</b> Весь лист при дневном свете — с него и сделан файл для печати.</p></li>
+    </ol>
+  </div>
+  <div class="pj-box" id="palette" style="margin-top:44px"><span class="pj-k">Палитра</span><h2>Цвета <em>этой камеры</em></h2>
+    <p class="pj-lead">Шесть цветов с картины, чтобы нарисовать своё.</p>
+    <ul class="pj-pal"><li><i style="background:#323239"></i>#323239</li><li><i style="background:#717477"></i>#717477</li><li><i style="background:#BB2F04"></i>#BB2F04</li><li><i style="background:#D88A5A"></i>#D88A5A</li><li><i style="background:#71523A"></i>#71523A</li><li><i style="background:#E6D2BB"></i>#E6D2BB</li></ul></div>
 </div></section>
 
 <section data-ppb="rolleicord.4" class="c27-get" id="c27-get"><div class="w">
@@ -196,7 +204,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="366">v366 · 26.12 10:55</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="367">v367 · 26.12 20:07</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>

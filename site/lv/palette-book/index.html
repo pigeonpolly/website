@@ -123,9 +123,10 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/calendar-2027.css?v=2b63a20e">
+<link rel="stylesheet" href="/assets/calendar-2027.css?v=8bd0953c">
+<link rel="stylesheet" href="/assets/project.css?v=0709523f">
 <!-- /palette-book/ — страница книги палитр «172 Color Palettes» (Алина 06.12.2026) в магазине /prints/. Вёрстка и скрипт — общие со страницей календаря
-     (calendar-2027.css/js, классы c27-*, tl-*). Ссылка на товар — data-kofi у .c27-kofi. Картинки — site/images/palette-book/ (из мокапов Ko-fi
+     (calendar-2027.css/js, классы c27-*). Ссылка на товар — data-kofi у .c27-kofi. Картинки — site/images/palette-book/ (из мокапов Ko-fi
      site/images/social/src/kofi-1…4.jpg). Палитры книги = content/palettes.json. docs/freebies.md -->
 <section data-ppb="palette-book.1" class="c27-hero"><div class="w">
   <div class="c27-hero-tx">
@@ -154,14 +155,16 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   </ul>
 </div></section>
 
-<section data-ppb="palette-book.3" class="c27-steps" id="c27-steps"><div class="w">
-  <div class="hd5"><h2>Ieskaties <em>iekšā</em></h2>
-    <p>Pieskarieties attēlam, lai to palielinātu.</p></div>
-  <ol class="tl">
-    <li class="tl-i tl-w tl-new"><p class="tl-day"><span>Grāmata</span> — vispirms gleznas</p><div class="tl-c"><a class="tl-ph" href="/images/palette-book/01.jpg" data-c27z><img src="/images/palette-book/t/01.jpg" alt="Palešu grāmatas vāks ar gleznu režģi un pirmā lappuse: Pollija pie spoguļa un sešas krāsas" width="800" height="450" loading="lazy"></a><p class="tl-t"><b>1</b> Akvareļi, skiču burtnīcu lappuses un darbnīcas gleznas: Pollija, Misters Čū, vaboles, brokastis, ainavas.</p></div></li>
-    <li class="tl-i tl-w tl-new"><p class="tl-day"><span>Katra lappuse</span> — glezna un sešas krāsas</p><div class="tl-c"><a class="tl-ph" href="/images/palette-book/02.jpg" data-c27z><img src="/images/palette-book/t/02.jpg" alt="Grāmatas lappuse: Pollija pie klēpjdatora un sešas krāsas ar nosaukumiem, blakus deviņas gleznas ar paletēm" width="800" height="450" loading="lazy"></a><p class="tl-t"><b>2</b> Glezna, sešas krāsas ar nosaukumiem un kodiem un josla, kas rāda, kā tās savienot: 60 · 30 · 10.</p></div></li>
-    <li class="tl-i tl-w tl-new"><p class="tl-day"><span>Paraugi</span> — pieskarties un importēt</p><div class="tl-c"><a class="tl-ph" href="/images/palette-book/03.jpg" data-c27z><img src="/images/palette-book/t/03.jpg" alt="Palešu saraksts ar mazām gleznām un apaļiem krāsu paraugiem, gataviem importēšanai Procreate" width="800" height="450" loading="lazy"></a><p class="tl-t"><b>3</b> Visas 172 paletes kā gatavi paraugi Procreate, Adobe un Krita, un vienkāršs HEX saraksts visam pārējam.</p></div></li>
-  </ol>
+<section data-ppb="palette-book.3" class="pj-sec" id="c27-steps"><div class="w">
+  <h2>Ieskaties <em>iekšā</em></h2>
+  <p class="pj-lead">Pieskarieties attēlam, lai to palielinātu.</p>
+  <div class="pj-proc solo">
+    <ol class="pj-steps s3">
+      <li><a href="/images/palette-book/01.jpg" data-c27z><img src="/images/palette-book/t/01.jpg" srcset="/images/palette-book/t/01.jpg 800w, /images/palette-book/01.jpg 1600w" sizes="(max-width: 900px) 46vw, 380px" alt="Palešu grāmatas vāks ar gleznu režģi un pirmā lappuse: Pollija pie spoguļa un sešas krāsas" width="1600" height="900" loading="lazy"></a><p class="pj-day"><span>Grāmata</span> — vispirms gleznas</p><p class="pj-t"><b>1</b> Akvareļi, skiču burtnīcu lappuses un darbnīcas gleznas: Pollija, Misters Čū, vaboles, brokastis, ainavas.</p></li>
+      <li><a href="/images/palette-book/02.jpg" data-c27z><img src="/images/palette-book/t/02.jpg" srcset="/images/palette-book/t/02.jpg 800w, /images/palette-book/02.jpg 1600w" sizes="(max-width: 900px) 46vw, 380px" alt="Grāmatas lappuse: Pollija pie klēpjdatora un sešas krāsas ar nosaukumiem, blakus deviņas gleznas ar paletēm" width="1600" height="900" loading="lazy"></a><p class="pj-day"><span>Katra lappuse</span> — glezna un sešas krāsas</p><p class="pj-t"><b>2</b> Glezna, sešas krāsas ar nosaukumiem un kodiem un josla, kas rāda, kā tās savienot: 60 · 30 · 10.</p></li>
+      <li><a href="/images/palette-book/03.jpg" data-c27z><img src="/images/palette-book/t/03.jpg" srcset="/images/palette-book/t/03.jpg 800w, /images/palette-book/03.jpg 1600w" sizes="(max-width: 900px) 46vw, 380px" alt="Palešu saraksts ar mazām gleznām un apaļiem krāsu paraugiem, gataviem importēšanai Procreate" width="1600" height="900" loading="lazy"></a><p class="pj-day"><span>Paraugi</span> — pieskarties un importēt</p><p class="pj-t"><b>3</b> Visas 172 paletes kā gatavi paraugi Procreate, Adobe un Krita, un vienkāršs HEX saraksts visam pārējam.</p></li>
+    </ol>
+  </div>
 </div></section>
 
 <section data-ppb="palette-book.4" class="c27-get" id="c27-get"><div class="w">
@@ -193,7 +196,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Bars</h4><a href="/lv/flock/" data-f>Visi putniņi</a><a href="/lv/flock/news/" data-f>Bara ziņas</a><a href="/lv/challenge/#sw-wall" data-f>Bara zīmējumi</a><a href="/lv/requests/" data-f>Uzzīmē man</a><a href="/lv/garden/" data-f>Putniņa dārzs</a></div>
     <div><h4 data-f>Alīna</h4><a href="/lv/sketchbook/" data-f>Skiču burtnīca</a><a href="/lv/about-me/" data-f>Par mani</a><a href="/lv/on-walls-and-pages/" data-f>Uz sienām un lapām</a><a href="/lv/projects/" data-f>Mācības un MI</a><a href="/lv/work-with-me/" data-f>Sadarbība</a><a href="/lv/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="366">v366 · 26.12 10:55</span><span><a href="/lv/privacy/">Privātums</a></span></div>
+  <div class="bt"><span>© 2026 Alīna Otkinska · Pigeon Polly Art Lab · Rīga</span><span class="ver" data-ver="367">v367 · 26.12 20:07</span><span><a href="/lv/privacy/">Privātums</a></span></div>
 </div></footer>
 </body>
 </html>

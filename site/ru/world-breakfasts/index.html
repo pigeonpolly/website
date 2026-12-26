@@ -123,7 +123,8 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/calendar-2027.css?v=2b63a20e">
+<link rel="stylesheet" href="/assets/calendar-2027.css?v=8bd0953c">
+<link rel="stylesheet" href="/assets/project.css?v=0709523f">
 <!-- /world-breakfasts/ — страница работы из магазина /prints/: бесплатная раскраска «World Breakfasts» (Алина 29.11.2026). Вёрстка и скрипт — общие со страницей календаря
      (calendar-2027.css/js). Кнопка — Ko-fi (data-kofi; бесплатный товар), пока ссылки нет — старый PDF в Google Drive. Из «Книг» (content/ebooks.json) убрана 29.11. Фото — site/images/world-breakfasts/, docs/freebies.md -->
 <section data-ppb="world-breakfasts.1" class="c27-hero"><div class="w">
@@ -153,16 +154,23 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   </ul>
 </div></section>
 
-<section data-ppb="world-breakfasts.3" class="c27-steps" id="c27-steps"><div class="w">
-  <div class="hd5"><h2>Шаг за шагом <em>с моего стола</em></h2>
-    <p>Настоящие фото с моего телефона. Нажмите на фото, чтобы увеличить.</p></div>
-  <ol class="tl">
-    <li class="tl-i tl-new"><p class="tl-day"><span>Карандаш</span> — эскиз</p><div class="tl-c"><a class="tl-ph" href="/images/world-breakfasts/02.jpg" data-c27z><img src="/images/world-breakfasts/t/02.jpg" alt="Pencil sketch of a croissant dripping into a cup of coffee" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>1</b> Италия карандашом: круассан, стекающий в чашку кофе.</p></div></li>
-    <li class="tl-i tl-new"><p class="tl-day"><span>Тушь</span> — все страницы</p><div class="tl-c"><a class="tl-ph" href="/images/world-breakfasts/03.jpg" data-c27z><img src="/images/world-breakfasts/t/03.jpg" alt="Several inked coloring pages with breakfasts from different countries on the floor" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>2</b> Страницы тушью: одна страна — одна страница, каждое блюдо подписано от руки.</p></div></li>
-    <li class="tl-i tl-new"><p class="tl-day"><span>Цвет</span> — пример</p><div class="tl-c"><a class="tl-ph" href="/images/world-breakfasts/04.jpg" data-c27z><img src="/images/world-breakfasts/t/04.jpg" alt="An American breakfast page partly painted in watercolour in the sunlight" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>3</b> Пробую цвета на американском завтраке — сначала яйцо, бекон и тосты.</p></div></li>
-    <li class="tl-i"><div class="tl-c"><a class="tl-ph" href="/images/world-breakfasts/05.jpg" data-c27z><img src="/images/world-breakfasts/t/05.jpg" alt="The painting desk with watercolours and a ginger cat looking up" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>4</b> Пончик уже розовый. Кот тоже не против пончика.</p></div></li>
-    <li class="tl-i tl-new"><p class="tl-day"><span>Обложка</span></p><div class="tl-c"><a class="tl-ph" href="/images/world-breakfasts/01.jpg" data-c27z><img src="/images/world-breakfasts/t/01.jpg" alt="The finished watercolour cover held in hand" width="480" height="640" loading="lazy"></a><p class="tl-t"><b>5</b> Обложка акварелью — единственная страница, которая уже раскрашена.</p></div></li>
-  </ol>
+<section data-ppb="world-breakfasts.3" class="pj-sec" id="c27-steps"><div class="w">
+  <span class="pj-k">Процесс</span>
+  <h2>Шаг за шагом <em>с моего стола</em></h2>
+  <p class="pj-lead">Настоящие фото с моего телефона. Нажмите на фото, чтобы увеличить.</p>
+  <div class="pj-proc">
+    <video src="/images/world-breakfasts/process.mp4" poster="/images/world-breakfasts/process.jpg" width="720" height="1280" muted loop playsinline controls preload="none"></video>
+    <ol class="pj-steps p3">
+      <li><a href="/images/world-breakfasts/02.jpg" data-c27z><img src="/images/world-breakfasts/t/02.jpg" srcset="/images/world-breakfasts/t/02.jpg 480w, /images/world-breakfasts/02.jpg 1125w" sizes="(max-width: 900px) 46vw, 380px" alt="Pencil sketch of a croissant dripping into a cup of coffee" width="1125" height="1500" loading="lazy"></a><p class="pj-day"><span>Карандаш</span> — эскиз</p><p class="pj-t"><b>1</b> Италия карандашом: круассан, стекающий в чашку кофе.</p></li>
+      <li><a href="/images/world-breakfasts/03.jpg" data-c27z><img src="/images/world-breakfasts/t/03.jpg" srcset="/images/world-breakfasts/t/03.jpg 480w, /images/world-breakfasts/03.jpg 1125w" sizes="(max-width: 900px) 46vw, 380px" alt="Several inked coloring pages with breakfasts from different countries on the floor" width="1125" height="1500" loading="lazy"></a><p class="pj-day"><span>Тушь</span> — все страницы</p><p class="pj-t"><b>2</b> Страницы тушью: одна страна — одна страница, каждое блюдо подписано от руки.</p></li>
+      <li><a href="/images/world-breakfasts/04.jpg" data-c27z><img src="/images/world-breakfasts/t/04.jpg" srcset="/images/world-breakfasts/t/04.jpg 480w, /images/world-breakfasts/04.jpg 1125w" sizes="(max-width: 900px) 46vw, 380px" alt="An American breakfast page partly painted in watercolour in the sunlight" width="1125" height="1500" loading="lazy"></a><p class="pj-day"><span>Цвет</span> — пример</p><p class="pj-t"><b>3</b> Пробую цвета на американском завтраке — сначала яйцо, бекон и тосты.</p></li>
+      <li><a href="/images/world-breakfasts/05.jpg" data-c27z><img src="/images/world-breakfasts/t/05.jpg" srcset="/images/world-breakfasts/t/05.jpg 480w, /images/world-breakfasts/05.jpg 1125w" sizes="(max-width: 900px) 46vw, 380px" alt="The painting desk with watercolours and a ginger cat looking up" width="1125" height="1500" loading="lazy"></a><p class="pj-t"><b>4</b> Пончик уже розовый. Кот тоже не против пончика.</p></li>
+      <li class="w2"><a href="/images/world-breakfasts/01.jpg" data-c27z><img src="/images/world-breakfasts/t/01.jpg" srcset="/images/world-breakfasts/t/01.jpg 480w, /images/world-breakfasts/01.jpg 1125w" sizes="(max-width: 900px) 92vw, 700px" alt="The finished watercolour cover held in hand" width="1125" height="1500" loading="lazy"></a><p class="pj-day"><span>Обложка</span></p><p class="pj-t"><b>5</b> Обложка акварелью — единственная страница, которая уже раскрашена.</p></li>
+    </ol>
+  </div>
+  <div class="pj-box" id="palette" style="margin-top:44px"><span class="pj-k">Палитра</span><h2>Цвета <em>этого завтрака</em></h2>
+    <p class="pj-lead">Шесть цветов с картины, чтобы нарисовать своё.</p>
+    <ul class="pj-pal"><li><i style="background:#0E1475"></i>#0E1475</li><li><i style="background:#2549D0"></i>#2549D0</li><li><i style="background:#6966C3"></i>#6966C3</li><li><i style="background:#F5BE64"></i>#F5BE64</li><li><i style="background:#954C1D"></i>#954C1D</li><li><i style="background:#EAD1C6"></i>#EAD1C6</li></ul></div>
 </div></section>
 
 <section data-ppb="world-breakfasts.4" class="c27-get" id="c27-get"><div class="w">
@@ -193,7 +201,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="366">v366 · 26.12 10:55</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="367">v367 · 26.12 20:07</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>

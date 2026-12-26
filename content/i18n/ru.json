@@ -1537,5 +1537,13 @@
   "<li>A machine that does something useless</li>": "<li>Машина, которая делает что-то бесполезное</li>",
   "<li>You, seven years from now</li>": "<li>Ты через семь лет</li>",
   "<li>Who lives behind that window</li>": "<li>Кто живёт за этим окном</li>",
-  "<li>A clue somebody missed</li>": "<li>Улика, которую не заметили</li>"
+  "<li>A clue somebody missed</li>": "<li>Улика, которую не заметили</li>",
+  ">Up close<": ">Вблизи<",
+  ">Colours <em>of this street</em><": ">Цвета <em>этой улицы</em><",
+  ">Colours <em>of this camera</em><": ">Цвета <em>этой камеры</em><",
+  ">Colours <em>of this autumn</em><": ">Цвета <em>этой осени</em><",
+  ">Colours <em>of this breakfast</em><": ">Цвета <em>этого завтрака</em><",
+  ">Colours <em>of this cover</em><": ">Цвета <em>этой обложки</em><",
+  "<span class=\"pj-k\">Process</span>": "<span class=\"pj-k\">Процесс</span>",
+  "<p class=\"pj-lead\">Tap a picture to see it bigger.</p>": "<p class=\"pj-lead\">Нажмите на картинку, чтобы увеличить.</p>"
 }

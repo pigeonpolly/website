@@ -123,7 +123,8 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 </div></div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="/assets/calendar-2027.css?v=2b63a20e">
+<link rel="stylesheet" href="/assets/calendar-2027.css?v=8bd0953c">
+<link rel="stylesheet" href="/assets/project.css?v=0709523f">
 <!-- /autumn-leaves/ — страница работы из магазина /prints/: «Pigeon Polly — Autumn Leaves» (PP-13, 2025; Алина 29.11.2026). Вёрстка и скрипт — общие со страницей календаря
      (calendar-2027.css/js). Ссылка на товар — data-kofi у .c27-kofi (пусто — «скоро»). Фото — site/images/autumn-leaves/, docs/freebies.md -->
 <section data-ppb="autumn-leaves.1" class="c27-hero"><div class="w">
@@ -153,14 +154,21 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   </ul>
 </div></section>
 
-<section data-ppb="autumn-leaves.3" class="c27-steps" id="c27-steps"><div class="w">
-  <div class="hd5"><h2>Шаг за шагом <em>с моего дивана</em></h2>
-    <p>Настоящие фото с моего телефона. Нажмите на фото, чтобы увеличить.</p></div>
-  <ol class="tl">
-    <li class="tl-i tl-w tl-new"><p class="tl-day"><span>Тушь</span> — рисунок</p><div class="tl-c"><a class="tl-ph" href="/images/autumn-leaves/01.jpg" data-c27z><img src="/images/autumn-leaves/t/01.jpg" alt="Ink drawing of Polly on the train taped to a board, the first dark wash on the left" width="640" height="480" loading="lazy"></a><p class="tl-t"><b>1</b> Все линии — тушью. За спиной Полли появляется первая тёмная заливка.</p></div></li>
-    <li class="tl-i tl-new"><p class="tl-day"><span>Цвет</span> — стены</p><div class="tl-c"><a class="tl-ph" href="/images/autumn-leaves/02.jpg" data-c27z><img src="/images/autumn-leaves/t/02.jpg" alt="The painting taped to a board on the sofa, a ginger cat sleeping behind it" width="360" height="640" loading="lazy"></a><p class="tl-t"><b>2</b> Тёмные стены вагона готовы, а за планшетом спит рыжий кот.</p></div></li>
-    <li class="tl-i tl-w tl-new"><p class="tl-day"><span>Готово</span></p><div class="tl-c"><a class="tl-ph" href="/images/autumn-leaves/print.jpg" data-c27z><img src="/images/autumn-leaves/t/print.jpg" alt="The finished painting" width="640" height="453" loading="lazy"></a><p class="tl-t"><b>3</b> Готово: куртка, осенние поля и каждая лампочка гирлянды.</p></div></li>
-  </ol>
+<section data-ppb="autumn-leaves.3" class="pj-sec" id="c27-steps"><div class="w">
+  <span class="pj-k">Процесс</span>
+  <h2>Шаг за шагом <em>с моего дивана</em></h2>
+  <p class="pj-lead">Настоящие фото с моего телефона. Нажмите на фото, чтобы увеличить.</p>
+  <div class="pj-proc">
+    <video src="/images/autumn-leaves/process.mp4" poster="/images/autumn-leaves/process.jpg" width="720" height="1280" muted loop playsinline controls preload="none"></video>
+    <ol class="pj-steps p2t">
+      <li><a href="/images/autumn-leaves/01.jpg" data-c27z><img src="/images/autumn-leaves/t/01.jpg" srcset="/images/autumn-leaves/t/01.jpg 640w, /images/autumn-leaves/01.jpg 1280w" sizes="(max-width: 900px) 92vw, 700px" alt="Ink drawing of Polly on the train taped to a board, the first dark wash on the left" width="1280" height="960" loading="lazy"></a><p class="pj-day"><span>Тушь</span> — рисунок</p><p class="pj-t"><b>1</b> Все линии — тушью. За спиной Полли появляется первая тёмная заливка.</p></li>
+      <li><a href="/images/autumn-leaves/02.jpg" data-c27z><img src="/images/autumn-leaves/t/02.jpg" srcset="/images/autumn-leaves/t/02.jpg 360w, /images/autumn-leaves/02.jpg 720w" sizes="(max-width: 900px) 92vw, 700px" alt="The painting taped to a board on the sofa, a ginger cat sleeping behind it" width="720" height="1280" loading="lazy"></a><p class="pj-day"><span>Цвет</span> — стены</p><p class="pj-t"><b>2</b> Тёмные стены вагона готовы, а за планшетом спит рыжий кот.</p></li>
+      <li><a href="/images/autumn-leaves/print.jpg" data-c27z><img src="/images/autumn-leaves/t/print.jpg" srcset="/images/autumn-leaves/t/print.jpg 640w, /images/autumn-leaves/print.jpg 1500w" sizes="(max-width: 900px) 92vw, 700px" alt="The finished painting" width="1500" height="1063" loading="lazy"></a><p class="pj-day"><span>Готово</span></p><p class="pj-t"><b>3</b> Готово: куртка, осенние поля и каждая лампочка гирлянды.</p></li>
+    </ol>
+  </div>
+  <div class="pj-box" id="palette" style="margin-top:44px"><span class="pj-k">Палитра</span><h2>Цвета <em>этой осени</em></h2>
+    <p class="pj-lead">Шесть цветов с картины, чтобы нарисовать своё.</p>
+    <ul class="pj-pal"><li><i style="background:#301C22"></i>#301C22</li><li><i style="background:#277D88"></i>#277D88</li><li><i style="background:#803207"></i>#803207</li><li><i style="background:#D0852A"></i>#D0852A</li><li><i style="background:#DA7E69"></i>#DA7E69</li><li><i style="background:#ECDEC8"></i>#ECDEC8</li></ul></div>
 </div></section>
 
 <section data-ppb="autumn-leaves.4" class="c27-get" id="c27-get"><div class="w">
@@ -192,7 +200,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="366">v366 · 26.12 10:55</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="367">v367 · 26.12 20:07</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>
