@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 559, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6859, разделов доков 297
+# файлов 559, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6860, разделов доков 297
 file	build.py	build.py	0	989 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -67,7 +67,7 @@ file	docs/challenge.md	docs/challenge.md	0	162 строк, 66 КБ
 file	docs/coloring.md	docs/coloring.md	0	7 строк, 2 КБ
 file	docs/db.md	docs/db.md	0	172 строк, 19 КБ
 file	docs/flock.md	docs/flock.md	0	35 строк, 16 КБ
-file	docs/freebies.md	docs/freebies.md	0	30 строк, 13 КБ
+file	docs/freebies.md	docs/freebies.md	0	31 строк, 14 КБ
 file	docs/games.md	docs/games.md	0	100 строк, 40 КБ
 file	docs/growth.md	docs/growth.md	0	191 строк, 52 КБ
 file	docs/history.md	docs/history.md	0	105 строк, 25 КБ
@@ -139,8 +139,8 @@ file	site/assets/flock-list.js	site/assets/flock-list.js	0	104 строк, 8 К�
 file	site/assets/flock-news.js	site/assets/flock-news.js	0	153 строк, 19 КБ
 file	site/assets/flock.js	site/assets/flock.js	0	1829 строк, 142 КБ
 file	site/assets/fraunces.css	site/assets/fraunces.css	0	4 строк, 1 КБ
-file	site/assets/freebies.css	site/assets/freebies.css	0	22 строк, 2 КБ
-file	site/assets/freebies.js	site/assets/freebies.js	0	96 строк, 12 КБ
+file	site/assets/freebies.css	site/assets/freebies.css	0	24 строк, 2 КБ
+file	site/assets/freebies.js	site/assets/freebies.js	0	108 строк, 14 КБ
 file	site/assets/games-hub.js	site/assets/games-hub.js	0	40 строк, 2 КБ
 file	site/assets/garden-items.js	site/assets/garden-items.js	0	172 строк, 21 КБ
 file	site/assets/garden.js	site/assets/garden.js	0	780 строк, 83 КБ
@@ -3088,8 +3088,9 @@ sym	PPFlockDebug	site/assets/flock.js	1823	win
 sym	demo	site/assets/flock.js	1828	fn
 sym	lang	site/assets/freebies.js	5	const
 sym	MON	site/assets/freebies.js	20	const
-sym	esc	site/assets/freebies.js	23	const
-sym	DN	site/assets/freebies.js	24	const
+sym	ST	site/assets/freebies.js	23	const
+sym	esc	site/assets/freebies.js	26	const
+sym	DN	site/assets/freebies.js	27	const
 sym	dur	site/assets/games-hub.js	16	const
 sym	set	site/assets/games-hub.js	17	const
 sym	tw	site/assets/garden-items.js	11	const

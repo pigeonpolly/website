@@ -20,6 +20,9 @@
   const MON = [['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
     ['Janvāris', 'Februāris', 'Marts', 'Aprīlis', 'Maijs', 'Jūnijs', 'Jūlijs', 'Augusts', 'Septembris', 'Oktobris', 'Novembris', 'Decembris']][L];
+  const ST = { h: ['20 drawing stories, <em>30 days each</em>', '20 историй для рисования, <em>по 30 дней</em>', '20 zīmēšanas stāsti, <em>katrs 30 dienām</em>'],
+    p: ['Choose your story and print it. One small scene a day.', 'Выберите историю и распечатайте. По одной маленькой сцене в день.', 'Izvēlies stāstu un izdrukā. Viena maza aina dienā.'],
+    s: ['30 scenes · 1600×2400 JPG', '30 сцен · 1600×2400 JPG', '30 ainas · 1600×2400 JPG'], a: ['All freebies →', 'Всё бесплатное →', 'Visi bezmaksas materiāli →'] };
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const DN = ['Night', 'Paper', 'Arch'];
   fetch('/assets/freebies.json').then(r => r.json()).then(D => {
@@ -30,6 +33,15 @@
     const card = x => `<a class="vc fb-c ${x.k}${x.yr ? ' yr' : ''}" href="#${esc(x.id)}" data-id="${esc(x.id)}" data-c="${x.k}"${x.k === 'cal' ? ` data-p="${x.yr ? 'year' : 'month'}"` : ''}${x.w ? ` data-w="${x.w}"` : ''}${x.y ? ` data-y="${x.y}"` : ''}>`
       + `<span class="tp">${x.k === 'wall' ? T.tpW[L] : x.yr ? T.tpY[L] : T.tpC[L]}</span><span class="th">${x.k === 'wall' ? `<img src="${esc(x.th)}" alt="" loading="lazy">` : x.d.map((d, i) => `<img src="${esc(d.th)}" alt="" loading="lazy" class="d${i + 1}">`).join('')}<span class="bd">${T.free[L]}</span></span>`
       + `<span class="tx"><b>${esc(name(x))}</b><small>${x.k === 'wall' ? T.phone[L] : `${x.w === 'sun' ? T.sunS[L] : T.monS[L]} · ${T.d3(x.d.length)}`}</small><span class="go">${x.k === 'wall' ? T.dl[L] + ' →' : T.open[L]}</span></span></a>`;
+    // пины «20 историй» (№511 и подборки по 4) ведут на ?f=stories: видны все 20 историй; старые ссылки этих пинов узнаём по utm_content
+    const q = new URLSearchParams(location.search);
+    if (q.get('f') === 'stories' || /^np-(494|495|496|511|512|513)$/.test(q.get('utm_content') || '')) {
+      const S = lists.filter(x => /^list-(polly|chew)-/.test(x.id)), hd = g.closest('.w').querySelector('.hd5');
+      hd.innerHTML = `<h2>${ST.h[L]}</h2><p>${ST.p[L]} <a class="fb-all" href="${location.pathname}">${ST.a[L]}</a></p>`;
+      g.innerHTML = S.map(x => `<a class="vc fb-c list" href="${esc(x.full)}" data-id="${esc(x.id)}"><span class="th"><img src="${esc(x.th)}" alt="" loading="lazy"><span class="bd">${T.free[L]}</span></span><span class="tx"><b>${esc(name(x))}</b><small>${ST.s[L]}</small><span class="go">${T.dl[L]} →</span></span></a>`).join('');
+      g.addEventListener('click', e => { const a = e.target.closest('.fb-c'); if (!a) return; e.preventDefault(); box(S.find(x => x.id === a.dataset.id)); });
+      return;
+    }
     g.innerHTML = items.map(card).join('');
     const more = document.querySelector('.fb-more'); if (more) g.appendChild(more);
     // фильтр: неделя по умолчанию — по языку браузера (en-US, en-CA… → воскресенье), «Любая» тоже есть
@@ -60,7 +72,7 @@
     });
     apply();
     // окно: превью, выбор из 3 дизайнов, «Скачать»
-    const box = (x, d = 1) => {
+    function box(x, d = 1) { // function — нужна и раньше по тексту (режим ?f=stories)
       const bx = document.createElement('div'); bx.className = 'colbox fb-box'; bx.setAttribute('role', 'dialog'); bx.setAttribute('aria-label', name(x));
       const ds = one(x) ? [{ full: x.full, th: x.th }] : x.d; let cur = Math.min(Math.max(d, 1), ds.length) - 1;
       const fn = i => ds[i].full.split('/').pop();
@@ -85,7 +97,7 @@
     };
     g.addEventListener('click', e => { const a = e.target.closest('.fb-c'); if (!a) return; e.preventDefault(); box(items.find(x => x.id === a.dataset.id)); });
     // пин ведёт сюда: ?f=<id>&d=<дизайн>
-    const q = new URLSearchParams(location.search), x = items.find(v => v.id === q.get('f'));
+    const x = items.find(v => v.id === q.get('f'));
     const lx = lists.find(v => v.id === q.get('f')); if (lx) box(lx);
     if (x) {
       st.c = x.k; if (x.w) st.w = x.w; if (x.k === 'cal') st.p = x.yr ? 'year' : 'month'; apply();

@@ -5,6 +5,8 @@
 .fb-c .th .d1{left:6%;transform:rotate(-7deg)}.fb-c .th .d3{right:6%;transform:rotate(7deg)}.fb-c .th .d2{left:27%;z-index:1;top:9%}
 a.fb-c:hover .th .d1{transform:rotate(-11deg) translateX(-6px)}a.fb-c:hover .th .d3{transform:rotate(11deg) translateX(6px)}
 .fb-c.wall .th img{left:50%;top:7%;width:42%;aspect-ratio:1179/2556;transform:translateX(-50%);border-radius:10px;border:3px solid #1C2430}
+.fb-all{color:var(--acc);font-weight:700;white-space:nowrap}
+.fb-c.list .th{aspect-ratio:2/3}.fb-c.list .th img{inset:0;width:100%;height:100%;transform:none;box-shadow:none}
 .fb-c .bd{z-index:2}.fb-c b{font-size:21px}
 .fb-g a.vc:nth-child(n){transform:none}.fb-g a.vc:hover{transform:translateY(-4px)}
 .fb-g .fb-more{grid-column:span 2}
