@@ -44,6 +44,7 @@ def palettes(im):
 
 
 def main():
+    own = json.loads((ROOT / 'content/prompt-gen-main.json').read_text(encoding='utf-8'))  # главная палитра = та, что на пине (np27, `pal`)
     arts = []
     for n, line in enumerate((ROOT / 'content/prompt-gen.txt').read_text(encoding='utf-8').splitlines(), 1):
         line = line.strip()
@@ -58,7 +59,7 @@ def main():
                 a = [float(x) for x in f[6].split(',')]; im = im.crop((int(a[0] * w), int(a[1] * h), int(a[2] * w), int(a[3] * h)))
             if not (ROOT / 'site' / f[2].strip('/') / 'index.html').exists():
                 sys.exit(f'строка {n}: нет страницы {f[2]}')
-            arts.append({'id': f[0], 'src': '/images/' + f[1], 'w': w, 'h': h, 'url': f[2], 'n': f[3:6], 't': [], 'p': palettes(im)})
+            arts.append({'id': f[0], 'src': '/images/' + f[1], 'w': w, 'h': h, 'url': f[2], 'n': f[3:6], 't': [], 'p': [own[f[0]], *palettes(im)[1:]] if f[0] in own else palettes(im)})
         elif len(f) == 3 and all(f):
             arts[-1]['t'].append(f)
         else:

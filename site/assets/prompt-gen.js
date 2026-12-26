@@ -72,7 +72,7 @@
       x.textAlign = 'center'; x.fillStyle = '#E3B45C'; x.font = '700 26px Karla, sans-serif'; try { x.letterSpacing = '6px'; } catch (e) { /* старый браузер */ } x.fillText(t('idea'), 540, 818); try { x.letterSpacing = '0px'; } catch (e) { /* старый браузер */ }
       x.fillStyle = '#FBF4E8'; let z = 78, ls; do { x.font = `400 ${z}px Fraunces, serif`; ls = wrap(x, s, 940); z -= 4; } while (ls.length > 2 && z > 40);
       const lh = (z + 4) * 1.12, y0 = 932 - (ls.length - 1) * lh / 2 + (z + 4) * .3; ls.forEach((l, i) => x.fillText(l, 540, y0 + i * lh));
-      p.forEach((q, i) => { const px = 70 + i * 191; x.fillStyle = q; x.beginPath(); x.roundRect ? x.roundRect(px, 1050, 176, 130, 20) : x.rect(px, 1050, 176, 130); x.fill(); x.fillStyle = '#D9CBBE'; x.font = '700 24px Karla, sans-serif'; x.fillText(q, px + 88, 1216); });
+      const st = 955 / p.length, sw = st - 15; p.forEach((q, i) => { const px = 70 + i * st; x.fillStyle = q; x.beginPath(); x.roundRect ? x.roundRect(px, 1050, sw, 130, 20) : x.rect(px, 1050, sw, 130); x.fill(); x.fillStyle = '#D9CBBE'; x.font = '700 24px Karla, sans-serif'; x.fillText(q, px + sw / 2, 1216); });
       // подпись — одной мелкой строкой у нижнего края (Алина, 24.12.2026)
       const f1 = 'italic 400 23px Fraunces, serif', f2 = '700 21px Karla, sans-serif', by = 'art by Alina Otkinska', at = 'pigeonpolly.com/drawing-prompt-generator', gap = 28;
       x.font = f1; const w1 = x.measureText(by).width; x.font = f2; const x0 = (1080 - w1 - gap - x.measureText(at).width) / 2;

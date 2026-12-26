@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 559, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6860, разделов доков 297
+# файлов 560, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6865, разделов доков 297
 file	build.py	build.py	0	989 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -69,7 +69,7 @@ file	docs/db.md	docs/db.md	0	172 строк, 19 КБ
 file	docs/flock.md	docs/flock.md	0	35 строк, 16 КБ
 file	docs/freebies.md	docs/freebies.md	0	31 строк, 14 КБ
 file	docs/games.md	docs/games.md	0	100 строк, 40 КБ
-file	docs/growth.md	docs/growth.md	0	191 строк, 52 КБ
+file	docs/growth.md	docs/growth.md	0	193 строк, 53 КБ
 file	docs/history.md	docs/history.md	0	105 строк, 25 КБ
 file	docs/index.md	docs/index.md	0	44 строк, 5 КБ
 file	docs/ink.md	docs/ink.md	0	52 строк, 29 КБ
@@ -78,7 +78,7 @@ file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
 file	docs/path.md	docs/path.md	0	20 строк, 11 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	327 строк, 107 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	328 строк, 107 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
@@ -174,7 +174,7 @@ file	site/assets/prints.css	site/assets/prints.css	0	38 строк, 3 КБ
 file	site/assets/prints.js	site/assets/prints.js	0	39 строк, 3 КБ
 file	site/assets/project.css	site/assets/project.css	0	115 строк, 12 КБ
 file	site/assets/project.js	site/assets/project.js	0	100 строк, 6 КБ
-file	site/assets/prompt-gen-data.js	site/assets/prompt-gen-data.js	0	156 строк, 110 КБ
+file	site/assets/prompt-gen-data.js	site/assets/prompt-gen-data.js	0	156 строк, 111 КБ
 file	site/assets/prompt-gen.css	site/assets/prompt-gen.css	0	67 строк, 5 КБ
 file	site/assets/prompt-gen.js	site/assets/prompt-gen.js	0	119 строк, 11 КБ
 file	site/assets/prompts.css	site/assets/prompts.css	0	121 строк, 9 КБ
@@ -396,6 +396,7 @@ file	tools/pins/np27-new.js	tools/pins/np27-new.js	0	49 строк, 11 КБ
 file	tools/pins/np27.js	tools/pins/np27.js	0	75 строк, 18 КБ
 file	tools/pins/np27/pal-all.py	tools/pins/np27/pal-all.py	0	39 строк, 3 КБ
 file	tools/pins/np27/pal.py	tools/pins/np27/pal.py	0	34 строк, 3 КБ
+file	tools/pins/np28.js	tools/pins/np28.js	0	39 строк, 9 КБ
 file	tools/pins/pins10-data.js	tools/pins/pins10-data.js	0	160 строк, 31 КБ
 file	tools/pins/pins10.js	tools/pins/pins10.js	0	103 строк, 11 КБ
 file	tools/pins/pins11.js	tools/pins/pins11.js	0	161 строк, 19 КБ
@@ -471,7 +472,7 @@ file	tools/pins/workbook27.js	tools/pins/workbook27.js	0	114 строк, 12 КБ
 file	tools/polly_px.py	tools/polly_px.py	0	36 строк, 2 КБ
 file	tools/polly_sprite.py	tools/polly_sprite.py	0	89 строк, 5 КБ
 file	tools/postcard_gifs.py	tools/postcard_gifs.py	0	59 строк, 3 КБ
-file	tools/prompt_gen.py	tools/prompt_gen.py	0	102 строк, 6 КБ
+file	tools/prompt_gen.py	tools/prompt_gen.py	0	103 строк, 6 КБ
 file	tools/rooms/detective.py	tools/rooms/detective.py	0	186 строк, 16 КБ
 file	tools/rooms/kit.py	tools/rooms/kit.py	0	60 строк, 4 КБ
 file	tools/rooms/office.py	tools/rooms/office.py	0	224 строк, 20 КБ
@@ -5600,6 +5601,11 @@ sym	lab	tools/pins/np27/pal-all.py	8	fn
 sym	nd	tools/pins/np27/pal-all.py	13	fn
 sym	f	tools/pins/np27/pal-all.py	15	fn
 sym	lab	tools/pins/np27/pal.py	6	fn
+sym	fs	tools/pins/np28.js	3	const
+sym	ROOT	tools/pins/np28.js	4	const
+sym	im	tools/pins/np28.js	5	const
+sym	esc	tools/pins/np28.js	6	const
+sym	bars	tools/pins/np28.js	7	const
 sym	SB	tools/pins/pins10-data.js	5	const
 sym	by	tools/pins/pins10-data.js	8	const
 sym	fs	tools/pins/pins10.js	4	const
@@ -6314,8 +6320,8 @@ sym	IMG	tools/prompt_gen.py	9	const
 sym	lab	tools/prompt_gen.py	12	fn
 sym	palettes	tools/prompt_gen.py	19	fn
 sym	main	tools/prompt_gen.py	46	fn
-sym	SKIP_G	tools/prompt_gen.py	74	const
-sym	missing	tools/prompt_gen.py	77	fn
+sym	SKIP_G	tools/prompt_gen.py	75	const
+sym	missing	tools/prompt_gen.py	78	fn
 sym	OUT	tools/rooms/detective.py	6	const
 sym	HOT	tools/rooms/detective.py	7	const
 sym	hot	tools/rooms/detective.py	8	fn
@@ -8027,13 +8033,13 @@ doc	Приятная почта от Полли (28.11.2026)	docs/growth.md	132	
 doc	Шапки профилей под продажу артов (29.11.2026)	docs/growth.md	143	h2
 doc	Pinterest: разбор 11.11–11.12.2026 и план на 2027 (11.12.2026)	docs/growth.md	146	h2
 doc	Pinterest: разбор 25.11–25.12.2026 (25.12.2026)	docs/growth.md	152	h2
-doc	Пины = посты Instagram (13.12.2026)	docs/growth.md	162	h2
-doc	Палитры «из работ» (14.12.2026)	docs/growth.md	168	h2
-doc	Substack (17.12.2026)	docs/growth.md	172	h2
-doc	Пины и пост «Polly meets 2027» (23.12.2026)	docs/growth.md	177	h2
-doc	80 пинов на две картины: Полли 2027 и город коз (24.12.2026)	docs/growth.md	180	h2
-doc	Пины на заметку «New Year’s in bed» (24.12.2026)	docs/growth.md	184	h2
-doc	Пины к «Вытяни картину» (№692–711, 24.12.2026)	docs/growth.md	188	h3
+doc	Пины = посты Instagram (13.12.2026)	docs/growth.md	164	h2
+doc	Палитры «из работ» (14.12.2026)	docs/growth.md	170	h2
+doc	Substack (17.12.2026)	docs/growth.md	174	h2
+doc	Пины и пост «Polly meets 2027» (23.12.2026)	docs/growth.md	179	h2
+doc	80 пинов на две картины: Полли 2027 и город коз (24.12.2026)	docs/growth.md	182	h2
+doc	Пины на заметку «New Year’s in bed» (24.12.2026)	docs/growth.md	186	h2
+doc	Пины к «Вытяни картину» (№692–711, 24.12.2026)	docs/growth.md	190	h3
 doc	История: устаревшее и заменённое	docs/history.md	1	h1
 doc	Кратко	docs/history.md	3	h2
 doc	Оглавление	docs/history.md	9	h2
@@ -8092,9 +8098,9 @@ doc	Пин 3 — челлендж (акварель: кот в гирлянде)
 doc	Порядок	docs/pinterest-dec2026.md	48	h2
 doc	Статус плана	docs/plan-status.md	1	h1
 doc	Открыто	docs/plan-status.md	6	h2
-doc	Этапы (готовые — одной строкой)	docs/plan-status.md	30	h2
-doc	Решения Алины	docs/plan-status.md	197	h2
-doc	Допущения (по открытым этапам)	docs/plan-status.md	205	h2
+doc	Этапы (готовые — одной строкой)	docs/plan-status.md	31	h2
+doc	Решения Алины	docs/plan-status.md	198	h2
+doc	Допущения (по открытым этапам)	docs/plan-status.md	206	h2
 doc	Полли-питомец	docs/polly-pet.md	1	h1
 doc	Кратко	docs/polly-pet.md	3	h2
 doc	Оглавление	docs/polly-pet.md	9	h2
