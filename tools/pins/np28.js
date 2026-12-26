@@ -77,7 +77,7 @@ const P = {
   search: { k: 'search', d: { a: '@diploma', q: 'why is my watercolor', r: ['so muddy', 'on the cat', 'on my sleeve', 'still wet', 'in my coffee', 'so good today'] } },
   stitch: { k: 'stitch', d: { a: '@stitch.png', t: 'My bee thinks it is embroidery now', m: 'painted in my sketchbook, stitched only in my head' } },
 };
-const NO = { weather: 832, search: 833 };  // одобренные Алиной → № в Notion
+const NO = { weather: 832, search: 833, pie: 834 };  // одобренные Алиной → № в Notion
 (async () => {
   const FONT = (fs.readFileSync(path.join(__dirname, 'np27.js'), 'utf8').match(/const FONT = .*;/) || [''])[0], F = new Function('fs', 'path', 'ROOT', '__dirname', 'im', FONT + ';return FONT')(fs, path, ROOT, __dirname, im);
   const b = await chromium.launch(); await Promise.all(Object.entries(P).filter(([k]) => !ONLY.length || ONLY.includes(k)).map(async ([k, p]) => {
