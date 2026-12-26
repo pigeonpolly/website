@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 560, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6868, разделов доков 297
+# файлов 562, страниц 77, маршрутов 224, таблиц 84, ключей meta 74, имён 6878, разделов доков 297
 file	build.py	build.py	0	989 строк, 72 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -69,7 +69,7 @@ file	docs/db.md	docs/db.md	0	172 строк, 19 КБ
 file	docs/flock.md	docs/flock.md	0	35 строк, 16 КБ
 file	docs/freebies.md	docs/freebies.md	0	31 строк, 14 КБ
 file	docs/games.md	docs/games.md	0	100 строк, 40 КБ
-file	docs/growth.md	docs/growth.md	0	193 строк, 53 КБ
+file	docs/growth.md	docs/growth.md	0	194 строк, 54 КБ
 file	docs/history.md	docs/history.md	0	105 строк, 25 КБ
 file	docs/index.md	docs/index.md	0	44 строк, 5 КБ
 file	docs/ink.md	docs/ink.md	0	52 строк, 29 КБ
@@ -397,6 +397,8 @@ file	tools/pins/np27.js	tools/pins/np27.js	0	75 строк, 18 КБ
 file	tools/pins/np27/pal-all.py	tools/pins/np27/pal-all.py	0	39 строк, 3 КБ
 file	tools/pins/np27/pal.py	tools/pins/np27/pal.py	0	34 строк, 3 КБ
 file	tools/pins/np28.js	tools/pins/np28.js	0	88 строк, 31 КБ
+file	tools/pins/np29.js	tools/pins/np29.js	0	31 строк, 8 КБ
+file	tools/pins/np29.py	tools/pins/np29.py	0	45 строк, 4 КБ
 file	tools/pins/pins10-data.js	tools/pins/pins10-data.js	0	160 строк, 31 КБ
 file	tools/pins/pins10.js	tools/pins/pins10.js	0	103 строк, 11 КБ
 file	tools/pins/pins11.js	tools/pins/pins11.js	0	161 строк, 19 КБ
@@ -5609,6 +5611,16 @@ sym	bars	tools/pins/np28.js	8	const
 sym	LUPA	tools/pins/np28.js	9	const
 sym	CL	tools/pins/np28.js	10	const
 sym	NO	tools/pins/np28.js	80	const
+sym	fs	tools/pins/np29.js	3	const
+sym	ROOT	tools/pins/np29.js	4	const
+sym	site	tools/pins/np29.js	5	const
+sym	box	tools/pins/np29.js	6	const
+sym	sh	tools/pins/np29.js	7	const
+sym	LAB	tools/pins/np29.js	8	const
+sym	noise	tools/pins/np29.py	8	fn
+sym	blob	tools/pins/np29.py	10	fn
+sym	patch	tools/pins/np29.py	17	fn
+sym	paper	tools/pins/np29.py	25	fn
 sym	SB	tools/pins/pins10-data.js	5	const
 sym	by	tools/pins/pins10-data.js	8	const
 sym	fs	tools/pins/pins10.js	4	const
@@ -8036,13 +8048,13 @@ doc	Приятная почта от Полли (28.11.2026)	docs/growth.md	132	
 doc	Шапки профилей под продажу артов (29.11.2026)	docs/growth.md	143	h2
 doc	Pinterest: разбор 11.11–11.12.2026 и план на 2027 (11.12.2026)	docs/growth.md	146	h2
 doc	Pinterest: разбор 25.11–25.12.2026 (25.12.2026)	docs/growth.md	152	h2
-doc	Пины = посты Instagram (13.12.2026)	docs/growth.md	164	h2
-doc	Палитры «из работ» (14.12.2026)	docs/growth.md	170	h2
-doc	Substack (17.12.2026)	docs/growth.md	174	h2
-doc	Пины и пост «Polly meets 2027» (23.12.2026)	docs/growth.md	179	h2
-doc	80 пинов на две картины: Полли 2027 и город коз (24.12.2026)	docs/growth.md	182	h2
-doc	Пины на заметку «New Year’s in bed» (24.12.2026)	docs/growth.md	186	h2
-doc	Пины к «Вытяни картину» (№692–711, 24.12.2026)	docs/growth.md	190	h3
+doc	Пины = посты Instagram (13.12.2026)	docs/growth.md	165	h2
+doc	Палитры «из работ» (14.12.2026)	docs/growth.md	171	h2
+doc	Substack (17.12.2026)	docs/growth.md	175	h2
+doc	Пины и пост «Polly meets 2027» (23.12.2026)	docs/growth.md	180	h2
+doc	80 пинов на две картины: Полли 2027 и город коз (24.12.2026)	docs/growth.md	183	h2
+doc	Пины на заметку «New Year’s in bed» (24.12.2026)	docs/growth.md	187	h2
+doc	Пины к «Вытяни картину» (№692–711, 24.12.2026)	docs/growth.md	191	h3
 doc	История: устаревшее и заменённое	docs/history.md	1	h1
 doc	Кратко	docs/history.md	3	h2
 doc	Оглавление	docs/history.md	9	h2
