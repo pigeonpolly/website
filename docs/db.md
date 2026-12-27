@@ -73,6 +73,7 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **nederlands_access** (worker/nederlands.js): `user_id` int PK, `added_at` int
 - **norsk_progress** (worker/norsk.js): `user_id` int PK, `state` text, `updated_at` int
 - **lang_ok** (worker/langs.js): `user_id` int, `lang` text, PK (user_id, lang) — кому открыт закрытый язык
+- **norsk_post** (worker/norsk.js): `user_id` int PK, `state` text, `updated_at` int — «Почта Полли», прогресс игры
 - **norsk_access** (worker/norsk.js): `user_id` int PK, `added_at` int
 - **textbook_notes** (worker/notebook.js): `user_id` int nn, `book` text nn, `page_id` text nn, `data` text, `t` int nn; PRIMARY KEY (user_id, book, page_id)
 - **path_state** (worker/path.js): `user_id` int PK, `state` text, `updated_at` int — состояние вики «Путь Полли» (дневник, деньги, отметки, `sk` — выложенные посты склада; JSON до 800 КБ)

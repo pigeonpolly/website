@@ -29,9 +29,9 @@ const Cake = {open(host, opt) {
     });
     smoke = smoke.filter(p => p.l > 0); smoke.forEach(p => { p.y -= .5; p.x += Math.sin(p.l / 6) * .4; p.l--; R(p.x, p.y, 3, 3, '#d8c8d2'); });
   }
-  function loop() { if (!alive) return; t++; puff *= .88; if (phase === 'blow' && fire < 1) fire = Math.min(1, fire + .0022); draw(); raf = requestAnimationFrame(loop); }
+  function loop() { if (!alive) return; t++; puff *= .88; draw(); raf = requestAnimationFrame(loop); }
   function blow() {
-    if (phase !== 'blow') return; blown++; puff = 1; fire -= .062;
+    if (phase !== 'blow') return; blown++; puff = 1; fire -= .068;
     if (fire > .06) { $('ht').textContent = fire > .65 ? 'Ещё! Дуйте сильнее' : fire > .3 ? 'Почти! Не останавливайтесь' : 'Ещё чуть-чуть!'; return; }
     fire = 0; phase = 'wait'; for (let i = 0; i < 40; i++) smoke.push({x: cx - 14 + (i % 2) * 24, y: by - 84 - i % 9, l: 25 + i}); $('ht').textContent = 'Ура! …а что это тикает?';
     setTimeout(boom, 1300);
@@ -53,12 +53,12 @@ const Cake = {open(host, opt) {
         alive = true; cancelAnimationFrame(raf); ck.remove(); phase = 'wipe'; $('dip').style.visibility = ''; $('ht').classList.add('wp'); $('ht').textContent = 'Ой! Протрите экран пальцем'; $('cx').textContent = 'Взять салфетку'; $('cx').onclick = clean; }
     }, 45);
   }
-  let last = null, moves = 0;
+  let last = null, moves = 0; const B = Math.max(13, Math.round(W / 16)); /* ширина салфетки */
   const clean = () => { if (phase !== 'wipe') return; phase = 'done'; $('ht').remove(); sm.style.transition = 'opacity .6s'; sm.style.opacity = 0; sm.style.pointerEvents = 'none'; $('dip').inert = false; $('cx').remove(); setTimeout(() => sm.remove(), 650); };
   function wipe(e) {
     const p = {x: e.clientX / K, y: e.clientY / K}; if (!last) last = p; const dx = p.x - last.x, dy = p.y - last.y, L = Math.hypot(dx, dy) || 1, st = Math.ceil(L / 2);
     s.globalCompositeOperation = 'destination-out';
-    for (let i = 0; i <= st; i++) for (let o = -13; o <= 13; o++) { s.fillStyle = `rgba(0,0,0,${(o + 40) % 5 === 0 ? .1 : .55})`; const px = last.x + dx * i / st - dy / L * o, py = last.y + dy * i / st + (L > 1 ? dx / L : 1) * o; s.fillRect(Math.round(px) - 1, Math.round(py) - 1, 3, 3); }
+    for (let i = 0; i <= st; i++) for (let o = -B; o <= B; o++) { s.fillStyle = `rgba(0,0,0,${(o + 400) % 5 === 0 ? .1 : .55})`; const px = last.x + dx * i / st - dy / L * o, py = last.y + dy * i / st + (L > 1 ? dx / L : 1) * o; s.fillRect(Math.round(px) - 1, Math.round(py) - 1, 3, 3); }
     s.globalCompositeOperation = 'source-over'; last = p;
     if (++moves % 12 === 0) { const a = s.getImageData(0, 0, W, H).data; let z = 0, m = 0; for (let i = 3; i < a.length; i += 28) { m++; if (a[i] < 110) z++; } if (moves > 30) $('ht').style.opacity = 0; if (z / m > .6) clean(); }
   }

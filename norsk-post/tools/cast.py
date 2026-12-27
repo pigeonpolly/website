@@ -78,3 +78,20 @@ def katt(d):
 def hus(d):
     R(d, 6, 13, 26, 26, '#c8402f'); d.polygon([(3,13),(16,2),(29,13)], fill='#4a4058'); R(d, 9, 16, 13, 20, '#ffd98a'); R(d, 18, 17, 22, 26, '#fff')
 for n, f in dict(brev=brev, katt=katt, hus=hus).items(): small(n, f)
+def tort(d):
+    R(d, 4, 15, 27, 25, '#e58a86'); R(d, 20, 15, 27, 25, '#cf6d70'); R(d, 4, 13, 27, 17, '#fffaf0'); R(d, 4, 20, 27, 21, '#fff3dc'); R(d, 14, 6, 17, 13, '#ffd166'); R(d, 15, 2, 16, 5, '#f0642f')
+    for x in (7, 22): R(d, x, 10, x+3, 13, '#c8402f')
+def maane(d): E(d, 6, 3, 26, 24, '#ffe08f'); E(d, 13, 1, 30, 19, (0, 0, 0, 0)); R(d, 21, 9, 23, 11, '#fff')
+def sol(d):
+    for a in ((15,1,17,26),(3,13,29,15)): R(d, *a, '#f0a24c')
+    d.line((6,4,26,24), fill='#f0a24c', width=3); d.line((26,4,6,24), fill='#f0a24c', width=3); E(d, 8, 6, 24, 22, '#ffd166')
+def baal(d): d.polygon([(16,1),(25,14),(21,23),(11,23),(7,14),(12,9)], fill='#f0642f'); d.polygon([(16,9),(21,17),(18,23),(14,23),(11,17)], fill='#ffd166'); R(d, 5, 23, 27, 25, '#7a4f38')
+def paraply(d):
+    d.pieslice((3,3,29,29), 180, 360, fill='#c8402f'); d.pieslice((11,3,21,29), 180, 360, fill='#e58a86'); R(d, 15, 15, 16, 24, '#7a4f38'); R(d, 12, 23, 15, 24, '#7a4f38')
+def fjaer(d): d.polygon([(26,2),(28,8),(18,20),(8,23),(9,14),(18,4)], fill='#fff'); d.line((25,5,4,26), fill='#9fb2c4', width=2)
+def oere(d): E(d, 8, 2, 25, 20, '#f7cda8'); d.polygon([(10,14),(20,18),(16,26),(11,24)], fill='#f7cda8'); E(d, 13, 6, 21, 15, '#dba27c'); R(d, 3, 8, 4, 16, '#2f6f9a'); R(d, 0, 6, 1, 18, '#2f6f9a')
+def bok(d): R(d, 3, 6, 15, 23, '#fdf3d8'); R(d, 17, 6, 29, 23, '#fdf3d8'); R(d, 15, 7, 17, 25, '#7a4f38'); [R(d, x, y, x+7, y, '#b9a88c') for x in (6, 19) for y in (10, 13, 16, 19)]
+def penn(d): d.polygon([(4,25),(6,18),(11,23)], fill='#fdf3d8'); d.polygon([(6,18),(22,2),(27,7),(11,23)], fill='#ffd166'); d.polygon([(22,2),(27,7),(24,10),(19,5)], fill='#e58a86')
+def stjerne(d): d.polygon([(16,1),(20,10),(30,10),(22,16),(25,26),(16,20),(7,26),(10,16),(2,10),(12,10)], fill='#ffd166')
+def kopp(d): R(d, 7, 10, 21, 24, '#fff'); d.rectangle((21,13,26,20), outline='#fff', width=2); R(d, 9, 11, 19, 13, '#7a4f38'); R(d, 11, 3, 12, 7, '#d8c8d2'); R(d, 16, 2, 17, 6, '#d8c8d2')
+for n, f in dict(tort=tort, maane=maane, sol=sol, baal=baal, paraply=paraply, fjaer=fjaer, oere=oere, bok=bok, penn=penn, stjerne=stjerne, kopp=kopp).items(): small(n, f)

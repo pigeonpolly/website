@@ -1,12 +1,14 @@
 // Личный учебник норвежского (букмол) A1–C2 (/norsk/, docs/site.md «Учебник норвежского») — устроен как worker/english.js: открыт Алине (админ), ником из NORSK_NICKS и тем, кому Алина открыла доступ (norsk_access).
 // Страница — из norsk-page.js (собирает tools/norsk_page.py из content/norsk/). Прогресс: GET/POST /api/norsk {state} (norsk_progress).
 import { NORSK_HTML } from './norsk-page.js';
+import { POST_HTML } from './norsk-post-page.js'; // «Почта Полли» /norsk/post/ (docs/norsk-post.md)
 import { geminiKey } from './translate.js';
 
 export const NORSK_NICKS = [];
 export const NORSK_TABLES = [
   'CREATE TABLE IF NOT EXISTS norsk_progress (user_id INTEGER PRIMARY KEY, state TEXT, updated_at INTEGER)',
   'CREATE TABLE IF NOT EXISTS norsk_access (user_id INTEGER PRIMARY KEY, added_at INTEGER)', // кому Алина открыла учебник норвежского (панель «Доступ» на главной учебника)
+  'CREATE TABLE IF NOT EXISTS norsk_post (user_id INTEGER PRIMARY KEY, state TEXT, updated_at INTEGER)', // «Почта Полли»: прогресс игры
 ];
 const MAX = 1500000, PARTS = ['d', 'w', 'v', 'a', 'days', 'c', 'last', 'k', 'm', 'x', 't', 'rv', 'pd', 'name', 'theme', 'n', 'ans']; // MAX — символов JSON; PARTS — разделы состояния (content/norsk/engine.js)
 
@@ -16,6 +18,18 @@ export async function norskOk(u, env, h) {
   if (u.nick && NORSK_NICKS.includes(String(u.nick).toLowerCase())) return true;
   if (await env.DB.prepare('SELECT 1 FROM norsk_access WHERE user_id = ?').bind(u.id).first().catch(() => null)) return true;
   return !!(await h.isAdmin(u, env) || await h.adminIdentity(u, env));
+}
+
+// «Почта Полли»: два устройства не затирают друг друга — пройденное, марки и дни только прибавляются, остальное берём из более позднего сохранения
+const POST_PARTS = ['done', 'runs', 'cur', 'weak', 'back', 'days', 'stamps', 'combo', 'name', 'seen', 'n', 'at'];
+const readState = async (env, table, id) => { const r = await env.DB.prepare(`SELECT state FROM ${table} WHERE user_id = ?`).bind(id).first(); try { return JSON.parse((r && r.state) || '{}') || {}; } catch (e) { return {}; } };
+export function postMerge(was, now) {
+  const arr = v => Array.isArray(v) ? v : [], num = v => Math.max(0, Math.floor(+v) || 0), uni = k => [...new Set([...arr(was[k]), ...arr(now[k])])].map(String).slice(-3000);
+  const out = {}, src = num(now.at) >= num(was.at) ? now : was;
+  for (const k of POST_PARTS) if (src[k] !== undefined) out[k] = src[k];
+  Object.assign(out, { done: Math.max(num(was.done), num(now.done)), runs: Math.max(num(was.runs), num(now.runs)), days: uni('days'), stamps: uni('stamps'), n: Object.fromEntries([...new Set([...Object.keys(was.n || {}), ...Object.keys(now.n || {})])].slice(0, 40).map(k => [k, Math.max(num((was.n || {})[k]), num((now.n || {})[k]))])) });
+  if (out.cur && out.cur.b >= 0 && out.cur.b < out.done) out.cur = null; // эту сумку уже разнесли на другом устройстве
+  return out;
 }
 
 const LOCKED = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Страница закрыта</title>
@@ -28,7 +42,7 @@ export async function norskApi(req, env, url, h) {
   const p = url.pathname, m = req.method;
   const u = await h.currentUser(req, env);
   const ok = await norskOk(u, env, h);
-  if (!p.startsWith('/api/norsk')) return m === 'GET' ? page(ok ? NORSK_HTML.replace("'/*UID*/'", JSON.stringify(String(u.id))) : LOCKED, ok ? 200 : 403) : page(LOCKED, 405); // id — ключ прогресса в браузере
+  if (!p.startsWith('/api/norsk')) return m === 'GET' ? page(ok ? (p.startsWith('/norsk/post') ? POST_HTML : NORSK_HTML).replace("'/*UID*/'", JSON.stringify(String(u.id))) : LOCKED, ok ? 200 : 403) : page(LOCKED, 405); // id — ключ прогресса в браузере
   if (!ok) h.fail(u ? 403 : 401, u ? 'forbidden' : 'login');
   if (p === '/api/norsk/access') { // только админ: GET — список, POST {nick, on} — открыть / закрыть доступ птичке по нику
     if (!(await h.isAdmin(u, env))) h.fail(403, 'admin');
@@ -41,6 +55,18 @@ export async function norskApi(req, env, url, h) {
     }
     const r = await env.DB.prepare('SELECT u.nick, a.added_at FROM norsk_access a JOIN users u ON u.id = a.user_id ORDER BY a.added_at DESC').all();
     return h.json({ list: (r.results || []).map(x => ({ nick: x.nick, at: x.added_at })) }, 200, { 'cache-control': 'no-store' });
+  }
+  if (p === '/api/norsk/post') { // «Почта Полли»: GET — прогресс, POST {state} — сохранить
+    const was = await readState(env, 'norsk_post', u.id);
+    if (m === 'GET') return h.json({ state: was }, 200, { 'cache-control': 'no-store' });
+    if (m !== 'POST') return null;
+    const b = await req.json().catch(() => null);
+    if (!b || !b.state || typeof b.state !== 'object') h.fail(400, 'state');
+    const s = JSON.stringify(postMerge(was, b.state));
+    if (s.length > 200000) h.fail(413, 'too big');
+    await env.DB.prepare(`INSERT INTO norsk_post (user_id, state, updated_at) VALUES (?, ?, ?)
+      ON CONFLICT(user_id) DO UPDATE SET state = excluded.state, updated_at = excluded.updated_at`).bind(u.id, s, Date.now()).run();
+    return h.json({ ok: true });
   }
   if (p === '/api/norsk/tts') return tts(env, url, h);
   if (m === 'GET') {
