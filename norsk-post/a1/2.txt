@@ -1,7 +1,7 @@
 # Кафе у фьорда | заказать еду и расплатиться
 R vil | Заказ: Jeg vil gjerne ha … — «я бы хотел». | Jeg vil gjerne ha en kaffe. = Я бы хотел кофе. ; Vil du ha te? = Хочешь чаю? | После vil, kan, må второй глагол без å и без -r: vil ha, kan komme.
 R kan | Kan, skal, må + голый глагол: kan komme. | Kan du komme på lørdag? = Можешь прийти в субботу? ; Jeg må jobbe. = Мне надо работать. | Kan — могу, skal — собираюсь, må — должен. Ни å, ни -r.
-R tall | Числа: десятки и единицы слитно, как по-русски: сначала двадцать, потом один. | tjueen = двадцать один ; trettifem = тридцать пять ; femti kroner = пятьдесят крон | Крона — krone, много крон — kroner.
+R tiere | Числа: десятки и единицы слитно, как по-русски: сначала двадцать, потом один. | tjueen = двадцать один ; trettifem = тридцать пять ; femti kroner = пятьдесят крон | Крона — krone, много крон — kroner.
 @ En kaffe, takk | Заказать кофе | vil | kari
 w jeg vil gjerne ha = я бы хотел ; en te = чай ; et vann = вода (стакан, бутылка) ; en melk = молоко ; et sukker = сахар ; eller = или
 s! Jeg vil gjerne [ha|har|å ha] en kaffe. = Я бы хотел кофе. #kan
@@ -25,13 +25,13 @@ s Jeg tar en [kake|kaken|kaker]. = Я возьму пирожное. #art
 t elg | Hei. Jeg er på kafeen. / Jeg er sulten. / De har fiskesuppe, brødskiver og kake. / Jeg tar suppe. Ikke snakk. / Kaken er til deg.
 q Что Лось будет есть? | Суп | Пирожное | Бутерброд
 q Для кого пирожное? | Для Полли | Для Лося | Для Кари
-@ Hva koster det? | Спросить цену | tall | maake
+@ Hva koster det? | Спросить цену | tiere | maake
 w å koste = стоить ; en krone = крона ; tjue = двадцать ; tretti = тридцать ; femti = пятьдесят ; hundre = сто
 s! Hva [koster|koste|er] kaffen? = Сколько стоит кофе? ~ Hvor mye koster kaffen? #pres
 s Kaffen koster [førti|fjorten|fire] kroner. = Кофе стоит сорок крон.
 s Suppen koster [hundre|hundrer|tusen] kroner. = Суп стоит сто крон.
 s Det blir [tjuefem|femtjue|femogti] kroner. = С вас двадцать пять крон.
-s Kaken koster femti [kroner|krone|kronen]. = Пирожное стоит пятьдесят крон. #tall
+s Kaken koster femti [kroner|krone|kronen]. = Пирожное стоит пятьдесят крон. #tiere
 c Skrik! Kjøp suppe! Bare 100 kroner! = Кря! Купи суп! Всего 100 крон!
 + Hundre kroner? Det er dyrt! | Hundre krone? Det er dyrt! | Много крон — kroner.
 c Ok, ok. Femti kroner. = Ладно, ладно. Пятьдесят крон.
@@ -151,7 +151,7 @@ s Vil du [smake|smaker|å smake]? = Хочешь попробовать? #kan
 t kari | På fisketorget kan du smake alt! / Rekene er salte og gode. / Den brune osten er søt. Ja, søt! / Bærene er litt sure, men Elg liker dem best. / Gammel fisk smaker vondt, så vi gir den til måka.
 q Какой на вкус коричневый сыр? | Сладкий | Солёный | Кислый
 q Что достаётся Чайке? | Старая рыба | Креветки | Ягоды
-@ En halv kilo | Килограммы и литры | tall | maake
+@ En halv kilo | Килограммы и литры | tiere | maake
 w en kilo = килограмм ; en liter = литр ; en halv = половина ; en bit = кусочек ; en flaske = бутылка ; mer = ещё, больше
 s Jeg vil gjerne ha en [kilo|kiloen|kiloer] fisk. = Я бы хотел килограмм рыбы. #-
 s! En halv [liter|literen|litere] melk, takk. = Пол-литра молока, пожалуйста. ~ En halv liter melk, vær så snill. #-

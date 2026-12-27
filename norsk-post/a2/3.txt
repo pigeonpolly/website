@@ -5,8 +5,8 @@ R hvisinv | Начали с «если» — после запятой сраз�
 w brukt = подержанный ; et bud = предложение цены ; en annonse = объявление ; en selger = продавец ; en kjøper = покупатель ; å prute = торговаться ; så godt som ny = как новый ; ønskes kjøpt = куплю
 s! Sofa [selges|selger|selge] billig. = Диван продаётся дёшево.
 s Leilighet ønskes [leid|leie|leier]. = Сниму квартиру. #-
-s Stolen er så godt som [ny|nytt|nye er]. = Стул как новый. #adj
-s Varene må [hentes|henter|hentet å] før fredag. = Товар надо забрать до пятницы.
+s Stolen er så godt som [ny|nytt|nye]. = Стул как новый. #adj
+s Varene må [hentes|henter|hentet] før fredag. = Товар надо забрать до пятницы.
 s Kan jeg [prute|pruter|prutet] på prisen? = Можно поторговаться о цене? #kan
 t maake | TING SELGES! / Én støvel selges. Venstre. Brukt, men sterk lukt. / Paraply byttes mot reke. / Frimerkealbum selges, helt nytt, tomt. Fant det bak huset til Troll. Han sa: «Kast det, jeg fortjener det ikke.» / Alle varer må hentes på taket. Pengene tilbakebetales aldri.
 q Что необычного в альбоме? | Он пустой и новый | В нём старые марки | Он мокрый
@@ -14,8 +14,8 @@ q Чей он был? | Тролля | Чайки | Полли
 @ Jeg vil bytte denne | Возврат и обмен | hvisinv | sau
 w å bytte = обменять ; å returnere = вернуть (товар) ; en kvittering = чек ; pengene tilbake = деньги обратно ; et gavekort = подарочная карта ; en størrelse = размер ; å passe = подходить ; en garanti = гарантия
 s! Jeg vil gjerne [bytte|bytter|byttes] denne genseren. = Я хотел бы обменять этот свитер. #kan
-s Hvis den ikke passer, [kan du|du kan|kunne å du] bytte den. = Если он не подойдёт, можешь его обменять.
-s Har du [kvitteringen|kvittering er|kvitteringer er]? = Чек (от него) есть? #best
+s Hvis den ikke passer, [kan du|du kan|du kunne] bytte den. = Если он не подойдёт, можешь его обменять.
+s Har du [kvitteringen|kvittere|kvitteringer]? = Чек (от него) есть? #best
 s Hvis du har kvittering, [får du|du får|få du] pengene tilbake. = Если есть чек, ты получишь деньги обратно.
 s Den er en [størrelse|størrelsen|størrelser] for stor. = Он на размер больше. #art
 c Hei! Jeg vil bytte denne lua. = Здравствуйте! Хочу обменять эту шапку.
@@ -26,9 +26,9 @@ c Smaker gavekort godt? = А подарочная карта вкусная?
 + Ikke spis det! | Ikke spiser det! | Команда без -r: spis.
 @ På salg | Скидки и сравнение | komp | kari
 w et salg = распродажа ; en rabatt = скидка ; prosent = процент ; halv pris = полцены ; råd til = средства на что-то ; å spare = экономить, копить ; verdt = стоит того ; kvalitet = качество
-s! Alt er på [salg|salget er|selge]. = Всё на распродаже. #-
+s! Alt er på [salg|salget|selge]. = Всё на распродаже. #-
 s Jeg har ikke [råd|rad|råde] til det. = Я не могу себе это позволить. #-
-s Denne er billigere, men [dårligere|dårlig er|dårligst enn]. = Этот дешевле, но хуже.
+s Denne er billigere, men [dårligere|dårlig|dårligst]. = Этот дешевле, но хуже.
 s Vi får tjue [prosent|prosenter|prosenten] rabatt. = Мы получаем скидку двадцать процентов. #-
 s Hvis du venter, [sparer du|du sparer|spare du] penger. = Если подождёшь, сэкономишь деньги. #hvisinv
 c Se! Halv pris på regnjakker! = Смотри! Дождевики за полцены!
@@ -40,10 +40,10 @@ c Det regner alltid her. = Тут всегда дождь.
 @ Hos frisøren | Парикмахер и услуги | spass | troll
 w en frisør = парикмахер ; å klippe = стричь ; kort = короткий ; lang = длинный ; en lugg = чёлка ; å farge = красить ; å reparere = чинить ; en skredder = портной
 s! Jeg vil [klippe|klipper|klippet] håret. = Я хочу подстричься. #kan
-s Ikke for [kort|korte er|kortt], takk. = Не слишком коротко, пожалуйста. #-
-s Sko [repareres|reparerer|reparere er] her. = Здесь чинят обувь.
+s Ikke for [kort|korte|kortere], takk. = Не слишком коротко, пожалуйста. #-
+s Sko [repareres|reparerer|reparere] her. = Здесь чинят обувь.
 s Jeg har [klippet|klippe|klipper] meg. = Я подстригся. #perf
-s Hvor mye [koster|koste|kostet å] en klipp? = Сколько стоит стрижка? #pres
+s Hvor mye [koster|koste|kostet] en klipp? = Сколько стоит стрижка? #pres
 c Klipp meg. Jeg skal på fest. = Постриги меня. Иду на праздник.
 + Hvor kort vil du ha det? | Hvor kort vil du har det? | После vil — ha.
 c Så kort at ingen kjenner meg igjen. = Так коротко, чтобы никто не узнал.
@@ -67,7 +67,7 @@ R subikke | В «что / если / потому что» ikke встаёт п�
 @ I banken | Счёт и карта | faa | troll
 w en konto = счёт (в банке) ; lønn = зарплата ; å overføre = переводить (деньги) ; en minibank = банкомат ; å ta ut = снимать (деньги) ; en kode = код ; et lån = кредит ; renter = проценты
 s! Jeg vil [åpne|åpner|åpnet] en konto. = Я хочу открыть счёт. #kan
-s Lønna [kommer|komme|kommet er] den tolvte. = Зарплата приходит двенадцатого. #pres
+s Lønna [kommer|komme|kommet] den tolvte. = Зарплата приходит двенадцатого. #pres
 s Fikk du [betalt|betale|betaler] regningen? = Тебе удалось оплатить счёт?
 s Kan du [overføre|overfører|overført] pengene i dag? = Можешь перевести деньги сегодня? #kan
 s Jeg har [glemt|glemme|glemmer] koden min. = Я забыл свой код. #perf
@@ -83,7 +83,7 @@ s! Jeg vet at han [ikke betaler|betaler ikke|ikke betale]. = Я знаю, что
 s Hvis du [ikke betaler|betaler ikke|ikke betale], får du et gebyr. = Если не заплатишь, получишь штраф.
 s Hvor mye [skylder|skylde|skyldig] jeg deg? = Сколько я тебе должен? #pres
 s Hun er sint fordi strømmen [ikke virker|virker ikke|ikke virke]. = Она сердится, потому что нет электричества (не работает).
-s Regningen må [betales|betaler|betalt å] før fredag. = Счёт нужно оплатить до пятницы. #spass
+s Regningen må [betales|betaler|betalt] før fredag. = Счёт нужно оплатить до пятницы. #spass
 c Strømregningen er på 3 000 kroner! = Счёт за электричество на 3000 крон!
 + Oi! Er det fordi du ikke slår av lyset? | Oi! Er det fordi du slår ikke av lyset? | После fordi ikke впереди глагола.
 c Nei, det er fordi katten sover på varmeovnen. = Нет, это кошка спит на обогревателе.
@@ -95,14 +95,14 @@ w et kontor = учреждение, офис ; en søknad = заявление ;
 s! Du må [fylle|fyller|fylt] ut skjemaet. = Надо заполнить бланк. #kan
 s Søknaden ble sendt fordi du [ikke svarte|svarte ikke|ikke svare]. = Заявление отправили, потому что ты не ответил.
 s Har du [tatt|ta|tok] kølapp? = Ты взял талон? #perf
-s Hvor lang er [behandlingstiden|behandle tid|behandlingstid er]? = Какой срок рассмотрения? #best
-s Jeg så at vedlegget [ikke var|var ikke|ikke er i går] med. = Я увидел, что приложения не было.
+s Hvor lang er [behandlingstiden|behandlingstid|behandlingstider]? = Какой срок рассмотрения? #best
+s Jeg så at vedlegget [ikke var|var ikke|ikke være] med. = Я увидел, что приложения не было.
 t nisse | Kjære kommune! / Jeg søker om tillatelse til å bo på et loft. Jeg har bodd der siden 1716. / Dere skriver at jeg ikke finnes i systemet. Det er fordi systemet ikke fantes i 1716. / Jeg har fylt ut skjemaet tre ganger. Hvis dere ikke tror at jeg finnes, hvem har da spist opp all grøten? / Vedlegg: én tom bolle.
 q С какого года Ниссе живёт на чердаке? | С 1716 | С 1916 | С 1617
 q Что он приложил? | Пустую миску | Фотографию | Паспорт
 @ Mist ikke motet | Просим помочь с бумагами | faa | elg
 w vanskelig = сложный ; enkel = простой ; å forstå = понимать ; et ord = слово ; betyr = значит ; å oversette = переводить (на язык) ; en forklaring = объяснение ; å gi opp = сдаваться
-s! Hva [betyr|bety|betydd er] dette ordet? = Что значит это слово? #pres
+s! Hva [betyr|bety|betydd] dette ordet? = Что значит это слово? #pres
 s Jeg får ikke [åpnet|åpne|åpner] døra. = Мне не удаётся открыть дверь.
 s Kan du få ham [til å|til|å til] hjelpe oss? = Можешь уговорить его помочь нам?
 s Ikke [gi|gir|gitt] opp! = Не сдавайся! #imp
@@ -117,8 +117,8 @@ c Får du dem til å slutte? = Уговоришь их прекратить?
 w å spare = копить ; en sparegris = копилка ; å låne = одалживать ; å låne bort = давать в долг ; gjerrig = жадный ; raus = щедрый ; rik = богатый ; fattig = бедный
 s! Kan jeg [låne|låner|lånt] en penn? = Можно одолжить ручку? #kan
 s Hun er [raus|raust|rause] mot vennene sine. = Она щедра к друзьям. #adj
-s Jeg sparer [til|for i|av] en ny sykkel. = Я коплю на новый велосипед. #-
-s Han sa at han [ikke hadde|hadde ikke|ikke har å] penger. = Он сказал, что у него нет денег. #subikke
+s Jeg sparer [til|på|av] en ny sykkel. = Я коплю на новый велосипед. #-
+s Han sa at han [ikke hadde|hadde ikke|ikke ha] penger. = Он сказал, что у него нет денег. #subikke
 s Fikk du [spart|spare|sparer] noe denne måneden? = Удалось что-то накопить в этом месяце? #faa
 t sau | Mine tre beste sparetips / Ett: Lån aldri bort penger til en måke. Du får tilbake en krabbe. / To: Spis lunsj ute. Jeg mener: på plenen. / Tre: Ha en sparegris. Min heter Gris. Han er rik nå, og han snakker ikke med meg lenger. / I går fikk Gris et brev med 500 kroner. Avsender: «En som er lei seg.»
 q Кому Овца не советует давать в долг? | Чайкам | Свиньям | Троллям
@@ -133,7 +133,7 @@ s! Kan jeg få [snakke|snakker|snakket] med Kari? = Можно поговори�
 s Et [øyeblikk|øyeblikket|øyeblikker], takk. = Минутку, пожалуйста. #art
 s Kunne du [ringe|ringer|ringte] tilbake senere? = Не могли бы вы перезвонить позже?
 s Vil du legge igjen en [beskjed|beskjeden|beskjeder]? = Хотите оставить сообщение? #art
-s Beklager, du har fått feil [nummer|nummeret er|nummere]. = Извините, вы ошиблись номером. #-
+s Beklager, du har fått feil [nummer|nummeret|nummere]. = Извините, вы ошиблись номером. #-
 c Hallo, det er Kari. = Алло, это Кари.
 + Hei, det er Polly! Passer det nå? | Hei, jeg er Polly! Passe det nå? | По телефону говорят det er Polly.
 c Hva sa du? Dårlig dekning! = Что ты сказала? Плохая связь!
@@ -142,10 +142,10 @@ c Leiv? Hvem er Leiv? = Лейв? Кто такой Лейв?
 + Jeg sender deg en melding. | Jeg sender du en melding. | «Тебе» — deg.
 @ Slå den av og på | Техника не работает | partikkel | maake
 w å slå på = включать ; å slå av = выключать ; en lader = зарядка ; et batteri = батарейка, аккумулятор ; en skjerm = экран ; å henge seg opp = зависнуть ; å laste ned = скачать ; et passord = пароль
-s! Slå [av|på av|ut] telefonen! = Выключи телефон!
+s! Slå [av|opp|ut] telefonen! = Выключи телефон!
 s Datamaskinen har [hengt|henge|henger] seg opp. = Компьютер завис. #perf
-s Kan du slå [den av|av den er|det av] og på igjen? = Можешь выключить его и снова включить?
-s Jeg har glemt [passordet|et passord er|passorder] mitt. = Я забыл свой пароль. #min
+s Kan du slå [den av|av den|det av] og på igjen? = Можешь выключить его и снова включить?
+s Jeg har glemt [passordet|passord|passorder] mitt. = Я забыл свой пароль. #min
 s Batteriet er [tomt|tom|tomme]. = Батарея села. #adj
 c Skrik! Telefonen er død! = Кря! Телефон умер!
 + Har du prøvd å slå den av og på? | Har du prøvd å slå av den og på? | «Его» встаёт перед хвостиком: slå den av.
@@ -158,7 +158,7 @@ w allerede = уже ; før = до того как ; aldri før = никогда 
 s! Toget hadde [gått|gikk|gå] da vi kom. = Поезд уже ушёл, когда мы пришли.
 s Jeg [hadde|har|hatt] aldri sett snø før. = Я до этого никогда не видел снега.
 s Da han ringte, hadde vi allerede [spist|spiste|spise]. = Когда он позвонил, мы уже поели.
-s Vi kom for [sent|sen|seint er]. = Мы пришли слишком поздно. #-
+s Vi kom for [sent|sen|sene]. = Мы пришли слишком поздно. #-
 s Hun hadde [glemt|glemte|glemme] nøklene hjemme. = Она забыла ключи дома.
 t elg | Det var en natt i november. Jeg gikk over den gamle brua. / Noen hadde vasket den, og noen hadde satt en liten lampe ved stien. / Da jeg kom nærmere, hørte jeg en stemme. Noen leste høyt, veldig sakte: «K-j-æ-r-e tan-te …» / Jeg hadde aldri hørt noen lese så dårlig og så fint. / Jeg gikk stille videre. Noen ting skal man ikke forstyrre.
 q Что делал незнакомец? | Учился читать вслух | Звонил тёте | Пел
@@ -168,7 +168,7 @@ w en nettside = сайт ; å logge inn = войти (в аккаунт) ; en br
 s! Du må [logge|logger|logget] inn først. = Сначала надо войти. #kan
 s Ikke [del|deler|å dele] passordet ditt! = Не делись своим паролем! #imp
 s Jeg har [lagret|lagre|lagrer] bildet. = Я сохранил картинку. #perf
-s Kan du skrive ned adressen? Ja, jeg skriver [den ned|ned den er|det ned]. = Можешь записать адрес? Да, запишу его.
+s Kan du skrive ned adressen? Ja, jeg skriver [den ned|ned den|det ned]. = Можешь записать адрес? Да, запишу его.
 s Meldingen var [falsk|falskt|falske]. = Сообщение было фальшивым. #adj
 c Jeg har vunnet en million gresstrå! = Я выиграла миллион травинок!
 + Ikke trykk på lenken! | Ikke trykker på lenken! | Команда без -r: trykk.
@@ -182,7 +182,7 @@ s! Jeg er [på|i|til] vei. = Я в пути. #-
 s Så [synd|synes|synde]! = Как жаль! #-
 s Det var hyggelig i går, [ikke sant|ikke sann|nei sant]? = Вчера было здорово, правда? #-
 s Da jeg så meldingen, hadde du [dratt|dro|dra]. = Когда я увидел сообщение, ты уже уехала.
-s Jeg [rekker|rekke|rukket er] det dessverre ikke. = Я, к сожалению, не успеваю. #pres
+s Jeg [rekker|rekke|rukket] det dessverre ikke. = Я, к сожалению, не успеваю. #pres
 c På vei! Hvor er du? = Уже еду! Ты где?
 + Jeg venter ved brua. | Jeg vente ved brua. | Настоящее время: venter.
 c Oi, jeg hadde glemt at det var i dag! = Ой, я забыл, что это сегодня!
@@ -198,7 +198,7 @@ w en deltaker = участник ; et nivå = уровень ; en ordbok = сл�
 s! Jeg øver hver dag [for å|for|til å] bli bedre. = Я тренируюсь каждый день, чтобы стать лучше.
 s Kan du [gjenta|gjentar|gjentatt] spørsmålet? = Можешь повторить вопрос? #kan
 s Hun lærer norsk for å [få|får|fikk] jobb. = Она учит норвежский, чтобы получить работу.
-s Uttalen er [vanskeligere|vanskelig er|vanskeligst enn] enn grammatikken. = Произношение труднее грамматики. #komp
+s Uttalen er [vanskeligere|vanskelig|vanskeligst] enn grammatikken. = Произношение труднее грамматики. #komp
 s Hvor lenge har du [lært|lære|lærer] norsk? = Как долго ты учишь норвежский? #perf
 c Hvorfor lærer du norsk? = Зачем ты учишь норвежский?
 + For å kunne lese brev og snakke med folk. | For kunne lese brev og snakke med folk. | «Чтобы» — for å.
@@ -211,7 +211,7 @@ w en feil = ошибка ; å rette = исправлять ; tålmodig = тер�
 s! Jo [mer|mest|mye] du øver, jo bedre blir du. = Чем больше тренируешься, тем лучше становишься.
 s Jo mer jeg leser, jo mer [forstår jeg|jeg forstår|forstå jeg]. = Чем больше читаю, тем больше понимаю.
 s Hun er veldig [tålmodig|tålmodigt|tålmodige]. = Она очень терпеливая. #adj
-s Man lærer [av|fra om|på] feilene sine. = На своих ошибках учатся. #-
+s Man lærer [av|om|på] feilene sine. = На своих ошибках учатся. #-
 s Det går [stadig|stadige|stadigt] bedre. = Дела идут всё лучше. #-
 c Du snakker bedre nå. = Ты теперь лучше говоришь.
 + Takk! Jo mer jeg øver, jo tryggere blir jeg. | Takk! Jo mer jeg øver, jo tryggere jeg blir. | После второго jo глагол впереди: blir jeg.
@@ -221,11 +221,11 @@ c Noen andre øver også. Om natten. Under brua. = Ещё кое-кто упра
 + Han som leser høyt? | Han hvem leser høyt? | «Тот, который» — han som.
 @ På skolen | Школа и предметы | subikke | sau
 w en skole = школа ; et fag = предмет ; lekser = домашнее задание ; en prøve = контрольная ; en karakter = оценка ; å bestå = сдать (экзамен) ; å stryke = провалиться ; en pult = парта
-s! Jeg [besto|består|bestått er] eksamenen! = Я сдал экзамен! #sterk
+s! Jeg [besto|består|bestått] eksamenen! = Я сдал экзамен! #sterk
 s Hun strøk fordi hun [ikke hadde|hadde ikke|ikke ha] øvd. = Она провалилась, потому что не занималась.
 s Hva er favorittfaget [ditt|din|dine]? = Какой твой любимый предмет? #min
 s Vi har mye [lekser|lekse|leksa] i dag. = У нас сегодня много домашки. #-
-s Læreren sa at vi [ikke måtte|måtte ikke|ikke må å] løpe. = Учитель сказал, чтобы мы не бегали.
+s Læreren sa at vi [ikke måtte|måtte ikke|ikke måttet] løpe. = Учитель сказал, чтобы мы не бегали.
 t sau | Karakterutskrift for Sau / Matematikk: 2. Eleven telte seg selv og sovnet. / Norsk: 4. God muntlig, men sier «bæ» for ofte. / Mat og helse: 6. Imponerende. / Gym: 3. Vil ikke hoppe over gjerdet. Sier at gresset ikke er grønnere der. / Kommentar fra læreren: Sau spiste leksene sine. Hun spiste også leksene til de andre.
 q По какому предмету лучшая оценка? | Еда и здоровье | Норвежский | Физкультура
 q Что стало с домашкой? | Овца её съела | Собака съела | Её забыли дома
@@ -234,7 +234,7 @@ w å lære seg = научиться ; en bokstav = буква ; en setning = п�
 s! Det er aldri for sent [å|til|for] lære. = Учиться никогда не поздно. #inf
 s Jeg har lært [meg|seg|jeg] å svømme. = Я научился плавать. #refl
 s Han var så [flau|flaut|flaue] at han gikk. = Ему было так стыдно, что он ушёл. #saaat
-s Kan du lese denne [setningen|setning er|setninger]? = Можешь прочитать это предложение? #dette
+s Kan du lese denne [setningen|setning|setninger]? = Можешь прочитать это предложение? #dette
 s Hun hjelper meg med å [skrive|skriver|skrev]. = Она помогает мне писать. #inf
 c Du. Spør for en venn. Kan en voksen lære å lese? = Слушай. Спрашиваю для друга. Взрослый может научиться читать?
 + Selvfølgelig! Det er aldri for sent. | Selvfølgelig! Den er aldri for sent. | «Никогда не поздно» — det er aldri.
@@ -246,9 +246,9 @@ c Han … tenker på det. = Он… подумает.
 w en metode = способ, метод ; en vane = привычка ; å huske = помнить ; et notat = заметка ; høyt = вслух, громко ; på nytt = заново ; å bruke tid = тратить время ; tips = совет
 s! Jeg skriver ned nye ord for å [huske|husker|husket] dem. = Я записываю новые слова, чтобы их запомнить. #foraa
 s Jo oftere du leser, jo raskere [går det|det går|gå det]. = Чем чаще читаешь, тем быстрее получается.
-s Hvor mye tid [bruker|bruke|brukt er] du hver dag? = Сколько времени ты тратишь каждый день? #pres
+s Hvor mye tid [bruker|bruke|brukt] du hver dag? = Сколько времени ты тратишь каждый день? #pres
 s Les teksten [høyt|høy|høye]! = Читай текст вслух! #-
-s Prøv [på nytt|på ny er|nytt på]! = Попробуй заново! #-
+s Prøv [på nytt|til nytt|nytt på]! = Попробуй заново! #-
 t nisse | Fem råd fra en som har lært alt sakte / Lær litt hver dag, helst før grøten. / Les høyt, også når du leser feil. / Skriv nye ord på lapper og heng dem på tingene. Hos meg heter alt «ikke rør». / Ikke vær redd for å snakke. Jo flere feil du gjør, jo flere historier får du. / Hvil. Hodet jobber videre mens du sover.
 q Почему ошибки полезны? | Из них выходят истории | За них не ругают | Их исправит учитель
 q Что делает голова во сне? | Продолжает работать | Отдыхает | Забывает
@@ -258,7 +258,7 @@ R tidkon | Время в связках: før — до, etter at — после 
 R likevel | Поэтому — derfor, всё равно — likevel. Сразу за ними глагол. | Det regnet. Likevel gikk vi ut. = Шёл дождь. Мы всё равно вышли. | Derfor и likevel занимают первое место, глагол второй.
 @ Gratulerer! | Поздравления | dato | pelle
 w en høytid = праздник (большой) ; å ønske = желать ; lykke til = удачи ; god jul = с Рождеством ; godt nytt år = с Новым годом ; et jubileum = юбилей ; å overraske = удивлять, делать сюрприз ; et kort = открытка
-s! Vi [ønsker|ønske|ønsket å] deg en god jul! = Желаем тебе счастливого Рождества! #pres
+s! Vi [ønsker|ønske|ønsket] deg en god jul! = Желаем тебе счастливого Рождества! #pres
 s Gratulerer med [dagen|dag|dager]! = С днём рождения! #-
 s Han fyller førti år den [første|en|ett] mars. = Ему исполняется сорок первого марта.
 s Vi vil [overraske|overrasker|overrasket] henne. = Мы хотим сделать ей сюрприз. #kan
@@ -271,10 +271,10 @@ c Lutefisk! 40 kilo! = Лютефиск! 40 кило!
 + Oi … Det skulle dere ikke ha gjort! | Oi … Det skulle dere ikke ha gjøre! | После ha — gjort.
 @ Jul | Рождество | tidkon | nisse
 w julaften = сочельник ; et juletre = ёлка ; å pynte = украшать ; pepperkaker = имбирное печенье ; ribbe = свиные рёбрышки ; en tradisjon = традиция ; å pakke inn = упаковывать ; å tenne = зажигать
-s! Vi [pynter|pynte|pyntet å] juletreet på lille julaften. = Мы наряжаем ёлку двадцать третьего декабря. #pres
-s [Mens|Når at|Til] mamma lagde mat, pakket vi inn gaver. = Пока мама готовила, мы упаковывали подарки.
+s! Vi [pynter|pynte|pyntet] juletreet på lille julaften. = Мы наряжаем ёлку двадцать третьего декабря. #pres
+s [Mens|Til|Etter] mamma lagde mat, pakket vi inn gaver. = Пока мама готовила, мы упаковывали подарки.
 s Etter at vi hadde spist, [åpnet vi|vi åpnet|åpne vi] gavene. = После еды мы открыли подарки. #v2
-s Vent [til|fra|før at] jeg kommer! = Подожди, пока я не приду!
+s Vent [til|fra|mens] jeg kommer! = Подожди, пока я не приду!
 s Det er en gammel [tradisjon|tradisjonen|tradisjoner]. = Это старая традиция. #art
 t nisse | Slik feirer du jul med en nisse / Sett en bolle grøt på loftet på julaften. Smør skal ligge på toppen, ikke i bunnen! / En gang la noen smøret i bunnen. Jeg ble så sint at jeg flyttet alle skoene i huset. Etter at jeg hadde funnet smøret, måtte jeg flytte dem tilbake. / Mens dere synger, hører jeg på. Jeg synger ikke. Jeg nynner litt.
 q Почему Ниссе рассердился? | Не увидел масла | Каша остыла | Его разбудили
@@ -282,9 +282,9 @@ q Что он делает, пока поют? | Слушает и тихо по
 @ Syttende mai | Национальный день | likevel | sau
 w nasjonaldagen = национальный праздник ; et tog = шествие ; et flagg = флаг ; en bunad = национальный костюм ; grunnlov = конституция ; et korps = духовой оркестр ; is = мороженое ; hurra = ура
 s! Det regnet. [Likevel|Derfor|Fordi] gikk vi i tog. = Шёл дождь. Мы всё равно пошли на шествие.
-s Alle barna [får|få|fått er] is. = Все дети получают мороженое. #pres
-s Hun har på seg [bunad|bunaden er|bunader er]. = На ней бунад. #-
-s Butikkene er stengt. Derfor [må vi|vi må|måtte å vi] handle i dag. = Магазины закрыты. Поэтому нам надо купить всё сегодня.
+s Alle barna [får|få|fått] is. = Все дети получают мороженое. #pres
+s Hun har på seg [bunad|bunads|bunader]. = На ней бунад. #-
+s Butikkene er stengt. Derfor [må vi|vi må|vi måtte] handle i dag. = Магазины закрыты. Поэтому нам надо купить всё сегодня.
 s Vi roper [hurra|hurrer|hurraen] for kongen! = Мы кричим «ура» королю! #-
 c Gratulerer med dagen! Jeg har på meg bunad! = С праздником! Я в бунаде!
 + Så fin du er! | Så fint du er! | Про «ты»: fin.
@@ -308,10 +308,10 @@ c Da tar jeg med noe. Noe jeg må levere tilbake. = Тогда я кое-что 
 @ Tradisjoner hos oss | Свой праздник | likevel | kari
 w å feire = праздновать ; vanlig = обычный, принятый ; forskjellig = разный ; lik = похожий ; en skikk = обычай ; en rett = блюдо ; fyrverkeri = салют ; midnatt = полночь
 s! Hos oss [feirer vi|vi feirer|feire vi] nyttår med familien. = У нас Новый год празднуют с семьёй. #v2
-s Skikkene er [forskjellige|forskjellig er|forskjelligt]. = Обычаи разные. #adj
-s Ved [midnatt|midnatten er|midtnatt i] ser vi på fyrverkeri. = В полночь мы смотрим салют. #-
+s Skikkene er [forskjellige|forskjellig|forskjelligt]. = Обычаи разные. #adj
+s Ved [midnatt|midnatten|midtnatt] ser vi på fyrverkeri. = В полночь мы смотрим салют. #-
 s Det er kaldt. Likevel [står alle|alle står|stå alle] ute. = Холодно. Всё равно все стоят на улице.
-s Hvordan [feirer|feire|feiret å] dere jul? = Как вы празднуете Рождество? #pres
+s Hvordan [feirer|feire|feiret] dere jul? = Как вы празднуете Рождество? #pres
 t kari | Kjære Polly! / I år feirer vi nyttår på fyret. Olav lager fiskesuppe, og jeg tar med kaken. Ja, den kaken. / Vi har en ny tradisjon: Ved midnatt sier alle unnskyld for én ting. Etter at alle har sagt det, spiser vi. / I fjor sa måka unnskyld i førti minutter. Suppen ble kald. Likevel var det den beste kvelden på ti år.
 q В чём новая традиция? | В полночь просить прощения | Петь на маяке | Печь торт вместе
 q Почему суп остыл? | Чайка долго извинялась | Забыли про него | Был шторм

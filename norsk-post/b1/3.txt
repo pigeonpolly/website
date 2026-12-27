@@ -1,0 +1,306 @@
+# Газетный киоск | обсудить новости и пересказать чужие слова
+R skalha | «Говорят, что…» — skal + глагол, о прошлом — skal ha + готовая форма. | Han skal være rik. = Говорят, он богат. ; Hun skal ha flyttet. = Говорят, она переехала. | Так пишут газеты, когда не уверены.
+R indirekte | Пересказ в прошлом сдвигает время назад: er → var, har → hadde, vil → ville. | «Jeg er syk.» → Han sa at han var syk. = Он сказал, что болен. | По-русски время не меняем, по-норвежски сдвигаем.
+@ Ifølge avisen | Что пишут | skalha | maake
+w en kilde = источник ; et rykte = слух ; å bekrefte = подтверждать ; å avkrefte = опровергать ; en overskrift = заголовок ; anonym = анонимный ; troverdig = достоверный ; å spre = распространять
+s! Han [skal|vil|bør] være den siste postmannen i landet. = Говорят, он последний почтальон в стране.
+s Hun skal ha [flyttet|flytte|flyttere] til Spania. = Говорят, она переехала в Испанию.
+s Ryktet er ikke [bekreftet|bekrefte|bekrefter]. = Слух не подтверждён. #-
+s Kilden vil være [anonym|anonyme|anonymt]. = Источник хочет остаться анонимным. #adj
+s Ikke [spre|sprer|spredt] falske nyheter! = Не распространяй ложных новостей! #imp
+t maake | SISTE: Postmannen på Toppen skal ha gjemt en sekk! / En kilde som er hvit og har nebb, sier at sekken skal ha ligget under et gulv i tretti år. / Postmannen skal være både rik, trist og fetter av kongen. Det siste er ikke bekreftet. Det nest siste heller ikke. / Vi har prøvd å ringe ham. Han har ikke telefon, noe som er mistenkelig. / Mer etter vaflene.
+q Кто этот «источник»? | Сама Чайка | Полли | Ингрид
+q Что в новости точно не подтверждено? | Что он родня короля и грустный | Что мешок нашли | Что он почтальон
+@ Hun sa at … | Передать слова | indirekte | kari
+w å hevde = утверждать ; å påpeke = указывать, отмечать ; å innrømme = признавать ; et utsagn = высказывание ; å gjengi = передавать (слова) ; ordrett = дословно ; et sitat = цитата ; å legge til = добавить
+s! Hun sa at hun [var|er|være] sliten. = Она сказала, что устала.
+s Han fortalte at han [hadde|har|ha] mistet nøkkelen. = Он рассказал, что потерял ключ.
+s De lovet at de [ville|vil|villet] komme tilbake. = Они обещали, что вернутся.
+s Han [innrømte|innrømmer|innrømme] at han hadde tatt feil. = Он признал, что ошибся. #pret
+s Hun spurte om jeg [kunne|kan|kunnet] hjelpe. = Она спросила, могу ли я помочь.
+c Hva sa Ingrid da du spurte om Halvard? = Что сказала Ингрид, когда ты спросила о Халварде?
++ Hun sa at han aldri hadde svart henne. | Hun sa at han aldri har svarte henne. | Пересказ сдвигает время: hadde svart.
+c Og hva svarte du? = А ты что ответила?
++ Jeg sa at jeg måtte videre. | Jeg sa at jeg må videre i går. | В пересказе må → måtte.
+c Du fortalte ikke at brevet lå i sekken?! = Ты не сказала, что письмо лежит в мешке?!
++ Nei. Det er hans brev. Han må få det først. | Nei. Det er sitt brev. Han må få det først. | «Его письмо» в начале фразы — hans.
+@ Sant eller falskt? | Проверить новость | skalha | elg
+w falsk = фальшивый ; kritisk = критически ; å sjekke = проверять ; en påstand = утверждение ; å overdrive = преувеличивать ; en ekspert = эксперт ; å villede = вводить в заблуждение ; en sammenheng = контекст, связь
+s! Du bør være [kritisk|kritiske|kritikk] til det du leser. = К прочитанному стоит относиться критически. #adj
+s Avisen [overdriver|overdrive|overdrevet] ofte. = Газета часто преувеличивает. #pres
+s Bildet er tatt ut av [sammenheng|sammenhengen|sammenhenger]. = Снимок вырван из контекста. #-
+s Ekspertene skal ha [advart|advare|advarte] mot raset. = Говорят, эксперты предупреждали об обвале.
+s Hvem står bak [påstanden|påstand|påstander]? = Кто стоит за этим утверждением? #best
+t elg | Hvordan lese nyheter, av Elg / Les overskriften. Ikke tro den. / Finn ut hvem som sier det. Hvis kilden har nebb, finn en til. / Se etter ordet «skal». «Han skal være farlig» betyr: Vi vet ikke, men vi liker å skrive det. / Det sto i avisen at jeg hadde angrepet en bil. Jeg sto stille. Det var bilen som kom. / Vent en dag. De fleste nyheter går over av seg selv.
+q Что значит слово «skal» в новостях? | Это не проверено | Так и будет | Так надо
+q Что случилось на самом деле с машиной? | Лось стоял, машина ехала | Лось напал | Машины не было
+@ I direktesending | Интервью | indirekte | maake
+w et intervju = интервью ; en lytter = слушатель ; direkte = в прямом эфире ; å avbryte = перебивать ; å uttale seg = высказаться ; ingen kommentar = без комментариев ; en reaksjon = реакция ; nærmere = подробнее, ближе
+s! Vil du [uttale|uttaler|uttalt] deg om saken? = Хотите высказаться об этом деле? #kan
+s Hun svarte at hun ikke [visste|vet|vite] noe. = Она ответила, что ничего не знает.
+s Kan du forklare det [nærmere|nær|nærmest]? = Можешь объяснить подробнее? #-
+s Han ble [avbrutt|avbryte|avbryter] flere ganger. = Его несколько раз перебивали. #blipass
+s Reaksjonene var [positive|positiv|positivt]. = Реакция была положительной. #adj
+c Du er direkte på Radio Skrik! Hvem er tyven? = Ты в прямом эфире «Радио Кря»! Кто вор?
++ Det finnes ingen tyv. Ingen har stjålet noe. | Det finnes ingen tyv. Ingen har stjal noe. | После har — stjålet.
+c Men i går sa du at noen hadde skjult sekken! = Но вчера ты сказала, что кто-то спрятал мешок!
++ Å skjule er ikke det samme som å stjele. | Å skjule er ikke den samme som å stjele. | «Не то же самое» — det samme.
+c Kjedelig! Lytterne vil ha drama! = Скучно! Слушатели хотят драму!
++ Lytterne vil ha posten sin. | Lytterne vil ha posten hans. | «Свою почту» — posten sin.
+@ Rykter i dalen | Слухи и люди | skalha | sau
+w sladder = сплетни ; å gå rundt = ходить (о слухах) ; en misforståelse = недоразумение ; å rette opp = исправить ; å dømme = судить, осуждать ; bak ryggen = за спиной ; medfølelse = сочувствие ; et ansikt = лицо
+s! Det [går|gå|gikk] mange rykter i bygda. = По посёлку ходит много слухов. #pres
+s Halvard skal [ha|har|hadde] vært en god danser. = Говорят, Халвард хорошо танцевал.
+s Ikke [døm|dømmer|dømme] ham for hardt! = Не суди его слишком строго! #imp
+s Hun sa at det [var|er|være] en misforståelse. = Она сказала, что это недоразумение. #indirekte
+s Folk snakker om ham bak [ryggen|rygg|ryggene] hans. = О нём говорят за спиной. #-
+t sau | Det jeg har hørt på fem gårder / Første gård: Halvard skal ha rømt med pengene. Andre gård: Han skal ha vært syk. Tredje gård: Han skal ha blitt til stein. / Fjerde gård: Jeg spurte om vafler og fikk to historier og null vafler. / Femte gård: En gammel dame sa at han hadde kommet med medisin til moren hennes midt i stormen, to dager før raset. «Det står ikke i avisen», sa hun. / Den siste historien sa ingen «skal ha» om.
+q Чем пятая история отличается? | Это не слух: она сама это видела | Она самая страшная | Её рассказала Чайка
+q Что сделал Халвард в бурю? | Принёс лекарство | Спрятал деньги | Окаменел
+o Перескажите новость или разговор: кто что сказал, что точно, а что только слух. | I går leste jeg at det skal komme en ny bro i byen. En venn sa at arbeidet hadde begynt allerede. Jeg sjekket: Det stemte ikke. Naboen fortalte at hun hadde hørt det på radio.
+# Новые соседи | рассказать о переезде в другую страну и о том, каково быть своим
+R selvom | «Хотя» — selv om, «несмотря на» + предмет — til tross for. | Vi gikk, selv om det regnet. = Мы пошли, хотя шёл дождь. ; til tross for regnet = несмотря на дождь | После selv om порядок как в придаточном: selv om det ikke regnet.
+R hellerikke | «Тоже» — også, «тоже не» — heller ikke. | Jeg forsto det heller ikke. = Я тоже этого не понял. ; Jeg også! = Я тоже! | Ответ на «не»: Ikke jeg heller. = И я нет.
+@ Ny i landet | Приехать и начать | selvom | kari
+w en innvandrer = иммигрант ; å venne seg til = привыкать к ; et morsmål = родной язык ; oppholdstillatelse = вид на жительство ; et hjemland = родина ; en fordom = предубеждение ; å passe inn = вписываться ; å integreres = интегрироваться
+s! Selv [om|hvis|at] jeg savner hjemlandet, trives jeg her. = Хотя я скучаю по родине, мне здесь хорошо.
+s Hun måtte [venne|venner|vent] seg til mørket. = Ей пришлось привыкнуть к темноте. #matte
+s Hva er [morsmålet|morsmål|morsmåler] ditt? = Какой у тебя родной язык? #min
+s Han fikk oppholdstillatelse til [tross|trass|tros] for alt papirarbeidet. = Он получил вид на жительство, несмотря на всю бумажную работу.
+s Selv om hun [ikke kjente|kjente ikke|ikke kjenne] noen, var hun ikke redd. = Хотя она никого не знала, ей не было страшно. #subikke
+c Hei! Jeg heter Amira. Vi flyttet hit i fjor. = Привет! Я Амира. Мы переехали сюда в прошлом году.
++ Hyggelig! Trives dere? | Hyggelig! Trive dere? | Trives всегда с -s.
+c Ja, selv om naboene brukte et halvt år på å si hei. = Да, хотя соседям понадобилось полгода, чтобы поздороваться.
++ Og nå? | Og nå da er? | Просто «а теперь?» — og nå.
+c Nå har de gitt meg en nøkkel, en gryte og tre meninger om været. = Теперь они дали мне ключ, кастрюлю и три мнения о погоде.
++ Da er du en av dem! | Da du er en av dem! | Глагол второй: da er du.
+@ Jeg heller ikke | Находим общее | hellerikke | elg
+w felles = общий ; tilbakeholden = сдержанный ; å småprate = болтать о пустяках ; sjenert = застенчивый ; å ta kontakt = начать общение ; avstand = дистанция ; vennlighet = доброжелательность ; et smil = улыбка
+s! Jeg liker [heller|også|enda] ikke støy. = Я тоже не люблю шум.
+s Jeg forsto [heller|også|ennå] ikke vitsen. = Я тоже не понял шутку.
+s Hun er [også|heller|enn] ny her. = Она тоже здесь новенькая.
+s Han er litt [sjenert|sjenerte|sjenere]. = Он немного стеснительный. #adj
+s Det er lov å [ta|tar|tatt] kontakt. = Можно первым начать разговор. #inf
+c Amira sier ikke så mye. = Амира не очень много говорит.
++ Ikke du heller. | Ikke du også. | На «не» отвечаем heller.
+c Nettopp. Vi satt på benken i en time. Det var fint. = Вот именно. Мы час сидели на скамейке. Было хорошо.
++ Uten å si noe? | Uten si noe? | После uten нужно å.
+c Hun sa «fint vær». Jeg sa «mm». Vi er venner nå. = Она сказала «хорошая погода». Я сказал «мм». Теперь мы друзья.
++ Selv om det regnet? | Selv det regnet? | «Хотя» — selv om.
+@ Koder og vaner | Негласные правила | selvom | nisse
+w en skikk = обычай ; en uskreven regel = негласное правило ; å tolke = толковать ; uhøflig = невежливый ; direkte = прямой ; en misforståelse = недоразумение ; et kulturkrasj = столкновение культур ; dugnad = общая работа всем двором
+s! Det er en [uskreven|uskrevet|uskrevne] regel. = Это негласное правило. #-
+s Man tar av [seg|sin|ham] skoene inne. = В доме принято разуваться. #refl
+s Selv om hun [er|være|var] direkte, er hun ikke uhøflig. = Хотя она прямая, она не грубая.
+s Alle [stiller|stille|stilt] opp på dugnad. = На общую работу выходят все. #pres
+s Det kan lett [misforstås|misforstår|misforstått]. = Это легко понять неправильно. #maagjoeres
+t nisse | Uskrevne regler, skrevet ned / 1. På bussen setter man seg ikke ved siden av noen hvis det finnes et annet sete. Det betyr ikke at du lukter. / 2. «Vi må ta en kaffe en gang» er ikke en invitasjon. Det er en måte å si ha det på. / 3. Dugnad: Alle klager, og alle kommer. Selv om det regner. Særlig hvis det regner. / 4. Den siste biten på fatet er det ingen som tar. Det er min. / 5. Hvis noen gir deg nøkkelen sin, er du familie.
+q Что значит «надо как-нибудь выпить кофе»? | Это способ попрощаться | Это приглашение | Это просьба
+q Кому достаётся последний кусок? | Ниссе | Гостю | Самому младшему
+@ Å snakke med aksent | Язык и уверенность | hellerikke | sau
+w en aksent = акцент ; en dialekt = диалект ; flytende = бегло ; å uttrykke seg = выражать мысли ; ordforråd = словарный запас ; å bli tatt på alvor = чтобы принимали всерьёз ; å le av = смеяться над ; å oppmuntre = подбадривать
+s! Han snakker norsk [flytende|flyter|flytt]. = Он бегло говорит по-норвежски. #-
+s Jeg forstår [heller ikke|ikke også|også ikke] dialekten. = Я тоже не понимаю этот диалект.
+s Ingen skal le [av|på|til] aksenten din. = Никто не должен смеяться над твоим акцентом. #-
+s Selv om jeg gjør feil, [tør jeg|jeg tør|tørre jeg] å snakke. = Хотя я делаю ошибки, я решаюсь говорить. #v2
+s Hun vil bli [tatt|ta|tar] på alvor. = Она хочет, чтобы её принимали всерьёз. #blipass
+t sau | Om aksent / Jeg har aksent på alle språk. Den heter «sau». / I begynnelsen skammet jeg meg. Jeg sa «bæ» veldig lavt. Folk spurte: «Hva sa du?», og så måtte jeg si det høyere, noe som var verre. / Amira har også aksent. Hun sier at en aksent betyr at man er modig: Man har våget å begynne på nytt. / Dialekten i dalen forstår jeg heller ikke, forresten. Ingen gjør det. Vi nikker.
+q Что значит акцент, по словам Амиры? | Смелость начать заново | Плохую учёбу | Гордость родиной
+q Как справляются с диалектом долины? | Кивают | Учат | Переспрашивают
+@ Hjemme to steder | Две родины | selvom | troll
+w tilhørighet = чувство принадлежности ; røtter = корни ; å bære med seg = нести с собой ; en minoritet = меньшинство ; likeverdig = равноценный ; å bli akseptert = быть принятым ; lengsel = тоска ; et sted imellom = где-то посередине
+s! Han ble [akseptert|akseptere|aksepterer] av alle. = Его приняли все. #blipass
+s [Røttene|Røtter|Roten] mine er her. = Мои корни здесь. #fldef
+s Selv om vi [er|være|vært] forskjellige, er vi likeverdige. = Хотя мы разные, мы равны.
+s Jeg hører til begge [steder|sted|stedet]. = Я свой и там, и там. #flere
+s Til tross [for|av|på] lengselen vil hun bli. = Несмотря на тоску, она хочет остаться.
+c Jeg har bodd under en bru i 900 år. Nå bor jeg i en kjeller. = Я 900 лет жил под мостом. Теперь живу в подвале.
++ Hvor føler du deg hjemme? | Hvor føler du seg hjemme? | К «ты» — deg.
+c Under brua savner jeg lampen. I kjelleren savner jeg elva. = Под мостом скучаю по лампе. В подвале — по реке.
++ Jeg har det også slik. | Jeg har det heller slik. | Согласие без «не» — også.
+c Da er vi to. Kanskje det er et sted det også. = Тогда нас двое. Может, это тоже место.
++ Det var klokt, Troll. | Det var klok, Troll. | «Это было мудро» — klokt.
+o Расскажите, каково быть новеньким: в стране, на работе, в компании. Что было трудно, что помогло? | Da jeg begynte i ny jobb, kjente jeg ingen. Selv om alle var hyggelige, følte jeg meg alene. Jeg forsto heller ikke vitsene. Det hjalp å spise lunsj sammen. Nå hører jeg til.
+# Сцена в сарае | обсудить книгу, фильм или картину
+R partisipp | «Написанная книга» — en skrevet bok, «эта написанная» — den skrevne boka. | en malt dør = крашеная дверь ; de stengte veiene = закрытые дороги ; et glemt brev = забытое письмо | Готовая форма глагола работает как признак.
+R ende | «Смеющийся» — глагол + -ende, не меняется. | et overraskende svar = неожиданный ответ ; en smilende gutt = улыбающийся мальчик ; spennende bøker = увлекательные книги | Хвост -ende один для всех: en, et, много.
+@ Hva handler den om? | Пересказать сюжет | ende | sau
+w å handle om = быть о чём-то ; en handling = сюжет ; en hovedperson = главный герой ; spennende = захватывающий ; rørende = трогательный ; en slutt = конец ; en roman = роман ; å anmelde = рецензировать
+s! Hva handler filmen [om|på|av]? = О чём фильм? #-
+s Det var en veldig [spennende|spennendet|spent] film. = Это был очень захватывающий фильм.
+s Slutten var [overraskende|overrasket|overraske]. = Конец был неожиданным.
+s [Hovedpersonen|Hovedperson|Hovedpersoner] er en sau. = Главный герой — овца. #best
+s De siste scenene var [rørende|rørte|røre]. = Последние сцены были трогательными.
+c Filmen om meg er ferdig! Den varer i seks timer. = Фильм обо мне готов! Он идёт шесть часов.
++ Hva handler den om? | Hva handler det om den? | «О чём он?» — hva handler den om.
+c Jeg spiser. Så kommer vendepunktet: Jeg spiser videre. = Я ем. Потом поворот: я ем дальше.
++ Høres spennende ut. Hvordan slutter den? | Høres spennendet ut. Hvordan slutter den? | Хвост -ende не меняется.
+c Med en rørende scene. Gresset er slutt. = Трогательной сценой. Трава кончилась.
++ Jeg gråter allerede. | Jeg gråter ennå allerede. | «Уже» — просто allerede.
+@ En glemt melodi | Музыка | partisipp | nisse
+w en melodi = мелодия ; en tekst = текст ; en fele = скрипка ; et vers = куплет ; et refreng = припев ; å fremføre = исполнять ; gripende = захватывающий, пронзительный ; en folkevise = народная песня
+s! Det var en [glemt|glemme|glemmer] melodi. = Это была забытая мелодия.
+s Den [stengte|stengt|stenge] scenen skal åpnes igjen. = Закрытую сцену откроют снова.
+s Hun [fremførte|fremfører|fremføre] sangen alene. = Она исполнила песню одна. #pret
+s Sangen er [skrevet|skrev|skrive] på dialekt. = Песня написана на диалекте. #-
+s Vi hørte en [syngende|synger|sunget] stemme. = Мы услышали поющий голос. #ende
+t nisse | Anmeldelse: Konsert i låven / Programmet var skrevet for hånd og delvis spist. / Først spilte en gammel mann fele. Det var en glemt folkevise som ingen hadde hørt siden raset. På andre vers begynte publikum å synge, begge sider. / Jeg var ikke der. Jeg hørte den på telefon, som lå i en gryte. Lyden var gripende og litt metallisk. / Terningkast fem. Det trekkes et poeng fordi ingen nevnte grøt.
+q Как Ниссе слушал концерт? | По телефону из кастрюли | Сидел в зале | По радио
+q Когда запела публика? | На втором куплете | В конце | Сразу
+@ Bildet på veggen | Описать картину | ende | troll
+w et maleri = картина ; en kunstner = художник ; en utstilling = выставка ; et motiv = сюжет картины, мотив ; en strek = линия ; å skildre = изображать ; dempet = приглушённый ; et inntrykk = впечатление
+s! Fargene er [dempede|dempe|demper]. = Цвета приглушённые. #partisipp
+s Bildet [skildrer|skildre|skildret] en gammel bru. = Картина изображает старый мост. #pres
+s Hun er en [kjent|kjenner|kjente] kunstner. = Она известная художница. #partisipp
+s Hvor mange [malerier|maleri|maleriene] henger her? = Сколько здесь висит картин? #flere
+s Det er et [beroligende|berolige|beroligendet] motiv. = Это успокаивающий мотив.
+c Hvorfor er himmelen grønn på dette bildet? = Почему на этой картине небо зелёное?
++ Kanskje kunstneren følte det slik. | Kanskje følte kunstneren det slik er. | После kanskje можно прямой порядок: kunstneren følte.
+c Jeg har sett himmelen under en bru. Den er grønn der. = Я видел небо из-под моста. Там оно зелёное.
++ Da er det et ærlig bilde. | Da er det en ærlig bilde. | Bilde — слово с et.
+c Noen har malt mitt syn. Det er … gripende. = Кто-то нарисовал мой взгляд. Это… пронзительно.
++ Skal vi stå her litt til? | Skal vi står her litt til? | После skal — stå.
+@ Boka jeg ikke kunne legge fra meg | Чтение | partisipp | elg
+w en forfatter = писатель ; et kapittel = глава ; å legge fra seg = отложить ; en leser = читатель ; en fortelling = рассказ, повесть ; en oversettelse = перевод ; troverdig = правдоподобный ; kjedelig = скучный
+s! Jeg klarte ikke å legge boka [fra|av|på] meg. = Я не мог оторваться от книги. #-
+s Boka er [oversatt|oversette|oversetter] til norsk. = Книга переведена на норвежский. #-
+s Det første [kapittelet|kapittel|kapitler] er litt kjedelig. = Первая глава немного скучная. #besta
+s Han leste den [skrevne|skrevet|skrive] teksten høyt. = Он прочитал написанный текст вслух.
+s Hvem er din [favorittforfatter|forfatterfavoritt|favorittforfatteren]? = Кто твой любимый писатель? #sammensatt
+t elg | Bokanbefaling / «Telefonkatalogen, 1987». Forfatter: ukjent. / Mange personer, lite handling. Ingen snakker unødvendig. Alle har en adresse. / Side 212 er rørende: Der står «Halvard» og «Ingrid» rett under hverandre, uten at de vet det. / Slutten er litt overraskende: Å. / Jeg anbefaler den til stille kvelder. Den passer også under en vaklende benk.
+q Какую «книгу» советует Лось? | Телефонный справочник | Роман о любви | Сборник стихов
+q Что тронуло его на 212-й странице? | Имена Халварда и Ингрид рядом | Последняя буква | Старая фотография
+@ Hva synes du? | Спор о вкусах | ende | maake
+w en smak = вкус ; å skuffe = разочаровывать ; imponerende = впечатляющий ; skuffende = разочаровывающий ; overvurdert = переоценённый ; undervurdert = недооценённый ; en kritiker = критик ; subjektiv = субъективный
+s! Filmen var [skuffende|skuffet|skuffe], syntes jeg. = По-моему, фильм разочаровывает.
+s Boka er helt klart [undervurdert|undervurdere|undervurderer]. = Книга явно недооценена. #partisipp
+s Skuespillerne var [imponerende|imponert|imponerte]. = Актёры впечатляли.
+s Smak er [subjektivt|subjektive|subjekt]. = Вкус — дело субъективное. #-
+s Kritikerne var [uenige|uenighet|uenigt] om slutten. = Критики не сошлись во мнении о финале. #adj
+t maake | Kulturhjørnet med Måke / Teaterstykket «Raset» ble fremført i låven i går. / Handlingen er spennende: To naboer tier i tretti år. Heldigvis varer stykket bare i to timer. / Sauen er en undervurdert skuespiller. Hun spilte en stein og var svært troverdig. / Slutten var overraskende, for taket falt ned. Først klappet alle. Så løp alle. / Smak er subjektivt. Vaflene var objektivt gode.
+q Кого играла Овца? | Камень | Соседку | Почтальона
+q Чем закончился спектакль? | Упала крыша | Все помирились | Погас свет
+o Расскажите о книге, фильме или картине: о чём, что тронуло, кому посоветуете. | Boka handler om en glemt by. Hovedpersonen er en ung kvinne som maler kart. Slutten er overraskende og litt trist. Språket er enkelt, men gripende. Jeg anbefaler den til alle som liker stille historier.
+# Старая школа | рассказать об истории и о том, что могло быть иначе
+R villeha | «Если бы тогда…»: hvis + hadde + форма, ville ha + форма. | Hvis jeg hadde visst det, ville jeg ha kommet. = Если бы я знал, я бы пришёл. | Прошлое уже не изменить, поэтому сдвиг двойной: hadde visst.
+R foerst | «Только, лишь» о времени — først, о количестве — bare. | Han kom først i går. = Он приехал только вчера. ; Jeg har bare to kroner. = У меня только две кроны. | Русское «только» делим надвое: время — først, количество — bare.
+@ Hvis veien hadde vært åpen | История с «если бы» | villeha | kari
+w en skjebne = судьба ; å unngå = избежать ; en hendelse = событие ; en årsak = причина ; en følge = следствие ; tilfeldig = случайный ; en mulighet = возможность ; annerledes = иначе
+s! Hvis vi hadde [visst|visste|vite] det, ville vi ha blitt hjemme. = Если бы мы знали, мы бы остались дома.
+s Hvis raset ikke hadde gått, ville alt ha [vært|var|være] annerledes. = Если бы не обвал, всё было бы иначе.
+s Årsaken [til|av|på] krangelen er glemt. = Причина ссоры забыта. #-
+s Vi møttes helt [tilfeldig|tilfeldige|tilfellet]. = Мы встретились совершенно случайно. #-
+s Ulykken kunne ha blitt [unngått|unngå|unngikk]. = Несчастья можно было избежать.
+c Hva om Halvard hadde åpnet brevet i 1994? = А если бы Халвард открыл письмо в 1994-м?
++ Da ville Ingrid ha fått et svar. | Da Ingrid ville ha fått et svar. | Глагол второй: da ville Ingrid.
+c Og da ville han kanskje ikke ha gjemt sekken. = И тогда он, может, не спрятал бы мешок.
++ Og vi ville aldri ha kommet hit. | Og vi ville aldri ha kom hit. | После ha — kommet.
+c Så rart. Noe trist førte til alt dette. = Как странно. Что-то грустное привело ко всему этому.
++ Han burde få vite det. | Han burde får vite det. | После burde — få.
+@ Først i 1905 | Немного истории Норвегии | foerst | nisse
+w en konge = король ; selvstendig = независимый ; en union = союз, уния ; en grunnlov = конституция ; et folk = народ ; en avstemning = голосование ; fattigdom = бедность ; olje = нефть, масло
+s! Norge ble selvstendig [først|bare|kun] i 1905. = Норвегия стала независимой только в 1905 году.
+s Grunnloven ble [skrevet|skrev|skrive] i 1814. = Конституцию написали в 1814 году. #blipass
+s Norge var i [union|unionen|unioner] med Sverige. = Норвегия была в союзе со Швецией. #-
+s Det var [bare|først|enda] 184 personer som stemte nei. = Против проголосовало только 184 человека.
+s Oljen ble funnet [på|i|om] 1960-tallet. = Нефть нашли в шестидесятые. #aarstall
+t nisse | Norges historie, sett fra loftet / 1814: Grunnloven. Mye roping på Eidsvoll. Vi fikk 17. mai, og jeg har ikke sovet på den datoen siden. / 1905: Slutt på unionen med Sverige. 368 208 stemte ja, bare 184 stemte nei. Jeg kjente to av dem. / Kvinnene fikk ikke stemme den gangen. Det skjedde først i 1913. Kari sier at hvis de hadde spurt henne, ville det ha gått fortere. / På 1960-tallet fant de olje. Før det var vi fattige og spiste poteter. Nå er vi rike og spiser poteter med saus.
+q Когда женщины получили право голоса на выборах? | В 1913 | В 1814 | В 1905
+q Что изменилось с нефтью, по словам Ниссе? | К картошке добавился соус | Исчезла картошка | Выросли дома
+@ På skolen før | Уроки прошлого | foerst | sau
+w et klasserom = класс (комната) ; en tavle = доска ; å straffe = наказывать ; streng = строгий ; et vitnemål = аттестат ; obligatorisk = обязательный ; en skolevei = дорога в школу ; kunnskap = знания
+s! Skolen er [obligatorisk|obligatoriske|obligat] i ti år. = Школа обязательна десять лет. #adj
+s Jeg lærte å lese [først|bare|kun] da jeg var ni. = Я научился читать, только когда мне было девять.
+s Vi hadde [bare|først|enn] én lærer. = У нас был только один учитель.
+s Hvis jeg hadde øvd, ville jeg ha [bestått|besto|bestå]. = Если бы я занимался, я бы сдал. #villeha
+s [Kunnskap|Kunnskapens|Kunnskaper] er makt. = Знание — сила. #-
+c Dette var klasserommet. Se, navnene står på pulten! = Это был класс. Смотри, на парте имена!
++ «H + I, 1961». Halvard og Ingrid! | «H + I, 1961». Halvard og Ingrid sin! | Просто «Халвард и Ингрид».
+c De har kjent hverandre siden første klasse! = Они знают друг друга с первого класса!
++ Og han turte ikke å åpne et brev. | Og han turte ikke åpnet et brev. | После turte ikke å — åpne.
+c Hvis jeg hadde vært ham, ville jeg ha spist det. = На его месте я бы его съела.
++ Da ville vi aldri ha visst noe. | Da vi ville aldri ha visst noe. | Глагол второй: da ville vi.
+@ Krigen | Трудные годы | villeha | elg
+w en krig = война ; okkupasjon = оккупация ; fred = мир ; motstand = сопротивление ; å flykte = бежать, спасаться ; mangel på = нехватка ; en flyktning = беженец ; frihet = свобода
+s! Mange måtte [flykte|flykter|flyktet] over grensen. = Многим пришлось бежать через границу. #matte
+s Det var mangel [på|av|til] mat. = Не хватало еды. #-
+s Freden kom [først|bare|enn] i mai 1945. = Мир наступил только в мае 1945 года.
+s De ville ha blitt tatt hvis noen hadde [sagt|sa|si] noe. = Их бы схватили, если бы кто-то проговорился.
+s Frihet kan ikke [tas|tar|tatt] for gitt. = Свободу нельзя считать чем-то само собой разумеющимся. #maagjoeres
+t elg | På veggen i den gamle skolen henger det et kart med en rød strek. / Under krigen gikk ruta over fjellet til Sverige. Folk i dalen viste vei om natten. De snakket aldri om det etterpå. / Læreren leverte post også. Noen brev var ikke brev. / Hvis én person hadde sagt ett ord, ville alt ha vært over. Ingen sa det. / Jeg har alltid trodd at stillhet var min ting. Det var dalen som lærte meg det.
+q Что делали жители долины во время войны? | Тайно провожали людей в Швецию | Строили дорогу | Уехали в город
+q Откуда Лось научился молчать? | От долины | От мамы | Из книг
+@ Et brev for sent | Последнее из одиннадцати | foerst | troll
+w å utsette = откладывать ; anger = раскаяние ; for sent = слишком поздно ; bedre sent enn aldri = лучше поздно, чем никогда ; et svar = ответ ; å forsone seg med = смириться с ; en sannhet = правда ; omsider = наконец
+s! Bedre [sent|sen|senere] enn aldri. = Лучше поздно, чем никогда. #-
+s Han fikk [svaret|svars|svarer] først etter tretti år. = Ответ он получил только через тридцать лет. #best
+s Hvis hun hadde ventet, ville han ha [ringt|ringte|ringe]. = Если бы она подождала, он бы позвонил. #villeha
+s Det er [bare|først|enn] ett brev igjen. = Осталось только одно письмо.
+s Hun har [forsonet|forsone|forsoner] seg med fortiden. = Она примирилась с прошлым. #perf
+c Elleve brev levert. Ett igjen. = Одиннадцать писем доставлено. Осталось одно.
++ Til Halvard, på Toppen. | Til Halvard, i Toppen. | На вершине — på.
+c Jeg vil være med. Han hilste alltid. = Я хочу пойти. Он всегда здоровался.
++ Hva vil du si til ham? | Hva vil du sier til ham? | После vil — si.
+c At en sekk er lettere når to bærer den. = Что мешок легче, когда его несут двое.
++ Det må du si akkurat slik. | Det du må si akkurat slik. | Глагол второй: det må du.
+o Расскажите о повороте в своей жизни: что случилось и что было бы, если бы всё пошло иначе. | Jeg møtte læreren min først da jeg var tjue. Hvis jeg ikke hadde møtt ham, ville jeg ha studert jus. Nå maler jeg hver dag. Noen ganger er det det tilfeldige som bestemmer.
+# Лаборатория ветра | обсудить технику, привычки и здоровый отдых от экрана
+R hvorvidt | Вопрос внутри фразы: hvem, hva, hvor + обычный порядок; «кто» с глаголом — hvem som. | Vet du hva det betyr? = Знаешь, что это значит? ; Jeg lurer på hva som skjer. = Интересно, что происходит. | Если hvem или hva само делает действие, добавляем som.
+R verbaling | Дело из глагола: -ing или -else: å løse → en løsning, å føle → en følelse. | å utvikle → en utvikling = развитие ; å oppleve → en opplevelse = впечатление | Все такие слова — с en.
+@ Hva er det som skjer? | Спросить о непонятном | hvorvidt | maake
+w en oppfinnelse = изобретение ; å utvikle = разрабатывать ; et apparat = прибор ; kunstig intelligens = искусственный интеллект ; en maskin = машина ; å fungere = работать, функционировать ; en bruksanvisning = инструкция ; avansert = сложный, продвинутый
+s! Jeg lurer på hva [som|det|at] skjer der inne. = Интересно, что там внутри происходит.
+s Vet du hvordan den [fungerer|fungere|funger]? = Ты знаешь, как он работает? #pres
+s Ingen vet hvem [som|han|den] har laget den. = Никто не знает, кто его сделал.
+s Har du lest [bruksanvisningen|bruksanvisning|anvisningsbruken]? = Ты прочитал инструкцию? #sammensatt
+s Maskinen er for [avansert|avanserte|avansere] for meg. = Эта машина для меня слишком сложная. #adj
+c Jeg har fått en drone på radioen. Den tar jobben min! = На радио завели дрон. Он отнимает мою работу!
++ Vet du hva den skal brukes til? | Vet du hva skal den brukes til? | Внутри фразы порядок прямой: den skal.
+c Den ser alt ovenfra og lager støy! = Он видит всё сверху и шумит!
++ Da er det vel du som er originalen. | Da er det vel du hvem er originalen. | Выделение: det er du som.
+c Du har rett! Jeg er en avansert modell! = Ты права! Я продвинутая модель!
++ Med dårlig bruksanvisning. | Med dårlige bruksanvisning. | Инструкция одна: dårlig.
+@ Fra å føle til en følelse | Дело как предмет | verbaling | elg
+w en løsning = решение ; en opplevelse = впечатление ; en forandring = перемена ; en forventning = ожидание ; en erfaring = опыт ; en undersøkelse = исследование ; en mening = мнение, смысл ; en hvile = отдых
+s! Det må finnes en [løsning|løse|løser]. = Должно быть решение.
+s [Utviklingen|Utvikle|Utvikler] går veldig fort. = Развитие идёт очень быстро.
+s Det var en fantastisk [opplevelse|oppleve|opplevd]. = Это было фантастическое впечатление.
+s Jeg hadde høye [forventninger|forventet|forventning]. = У меня были большие ожидания. #flere
+s Alle [forandringer|forandring|forandre] tar tid. = Любые перемены требуют времени. #flere
+t elg | Stille undersøkelse / Jeg har undersøkt hva som skjer når man ikke gjør noe. / Dag 1: Ingenting. Dag 2: En bille. Dag 3: En forståelse. / Forståelsen var at jeg egentlig liker billen. Det var en liten, men viktig forandring. / Folk har høye forventninger til opplevelser. De vil ha fjell, bilder og helst en foss. Min erfaring er at det holder med en stein i sola. / Konklusjon: Hvile er også en handling.
+q Что понял Лось на третий день? | Что ему нравится жук | Что надо домой | Что хочет фото
+q К какому выводу он пришёл? | Отдых — тоже дело | Нужен водопад | Исследование провалилось
+@ Alltid på nett | Экран и мы | hvorvidt | kari
+w skjermtid = экранное время ; avhengighet = зависимость ; et varsel = уведомление ; å koble av = отдыхать, отключаться ; personvern = защита личных данных ; å bla = листать ; tilgjengelig = доступный ; en vane = привычка
+s! Vet du hvor mye [skjermtid|tidsskjerm|skjerm tid] du har? = Ты знаешь, сколько у тебя экранного времени? #sammensatt
+s Hun prøver å [koble|kobler|koblet] av uten telefon. = Она пытается отдыхать без телефона. #inf
+s Jeg vet ikke hva [som|det|at] er så interessant der. = Не знаю, что там такого интересного.
+s Må du alltid være [tilgjengelig|tilgjengelige|tilgjengelighet]? = Тебе обязательно всегда быть на связи? #adj
+s Avhengigheten [kom|kommer|kommet] litt etter litt. = Зависимость появилась понемногу. #sterk
+t kari | Kjære Polly! / Vi har hatt en uke uten skjerm på postkontoret. Nisse foreslo det. Han har aldri hatt skjerm, så for ham var det lett. / Dag 1: Alle lurte på hva som skjedde i verden. Dag 2: Alle fant ut at det skjedde uten oss. / Dag 4: Olav og jeg snakket sammen i tre timer. Vi kranglet i én av dem, og det var deilig. / Jeg vet ikke hvorvidt vi klarer det igjen, men jeg har slått av varslene. Skriv på papir!
+q Кому неделя без экрана далась легко? | Ниссе | Улаву | Кари
+q Что Кари оставила после этой недели? | Отключённые уведомления | Газету | Новый телефон
+@ Kan en maskin levere post? | Спор о будущем | verbaling | troll
+w å erstatte = заменять ; en endring = изменение ; en ulempe = недостаток ; en fordel = преимущество ; effektiv = эффективный ; menneskelig = человеческий ; en vurdering = оценка ; et ansvar = ответственность
+s! Kan maskiner [erstatte|erstatter|erstattet] mennesker? = Могут ли машины заменить людей? #kan
+s Det krever en grundig [vurdering|vurdere|vurderer]. = Это требует тщательной оценки.
+s Hvem er det [som|hvem|at] har ansvaret? = Кто несёт ответственность? #cleft
+s En drone er [raskere|rask|raskest], men ikke klokere. = Дрон быстрее, но не умнее. #komp
+s [Endringen|Endre|Endrer] kom raskere enn ventet. = Изменение наступило быстрее, чем ожидалось.
+c De sier at en drone kan levere brevet til Halvard på åtte minutter. = Говорят, дрон доставит письмо Халварду за восемь минут.
++ Og hvem skal vente mens han leser? | Og hvem som skal vente mens han leser? | Обычный вопрос без som: hvem skal.
+c Dronen har ikke fanget opp det. = Дрон этого не учёл.
++ Noen leveringer er mer enn transport. | Noen levere er mer enn transport. | Дело как предмет: leveringer.
+c Bra. Jeg har allerede pakket. = Хорошо. Я уже собрался.
++ Vi går i morgen tidlig. | Vi går i morgens tidlig. | «Завтра рано» — i morgen tidlig.
+@ Kropp og hode | Отдых и силы | verbaling | sau
+w psykisk helse = психическое здоровье ; et stressnivå = уровень стресса ; å slappe av = расслабляться ; en utmattelse = изнеможение ; balanse = равновесие ; en pust i bakken = передышка ; å grue seg = бояться заранее ; å hente seg inn = восстановиться
+s! Du trenger en pust i [bakken|bakke|bakker]. = Тебе нужна передышка. #-
+s Hun [gruer|grue|gruet] seg til eksamen. = Она со страхом ждёт экзамена. #pres
+s [Bevegelse|Bevege|Beveger] er bra for hodet. = Движение полезно для головы.
+s Jeg vet ikke hva som [stresser|stresse|stresset] meg mest. = Не знаю, что меня больше всего напрягает. #hvorvidt
+s Kroppen må få tid til å [hente|henter|hentet] seg inn. = Телу нужно время, чтобы восстановиться. #inf
+t sau | Råd fra en rolig sau / Folk spør hvordan jeg holder balansen. Fire bein. Det hjelper. / Når hodet er fullt, gjør jeg én ting om gangen: Jeg tygger. Så svelger jeg. Så tygger jeg igjen. Forskere kaller det «mindfulness». / Hvis du gruer deg til noe, spis litt først. Problemet er like stort, men du er ikke sulten. / Og sov. Man må ikke telle sauer. Vi blir nervøse av det.
+q Почему не надо считать овец? | Они от этого нервничают | Это не помогает | Их слишком много
+q Что Овца советует перед страшным делом? | Немного поесть | Бежать | Лечь спать
+o Напишите, как техника изменила вашу жизнь: одно преимущество, один недостаток и ваш способ отдыхать. | Den største forandringen er at jeg kan jobbe hvor som helst. Ulempen er at jeg alltid er tilgjengelig. Jeg vet ikke hva som er best. Når jeg trenger hvile, tegner jeg på papir og slår av varslene.

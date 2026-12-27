@@ -11,10 +11,11 @@ def put(tag, body):
     if html.count(tag) != 1: raise SystemExit('не нашлось: ' + tag)
     html = html.replace(tag, body)
 put('<link rel="stylesheet" href="style.css">', '<style>' + fix((D / 'style.css').read_text(encoding='utf-8')) + '</style>')
-# уроки улиц 2–20 и голосовые — отдельными файлами: страница легче, телефон держит их в кэше
+# уроки по уровням и голосовые — отдельными файлами: страница легче, телефон держит их в кэше
 import hashlib
-les = (D / 'lessons.js').read_text(encoding='utf-8'); (I / 'lessons.js').write_text(les, encoding='utf-8')
-put('<script src="lessons.js"></script>', '<script src="/images/norsk-post/lessons.js?v=' + hashlib.sha1(les.encode()).hexdigest()[:8] + '"></script>')
+for f in ('lessons', 'lessons-a2', 'lessons-b1'):
+    les = (D / f'{f}.js').read_text(encoding='utf-8'); (I / f'{f}.js').write_text(les, encoding='utf-8')
+    put(f'<script src="{f}.js"></script>', f'<script src="/images/norsk-post/{f}.js?v=' + hashlib.sha1(les.encode()).hexdigest()[:8] + '"></script>')
 A = I / 'audio'; A.mkdir(exist_ok=True); keep = {f.name for f in (D / 'audio').glob('*.mp3')}
 for f in A.glob('*.mp3'):
     if f.name not in keep: f.unlink()

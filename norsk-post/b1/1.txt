@@ -1,0 +1,306 @@
+# Тропа почтальона | рассказать о дороге и о том, что случилось в пути
+R idet | «Как только» — så snart, «в ту секунду, когда» — idet, «каждый раз, как» — hver gang. | Så snart sola sto opp, gikk vi. = Как только взошло солнце, мы вышли. ; Idet jeg åpnet døra, ringte det. = В ту секунду, когда я открыл дверь, зазвонил телефон. | После запятой сразу глагол, как всегда: … gikk vi.
+R gjennom | Путь: gjennom — сквозь, forbi — мимо, langs — вдоль, over — через, mot — к. | Vi gikk gjennom skogen. = Мы шли через лес. ; Hun gikk forbi huset. = Она прошла мимо дома. | Over — по поверхности, gjennom — внутри: over brua, gjennom tunnelen.
+@ Den gamle postruta | Старый маршрут | gjennom | kari
+w en dal = долина ; en fjelltopp = вершина ; å krysse = пересекать ; en rute = маршрут ; nedlagt = закрытый, упразднённый ; et ras = обвал, оползень ; å nå fram = добраться ; å legge i vei = отправиться в путь
+s! Stien går [gjennom|forbi|mot] skogen og ut på den andre siden. = Тропа идёт сквозь лес и выходит с другой стороны.
+s Vi gikk [langs|gjennom|under] elva i to timer. = Мы два часа шли вдоль реки.
+s Hun gikk rett [forbi|over|gjennom] meg uten å hilse. = Она прошла прямо мимо меня, не поздоровавшись.
+s Ruta ble [nedlagt|nedlegge|nedla] for tretti år siden. = Маршрут закрыли тридцать лет назад. #-
+s Vi krysset elva [over|forbi|langs] ei smal bru. = Мы перешли реку по узкому мосту.
+t kari | Kjære Polly! / Så du har fått fjellruta! Den gikk gjennom hele Stilledalen, forbi sju gårder og helt opp til Toppen. / For tretti år siden gikk det et ras, og siden har ingen levert post der. Folk må hente brevene sine selv, tre timer med bil. / Den siste postmannen het Halvard. Han forsvant fra yrket samme uke som raset gikk. Ingen vet helt hvorfor. / Ta med ullsokker.
+q Почему закрыли маршрут? | Сошёл обвал | Все уехали из долины | Не хватало денег
+q Что известно о последнем почтальоне? | Он бросил работу в неделю обвала | Он погиб под обвалом | Он переехал в Берген
+@ Idet vi gikk | Именно в тот момент | idet | elg
+w å snuble = споткнуться ; en gren = ветка ; å høre til = относиться, принадлежать ; en støy = шум ; å nærme seg = приближаться ; å stanse = остановиться ; forsiktig = осторожно ; med en gang = сразу
+s! [Idet|Fordi|Selv] jeg snublet, hørte jeg en stemme. = В ту секунду, когда я споткнулся, я услышал голос. #idet
+s Så [snart|fort|lenge] vi nærmet oss, ble det stille. = Как только мы приблизились, стало тихо.
+s Hver gang han ser en bjørn, [stanser han|han stanser|stanse han] helt. = Каждый раз, увидев медведя, он замирает.
+s Så snart regnet ga seg, [gikk vi|vi gikk|gå vi] videre. = Как только дождь утих, мы пошли дальше.
+s Vi må snu [med en gang|på en gang|om en gang]. = Нам надо сразу повернуть обратно. #-
+c Jeg blir med til den første bakken. = Я провожу до первого подъёма.
++ Det sa du ved den forrige bakken også. | Det du sa ved den forrige bakken også. | Глагол второй: det sa du.
+c Hver gang jeg skal snu, kommer det en ny bakke. = Каждый раз, как я собираюсь повернуть, появляется новый подъём.
++ Innrøm det: Du har lyst til å bli med! | Innrøm det: Du har lyst å bli med! | Lyst til å — «til» терять нельзя.
+c Så snart jeg savner stillheten, sier jeg fra. = Как только соскучусь по тишине, скажу.
++ Avtale. Jeg skal prate lite. | Avtale. Jeg skal prate få. | «Мало говорить» — lite, få только для штук.
+@ Hvor langt er det igjen? | Спросить дорогу в горах | gjennom | sau
+w en avstand = расстояние ; omtrent = примерно ; en snarvei = короткий путь ; en omvei = крюк, обход ; å gå seg vill = заблудиться ; et veikryss = развилка, перекрёсток ; et skilt = указатель ; en høyde = высота
+s! Vi har gått oss [vill|vilt|ville]. = Мы заблудились. #-
+s Det er [omtrent|imot|innen] fem kilometer igjen. = Осталось примерно пять километров. #-
+s Vi tok en [omvei|omveien|omveier] på grunn av raset. = Из-за обвала мы сделали крюк. #-
+s Følg skiltet og gå [mot|uten|siden] vannet. = Идите по указателю в сторону озера.
+s Kjenner du en [raskere|raskt|raskest] vei? = Знаешь дорогу побыстрее? #enn
+c Skiltet peker rett inn i ei myr. = Указатель показывает прямо в болото.
++ Har noen snudd på det? | Har noen snudde på det? | После har — snudd.
+c Jeg klødde meg på det i går. = Я вчера об него чесалась.
++ Så det er derfor vi har gått oss vill! | Så det er derfor har vi gått oss vill! | Здесь порядок прямой: derfor vi har.
+c Se det positivt: Myrgress er en delikatesse. = Смотри на это позитивно: болотная трава — деликатес.
++ Vi får gå tilbake til veikrysset. | Vi får går tilbake til veikrysset. | После får голый глагол: gå.
+@ Fem timer senere | Рассказ о трудном дне | idet | troll
+w utslitt = измотанный ; gjennomvåt = насквозь мокрый ; et gnagsår = мозоль ; å klage = жаловаться ; å gi seg = сдаваться, прекращаться ; lettelse = облегчение ; å orke = быть в силах ; en opplevelse = приключение, впечатление
+s! Jeg [orker|orke|orket] ikke mer. = Я больше не могу. #pres
+s Da regnet [ga seg|gi|gir], var vi gjennomvåte. = Когда дождь прекратился, мы были мокрые насквозь. #sterk
+s Så snart jeg tok av meg skoene, [kjente jeg|jeg kjente|kjenne jeg] smerten. = Как только я снял ботинки, я почувствовал боль.
+s For en [lettelse|lettelsen|lettelser]! = Какое облегчение! #-
+s Hun er [utslitt|utslite|utsliter], men fornøyd. = Она измотана, но довольна. #-
+t troll | Kjære Polly! / Dette er det tredje brevet mitt i livet. Jeg skriver fortere nå, bare to dager. / Idet jeg leste adressen «Stilledalen», ble jeg kald i ryggen. Jeg kjente Halvard! Han gikk over brua mi hver mandag i tolv år, og han hilste alltid. / Den siste gangen hilste han ikke. Han bar to sekker opp, men bare én ned. / Jeg har tenkt på den andre sekken i tretti år. / Hilsen Troll, nattsorterer
+q Чем последний раз Халварда отличался от других? | Он не поздоровался и вернулся с одним мешком | Он шёл ночью | Он нёс чемодан
+q Сколько теперь Тролль пишет письмо? | Два дня | Четыре дня | Один час
+@ Den første hytta | Наконец под крышей | gjennom | pelle
+w ei hytte = хижина, домик в горах ; en peis = камин ; ved = дрова ; å fyre = топить ; et krus = кружка ; å tørke = сушить ; en gjestebok = гостевая книга ; et tak over hodet = крыша над головой
+s! Vi kom [fram|fremme|framover] rett før det ble mørkt. = Мы добрались прямо перед темнотой. #inne
+s Kan du hente mer [ved|veden|vedene]? = Можешь принести ещё дров? #-
+s Klærne henger til [tørk|tørr|tørke] foran peisen. = Одежда сушится у камина. #-
+s Alle gjester må skrive navnet sitt i [gjesteboka|gjestebok|gjestebøker]. = Все гости должны записать своё имя в гостевую книгу. #best
+s Vinden blåste rett [gjennom|langs|mot] veggene. = Ветер дул прямо сквозь стены.
+t pelle | Side 14 i gjesteboka: / «Vi kom hit i storm. Så snart vi åpnet døra, fløy lua mi inn i peisen. Vi hadde fisk til middag, som vanlig. Pelle.» / Side 15: «Vi gikk gjennom snø opp til magen. Verdt det. Ingrid og Halvard, februar 1994.» / Side 16 er revet ut. / Side 17: «Hvem har revet ut side 16? Hilsen neste gjest.»
+q Что странно в гостевой книге? | Вырвана страница | Нет дат | Все записи сделал Пелле
+q Кто был в хижине в феврале 1994 года? | Ингрид и Халвард | Пелле с сестрой | Никто
+o Расскажите о дороге, которую запомнили: куда шли, что случилось, что вы почувствовали в конце. | I fjor gikk vi langs kysten i fem timer. Så snart vi hadde begynt, kom regnet. Vi gikk oss vill i skogen. Da vi endelig kom fram, var vi gjennomvåte, men lykkelige.
+# Хижина | договориться о правилах общей жизни и объяснить, как что-то сделать
+R utenaa | «Не сделав» — uten å, «тем, что» — ved å, «вместо того чтобы» — i stedet for å. | Han gikk uten å si noe. = Он ушёл, ничего не сказав. ; Du sparer strøm ved å slå av lyset. = Ты экономишь электричество, выключая свет. | По-русски деепричастие, по-норвежски предлог + å + глагол.
+R burde | Bør — «следует», burde — «следовало бы», мягче. | Du burde hvile litt. = Тебе бы немного отдохнуть. ; Vi burde snu. = Нам бы повернуть. | Burde звучит как совет, а не приказ. После них голый глагол.
+@ Hytteregler | Правила дома | burde | nisse
+w en regel = правило ; å følge = соблюдать, следовать ; oppvask = мытьё посуды ; å rydde etter seg = убирать за собой ; å bytte på = делать по очереди ; hensyn = внимание к другим ; tillatt = разрешённый ; å la være = не делать, воздержаться
+s! Alle må rydde [etter|for|på] seg. = Все должны убирать за собой. #-
+s Du [burde|burdet|børe] ta oppvasken i dag. = Тебе бы сегодня помыть посуду.
+s Vi må ta [hensyn|hensynet|hensyner] til de andre. = Надо считаться с остальными. #-
+s Kan du la [være|vær|er] å synge om natten? = Можешь не петь по ночам? #-
+s Vi [bytter|bytte|byttet] på å lage mat. = Мы готовим по очереди. #pres
+t nisse | HYTTEREGLER, skrevet av en som aldri er på hytta / Rydd etter deg. Du er ikke en bjørn. Hvis du er en bjørn: Rydd likevel. / Den som tar den siste veden, burde hente ny. / Det er ikke tillatt å snakke om jobben etter klokka åtte. / Ta hensyn til dem som sover, særlig hvis de er små og bor på loftet. / La være å flytte på grøten. Den står der den står av en grunn.
+q Кто должен принести новые дрова? | Тот, кто взял последние | Самый младший | Ниссе
+q О чём нельзя говорить после восьми? | О работе | О каше | О медведях
+@ Uten å si noe | Как это сделано | utenaa | elg
+w å tenne opp = разжечь (огонь) ; en fyrstikk = спичка ; å spare på = беречь ; å oppføre seg = вести себя ; å la merke til = замечать ; et vedskjul = дровяной сарай ; å bidra = вносить вклад ; en tjeneste = услуга
+s! Han hentet ved uten [å|at|og] si noe. = Он принёс дров, ничего не говоря.
+s Vi holder varmen [ved|uten|til] å fyre i peisen. = Мы держим тепло, топя камин.
+s I [stedet|sted|steder] for å klage kan du hjelpe. = Вместо того чтобы жаловаться, можешь помочь.
+s Hun gikk uten å [lukke|lukker|lukket] døra. = Она ушла, не закрыв дверь.
+s La du [merke|merket|merker] til lyden? = Ты заметил этот звук? #-
+c Du har fylt hele vedskjulet uten å si noe! = Ты заполнил весь сарай дровами, ничего не сказав!
++ Tusen takk! Kan jeg gjøre deg en tjeneste? | Tusen takk! Kan jeg gjør deg en tjeneste? | После kan — gjøre.
+c Du kan takke meg ved å ikke takke meg. = Ты можешь отблагодарить меня, не благодаря.
++ Greit. Da sitter vi her uten å snakke. | Greit. Da sitter vi her uten å snakker. | После å — без -r: snakke.
+c Én ting til: Det var hyggelig. Ikke si det videre. = И ещё одно: было приятно. Никому не говори.
++ Jeg går uten å si det til noen. | Jeg går uten si det til noen. | После uten перед глаголом нужно å.
+@ Hvem tar oppvasken? | Поделить дела | burde | sau
+w en oppgave = обязанность, задача ; rettferdig = справедливый ; en liste = список ; å fordele = распределять ; enig om = договорились о ; å slippe = избежать, не делать ; tur = очередь ; en unnskyldning = отговорка, извинение
+s! Hvem sin [tur|turen|turer] er det i dag? = Чья сегодня очередь? #-
+s Vi ble [enige|enighet|enigt] om en liste. = Мы договорились о списке. ~ Vi ble enig om en liste. #adj
+s Jeg [slapp|slippe|slippet] å vaske opp i går. = Мне вчера не пришлось мыть посуду. #sterk
+s Du burde [spørre|spør|spurte] først. = Тебе следовало бы сначала спросить.
+s Vi fordeler oppgavene [ved|uten|om] å trekke lodd. = Мы делим обязанности, бросая жребий. #utenaa
+c Det er min tur, men jeg er allergisk mot oppvaskmiddel. = Моя очередь, но у меня аллергия на средство для посуды.
++ Det var en dårlig unnskyldning. | Det var et dårlig unnskyldning. | Слова на -ing: en unnskyldning.
+c Jeg kan slikke tallerkenene i stedet. = Могу вместо этого вылизать тарелки.
++ Du burde heller hente vann. | Du burde heller henter vann. | После burde — hente.
+c Elva er langt borte, og gresset er så nært … = Река далеко, а трава так близко…
++ Alle bidrar, også du. | Alle bidra, også du. | Настоящее время: bidrar.
+@ Slik gjør du det | Пошаговая инструкция | utenaa | maake
+w en framgangsmåte = порядок действий ; å skru = закручивать ; et verktøy = инструмент ; å feste = закреплять ; tett = плотный, без щелей ; et rør = труба ; å lekke = протекать ; å sørge for = позаботиться о
+s! Taket [lekker|lekke|lekt]. = Крыша протекает. #pres
+s Fest platen ved å [skru|skrur|skrudd] den fast. = Закрепи лист, прикрутив его.
+s Sørg [for|på|med] at alt er tett. = Проследи, чтобы всё было плотно. #-
+s Ikke klatre opp uten å [ha|har|hatt] på deg tau. = Не залезай, не надев верёвку.
+s Du burde [bruke|bruker|brukt] riktig verktøy. = Тебе бы взять правильный инструмент. #burde
+t maake | Radio Skrik: Slik fikser du et tak! / Først klatrer du opp uten å se ned. Så finner du hullet ved å vente på regn. / I stedet for å kjøpe verktøy kan du låne av naboen. Ikke si at det var jeg som sa det. / Fest platen godt. Sørg for at ingen måke sitter under. / Til slutt spiser du en vaffel. Uten den holder ikke taket.
+q Как найти дырку? | Дождаться дождя | Посветить фонарём | Спросить соседа
+q Что нужно под конец? | Съесть вафлю | Вернуть инструмент | Покрасить крышу
+@ Sekken under gulvet | Находка | utenaa | kari
+w en planke = доска ; å skjule = скрывать ; støvete = пыльный ; å tilhøre = принадлежать ; et poststempel = почтовый штемпель ; uåpnet = нераспечатанный ; å nøle = колебаться ; et bevis = доказательство
+s! Under gulvet lå det en [støvete|støvet|støv] sekk. = Под полом лежал пыльный мешок. #-
+s Hvem [tilhører|tilhøre|tilhørt] sekken? = Кому принадлежит мешок? #pres
+s Hun åpnet sekken uten å [nøle|nøler|nølte]. = Она открыла мешок не колеблясь.
+s Noen hadde [skjult|skjuler|skjule] den med vilje. = Кто-то нарочно его спрятал. #fortid2
+s Vi [burde|børe|burdet] ringe postkontoret. = Нам бы позвонить на почту. #burde
+t kari | Polly! / Jeg leste meldingen din tre ganger uten å tro det. Tolv uåpnede brev fra 1994, under gulvet i en hytte! / Du spør hva du burde gjøre. Regelen er enkel: Et brev tilhører den som det er skrevet til. Det gjelder også etter tretti år. / Så i stedet for å sende dem hit burde du levere dem selv. / Vær forsiktig. Noen av svarene har folk ventet på halve livet. / Kari
+q Что нашли под полом? | 12 нераспечатанных писем | Деньги | Карту
+q Что советует Кари? | Доставить письма адресатам | Отправить ей | Прочитать их
+o Объясните, как вы делаете что-то руками (печь, чинить, рисовать): по шагам, с uten å и ved å. | Jeg lager ramme til bildet uten å bruke lim. Først måler jeg. Så skjærer jeg treet. Jeg fester hjørnene ved å bruke små spiker. Du burde sørge for at alt er rett.
+# Карта Стилледала | рассказать историю места и понять текст о прошлом
+R blipass | «Был построен» — ble + форма на -t/-d; кем — av. | Huset ble bygget i 1880. = Дом был построен в 1880 году. ; Brevet ble skrevet av Ingrid. = Письмо было написано Ингрид. | Det ble bygget — событие, det er bygget — уже готово и стоит.
+R aarstall | «В 1800-е годы» — på 1800-tallet, «в 1994-м» — i 1994, «с тех пор» — siden da. | på 1990-tallet = в девяностые ; helt siden 1994 = с самого 1994 года | С годом — i, с десятилетием и веком — på.
+@ Da veien ble bygget | История дороги | blipass | troll
+w å bygge = строить ; et århundre = век ; en innbygger = житель ; å grunnlegge = основать ; en bygd = сельское поселение ; å ødelegge = разрушить ; å erstatte = заменить ; et minnesmerke = памятник
+s! Kirken ble [bygget|bygge|bygger] på 1700-tallet. = Церковь построили в XVIII веке.
+s Brua ble [ødelagt|ødela|ødelegge] av raset. = Мост был разрушен обвалом.
+s Veien [ble|blir|bli] åpnet i 1921. = Дорогу открыли в 1921 году.
+s Den gamle skolen er [erstattet|erstatter|erstatte] av en ny. = Старую школу заменила новая.
+s Bygda har to hundre [innbyggere|innbygger|innbyggerer]. = В посёлке двести жителей. #flere
+c Brua i Stilledalen ble bygget av onkelen min. = Мост в Стилледале построил мой дядя.
++ Er den fortsatt i bruk? | Er det fortsatt i bruk? | Bru — en/ei-слово: den.
+c Den ble tatt av raset. Han snakker ikke om det. = Его снёс обвал. Он об этом не говорит.
++ Kan den bygges opp igjen? | Kan den bygger opp igjen? | «Может быть построен» — kan bygges.
+c Hvis noen spør ham pent. Troll elsker å bli spurt. = Если его вежливо попросить. Тролли любят, когда их просят.
++ Da skriver vi til ham sammen. | Da vi skriver til ham sammen. | Глагол второй: da skriver vi.
+@ På nittitallet | Как было раньше | aarstall | kari
+w et tiår = десятилетие ; den gangen = в то время ; en telefonkiosk = телефонная будка ; å pleie å = иметь обыкновение ; dagens = сегодняшний ; utvikling = развитие ; å gå tapt = быть утраченным ; bemerkelsesverdig = примечательный
+s! Vi [pleide|pleier|pleid] å skrive brev den gangen. = Тогда мы обычно писали письма. #pret
+s [På|I|Under] 1990-tallet bodde det 300 mennesker her. = В девяностые здесь жило 300 человек.
+s Butikken har vært stengt [siden|for|fra] 1994. = Магазин закрыт с 1994 года.
+s Mange tradisjoner har gått [tapt|tape|taper]. = Многие традиции утрачены. #-
+s Raset gikk [i|på|om] 1994. = Обвал сошёл в 1994 году.
+t kari | Fra lokalhistorien: Stilledalen før og nå / På 1970-tallet hadde dalen skole, butikk og to kafeer. Postmannen kom hver mandag, og folk pleide å stå ved porten og vente. / I april 1994 ble veien ødelagt av et ras. Ingen ble skadet, men dalen ble delt i to. / Siden da har familier på hver side av raset nesten ikke snakket sammen. Det begynte som en krangel om hvem som skulle betale for veien. / I dag er det få som husker hva de egentlig var uenige om.
+q Из-за чего поссорились жители? | Кто заплатит за дорогу | Где поставить почту | Кто виноват в обвале
+q Что стало с долиной? | Она разделилась на две части | Её затопило | Все уехали
+@ Det første brevet | Первый адресат | blipass | nisse
+w en mottaker = адресат ; en arving = наследник ; å gjenkjenne = узнавать ; håndskrift = почерк ; gulnet = пожелтевший ; å røre = трогать ; skjebne = судьба ; et løfte = обещание
+s! Brevet ble aldri [levert|leverer|levere]. = Письмо так и не доставили.
+s Han [gjenkjente|gjenkjenner|gjenkjenne] håndskriften med en gang. = Он сразу узнал почерк. #pret
+s Brevet er skrevet [av|fra|med] en gammel venn. = Письмо написано старым другом.
+s Hun ble [rørt|røre|rører] til tårer. = Она растрогалась до слёз. #-
+s Et løfte skal [holdes|holder|holde]. = Обещание надо сдержать. #spass
+c Hvem er på døra? Selger dere noe? = Кто там? Вы что-то продаёте?
++ Nei, jeg har et brev som ble sendt i 1994. | Nei, jeg har et brev som ble sende i 1994. | После ble — sendt.
+c Det er fra bror min … Han er død nå. = Это от моего брата… Его уже нет.
++ Jeg er lei for det. Vil du være alene? | Jeg er lei på det. Vil du være alene? | «Мне жаль» — lei for det.
+c Nei, bli. «Kjære Tor, gjerdet er ditt. Jeg tok feil.» = Нет, останься. «Дорогой Тур, забор твой. Я ошибся».
++ Han ville si unnskyld. | Han vil sa unnskyld. | «Хотел сказать» — ville si.
+@ Et gammelt bilde | Рассмотреть и предположить | aarstall | pelle
+w et fotografi = фотография ; antakelig = вероятно ; en bakgrunn = задний план ; å stamme fra = происходить из ; svart-hvitt = чёрно-белый ; en uniform = форма ; tilbakeholden = сдержанный ; å skimte = едва различать
+s! Bildet [stammer|stamme|stammet] fra 1960-tallet. = Снимок относится к шестидесятым. #pres
+s I [bakgrunnen|bakgrunn|bakgrunner] ser vi kirken. = На заднем плане видна церковь. #best
+s Det er [antakelig|antakelige|antatt] tatt om vinteren. = Вероятно, снято зимой. #-
+s Bildet ble tatt [av|fra|på] en ukjent fotograf. = Снимок сделал неизвестный фотограф. #blipass
+s Hun har jobbet her helt [siden|for|fra] åttitallet. = Она работает здесь с самых восьмидесятых.
+c Se på dette! Det ble tatt i 1993. = Посмотри! Это снято в 1993-м.
++ Er det Halvard i uniform? | Er den Halvard i uniform? | «Это …?» о человеке — er det.
+c Ja, og dama ved siden av er antakelig Ingrid. = Да, а дама рядом — видимо, Ингрид.
++ De ser forelsket ut. | De ser forelsket på. | «Выглядят» — ser … ut.
+c På tuppen av støvelen hans sitter det en lunde! = А на носке его сапога сидит тупик!
++ Er det bestefaren din? | Er det bestefaren sin? | «Твой» — din.
+@ Dalen som ble delt | Две стороны одной истории | blipass | sau
+w en side = сторона ; en konflikt = конфликт ; å skylde på = винить (кого-то) ; en myndighet = власти, ведомство ; å forsones = примиряться ; stahet = упрямство ; en grense = граница ; å love = обещать
+s! De [skylder|skylde|skyldt] på hverandre. = Они винят друг друга. #pres
+s Dalen ble [delt|deler|dele] i to. = Долину разделило надвое.
+s Ingen på denne siden [vil|vilje|ville] gi seg. = Никто на этой стороне не хочет уступать. #vil
+s Myndighetene [lovet|lover|lovt] en ny vei allerede i 1995. = Власти обещали новую дорогу ещё в 1995 году. #pret
+s Konflikten ble aldri [løst|løser|løse]. = Конфликт так и не был решён.
+t sau | Dagbok, dag 6 / Jeg har spist på begge sider av raset. Gresset smaker nøyaktig likt. / På østsiden ble jeg fortalt at folk på vestsiden er sta. På vestsiden ble jeg fortalt det samme om østsiden. / Begge serverte vafler. Begge spurte forsiktig hvordan det gikk med de andre. / Jeg er bare en sau, men jeg tror at de savner hverandre.
+q Чем отличается трава на двух сторонах? | Ничем | На востоке вкуснее | На западе её нет
+q Что заметила Овца? | Обе стороны спрашивают друг о друге | Все злые | Никто её не кормит
+o Расскажите историю дома, улицы или города: когда построено, что изменилось, что помнят люди. | Huset vårt ble bygget på 1930-tallet. Under krigen ble taket ødelagt. Siden da er mye forandret. Bestemor pleide å fortelle at det var butikk i første etasje.
+# Перевал | предупредить о риске и договориться, что делать, если что-то пойдёт не так
+R medmindre | «Если только не» — med mindre, «на случай если» — i tilfelle, «при условии что» — så lenge. | Vi går, med mindre det stormer. = Идём, если только не будет шторма. ; Ta med lue i tilfelle det blir kaldt. = Возьми шапку на случай, если похолодает. | В med mindre уже есть «не»: второе ikke не нужно.
+R skulleha | «Надо было» — burde ha / skulle ha + готовая форма. | Vi burde ha snudd. = Надо было повернуть. ; Jeg skulle ha ringt. = Мне надо было позвонить. | Сожаление о прошлом. Ha часто проглатывают: burde snudd.
+@ I tilfelle storm | План Б | medmindre | elg
+w en storm = буря ; en risiko = риск ; et varsel = предупреждение ; å forberede seg = готовиться ; førstehjelp = первая помощь ; et tau = верёвка ; et nødnummer = номер экстренной службы ; å avgjøre = решать
+s! Ta med ekstra klær i [tilfelle|tilfellet|tilfeller] det blir kaldt. = Возьми запасную одежду на случай, если похолодает.
+s Vi går i morgen, med [mindre|minst|minde] det stormer. = Идём завтра, если только не будет бури.
+s Det er trygt så [lenge|langt|snart] vi holder sammen. = Безопасно, пока мы держимся вместе.
+s Har du [forberedt|forberede|forbereder] deg? = Ты подготовился? #perf
+s Værmeldingen avgjør om vi [går|gå|gikk] eller venter. = Прогноз решит, пойдём мы или подождём. #pres
+c Jeg har med tau, kart, sovepose og en stein. = У меня верёвка, карта, спальник и камень.
++ Hvorfor en stein? | Hvorfor et stein? | Камень — en stein.
+c I tilfelle vi møter noen som vil småprate. = На случай, если встретим желающих поболтать.
++ Du kaster den vel ikke? | Du kaster den vel ingen? | «Ты ведь не…» — vel ikke.
+c Nei, jeg gir dem den. Da blir de forvirret og går. = Нет, я им его вручаю. Они теряются и уходят.
++ Genialt, så lenge det virker. | Genialt, så langt det virker. | «Пока, при условии» — så lenge.
+@ Vi burde ha snudd | Сожалеем о сделанном | skulleha | sau
+w å undervurdere = недооценивать ; å innse = осознать ; et feiltrinn = неверный шаг ; å fryse på = замёрзнуть ; tåke = туман ; sikt = видимость ; for seint = слишком поздно ; å holde seg = держаться, оставаться
+s! Vi burde ha [snudd|snu|snudde] før. = Нам надо было повернуть раньше.
+s Jeg skulle [ha|har|hadde] hørt på deg. = Надо было тебя послушать.
+s Hun burde ha [tatt|tok|ta] med hansker. = Ей надо было взять перчатки.
+s Vi [undervurderte|undervurderer|undervurdere] været. = Мы недооценили погоду. #pret
+s I tåka var det nesten ingen [sikt|sikten|sikter]. = В тумане почти не было видимости. #-
+t sau | Liste over ting jeg burde ha gjort annerledes / 1. Jeg burde ha spist mindre før bakken. / 2. Jeg skulle ha hørt på Elg da han sa «nei». Han sier det så sjelden. Eller så ofte. Uansett. / 3. Vi burde ha tatt med mer ull. Ja, jeg vet det. / 4. Jeg skulle ikke ha sagt til tåka at den ikke skremte meg. / 5. Alt gikk bra til slutt, så kanskje jeg ikke burde ha skrevet denne lista.
+q Что сказал Лось? | «Нет» | «Идём» | Ничего
+q Чем всё кончилось? | Хорошо | Пришлось вызывать спасателей | Овца заболела
+@ Ring hvis noe skjer | Экстренный звонок | medmindre | maake
+w en redningsmann = спасатель ; skadet = травмированный ; bevisstløs = без сознания ; en posisjon = местоположение ; å vente på = ждать ; et helikopter = вертолёт ; å holde ut = выдержать ; rolig = спокойный
+s! Er noen [skadet|skade|skader]? = Кто-нибудь ранен? #-
+s Ikke flytt ham, med mindre det er helt [nødvendig|nødvendige|nødt]. = Не двигайте его, если только это не совершенно необходимо. #-
+s Bli der dere er så lenge dere kan [holde|holder|holdt] varmen. = Оставайтесь на месте, пока можете сохранять тепло. #kan
+s Kan du beskrive hvor [dere er|er dere|dere være]? = Можете описать, где вы? #om
+s Vi burde ha [ringt|ringer|ringte] tidligere. = Надо было позвонить раньше. #skulleha
+c Fjellredningen, hva har skjedd? = Горные спасатели, что случилось?
++ Vennen min har falt og kan ikke gå. | Vennen min har falle og kan ikke gå. | После har — falt.
+c Er han ved bevissthet? = Он в сознании?
++ Ja, han klager på maten. | Ja, han klager maten. | Жаловаться «на» — klage på.
+c Skrik, da er han frisk! Hvor er dere? = Кря, значит здоров! Где вы?
++ Ved den gamle brua, rett under Rasskaret. | Ved den gamle brua, rett ned Rasskaret. | «Под» — under.
+@ Hva ville du ha gjort? | Обсудить решение | skulleha | nisse
+w en avgjørelse = решение ; fornuftig = разумный ; å ta sjansen = рискнуть ; erfaren = опытный ; å stole på = доверять ; magefølelse = чутьё ; å angre på = жалеть о ; en konsekvens = последствие
+s! Det var en [fornuftig|fornuftige|fornuft] avgjørelse. = Это было разумное решение. #adj
+s Jeg [angrer|angre|angret] på at jeg tok sjansen. = Я жалею, что рискнул. #pres
+s Hva ville du ha [gjort|gjorde|gjøre]? = Что бы ты сделал? #skulleha
+s Man bør stole [på|i|til] magefølelsen. = Стоит доверять чутью. #-
+s Du skulle ha [spurt|spurte|spør] en erfaren person. = Тебе надо было спросить опытного человека.
+t nisse | Kjære Polly! / Du spør hva jeg ville ha gjort. Jeg ville ha blitt hjemme. Det er alltid mitt svar, og jeg har aldri gått meg vill. / Men jeg har heller aldri sett Stilledalen. Noen ganger ligger jeg på loftet og lurer på om det var en fornuftig avgjørelse, eller bare en vane. / Ta sjansen når magefølelsen sier ja, og snu når knærne sier nei. / Ullsokkene i pakken er dine, med mindre de er for store. Da er de til Elg.
+q Что Ниссе говорит о своей жизни дома? | Сомневается, было ли это решением или привычкой | Жалеет, что не построил дом | Доволен и не сомневается
+q Кому носки, если велики? | Лосю | Овце | Троллю
+@ Over raset | Через обвал | medmindre | troll
+w en stein = камень ; å balansere = удерживать равновесие ; et fotfeste = опора для ноги ; å gi etter = поддаться, осесть ; motsatt = противоположный ; å våge = осмелиться ; mot = смелость, мужество ; å puste ut = выдохнуть
+s! Jeg [våger|våge|våget] ikke å se ned. = Я не решаюсь посмотреть вниз. #pres
+s Steinen [ga|gir|gi] etter under foten min. = Камень поддался у меня под ногой. #sterk
+s Han sto på [motsatt|motsatte|mot] side. = Он стоял на противоположной стороне. #-
+s Vi krysser nå, med mindre noen [er|være|vær] redd. = Переходим сейчас, если только никто не боится.
+s Det krever [mot|motet|modig] å si unnskyld. = Чтобы извиниться, нужна смелость. #-
+c Halvard gikk denne veien med to sekker. = Халвард шёл здесь с двумя мешками.
++ Hvorfor lot han den ene være igjen? | Hvorfor lot han den ene er igjen? | После lot голый глагол: være.
+c Kanskje det lå noe i den som var tyngre enn brev. = Может, в нём было что-то тяжелее писем.
++ Ett av brevene er fra Ingrid. Til ham. | Et av brevene er fra Ingrid. Til hun. | «Ему» — til ham.
+c Å. Da skjønner jeg hvorfor han ikke hilste. = А. Тогда понятно, почему он не поздоровался.
++ Han burde ha åpnet det. | Han burde ha åpne det. | После ha — åpnet.
+o Расскажите о решении, о котором жалеете или которым гордитесь: что случилось и что надо было сделать. | I fjor gikk vi over fjellet i tåke. Vi burde ha snudd, men vi ville ikke gi oss. Heldigvis hadde vi med tau i tilfelle noe skjedde. Neste gang stoler jeg på magefølelsen.
+# Усадьбы долины | рассказать о людях и о том, как они живут
+R degamle | «Старики», «больной» — признак без предмета: de gamle, den syke. | de unge = молодёжь ; den gamle = старик ; det beste = лучшее | Как и перед предметом: хвост -e.
+R sitterog | «Сижу и читаю»: sitte og, stå og, drive og + глагол. | Hun sitter og leser. = Она сидит и читает. ; De drev og malte. = Они как раз красили. | Оба глагола в одном времени: satt og leste.
+@ De gamle på gården | Старшие | degamle | kari
+w en gård = усадьба, хутор ; de eldre = пожилые люди ; de unge = молодёжь ; slekt = род, родня ; å arve = наследовать ; å drive = вести (хозяйство) ; en generasjon = поколение ; ensomhet = одиночество
+s! De [unge|ung|ungt] flytter til byen. = Молодёжь уезжает в город.
+s De [eldre|eldst|gammel] husker raset godt. = Пожилые хорошо помнят обвал.
+s Gården har vært i slekta i fem [generasjoner|generasjon|generasjonene]. = Усадьба в роду уже пять поколений. #flere
+s Hun [arvet|arver|arve] huset etter bestemoren sin. = Она унаследовала дом от бабушки. #pret
+s Det [viktigste|viktigere|viktig] er å snakke sammen. = Самое важное — разговаривать.
+c På denne gården bor det tre generasjoner. = На этом хуторе живут три поколения.
++ Går det bra mellom de gamle og de unge? | Går det bra mellom de gamle og de ung? | «Молодые» — de unge.
+c Ja, så lenge ingen rører kaffekoppen til bestefar. = Да, пока никто не трогает дедушкину чашку.
++ Jeg har et brev til den eldste. | Jeg har et brev til den eldre. | «Самый старший» — eldste.
+c Da må du rope. Han hører bare det han vil. = Тогда кричи. Он слышит только то, что хочет.
++ Akkurat som sauen vår. | Akkurat som sauen våre. | Овца одна: vår.
+@ Hun sitter og strikker | Чем заняты прямо сейчас | sitterog | sau
+w en gyngestol = кресло-качалка ; en genser = свитер ; å stelle = ухаживать, возиться ; et fjøs = хлев ; å mate = кормить ; å melke = доить ; en høne = курица ; ivrig = увлечённый
+s! Hun sitter og [strikker|strikke|strikket] foran peisen nå. = Она сейчас сидит и вяжет у камина.
+s Da vi kom, sto han og [melket|melker|melke] kua. = Когда мы пришли, он доил корову.
+s De driver og [maler|male|malt] huset. = Они как раз красят дом.
+s Barna satt og [ventet|venter|vente] på bussen. = Дети сидели и ждали автобус.
+s Kan du [mate|mater|matet] hønene? = Можешь покормить кур? #kan
+t sau | Brev hjem / Jeg bor midlertidig i et fjøs. Alle er veldig hyggelige, bortsett fra høna Berit. / Hver morgen står jeg og ser utover dalen. Så ligger jeg og tenker. Om kvelden sitter kona på gården og strikker, og jeg ligger og håper at det ikke er min familie. / Hun har strikket en genser til Elg. Den har fire armer. / De unge på gården driver og lager en film om meg. Jeg spiller hovedrollen, og hesten er sjalu.
+q Чего опасается Овца вечером? | Что вяжут из её родни | Что её продадут | Что придёт волк
+q Почему у свитера четыре рукава? | Он для Лося | Вязальщица ошиблась | Он для коня
+@ Livet på landet | Город или село | degamle | elg
+w landet = село, деревня ; et byliv = городская жизнь ; en fordel = преимущество ; avhengig av = зависящий от ; et fellesskap = сообщество, чувство общности ; selvforsynt = на самообеспечении ; å pendle = ездить на работу издалека ; et tilbud = предложение, выбор услуг
+s! På [landet|land|landene] kjenner alle hverandre. = В деревне все друг друга знают. #-
+s Vi er [avhengige|avhenge|avhengigt] av bil. = Мы зависим от машины. ~ Vi er avhengig av bil. #adj
+s Hun [pendler|pendle|pendlet] to timer hver dag. = Она каждый день тратит два часа на дорогу до работы. #pres
+s Det [verste|verre|vond] er de lange vintrene. = Хуже всего долгие зимы.
+s Fellesskapet er [sterkere|sterk|sterkest] enn i byen. = Чувство общности сильнее, чем в городе. #enn
+t elg | De spør om jeg foretrekker by eller land. / I byen er det mange mennesker som ikke hilser. Det er en fordel. / På landet er det få mennesker, men alle hilser, og så spør de om moren din. / Det beste er stedet mellom: der veien slutter og skogen begynner, og der noen har satt en benk. / Sitter du og leser dette på en benk? Flytt deg litt. Jeg kommer snart.
+q Что Лосю нравится в городе? | Там не здороваются | Там много кафе | Там светло
+q Какое место для него лучшее? | Где кончается дорога и начинается лес | Центр города | Хутор
+@ En du ikke glemmer | Портрет человека | sitterog | nisse
+w et inntrykk = впечатление ; værbitt = обветренный ; en latter = смех ; å utstråle = излучать ; beskjeden = скромный ; livlig = живой, бойкий ; en personlighet = личность ; å minne om = напоминать
+s! Hun gjorde sterkt [inntrykk|inntrykket|inntrykker] på meg. = Она произвела на меня сильное впечатление. #-
+s Han [minner|minne|minnet] meg om bestefar. = Он напоминает мне дедушку. #pres
+s Hun er både [beskjeden|beskjedent|beskjedne] og livlig. = Она и скромная, и живая. #adj
+s Han pleide å [sitte|sitter|satt] og fortelle historier. = Он, бывало, сидел и рассказывал истории.
+s Den [gamle|gammel|gammelt] hadde en varm latter. = У старика был тёплый смех. #degamle
+c Fortell om hun Ingrid. Hvordan er hun? = Расскажи про эту Ингрид. Какая она?
++ Værbitt, livlig, og hun ler med hele ansiktet. | Værbitt, livlig, og hun le med hele ansiktet. | Настоящее время: ler.
+c Har hun mann? = Муж есть?
++ Nei. Hun sitter og ser mot Toppen om kvelden. | Nei. Hun sitter og se mot Toppen om kvelden. | Оба глагола в одном времени: sitter og ser.
+c Hm. Jeg er gammel, men ikke dum. = Хм. Я старый, но не глупый.
++ Du tror også at det er på grunn av ham. | Du tror også at er det på grunn av ham. | После at порядок прямой: det er.
+@ Kaffe hos Ingrid | Разговор за кофе | sitterog | kari
+w å skjenke = наливать ; en påtår = добавка кофе ; å tie = молчать ; å nevne = упомянуть ; å bli stille = замолчать ; et blikk = взгляд ; å skifte tema = сменить тему ; en følelse = чувство
+s! Vil du ha en [påtår|påtåren|påtårer]? = Хочешь ещё кофе? #-
+s Hun ble [stille|stilt|stillen] da jeg nevnte Halvard. = Она замолчала, когда я упомянула Халварда. #-
+s Vi satt og [drakk|drikker|drikke] kaffe hele kvelden. = Мы весь вечер сидели и пили кофе.
+s Han [skiftet|skifter|skifte] tema med en gang. = Он сразу сменил тему. #pret
+s Jeg fikk [følelsen|følelse|følelser] av at hun ventet på noe. = У меня появилось чувство, что она чего-то ждёт. #best
+t kari | Fra Pollys notatbok / Ingrid driver den siste kafeen i dalen. Hun skjenket kaffe uten å spørre, og så satt vi og snakket om vær, vei og vafler. / Da jeg nevnte Halvard, ble hun stille. Så sa hun: «Han bor på Toppen. Han kommer ned to ganger i året. Vi hilser.» / «Bare hilser?» spurte jeg. / «Jeg stilte ham et spørsmål en gang, i et brev», sa hun. «Han svarte aldri.» / Jeg satt og holdt i sekken og visste ikke hva jeg burde si.
+q Почему Полли растерялась? | Письмо Ингрид лежало в её мешке недоставленным | Она забыла имя | Кофе был плохой
+q Что думает Ингрид? | Что Халвард не захотел ответить | Что письмо потеряли | Что он уехал
+o Опишите человека, которого трудно забыть: как выглядит, чем обычно занят, что вы чувствуете рядом. | Naboen min er over åtti år. Hun er beskjeden, men livlig. Om morgenen sitter hun og drikker kaffe ved vinduet. De unge i huset elsker å høre historiene hennes. Hun minner meg om bestemor.

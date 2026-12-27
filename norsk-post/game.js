@@ -27,24 +27,30 @@ const mark = (x, got) => `<span class="mk ${got ? '' : 'no'}" style="--c:${x[4]}
 const show = h => { app.innerHTML = h; scrollTo(0, 0); };
 const on = (q, f) => app.querySelectorAll(q).forEach((b, i) => b.onclick = e => f(b, i, e));
 
+/* уровень — 121 сумка подряд: 20 улиц по 6 остановок и экзамен */
+const PER = 121, NL = Math.floor(BAGS.length / PER), lvOf = b => Math.min(NL - 1, b / PER | 0), code = l => LEVELS[l][0];
+const street = b => lvOf(b) * 20 + (b % PER / 6 | 0), cake = (l, trial) => Cake.open(app, {level:code(l), name:S.name, trial, rename:n => { S.name = n; save(); }, done:home});
+
 /* ---------- маршрут ---------- */
 const HC = ['#c8402f', '#e0a33a', '#f1e9da', '#4f8a78', '#d9775b'];
 const house = (i, lit) => `<svg viewBox="3 4 46 44" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3b4a63" d="M4 20h2v-3h3v-3h4v-3h4V8h4V5h10v3h4v3h4v3h4v3h3v3h2v3H4z"/><path fill="${HC[i]}" d="M7 22h38v24H7zM12 17h28v5H12zM18 12h16v5H18z"/><path fill="#0002" d="M36 22h9v24h-9z"/><path fill="${lit ? '#ffe08f' : '#7f9aa4'}" d="M23 14h6v6h-6zM12 28h7v7h-7zM33 28h7v7h-7z"/><path fill="#7a4f38" d="M22 31h8v15h-8z"/></svg>`;
 const bridge = `<img src="art/troll.png" alt="">`;
-const lines = () => { const d = S.done, b = BAGS[Math.min(d, BAGS.length - 1)]; return S.cur ? 'Письма ждут там, где мы остановились!' : d === 0 ? 'Hei! Я тут на стажировке. По-норвежски пока ни слова. Поможете?' : d >= BAGS.length ? 'Диплом висит над кассой. Повторим что-нибудь?' : b.exam ? 'Последний шаг: экзамен! Выберите минут десять, я с вами.' : b.bridge ? 'Впереди мост. Тролль проверит, чему мы научились.' : d === 3 ? 'Овца обещала больше не есть адреса…' : d === 6 ? 'Мост открыт! А то письмо без адреса всё ещё у меня…' : d % 30 === 0 ? `Новый район! Говорят, здесь ${AREAS[d / 30 | 0][1]}.` : d % 6 === 0 ? 'Новая улица! Кажется, тут пахнет вафлями.' : ['Сумка собрана. Пойдём?', `Следующий адрес: ${WHO[b.who]}. Идём?`, 'Я выспалась и готова нести письма.', 'Пять минут, и сумка пуста. Проверено.'][d % 4]; };
+const lines = () => { const d = S.done, b = BAGS[Math.min(d, BAGS.length - 1)]; return S.cur ? 'Письма ждут там, где мы остановились!' : d === 0 ? 'Hei! Я тут на стажировке. По-норвежски пока ни слова. Поможете?' : d >= BAGS.length ? 'Дипломы висят над кассой. Повторим что-нибудь?' : b.exam ? 'Последний шаг: экзамен! Выберите минут десять, я с вами.' : b.bridge ? 'Впереди мост. Тролль проверит, чему мы научились.' : d === 3 ? 'Овца обещала больше не есть адреса…' : d === 6 ? 'Мост открыт! А то письмо без адреса всё ещё у меня…' : d % PER === 0 ? LEVELS[lvOf(d)][3] : d % PER % 30 === 0 ? `Новый район! Говорят, здесь ${AREAS[lvOf(d) * 4 + (d % PER / 30 | 0)][1]}.` : d % PER % 6 === 0 ? 'Новая улица! Кажется, тут пахнет вафлями.' : ['Сумка собрана. Пойдём?', `Следующий адрес: ${WHO[b.who]}. Идём?`, 'Я выспалась и готова нести письма.', 'Пять минут, и сумка пуста. Проверено.'][d % 4]; };
 function home() {
   const s = streak(), fin = S.done >= BAGS.length, b = BAGS[Math.min(S.done, BAGS.length - 1)];
-  const D0 = Math.min(3, S.done / 30 | 0), stopAt = i => { const x = BAGS[i], here = x && i === S.done; return `<button class="stop ${i < S.done ? 'ok' : here ? 'here' : ''}" data-t="${esc(x ? x.t + ' — ' + x.ru : 'Эта улица ещё строится')}" aria-label="${esc(x ? x.t + ', ' + x.ru : 'Скоро')}${i < S.done ? ', пройдено' : here ? ', вы здесь' : ''}">${i % 6 === 5 ? bridge : house(i % 6, i <= S.done && x)}${here && x ? `<span class="who">${polly('letter')}</span>` : ''}</button>`; };
+  const V = lvOf(S.done), V0 = V * PER, at = S.done - V0, D0 = Math.min(3, at / 30 | 0), stopAt = i => { const x = BAGS[i], here = i === S.done; return `<button class="stop ${i < S.done ? 'ok' : here ? 'here' : ''}" data-t="${esc(x.t + ' — ' + x.ru)}" aria-label="${esc(x.t + ', ' + x.ru)}${i < S.done ? ', пройдено' : here ? ', вы здесь' : ''}">${i % PER % 6 === 5 ? bridge : house(i % PER % 6, i <= S.done)}${here ? `<span class="who">${polly('letter')}</span>` : ''}</button>`; };
+  const past = l => `<div class="lv old"><b>${code(l)}</b><div><strong>${LEVELS[l][1]}: пройдено</strong></div><button class="lnk ck" data-l="${l}">Диплом</button></div>`;
   show(`<div class="home"><header class="sky"><svg viewBox="0 0 140 68" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff1cf" d="M112 8h10v2h2v10h-2v2h-10v-2h-2V10h2z"/><path fill="#b98a9c" d="M0 46h6v-6h6v-7h6v-6h6v-6h6v6h6v7h8v5h8v-7h8v-9h6v-7h6v7h6v8h8v7h10v-6h8v-6h8v5h8v7h14v30H0z"/><path fill="#fffaf0" d="M24 21h6v6h4v4h-4v-2h-4v3h-4v-5h2zM66 16h6v7h5v5h-4v-2h-4v4h-4v-7h1z"/><path fill="#5f6f8c" d="M0 56h12v-5h14v-4h16v5h20v4h22v-6h16v-4h18v5h22v18H0z"/><path fill="#1f5f74" d="M0 62h140v6H0z"/><path fill="#8fc0c6" d="M80 64h14v1H80zM104 63h20v1h-20z"/></svg><h1>Почта Полли</h1><p>${lines()}</p>${polly(S.cur ? 'letter2' : fin ? 'yay' : 'letter')}</header>
   <div class="bar"><span>${s ? 'В пути ' + plur(s, 'день', 'дня', 'дней') : 'Первый день'}</span><button id="alb">Марки: ${S.stamps.length}</button></div>
-  <section class="road"><h2>Уровень A1</h2><div class="all" role="img" aria-label="Пройдено ${Math.min(S.done, BAGS.length)} из ${BAGS.length}"><i style="width:${S.done / BAGS.length * 100}%"></i></div>${AREAS.map((a, d) => `<details class="area" ${d === D0 ? 'open' : ''}><summary><b>${a[0]}</b><span>${S.done >= (d + 1) * 30 ? 'пройден' : d === D0 ? `${Math.min(30, S.done - d * 30)} из 30` : 'впереди'}</span><em>${a[1]}</em></summary>${STREETS.slice(d * 5, d * 5 + 5).map((x, k) => { const n = d * 5 + k, from = n * 6, st = S.done >= from + 6 ? 'пройдена' : S.done >= from ? `${S.done - from} из 6` : ''; return `<div class="str ${S.done >= from ? '' : 'soon'}"><h3>${n + 1}. ${x[0]} <span>${st}</span></h3><p>${x[1]}</p><div class="stops">${[0, 1, 2, 3, 4, 5].map(k => stopAt(from + k)).join('')}</div></div>`; }).join('')}</details>`).join('')}
-  <div class="goal"><img src="art/tort.png" alt=""><div><h3>${fin ? 'Диплом A1 ваш!' : 'Экзамен, торт A1 и диплом'}</h3><button class="lnk" id="ck1">${fin ? 'Задуть ещё раз' : 'Заглянуть заранее'}</button></div></div>
-  ${LEVELS.slice(1).map(l => `<div class="lv"><b>${l[0]}</b><div><strong>${l[1]}</strong> ${l[2]}</div></div>`).join('')}
+  <section class="road">${LEVELS.slice(0, V).map((x, l) => past(l)).join('')}${fin ? past(V) : `<h2>Уровень ${code(V)}</h2><div class="all" role="img" aria-label="Пройдено ${at} из ${PER}"><i style="width:${at / PER * 100}%"></i></div>${AREAS.slice(V * 4, V * 4 + 4).map((a, d) => `<details class="area" ${d === D0 ? 'open' : ''}><summary><b>${a[0]}</b><span>${at >= (d + 1) * 30 ? 'пройден' : d === D0 ? `${Math.min(30, at - d * 30)} из 30` : 'впереди'}</span><em>${a[1]}</em></summary>${STREETS.slice(V * 20 + d * 5, V * 20 + d * 5 + 5).map((x, k) => { const n = d * 5 + k, from = V0 + n * 6, st = S.done >= from + 6 ? 'пройдена' : S.done >= from ? `${S.done - from} из 6` : ''; return `<div class="str ${S.done >= from ? '' : 'soon'}"><h3>${n + 1}. ${x[0]} <span>${st}</span></h3><p>${x[1]}</p><div class="stops">${[0, 1, 2, 3, 4, 5].map(k => stopAt(from + k)).join('')}</div></div>`; }).join('')}</details>`).join('')}
+  <div class="goal"><img src="art/tort.png" alt=""><div><h3>Экзамен, торт ${code(V)} и диплом</h3><button class="lnk ck" data-l="${V}" data-try="1">Заглянуть заранее</button>${at < 120 ? `<button class="lnk" id="jump">Уже знаю ${code(V)}: сразу на экзамен</button>` : ''}</div></div>`}
+  ${LEVELS.slice(V + 1).map(l => `<div class="lv"><b>${l[0]}</b><div><strong>${l[1]}</strong> ${l[2]}</div></div>`).join('')}
   ${UID ? `<p class="net">${net || 'Прогресс сохраняется в вашем профиле'}</p><a class="lnk" href="/norsk/">Учебник норвежского</a>` : '<p class="net">Это проба: прогресс хранится только в этом браузере</p>'}</section>
-  <section class="now"><div><h2>${fin ? 'Сумка вперемешку' : b.exam ? 'Экзамен A1' : L(b.t)}</h2><p>${S.cur ? `Осталось ${plur(S.cur.q.length - S.cur.i, 'письмо', 'письма', 'писем')}` : fin ? 'Повторение всего A1' : b.ru}</p></div><button class="btn" id="go">${S.cur ? 'Продолжить' : fin ? 'Повторить' : 'Взять сумку'}</button></section></div>`);
-  on('.stop', x => say(x.dataset.t)); const cur = app.querySelector('.here .who'); if (cur && S.done % 30 > 5) cur.scrollIntoView({block:'center'});
+  <section class="now"><div><h2>${fin ? 'Сумка вперемешку' : S.cur && (BAGS[S.cur.b] || {}).exam || b.exam ? 'Экзамен ' + code(V) : L(b.t)}</h2><p>${S.cur ? `Осталось ${plur(S.cur.q.length - S.cur.i, 'письмо', 'письма', 'писем')}` : fin ? 'Повторение всех уровней' : b.ru}</p></div><button class="btn" id="go">${S.cur ? 'Продолжить' : fin ? 'Повторить' : 'Взять сумку'}</button></section></div>`);
+  on('.stop', x => say(x.dataset.t)); const cur = app.querySelector('.here .who'); if (cur && (V || at % 30 > 5)) cur.scrollIntoView({block:'center'});
   on('#go', () => S.cur ? step() : start()); on('#alb', album);
-  on('#ck1', () => Cake.open(app, {level:'A1', name:S.name, trial:!fin, rename:n => { S.name = n; save(); }, done:home}));
+  on('.ck', x => cake(+x.dataset.l, !!x.dataset.try));
+  on('#jump', x => { if (!x.dataset.ok) { x.dataset.ok = 1; x.textContent = `Начать экзамен ${code(V)}? Нужно 80 %`; return; } start(V0 + PER - 1); });
 }
 function album() {
   show(`<div class="alb"><div class="top"><button id="b" aria-label="Назад">←</button><span>${S.stamps.filter(i => ALL.some(x => x[0] === i)).length} из ${ALL.length}</span></div><h1>Альбом марок</h1>${Object.entries(STAMPS).map(([h, l]) => `<h3>${h}</h3><div class="sts">${l.map(x => { const g = S.stamps.includes(x[0]); return `<button class="mb" data-id="${x[0]}" aria-label="${g || h !== 'Секретные' ? esc(x[1]) : 'Секретная марка'}${g ? '' : ', ещё не получена'}">${mark(x, g)}</button>`; }).join('')}</div>`).join('')}</div><div id="det" role="status"></div>`);
@@ -56,17 +62,17 @@ function album() {
 /* ---------- сумка ---------- */
 const get = r => r[0] === 't' ? (TW[r[1]] || [])[r[2]] : (BAGS[r[0]] || {tasks:[]}).tasks[r[1]];
 const DRILL = ['gap', 'build', 'type', 'fix', 'pick'], some = (b, ks, n = 1) => BAGS[b] ? shuf(BAGS[b].tasks.map((t, i) => [t, [b, i]]).filter(x => ks.includes(x[0].k) && (x[0].r || !ks.includes('pick')))).slice(0, n).map(x => x[1]) : [];
-/* экзамен A1: чтение, слух, слова и правила, переписка, своё письмо — каждый раз заново, со всех улиц */
-const examQ = E => { const part = (a, n) => { a = shuf(a); const out = [], st = new Set(); for (const x of a) if (!st.has(x[0] / 30 | 0) || out.length + 4 - st.size <= n) { if (out.length < n) { out.push(x); st.add(x[0] / 30 | 0); } } return out; }; return [...part(E.say, 7), ...part(E.listen, 4), ...part(E.text, 2), ...part(E.chat, 2), [BAGS.length - 2 - 1, BAGS[BAGS.length - 3].tasks.length - 1]]; };
+/* экзамен уровня: чтение, слух, слова и правила, переписка, своё письмо — каждый раз заново, со всех улиц */
+const examQ = e => { const E = BAGS[e].exam, z = x => x[0] % PER / 30 | 0; const part = (a, n) => { a = shuf(a); const out = [], st = new Set(); for (const x of a) if (!st.has(z(x)) || out.length + 4 - st.size <= n) { if (out.length < n) { out.push(x); st.add(z(x)); } } return out; }; return [...part(E.say, 7), ...part(E.listen, 4), ...part(E.text, 2), ...part(E.chat, 2), [e - 2, BAGS[e - 2].tasks.length - 1]]; };
 const ref = (b, i) => [b, i];
 /* знакомство со словами стоит на месте, задания между ними перемешиваются; текст и переписка — в конце */
 function mix(b) { const out = []; let seg = []; const flush = () => { out.push(...shuf(seg)); seg = []; }; BAGS[b].tasks.forEach((t, i) => { if (['word', 'text', 'chat', 'order', 'name'].includes(t.k)) { flush(); out.push(ref(b, i)); } else seg.push(ref(b, i)); }); flush(); return out; }
 /* похожее задание на то же правило, но только с уже пройденных улиц; '#сумка.номер' — само задание */
 const twin = (r, not) => { if (r[0] === '#') { const x = r.slice(1).split('.').map(Number); return get(x) ? x : null; } const l = (TW[r] || []).map((x, i) => ['t', r, i, x.u || 0]).filter(x => x[3] <= S.done).map(x => x.slice(0, 3)).filter(x => !not.some(n => '' + n === '' + x)); return l.length ? shuf(l)[0] : null; };
-function start() {
-  let q, b = S.done;
+function start(exam) {
+  let q, b = exam || S.done;
   if (b >= BAGS.length) { b = -1; const all = BAGS.flatMap((x, i) => x.tasks.map((t, j) => [i, j]).filter(r => !['word', 'name'].includes(get(r).k))), seen = {}; q = shuf(all).filter(r => { const k = get(r).k; seen[k] = (seen[k] || 0) + 1; return seen[k] < 2; }).slice(0, 8); }
-  else if (BAGS[b].exam) q = examQ(BAGS[b].exam);
+  else if (BAGS[b].exam) q = examQ(b);
   else { q = mix(b); /* старое возвращается через сумку, через улицу и через район */
     if (b > 6 && !BAGS[b].bridge) [b - 2, b - 7, b - 31].filter(x => x >= 0).slice(b % 2, b % 2 + 2).forEach((x, i) => q.splice(Math.min(4 + i * 3, q.length), 0, ...some(x, DRILL))); }
   /* старые ошибки приносит Чайка: не чаще, чем через урок, и не больше двух */
@@ -183,13 +189,13 @@ const T = {
 };
 function finish() {
   const C = S.cur, b = C.b, B = BAGS[b] || {}, first = b >= 0, all = C.right + C.miss, pass = !B.exam || C.right / all >= .8;
-  if (S.days.length && !S.days.includes(day()) && !S.days.includes(day(1))) S.n.back = 1; if (!S.days.includes(day())) S.days.push(day()); S.runs++; if (first && pass) S.done = Math.max(S.done, b + 1); S.cur = null; if (B.exam && pass) S.n.level = Math.max(S.n.level || 0, 1);
+  if (S.days.length && !S.days.includes(day()) && !S.days.includes(day(1))) S.n.back = 1; if (!S.days.includes(day())) S.days.push(day()); S.runs++; if (first && pass) S.done = Math.max(S.done, b + 1); S.cur = null; if (B.exam && pass) S.n.level = Math.max(S.n.level || 0, lvOf(b) + 1);
   const h = new Date().getHours(); if (!C.miss) add('clean'); if (h === 23 || h === 0) S.n.night = 1; if (h >= 4 && h < 7) S.n.early = 1; check(); save();
-  const got = fresh.splice(0), bridge = first && b < 120 && b % 6 === 5, st = b / 6 | 0, story = STORY[b], area = bridge && st % 5 === 4 ? AREAS[st / 5 | 0] : null, clue = bridge && CLUES[st];
+  const got = fresh.splice(0), bridge = first && !B.exam && b % PER % 6 === 5, st = first ? street(b) : 0, story = STORY[b], area = bridge && st % 5 === 4 ? AREAS[st / 5 | 0] : null, clue = bridge && CLUES[st];
   const title = B.exam ? (pass ? 'Экзамен сдан!' : 'Почти!') : area ? `${area[0]} пройден!` : bridge ? 'Мост открыт!' : 'Сумка пуста!';
   const sum = B.exam ? (pass ? `Верно ${C.right} из ${all}. Осталось самое главное.` : `Верно ${C.right} из ${all}, а нужно 80 %. Полли уже знает, что повторить. Экзамен каждый раз новый, приходите ещё.`) : C.miss ? `${plur(C.miss, 'письмо', 'письма', 'писем')} пришлось нести дважды. Мы к ним ещё вернёмся.` : 'Все письма с первого раза!';
   show(`<div class="end"><h1>${title}</h1>${polly(!pass ? 'coffee' : bridge ? 'guitar' : 'yay')}<p>${sum}</p>${bridge ? `<p><b>Теперь вы можете ${esc(STREETS[st][1])}.</b></p>` : ''}${story ? `<p><b>${story}</b></p>` : ''}${clue ? `<div class="letter"><p>${clue[0]}</p>${clue[1] ? `<p class="no">${words(clue[1])}</p>` : ''}<p>${clue[2]}</p></div>` : ''}${got.length ? `<div class="got">${got.map(x => `<div>${mark(x, 1)}<b>${esc(x[1])}</b></div>`).join('')}</div>` : ''}<div class="btns"><button class="btn" id="n">${B.exam && pass ? 'К торту!' : 'На маршрут'}</button></div></div>`);
-  on('#n', () => B.exam && pass ? Cake.open(app, {level:'A1', name:S.name, rename:n => { S.name = n; save(); }, done:home}) : home());
+  on('#n', () => B.exam && pass ? cake(lvOf(b)) : home());
 }
 if (UID) { app.innerHTML = '<div class="end"><p>Полли достаёт вашу сумку…</p></div>'; pull().then(home);
   addEventListener('pagehide', push); addEventListener('online', push);

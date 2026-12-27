@@ -2,22 +2,22 @@
 R inne | Куда — inn, ut, opp, ned, hjem. Где — inne, ute, oppe, nede, hjemme. | Vi går inn. = Мы заходим внутрь. ; Vi er inne. = Мы внутри. | Хвост -e — уже на месте, без хвоста — движение.
 R komtil | Прогноз: kommer til å + глагол. План: skal. | Det kommer til å regne. = Будет дождь (похоже на то). ; Jeg skal reise. = Я собираюсь поехать. | Skal решаем мы, kommer til å случится само.
 @ På flyplassen | В аэропорту | inne | kari
-w en flyplass = аэропорт ; et fly = самолёт ; et pass = паспорт ; bagasje = багаж ; håndbagasje = ручная кладь ; å sjekke inn = регистрироваться ; en gate = выход на посадку ; ombord = на борту
-s! Vi går [inn|inne|inni er] på flyplassen. = Мы заходим в аэропорт.
-s Flyet står der [ute|ut|utover er]. = Самолёт стоит там снаружи.
-s Du må vise [passet|et pass er|passer] ditt. = Ты должен показать свой паспорт. #min
-s Hvor mye [bagasje|bagasjer|en bagasje] har du? = Сколько у тебя багажа? #mengde
+w en flyplass = аэропорт ; et fly = самолёт ; et pass = паспорт ; bagasje = багаж ; håndbagasje = ручная кладь ; å sjekke inn = регистрироваться ; en gate = выход на посадку ; om bord = на борту
+s! Vi går [inn|inne|inni] på flyplassen. = Мы заходим в аэропорт.
+s Flyet står der [ute|ut|utover]. = Самолёт стоит там снаружи.
+s Du må vise [passet|pass|passer] ditt. = Ты должен показать свой паспорт. #min
+s Hvor mye [bagasje|bagasjer|bagasjene] har du? = Сколько у тебя багажа? #mengde
 s Har du [sjekket|sjekke|sjekker] inn? = Ты прошёл регистрацию? #perf
 c God morgen! Pass og billett, takk. = Доброе утро! Паспорт и билет, пожалуйста.
 + Vær så god. Jeg har bare håndbagasje. | Vær så snill. Jeg har bare håndbagasje. | Когда даём — vær så god.
 c Er dette en gitar? = Это гитара?
-+ Ja, kan jeg ta den med ombord? | Ja, kan jeg tar den med ombord? | После kan глагол без -r: ta.
++ Ja, kan jeg ta den med om bord? | Ja, kan jeg tar den med om bord? | После kan глагол без -r: ta.
 c Hvis den er stille. = Если она будет вести себя тихо.
 + Den sover allerede. | Det sover allerede. | Gitar — слово с en: den.
 @ Flyet er forsinket | Задержка | komtil | sau
 w forsinket = опаздывающий, задержанный ; en forsinkelse = задержка ; avlyst = отменён ; en avgang = отправление ; en ankomst = прибытие ; tåke = туман ; å skynde seg = спешить ; en informasjon = информация
 s! Flyet er to timer [forsinket|forsinke|forsinker]. = Самолёт опаздывает на два часа. #-
-s Vi [kommer|skal|kom] til å miste bussen. = Мы (похоже) опоздаем на автобус.
+s Vi [kommer|blir|kom] til å miste bussen. = Мы (похоже) опоздаем на автобус.
 s Du må skynde [deg|seg|meg]! = Тебе надо поспешить! #refl
 s Avgangen er [avlyst|avlyse|avlyser] på grunn av tåke. = Рейс отменён из-за тумана. #-
 s Det kommer til [å|at|og] bli sent. = Будет поздно.
@@ -27,7 +27,7 @@ q Что не так с растением? | Оно пластиковое | О
 @ Opp og ned | Верх, низ, внутри, дома | inne | troll
 w opp = наверх ; oppe = наверху ; ned = вниз ; nede = внизу ; en rulletrapp = эскалатор ; en etasje = этаж ; toalettet = туалет ; tilbake = обратно
 s! Gå [ned|nede|under] trappa! = Спустись по лестнице!
-s Butikken er [oppe|opp|over er] i tredje etasje. = Магазин наверху, на третьем этаже.
+s Butikken er [oppe|opp|over] i tredje etasje. = Магазин наверху, на третьем этаже.
 s Når kommer du [hjem|hjemme|huset]? = Когда ты придёшь домой?
 s Er du [hjemme|hjem|huset]? = Ты дома?
 s Vi må gå [tilbake|bak|bake] til toalettet. = Нам надо вернуться к туалету. #-
@@ -40,7 +40,7 @@ c Opp? Der er det lys … = Вверх? Там светло…
 @ På toget | Поезд через горы | nardah | elg
 w en sitteplass = сидячее место ; et vindu = окно ; en konduktør = проводник, кондуктор ; å bytte tog = делать пересадку ; en tunnel = туннель ; en stillevogn = тихий вагон ; en utsikt = вид ; et spor = путь, платформа
 s! Må jeg [bytte|bytter|å bytte] tog? = Мне надо делать пересадку? #kan
-s Toget går fra [spor|sporet er|spore] fire. = Поезд отходит с пути четыре. #-
+s Toget går fra [spor|sporet|spore] fire. = Поезд отходит с пути четыре. #-
 s [Når|Da|Om] toget stopper, går jeg av. = Когда поезд остановится, я выйду.
 s Vi [kjørte|kjører|kjøret] gjennom mange tunneler. = Мы проехали много туннелей. #pret
 s Denne plassen er [min|mi|mitt]. = Это место моё. #min
@@ -49,7 +49,7 @@ q Что нельзя в этом вагоне? | Говорить по теле
 q Что понравилось Лосю больше всего? | Туннель | Снег | Горы
 @ Endelig framme | Добрались | inne | pelle
 w framme = на месте (добрались) ; en reise = поездка ; å hente = забирать, встречать ; en holdeplass = остановка ; en rundtur = круговая поездка ; en ferge = паром ; sjøsyk = укачало (на море) ; trygt = благополучно
-s! Vi er [framme|fram|frem å]! = Мы на месте!
+s! Vi er [framme|fram|hjem]! = Мы на месте!
 s Kan du [hente|henter|hentet] meg på stasjonen? = Можешь встретить меня на вокзале? #kan
 s Han ble [sjøsyk|sjøsykt|sjøsyke] på ferga. = Его укачало на пароме. #er
 s Reisen [tok|tar|tokk] åtte timer. = Поездка заняла восемь часов. #sterk
@@ -79,9 +79,9 @@ c Fint. Fjordutsikt eller parkeringsutsikt? = Хорошо. Вид на фьор
 + Fjordutsikt, takk! | Fjordutsikt, vær så god! | На предложение отвечаем takk.
 @ I resepsjonen | Стойка регистрации | hoflig | troll
 w en resepsjon = ресепшен ; et nøkkelkort = карта-ключ ; en adgangskode = код доступа ; å signere = подписать ; et opphold = пребывание ; en heis = лифт ; innsjekking = заселение ; utsjekking = выезд
-s! [Kunne|Kan å|Kunnet] du hjelpe meg? = Не могли бы вы мне помочь?
-s Når er [utsjekking|sjekke ut|utsjekk er]? = Во сколько выезд? #-
-s [Heisen|En heis er|Heiser] er til venstre. = Лифт слева. #best
+s! [Kunne|Kunn|Kunnet] du hjelpe meg? = Не могли бы вы мне помочь?
+s Når er [utsjekking|utsjekke|utsjekket]? = Во сколько выезд? #-
+s [Heisen|Heis|Heiser] er til venstre. = Лифт слева. #best
 s Kunne jeg [få|fikk|får] et ekstra håndkle? = Можно мне ещё одно полотенце?
 s Rommet ditt er i [femte|fem|femten] etasje. = Ваш номер на пятом этаже. #dato
 c Velkommen. Navn? = Добро пожаловать. Имя?
@@ -92,7 +92,7 @@ c I første etasje bor jeg. = На первом живу я.
 + Da tar jeg trappa! | Da jeg tar trappa! | Глагол второй: da tar jeg.
 @ Det er noe galt | Пожаловаться вежливо | hoflig | sau
 w ødelagt = сломанный ; å virke = работать (о технике) ; en dusj = душ ; varmt vann = горячая вода ; skitten = грязный ; å fikse = чинить ; en vifte = вентилятор ; galt = не так, неправильно
-s! Dusjen [virker|virke|virket å] ikke. = Душ не работает. #pres
+s! Dusjen [virker|virke|virket] ikke. = Душ не работает. #pres
 s Det er ikke noe [varmt|varm|varme] vann. = Нет горячей воды. #adj
 s Kunne dere [fikse|fikser|fikset] vifta? = Не могли бы вы починить вентилятор?
 s Vinduet er [ødelagt|ødelegge|ødelegger]. = Окно сломано. #-
@@ -104,9 +104,9 @@ q Что ей понравилось? | Завтрак и персонал | К�
 w en severdighet = достопримечательность ; et kart = карта ; en guide = гид ; en brygge = набережная, причал ; å anbefale = советовать ; verdt = стоит (того) ; en kø = очередь ; en brosjyre = брошюра
 s! Hva kan du [anbefale|anbefaler|anbefalt]? = Что вы можете посоветовать? #kan
 s Bryggen er den [eldste|eldre|gammel] delen av byen. = Брюгген — самая старая часть города.
-s Utsikten er [verdt|verd å|verdig] turen. = Вид стоит поездки. #-
+s Utsikten er [verdt|verdi|verdig] turen. = Вид стоит поездки. #-
 s Dette er den [mest|mer|mye] kjente gata. = Это самая известная улица.
-s Køen er [lengre|lang er|lengst] enn i går. = Очередь длиннее, чем вчера.
+s Køen er [lengre|lang|lengst] enn i går. = Очередь длиннее, чем вчера.
 c Skrik! Jeg er guide! 200 kroner! = Кря! Я гид! 200 крон!
 + Hva anbefaler du? | Hva anbefale du? | Настоящее время: anbefaler.
 c Den beste severdigheten er fisketorget. = Лучшая достопримечательность — рыбный рынок.
@@ -119,7 +119,7 @@ s! Vi har [sett|se|så] mye hittil. = Мы уже много увидели. #pe
 s Jeg sender deg et kort [herfra|her|hit]. = Я отправляю тебе открытку отсюда. #-
 s Vi kommer hjem den [tolvte|tolv|tjue] august. = Мы вернёмся двенадцатого августа.
 s Turen har vært [utrolig|utro|utrolige] fin. = Поездка была невероятно хорошей. #-
-s Jeg [nyter|nyte|nytt å] ferien. = Я наслаждаюсь отпуском. #pres
+s Jeg [nyter|nyte|nytt] ferien. = Я наслаждаюсь отпуском. #pres
 t pelle | Bergen, den 14. juni / Kjære tante! / Her er det fint. Det har regnet i ni dager, men i dag så jeg sola i fire minutter! / I går tok jeg fløybanen opp på fjellet. Utsikten var utrolig. / Jeg har kjøpt tre frimerker til samlingen til Polly, men da jeg kom ned, var de borte. Mystisk! / Klem fra Pelle
 q Что пропало у Пелле? | Марки | Зонт | Билет на фуникулёр
 q Какая была погода? | Почти всё время дождь | Солнечно | Снег
@@ -130,9 +130,9 @@ R tidprep | Как долго — i. Когда в прошлом — for … si
 w en time = приём, запись (у врача) ; en fastlege = семейный врач ; et legekontor = кабинет врача, клиника ; akutt = срочный ; å passe = подходить ; en pasient = пациент ; en egenandel = доплата пациента ; en sykepleier = медсестра, медбрат
 s! Jeg vil gjerne [bestille|bestiller|bestilt] time. = Я хотел бы записаться на приём. #kan
 s Er det [akutt|akutte|akuttisk]? = Это срочно? #-
-s [Passer|Passe|Passet å] det på torsdag? = В четверг подойдёт? #pres
-s Kunne jeg få time [i dag|dag|en dag i]? = Можно записаться на сегодня? #-
-s Fastlegen min er på [ferie|ferien er|ferier]. = Мой врач в отпуске. #-
+s [Passer|Passe|Passet] det på torsdag? = В четверг подойдёт? #pres
+s Kunne jeg få time [i dag|dag|dagen]? = Можно записаться на сегодня? #-
+s Fastlegen min er på [ferie|ferien|ferier]. = Мой врач в отпуске. #-
 c Legekontoret, god morgen. = Клиника, доброе утро.
 + God morgen, jeg vil gjerne bestille time. | God morgen, jeg vil gjerne bestilt time. | После vil голый глагол: bestille.
 c Er det akutt? = Это срочно?
@@ -154,7 +154,7 @@ c Brua var våt. Noen hadde vasket den med … frimerkelim? = Мост был м
 + Lim? Det må jeg skrive ned! | Lim? Det jeg må skrive ned! | Глагол второй: det må jeg.
 @ Hos tannlegen | Зубной | kan | maake
 w en tannlege = зубной врач ; en tann = зуб ; tenner = зубы ; tannpine = зубная боль ; et hull = дырка, кариес ; å bore = сверлить ; bedøvelse = обезболивание ; å pusse = чистить
-s! Jeg har [tannpine|en tannpine|tannpiner]. = У меня болит зуб. #-
+s! Jeg har [tannpine|tannpinen|tannpiner]. = У меня болит зуб. #-
 s Du må [pusse|pusser|å pusse] tennene to ganger om dagen. = Надо чистить зубы два раза в день.
 s Du har et [hull|hullet|huller] i en tann. = У вас дырка в зубе. #art
 s Kan jeg få [bedøvelse|bedøver|bedøve]? = Можно мне обезболивание? #-
@@ -168,7 +168,7 @@ c Bare en nøkkel. Og litt lim. = Только ключ. И немного кл�
 @ En sunn uke | Сон, еда, движение | komp | sau
 w sunnhet = здоровье ; å trene = тренироваться ; en vane = привычка ; søvn = сон ; å slutte med = бросить что-то ; nok = достаточно ; å puste = дышать ; i form = в форме
 s! Jeg må [slutte|slutter|sluttet] med sukker. = Мне надо бросить есть сахар. #kan
-s Hun trener [oftere|ofte|oftest er] enn meg. = Она тренируется чаще меня.
+s Hun trener [oftere|ofte|oftest] enn meg. = Она тренируется чаще меня.
 s Får du nok [søvn|sove|søvner]? = Ты достаточно спишь? #-
 s Det er en [dårlig|dårligt|dårlige] vane. = Это плохая привычка. #adj
 s Pust dypt og [slapp|slapper|å slappe] av. = Дышите глубоко и расслабьтесь. #imp
@@ -177,8 +177,8 @@ q Что случилось на йоге? | Овца застряла | Овц�
 q Какой день был лучшим? | Когда она выспалась | Когда гуляла | Когда бросила сахар
 @ Hos legen igjen | Приём от начала до конца | tidprep | nisse
 w en undersøkelse = осмотр, исследование ; en prøve = анализ ; et resultat = результат ; en sykemelding = больничный ; en betennelse = воспаление ; antibiotika = антибиотики ; alvorlig = серьёзный ; å bli frisk = выздороветь
-s! Når får jeg [resultatet|et resultat er|resultater er]? = Когда я получу результат? #best
-s Trenger du [sykemelding|sykemelder|syk melding er]? = Вам нужен больничный? #-
+s! Når får jeg [resultatet|resultat|resultater]? = Когда я получу результат? #best
+s Trenger du [sykemelding|sykemelder|sykemeldt]? = Вам нужен больничный? #-
 s Det er ikke [alvorlig|alvor|alvorlige]. = Это не серьёзно. #-
 s Ta medisinen [i|for|på] ti dager. = Принимайте лекарство десять дней.
 s Kom tilbake [om|for|i] en uke. = Приходите через неделю.
@@ -207,8 +207,8 @@ w å trene = тренироваться ; en kamp = матч ; et lag = кома
 s! Vi [vant|vinner|vinnte] kampen! = Мы выиграли матч! #sterk
 s Hvor [lenge|langt|lengre] varer kampen? = Сколько длится матч?
 s Laget vårt [tapte|taper|tapet] i går. = Наша команда вчера проиграла. #pret
-s Vi løp [langt|lenge er|lang] i dag: ti kilometer. = Мы сегодня далеко пробежали: десять километров.
-s Han [skåret|skåre|skårer i går] to mål. = Он забил два гола. #pret
+s Vi løp [langt|lenge|lang] i dag: ti kilometer. = Мы сегодня далеко пробежали: десять километров.
+s Han [skåret|skåre|skårer] to mål. = Он забил два гола. #pret
 c Kampen begynner snart. Blir du med? = Матч скоро начнётся. Идёшь?
 + Varer den lenge? | Varer den langt? | Про время — lenge.
 c Nitti minutter. Vi er elleve elger. = Девяносто минут. Нас одиннадцать лосей.
@@ -217,7 +217,7 @@ c Den bredeste. = Самый широкий.
 + Lykke til! Jeg heier på dere. | Lykke til! Jeg heier på dere er. | Лишнего er тут не нужно.
 @ På tur i fjellet | Поход | komp | pelle
 w en topp = вершина ; bratt = крутой ; en sti = тропа ; å klatre = лазать, карабкаться ; en rast = привал ; utstyr = снаряжение ; dårlig vær = плохая погода ; å snu = повернуть обратно
-s! Stien blir [brattere|bratt er|brattest]. = Тропа становится круче.
+s! Stien blir [brattere|bratt|brattest]. = Тропа становится круче.
 s Det er ingen skam å [snu|snur|snudde]. = Не стыдно повернуть назад. #inf
 s Dette er den [høyeste|høyere|høy] toppen i området. = Это самая высокая вершина в округе.
 s Vi [tok|tar|tokk] en rast ved vannet. = Мы сделали привал у озера. #sterk
@@ -228,10 +228,10 @@ q Что нужно сделать до выхода? | Сказать, куда
 @ Konsert i kveld | Культура | gladi | maake
 w en konsert = концерт ; en forestilling = спектакль, представление ; en scene = сцена ; utsolgt = всё продано ; en billettluke = билетная касса ; høyt = громко ; å klappe = хлопать ; stemning = атмосфера
 s! Konserten er dessverre [utsolgt|utselge|utselger]. = Билеты на концерт, к сожалению, распроданы. #-
-s Musikken var for [høy|høyt er|høye]. = Музыка была слишком громкой. #adj
+s Musikken var for [høy|høyt|høye]. = Музыка была слишком громкой. #adj
 s Publikum [klappet|klapper|klappte] lenge. = Публика долго хлопала. #pret
 s Skal vi gå [på|i|til] konsert i kveld? = Пойдём сегодня вечером на концерт? #-
-s Hun synger [bedre|god|best enn] enn de andre. = Она поёт лучше других. #komp
+s Hun synger [bedre|god|best] enn de andre. = Она поёт лучше других. #komp
 c I kveld synger jeg på taket! Gratis! = Сегодня вечером я пою на крыше! Бесплатно!
 + Hvor lenge varer konserten? | Hvor langt varer konserten? | Про время — lenge.
 c Til noen kaster en støvel. = Пока кто-нибудь не бросит сапог.
@@ -240,11 +240,11 @@ c Jeg har samlet elleve! = Я собрала одиннадцать!
 + Imponerende! Én av dem er min. | Imponerende! Ett av dem er min. | Støvel — слово с en: én.
 @ Blir du med? | Позвать и договориться | gladi | kari
 w å bli med = присоединиться ; å foreslå = предлагать ; å treffes = встретиться ; å ha tid = иметь время ; et kurs = курс, курсы ; å melde seg på = записаться ; påmelding = запись ; en nybegynner = новичок
-s! Har du [tid|tida er|tider] på torsdag? = У тебя есть время в четверг? #-
+s! Har du [tid|tida|tider] på torsdag? = У тебя есть время в четверг? #-
 s Jeg har meldt [meg|seg|deg] på et kurs. = Я записался на курсы. #refl
 s Skal vi [treffes|treffe|treffer] klokka sju? = Встретимся в семь? #-
 s Kurset er for [nybegynnere|nybegynner|begynne]. = Курсы для начинающих. #flere
-s Jeg [foreslår|foreslå|foreslo å] at vi går en tur. = Предлагаю погулять. #pres
+s Jeg [foreslår|foreslå|foreslo] at vi går en tur. = Предлагаю погулять. #pres
 t kari | Tegnekurs for nybegynnere / Er du glad i å tegne, men tror du ikke er flink nok? / Bli med på kurs hver tirsdag klokka 18 til 20! / Kurset varer i åtte uker og koster 900 kroner. Papir er inkludert. / Meld deg på før 1. oktober. / PS: Vi tegner frimerker. Hvis noen har gamle frimerker, ta dem med. Våre er borte.
 q Что входит в цену? | Бумага | Краски | Обед
 q Почему просят старые марки? | Их марки пропали | Они их продают | Марки нужны для писем
@@ -254,10 +254,10 @@ R saaat | «Так …, что»: så … at. | Det var så kaldt at vi snudde. 
 R enav | «Один из»: en av + определённое множественное. | en av naboene = один из соседей ; et av husene = один из домов | Дома тех самых, значит хвост -ene: husene, naboene.
 @ Dyr i skogen | Животные | enav | elg
 w et dyr = животное ; en bjørn = медведь ; en ulv = волк ; en rev = лиса ; en hare = заяц ; vill = дикий ; farlig = опасный ; å skremme = пугать
-s! Reven er en av de [smarteste|smart er|smartere] dyrene. = Лиса — одно из самых умных животных. #komp
+s! Reven er en av de [smarteste|smart|smartere] dyrene. = Лиса — одно из самых умных животных. #komp
 s Ikke [skrem|skremmer|å skremme] dyrene! = Не пугай животных! #imp
-s Et av [dyrene|dyr|dyret er] er borte. = Одно из животных пропало.
-s Er bjørner [farlige|farlig er|farligt]? = Медведи опасны? #adj
+s Et av [dyrene|dyr|dyret] er borte. = Одно из животных пропало.
+s Er bjørner [farlige|farlig|farligt]? = Медведи опасны? #adj
 s Vi [så|ser|sett] en hare i går. = Мы вчера видели зайца. #sterk
 c Det er noen i skogen min. = В моём лесу кто-то есть.
 + Er det en bjørn? | Er det bjørnen en? | «Какой-то медведь» — en bjørn.
@@ -282,9 +282,9 @@ c Pass på, det er glatt! = Осторожно, скользко!
 w en værmelding = прогноз погоды ; overskyet = облачно ; et lyn = молния ; torden = гром ; en byge = кратковременный дождь ; å klarne opp = проясняться ; kuling = сильный ветер ; et varsel = предупреждение
 s! Det kommer til å [bli|blir|ble] varmere. = Станет теплее.
 s I morgen blir det [overskyet|oversky|overskye]. = Завтра будет облачно. #-
-s Det [lyner|lyne|lyn er] og tordner. = Сверкает молния и гремит гром. #pres
+s Det [lyner|lyne|lyn] og tordner. = Сверкает молния и гремит гром. #pres
 s Mot kvelden [klarner det|det klarner|klarne det] opp. = К вечеру прояснится. #v2
-s Det er sendt ut [varsel|varsler å|varsle] om kuling. = Объявлено предупреждение о сильном ветре. #-
+s Det er sendt ut [varsel|varslet|varsle] om kuling. = Объявлено предупреждение о сильном ветре. #-
 t maake | Her er værmeldingen, sett ovenfra! / I dag blir det regn langs kysten. I ettermiddag kommer det regn med litt mer regn. / Mot kvelden klarner det opp i ti minutter. Nyt dem! / I morgen kommer det til å blåse så mye at postkortene flyr. / Hvis noen ser et postkort uten frimerke: Det er ikke meg. Denne gangen.
 q Что обещают завтра? | Сильный ветер | Солнце | Мороз
 q В чём Чайка оправдывается? | Она не брала марки | Она не врёт о погоде | Она не ела рыбу
@@ -303,11 +303,11 @@ c Ingen! Glem det! Ha det! = Никакие! Забудь! Пока!
 + Hm. Et av svarene var rart. | Hm. Et av svar var rart. | «Один из ответов» — et av svarene.
 @ Under brua | Описать место | enav | kari
 w en bekk = ручей ; en hule = пещера ; en stein = камень ; rundt = вокруг ; et sted = место ; å lyse = светить ; merkelig = странный ; fuktig = сырой, влажный
-s! Det er et av de fineste [stedene|sted|stedet er] her. = Это одно из самых красивых мест здесь.
+s! Det er et av de fineste [stedene|sted|stedet] her. = Это одно из самых красивых мест здесь.
 s [Rundt|Rund|Runde] huset er det trær. = Вокруг дома деревья. #-
 s Hula var så [mørk|mørkt|mørke] at vi ikke så noe. = Пещера была такая тёмная, что мы ничего не видели. #adj
 s Det [lyste|lyser|lyset] i vinduet hans i går. = Вчера в его окне горел свет. #pret
-s Under brua er det [fuktig|fuktigt|fukt er]. = Под мостом сыро. #-
+s Under brua er det [fuktig|fuktigt|fukt]. = Под мостом сыро. #-
 t kari | Rapport fra Polly til Kari / I dag gikk jeg langs bekken til den gamle brua. Det er et av de merkeligste stedene i Bergen. / Under brua er det en hule. Det var så mørkt at jeg måtte bruke lommelykt. / På veggene hang det hundrevis av frimerker! De var limt i rette rader: Italia, Japan, Brasil. / Ved siden av lå det et kart og en liten koffert. Den var tom.
 q Что висело на стенах пещеры? | Марки | Фотографии | Карты
 q Что было в чемодане? | Ничего | Деньги | Письма

@@ -1,0 +1,309 @@
+# Артель на перевале | рассказать об условиях работы и отстоять свои интересы
+R la | «Позволить» — la, «заставить, добиться» — få … til å. | La meg prøve! = Дай мне попробовать! ; Sjefen lot oss gå. = Начальник отпустил нас. ; Hun fikk ham til å le. = Она его рассмешила. | После la глагол голый, без å. Прошлое: lot.
+R cleft | Выделяем главное: det er … som. | Det er du som bestemmer. = Решаешь именно ты. ; Det var i går det skjedde. = Это случилось именно вчера. | По-русски хватает интонации, по-норвежски — det er … som.
+@ Arbeid på veien | Работа на обвале | la | troll
+w en arbeidsplass = рабочее место ; tung = тяжёлый ; en arbeidsgiver = работодатель ; en ansatt = сотрудник ; et skift = смена ; en lønning = зарплата ; å ansette = нанимать ; en overtidsbetaling = оплата сверхурочных
+s! Sjefen [lot|la|later] oss gå tidlig i går. = Вчера начальник отпустил нас пораньше.
+s La meg [hjelpe|hjelper|hjulpet] deg! = Давай я тебе помогу!
+s De har [ansatt|ansette|ansetter] tre nye arbeidere. = Они наняли трёх новых рабочих. #perf
+s Hvordan får vi dem til å [høre|hører|hørte] på oss? = Как заставить их нас выслушать?
+s Skiftet mitt [varer|vare|vart] i åtte timer. = Моя смена длится восемь часов. #pres
+c Jeg er tilbake. Jeg skal bygge brua sammen med onkel. = Я вернулся. Буду строить мост вместе с дядей.
++ Troll! Hvem fikk deg til å reise? | Troll! Hvem fikk du til å reise? | «Тебя» — deg.
+c Postkortene fra Lofoten. Man kan ikke bare lese om verden. = Открытки с Лофотенов. Нельзя только читать о мире.
++ Lot Kari deg få fri? | Lot Kari deg får fri? | После lot — голый глагол: få.
+c Hun sa: «Reis, men la hammeren være hjemme.» Jeg tok den med. = Она сказала: «Поезжай, но молоток оставь дома». Я взял.
++ Klokt. Vi trenger den. | Klokt. Vi trenger det. | Hammer — слово с en: den.
+@ Det er du som bestemmer | Кто за что отвечает | cleft | elg
+w ansvarlig = ответственный ; en leder = руководитель ; å planlegge = планировать ; et samarbeid = сотрудничество ; en beslutning = решение ; å fordele = распределять ; en fagforening = профсоюз ; et vedtak = постановление
+s! Det er hun [som|hvem|at] leder arbeidet. = Работой руководит именно она.
+s Det var [i går|går|i gårs] vi fikk beskjed. = Нам сообщили именно вчера. #-
+s Det er ikke jeg som [er|være|vært] ansvarlig. = Отвечаю за это не я.
+s Vi må [planlegge|planlegger|planla] bedre. = Нам надо лучше планировать. #kan
+s Et godt [samarbeid|samarbeidet|samarbeider] er viktig. = Хорошее сотрудничество важно. #art
+t elg | Referat fra planleggingsmøtet / Til stede: Troll, onkelen til Troll, to ingeniører, meg. / Ingeniørene snakket i førti minutter. Så pekte onkelen på en stein. Det var den steinen som var problemet. / Det er alltid én som snakker, og én som vet. Man bør finne ut hvem som er hvem før man bestiller lunsj. / Beslutning: Vi begynner på mandag. Det er Troll som har ansvar for steiner. Jeg har ansvar for stillhet.
+q Кто на самом деле понял проблему? | Дядя Тролля | Инженеры | Лось
+q За что отвечает Лось? | За тишину | За камни | За обед
+@ Lønn og rettigheter | Условия и права | cleft | maake
+w en kontrakt = договор ; en rettighet = право ; å kreve = требовать ; en feriedag = день отпуска ; en streik = забастовка ; å forhandle = вести переговоры ; en avtale = соглашение ; urettferdig = несправедливый
+s! Alle ansatte har [krav|kreve|kravet] på ferie. = Все сотрудники имеют право на отпуск. #-
+s Vi [krever|kreve|krevd] bedre lønn. = Мы требуем лучшей зарплаты. #pres
+s Det er kontrakten [som|hva|hvem] gjelder. = Действует именно договор.
+s De har [forhandlet|forhandle|forhandler] i to uker. = Они ведут переговоры две недели. #perf
+s Ansatte har [rett|riktig|rettig] til pause. = У сотрудников есть право на перерыв. #-
+c Skrik! Radioen betaler meg i reker! = Кря! Радио платит мне креветками!
++ Står det i kontrakten? | Står det på kontrakten? | «В договоре» — i kontrakten.
+c Det er det som er problemet: Jeg spiste kontrakten. = В том-то и беда: я съела договор.
++ Da burde du be om en ny. | Da du burde be om en ny. | Глагол второй: da burde du.
+c Jeg streiker! Ingen skrik før klokka ti! = Я бастую! Никаких криков до десяти!
++ Hele dalen støtter streiken. | Hele dalen støtter streik en. | «Эту забастовку» — streiken.
+@ Kan jeg få fri? | Попросить и договориться | la | sau
+w permisjon = отпуск (по причине) ; å søke om = подавать заявление на ; en erstatter = замена (человек) ; å jobbe inn = отработать ; fleksibilitet = гибкость ; et behov = потребность ; å innvilge = удовлетворить (просьбу) ; et kompromiss = компромисс
+s! Jeg vil søke [om|på|til] permisjon. = Я хочу подать заявление на отпуск. #-
+s Kan du la meg [gå|går|gikk] litt tidligere? = Можешь отпустить меня чуть раньше?
+s Søknaden ble [innvilget|innvilge|innvilger]. = Заявление удовлетворили. #blipass
+s Vi fant et [kompromiss|kompromisset|kompromisser]. = Мы нашли компромисс. #art
+s Jeg fikk ham til å [bytte|bytter|byttet] vakt med meg. = Я уговорил его поменяться со мной сменой.
+c Jeg søker om permisjon fra å bære sekken. = Прошу отпуск от ношения мешка.
++ På hvilket grunnlag? | På hvilken grunnlag? | Grunnlag — слово с et: hvilket.
+c Personlige behov. Det er blåbær der borte. = Личные потребности. Вон там черника.
++ La oss ta et kompromiss: ti minutter. | La oss tar et kompromiss: ti minutter. | После la — голый глагол: ta.
+c Tjue, og jeg tar med til deg. = Двадцать, и я принесу тебе.
++ Innvilget. | Innvilger du. | «Одобрено» — innvilget.
+@ Etter jobb | Итоги недели | cleft | kari
+w å oppnå = достигать ; stolt av = гордый (чем-то) ; en innsats = усилие, вклад ; et resultat = результат ; fremgang = прогресс ; å utføre = выполнять ; en utfordring = вызов, трудность ; å sette pris på = ценить
+s! Det er innsatsen [som|hvem|hva] teller. = Важнее всего именно старание.
+s Vi setter [pris|prisen|priser] på hjelpen. = Мы ценим помощь. #-
+s Hun er stolt [av|på|for] resultatet. = Она гордится результатом. #-
+s Arbeidet ble [utført|utføre|utfører] på tre dager. = Работу выполнили за три дня. #blipass
+s Det var en stor [utfordring|utfordringen|utfordringer]. = Это был серьёзный вызов. #art
+t kari | Kjære Polly! / Hos oss er det stille uten Troll. Jeg lot ham reise fordi han spurte så pent, skriftlig, med komma på riktig sted. / Det er du som fikk ham til å tro at han kunne lære noe nytt. Han sier at det var Elg. Elg sier ingenting, så da er det nok sant. / Hvordan går det med brevene? Har du gitt Ingrid svaret sitt? Nei, vent. Det er jo Halvard som må få brevet sitt først. / Klem fra Kari
+q Кому сначала надо отдать письмо? | Халварду | Ингрид | Троллю
+q Почему Кари отпустила Тролля? | Он красиво попросил письменно | Он заболел | Работы не было
+o Расскажите о своей работе: кто за что отвечает, что вас радует, чего вы хотели бы добиться. | Det er jeg som har ansvar for bildene. Sjefen lar meg jobbe hjemme to dager i uka. Den største utfordringen er tiden. Jeg er stolt av den siste boka.
+# Почта и сеть | договориться о покупке и разобраться в мелком шрифте
+R smaaord | Словечки тона: jo — «ведь», vel — «наверное, правда?», nok — «пожалуй», da — «же». | Du vet jo det. = Ты же это знаешь. ; Han kommer vel snart? = Он ведь скоро придёт? ; Det går nok bra. = Всё, пожалуй, будет хорошо. | Стоят сразу после глагола. Без них фраза верная, но сухая.
+R noesom | «Что» о всей фразе сразу — noe som. | Han hilste, noe som var uvanlig. = Он поздоровался, что было необычно. | Som — об одном предмете, noe som — о целом событии.
+@ Du vet jo det | Тон разговора | smaaord | elg
+w selvfølgelig = разумеется ; egentlig = вообще-то, на самом деле ; visst = кажется, вроде бы ; en tone = тон ; en antydning = намёк ; å mene = иметь в виду ; ironisk = иронично ; ærlig talt = честно говоря
+s! Du vet [jo|enn|ennå] at jeg ikke liker telefoner. = Ты же знаешь, что я не люблю телефоны.
+s Det går [nok|enn|ei] bra til slutt. = Всё, пожалуй, закончится хорошо.
+s Hva mener du [egentlig|egen|eget]? = Что ты, собственно, имеешь в виду? #-
+s Du kommer [vel|vell|bra] på lørdag? = Ты ведь придёшь в субботу?
+s Ærlig [talt|tale|taler] er jeg litt sliten. = Честно говоря, я немного устал. #-
+c Du skal vel ikke ringe meg? = Ты ведь не собираешься мне звонить?
++ Nei da. Jeg vet jo at du ikke tar den. | Nei da. Jeg vet jo at du tar ikke den. | После at ikke впереди глагола.
+c Telefonen min er nok i elva. = Телефон мой, пожалуй, в реке.
++ Nok? Kastet du den? | Nok? Kaster du den i går? | Про прошлое: kastet.
+c Den ringte. = Он зазвонил.
++ Det forklarer jo saken. | Det forklarer saken jo. | Jo сразу после глагола: forklarer jo.
+@ Bestilling på nett | Заказ и доставка | noesom | sau
+w en levering = доставка ; frakt = стоимость доставки ; en handlekurv = корзина ; å angre = отменить (заказ) ; en frist = срок ; en mangel = дефект ; en reklamasjon = рекламация ; gyldig = действительный
+s! Pakken kom etter en måned, [noe|det|hva] som var irriterende. = Посылка пришла через месяц, что раздражало.
+s Du har fjorten dagers [angrerett|angre|angrer]. = У вас есть четырнадцать дней на отказ. #-
+s Tilbudet er [gyldig|gyldige|gyldigt] ut uka. = Предложение действует до конца недели. #adj
+s [Frakten|Frakter|Å frakte] er gratis over 500 kroner. = От 500 крон доставка бесплатная. #best
+s Varen hadde en [mangel|mangler|mangelen]. = У товара был дефект. #art
+c Jeg bestilte én fjellsko. = Я заказала один горный ботинок.
++ Du trenger vel fire? | Du trenger vel firer? | Числа не меняются: fire.
+c Frakten er gratis hvis man bestiller for 500, noe som er en felle. = Доставка бесплатна от 500, и это ловушка.
++ Hva la du i handlekurven? | Hva ligger du i handlekurven? | «Положила» — la, от legge.
+c Fjorten kilo havre. Fjellskoen kom aldri. = Четырнадцать кило овса. Ботинок так и не пришёл.
++ Da burde du sende en reklamasjon. | Da du burde sende en reklamasjon. | Глагол второй: da burde du.
+@ Liten skrift | Мелкий шрифт | noesom | nisse
+w et vilkår = условие ; en forpliktelse = обязательство ; bindingstid = срок, на который вы связаны ; å si opp = расторгнуть ; et abonnement = подписка ; skjult = скрытый ; en avgift = сбор ; å godkjenne = одобрить, подтвердить
+s! Les [vilkårene|vilkår|vilkåret] før du signerer! = Прочитай условия, прежде чем подписывать! #fldef
+s Du kan [si|sier|sa] opp abonnementet når som helst. = Подписку можно отменить когда угодно. #kan
+s Han godkjente alt uten å lese, [noe|det|hvilket] som ikke var lurt. = Он всё подтвердил не читая, что было неумно.
+s Avtalen har to års [bindingstid|bindetid|binding]. = Договор связывает вас на два года. #-
+s Det er vel ingen skjulte [avgifter|avgift|avgiften]? = Скрытых сборов ведь нет? #flere
+t nisse | Jeg leste vilkårene. Alle. / På side 38 sto det: «Kunden godtar at grøten kan inneholde rosiner.» / Jeg ringte. De sa at ingen hadde lest så langt før, noe som ikke overrasket meg. / Nå har jeg sagt opp grøtabonnementet. De spurte hvorfor. Jeg sa: side 38. / Det var stille i telefonen en stund. Så sa damen at hun egentlig heller ikke likte rosiner.
+q Что было на 38-й странице? | Каша может быть с изюмом | Скрытая плата | Срок договора
+q Что сказала сотрудница? | Она тоже не любит изюм | Он ошибся номером | Отказаться нельзя
+@ Et godt tilbud | Поторговаться и решить | smaaord | maake
+w en pris = цена ; å tjene på = выгадать на ; et tap = потеря, убыток ; en fordel = преимущество ; mistenksom = подозрительный, недоверчивый ; å lure = обманывать ; for godt til å være sant = слишком хорошо, чтобы быть правдой ; seriøs = серьёзный, надёжный
+s! Det høres for [godt|god|gode] ut til å være sant. = Звучит слишком хорошо, чтобы быть правдой. #-
+s Du prøver vel ikke å [lure|lurer|lurt] meg? = Ты ведь не пытаешься меня обмануть? #inf
+s Er selgeren [seriøs|seriøst|seriøse]? = Продавец надёжный? #adj
+s Det er [nok|enn|ja] litt dyrt for oss. = Для нас это, пожалуй, дороговато.
+s Hvem tjener [på|til|av] dette? = Кто на этом выгадывает? #-
+t maake | Radio Skrik, dagens tilbud! / Kjøp én paraply og få en annen paraply til samme pris, noe som er helt vanlig matematikk! / Nå tenker du vel: Hva er haken? Det er ingen hake! Det er bare et hull i den ene. / Dette tilbudet gjelder til jeg blir sulten. / Neste program: «Slik kjenner du igjen en svindler». Programleder: meg. Jeg har jo erfaring.
+q В чём подвох с зонтом? | Один с дыркой | Он бумажный | Он уже продан
+q Почему Чайка ведёт передачу о мошенниках? | У неё есть опыт | Она работала в полиции | Её обманули
+@ Brev nummer sju | Письмо, которое меняет дело | noesom | troll
+w gjeld = долг ; å skylde = быть должным ; et beløp = сумма ; å gjøre opp = рассчитаться ; ærlighet = честность ; å tilgi = простить ; en kvittering = расписка, чек ; forlengst = давным-давно
+s! Han betalte tilbake alt, [noe|hva|det] som gledet henne. = Он всё вернул, что её обрадовало.
+s Hun hadde [tilgitt|tilgir|tilgav] ham for lenge siden. = Она давно его простила. #fortid2
+s Beløpet var [mindre|liten|minst] enn vi trodde. = Сумма была меньше, чем мы думали. #komp
+s Vi er vel [skuls|skulds|skyld] nå? = Мы ведь теперь квиты? #-
+s Han skyldte naboen tusen [kroner|krone|kronene]. = Он был должен соседу тысячу крон. #flere
+c Brev sju: «Jeg betaler for veien. Hele beløpet. Per.» = Письмо семь: «Я плачу за дорогу. Всю сумму. Пер».
++ Da var jo hele krangelen unødvendig! | Da hele krangelen var jo unødvendig! | Глагол второй: da var jo.
+c Pengene lå i konvolutten. Gamle sedler. = Деньги лежали в конверте. Старые купюры.
++ Noe som betyr at Halvard visste det? | Hva som betyr at Halvard visste det? | «Что значит, что…» — noe som.
+c Han åpner ikke andres brev. Han er postmann. = Он не вскрывает чужих писем. Он почтальон.
++ Du har rett. Vi må fortelle det til begge sider. | Du har rett. Vi må forteller det til begge sider. | После må — fortelle.
+o Расскажите о покупке, которой довольны или о которой жалеете, и что из этого вышло. | I vår kjøpte jeg et brukt nettbrett, noe som viste seg å være lurt. Selgeren virket seriøs. Prisen var nok litt høy, men jeg bruker det jo hver dag.
+# Дом под скалой | договориться о ремонте и сравнить варианты жилья
+R sammensatt | Слово из двух: главное — последнее. От него и артикль, и смысл. | et kjøkken + et bord = et kjøkkenbord (кухонный стол) ; en post + et kontor = et postkontor (почта) | Пишем слитно. Читаем с конца: bordkjøkken было бы кухней.
+R maagjoeres | «Нужно сделать» — må gjøres, «можно починить» — kan repareres. | Taket må repareres. = Крышу надо чинить. ; Det kan ikke forklares. = Это нельзя объяснить. | Må, kan, skal, bør + глагол на -s.
+@ Huset må pusses opp | Ремонт | maagjoeres | troll
+w å pusse opp = делать ремонт ; et tak = крыша ; en vegg = стена ; maling = краска ; en snekker = плотник ; en rørlegger = сантехник ; å måle = измерять ; en spiker = гвоздь
+s! Taket må [repareres|reparerer|reparert] før vinteren. = Крышу надо починить до зимы.
+s Veggene kan [males|maler|malt] hvite. = Стены можно покрасить в белый.
+s Vi har [pusset|pusse|pusser] opp badet. = Мы сделали ремонт в ванной. #perf
+s Når skal gulvet [legges|legger|lagt]? = Когда будут класть пол?
+s Vi trenger en [rørlegger|rørleggeren|rørleggere]. = Нам нужен сантехник. #art
+c Alt må rives. = Всё надо сносить.
++ Alt? Kan ikke noe reddes? | Alt? Kan ikke noe redder? | «Можно спасти» — kan reddes.
+c Steinene kan brukes på nytt. Og døra. Den er pen. = Камни можно пустить в дело снова. И дверь. Она красивая.
++ Hva må gjøres først? | Hva må gjør først? | «Нужно сделать» — må gjøres.
+c Kaffe. Så taket. = Кофе. Потом крыша.
++ Ordet «kaffetak» finnes nok ikke. | Ordet «kaffetak» finne nok ikke. | «Существует» — finnes.
+@ Lange ord | Составные слова | sammensatt | elg
+w et sammensatt ord = составное слово ; et verksted = мастерская ; en sengekant = край кровати ; en arbeidsplass = рабочее место ; en soveromsdør = дверь спальни ; en nøkkel = ключ ; et fjellhus = горный дом ; en husnøkkel = ключ от дома
+s! [Husnøkkelen|Nøkkelhuset|Hus nøkkel] ligger under steinen. = Ключ от дома лежит под камнем.
+s Vi satt ved [kjøkkenbordet|bordkjøkkenet|kjøkken bord] og snakket. = Мы сидели за кухонным столом и разговаривали.
+s Et [fjellhus|husfjell|fjell hus] trenger et godt tak. = Горному дому нужна хорошая крыша.
+s Har du sett [regnjakka|jakkeregnet|regn jakke] mi? = Ты не видел мою куртку от дождя?
+s Dette er et [postkontor|kontorpost|post kontor], ikke en kafé. = Это почта, а не кафе.
+t elg | Om lange ord / Norske ord kan settes sammen til de når Toppen. «Fjellpostrutesekk»: en sekk til postruta på fjellet. Man begynner bakfra. Det er en sekk. Resten er bare detaljer. / Jeg liker det. Det er slik jeg møter folk også: Jeg venter til slutten før jeg bestemmer meg. / Troll laget et ord i går: «brubyggeronkel». Han sa det tre ganger og smilte. / Mitt lengste ord er «nei».
+q Как читать длинное слово? | С конца | По слогам | С середины
+q Что значит «brubyggeronkel»? | Дядя, который строит мосты | Мост дяди | Дядин молоток
+@ Hus eller leilighet? | Сравнить и выбрать | sammensatt | sau
+w en bolig = жильё ; beliggenhet = расположение ; et nabolag = район, соседи ; romslig = просторный ; trang = тесный ; strømutgifter = расходы на электричество ; en hage = сад ; vedlikehold = уход, содержание (дома)
+s! Boligen er liten, men [romslig|romslige|rommet]. = Жильё маленькое, но просторное. #adj
+s Et hus krever mer [vedlikehold|vedlikeholde|vedlikeholder] enn en leilighet. = Дом требует больше ухода, чем квартира. #-
+s Beliggenheten er [viktigere|viktig|viktigst] enn størrelsen. = Расположение важнее размера. #komp
+s Vinduene bør [skiftes|skifter|skiftet] snart. = Окна скоро стоит заменить. #maagjoeres
+s Vi har høye [strømutgifter|utgiftsstrømmer|strøm utgift] om vinteren. = Зимой у нас большие расходы на электричество.
+c Jeg vurderer å kjøpe en hage. = Я подумываю купить сад.
++ Med hus? | Med huset til? | «С домом вообще» — med hus.
+c Uten. Huset tar plass fra gresset. = Без. Дом отнимает место у травы.
++ Hvor skal du sove om vinteren? | Hvor skal du sover om vinteren? | После skal — sove.
+c I genseren min. Jeg er en etromsleilighet. = В своём свитере. Я сама — однокомнатная квартира.
++ Lave strømutgifter, i alle fall. | Lave utgiftsstrømmer, i alle fall. | Главное слово последнее: strømutgifter.
+@ Noe er ødelagt | Вызвать мастера | maagjoeres | nisse
+w en håndverker = мастер ; en lekkasje = протечка ; et anslag = примерная смета ; å dukke opp = появляться ; å utbedre = устранить (неисправность) ; å haste = быть срочным ; fukt = сырость ; mugg = плесень
+s! Lekkasjen må [utbedres|utbedrer|utbedret] med en gang. = Протечку надо устранить немедленно.
+s Det [haster|haste|hastet]! = Это срочно! #pres
+s Kan dere gi oss et [anslag|anslaget|anslager]? = Можете дать примерную смету? #art
+s Håndverkeren [dukket|dukke|dukk] aldri opp. = Мастер так и не появился. #pret
+s Fukt kan ikke bare [males|maler|malte] over. = Сырость нельзя просто закрасить.
+t nisse | Til snekkeren / Du skulle komme på mandag. Så på onsdag. Så «i løpet av uka». / Det er noe som må sies: Et nisseloft lekker ikke på onsdager. Det lekker når det regner, noe som i Norge betyr alltid. / Jeg har satt ut sju boller. De spiller nå en melodi. Den er ganske fin, men jeg får ikke sove. / Hvis taket ikke kan repareres før jul, må det i det minste stemmes. / Hilsen Nisse
+q Что делают миски на чердаке? | Ловят капли и «играют мелодию» | Стоят для каши | Сушатся
+q О чём шутит Ниссе в конце? | Крышу надо хотя бы настроить, как инструмент | Мастера надо уволить | Крыша не нужна
+@ Et hjem i fjellet | Дом, где ждут | sammensatt | kari
+w en gjestfrihet = гостеприимство ; en dørstokk = порог ; et vindusbrett = подоконник ; lampelys = свет лампы ; å føle seg hjemme = чувствовать себя как дома ; en ytterdør = входная дверь ; et kaffekrus = кофейная кружка ; å ønske velkommen = приветствовать
+s! Hun føler [seg|sin|henne] hjemme her. = Она чувствует себя здесь как дома. #refl
+s To [kaffekrus|kruskaffe|kaffe krus] sto på bordet. = На столе стояли две кофейные кружки.
+s Vi ble ønsket [velkommen|velkomne|vellkommen] av hele familien. = Нас встретила вся семья. #-
+s Lampen i vinduet må [tennes|tenner|tent] hver kveld. = Лампу в окне надо зажигать каждый вечер. #maagjoeres
+s Gjestfriheten i dalen er [kjent|kjenne|kjenner]. = Гостеприимство долины известно. #-
+t kari | Fra Pollys notatbok / Brev nummer åtte var til en dame som het Solveig. Hun leste det på dørstokken. / Det var fra mannen hennes. Han var fisker, og han kom ikke hjem den våren. «Sett lampen i vinduet», sto det. «Så finner jeg veien.» / Hun gikk inn uten å si noe. Etter en stund så jeg lyset fra vindusbrettet. / Alle brev må leveres. Det skjønner jeg nå. Også de tunge.
+q От кого было письмо? | От мужа-рыбака | От сына | От Халварда
+q Что сделала Сольвейг? | Зажгла лампу в окне | Порвала письмо | Уехала
+o Опишите, что надо сделать в вашем доме или квартире и каким вы видите дом мечты. | Kjøkkenet må pusses opp, og vinduene bør skiftes. Drømmehuset mitt har et stort arbeidsrom med mye lys. Beliggenheten er viktigere enn størrelsen: Jeg vil se sjøen fra kjøkkenbordet.
+# Зелёная тропа | обсудить природу и климат с цифрами в руках
+R stadig | «Всё больше» — stadig + сравнение; «большинство» — de fleste. | Det blir stadig varmere. = Становится всё теплее. ; De fleste tror det. = Большинство в это верит. | Flere og flere — то же для штук, mer og mer — для веществ.
+R andel | Доли: halvparten — половина, en tredel — треть, to av tre — двое из трёх. | Halvparten av isen er borte. = Половина льда исчезла. ; Én av fem sykler. = Каждый пятый ездит на велосипеде. | После доли — av.
+@ Været er blitt rart | Климат | stadig | elg
+w et klima = климат ; en isbre = ледник ; å smelte = таять ; en årstid = время года ; et utslipp = выброс ; en konsekvens = последствие ; en art = вид (биологический) ; å forsvinne = исчезать
+s! Isbreen blir [stadig|stående|ofte] mindre. = Ледник становится всё меньше.
+s De [fleste|flere|flest] artene trives i kulde. = Большинству видов хорошо в холоде.
+s Snøen [smelter|smelte|smeltet] tidligere enn før. = Снег тает раньше, чем прежде. #pres
+s Flere og [flere|mer|mange] dyr flytter høyere opp. = Всё больше животных уходит выше.
+s Utslippene må [reduseres|reduserer|redusert]. = Выбросы нужно сокращать. #maagjoeres
+c Da jeg var kalv, lå isen helt ned til steinen der. = Когда я был лосёнком, лёд доходил вон до того камня.
++ Så langt ned? Hva har skjedd? | Så langt ned? Hva har skje? | После har — skjedd.
+c Det er blitt stadig varmere. Fluene er glade. = Становится всё теплее. Мухи рады.
++ Og du? | Og deg? | «А ты?» — og du.
+c Jeg går stadig høyere. En dag er det ikke mer fjell. = Я поднимаюсь всё выше. Однажды горы кончатся.
++ Det var det tristeste du har sagt i dag. | Det var det tristere du har sagt i dag. | «Самое грустное» — tristeste.
+@ Tall og fakta | Говорим цифрами | andel | maake
+w en andel = доля ; halvparten = половина ; en prosent = процент ; en undersøkelse = исследование, опрос ; å øke = расти, увеличиваться ; å synke = снижаться ; gjennomsnitt = среднее ; ifølge = согласно
+s! [Halvparten|Halv|Halvdel] av innbyggerne sykler til jobb. = Половина жителей ездит на работу на велосипеде.
+s Tre [av|på|fra] fire sorterer søppel. = Трое из четырёх сортируют мусор.
+s Prisene har [økt|øke|øker] med ti prosent. = Цены выросли на десять процентов. #perf
+s I [gjennomsnitt|gjennomsnittet|gjennom snitt] kaster vi 40 kilo mat i året. = В среднем мы выбрасываем 40 кг еды в год. #-
+s En [tredel|tredje|tredeler] av skogen er vernet. = Треть леса охраняется.
+t maake | Radio Skrik med fakta! / Ifølge en ny undersøkelse kaster nordmenn over 40 kilo mat hver i året. Fire av fem måker kaller dette «en god begynnelse». / Andelen som tar med seg vaflene sine helt hjem, har sunket med 70 prosent siden jeg flyttet hit. / Halvparten av lytterne mener at jeg burde snakke lavere. Den andre halvparten hører ikke spørsmålet. / I gjennomsnitt lyver jeg to ganger per sending. Dette var den ene.
+q Что думают чайки о выброшенной еде? | Это хорошее начало | Это ужасно | Им всё равно
+q Почему вторая половина не ответила? | Не слышит вопроса | Согласна с Чайкой | Не слушает радио
+@ Allemannsretten | Право на природу | stadig | nisse
+w allemannsretten = право каждого быть на природе ; privat = частный ; fri ferdsel = свободное передвижение ; et telt = палатка ; et bål = костёр ; å verne = охранять ; spor = след ; en grunneier = владелец земли
+s! Du kan sette opp [telt|teltet|telter] nesten overalt. = Палатку можно ставить почти везде. #-
+s Teltet må stå minst 150 meter [fra|av|til] nærmeste hus. = Палатка должна стоять не ближе 150 метров от ближайшего дома. #-
+s Det er forbudt å lage [bål|bålet|båler] i skogen om sommeren. = Летом в лесу запрещено жечь костры. #-
+s Området er [vernet|verne|verner]. = Территория охраняется. #-
+s [Stadig|Alltid|Straks] flere turister kommer hit. = Сюда приезжает всё больше туристов.
+t nisse | Regler for å låne et fjell / I Norge kan alle gå fritt i naturen. Du trenger ikke å spørre, men du bør oppføre deg som en gjest. / Telt: minst 150 meter fra huset til folk. Fra huset til nisser: minst 300. / Du kan plukke blåbær og sopp. De fleste kan også la være å plukke alt. / Bål er forbudt i skogen fra april til september. / Ta med deg søppelet hjem. Etterlat bare fotspor, helst små.
+q Когда нельзя жечь костры в лесу? | С апреля по сентябрь | Всю зиму | В выходные
+q Как вести себя в природе? | Как в гостях | Как дома | Как удобно
+@ Hva kan vi gjøre? | Дела поменьше и побольше | andel | sau
+w å gjenbruke = использовать повторно ; miljøvennlig = экологичный ; forbruk = потребление ; å redusere = сокращать ; avfall = отходы ; kollektivtransport = общественный транспорт ; en vane = привычка ; et tiltak = мера
+s! Vi må redusere [forbruket|forbruke|forbruker] vårt. = Нам надо сократить своё потребление. #min
+s Halvparten av klærne kan [gjenbrukes|gjenbruker|gjenbrukt]. = Половину одежды можно использовать снова. #maagjoeres
+s To av ti [bruker|bruke|brukt] bil hver dag. = Двое из десяти каждый день ездят на машине. #pres
+s Det er mer [miljøvennlig|miljøvennligt|miljøvennlige] å reise med tog. = Ездить поездом экологичнее. #adj
+s Små [tiltak|tiltaket|tiltaker] kan bety mye. = Маленькие меры могут много значить. #flere
+c Jeg er den mest miljøvennlige i dalen. = Я самая экологичная в долине.
++ Fordi du går overalt? | Fordi går du overalt? | После fordi порядок прямой: du går.
+c Fordi jeg klipper plenen og lager genser samtidig. = Потому что я одновременно стригу газон и делаю свитер.
++ Og halvparten av lunsjen min forsvinner uten avfall. | Og halvparten til lunsjen min forsvinner uten avfall. | «Половина чего» — halvparten av.
+c Kaller du meg søppelkasse? = Ты назвала меня мусорным ведром?
++ Gjenbruksstasjon! | Bruksgjenstasjon! | Станция — главное слово, она в конце.
+@ Dalen etter raset | Что вырастает после | stadig | troll
+w å vokse opp igjen = вырастать снова ; jord = почва, земля ; et frø = семя ; tålmodighet = терпение ; å plante = сажать ; frodig = пышный, зелёный ; et tegn på = признак ; å overleve = выжить
+s! Trærne [vokser|vokse|vokset] opp igjen. = Деревья вырастают снова. #pres
+s Det blir [grønnere|grønn|grønnest] og grønnere der raset gikk. = Там, где прошёл обвал, становится всё зеленее.
+s Blomstene er et [tegn|tegnet|tegner] på vår. = Цветы — признак весны. #art
+s Over halvparten [av|på|fra] trærne overlevde. = Больше половины деревьев уцелело. #andel
+s Vi har [plantet|plante|planter] hundre frø. = Мы посадили сто семян. #perf
+c Se. Det vokser en bjørk midt i raset. = Смотри. Посреди обвала растёт берёза.
++ Den må være tretti år gammel. | Det må være tretti år gammel. | Берёза — en bjørk: den.
+c Noen har satt et gjerde rundt den. Med postkassefarge. = Кто-то поставил вокруг неё заборчик. Цвета почтового ящика.
++ Halvard! Han har passet på den hele tiden. | Halvard! Han har passe på den hele tiden. | После har — passet.
+c Han som ikke klarte å bære sekken ned. = Тот, кто не смог снести мешок вниз.
++ Stadig flere ting peker mot Toppen. | Stadig flere ting peke mot Toppen. | Настоящее время: peker.
+o Расскажите, что изменилось в природе или погоде там, где вы живёте, и что вы делаете сами. | Vintrene blir stadig varmere, og snøen smelter raskt. De fleste i byen min sorterer søppel. Jeg har redusert forbruket mitt ved å kjøpe brukte klær. Halvparten av klærne mine er fra gjenbruksbutikken.
+# Лавка новостей в горах | пообщаться о планах на завтра и о том, что чуть не случилось
+R holdepaa | «Чуть не» — holdt på å; «как раз собирался» — skulle til å. | Jeg holdt på å falle. = Я чуть не упал. ; Vi skulle til å gå da det ringte. = Мы как раз собирались уходить, когда зазвонил телефон. | Holder på å в настоящем — «занят делом»: Jeg holder på å lage mat.
+R paaom | За сколько — på, как долго — i, через сколько — om. | Jeg leste boka på en uke. = Я прочитал книгу за неделю. ; Jeg leste i en uke. = Я читал неделю. ; Jeg leser om en uke. = Буду читать через неделю. | På — дело закончено за это время.
+@ Jeg holdt på å falle | Чуть не случилось | holdepaa | pelle
+w å skli = поскользнуться ; å miste balansen = потерять равновесие ; å skvette = вздрогнуть ; en kant = край ; nesten = почти ; flaks = везение ; uflaks = невезение ; å redde = спасать
+s! Jeg holdt [på|i|til] å falle ned trappa. = Я чуть не упал с лестницы.
+s Vi [skulle|skal|skullet] til å legge oss da det banket på døra. = Мы как раз собирались ложиться, когда постучали в дверь.
+s For en [flaks|flaksen|flakser]! = Какое везение! #-
+s Han [skled|sklir|skli] på isen. = Он поскользнулся на льду. #sterk
+s Hunden [reddet|redder|redde] ham. = Собака его спасла. #pret
+c Jeg holdt på å fly inn i en vindmølle! = Я чуть не влетел в ветряк!
++ Oi! Gikk det bra? | Oi! Går det bra i går? | Про прошлое: gikk.
+c Jeg skulle til å hilse på en due. Det var en propell. = Я как раз собирался поздороваться с голубкой. Это был пропеллер.
++ Du trenger briller, Pelle. | Du trenge briller, Pelle. | Настоящее время: trenger.
+c Alle sier det. I går håndhilste jeg på en busk. = Все так говорят. Вчера я пожал руку кусту.
++ Var den hyggelig, i det minste? | Er den hyggelig i går? | Про прошлое: var.
+@ På tre dager | За сколько | paaom | elg
+w en etappe = этап ; tempo = темп ; et døgn = сутки ; å beregne = рассчитывать ; en forsinkelse = задержка ; i forveien = заранее ; omsider = наконец ; å tilbakelegge = пройти (расстояние)
+s! Vi gikk ruta [på|i|om] tre dager. = Мы прошли маршрут за три дня.
+s Han har bodd her [i|på|om] tretti år. = Он живёт здесь тридцать лет.
+s Vi er framme [om|på|i] en time. = Будем на месте через час.
+s Hun leste brevet [på|i|om] to minutter og smilte. = Она прочитала письмо за две минуты и улыбнулась.
+s Vi [tilbakela|tilbakelegger|tilbakelegge] tjue kilometer i går. = Вчера мы прошли двадцать километров. #sterk
+t elg | Reisedagbok / Etappe 1: beregnet tid fire timer. Virkelig tid ni. Sau. / Etappe 2: beregnet tid fem timer. Virkelig tid tre. En okse. / Etappe 3: Vi har stått stille i to timer fordi Polly tegner en fjellknaus. / Man kan gå til Toppen på fire dager. Vi har brukt elleve. / Jeg klager ikke. Om en uke er det over, og da må jeg savne det.
+q Почему второй этап прошли быстро? | Встретили быка | Шли под гору | Ехали на машине
+q Как Лось относится к медленному походу? | Он будет по нему скучать | Он злится | Хочет вернуться
+@ Akkurat i tide | Успеть в последний момент | paaom | maake
+w i siste liten = в последний момент ; i tide = вовремя ; å rekke = успевать ; en tidsfrist = срок ; å somle = копаться, тянуть ; å forsove seg = проспать ; punktlig = пунктуальный ; en vekkerklokke = будильник
+s! Vi kom akkurat [i|på|om] tide. = Мы пришли как раз вовремя. #-
+s Hun er alltid [punktlig|punktlige|punktligt]. = Она всегда пунктуальна. #adj
+s Jeg har [forsovet|forsove|forsover] meg. = Я проспал. #perf
+s Kan du bli ferdig [på|om|for] ti minutter? = Успеешь закончить за десять минут?
+s Han leverte søknaden i siste [liten|lite|små]. = Он сдал заявление в последний момент. #-
+c Sending om fem minutter, og jeg har ingen nyheter! = Эфир через пять минут, а новостей нет!
++ Du klarer å finne en på fire. | Du klarer å finne en for fire. | «За четыре» — på fire.
+c Gi meg noe! Hva som helst! = Дай хоть что-нибудь! Что угодно!
++ Dalen skal ha fest ved raset på lørdag. | Dalen skal har fest ved raset på lørdag. | После skal — ha.
+c Begge sidene?! Skrik! Det er jo historisk! = Обе стороны?! Кря! Это же историческое событие!
++ Troll holder på å bygge brua ferdig. | Troll holder på bygge brua ferdig. | Holder på å: å терять нельзя.
+@ Hva holder du på med? | Кто чем занят | holdepaa | sau
+w å forberede = готовить(ся) ; en forberedelse = подготовка ; å dekorere = украшать ; en benk = скамейка ; en girlander = гирлянда ; å låne bort = одалживать кому-то ; å øve inn = разучивать ; et fellesmåltid = общая трапеза
+s! Hva holder du på [med|i|til]? = Чем ты сейчас занят?
+s Vi holder på å [øve|øver|øvd] inn en sang. = Мы разучиваем песню.
+s Kan du [låne|låner|lånt] bort noen benker? = Можешь одолжить несколько скамеек? #kan
+s Alt ble klart [på|om|for] én ettermiddag. = Всё подготовили за один вечер. #paaom
+s Barna har [dekorert|dekorere|dekorerer] bordene. = Дети украсили столы. #perf
+t sau | Forberedelser / Østsiden holder på å bake. Vestsiden holder på å bake. Ingen har sagt det til den andre siden, så nå har vi 400 vafler. / Jeg skulle til å si fra, men så tenkte jeg: Hvorfor? / Barna øver inn en sang om et ras. Det rimer på gress, sånn nesten. / Troll holdt på å gråte da de spurte om han ville sitte ved hovedbordet. Han sa at det var støv. Det regnet.
+q Почему вышло 400 вафель? | Обе стороны пекли, не сказав друг другу | Овца заказала | Их привезли из города
+q Почему Тролль чуть не заплакал? | Его позвали за главный стол | Мост сломался | Ему попала пыль
+@ Festen ved raset | Праздник двух сторон | holdepaa | kari
+w å forenes = объединиться ; å rekke hånden = протянуть руку ; en stund = некоторое время ; gråt = плач ; å innvie = торжественно открыть ; et fellesskap = единство ; nølende = неуверенно ; å gjenforenes = воссоединиться
+s! Brua ble [innviet|innvie|innvier] klokka tolv. = Мост торжественно открыли в двенадцать. #blipass
+s De hadde ikke snakket sammen [på|om|for] tretti år. = Они не разговаривали тридцать лет. #paaom
+s Han [rakte|rekker|rekke] henne hånden. = Он протянул ей руку. #sterk
+s Etter en [stund|stunden|stunder] begynte alle å le. = Через некоторое время все засмеялись. #art
+s Ordføreren holdt [på|til|med] å miste saksa. = Мэр чуть не уронила ножницы.
+t kari | Stilledalen, lørdag / Klokka tolv sto de på hver sin side av brua. Ingen ville gå først. / Så gikk Polly midt ut og leste brev nummer sju høyt: «Jeg betaler for veien. Hele beløpet. Vi er jo naboer. Per.» / Det ble stille en stund. Så rakte en gammel mann hånden til en gammel dame. De hadde vært bestevenner på skolen. / Tretti års krangel ble løst på fire minutter. Vaflene tok lengre tid.
+q Что прочитала Полли? | Письмо Пера о том, что он заплатит за дорогу | Газету | Речь мэра
+q Сколько длилось примирение? | Четыре минуты | Весь день | Тридцать лет
+o Расскажите случай, когда вы что-то чуть не потеряли, не забыли или не пропустили. | I vår holdt jeg på å miste flyet. Vi skulle til å gå da jeg oppdaget at passet var borte. Vi lette i en halv time og fant det på to sekunder: Det lå i skoen. Vi rakk det i siste liten.
