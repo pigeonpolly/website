@@ -1,0 +1,318 @@
+# Кафе у фьорда | заказать еду и расплатиться
+R vil | Заказ: Jeg vil gjerne ha … — «я бы хотел». | Jeg vil gjerne ha en kaffe. = Я бы хотел кофе. ; Vil du ha te? = Хочешь чаю? | После vil, kan, må второй глагол без å и без -r: vil ha, kan komme.
+R kan | Kan, skal, må + голый глагол: kan komme. | Kan du komme på lørdag? = Можешь прийти в субботу? ; Jeg må jobbe. = Мне надо работать. | Kan — могу, skal — собираюсь, må — должен. Ни å, ни -r.
+R tall | Числа: десятки и единицы слитно, как по-русски: сначала двадцать, потом один. | tjueen = двадцать один ; trettifem = тридцать пять ; femti kroner = пятьдесят крон | Крона — krone, много крон — kroner.
+@ En kaffe, takk | Заказать кофе | vil | kari
+w jeg vil gjerne ha = я бы хотел ; en te = чай ; et vann = вода (стакан, бутылка) ; en melk = молоко ; et sukker = сахар ; eller = или
+s! Jeg vil gjerne [ha|har|å ha] en kaffe. = Я бы хотел кофе. #kan
+s Vil du [ha|har|er] te eller kaffe? = Хочешь чай или кофе? #kan
+s Jeg [vil|er|å] gjerne ha melk i kaffen. = Я бы хотел молоко в кофе.
+s Drikker du kaffe [med|fra|under] sukker? = Ты пьёшь кофе с сахаром? #prep
+s Han drikker te [uten|med|på] melk. = Он пьёт чай без молока. #-
+c Hei! Hva vil du ha? = Привет! Что будешь?
++ Jeg vil gjerne ha en kaffe. | Jeg vil gjerne har en kaffe. | После vil глагол без -r: ha.
+c Med melk? = С молоком?
++ Nei takk, uten melk. | Nei takk, uten et melk. | Вещества обычно без артикля: uten melk.
+c Vær så god! = Пожалуйста!
++ Tusen takk! | Tusen hei! | Благодарим: tusen takk, «тысяча спасибо».
+@ Jeg er sulten | Голод и меню | vil | elg
+w sulten = голодный ; tørst = хочет пить ; en suppe = суп ; en brødskive = бутерброд ; en kake = торт, пирожное ; en meny = меню
+s! Jeg er [sulten|sult|spise]. = Я голоден. #er
+s Kan jeg [få|får|å få] menyen? = Можно мне меню? #kan
+s Vi [vil|er|har] gjerne ha to supper. = Мы бы хотели два супа.
+s Er du [tørst|tørste|drikke]? = Ты хочешь пить? #er
+s Jeg tar en [kake|kaken|kaker]. = Я возьму пирожное. #art
+t elg | Hei. Jeg er på kafeen. / Jeg er sulten. / De har fiskesuppe, brødskiver og kake. / Jeg tar suppe. Ikke snakk. / Kaken er til deg.
+q Что Лось будет есть? | Суп | Пирожное | Бутерброд
+q Для кого пирожное? | Для Полли | Для Лося | Для Кари
+@ Hva koster det? | Спросить цену | tall | maake
+w å koste = стоить ; en krone = крона ; tjue = двадцать ; tretti = тридцать ; femti = пятьдесят ; hundre = сто
+s! Hva [koster|koste|er] kaffen? = Сколько стоит кофе? ~ Hvor mye koster kaffen? #pres
+s Kaffen koster [førti|fjorten|fire] kroner. = Кофе стоит сорок крон.
+s Suppen koster [hundre|hundrer|tusen] kroner. = Суп стоит сто крон.
+s Det blir [tjuefem|femtjue|femogti] kroner. = С вас двадцать пять крон.
+s Kaken koster femti [kroner|krone|kronen]. = Пирожное стоит пятьдесят крон. #tall
+c Skrik! Kjøp suppe! Bare 100 kroner! = Кря! Купи суп! Всего 100 крон!
++ Hundre kroner? Det er dyrt! | Hundre krone? Det er dyrt! | Много крон — kroner.
+c Ok, ok. Femti kroner. = Ладно, ладно. Пятьдесят крон.
++ Er suppen varm? | Er suppen varmt? | Suppe — слово с en, поэтому varm без -t.
+c Litt … = Немножко…
++ Nei takk! | Ja, suppe takk nei! | Вежливый отказ: nei takk.
+@ Kan jeg betale? | Счёт, пожалуйста | vil | sau
+w å betale = платить ; et kort = карта ; kontanter = наличные ; en regning = счёт ; en kvittering = чек ; unnskyld = извините
+s Kan jeg [betale|betaler|å betale] med kort? = Можно заплатить картой? ~ Kan man betale med kort? #kan
+s! Unnskyld, kan jeg [få|får|er] regningen? = Извините, можно счёт? ~ Unnskyld, kan vi få regningen? #kan
+s Vil du ha [kvittering|kvitterer|betale]? = Нужен чек?
+s Jeg har ikke [kontanter|kontant|en kontanter]. = У меня нет наличных. #ikke
+s Vi betaler [med|på|i] kort. = Мы платим картой. #prep
+c Kan jeg betale med gress? = Можно заплатить травой?
++ Nei, du må betale med kort. | Nei, du må betaler med kort. | После må глагол без -r: betale.
+c Jeg har ikke kort! = У меня нет карты!
++ Jeg kan betale. | Jeg kan å betale. | После kan частица å не нужна.
+c Du er en god venn! = Ты хороший друг!
++ Takk, Sau! | Unnskyld, Sau! | Unnskyld — «извини», а за похвалу благодарим.
+@ På kafé med Kari | Целый заказ | vil | kari
+w god = хороший, вкусный ; varm = горячий, тёплый ; kald = холодный ; en gjest = гость ; ledig = свободный ; velkommen = добро пожаловать
+s Er bordet [ledig|ledige|leder]? = Столик свободен? #-
+s! Suppen er [god|godt|gode]. = Суп вкусный. #adj
+s Kaffen er [kald|kaldt|kalde]. = Кофе холодный. #adj
+s Vil gjestene [sitte|sitter|å sitte] ute? = Гости хотят сидеть на улице? #kan
+s Kan vi [få|får|å få] to kaffe? = Можно нам два кофе? #kan
+t kari | Velkommen til Kafé Fjord! / Vi har varm suppe og kalde drikker. / I dag koster en kaffe og en kake sekstifem kroner. / Du kan betale med kort. / Hunder er velkomne, måker ikke!
+q Сколько стоят кофе и пирожное вместе? | 65 крон | 56 крон | 75 крон
+q Кому сюда нельзя? | Чайкам | Собакам | Гостям без карты
+o Закажите в кафе: поздоровайтесь, назовите еду и напиток, спросите цену. | Hei! Jeg vil gjerne ha en suppe og et vann. Hva koster det?
+# Магазин на углу | найти нужное в магазине и спросить продавца
+R noen | Noen — «какие-нибудь» для предметов, litt — «немного» для веществ. | Jeg har noen epler. = У меня есть несколько яблок. ; Jeg har litt melk. = У меня есть немного молока. | Проверка: можно посчитать поштучно — noen, нельзя — litt.
+R ikkeno | «Нет ничего такого»: ikke noe — вещества, ingen — предметы. | Vi har ikke noe brød. = У нас нет хлеба. ; Vi har ingen epler. = У нас нет яблок. | Ingen уже содержит «не», второе ikke не нужно.
+@ På butikken | В магазин за продуктами | noen | nisse
+w en butikk = магазин ; et brød = хлеб ; en ost = сыр ; et egg = яйцо ; et eple = яблоко ; å kjøpe = покупать
+s! Jeg [kjøper|kjøpe|å kjøpe] brød. = Я покупаю хлеб. #pres
+s Vi har [noen|litt|et] epler. = У нас есть несколько яблок.
+s Jeg vil ha [litt|noen|en] ost. = Я хочу немного сыра.
+s Nisse kjøper seks [egg|egger|egget]. = Ниссе покупает шесть яиц. #flere
+s Skal vi gå [på|fra|under] butikken? = Пойдём в магазин? #prep
+c Jeg vil ha grøt. Kjøper du melk? = Хочу кашу. Купишь молока?
++ Ja, jeg kjøper litt melk. | Ja, jeg kjøper noen melk. | Молоко поштучно не считают: litt melk.
+c Og smør! Mye smør! = И масла! Много масла!
++ Vil du ha brød også? | Vil du har brød også? | После vil глагол без -r: ha.
+c Nei. Grøt er nok. = Нет. Каши хватит.
++ Ok, grøt til Nisse! | Ok, grøt på Nisse! | «Для кого» — til.
+@ Handlelista | Список покупок | noen | kari
+w en liste = список ; en potet = картофелина ; en gulrot = морковь ; en tomat = помидор ; smør = масло ; vi trenger = нам нужно
+s Vi [trenger|trenge|er] poteter. = Нам нужна картошка. #pres
+s! Jeg trenger [litt|noen|en] smør. = Мне нужно немного масла. ~ Jeg trenger noe smør.
+s Har dere [noen|litt|et] tomater? = У вас есть помидоры?
+s Kari skriver en [liste|lista|lister]. = Кари пишет список. #art
+s Kjøp ti [gulrøtter|gulrot|gulroter]! = Купи десять морковок! #flere
+t kari | Hei Polly! Kan du gå på butikken? / Vi trenger brød, melk og seks egg. / Vi har poteter, men vi har ikke ost. / Kjøp også noen epler. / Ikke kjøp suppe av måka!
+q Что покупать не надо? | Картошку | Молоко | Яблоки
+q Сколько нужно яиц? | Шесть | Семь | Десять
+@ Har dere …? | Спросить продавца | ikkeno | troll
+w dessverre = к сожалению ; ingen = никаких, ни одного ; en hylle = полка ; der = там ; borte = вон там, далеко ; å hjelpe = помогать
+s! Kan du [hjelpe|hjelper|å hjelpe] meg? = Можешь мне помочь? #kan
+s Vi har [ingen|ikke noen ikke|litt] epler. = У нас нет яблок.
+s Dessverre, vi har ikke [noe|noen|ingen] brød. = К сожалению, хлеба у нас нет.
+s Melka [står|stå|er stå] der borte. = Молоко стоит вон там. #pres
+s [Hvor|Hva|Hvem] finner jeg ost? = Где мне найти сыр? #-
+c Jeg er butikktroll. Hva vil du? = Я магазинный тролль. Чего тебе?
++ Unnskyld, har dere brød? | Unnskyld, er dere brød? | «У вас есть» — har dere.
+c Nei. Jeg spiste alt. = Нет. Я всё съел.
++ Har dere noen epler? | Har dere litt epler? | Яблоки считают поштучно: noen.
+c Der borte. Ett eple. = Вон там. Одно яблоко.
++ Takk for hjelpen! | Takk på hjelpen! | «Спасибо за» — takk for.
+@ Billig og dyr | Дёшево, дорого, скидки | adj | maake
+w billig = дешёвый ; dyr = дорогой ; et tilbud = скидка, акция ; en pris = цена ; bare = только, всего ; penger = деньги
+s Osten er [dyr|dyrt|dyre]. = Сыр дорогой.
+s! Brødet er [billig|billigt|billige]. = Хлеб дешёвый.
+s Eplene er [billige|billig|billigt]. = Яблоки дешёвые.
+s Det er [tilbud|en tilbud|tilbyr] på ost i dag. = Сегодня скидка на сыр. #finnes
+s Jeg har ikke [penger|penge|en penger]. = У меня нет денег. #-
+t maake | TILBUD! TILBUD! / I dag er fisken billig: bare tretti kroner! / Osten er dyr, men veldig god. / Vi har ingen brød, for jeg er her. / Butikken er åpen hver dag. Skrik!
+q Что сегодня дёшево? | Рыба | Сыр | Хлеб
+q Почему нет хлеба? | Здесь Чайка | Магазин закрыт | Он дорогой
+@ I kassa | На кассе | vil | sau
+w en kasse = касса ; en pose = пакет ; en kunde = покупатель ; å selge = продавать ; alt = всё ; til sammen = всего, вместе
+s Vil du ha en [pose|posen|poser]? = Нужен пакет? #art
+s! Nei takk, det [er|har|vil] alt. = Нет, спасибо, это всё. ~ Nei, takk, det var alt. #er
+s Det blir hundre kroner [til sammen|sammens|alt er]. = Всего сто крон. #-
+s Kunden [betaler|betale|å betale] i kassa. = Покупатель платит на кассе. #pres
+s De [selger|selge|er selge] brød og ost. = Они продают хлеб и сыр. #pres
+c Hei! I dag er jeg selger! Er det alt? = Привет! Сегодня я продавец! Это всё?
++ Ja, det er alt. | Ja, det har alt. | «Это всё» — det er alt.
+c Vil du ha pose? = Пакет нужен?
++ Nei takk, jeg har en pose. | Nei takk, jeg er en pose. | «У меня есть» — jeg har.
+c Det blir … tusen kroner? = С тебя… тысяча крон?
++ Tusen? For to epler? | Tusen? For to eple? | Два яблока — to epler.
+o Напишите список покупок и вопрос продавцу. | Jeg trenger brød, litt ost og noen epler. Unnskyld, hvor finner jeg brødet?
+# Рыбный рынок | сказать, что любите и не любите, и сравнить вкус
+R liker | «Мне нравится» — jeg liker, сразу что: Jeg liker fisk. | Jeg liker fisk. = Мне нравится рыба. ; Jeg liker ikke ost. = Я не люблю сыр. | По-русски «мне нравится», по-норвежски «я люблю»: jeg, а не meg.
+R godt | Вкус и мнение: Det smaker godt! С глаголом — форма с -t. | Suppen er god. = Суп вкусный. ; Suppen smaker godt. = Суп на вкус хорош. | Какой? — god, как? — godt.
+@ Jeg liker fisk | Люблю, не люблю | liker | elg
+w en fisk = рыба ; et kjøtt = мясо ; en reke = креветка ; ikke så godt = не очень ; best = больше всего ; hvorfor = почему
+s! Jeg [liker|like|er liker] fisk. = Мне нравится рыба. #pres
+s Elg [liker ikke|ikke liker|liker nei] kjøtt. = Лось не любит мясо.
+s Liker [du|deg|din] reker? = Тебе нравятся креветки?
+s Hva liker du [best|god|bra]? = Что ты любишь больше всего? #-
+s Vi spiser [fisk|en fisker|fiske] hver dag. = Мы едим рыбу каждый день. #pres
+c Hei. Liker du fisk? = Привет. Любишь рыбу?
++ Ja, jeg liker fisk. | Ja, meg liker fisk. | По-норвежски «я люблю»: jeg liker.
+c Jeg ikke. = Я нет.
++ Hva liker du? | Hva liker deg? | Кто любит? Ты: du.
+c Bær. Og ro. = Ягоды. И тишину.
++ Ok. Ha det, Elg! | Ok. Hvorfor snakker du ikke? | Лось просил тишины, лучше попрощаться.
+@ Smaker det godt? | Вкусно! | godt | kari
+w å smake = быть на вкус, пробовать ; salt = солёный ; søt = сладкий ; sur = кислый ; vond = невкусный, плохой ; et bær = ягода
+s! Det smaker [godt|god|gode]! = Вкусно!
+s Kaken er [søt|søtt|søte]. = Пирожное сладкое. #adj
+s Suppen er litt [salt|saltet er|salte]. = Суп немного солёный. #adj
+s Bærene er [sure|sur|surt]. = Ягоды кислые. #adj
+s Vil du [smake|smaker|å smake]? = Хочешь попробовать? #kan
+t kari | På fisketorget kan du smake alt! / Rekene er salte og gode. / Den brune osten er søt. Ja, søt! / Bærene er litt sure, men Elg liker dem best. / Gammel fisk smaker vondt, så vi gir den til måka.
+q Какой на вкус коричневый сыр? | Сладкий | Солёный | Кислый
+q Что достаётся Чайке? | Старая рыба | Креветки | Ягоды
+@ En halv kilo | Килограммы и литры | tall | maake
+w en kilo = килограмм ; en liter = литр ; en halv = половина ; en bit = кусочек ; en flaske = бутылка ; mer = ещё, больше
+s Jeg vil gjerne ha en [kilo|kiloen|kiloer] fisk. = Я бы хотел килограмм рыбы. #-
+s! En halv [liter|literen|litere] melk, takk. = Пол-литра молока, пожалуйста. ~ En halv liter melk, vær så snill. #-
+s Kan jeg få en [bit|biten|biter] kake? = Можно кусочек пирога? #art
+s Vil du ha [mer|mange|noen er]? = Хочешь ещё? #-
+s Hva koster [to|en|et] kilo reker? = Сколько стоят два кило креветок?
+c Skrik! To kilo fisk? = Кря! Два кило рыбы?
++ Nei, en halv kilo, takk. | Nei, en kilo halv, takk. | Сначала halv, потом kilo: en halv kilo.
+c Bare det? Vil du ha mer? = Всего? Хочешь ещё?
++ Ja, litt reker også. | Ja, også er reker. | «И немного креветок» — litt reker også.
+c Åtti kroner. En reke er til meg. = Восемьдесят крон. Одна креветка — мне.
++ Bare én reke! | Bare en reker! | Одна — reke, много — reker.
+@ Frokost, lunsj, middag | Кто что ест | v2 | sau
+R v2 | Глагол всегда на втором месте: сказали «когда» — сразу глагол. | I dag spiser jeg fisk. = Сегодня я ем рыбу. ; Klokka tolv spiser vi lunsj. = В двенадцать мы обедаем. | По-русски «сегодня я ем», по-норвежски «сегодня ем я».
+w en lunsj = обед (днём) ; en middag = ужин (главная еда) ; vanligvis = обычно ; ofte = часто ; aldri = никогда ; i dag = сегодня
+s I dag [spiser jeg|jeg spiser|spise jeg] fisk. = Сегодня я ем рыбу. ~ Jeg spiser fisk i dag.
+s! Vanligvis [drikker vi|vi drikker|drikke vi] te. = Обычно мы пьём чай. ~ Vi drikker vanligvis te.
+s Jeg spiser [aldri|ikke aldri|nei] kjøtt. = Я никогда не ем мясо. #ikke
+s Vi spiser ofte [middag|en middager|middagen er] sammen. = Мы часто ужинаем вместе. #pres
+s Klokka tolv [spiser|spise|å spise] vi lunsj. = В двенадцать мы обедаем. #pres
+t sau | Om morgenen spiser jeg gress. / Til lunsj spiser jeg gress med salt. / Til middag spiser jeg vanligvis … gress! / I dag er jeg kokk, så vi spiser suppe. / Det er gress i suppen.
+q Что Овца обычно ест на ужин? | Траву | Суп | Рыбу
+q Что в сегодняшнем супе? | Трава | Соль | Креветки
+R takk | «Спасибо за …» — takk for. | Takk for maten! = Спасибо за еду! ; Takk for hjelpen! = Спасибо за помощь! | Всегда for: takk for sist — «спасибо за прошлую встречу».
+@ Middag hos Pelle | В гостях за столом | liker | pelle
+w deilig = очень вкусный ; mett = сытый ; takk for maten = спасибо за еду ; å sende = передать, отправить ; et salt = соль ; en tallerken = тарелка
+s! Takk [for|til|på] maten! = Спасибо за еду! #takk
+s Kan du [sende|sender|å sende] saltet? = Можешь передать соль? #kan
+s Nei takk, jeg er [mett|met|metter]. = Нет, спасибо, я сыт. #er
+s Fisken er [deilig|deilige|deiligt]! = Рыба очень вкусная! #adj
+s Jeg liker [ikke|nei|er] reker. = Я не люблю креветки.
+c Velkommen! Liker du fisk? = Добро пожаловать! Любишь рыбу?
++ Ja, fisken er deilig! | Ja, fisken er deilige! | Рыба одна: deilig.
+c Vil du ha mer? Det er fem fisker til! = Ещё? Есть ещё пять рыбин!
++ Nei takk, jeg er mett. | Nei takk, jeg har mett. | «Я сыт» — jeg er mett.
+c Bare én! For Lofoten! = Ну одну! За Лофотены!
++ Ok, en liten fisk. Takk for maten! | Ok, en liten fisk. Takk på maten! | «Спасибо за» — takk for.
+o Напишите, что вы любите есть, чего не любите и что едите сегодня. | Jeg liker fisk, men jeg liker ikke reker. I dag spiser jeg suppe.
+# Кухня Ниссе | понять простой рецепт и дать указание
+R imp | Команда: глагол без å и без последней -e. | Kjøp melk! = Купи молока! ; Vent her! = Подожди здесь! ; Ikke spis! = Не ешь! | å vente → vent, å kjøpe → kjøp. «Не делай» — ikke впереди.
+@ Kok vann! | Команды на кухне | imp | nisse
+w å koke = варить, кипятить ; å skjære = резать ; å blande = смешивать ; å vaske = мыть ; et minutt = минута ; først = сначала
+s! [Kok|Koker|Å koke] vann! = Вскипяти воду!
+s [Vask|Vasker|Å vaske] potetene! = Помой картошку!
+s [Bland|Blander|Blande å] melk og egg! = Смешай молоко и яйца!
+s Ikke [spis|spiser|å spise] kaken nå! = Не ешь пирог сейчас!
+s [Vent|Venter|Å vente] fem minutter! = Подожди пять минут!
+c Vi lager grøt! Kok melk! = Варим кашу! Вскипяти молоко!
++ Ok! Hvor er melka? | Ok! Hvor er en melk? | То самое молоко — melka.
+c På bordet. Ikke drikk den! = На столе. Не пей его!
++ Nei da! Hva gjør vi nå? | Nei da! Hva gjøre vi nå? | Настоящее время: gjør.
+c Vent. Grøt tar tid. = Жди. Каше нужно время.
++ Jeg venter. | Jeg vent. | Vent — это команда, а «я жду» — jeg venter.
+@ Grøt til Nisse | Рецепт каши | imp | nisse
+w en ris = рис ; en gryte = кастрюля ; å røre = мешать, помешивать ; til slutt = в конце ; en skje = ложка ; ferdig = готовый
+s Ha [risen|en ris er|riser] i gryta. = Положи рис в кастрюлю. #best
+s! [Rør|Rører|Å røre] i gryta! = Помешивай в кастрюле!
+s Først [koker vi|vi koker|koke vi] vann. = Сначала мы кипятим воду. ~ Vi koker vann først. #v2
+s Grøten er [ferdig|ferdige|ferdigt]! = Каша готова! #adj
+s Til slutt [spiser vi|vi spiser|spise vi] grøt. = В конце мы едим кашу. ~ Vi spiser grøt til slutt. #v2
+t nisse | Slik lager du grøt: / Først koker du litt vann og ris. / Så har du i en liter melk. / Rør i gryta, og vent i førti minutter. / Til slutt har du på smør og sukker. / Nå er grøten ferdig. Den er min!
+q Что кладут в конце? | Масло и сахар | Молоко | Рис
+q Сколько ждать? | 40 минут | 14 минут | 4 минуты
+@ Hvor er skjeen? | Он, она, оно про вещи | denne | sau
+R denne | Вещи тоже «он»: en-слово → den, et-слово → det, много → de. | Hvor er skjeen? Den er her. = Где ложка? Она здесь. ; Hvor er brødet? Det er her. = Где хлеб? Он здесь. | Han и hun — только про людей и зверей с именами.
+w en kniv = нож ; en gaffel = вилка ; et glass = стакан ; en kopp = чашка ; et kjøleskap = холодильник ; å finne = найти
+s Hvor er kniven? [Den|Det|Han] er her. = Где нож? Он здесь.
+s! Hvor er glasset? [Det|Den|Han] er på bordet. = Где стакан? Он на столе.
+s Hvor er koppene? [De|Den|Det] er i skapet. = Где чашки? Они в шкафу.
+s Osten er i [kjøleskapet|kjøleskap|en kjøleskap]. = Сыр в холодильнике. #best
+s Jeg [finner|finne|er finne] ikke gaffelen. = Я не нахожу вилку. #pres
+c Jeg er kokk! Hvor er kniven? = Я повар! Где нож?
++ Den er på bordet. | Han er på bordet. | Нож — вещь с en: den.
+c Og glasset? = А стакан?
++ Det er i skapet. | Den er i skapet. | Glass — слово с et: det.
+c Hva er i kjøleskapet? = А что в холодильнике?
++ Et brev?! Det er kaldt! | Et brev?! Den er kaldt! | Brev — слово с et: det.
+@ Kaken til fyret | Печём для маяка | v2 | kari
+w et mel = мука ; en ovn = духовка ; å steke = печь, жарить ; etterpå = потом, после этого ; en time = час ; en oppskrift = рецепт
+s! Etterpå [steker vi|vi steker|steke vi] kaken. = Потом мы печём пирог. ~ Vi steker kaken etterpå.
+s Kaken står i [ovnen|en ovn er|ovner] en time. = Пирог стоит в духовке час. #best
+s [Bland|Blander|Å blande] mel og sukker! = Смешай муку и сахар! #imp
+s Har du en [oppskrift|oppskriften|oppskrifter]? = У тебя есть рецепт? #art
+s Nå [er kaken|kaken er|være kaken] ferdig. = Теперь пирог готов. ~ Kaken er ferdig nå.
+t kari | Kjære Polly! / I dag baker jeg kake til broren min. / Han er alene på fyret. / Kan du ta med kaken og et brev til Olav? / Ikke spis kaken på veien! / Hilsen Kari
+q Кому везут пирог? | Улаву | Полли | Ниссе
+q Чего нельзя делать в пути? | Есть пирог | Читать письмо | Останавливаться
+@ Kan du hjelpe meg? | Просим и соглашаемся | imp | troll
+w å åpne = открывать ; å lukke = закрывать ; å ta med = брать с собой ; straks = сейчас, сразу ; vær så snill = пожалуйста (просьба) ; klar = готов (о человеке)
+s! [Lukk|Lukker|Å lukke] vinduet, vær så snill! = Закрой окно, пожалуйста! ~ Vær så snill, lukk vinduet! ~ Kan du lukke vinduet, vær så snill!
+s [Åpne|Åpner|Å åpner] døra! = Открой дверь!
+s Kan du [ta|tar|å ta] med brød? = Можешь взять с собой хлеб? #kan
+s Jeg [kommer|komme|kom å] straks. = Я сейчас приду. #pres
+s Er du [klar|klart|klare]? = Ты готов? #adj
+c Åpne døra! Det er Troll! = Открой дверь! Это Тролль!
++ Vent litt, jeg kommer! | Venter litt, jeg kommer! | Команда без -r: vent.
+c Jeg er sulten. Har du kake? = Я голодный. Пирог есть?
++ Nei, kaken er til Olav! | Nei, kaken er fra Olav! | «Для Улава» — til Olav.
+c Bare en liten bit, vær så snill! = Только кусочек, пожалуйста!
++ Ok. Lukk døra etterpå! | Ok. Lukker døra etterpå! | Команда без -r: lukk.
+o Напишите рецепт из трёх шагов: чай, бутерброд, что угодно. | Først koker du vann. Så har du te i koppen. Til slutt har du i litt sukker.
+# Бутик с шапками | купить одежду: цвет, размер, примерка
+R dette | «Этот»: denne — en-слово, dette — et-слово, disse — много. | denne jakka = эта куртка ; dette skjerfet = этот шарф ; disse skoene = эти ботинки | Слово при этом тоже с хвостом: denne jakka, а не denne jakke.
+R besta | Определённый предмет с признаком — всё удваиваем: den røde jakka. | den røde jakka = та красная куртка ; det store huset = тот большой дом ; de nye skoene = те новые ботинки | Den/det/de впереди, -e у признака и хвост у слова.
+@ Lue og votter | Одежда | flere | kari
+w en jakke = куртка ; en lue = шапка ; et skjerf = шарф ; en genser = свитер ; en vott = варежка ; en sko = ботинок
+s! Jeg trenger en varm [genser|genseren|gensere]. = Мне нужен тёплый свитер. #art
+s Hun har to [votter|vott|votten]. = У неё две варежки.
+s Hvor er [skoene|sko er|en sko] mine? = Где мои ботинки? #best
+s Han kjøper [et|en|to] skjerf. = Он покупает шарф. #art
+s Det er kaldt! [Ta|Tar|Å ta] på deg lua! = Холодно! Надень шапку! #imp
+c Hei! Trenger du en jakke? = Привет! Тебе нужна куртка?
++ Nei, jeg trenger ei lue. | Nei, jeg trenger et lue. | Lue бывает с en или ei, но не с et.
+c Vi har mange luer. = У нас много шапок.
++ Har dere votter også? | Har dere vott også? | Варежек обычно две: votter.
+c Til vingene dine? = На твои крылья?
++ Ja, det er kaldt på jobb! | Ja, den er kaldt på jobb! | Про погоду всегда det: det er kaldt.
+@ Rød, blå, grønn | Цвета | adj | sau
+w rød = красный ; blå = синий ; grønn = зелёный ; gul = жёлтый ; hvit = белый ; svart = чёрный
+s Jeg har en [rød|rødt|røde] genser. = У меня красный свитер.
+s! Skjerfet er [rødt|rød|røde]. = Шарф красный.
+s Hun kjøper [grønne|grønn|grønt] votter. = Она покупает зелёные варежки.
+s Huset er [hvitt|hvit|hvite]. = Дом белый.
+s Skoene er [svarte|svart|svarter]. = Ботинки чёрные.
+t sau | I dag selger jeg klær! / Den røde genseren er ny. / Det blå skjerfet er gammelt, men fint. / De hvite vottene er av min egen ull! / Kjøp nå, jeg fryser!
+q Из чего белые варежки? | Из шерсти Овцы | Из старого шарфа | Из свитера
+q Какого цвета шарф? | Синий | Красный | Белый
+@ Denne jakka | Этот, эта, эти | dette | nisse
+w denne = этот, эта (en) ; dette = это (et) ; disse = эти ; å prøve = примерять, пробовать ; en størrelse = размер ; å passe = подходить
+s Jeg liker [denne|dette|disse] jakka. = Мне нравится эта куртка.
+s! Hva koster [dette|denne|disse] skjerfet? = Сколько стоит этот шарф? ~ Hvor mye koster dette skjerfet?
+s [Disse|Denne|Dette] skoene passer ikke. = Эти ботинки не подходят.
+s Kan jeg [prøve|prøver|å prøve] genseren? = Можно примерить свитер? #kan
+s Hvilken [størrelse|størrelsen|størrelser] har du? = Какой у тебя размер? #-
+c Denne lua er for stor. = Эта шапка слишком большая.
++ Prøv denne! | Prøver denne! | Команда без -r: prøv.
+c Den er for liten. = Она слишком маленькая.
++ Hvilken størrelse har du? | Hvilken størrelse er du har? | Глагол один: har du.
+c Nissestørrelse! = Гномий размер!
++ Denne røde lua passer! | Dette røde lua passer! | Lue — слово с en: denne.
+@ Den røde lua | Та самая красная | besta | elg
+w den = тот, та ; en kjole = платье ; en bukse = брюки ; en farge = цвет ; pen = красивый ; hvilken = какой
+s! Jeg tar den [røde|rød|rødt] lua. = Я возьму ту красную шапку.
+s Det [store|stor|stort] skjerfet er pent. = Тот большой шарф красивый.
+s De [nye|ny|nytt] skoene er dyre. = Новые ботинки дорогие.
+s [Hvilken|Hvem|Hvor] farge liker du? = Какой цвет тебе нравится? #-
+s Den [svarte|svart|svartet] buksa er for liten. = Чёрные брюки слишком малы.
+t elg | Hei. Jeg har kjøpt den røde lua. / Den passer ikke på hornene. / Jeg vil bytte den. / Jeg vil gjerne ha to små luer. / Én til hvert horn.
+q Почему шапка не подошла? | Мешают рога | Не тот цвет | Слишком дорогая
+q Что Лось хочет вместо неё? | Две маленькие шапки | Синюю шапку | Деньги назад
+@ Ny uniform | Покупаем целиком | dette | kari
+w et speil = зеркало ; å bytte = обменять ; et prøverom = примерочная ; for stor = слишком большой ; en uniform = форма ; klær = одежда
+s! Jakka er for [stor|stort|store]. = Куртка слишком большая. #adj
+s Kan jeg [bytte|bytter|å bytte] skoene? = Можно обменять ботинки? #kan
+s [Hvor|Hva|Hvem] er prøverommet? = Где примерочная? #-
+s [Denne|Dette|Disse] uniformen er fin. = Эта форма красивая.
+s Jeg tar [disse|denne|dette] vottene. = Я возьму эти варежки.
+c Du trenger en ny uniform, Polly! = Тебе нужна новая форма, Полли!
++ Kan jeg prøve den blå jakka? | Kan jeg prøve den blå jakke? | Та самая — с хвостом: den blå jakka.
+c Passer den? = Подходит?
++ Nei, den er for stor. | Nei, det er for stor. | Jakke — слово с en: den.
+c Her er en mindre. Hundre kroner! = Вот поменьше. Сто крон!
++ Den tar jeg! | Den jeg tar! | Глагол на втором месте: den tar jeg.
+o Опишите, что на вас сегодня: вещи и цвета. | Jeg har en blå genser og en svart bukse. Skoene mine er hvite.

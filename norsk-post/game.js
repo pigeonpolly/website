@@ -31,20 +31,20 @@ const on = (q, f) => app.querySelectorAll(q).forEach((b, i) => b.onclick = e => 
 const HC = ['#c8402f', '#e0a33a', '#f1e9da', '#4f8a78', '#d9775b'];
 const house = (i, lit) => `<svg viewBox="3 4 46 44" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3b4a63" d="M4 20h2v-3h3v-3h4v-3h4V8h4V5h10v3h4v3h4v3h4v3h3v3h2v3H4z"/><path fill="${HC[i]}" d="M7 22h38v24H7zM12 17h28v5H12zM18 12h16v5H18z"/><path fill="#0002" d="M36 22h9v24h-9z"/><path fill="${lit ? '#ffe08f' : '#7f9aa4'}" d="M23 14h6v6h-6zM12 28h7v7h-7zM33 28h7v7h-7z"/><path fill="#7a4f38" d="M22 31h8v15h-8z"/></svg>`;
 const bridge = `<img src="art/troll.png" alt="">`;
-const lines = () => S.cur ? 'Письма ждут там, где мы остановились!' : S.done === 0 ? 'Hei! Я тут на стажировке. По-норвежски пока ни слова. Поможете?' : S.done >= BAGS.length ? 'Мост открыт! А то письмо без адреса всё ещё у меня…' : ['Кари уже выглядывает в окно.', 'Овца опять написала письмо. Страшно открывать.', 'Ниссе обещал не прятать слова. Врёт.', 'Чайка сегодня подозрительно вежливая.', 'Под мостом кто-то ворчит.'][S.done - 1];
+const lines = () => { const d = S.done, b = BAGS[Math.min(d, BAGS.length - 1)]; return S.cur ? 'Письма ждут там, где мы остановились!' : d === 0 ? 'Hei! Я тут на стажировке. По-норвежски пока ни слова. Поможете?' : d >= BAGS.length ? 'Диплом висит над кассой. Повторим что-нибудь?' : b.exam ? 'Последний шаг: экзамен! Выберите минут десять, я с вами.' : b.bridge ? 'Впереди мост. Тролль проверит, чему мы научились.' : d === 3 ? 'Овца обещала больше не есть адреса…' : d === 6 ? 'Мост открыт! А то письмо без адреса всё ещё у меня…' : d % 30 === 0 ? `Новый район! Говорят, здесь ${AREAS[d / 30 | 0][1]}.` : d % 6 === 0 ? 'Новая улица! Кажется, тут пахнет вафлями.' : ['Сумка собрана. Пойдём?', `Следующий адрес: ${WHO[b.who]}. Идём?`, 'Я выспалась и готова нести письма.', 'Пять минут, и сумка пуста. Проверено.'][d % 4]; };
 function home() {
   const s = streak(), fin = S.done >= BAGS.length, b = BAGS[Math.min(S.done, BAGS.length - 1)];
-  const stopAt = i => { const x = BAGS[i], here = x && i === S.done; return `<button class="stop ${i < S.done ? 'ok' : here ? 'here' : ''}" data-t="${esc(x ? x.t + ' — ' + x.ru : 'Эта улица ещё строится')}" aria-label="${esc(x ? x.t + ', ' + x.ru : 'Скоро')}${i < S.done ? ', пройдено' : here ? ', вы здесь' : ''}">${i % 6 === 5 ? bridge : house(i % 6, i <= S.done && x)}${here && x ? `<span class="who">${polly('letter')}</span>` : ''}</button>`; };
+  const D0 = Math.min(3, S.done / 30 | 0), stopAt = i => { const x = BAGS[i], here = x && i === S.done; return `<button class="stop ${i < S.done ? 'ok' : here ? 'here' : ''}" data-t="${esc(x ? x.t + ' — ' + x.ru : 'Эта улица ещё строится')}" aria-label="${esc(x ? x.t + ', ' + x.ru : 'Скоро')}${i < S.done ? ', пройдено' : here ? ', вы здесь' : ''}">${i % 6 === 5 ? bridge : house(i % 6, i <= S.done && x)}${here && x ? `<span class="who">${polly('letter')}</span>` : ''}</button>`; };
   show(`<div class="home"><header class="sky"><svg viewBox="0 0 140 68" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff1cf" d="M112 8h10v2h2v10h-2v2h-10v-2h-2V10h2z"/><path fill="#b98a9c" d="M0 46h6v-6h6v-7h6v-6h6v-6h6v6h6v7h8v5h8v-7h8v-9h6v-7h6v7h6v8h8v7h10v-6h8v-6h8v5h8v7h14v30H0z"/><path fill="#fffaf0" d="M24 21h6v6h4v4h-4v-2h-4v3h-4v-5h2zM66 16h6v7h5v5h-4v-2h-4v4h-4v-7h1z"/><path fill="#5f6f8c" d="M0 56h12v-5h14v-4h16v5h20v4h22v-6h16v-4h18v5h22v18H0z"/><path fill="#1f5f74" d="M0 62h140v6H0z"/><path fill="#8fc0c6" d="M80 64h14v1H80zM104 63h20v1h-20z"/></svg><h1>Почта Полли</h1><p>${lines()}</p>${polly(S.cur ? 'letter2' : fin ? 'yay' : 'letter')}</header>
   <div class="bar"><span>${s ? 'В пути ' + plur(s, 'день', 'дня', 'дней') : 'Первый день'}</span><button id="alb">Марки: ${S.stamps.length}</button></div>
-  <section class="road"><h2>Уровень A1</h2>${STREETS.map((x, n) => { const from = n * 6, st = S.done >= from + 6 ? 'пройдена' : S.done >= from && BAGS[from] ? `${S.done - from} из 6` : 'скоро'; return `<div class="str ${BAGS[from] ? '' : 'soon'}"><h3>${n + 1}. ${x[0]} <span>${st}</span></h3><p>${x[1]}</p><div class="stops">${[0, 1, 2, 3, 4, 5].map(k => stopAt(from + k)).join('')}</div></div>`; }).join('')}
-  <div class="goal"><img src="art/tort.png" alt=""><div><h3>Торт A1 и диплом</h3><button class="lnk" id="ck1">Заглянуть заранее</button></div></div>
+  <section class="road"><h2>Уровень A1</h2><div class="all" role="img" aria-label="Пройдено ${Math.min(S.done, BAGS.length)} из ${BAGS.length}"><i style="width:${S.done / BAGS.length * 100}%"></i></div>${AREAS.map((a, d) => `<details class="area" ${d === D0 ? 'open' : ''}><summary><b>${a[0]}</b><span>${S.done >= (d + 1) * 30 ? 'пройден' : d === D0 ? `${Math.min(30, S.done - d * 30)} из 30` : 'впереди'}</span><em>${a[1]}</em></summary>${STREETS.slice(d * 5, d * 5 + 5).map((x, k) => { const n = d * 5 + k, from = n * 6, st = S.done >= from + 6 ? 'пройдена' : S.done >= from ? `${S.done - from} из 6` : ''; return `<div class="str ${S.done >= from ? '' : 'soon'}"><h3>${n + 1}. ${x[0]} <span>${st}</span></h3><p>${x[1]}</p><div class="stops">${[0, 1, 2, 3, 4, 5].map(k => stopAt(from + k)).join('')}</div></div>`; }).join('')}</details>`).join('')}
+  <div class="goal"><img src="art/tort.png" alt=""><div><h3>${fin ? 'Диплом A1 ваш!' : 'Экзамен, торт A1 и диплом'}</h3><button class="lnk" id="ck1">${fin ? 'Задуть ещё раз' : 'Заглянуть заранее'}</button></div></div>
   ${LEVELS.slice(1).map(l => `<div class="lv"><b>${l[0]}</b><div><strong>${l[1]}</strong> ${l[2]}</div></div>`).join('')}
   ${UID ? `<p class="net">${net || 'Прогресс сохраняется в вашем профиле'}</p><a class="lnk" href="/norsk/">Учебник норвежского</a>` : '<p class="net">Это проба: прогресс хранится только в этом браузере</p>'}</section>
-  <section class="now"><div><h2>${fin ? 'Сумка вперемешку' : L(b.t)}</h2><p>${S.cur ? `Осталось ${plur(S.cur.q.length - S.cur.i, 'письмо', 'письма', 'писем')}` : fin ? 'Повторение всей улицы' : b.ru}</p></div><button class="btn" id="go">${S.cur ? 'Продолжить' : fin ? 'Повторить' : 'Взять сумку'}</button></section></div>`);
-  on('.stop', x => say(x.dataset.t)); const cur = app.querySelector('.here .who'); if (cur && S.done > 5) cur.scrollIntoView({block:'center'});
+  <section class="now"><div><h2>${fin ? 'Сумка вперемешку' : b.exam ? 'Экзамен A1' : L(b.t)}</h2><p>${S.cur ? `Осталось ${plur(S.cur.q.length - S.cur.i, 'письмо', 'письма', 'писем')}` : fin ? 'Повторение всего A1' : b.ru}</p></div><button class="btn" id="go">${S.cur ? 'Продолжить' : fin ? 'Повторить' : 'Взять сумку'}</button></section></div>`);
+  on('.stop', x => say(x.dataset.t)); const cur = app.querySelector('.here .who'); if (cur && S.done % 30 > 5) cur.scrollIntoView({block:'center'});
   on('#go', () => S.cur ? step() : start()); on('#alb', album);
-  on('#ck1', () => Cake.open(app, {level:'A1', name:S.name, trial:true, rename:n => { S.name = n; save(); }, done:home}));
+  on('#ck1', () => Cake.open(app, {level:'A1', name:S.name, trial:!fin, rename:n => { S.name = n; save(); }, done:home}));
 }
 function album() {
   show(`<div class="alb"><div class="top"><button id="b" aria-label="Назад">←</button><span>${S.stamps.filter(i => ALL.some(x => x[0] === i)).length} из ${ALL.length}</span></div><h1>Альбом марок</h1>${Object.entries(STAMPS).map(([h, l]) => `<h3>${h}</h3><div class="sts">${l.map(x => { const g = S.stamps.includes(x[0]); return `<button class="mb" data-id="${x[0]}" aria-label="${g || h !== 'Секретные' ? esc(x[1]) : 'Секретная марка'}${g ? '' : ', ещё не получена'}">${mark(x, g)}</button>`; }).join('')}</div>`).join('')}</div><div id="det" role="status"></div>`);
@@ -54,40 +54,46 @@ function album() {
 }
 
 /* ---------- сумка ---------- */
-const get = r => r[0] === 't' ? TW[r[1]][r[2]] : BAGS[r[0]].tasks[r[1]];
+const get = r => r[0] === 't' ? (TW[r[1]] || [])[r[2]] : (BAGS[r[0]] || {tasks:[]}).tasks[r[1]];
+const DRILL = ['gap', 'build', 'type', 'fix', 'pick'], some = (b, ks, n = 1) => BAGS[b] ? shuf(BAGS[b].tasks.map((t, i) => [t, [b, i]]).filter(x => ks.includes(x[0].k) && (x[0].r || !ks.includes('pick')))).slice(0, n).map(x => x[1]) : [];
+/* экзамен A1: чтение, слух, слова и правила, переписка, своё письмо — каждый раз заново, со всех улиц */
+const examQ = E => { const part = (a, n) => { a = shuf(a); const out = [], st = new Set(); for (const x of a) if (!st.has(x[0] / 30 | 0) || out.length + 4 - st.size <= n) { if (out.length < n) { out.push(x); st.add(x[0] / 30 | 0); } } return out; }; return [...part(E.say, 7), ...part(E.listen, 4), ...part(E.text, 2), ...part(E.chat, 2), [BAGS.length - 2 - 1, BAGS[BAGS.length - 3].tasks.length - 1]]; };
 const ref = (b, i) => [b, i];
 /* знакомство со словами стоит на месте, задания между ними перемешиваются; текст и переписка — в конце */
 function mix(b) { const out = []; let seg = []; const flush = () => { out.push(...shuf(seg)); seg = []; }; BAGS[b].tasks.forEach((t, i) => { if (['word', 'text', 'chat', 'order', 'name'].includes(t.k)) { flush(); out.push(ref(b, i)); } else seg.push(ref(b, i)); }); flush(); return out; }
-const twin = (r, not) => { const l = (TW[r] || []).map((_, i) => ['t', r, i]).filter(x => !not.some(n => '' + n === '' + x)); return l.length ? shuf(l)[0] : null; };
+/* похожее задание на то же правило, но только с уже пройденных улиц; '#сумка.номер' — само задание */
+const twin = (r, not) => { if (r[0] === '#') { const x = r.slice(1).split('.').map(Number); return get(x) ? x : null; } const l = (TW[r] || []).map((x, i) => ['t', r, i, x.u || 0]).filter(x => x[3] <= S.done).map(x => x.slice(0, 3)).filter(x => !not.some(n => '' + n === '' + x)); return l.length ? shuf(l)[0] : null; };
 function start() {
   let q, b = S.done;
   if (b >= BAGS.length) { b = -1; const all = BAGS.flatMap((x, i) => x.tasks.map((t, j) => [i, j]).filter(r => !['word', 'name'].includes(get(r).k))), seen = {}; q = shuf(all).filter(r => { const k = get(r).k; seen[k] = (seen[k] || 0) + 1; return seen[k] < 2; }).slice(0, 8); }
-  else q = mix(b);
+  else if (BAGS[b].exam) q = examQ(BAGS[b].exam);
+  else { q = mix(b); /* старое возвращается через сумку, через улицу и через район */
+    if (b > 6 && !BAGS[b].bridge) [b - 2, b - 7, b - 31].filter(x => x >= 0).slice(b % 2, b % 2 + 2).forEach((x, i) => q.splice(Math.min(4 + i * 3, q.length), 0, ...some(x, DRILL))); }
   /* старые ошибки приносит Чайка: не чаще, чем через урок, и не больше двух */
   let gull = [];
-  if (S.weak.length && S.runs - S.back >= 2 && b !== 0) { gull = S.weak.slice(0, 2).map(r => twin(r, []) || null).filter(Boolean); S.back = S.runs; const at = Math.min(3, q.length); q.splice(at, 0, ...gull); }
+  if (S.weak.length && S.runs - S.back >= 2 && b !== 0 && !(BAGS[b] || {}).exam) { gull = S.weak.slice(0, 2).map(r => twin(r, []) || null).filter(Boolean); S.back = S.runs; const at = Math.min(3, q.length); q.splice(at, 0, ...gull); }
   S.cur = {b, q, i:0, extra:[], gull:gull.map(String), mute:false, miss:0, right:0}; save(); step();
 }
 function step() {
   const C = S.cur; if (C.i >= C.q.length) return finish();
-  const r = C.q[C.i]; let t = get(r); if (t.say && C.mute) t = t.alt;
+  const r = C.q[C.i]; let t = get(r); if (!t) { S.cur = null; save(); return home(); } /* уроки обновились, пока сумка ждала */ if (t.say && C.mute) t = t.alt;
   const again = C.extra.includes(C.i), gull = C.gull.includes('' + r) && !again, hint = S.seen[t.k] ? '' : HINT[t.k];
-  show(`<div class="play"><div class="top"><button id="q" aria-label="Выйти, прогресс сохранится">×</button><div class="env" role="img" aria-label="Письмо ${C.i + 1} из ${C.q.length}">${C.q.map((_, i) => `<i class="${i < C.i ? 'on' : ''}"></i>`).join('')}</div></div><div class="letter pop" id="l">${gull ? '<p class="rule">Чайка вернула письмо с прошлой улицы. Вспомним?</p>' : again ? '<p class="rule">Письмо вернулось на почту. Похожее задание:</p>' : ''}<div class="ask">${t.from ? `<img src="art/${t.from}.png" alt="${WHO[t.from]}">` : polly({pairs:'letter2', gap:'oops', build:'letter', type:'point', sort:'coffee', name:'wave'}[t.k] || 'stand')}<div><h2>${L(t.c || CMD[t.k])}</h2>${t.q ? `<p>${L(t.q)}</p>` : ''}</div></div>${hint ? `<p class="hint1">${L(hint)}</p>` : ''}<div id="b" style="display:contents"></div></div><div id="f"></div></div>`);
+  show(`<div class="play"><div class="top"><button id="q" aria-label="Выйти, прогресс сохранится">×</button><div class="env" role="img" aria-label="Письмо ${C.i + 1} из ${C.q.length}">${C.q.map((_, i) => `<i class="${i < C.i ? 'on' : ''}"></i>`).join('')}</div></div><div class="letter pop" id="l">${gull ? '<p class="rule">Чайка вернула письмо с прошлой улицы. Вспомним?</p>' : again ? '<p class="rule">Письмо вернулось на почту. Похожее задание:</p>' : ''}<div class="ask">${t.from && t.from !== 'polly' ? `<img src="art/${t.from}.png" alt="${WHO[t.from]}">` : polly({pairs:'letter2', gap:'oops', build:'letter', type:'point', sort:'coffee', name:'wave'}[t.k] || 'stand')}<div><h2>${L(t.c || CMD[t.k])}</h2>${t.q ? `<p>${L(t.q)}</p>` : ''}</div></div>${hint ? `<p class="hint1">${L(hint)}</p>` : ''}<div id="b" style="display:contents"></div></div><div id="f"></div></div>`);
   on('#q', home); T[t.k](t, app.querySelector('#b'), (ok, o = {}) => answer(t, ok, o));
 }
 const foot = h => { app.querySelector('#f').innerHTML = h; };
 const next = () => { S.cur.i++; save(); step(); };
 function record(t, ok) {
-  const C = S.cur, r = t.r || (C.q[C.i][0] === 't' ? C.q[C.i][1] : null), again = C.extra.includes(C.i);
-  if (ok) { C.right++; S.combo++; S.n.best = Math.max(S.n.best || 0, S.combo); if (again) add('fix'); if (t.say) add('voice'); if (['chat', 'text', 'type'].includes(t.k)) add(t.k); if (C.gull.includes('' + C.q[C.i])) { S.weak = S.weak.filter(x => x !== r); add('gull'); } }
-  else { C.miss++; S.combo = 0; if (r && !S.weak.includes(r)) S.weak.push(r); if (r && !again) { const n = twin(r, C.q) || C.q[C.i]; C.extra.push(C.q.length); C.q.push(n); } }
+  const C = S.cur, at = C.q[C.i], exam = (BAGS[C.b] || {}).exam, r = t.r || (at[0] === 't' ? at[1] : ['text', 'ltext', 'chat', 'pairs'].includes(t.k) ? null : '#' + at[0] + '.' + at[1]), again = C.extra.includes(C.i);
+  if (ok) { C.right++; S.combo++; S.n.best = Math.max(S.n.best || 0, S.combo); if (again) add('fix'); if (t.say) add('voice'); if (['chat', 'text', 'type'].includes(t.k)) add(t.k); if (t.k === 'ltext') add('text'); if (t.k === 'ltype') add('type'); if (C.gull.includes('' + C.q[C.i])) { S.weak = S.weak.filter(x => x !== r); add('gull'); } }
+  else { C.miss++; S.combo = 0; if (r && !S.weak.includes(r)) S.weak.push(r); if (r && !again && !exam) { const n = twin(r, C.q) || C.q[C.i]; C.extra.push(C.q.length); C.q.push(n); } }
   check(); save();
 }
 const PRAISE = ['Доставлено!', 'Точно в ящик!', 'Bra! Хорошо!', 'Flott! Отлично!'];
 function answer(t, ok, o) {
   S.seen[t.k] = 1; record(t, ok); app.querySelectorAll('#b button:not(.w),#b input').forEach(x => x.disabled = true);
   const rule = RULES[t.r], party = ok && S.combo && S.combo % 5 === 0;
-  foot(`<div class="fb pop ${ok ? '' : 'no2'}" role="status"><div class="hd"><h3>${ok ? (party ? `${S.combo} подряд!` : PRAISE[S.combo % 4]) : 'Письмо ушло не туда'}</h3>${polly(ok ? (party ? 'yay' : 'wave') : 'oops')}</div>${o.fix ? `<p class="fix">${L(o.fix)}</p>` : ''}${o.note || !ok ? `<p>${L(o.note || t.y || rule.t)}</p>` : ''}<p id="ex" hidden></p>${ok ? '<button class="btn" id="n">Дальше</button>' : `<div class="bt"><button class="lnk" id="e">Ещё пример</button><button class="btn" id="n">Понятно</button></div>`}</div>`);
+  foot(`<div class="fb pop ${ok ? '' : 'no2'}" role="status"><div class="hd"><h3>${ok ? (party ? `${S.combo} подряд!` : PRAISE[S.combo % 4]) : 'Письмо ушло не туда'}</h3>${polly(ok ? (party ? 'yay' : 'wave') : 'oops')}</div>${o.fix ? `<p class="fix">${L(o.fix)}</p>` : ''}${o.note || !ok ? `<p>${L(o.note || t.y || (rule ? rule.t : ''))}</p>` : ''}<p id="ex" hidden></p>${ok || !rule ? `<button class="btn" id="n">${ok ? 'Дальше' : 'Понятно'}</button>` : `<div class="bt"><button class="lnk" id="e">Ещё пример</button><button class="btn" id="n">Понятно</button></div>`}</div>`);
   const same = [t.no, o.fix, t.a, t.say].filter(Boolean).map(x => String(x).replace(/ ([?.,!])/g, '$1')), ex = rule ? rule.ex.filter(x => !same.includes(x[0])) : [];
   let k = 0; on('#e', () => { const p = app.querySelector('#ex'), x = ex[k++ % ex.length]; p.hidden = false; p.innerHTML = `<b>${L(x[0])}</b> — ${L(x[1])}`; app.querySelector('#f').scrollIntoView({block:'end'}); });
   on('#n', next); app.querySelector('#n').focus({preventScroll:true}); app.querySelector('#f').scrollIntoView({block:'end'});
@@ -97,13 +103,13 @@ function choose(t, el, html, good, done) { el.innerHTML = html + opts(shuf(t.o))
 const join = a => a.join(' ').replace(/ ([?.,!])/g, '$1');
 const voice = t => `<div class="voice" id="v"><button class="pl" aria-label="Послушать голосовое"><svg width="24" height="26" viewBox="0 0 12 13" shape-rendering="crispEdges"><path fill="#fff" d="M2 0h2v1h2v2h2v2h2v3H8v2H6v2H4v1H2z"/></svg></button><div class="wv">${Array.from({length:22}, (_, i) => `<i style="height:${20 + (i * 47) % 80}%;animation-delay:${i * 37 % 300}ms"></i>`).join('')}</div></div><button class="lnk" id="mute">Сейчас не могу слушать</button>`;
 let au; function sound(t) {
-  const v = app.querySelector('#v'); v.querySelector('button').onclick = () => { if (au) au.pause(); au = new Audio('data:audio/mpeg;base64,' + VOICE[t.from + '|' + t.say]); v.classList.add('on'); au.onended = au.onpause = () => v.classList.remove('on'); au.play().catch(() => { v.classList.remove('on'); say('Звук не включился, нажмите ещё раз'); }); };
+  const v = app.querySelector('#v'); v.querySelector('button').onclick = () => { if (au) au.pause(); au = new Audio(t.f ? 'audio/' + t.f + '.mp3' : 'data:audio/mpeg;base64,' + VOICE[t.from + '|' + t.say]); v.classList.add('on'); au.onended = au.onpause = () => v.classList.remove('on'); au.play().catch(() => { v.classList.remove('on'); say(navigator.onLine === false ? 'Нет сети. Нажмите «Сейчас не могу слушать»' : 'Звук не включился, нажмите ещё раз'); }); };
   on('#mute', () => { if (au) au.pause(); S.cur.mute = true; save(); step(); say('Голосовые вернутся в следующей сумке'); });
 }
 function build(t, el, done, top) {
   const good = t.a.split(' '), pun = /^[?.,!]$/, tiles = shuf([...good.filter(x => !pun.test(x)), ...(t.x || [])]), pick = [], strip = s => s.split(' ').filter(x => !pun.test(x)).join(' ');
   el.innerHTML = `${top}<div class="row line" id="ln"></div><div class="row" id="tl"></div><div class="opts"><button class="btn" id="ck">Проверить</button></div>`;
-  const cap = (x, i) => i ? x : x[0].toUpperCase() + x.slice(1), low = x => ['Polly', 'Pelle', 'Kari'].includes(x) ? x : x.toLowerCase();
+  const cap = (x, i) => i ? x : x[0].toUpperCase() + x.slice(1), NM = /^(Polly|Pelle|Kari|Elg|Sau|Nisse|Troll|Måke|Olav|Karis|Nisses|Norge|Latvia|Bergen|Riga|Oslo|Bodø|Tromsø|Lofoten|TV)$/, low = x => NM.test(x) ? x : x.toLowerCase();
   const draw = () => { el.querySelector('#ln').innerHTML = pick.map((p, i) => `<button class="o" data-i="${i}">${cap(low(tiles[p]), i)}</button>`).join(''); el.querySelector('#tl').innerHTML = tiles.map((x, i) => `<button class="o ${pick.includes(i) ? 'off' : ''}" data-i="${i}">${low(x)}</button>`).join(''); el.querySelector('#ck').disabled = !pick.length;
     on('#ln .o', b => { pick.splice(+b.dataset.i, 1); draw(); }); on('#tl .o', b => { pick.push(+b.dataset.i); draw(); }); };
   draw(); on('#ck', () => { const v = pick.map(p => tiles[p]).join(' '), also = (t.also || []).some(a => strip(a).toLowerCase() === v.toLowerCase()), ok = v.toLowerCase() === strip(t.a).toLowerCase() || also; done(ok, {fix:join(good), note:also ? t.alsoNote : ok && t.say ? t.ru : ''}); });
@@ -111,7 +117,8 @@ function build(t, el, done, top) {
 /* слово из словаря вместо другого — ошибка; лишняя или пропавшая буква — опечатка */
 const norm = s => s.toLowerCase().replace(/[^a-zæøå\s]/g, ' ').trim().split(/\s+/);
 const lev = (a, b) => { let p = Array.from({length:b.length + 1}, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; } return p[b.length]; };
-const typed = (v, a) => { v = norm(v); a = norm(a); if (v.length !== a.length) return 0; let r = 2; for (let i = 0; i < a.length; i++) if (v[i] !== a[i]) { if (D[v[i]] || a[i].length < 3 || lev(v[i], a[i]) > 1) return 0; r = 1; } return r; };
+const fem = w => w === 'ei' ? 'en' : w.length > 4 ? w.replace(/en$/, 'a') : w; /* boken = boka, ei = en */
+const typed = (v, a, no = []) => { v = norm(v).map(fem); a = norm(a).map(fem); no = no.map(x => fem(x.toLowerCase())); if (v.length !== a.length) return 0; let r = 2; for (let i = 0; i < a.length; i++) if (v[i] !== a[i]) { if (D[v[i]] || no.includes(v[i]) || a[i].length < 3 || lev(v[i], a[i]) > 1) return 0; r = 1; } return r; };
 const C0 = () => S.cur.b;
 const T = {
   word(t, el) {
@@ -143,10 +150,28 @@ const T = {
       foot(''); const z = t.qs[k]; el.insertAdjacentHTML('beforeend', `<p class="rule">${L(z.q)}</p>` + opts(shuf(z.o))); on('#b .o', b => { const ok = b.dataset.v === z.o[0]; if (!ok) bad = bad || z; if (++k < t.qs.length) { if (!ok) say(z.y); draw(); } else { b.classList.add(ok ? 'good' : 'bad'); d(!bad, {note:(bad || z).y}); } }); }; draw();
   },
   name(t, el) { el.innerHTML = `<p class="no">Jeg heter</p><input class="t" id="nm" autocomplete="off" maxlength="30" placeholder="ваше имя" aria-label="Ваше имя" value="${esc(S.name)}"><p class="ru">Это имя попадёт в диплом.</p>`; foot('<button class="btn" id="n">Подписать бланк</button>'); on('#n', () => { const v = app.querySelector('#nm').value.trim(); if (!v) return say('Впишите имя, любое'); S.name = v; next(); say('Hei, ' + v + '!'); }); },
-  type(t, el, d) {
-    el.innerHTML = `<p class="no">${L(t.ru)}</p><input class="t" id="ty" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="по-норвежски" aria-label="Ответ по-норвежски"><div class="keys">${['æ', 'ø', 'å'].map(x => `<button class="o">${x}</button>`).join('')}</div><div class="opts"><button class="btn" id="ck">Проверить</button></div>`;
+  ltype(t, el, d) { T.type(t, el, (ok, o) => d(ok, {...o, note:o.note || t.ru}), voice(t)); sound(t); },
+  ltext(t, el, d) {
+    let k = 0, bad = null; const draw = () => { const z = t.qs[k]; el.innerHTML = voice(t) + `<p class="rule">${L(z.q)}</p>` + opts(shuf(z.o)); sound(t);
+      on('#b .o', b => { const ok = b.dataset.v === z.o[0]; if (!ok) bad = bad || z; if (++k < t.qs.length) { if (!ok) say(z.y); return draw(); } b.classList.add(ok ? 'good' : 'bad'); el.insertAdjacentHTML('beforeend', `<div class="no lt">${t.p.map(x => `<p>${words(x)}</p>`).join('')}</div>`); d(!bad, {note:(bad || z).y}); }); }; draw();
+  },
+  /* своя фраза: на сайте проверяет Gemini (/api/norsk/post/check), без него — сравнение с образцом. Ошибкой не считается никогда */
+  free(t, el) {
+    el.innerHTML = `<textarea class="t fr" id="fr" maxlength="600" rows="5" autocapitalize="sentences" spellcheck="false" placeholder="по-норвежски, как получится" aria-label="Ваш текст по-норвежски"></textarea><div class="keys">${['æ', 'ø', 'å'].map(x => `<button class="o">${x}</button>`).join('')}</div><div id="rs" role="status"></div>`;
+    const I = app.querySelector('#fr'), RS = app.querySelector('#rs'); on('.keys .o', b => { I.setRangeText(b.textContent, I.selectionStart, I.selectionEnd, 'end'); I.focus(); });
+    const end = () => { S.seen.free = 1; S.cur.right++; add('free'); check(); foot('<button class="btn" id="n">Отправить письмо</button>'); on('#n', next); app.querySelector('#f').scrollIntoView({block:'end'}); };
+    const model = h => { RS.innerHTML = `${h}<div class="rule"><p>Можно было так:</p><p><b>${L(t.a)}</b></p></div>`; end(); };
+    foot('<button class="btn" id="ck">Проверить</button>');
+    on('#ck', async b => { const v = I.value.trim(); if (norm(v).filter(Boolean).length < 3) return say('Напишите хотя бы одну фразу'); I.readOnly = true; b.disabled = true; b.textContent = 'Полли читает…';
+      const was = S.cur.i, r = UID ? await fetch('/api/norsk/post/check', {method:'POST', credentials:'same-origin', headers:{'content-type':'application/json'}, body:JSON.stringify({task:t.q, text:v})}).then(r => r.ok ? r.json() : null).catch(() => null) : null;
+      if (!app.contains(I) || S.cur.i !== was) return;
+      if (!r || !r.fixed) return model('<p>Сравните со своим: глагол на втором месте? После «я» есть глагол?</p>');
+      model(`<div class="ai"><p><b>${L(r.praise)}</b></p>${r.notes.length ? `<p>Поправленный текст:</p><p class="no2t">${words(r.fixed)}</p>${r.notes.map(x => `<p>${L(x)}</p>`).join('')}` : '<p>Ошибок нет!</p>'}</div>`); });
+  },
+  type(t, el, d, top) {
+    el.innerHTML = `${top || `<p class="no">${L(t.ru)}</p>`}<input class="t" id="ty" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="по-норвежски" aria-label="Ответ по-норвежски"><div class="keys">${['æ', 'ø', 'å'].map(x => `<button class="o">${x}</button>`).join('')}</div><div class="opts"><button class="btn" id="ck">Проверить</button></div>`;
     const I = app.querySelector('#ty'); on('.keys .o', b => { I.setRangeText(b.textContent, I.selectionStart, I.selectionEnd, 'end'); I.focus(); });
-    const go = () => { if (!I.value.trim()) return say('Напишите ответ'); const r = Math.max(...t.a.map(a => typed(I.value, a))); d(r > 0, {fix:r === 2 ? '' : t.a[0], note:r === 1 ? 'Опечатка, не ошибка. Засчитано!' : ''}); }; on('#ck', go); I.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+    const go = () => { if (!I.value.trim()) return say('Напишите ответ'); const r = Math.max(...t.a.map(a => typed(I.value, a, t.no))); d(r > 0, {fix:r === 2 ? '' : t.a[0], note:r === 1 ? 'Опечатка, не ошибка. Засчитано!' : ''}); }; on('#ck', go); I.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
   },
   chat(t, el, d) {
     let i = 0, bad = null; el.innerHTML = '<div class="chat" id="c"></div><div class="opts" id="a"></div>'; const c = el.querySelector('#c'), a = el.querySelector('#a');
@@ -157,11 +182,14 @@ const T = {
   }
 };
 function finish() {
-  const C = S.cur, b = C.b, first = b >= 0; if (S.days.length && !S.days.includes(day()) && !S.days.includes(day(1))) S.n.back = 1; if (!S.days.includes(day())) S.days.push(day()); S.runs++; if (first) S.done = Math.max(S.done, b + 1); S.cur = null;
+  const C = S.cur, b = C.b, B = BAGS[b] || {}, first = b >= 0, all = C.right + C.miss, pass = !B.exam || C.right / all >= .8;
+  if (S.days.length && !S.days.includes(day()) && !S.days.includes(day(1))) S.n.back = 1; if (!S.days.includes(day())) S.days.push(day()); S.runs++; if (first && pass) S.done = Math.max(S.done, b + 1); S.cur = null; if (B.exam && pass) S.n.level = Math.max(S.n.level || 0, 1);
   const h = new Date().getHours(); if (!C.miss) add('clean'); if (h === 23 || h === 0) S.n.night = 1; if (h >= 4 && h < 7) S.n.early = 1; check(); save();
-  const got = fresh.splice(0);
-  const story = {1:'Лось вышел проводить. Для Лося это почти праздник.', 2:'Овца теперь почётный почтальон. Удостоверение она съела.', 4:'На подоконнике нашлось белое перо…'}[b];
-  show(`<div class="end"><h1>${b === 5 ? 'Мост открыт!' : 'Сумка пуста!'}</h1>${polly(b === 5 ? 'guitar' : 'yay')}<p>${C.miss ? `${plur(C.miss, 'письмо', 'письма', 'писем')} пришлось нести дважды. Мы к ним ещё вернёмся.` : 'Все письма с первого раза!'}</p>${story ? `<p><b>${story}</b></p>` : ''}${b === 5 ? `<div class="letter"><p>Тролль протягивает мокрый конверт: лежал под мостом. Внутри одна строчка:</p><p class="no">${words('Hei! Jeg er ikke her. Hvor er du?')}</p><p>Ни адреса, ни подписи. Кому оно?</p></div>` : ''}${got.length ? `<div class="got">${got.map(x => `<div>${mark(x, 1)}<b>${esc(x[1])}</b></div>`).join('')}</div>` : ''}<div class="btns"><button class="btn" id="n">На маршрут</button></div></div>`); on('#n', home);
+  const got = fresh.splice(0), bridge = first && b < 120 && b % 6 === 5, st = b / 6 | 0, story = STORY[b], area = bridge && st % 5 === 4 ? AREAS[st / 5 | 0] : null, clue = bridge && CLUES[st];
+  const title = B.exam ? (pass ? 'Экзамен сдан!' : 'Почти!') : area ? `${area[0]} пройден!` : bridge ? 'Мост открыт!' : 'Сумка пуста!';
+  const sum = B.exam ? (pass ? `Верно ${C.right} из ${all}. Осталось самое главное.` : `Верно ${C.right} из ${all}, а нужно 80 %. Полли уже знает, что повторить. Экзамен каждый раз новый, приходите ещё.`) : C.miss ? `${plur(C.miss, 'письмо', 'письма', 'писем')} пришлось нести дважды. Мы к ним ещё вернёмся.` : 'Все письма с первого раза!';
+  show(`<div class="end"><h1>${title}</h1>${polly(!pass ? 'coffee' : bridge ? 'guitar' : 'yay')}<p>${sum}</p>${bridge ? `<p><b>Теперь вы можете ${esc(STREETS[st][1])}.</b></p>` : ''}${story ? `<p><b>${story}</b></p>` : ''}${clue ? `<div class="letter"><p>${clue[0]}</p>${clue[1] ? `<p class="no">${words(clue[1])}</p>` : ''}<p>${clue[2]}</p></div>` : ''}${got.length ? `<div class="got">${got.map(x => `<div>${mark(x, 1)}<b>${esc(x[1])}</b></div>`).join('')}</div>` : ''}<div class="btns"><button class="btn" id="n">${B.exam && pass ? 'К торту!' : 'На маршрут'}</button></div></div>`);
+  on('#n', () => B.exam && pass ? Cake.open(app, {level:'A1', name:S.name, rename:n => { S.name = n; save(); }, done:home}) : home());
 }
 if (UID) { app.innerHTML = '<div class="end"><p>Полли достаёт вашу сумку…</p></div>'; pull().then(home);
   addEventListener('pagehide', push); addEventListener('online', push);

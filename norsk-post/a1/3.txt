@@ -1,0 +1,317 @@
+# Вокзал | узнать время и не опоздать на поезд
+R klokka | Время: Klokka er … «Половина» считается вперёд: halv tre = половина третьего. | Klokka er to. = Два часа. ; Klokka er halv tre. = Половина третьего. ; kvart over to = четверть третьего | Как по-русски: halv tre — «половина третьего», 2:30. Over — после, på — без.
+R nar | «Во сколько?» — når. Ответ: klokka åtte, без «в». | Når går toget? = Когда идёт поезд? ; Toget går klokka åtte. = Поезд идёт в восемь. | Транспорт в норвежском «ходит»: toget går, bussen går.
+@ Hva er klokka? | Который час | klokka | kari
+w ei klokke = часы ; halv = половина ; et kvarter = четверть часа ; over = после, сверх ; på = без (о времени) ; tidlig = рано
+s! Hva er [klokka|klokke|time]? = Который час? ~ Hvor mye er klokka?
+s Klokka er [halv|over|kvart] tre. = Половина третьего.
+s Klokka er kvart [over|på|halv] to. = Четверть третьего.
+s Klokka er kvart [på|over|i] fem. = Без четверти пять.
+s Klokka er [ti|tre|tretti] over sju. = Десять минут восьмого.
+c Hva er klokka, Polly? = Который час, Полли?
++ Klokka er halv ti. | Klokka er halvt ti. | «Половина» о времени — halv.
+c Halv ti? Jeg må gå klokka ti! = Половина десятого? Мне в десять уходить!
++ Du har tretti minutter. | Du har tretten minutter. | От 9:30 до 10:00 тридцать минут: tretti.
+c Tid til en kaffe! = Есть время на кофе!
++ Ja, en liten kaffe! | Ja, et liten kaffe! | Чашка кофе — en kaffe.
+@ Når går toget? | Поезд и автобус | nar | nisse
+w et tog = поезд ; en buss = автобус ; en trikk = трамвай ; en billett = билет ; en stasjon = вокзал ; sen = поздний, опоздавший
+s! Når [går|gå|er gå] toget? = Когда идёт поезд? #pres
+s Bussen går [klokka|i klokka|på klokka] åtte. = Автобус идёт в восемь.
+s Jeg trenger to [billetter|billett|billetten]. = Мне нужны два билета. #flere
+s Toget er [sent|sen|sene]. = Поезд опаздывает. #adj
+s Hvor er [stasjonen|en stasjon er|stasjoner]? = Где вокзал? #best
+t nisse | Toget til Bergen går klokka halv ni. / Toget til Bodø er sent i dag. / Det går klokka kvart over ti. / Bussen til fyret går hver time. / God tur! Ikke mat trollene.
+q Во сколько поезд в Берген? | 8:30 | 9:30 | 8:15
+q Что с поездом в Будё? | Опаздывает | Отменён | Уже ушёл
+@ Fra … til | Откуда и куда | prep | elg
+w til = в, до, к ; en plass = место ; en vei = дорога, путь ; en retur = обратно (билет) ; neste = следующий ; å reise = ехать, путешествовать
+s! Jeg vil ha en billett [til|i|fra] Oslo. = Мне нужен билет до Осло. ~ Jeg trenger en billett til Oslo.
+s Toget går [fra|til|i] Oslo til Bergen. = Поезд идёт из Осло в Берген.
+s Når går [neste|nest|nestet] buss? = Когда идёт следующий автобус? #-
+s Er denne plassen [ledig|ledige|ledigt]? = Это место свободно? #adj
+s Vi [reiser|reise|å reise] til Tromsø. = Мы едем в Тромсё. #pres
+c Er plassen ledig? = Место свободно?
++ Ja, den er ledig. | Ja, det er ledige. | Одно место — ledig, а про en plass говорим den.
+c Bra. Jeg reiser til fjellet. = Хорошо. Еду в горы.
++ Når går toget ditt? | Når gå toget ditt? | Настоящее время: går.
+c Om fem minutter. Stille nå. = Через пять минут. А теперь тишина.
++ God tur, Elg! | God natt, Elg! | В дорогу желают god tur, а god natt — «спокойной ночи».
+@ Billetten, takk | Разговор с кондуктором | vil | troll
+w en voksen = взрослый ; å vente = ждать ; å gå av = выходить (из транспорта) ; en sjåfør = водитель ; stopp = остановка ; tur-retur = туда и обратно
+s Hvor skal jeg [gå av|går av|gå fra]? = Где мне выходить?
+s! Kan jeg [kjøpe|kjøper|å kjøpe] billett her? = Можно купить билет здесь? ~ Kan jeg kjøpe en billett her? #kan
+s Vi [venter|vente|vent] på bussen. = Мы ждём автобус. #pres
+s En [voksen|voksne|voksent] til Bergen, takk. = Один взрослый до Бергена, пожалуйста. #art
+s Du må gå av på neste [stopp|stoppene|stopper]. = Тебе надо выйти на следующей остановке.
+c Billett! Eller mat! = Билет! Или еда!
++ Her er billetten min. | Her er billetten mitt. | Billett — слово с en: min.
+c Hm. Hvor skal du? = Хм. Куда едешь?
++ Jeg skal til fyret. | Jeg skal på fyr. | Куда — til, к тому самому маяку: til fyret.
+c Gå av på neste stopp! = Выходи на следующей!
++ Takk! Ha det, Troll! | Takk! Hei, Troll! | Мы выходим, значит, прощаемся.
+@ Sent på jobb | Опоздали! | klokka | sau
+w å rekke = успевать ; å miste = опоздать на (поезд), терять ; allerede = уже ; snart = скоро ; ennå = ещё ; å løpe = бежать
+s! Toget går [snart|sen|tidligt]. = Поезд скоро отправляется. #-
+s Klokka er [allerede|ennå|aldri] ni! = Уже девять часов! #-
+s Jeg [løper|løpe|er løpe] til stasjonen. = Я бегу на вокзал. #pres
+s Vi [rekker|rekke|å rekke] ikke bussen. = Мы не успеваем на автобус. #pres
+s Vi må være der [ti på|ti over|halv på] åtte. = Нам надо быть там без десяти восемь.
+t sau | Klokka er sju: Jeg våkner. Jeg har god tid. / Klokka er halv åtte: Jeg spiser gress. / Klokka er åtte: Jeg ser på TV. / Klokka er kvart på ni: Oi! Toget går klokka ni! / Klokka er fem over ni: Ha det, tog.
+q Когда Овца завтракает? | В 7:30 | В 8:30 | В 7:00
+q Чем всё кончилось? | Поезд ушёл | Овца успела | Поезд опоздал
+o Спросите о поезде в Берген и скажите, который час. | Unnskyld, når går toget til Bergen? Klokka er halv ni nå.
+# Большая площадь | спросить дорогу и понять ответ
+R vei | Дорога: команда + сторона. Gå rett fram, ta til høyre. | Gå rett fram! = Иди прямо! ; Ta til venstre ved banken. = У банка поверни налево. | Høyre — право, venstre — лево.
+R ligger | Здание «лежит»: Banken ligger der. | Hvor ligger museet? = Где находится музей? ; Det ligger ved torget. = Он находится у площади. | Можно и er, но про дома и города чаще говорят ligger.
+@ Hvor ligger banken? | Найти место | ligger | kari
+w å ligge = находиться, лежать ; en bank = банк ; et torg = площадь ; et museum = музей ; et apotek = аптека ; en kirke = церковь
+s! Hvor [ligger|ligge|legger] banken? = Где находится банк? ~ Hvor er banken? #pres
+s Museet ligger [ved|under|fra] torget. = Музей находится у площади. #prep
+s Er det et [apotek|apoteket|apoteker] her? = Здесь есть аптека? #art
+s [Kirken|En kirke er|Kirker] er veldig gammel. = Церковь очень старая. #best
+s Banken ligger [mellom|mell|under] museet og kirken. = Банк находится между музеем и церковью. #-
+c Unnskyld, hvor ligger museet? = Извините, где находится музей?
++ Det ligger ved torget. | Den ligger ved torget. | Museum — слово с et: det.
+c Er det langt? = Это далеко?
++ Nei, fem minutter. | Nei, fem minutt. | Минут пять: minutter.
+c Takk, postbud! = Спасибо, почтальон!
++ Vær så god! | Vær så snill! | «Не за что» — vær så god, а vær så snill — это просьба.
+@ Til høyre, til venstre | Повороты | vei | maake
+w til høyre = направо ; til venstre = налево ; rett fram = прямо ; et hjørne = угол ; en gate = улица ; å svinge = поворачивать
+s! Gå [rett fram|rett|til fram]! = Иди прямо!
+s Ta til [høyre|høyere|høy] ved banken. = У банка поверни направо.
+s [Sving|Svinger|Å svinge] til venstre! = Поверни налево!
+s Butikken ligger på [hjørnet|et hjørne er|hjørner]. = Магазин на углу. #best
+s Gå over [gata|en gate er|gater]! = Перейди улицу! #best
+t maake | Du vil finne fyret? Lett! / Gå rett fram fra torget. / Ta til venstre ved kirken. / Gå over brua, og ta til høyre. / Der ser du fyret. Og fisken min. Ikke ta fisken!
+q Куда свернуть у церкви? | Налево | Направо | Никуда
+q Что надо перейти? | Мост | Площадь | Рельсы
+@ Er det langt? | Далеко ли, пешком или на автобусе | ligger | elg
+w langt = далеко ; nær = близко ; til fots = пешком ; en bil = машина ; en sykkel = велосипед ; å sykle = ехать на велосипеде
+s! Er det [langt|lang|lange] til stasjonen? = До вокзала далеко? ~ Er stasjonen langt herfra? #-
+s Vi går til [fots|fot|føtter]. = Мы идём пешком.
+s Huset ligger [nær|nærme er|langt] sjøen. = Дом находится близко к морю.
+s Hun [sykler|sykle|å sykle] på jobb. = Она ездит на работу на велосипеде. #pres
+s Han kjører [bil|en biler|bilt]. = Он водит машину. #pres
+c Er det langt til fyret? = До маяка далеко?
++ Nei, det ligger nær stasjonen. | Nei, det ligge nær stasjonen. | Настоящее время: ligger.
+c Jeg går. Buss er bråk. = Я пешком. Автобус — это шум.
++ Ta til høyre ved brua. | Tar til høyre ved brua. | Команда без -r: ta.
+c Høyre. Bra. = Направо. Хорошо.
++ God tur! | God dag! | В дорогу желают god tur.
+@ Jeg finner ikke veien | Заблудились | vei | sau
+w å finne veien = найти дорогу ; et kart = карта ; å vise = показывать ; adresse = адрес ; en gang til = ещё раз ; sakte = медленно
+s Kan du [vise|viser|å vise] meg på kartet? = Можешь показать мне на карте? #kan
+s! Kan du si det en [gang til|ganger|til gang]? = Можешь сказать это ещё раз? ~ Kan du gjenta det? #-
+s Snakk litt [sakte|sakter|saktet], er du snill. = Говори помедленнее, пожалуйста. #imp
+s Jeg [finner|finne|finn] ikke veien. = Я не нахожу дорогу. #pres
+s Hva er [adressen|en adresse er|adresser]? = Какой адрес? #best
+c Hjelp! Jeg finner ikke veien! = Помогите! Я не нахожу дорогу!
++ Hvor er du nå? | Hvor du er nå? | В вопросе глагол второй: hvor er du.
+c Jeg ser en stor sau i et vindu! = Вижу большую овцу в окне!
++ Det er et speil, Sau! | Det er en speil, Sau! | Speil — слово с et.
+c Oi. Så pen! = Ой. Какая красивая!
++ Gå rett fram og ta til høyre. | Går rett fram og ta til høyre. | Команда без -r: gå.
+@ Veien til fyret | Дорога к маяку | vei | pelle
+w en bru = мост ; en båt = лодка ; en øy = остров ; forbi = мимо ; gjennom = через, сквозь ; en skog = лес
+s Gå [gjennom|under|fra] skogen! = Иди через лес!
+s! Vi tar [båten|en båt er|båter] til øya. = Мы плывём на остров на лодке. #best
+s Gå [forbi|for|foran i] kirken! = Иди мимо церкви!
+s Fyret ligger på en [øy|øya|øyer]. = Маяк стоит на острове. #ligger
+s Først [går du|du går|gå du] over brua. = Сначала ты переходишь мост. ~ Du går først over brua. #v2
+t pelle | Hei Polly! Slik finner du Olav: / Først går du over brua og gjennom skogen. / Så tar du båten til en liten øy. / Fyret er rødt og hvitt. / Hunden Bølge sier hei først. Olav venter på deg!
+q На чём добираются до острова? | На лодке | На автобусе | По мосту
+q Кто встретит первым? | Собака | Улав | Пелле
+o Объясните, как дойти от вашего дома до магазина. | Gå rett fram og ta til høyre ved kirken. Butikken ligger på hjørnet.
+# Улица календаря | договориться о встрече
+R dager | День: på mandag — «в понедельник». Дни и месяцы с маленькой буквы. | Vi møtes på fredag. = Встретимся в пятницу. ; Jeg jobber på mandager. = Я работаю по понедельникам. | Месяцы с i: i mai — «в мае».
+@ Mandag, tirsdag … | Дни недели | dager | kari
+w mandag = понедельник ; tirsdag = вторник ; onsdag = среда ; torsdag = четверг ; fredag = пятница ; lørdag = суббота ; søndag = воскресенье
+s! Vi møtes [på|i|til] mandag. = Встретимся в понедельник. ~ Vi ses på mandag.
+s Butikken er stengt på [søndag|søndagen er|sol]. = В воскресенье магазин закрыт. ~ På søndag er butikken stengt.
+s På fredag [lager vi|vi lager|lage vi] pizza. = В пятницу мы готовим пиццу. ~ Vi lager pizza på fredag. #v2
+s Hva gjør du på [lørdag|lørdagt|laurdagen er]? = Что ты делаешь в субботу?
+s Jeg jobber på [onsdager|onsdagene er|onsdagt]. = Я работаю по средам.
+c Skal vi drikke kaffe på onsdag? = Выпьем кофе в среду?
++ På onsdag jobber jeg. | På onsdag jeg jobber. | Глагол второй: på onsdag jobber jeg.
+c Hva med torsdag? = А в четверг?
++ Ja, torsdag passer bra. | Ja, torsdag passe bra. | Настоящее время: passer.
+c Fint! Klokka fire? = Отлично! В четыре?
++ Klokka fire er fint! | Klokke fire er fint! | Во сколько — klokka fire.
+@ Kan du på lørdag? | Приглашаем и отвечаем | kan | elg
+w kan = могу, может ; opptatt = занят ; fri = свободный ; å møtes = встречаться ; kanskje = может быть ; gjerne = с удовольствием
+s! Kan du [komme|kommer|å komme] på lørdag? = Можешь прийти в субботу? ~ Kan du på lørdag? #kan
+s Jeg [kan|kaner|å kan] ikke i dag. = Я сегодня не могу.
+s Beklager, jeg er [opptatt|opptar|opptatte]. = Извини, я занят. #er
+s Når skal vi [møtes|møtest|møter]? = Когда встретимся?
+s Jeg kommer [gjerne|gjerner|gjern]. = Я с удовольствием приду. #pres
+c Vil du gå på tur på søndag? Stille tur. = Пойдёшь в воскресенье гулять? Молча.
++ Ja, gjerne! Når møtes vi? | Ja, gjerne! Når vi møtes? | В вопросе глагол второй: når møtes vi.
+c Klokka seks. = В шесть.
++ Om morgenen? Det er tidlig! | Om morgenen? Det er tidligt! | У tidlig нет хвоста -t.
+c Ja. Da er skogen tom. = Да. Тогда лес пустой.
++ Ok, jeg kommer. | Ok, jeg komme. | Настоящее время: kommer.
+@ Når har du bursdag? | Месяцы и дни рождения | dager | nisse
+w en bursdag = день рождения ; en måned = месяц ; i januar = в январе ; i mai = в мае ; i juli = в июле ; gratulerer = поздравляю
+s! Jeg har bursdag [i|på|til] mai. = У меня день рождения в мае.
+s [Når|Hvor|Hvem] har du bursdag? = Когда у тебя день рождения? #-
+s Gratulerer [med|på|til] dagen! = С днём рождения!
+s Hun blir tretti år i [juli|en juli|julien]. = Ей исполнится тридцать в июле.
+s Et år har tolv [måneder|måned|måneden]. = В году двенадцать месяцев. #flere
+t nisse | Kjære alle! / Jeg har bursdag på fredag. / Jeg blir tre hundre og ti år. / Festen er i huset mitt klokka fem. / Ta med grøt, men ikke ta med trommer! / Hilsen Nisse
+q Сколько лет исполнится Ниссе? | 310 | 301 | 130
+q Чего приносить нельзя? | Барабаны | Кашу | Письма
+@ Vi flytter møtet | Все переносят планы | kan | maake
+w å avlyse = отменять ; å flytte = переносить, переезжать ; i morgen = завтра ; en uke = неделя ; ingen problem = без проблем ; å glemme = забывать
+s Kan vi [møtes|møtest|møter] i morgen i stedet? = Можем вместо этого встретиться завтра?
+s! Jeg må [jobbe|jobber|å jobbe] i morgen. = Завтра мне надо работать. ~ I morgen må jeg jobbe. #kan
+s I morgen [er jeg|jeg er|være jeg] opptatt. = Завтра я занят. ~ Jeg er opptatt i morgen. #v2
+s Jeg [glemmer|glemme|å glemme] ofte ting. = Я часто забываю вещи. #pres
+s Vi ses neste [uke|uker|uka er]! = Увидимся на следующей неделе! #-
+c Jeg kan ikke i dag. Skrik. = Я сегодня не могу. Кря.
++ Kan du i morgen? | Kan du komme å i morgen? | Å тут лишнее: kan du i morgen.
+c Nei, i morgen spiser jeg. = Нет, завтра я ем.
++ Og neste uke? | Og nest uke? | «Следующий» — neste.
+c Neste uke passer! Hva gjør vi? = На следующей подходит! А что делаем?
++ Du skal gi meg brevet! | Du skal gir meg brevet! | После skal глагол без -r: gi.
+@ Invitasjon | Приглашение на праздник | dager | sau
+w en fest = праздник, вечеринка ; å invitere = приглашать ; en gave = подарок ; å svare = отвечать ; å feire = праздновать ; velkommen = добро пожаловать
+s! Vil du komme [på|i|under] festen min? = Хочешь прийти на мою вечеринку? #prep
+s Vi [feirer|feire|å feire] på lørdag. = Мы празднуем в субботу. #pres
+s Hun vil [invitere|inviterer|å invitere] alle. = Она хочет пригласить всех. #kan
+s Jeg har en [gave|gaven|gaver] til Nisse. = У меня подарок для Ниссе. #art
+s Festen begynner [klokka|på klokka|i klokka] sju. = Праздник начинается в семь. #nar
+c Jeg skal ha fest! Kommer du? = У меня вечеринка! Придёшь?
++ Når er festen? | Når festen er? | В вопросе глагол второй: når er festen.
+c I dag, i morgen og på søndag! = Сегодня, завтра и в воскресенье!
++ Jeg kan på søndag. | Jeg kan i søndag. | День недели — с på.
+c Ta med venner! Og gress! = Приводи друзей! И траву!
++ Jeg tar med en kake også. | Jeg ta med en kake også. | Настоящее время: tar.
+o Пригласите друга: что, в какой день, во сколько. | Hei! Jeg har fest på lørdag klokka sju. Kan du komme?
+# Переулок записок | понять объявление: что можно, а чего нельзя
+R far | Нельзя: kan ikke, får ikke. Надо: må. | Du får ikke røyke her. = Здесь нельзя курить. ; Du må vente. = Надо подождать. | На табличках коротко: Røyking forbudt — «курить запрещено».
+R man | Man — «люди вообще»: Man må betale her. | Man kan kjøpe billett her. = Здесь можно купить билет. ; Man må ikke løpe. = Бегать нельзя. | По-русски такое «кто» пропускаем, по-норвежски нужно слово man.
+@ Åpent og stengt | Часы работы | nar | troll
+w åpen = открытый ; stengt = закрыто ; et skilt = табличка ; en inngang = вход ; en utgang = выход ; en heis = лифт
+s! Butikken er [stengt|stenge|stenger] i dag. = Магазин сегодня закрыт. ~ I dag er butikken stengt. #er
+s Banken er [åpen|åpent|åpne] fra ni til fire. = Банк открыт с девяти до четырёх. #adj
+s Museet er [åpent|åpen|åpne] på søndag. = Музей в воскресенье открыт. #adj
+s Hvor er [utgangen|en utgang er|utganger]? = Где выход? #best
+s [Når|Hvor|Hvem] åpner butikken? = Когда открывается магазин? #-
+t troll | BUTIKKEN UNDER BRUA / Åpen mandag til fredag klokka ti til seks. / På lørdag er vi åpne til klokka to. / På søndag sover trollet. / Heisen virker ikke. Bruk trappa!
+q До скольких открыто в субботу? | До двух | До шести | Закрыто
+q Что сломано? | Лифт | Лестница | Дверь
+@ Du må ikke! | Нельзя и надо | far | nisse
+w må = должен, надо ; forbudt = запрещено ; å røyke = курить ; å parkere = парковаться ; stille = тихо ; lov = можно, разрешено
+s! Du får [ikke|nei|ingen] parkere her. = Здесь нельзя парковаться. ~ Du kan ikke parkere her.
+s Du må [være|er|å være] stille. = Ты должен вести себя тихо. #kan
+s Røyking er [forbudt|forby|forbudte]. = Курить запрещено.
+s Er det [lov|love|lovt] å spise her? = Здесь можно есть? #-
+s Vi [må|måtte å|må å] vente her. = Нам надо подождать здесь. #kan
+c Hysj! Det er natt! Les skiltet! = Тсс! Ночь! Читай табличку!
++ Unnskyld! Jeg må levere et brev. | Unnskyld! Jeg må levere et brevet. | Либо et brev, либо brevet, но не вместе.
+c Får du levere brev om natten? = Разве ночью можно носить письма?
++ Ja, det er lov! | Ja, den er lov! | «Это можно» — det er lov.
+c Hm. Men ikke syng! = Хм. Только не пой!
++ Nei da, jeg er stille. | Nei da, jeg er stiller. | Правильно stille: jeg er stille.
+@ Lapp på døra | Записки соседям | far | kari
+w en lapp = записка ; ei dør = дверь ; en nøkkel = ключ ; å bruke = пользоваться ; søppel = мусор ; en vaskemaskin = стиральная машина
+s Du må [lukke|lukker|å lukke] døra. = Надо закрывать дверь. #kan
+s! Jeg finner ikke [nøkkelen|en nøkkel er|nøkler er] min. = Я не нахожу свой ключ. ~ Jeg kan ikke finne nøkkelen min. #best
+s Ikke [bruk|bruker|å bruke] heisen! = Не пользуйся лифтом! #imp
+s Hvem [bruker|bruke|å bruke] vaskemaskinen nå? = Кто сейчас пользуется стиральной машиной? #pres
+s Kast ikke [søppel|en søppel|søpler er] her! = Не бросай здесь мусор! #imp
+t kari | Kjære naboer! / Noen bruker vaskemaskinen om natten. / Det er ikke lov! Nisse kan ikke sove. / Dere må vaske før klokka ti om kvelden. / Og: Hvem har nøkkelen til kjelleren? / Hilsen Kari i 3. etasje
+q До скольких можно стирать? | До десяти вечера | До десяти утра | Всю ночь
+q Что ищет Кари? | Ключ от подвала | Стиральную машину | Соседа
+@ Man må betale | Правила для всех | man | maake
+w man = люди вообще ; en regel = правило ; å følge = следовать, соблюдать ; gratis = бесплатно ; en kø = очередь ; trapp = лестница
+s! [Man|Mann|En mann er] må stå i kø. = Надо стоять в очереди. ~ Du må stå i kø.
+s Man [kan|kaner|kunne å] betale med kort. = Можно заплатить картой.
+s Det er [gratis|gratist|gratise] for barn. = Для детей бесплатно. #-
+s Man får ikke [mate|mater|å mate] måkene. = Нельзя кормить чаек. #kan
+s Alle må [følge|følger|å følge] reglene. = Все должны соблюдать правила. #kan
+c Skrik! «Ikke mat måkene»? Hvem skrev det? = Кря! «Не кормить чаек»? Кто это написал?
++ Det er en regel. | Det er et regel. | Regel — слово с en.
+c Dum regel! Kan man gi litt fisk? = Глупое правило! А немножко рыбы можно?
++ Nei, det er ikke lov. | Nei, det er lov ikke. | Ikke сразу после глагола: er ikke lov.
+c Og en vaffel? = А вафлю?
++ På skiltet står det «ikke mat»! | På skiltet står den «ikke mat»! | «Написано» — det står.
+@ Post til feil dør | Объявления и ошибки адреса | far | sau
+w feil = неправильный, ошибка ; riktig = правильный ; en etasje = этаж ; å ringe = звонить ; et navn = имя ; å mangle = не хватать, отсутствовать
+s Hun bor i tredje [etasje|etasjen er|etasjer]. = Она живёт на третьем этаже.
+s! Adressen er [feil|feilt|feile]. = Адрес неправильный. ~ Adressen er ikke riktig. #er
+s [Navnet|Et navn er|Navner] mangler på brevet. = На письме нет имени. #best
+s Du må [ringe|ringer|å ringe] på døra. = Надо позвонить в дверь. #kan
+s Er dette [riktig|riktigt|riktige] hus? = Это правильный дом? #sp
+c Jeg har et brev uten navn! = У меня письмо без имени!
++ Hva står på brevet? | Hva stå på brevet? | Настоящее время: står.
+c «Til deg som finner veien.» = «Тебе, кто найдёт дорогу».
++ Det er brevet mitt! | Det er brevet min! | Brev — слово с et: mitt.
+c Du får ikke åpne det! = Тебе нельзя его открывать!
++ Nei, men jeg må finne adressen. | Nei, men jeg må finner adressen. | После må глагол без -r: finne.
+o Напишите записку соседям: одна просьба и одно «нельзя». | Kjære naboer! Dere må lukke døra. Det er ikke lov å røyke her.
+# Дождливая набережная | поговорить о погоде и планах на выходные
+R det | Погода всегда с det: Det regner. | Det regner. = Идёт дождь. ; Det er kaldt. = Холодно. ; Det blåser. = Дует ветер. | По-русски «холодно» без «кто», по-норвежски место занимает det.
+R skal | План: skal + глагол. Если едем: skal til … | Jeg skal reise i morgen. = Я завтра уезжаю. ; Vi skal til Bergen. = Мы едем в Берген. | Skal — «собираюсь», vil — «хочу».
+@ Det regner | Погода | det | pelle
+w et vær = погода ; å regne = идти (о дожде) ; å snø = идти (о снеге) ; en sol = солнце ; en vind = ветер ; en grad = градус
+s! Det [regner|regne|er regn] i dag. = Сегодня идёт дождь. ~ I dag regner det. #pres
+s [Det|Den|Han] er kaldt ute. = На улице холодно. ~ Ute er det kaldt.
+s Sola [skinner|skinne|er skinn]! = Светит солнце! #pres
+s Det er minus fem [grader|grad|graden]. = Минус пять градусов. #flere
+s Hvordan er [været|et vær er|værer]? = Какая погода? #best
+c Hvordan er været hos deg? = Какая у тебя погода?
++ Det regner. Og hos deg? | Den regner. Og hos deg? | Погода всегда с det.
+c Det blåser! Jeg flyr baklengs! = Дует! Я лечу задом наперёд!
++ Er det kaldt også? | Er det kald også? | Про погоду форма с -t: kaldt.
+c Nei, fem grader. Sommer! = Нет, пять градусов. Лето!
++ Fem grader er ikke sommer! | Fem grad er ikke sommer! | Градусов пять: grader.
+@ Vinter, vår, sommer, høst | Времена года | det | elg
+w en vinter = зима ; en vår = весна ; en sommer = лето ; en høst = осень ; snø = снег ; å gå på ski = ходить на лыжах
+s Om vinteren [går vi|vi går|gå vi] på ski. = Зимой мы ходим на лыжах. ~ Vi går på ski om vinteren. #v2
+s! Jeg liker [sommeren|en sommer er|somre er]. = Я люблю лето. ~ Jeg er glad i sommeren. #best
+s Om høsten regner [det|den|vi] mye. = Осенью часто идёт дождь.
+s Det er mye [snø|snøer|en snø] på fjellet. = В горах много снега. #-
+s Hvilken årstid liker du [best|god|bra]? = Какое время года ты любишь больше всего? #-
+t elg | Jeg liker vinteren best. / Da er det snø og ingen turister. / Om sommeren kommer det mange mennesker til skogen. / De vil ta bilder av meg. / Om høsten er det bær. Høsten er også bra.
+q Почему Лось любит зиму? | Нет туристов | Много ягод | Тепло
+q Чего летом хотят люди? | Сфотографировать его | Собрать ягоды | Покататься на лыжах
+@ I helga skal jeg … | Планы на выходные | skal | sau
+w en helg = выходные ; å bade = купаться ; en tur = прогулка, поездка ; en hytte = домик, дача ; å slappe av = отдыхать ; med = с
+s! Jeg skal [slappe|slapper|å slappe] av. = Я буду отдыхать. ~ Jeg skal hvile. #kan
+s Hva [skal|skaler|skal å] du gjøre i helga? = Что ты будешь делать на выходных?
+s Vi skal [på|under|av] tur. = Мы идём в поход. #prep
+s I morgen [skal jeg|jeg skal|skaler jeg] bade. = Завтра я буду купаться. ~ Jeg skal bade i morgen. #v2
+s Hun skal [til|fra|i] hytta. = Она едет на дачу.
+c Hva skal du gjøre i helga? = Что будешь делать на выходных?
++ Jeg skal på hytta. | Jeg skal gå å på hytta. | Проще: skal på hytta.
+c Jeg skal bade! Det er tre grader! = А я буду купаться! Вода три градуса!
++ Er du sikker? Det er kaldt! | Er du sikker? Den er kaldt! | «Холодно» — det er kaldt.
+c Jeg har ull! = У меня шерсть!
++ God helg, Sau! | God morgen, Sau! | На выходные желают god helg.
+@ Pakk sekken! | Собираемся в поход | skal | nisse
+w en sekk = рюкзак ; en regnjakke = дождевик ; å pakke = собирать вещи ; en matpakke = бутерброды с собой ; et fjell = гора ; våt = мокрый
+s! Jeg må [pakke|pakker|å pakke] sekken. = Мне надо собрать рюкзак. ~ Jeg skal pakke sekken. #kan
+s Ta [med|på|av] en regnjakke! = Возьми с собой дождевик! #imp
+s Skoene mine er [våte|våt|vått]. = Мои ботинки мокрые. #adj
+s Vi skal [gå|går|å gå] til fjellet. = Мы пойдём в горы. #kan
+s Har du en [matpakke|matpakken|matpakker]? = У тебя есть бутерброды с собой? #art
+t nisse | På tur med Nisse! / Pakk en regnjakke, for det skal regne. / Ta med matpakke og varm te. / Vi går klokka åtte, ikke klokka ni! / Hunder og måker må være hjemme. / Hunder kan komme likevel.
+q Какую погоду обещают? | Дождь | Снег | Солнце
+q Кому точно нельзя? | Чайкам | Собакам | Овцам
+@ Båten til øya | Поедем или нет | skal | pelle
+w en bølge = волна ; en storm = шторм ; farlig = опасный ; trygg = безопасный ; hvis = если ; dessverre = к сожалению
+s Det er [farlig|farligt|farlige] i dag. = Сегодня опасно. #det
+s! Det [blåser|blåse|er blåse] mye. = Дует сильный ветер. ~ Det blåser kraftig. #pres
+s Hvis det regner, [blir jeg|jeg blir|bli jeg] hjemme. = Если пойдёт дождь, я останусь дома. ~ Jeg blir hjemme hvis det regner. #v2
+s Båten [går|gå|å gå] ikke i storm. = В шторм лодка не ходит. #pres
+s [Bølgene|En bølge er|Bølge] er store. = Волны большие. #best
+c Det er storm. Båten går ikke i dag. = Шторм. Лодка сегодня не идёт.
++ Når går neste båt? | Når neste båt går? | В вопросе глагол второй: når går.
+c I morgen, hvis det ikke blåser. = Завтра, если не будет ветра.
++ Da venter jeg til i morgen. | Da jeg venter til i morgen. | Глагол второй: da venter jeg.
+c Vil du ha fisk mens du venter? = Хочешь рыбы, пока ждёшь?
++ Ja takk, én liten fisk! | Ja takk, ett liten fisk! | Fisk — слово с en: én.
+o Напишите, какая сегодня погода и что вы будете делать на выходных. | Det regner i dag, men det er ikke kaldt. I helga skal jeg slappe av og lese.

@@ -1,0 +1,321 @@
+# Аптека у моста | сказать врачу, что болит
+R vondt | Болит: Jeg har vondt i … + место. | Jeg har vondt i hodet. = У меня болит голова. ; Han har vondt i magen. = У него болит живот. | Дословно «имею больно в голове». Часть тела — с хвостом: hodet, magen, без «мой».
+R bor | Совет: bør или må + голый глагол. | Du bør hvile. = Тебе стоит отдохнуть. ; Du må drikke mye. = Надо много пить. | Bør — «стоило бы», må — «обязательно».
+@ Jeg har vondt | Части тела | vondt | sau
+w et hode = голова ; en mage = живот ; en hals = горло, шея ; et bein = нога ; en arm = рука ; en rygg = спина
+s! Jeg har vondt i [hodet|en hode|hoder]. = У меня болит голова.
+s Han har [vondt|vond|vonde] i magen. = У него болит живот.
+s Har du vondt [i|på|til] halsen? = У тебя болит горло?
+s Jeg [har|er|gjør] vondt i ryggen. = У меня болит спина.
+s Sau har fire [bein|beiner er|beinet]. = У Овцы четыре ноги. #flere
+c Au! Jeg har vondt i beinet! = Ай! У меня болит нога!
++ Hvilket bein? | Hvilken bein? | Bein — слово с et: hvilket.
+c Alle fire! = Все четыре!
++ Du må gå til legen. | Du må går til legen. | После må глагол без -r: gå.
+c Nei, i går var jeg lege! = Нет, вчера я сама была врачом!
++ I dag er du syk. | I dag du er syk. | Глагол второй: i dag er du.
+@ Hos legen | На приёме | bor | kari
+w syk = больной ; frisk = здоровый ; en feber = температура ; å hoste = кашлять ; å føle seg = чувствовать себя ; siden = с (какого-то времени)
+s! Jeg er [syk|sykt|syke]. = Я болею. #er
+s Har du [feber|feberen er|febre]? = У тебя есть температура? #-
+s Hun [hoster|hoste|er hoste] mye. = Она много кашляет. #pres
+s Hvordan [føler|føle|føles å] du deg? = Как ты себя чувствуешь? #pres
+s Du [bør|bører|bør å] hvile i dag. = Тебе сегодня стоит отдохнуть.
+c Hei! Hva kan jeg hjelpe deg med? = Здравствуйте! Чем могу помочь?
++ Jeg har feber og vondt i halsen. | Jeg er feber og vondt i halsen. | «У меня температура» — jeg har feber.
+c Hvor lenge har du vært syk? = Как долго болеете?
++ Siden mandag. | Siden på mandag. | После siden слово på не нужно.
+c Du må drikke mye vann. = Надо пить много воды.
++ Kan jeg jobbe i morgen? | Kan jeg jobber i morgen? | После kan глагол без -r: jobbe.
+@ På apoteket | Лекарства | bor | nisse
+w en medisin = лекарство ; en tablett = таблетка ; en resept = рецепт (от врача) ; et plaster = пластырь ; en gang = раз ; mot = от, против
+s Har dere noe [mot|til|på] hoste? = У вас есть что-нибудь от кашля?
+s! Ta to [tabletter|tablett|tabletten] om dagen. = Принимай две таблетки в день. ~ Ta to tabletter hver dag. #flere
+s Trenger jeg [resept|en resepten|resepter er]? = Мне нужен рецепт? #sp
+s Du må [ta|tar|å ta] medisinen hver dag. = Надо принимать лекарство каждый день. #kan
+s Jeg trenger et [plaster|plasteret|plastere]. = Мне нужен пластырь. #art
+t nisse | Medisin for nisser / Ta én skje grøt tre ganger om dagen. / Ikke ta grøten uten smør. / Du bør sove mye og snakke lite. / Hvis du fortsatt er syk på fredag, ring til bestemor!
+q Сколько раз в день есть кашу? | Три | Один | Пять
+q Что делать, если не поможет? | Позвонить бабушке | Идти в аптеку | Есть масло
+@ Du bør hvile | Советы друзьям | bor | elg
+w å hvile = отдыхать ; trøtt = сонный, усталый ; bedre = лучше ; frisk luft = свежий воздух ; å bekymre seg = беспокоиться ; god bedring = выздоравливай
+s Du bør [sove|sover|å sove] mer. = Тебе стоит больше спать. #kan
+s! Er du [trøtt|trøtte|trøtter]? = Ты устал? ~ Er du sliten? #er
+s Jeg føler meg [bedre|god|godere] i dag. = Сегодня я чувствую себя лучше. #-
+s God [bedring|bedre|bedringen]! = Выздоравливай! #-
+s Du [bør|bører|er] ikke jobbe i dag. = Тебе не стоит сегодня работать.
+c Du er trøtt, Polly. = Ты устала, Полли.
++ Ja, jeg jobber hver dag. | Ja, jeg jobbe hver dag. | Настоящее время: jobber.
+c Du bør gå i skogen. = Тебе стоит сходить в лес.
++ Hjelper det? | Hjelper den? | «Это помогает?» — det.
+c Skogen hjelper alltid. = Лес всегда помогает.
++ Ok, jeg kommer på lørdag. | Ok, jeg kommer i lørdag. | День недели — с på.
+@ Jeg kan ikke komme | Предупредить, что заболели | kan | kari
+w å si fra = предупредить ; en melding = сообщение ; dårlig = плохо, плохой ; derfor = поэтому ; sjef = начальник ; hjemmefra = из дома
+s! Jeg kan ikke [komme|kommer|å komme] i dag. = Я не смогу прийти сегодня. ~ I dag kan jeg ikke komme. #kan
+s Jeg føler meg [dårlig|dårligt|dårlige]. = Я плохо себя чувствую. #er
+s Derfor [blir jeg|jeg blir|bli jeg] hjemme. = Поэтому я останусь дома. #v2
+s Send en [melding|meldingen|meldinger]! = Отправь сообщение! #art
+s Jeg jobber [hjemmefra|hjemme fra er|hjemt] i dag. = Сегодня я работаю из дома. #pres
+t kari | Hei sjef! / Dessverre er jeg syk i dag. / Jeg har feber og vondt i hodet. / Derfor kan jeg ikke komme på jobb. / Polly har nøkkelen og kan åpne postkontoret. / Hilsen Kari
+q Почему Кари не придёт? | Болеет | Потеряла ключ | Уехала к брату
+q У кого ключ? | У Полли | У начальника | У Кари
+o Напишите начальнику: вы заболели, что болит, когда вернётесь. | Hei! Jeg er syk i dag og har vondt i halsen. Jeg kommer på jobb på torsdag.
+# Улица Вчерашняя | рассказать, что было вчера
+R var | Прошлое: er → var, har → hadde. | Jeg var hjemme. = Я был дома. ; Vi hadde fest. = У нас был праздник. | Одна форма на всех: jeg var, du var, de var.
+R pret | Вчера: у многих глаголов хвост -et или -te. | jobbe → jobbet = работать → работал ; spise → spiste = есть → ел ; bo → bodde = жить → жил | -et: jobbet, snakket. -te: spiste, leste, kjøpte. Учим парами.
+R sterk | Короткие глаголы меняются целиком: går → gikk. | går → gikk = иду → шёл ; ser → så = вижу → видел ; får → fikk = получаю → получил | Их немного, зато самые частые: gikk, så, fikk, kom, skrev, drakk.
+@ I går var jeg hjemme | Был, была, было | var | elg
+w i går = вчера ; var = был, была ; hadde = имел, было у кого-то ; forrige uke = на прошлой неделе ; alene = один, в одиночестве ; hele dagen = весь день
+s! I går [var|er|være] jeg hjemme. = Вчера я был дома. ~ Jeg var hjemme i går.
+s Vi [hadde|har|ha] fest i går. = Вчера у нас был праздник. ~ I går hadde vi fest.
+s Hvor [var|er|være] du i går? = Где ты был вчера?
+s Filmen [var|er|vare] god. = Фильм был хороший.
+s Jeg var [ikke|nei|ingen] på jobb. = Меня не было на работе. #ikke
+c Hvor var du i går? = Где ты была вчера?
++ Jeg var på jobb. | Jeg er på jobb. | «Была» — var.
+c Jeg var i skogen. Alene. = А я был в лесу. Один.
++ Var det fint? | Er det fint i går? | Речь про вчера: var.
+c Ja. Så kom en sau. = Да. Потом пришла овца.
++ Å nei! Hadde hun fest? | Å nei! Har hun fest i går? | Про прошлое: hadde.
+@ Jeg jobbet hele dagen | Работал, ел, читал | pret | kari
+w jobbet = работал ; snakket = говорил ; spiste = ел ; leste = читал ; kjøpte = купил ; laget = приготовил, сделал
+s! Jeg [jobbet|jobber|jobbte] i går. = Вчера я работал. ~ I går jobbet jeg.
+s Vi [spiste|spiser|spiset] middag klokka fem. = Мы поужинали в пять.
+s Hun [leste|leser|leset] boka forrige uke. = Она прочла книгу на прошлой неделе.
+s I går [kjøpte|kjøper|kjøpet] han en gave. = Вчера он купил подарок.
+s De [snakket|snakker|snakkte] hele kvelden. = Они разговаривали весь вечер.
+t kari | I går jobbet jeg til klokka fire. / Så kjøpte jeg mel og laget en stor kake. / Naboen kom, og vi snakket hele kvelden. / Vi spiste halve kaken. / Resten er til Olav. Tror jeg.
+q Что Кари делала после работы? | Пекла пирог | Читала книгу | Поехала к Улаву
+q Сколько пирога съели? | Половину | Весь | Один кусочек
+@ Jeg gikk, jeg så | Непослушные глаголы | sterk | maake
+w gikk = шёл, ушёл ; så = увидел ; kom = пришёл ; fikk = получил ; drakk = пил ; skrev = написал
+s! Jeg [gikk|går|gådde] hjem klokka ti. = Я ушёл домой в десять. ~ Klokka ti gikk jeg hjem.
+s Vi [så|ser|sedde] en elg i skogen. = Мы видели в лесу лося.
+s Hun [fikk|får|fådde] et brev i går. = Вчера она получила письмо.
+s Olav [skrev|skriver|skrivte] tre brev forrige uke. = На прошлой неделе Улав написал три письма.
+s I går [kom|kommer|kommet] toget sent. = Вчера поезд пришёл поздно.
+c Jeg så deg på torget i går! = Я видела тебя вчера на площади!
++ Hva gjorde du der? | Hva gjør du der i går? | Про вчера: gjorde.
+c Jeg tok … Jeg så en fisk. = Я взя… Я увидела рыбу.
++ Du tok fisken! | Du tar fisken i går! | Прошлое от tar — tok.
+c Den kom til meg! = Она сама ко мне пришла!
++ Fisker går ikke, Måke! | Fisker ikke går, Måke! | Ikke после глагола: går ikke.
+@ Hva gjorde du i helga? | Расспросить о выходных | pret | sau
+w gjorde = делал ; badet = купался ; reiste = поехал, ездил ; møtte = встретил ; morsom = забавный, весёлый ; kjedelig = скучный
+s! Hva [gjorde|gjør|gjøre] du i helga? = Что ты делал на выходных? ~ Hva har du gjort i helga?
+s Vi [reiste|reiser|reiset] til hytta. = Мы ездили на дачу.
+s Jeg [møtte|møter|møtet] en venn. = Я встретил друга.
+s Turen var veldig [morsom|morsomt|morsomme]. = Поездка была очень весёлой. #adj
+s [Badet|Bader|Badde] du i sjøen? = Ты купался в море?
+t sau | I helga badet jeg i sjøen. / Vannet var kaldt, og ulla mi ble våt. / Jeg møtte Pelle, og vi spiste fisk. / Så reiste jeg hjem med toget. / Alle så på meg. Jeg var veldig, veldig stor.
+q Что случилось с шерстью? | Намокла | Потерялась | Побелела
+q Как Овца вернулась? | На поезде | На лодке | Пешком
+@ Da Olav var liten | История из прошлого | sterk | pelle
+w da = когда (один раз в прошлом) ; bodde = жил ; liten = маленький ; ble = стал ; alltid = всегда ; for … siden = … назад
+s Da jeg var liten, [bodde|bor|boet] jeg i Riga. = Когда я был маленьким, я жил в Риге. #pret
+s! Han [ble|blir|blei er] postbud. = Он стал почтальоном.
+s For to år [siden|side|sidene] kom han til øya. = Два года назад он приехал на остров.
+s Hun [drakk|drikker|drikket] alltid te. = Она всегда пила чай.
+s Vi [bodde|bor|boet] sammen i ti år. = Мы прожили вместе десять лет. #pret
+c Jeg kjente Olav da han var ung. = Я знал Улава, когда он был молодым.
++ Hvor bodde han? | Hvor bor han da? | Про прошлое: bodde.
+c Her, med Kari. Så kranglet de. = Здесь, с Кари. Потом они поссорились.
++ Hvorfor? | Hvordan? | «Почему» — hvorfor.
+c Om en kake. For ti år siden! = Из-за пирога. Десять лет назад!
++ Og nå skrev han et brev! | Og nå han skrev et brev! | Глагол второй: nå skrev han.
+o Расскажите, что вы делали вчера: три коротких фразы. | I går jobbet jeg hjemme. Så gikk jeg en tur. Om kvelden så jeg en film.
+# Двор друзей | сказать, кто кому помогает, что дарит и что вам нравится в людях
+R meg | Кого, кому: jeg → meg, du → deg, han → ham, hun → henne. | Kan du hjelpe meg? = Можешь мне помочь? ; Jeg ser henne. = Я её вижу. | vi → oss, dere → dere, de → dem. «Мне» и «меня» — одно слово meg.
+@ Kan du hjelpe meg? | Меня, тебя, нас | meg | kari
+w meg = меня, мне ; deg = тебя, тебе ; oss = нас, нам ; ham = его, ему ; henne = её, ей ; dem = их, им
+s! Kan du hjelpe [meg|jeg|min]? = Можешь мне помочь?
+s Jeg ser [deg|du|din] ikke. = Я тебя не вижу.
+s Han kjenner [henne|hun|hennes]. = Он её знает.
+s Vi venter på [ham|han er|hans]. = Мы ждём его.
+s De inviterer [oss|vi|vår] på middag. = Они приглашают нас на ужин.
+c Kan du hjelpe meg, Polly? = Можешь мне помочь, Полли?
++ Ja, jeg hjelper deg gjerne. | Ja, jeg hjelper du gjerne. | «Тебе» — deg.
+c Jeg vil sende kaken til Olav. = Хочу отправить пирог Улаву.
++ Skal jeg gi ham kaken? | Skal jeg gi hans kaken? | «Ему» — ham.
+c Ja. Og si hei fra meg. = Да. И передай от меня привет.
++ Det skal jeg gjøre! | Det jeg skal gjøre! | Глагол второй: det skal jeg.
+@ En gave til deg | Дарим и благодарим | meg | nisse
+w å gi = давать, дарить ; en blomst = цветок ; hyggelig = приятный, милый ; så snilt = как мило ; å takke = благодарить ; en overraskelse = сюрприз
+s! Dette er til [deg|du|din]. = Это тебе. ~ Det er til deg.
+s Hun gir [ham|han er|hans] en blomst. = Она дарит ему цветок.
+s Tusen takk [for|på|til] gaven! = Большое спасибо за подарок! #takk
+s De ga [oss|vi|vår] en kake. = Они подарили нам пирог.
+s Det var [snilt|snill|snille] av deg! = Это было мило с твоей стороны! #adj
+t nisse | Kjære Polly! / Tusen takk for gaven! / Lua er rød og varm, og den passer meg. / Du kom med posten i regn og snø. / Derfor gir jeg deg denne grøten. / Den er litt kald nå. Hilsen Nisse
+q Что подарили Ниссе? | Шапку | Кашу | Пирог
+q Что дарит Ниссе? | Кашу | Шапку | Письмо
+@ Hun er snill | Какой у человека характер | adj | elg
+w hyggelig = приятный ; morsom = смешной ; sjenert = стеснительный ; høy = высокий ; ung = молодой ; langt hår = длинные волосы
+s! Hun er [snill|snilt|snille]. = Она добрая.
+s Naboene mine er [hyggelige|hyggelig|hyggeligt]. = Мои соседи приятные.
+s Han har [langt|lang|lange] hår. = У него длинные волосы. #adj
+s Er du [sjenert|sjenerte|sjenerer]? = Ты стеснительный? #er
+s Broren min er [høy|høyt|høye] og ung. = Мой брат высокий и молодой.
+c Hvordan er Olav? = Какой он, Улав?
++ Han er sjenert, men snill. | Han er sjenert, men snilt. | Про человека: snill.
+c Snakker han mye? = Много говорит?
++ Nei, nesten aldri. | Nei, nesten ikke aldri. | Aldri уже содержит «не».
+c Han blir vennen min. = Он станет моим другом.
++ Dere kan være stille sammen! | Dere kan er stille sammen! | После kan — være.
+@ Hva synes du? | Своё мнение | synes | maake
+R synes | Мнение: Jeg synes … — «по-моему». | Jeg synes det er fint. = По-моему, это красиво. ; Hva synes du? = Что ты думаешь? | Tror — «предполагаю», synes — «считаю», когда попробовали сами.
+w jeg synes = по-моему ; enig = согласен ; å tro = думать, полагать ; spennende = интересный ; stygg = некрасивый ; egentlig = вообще-то
+s! Jeg [synes|syner|synes å] det er fint. = По-моему, это красиво. ~ Jeg synes at det er fint.
+s Hva [synes du|du synes|syner du] om boka? = Что ты думаешь о книге?
+s Jeg er [enig|enigt|enige] med deg. = Я с тобой согласен. #er
+s Jeg [tror|tro|er tro] han kommer snart. = Думаю, он скоро придёт. #pres
+s Boka er veldig [spennende|spennendet|spenner]. = Книга очень интересная. #adj
+c Hva synes du om sangen min? Skriiik! = Что думаешь о моей песне? Кря-а-а!
++ Jeg synes den er … høy! | Jeg synes den er … høyt! | Песня — en sang: høy. Да и громкая она.
+c Er den ikke fin? = Разве она не красивая?
++ Den er spennende. | Det er spennendet. | Spennende не меняется, песня — den.
+c Vi er enige! = Мы согласны друг с другом!
++ Ikke helt, Måke. | Ikke hel, Måke. | «Не совсем» — ikke helt.
+@ Vi ses! | Сообщения друзьям | meg | sau
+w å savne = скучать по ; å håpe = надеяться ; klem = обнимаю ; å gjøre = делать ; sammen med = вместе с ; kjære = дорогой (в письме)
+s! Jeg savner [deg|du|din]. = Я по тебе скучаю.
+s Vil du komme sammen med [meg|jeg|min]? = Хочешь пойти со мной?
+s Jeg [håper|håpe|er håp] det går bra. = Надеюсь, всё хорошо. #pres
+s Kjære Kari, [takk|takker å|takken] for sist! = Дорогая Кари, спасибо за прошлую встречу! #takk
+s Vi [ses|se|sett] på fredag! = Увидимся в пятницу! #dager
+c Jeg savner deg, Polly! = Я скучаю по тебе, Полли!
++ Jeg savner deg også! | Jeg savner du også! | «По тебе» — deg.
+c Du var her for ti minutter siden! = Ты была здесь десять минут назад!
++ Ja, det var lenge siden! | Ja, det er lenge siden i går! | Про прошлое: det var lenge siden.
+c Klem fra Sau! = Обнимаю, Овца!
++ Klem! Vi ses i morgen. | Klem! Vi ses på morgen. | «Завтра» — i morgen.
+o Напишите другу: поблагодарите за что-то, скажите своё мнение и предложите встретиться. | Kjære Anna! Tusen takk for boka. Jeg synes den er spennende. Kan vi møtes på lørdag?
+# Проспект Планов | объяснить почему и рассказать о мечтах
+R fordi | Причина: … fordi + кто + глагол. | Jeg lærer norsk fordi jeg liker språk. = Я учу норвежский, потому что люблю языки. ; Han er glad fordi han fikk brev. = Он рад, потому что получил письмо. | После fordi «не» прыгает вперёд: fordi jeg ikke har tid.
+R at | «Что» между двумя фразами — at. | Jeg håper at du kommer. = Надеюсь, что ты придёшь. ; Hun sier at hun er syk. = Она говорит, что болеет. | В разговоре at часто пропускают: Jeg håper du kommer.
+R dromme | Хочу сделать: har lyst til å, vil gjerne. | Jeg har lyst til å reise. = Мне хочется поехать. ; Jeg vil gjerne bo ved sjøen. = Я хотел бы жить у моря. | После til å глагол без -r, после vil — и без å.
+@ Fordi … | Почему | fordi | elg
+w fordi = потому что ; hvorfor = почему ; glad = рад, радостный ; trist = грустный ; å lære = учить(ся) ; et språk = язык
+s! Jeg er glad [fordi|hvorfor|derfor] du er her. = Я рад, потому что ты здесь. ~ Jeg er glad, fordi du er her.
+s [Hvorfor|Fordi|Derfor] lærer du norsk? = Почему ты учишь норвежский? #-
+s Hun er trist fordi hun [savner|savne|å savne] ham. = Она грустит, потому что скучает по нему. #pres
+s Jeg lærer norsk fordi jeg [liker|like|å like] språk. = Я учу норвежский, потому что люблю языки. #pres
+s Han kommer ikke [fordi|derfor|hvorfor] han er syk. = Он не придёт, потому что болеет.
+c Hvorfor lærer du norsk? = Почему ты учишь норвежский?
++ Fordi jeg vil lese brev. | Derfor jeg vil lese brev. | «Потому что» — fordi.
+c Er det vanskelig? = Это трудно?
++ Litt, men det er gøy. | Litt, men den er gøy. | «Это весело» — det er gøy.
+c Nå snakker du mye. Dessverre. = Теперь ты много говоришь. К сожалению.
++ Jeg er glad fordi du hører på! | Jeg er glad fordi du høre på! | Настоящее время: hører.
+@ Jeg har lyst til å … | Чего хочется | dromme | pelle
+w å ha lyst til = хотеться ; å drømme om = мечтать о ; en verden = мир ; å fly = летать ; å tegne = рисовать ; en gang = однажды
+s! Jeg har lyst [til å|til|å] reise. = Мне хочется поехать. ~ Jeg vil gjerne reise.
+s Hun drømmer [om|på|til] Norge. = Она мечтает о Норвегии.
+s Har du lyst til å [tegne|tegner|tegnet]? = Тебе хочется порисовать? #inf
+s Jeg vil gjerne [bo|bor|å bo] ved sjøen. = Я хотел бы жить у моря. #kan
+s En gang skal jeg [fly|flyr|å fly] til Lofoten. = Однажды я полечу на Лофотены. #kan
+c Har du lyst til å bo på Lofoten? = Тебе хочется жить на Лофотенах?
++ Ja, jeg drømmer om det. | Ja, jeg drømmer på det. | «Мечтать о» — drømme om.
+c Du kan bo hos oss! Vi er bare 300. = Живи у нас! Нас всего 300.
++ Jeg vil gjerne ha mitt eget rom. | Jeg vil gjerne har mitt eget rom. | После vil глагол без -r: ha.
+c Rom? Hva er det? = Комнату? Что это?
++ Et sted uten 300 fugler! | En sted uten 300 fugler! | Sted — слово с et.
+@ Hun sier at … | Передать чужие слова | at | maake
+w å si = говорить, сказать ; at = что ; å vite = знать ; sant = правда ; en nyhet = новость ; å høre = слышать
+s! Hun sier [at|det|hva] hun er syk. = Она говорит, что болеет. ~ Hun sier hun er syk.
+s Jeg [vet|vite|viter] at du har rett. = Я знаю, что ты прав.
+s Han sa [at|det|hva] toget var sent. = Он сказал, что поезд опоздал.
+s Er det [sant|sann|sanne]? = Это правда? #sp
+s Jeg [hørte|hører|hørt] en nyhet i går. = Вчера я услышал новость. #pret
+t maake | NYHETER FRA TAKET! / Jeg hørte at Olav skrev et brev til Kari. / Pelle sier at de kranglet om en kake. / Nå vil Olav si unnskyld. / Alle vet at Kari savner ham. / Jeg vet det fordi jeg leste … fordi jeg er smart!
+q Чего хочет Улав? | Извиниться | Пирога | Уехать
+q Откуда Чайка на самом деле знает новость? | Прочитала чужое письмо | Ей сказала Кари | Услышала по радио
+@ Planer for neste år | Планы и обещания | skal | sau
+w en plan = план ; neste år = в следующем году ; å begynne = начинать ; å slutte = заканчивать, бросать ; å prøve = пробовать ; sikker = уверен
+s! Neste år skal jeg [begynne|begynner|å begynne] på kurs. = В следующем году я начну ходить на курсы. ~ Jeg skal begynne på kurs neste år. #kan
+s Jeg vil [prøve|prøver|å prøve] noe nytt. = Я хочу попробовать что-то новое. #kan
+s Er du [sikker|sikkert|sikre]? = Ты уверен? #er
+s Neste sommer [skal vi|vi skal|skaler vi] til Lofoten. = Следующим летом мы едем на Лофотены. ~ Vi skal til Lofoten neste sommer. #v2
+s Han vil slutte [å|til|på] røyke. = Он хочет бросить курить. #inf
+c Neste år skal jeg bli postbud! = В следующем году я стану почтальоном!
++ Det er min jobb! | Det er min jobber! | Работа одна: jobb.
+c Ok, da blir jeg pilot! = Ладно, тогда пилотом!
++ Er du sikker? | Er du sikkert? | Про человека: sikker.
+c Nei! Men jeg vil prøve! = Нет! Но хочу попробовать!
++ Lykke til, Sau! | Lykke på, Sau! | «Удачи» — lykke til.
+@ Kaffe eller te? | Выбираем и сравниваем | enn | kari
+R enn | Сравнение: хвост -ere и слово enn. | Bussen er billigere enn toget. = Автобус дешевле поезда. ; Jeg liker te bedre enn kaffe. = Чай я люблю больше кофе. | Исключения: god → bedre, stor → større, liten → mindre.
+w enn = чем ; bedre = лучше ; større = больше ; mindre = меньше ; billigere = дешевле ; raskere = быстрее
+s! Toget er raskere [enn|som|og] bussen. = Поезд быстрее автобуса.
+s Jeg liker te [bedre|god|best er] enn kaffe. = Чай я люблю больше, чем кофе.
+s Huset ditt er [større|stor|storere] enn mitt. = Твой дом больше моего.
+s Denne lua er [billigere|billig|mer billigere]. = Эта шапка дешевле.
+s Elg er [høyere|høy|høyest] enn Nisse. = Лось выше Ниссе.
+t kari | Kjære dagbok! / Hva skal jeg svare broren min? / Han skrev ikke på ti år. Men en bror er bedre enn en kake. / Jeg skal reise til fyret på lørdag. / Båten er raskere enn bussen, men jeg er redd for bølger. / Polly kan komme sammen med meg.
+q Что решила Кари? | Поехать к брату | Испечь пирог | Не отвечать
+q Чего она боится? | Волн | Автобуса | Собаки
+o Напишите, почему вы учите норвежский и о чём мечтаете. | Jeg lærer norsk fordi jeg liker språk. Jeg drømmer om å reise til Lofoten.
+# Улица Большого письма | прочитать и написать настоящее письмо
+R brev | Письмо: Kjære … — начало, Hilsen … — конец. | Kjære Olav! = Дорогой Улав! ; Vennlig hilsen Kari = С уважением, Кари | Друзьям — Klem или Hilsen, незнакомым — Vennlig hilsen. «Вы» не нужно, все на du.
+R og | Связки: og — и, men — но, eller — или, så — так что. | Det regner, men jeg går ut. = Идёт дождь, но я выхожу. ; Jeg er trøtt, så jeg legger meg. = Я устал, так что ложусь. | Со связками короткие фразы складываются в рассказ.
+@ Skjemaet | Заполнить анкету | brev | troll
+w et skjema = анкета ; et fornavn = имя ; et etternavn = фамилия ; en fødselsdato = дата рождения ; et telefonnummer = номер телефона ; en underskrift = подпись
+s Hva er [etternavnet|et etternavn er|etternavner] ditt? = Какая у тебя фамилия? #best
+s! Du må [skrive|skriver|å skrive] navnet ditt her. = Надо написать здесь своё имя. #kan
+s Hva er [telefonnummeret|et telefonnummer er|telefonnummeren] ditt? = Какой у тебя номер телефона? #best
+s Når er du [født|føde|føder]? = Когда ты родился? #-
+s [Underskriften|En underskrift er|Underskrift er] mangler. = Подписи не хватает. #best
+c Skjema! Ingen kommer over brua uten skjema! = Анкета! Никто не пройдёт по мосту без анкеты!
++ Ok. Hva må jeg skrive? | Ok. Hva jeg må skrive? | В вопросе глагол второй: hva må jeg.
+c Navn, adresse og favorittmat. = Имя, адрес и любимая еда.
++ Navnet mitt er Polly. | Navnet min er Polly. | Navn — слово с et: mitt.
+c Du glemte underskriften! = Ты забыла подпись!
++ Unnskyld! Her er den. | Unnskyld! Her er det. | Underskrift — слово с en: den.
+@ Kjære Olav | Написать брату | brev | kari
+w kjære = дорогой ; hilsen = привет, с приветом ; et svar = ответ ; å tilgi = прощать ; lenge = долго ; endelig = наконец
+s! [Kjære|Kjær|Kjærer] Olav! Takk for brevet. = Дорогой Улав! Спасибо за письмо.
+s Vennlig [hilsen|hilser|hilse] Kari = С уважением, Кари
+s Jeg [fikk|får|fådde] brevet ditt i går. = Вчера я получила твоё письмо. #sterk
+s Det er [lenge|lang|lengen] siden sist. = Давно не виделись. #-
+s Jeg håper [at|hva|som] du har det bra. = Надеюсь, у тебя всё хорошо.
+t polly | Til deg som finner veien / Kjære søster! Jeg glemte adressen din, men jeg glemte ikke deg. / For ti år siden spiste jeg kaken din og sa at det var hunden. / Det var ikke Bølge. Det var meg. Unnskyld! / Fyret er stort, og jeg er alene. / Vil du komme på besøk? Ta gjerne med en kake. / Klem fra Olav
+q Кто на самом деле съел пирог? | Улав | Собака Бёльге | Кари
+q Почему на письме не было адреса? | Улав его забыл | Чайка оторвала | Это шутка
+@ Nå kan jeg det! | Складываем фразы в рассказ | og | elg
+w og = и ; men = но ; så = так что, потом ; mens = пока, в то время как ; til slutt = в конце концов ; en historie = история
+s! Jeg er trøtt, [men|eller|at] jeg er glad. = Я устал, но рад. ~ Jeg er trøtt, men glad.
+s Det regner, [så|at|eller] vi tar bussen. = Идёт дождь, так что едем на автобусе.
+s Vil du ha te [eller|men|så] kaffe? = Хочешь чай или кофе? ~ Vil du drikke te eller kaffe?
+s Han leser [mens|men|at] hun lager mat. = Он читает, пока она готовит.
+s Til slutt [fant vi|vi fant|finne vi] adressen. = В конце концов мы нашли адрес. ~ Vi fant adressen til slutt. #v2
+c Du fant adressen. Bra jobba. = Ты нашла адрес. Молодец.
++ Takk, Elg! Jeg er så glad! | Takk, Elg! Jeg er så gladt! | Про человека: glad.
+c Var det langt? = Далеко было?
++ Ja, men jeg fikk hjelp. | Ja, men jeg får hjelp i går. | Про прошлое: fikk.
+c Jeg kommer også til fyret. Stille. = Я тоже приду на маяк. Тихо.
++ Så hyggelig! Vi ses på lørdag! | Så hyggelig! Vi ses i lørdag! | День недели — с på.
+@ På fyret | Встреча на маяке | sterk | pelle
+w å gråte = плакать ; å le = смеяться ; å klemme = обнимать ; sammen = вместе ; lykkelig = счастливый ; å fortelle = рассказывать
+s! De [gikk|går|gådde] til fyret sammen. = Они вместе пошли к маяку. ~ De gikk sammen til fyret.
+s Kari [klemte|klemmer|klemmet] broren sin. = Кари обняла брата. #pret
+s Alle [lo|ler|ledde] og spiste kake. = Все смеялись и ели пирог.
+s Polly [fortalte|forteller|fortellet] en historie. = Полли рассказала историю. #pret
+s Nå er de [lykkelige|lykkelig|lykkeligt]. = Теперь они счастливы. #adj
+t pelle | På lørdag var alle på fyret. / Kari kom med båten. Hun var redd, men hun kom! / Hun ga Olav en kake og en klem. / De lo og gråt litt. / Måka tok to biter. Bølge fikk også en bit, for han var uskyldig. / Og Polly? Hun er ikke lenger på praksis. Hun er postbud!
+q Почему Бёльге дали пирога? | Он был не виноват | Он спас Кари | Он украл кусок
+q Кем стала Полли? | Настоящим почтальоном | Смотрителем маяка | Поваром
+@ Brevet fra deg | Ваше первое большое письмо | brev | polly
+w om meg selv = о себе ; på fritiden = в свободное время ; interessert i = интересующийся чем-то ; å glede seg til = с нетерпением ждать ; beste hilsen = наилучшие пожелания ; stolt = гордый
+s! Jeg er [interessert|interessant|interesserer] i kunst. = Я интересуюсь искусством. #er
+s På fritiden [tegner jeg|jeg tegner|tegne jeg]. = В свободное время я рисую. ~ Jeg tegner på fritiden. #v2
+s Jeg [gleder|glede|er glede] meg til å se deg. = Жду не дождусь увидеть тебя. #pres
+s Jeg er [stolt|stolte|stolthet] av deg. = Я тобой горжусь. #er
+s Jeg har lært norsk [i|på|til] ett år. = Я учу норвежский один год. #prep
+c Jeg er postbud nå! Takk for hjelpen! = Теперь я почтальон! Спасибо за помощь!
++ Gratulerer, Polly! Jeg er stolt av deg! | Gratulerer, Polly! Jeg er stolt på deg! | «Гордиться кем-то» — stolt av.
+c Du leste alle brevene på norsk! = Ты все письма прочла по-норвежски!
++ Ja, nå forstår jeg mye. | Ja, nå jeg forstår mye. | Глагол второй: nå forstår jeg.
+c Klar for neste nivå? = К следующему уровню готов?
++ Ja, jeg gleder meg! | Ja, jeg glede meg! | Настоящее время: gleder.
+o Напишите Полли письмо о себе: кто вы, что любите, что делали вчера и что планируете. | Kjære Polly! Jeg heter Anna og kommer fra Latvia. På fritiden tegner jeg. I går var jeg på jobb. Neste år skal jeg reise til Norge. Hilsen Anna

@@ -1,0 +1,252 @@
+# Утренняя улица | рассказать, что вы делаете каждый день
+R pres | Настоящее время: к глаголу добавляем -r. Одна форма на всех. | Jeg jobber. = Я работаю. ; Du jobber. = Ты работаешь. ; Vi jobber. = Мы работаем. | В словаре глагол стоит с å: å jobbe. Убираем å, добавляем -r: jobber.
+R inf | После å глагол без -r. | Jeg liker å lese. = Я люблю читать. ; Kari liker å jobbe. = Кари любит работать. | Å — как русское «-ть» в «читать»: показывает начальную форму.
+@ Jeg jobber | Работаю, читаю, живу | pres | kari
+w å jobbe = работать ; å lese = читать ; å bo = жить (где-то) ; å skrive = писать ; nå = сейчас ; i Norge = в Норвегии
+s Jeg [jobber|jobbe|å jobbe] nå. = Я сейчас работаю. #pres
+s Du [leser|lese|er lese] brevet. = Ты читаешь письмо. #pres
+s! Jeg [bor|bo|er bo] i Norge. = Я живу в Норвегии. #pres
+s Kari [skriver|skrive|å skrive] et brev. = Кари пишет письмо. #pres
+s Vi [bor|bo|er] her. = Мы живём здесь. #pres
+c Hei, Polly! Hva gjør du? = Привет, Полли! Что ты делаешь?
++ Jeg jobber. | Jeg jobbe. | В настоящем времени нужен хвост -r: jobber.
+c Bor du her? = Ты живёшь здесь?
++ Ja, jeg bor her. | Ja, jeg er bor her. | Er здесь лишнее: глагол bor справляется один.
+c Fint! Jeg skriver et brev nå. = Отлично! Я сейчас пишу письмо.
++ Takk, Kari! Ha det! | Takk, Kari! Hva heter du? | Имя Кари мы уже знаем, пора прощаться.
+@ Om morgenen | Утро почтальона | pres | elg
+w å våkne = просыпаться ; å spise = есть ; å drikke = пить ; kaffe = кофе ; en frokost = завтрак ; om morgenen = утром
+s Jeg [våkner|våkne|er våkne] nå. = Я сейчас просыпаюсь. #pres
+s! Jeg [drikker|drikke|er drikke] kaffe. = Я пью кофе. #pres
+s Elg [spiser|spise|å spise] frokost. = Лось завтракает. #pres
+s Vi drikker kaffe [om|er|et] morgenen. = Мы пьём кофе утром. ~ Om morgenen drikker vi kaffe.
+s Du [spiser|spise|er] ikke frokost. = Ты не завтракаешь. #pres
+t elg | Hei. Jeg heter Elg. / Om morgenen drikker jeg kaffe. / Jeg spiser ikke frokost. / Jeg snakker ikke. / Ha det.
+q Что Лось делает утром? | Пьёт кофе | Завтракает с друзьями | Болтает с соседями
+@ Jeg liker å lese | Что вы любите | inf | sau
+w å like = любить, нравиться ; en bok = книга ; en avis = газета ; å høre på musikk = слушать музыку ; å sove = спать ; veldig = очень
+s Jeg liker å [lese|leser|er lese] bøker. = Я люблю читать книги. #inf
+s Sau [liker|like|å like] musikk. = Овце нравится музыка. #pres
+s Hun liker [å|er|en] sove. = Она любит спать.
+s! Jeg liker å [sove|sover|er sove]. = Я люблю спать. #inf
+s Liker du å [skrive|skriver|er skrive]? = Ты любишь писать? #inf
+c Hei! Jeg liker å spise brev! = Привет! Я люблю есть письма!
++ Nei! Jeg liker å lese brev! | Nei! Jeg liker å leser brev! | После å глагол без -r: å lese.
+c Er brev ikke mat? = А письма — не еда?
++ Nei, brev er ikke mat. | Nei, brev ikke er mat. | Ikke стоит после глагола: er ikke.
+c Hva gjør du nå? = Что ты сейчас делаешь?
++ Jeg jobber nå. | Jeg jobbe nå. | Настоящее время: jobber.
+@ Hver dag | Каждый день | pres | nisse
+w hver dag = каждый день ; å gå = идти, ходить ; å komme = приходить ; hjem = домой ; på jobb = на работе, на работу ; sent = поздно
+s Hver dag [går|gå|er gå] jeg på jobb. = Каждый день я хожу на работу. ~ Jeg går på jobb hver dag. #pres
+s! Jeg går [hjem|hus|her] nå. = Я сейчас иду домой. ~ Nå går jeg hjem.
+s Nisse [kommer|komme|er komme] sent hjem. = Ниссе приходит домой поздно. #pres
+s Hva [gjør|gjøre|er gjør] du hver dag? = Что ты делаешь каждый день?
+s Du [jobber|jobbe|å jobbe] sent. = Ты работаешь допоздна. #pres
+t nisse | Hei, Polly! / Jeg bor i et gammelt hus. / Hver dag sover jeg, og om natten jobber jeg. / Jeg liker grøt, men jeg liker ikke støy. / Nå går jeg hjem. Hilsen Nisse
+q Когда Ниссе работает? | Ночью | Утром | Никогда
+q Чего Ниссе не любит? | Шума | Кашу | Свой дом
+@ Dagen min | Мой день | pres | kari
+w en dag = день ; om kvelden = вечером ; å lage mat = готовить еду ; å se på TV = смотреть телевизор ; å legge seg = ложиться спать ; så = потом
+s Om kvelden [lager|lage|er lage] jeg mat. = Вечером я готовлю еду. ~ Jeg lager mat om kvelden. #pres
+s! Jeg [lager|lage|er] mat. = Я готовлю еду. #pres
+s Vi [ser|se|er se] på TV om kvelden. = Вечером мы смотрим телевизор. ~ Om kvelden ser vi på TV. #pres
+s Jeg leser, og [så|er|et] sover jeg. = Я читаю, а потом сплю.
+s Kari liker å [lage|lager|er lage] mat. = Кари любит готовить. #inf
+c Hva gjør du om kvelden, Polly? = Что ты делаешь вечером, Полли?
++ Jeg leser en bok. | Jeg lese en bok. | Настоящее время: leser.
+c Jeg ser på TV. Liker du å lage mat? = А я смотрю телевизор. Ты любишь готовить?
++ Nei, jeg liker å spise! | Nei, jeg liker å spiser! | После å глагол без -r: å spise.
+o Напишите две фразы: что вы делаете утром и что вечером. | Om morgenen drikker jeg kaffe. Om kvelden leser jeg.
+# Улица соседей | рассказать, откуда вы и на каких языках говорите
+R pers | Han — он, hun — она, vi — мы, dere — вы, de — они. | Han er fra Norge. = Он из Норвегии. ; De bor her. = Они живут здесь. | De читается «ди». Вы одному человеку — тоже du: в Норвегии все на «ты».
+R fra | Откуда — fra, где — i. | Jeg er fra Latvia. = Я из Латвии. ; Jeg bor i Riga. = Я живу в Риге. | Полный вопрос: Hvor er du fra? Слово fra уходит в самый конец.
+@ Hvor er du fra? | Откуда вы | fra | elg
+w fra = из ; Latvia = Латвия ; et land = страна ; en by = город ; Norge = Норвегия ; også = тоже
+s! Jeg er [fra|i|til] Latvia. = Я из Латвии.
+s Hvor er du [fra|i|her]? = Откуда ты?
+s Kari bor [i|fra|er] Bergen. = Кари живёт в Бергене.
+s Er du [også|og|ikke] fra Norge? = Ты тоже из Норвегии? #-
+s Riga [er|har|bor] en by i Latvia. = Рига — город в Латвии. #er
+c Du. Hvor er du fra? = Ты. Откуда будешь?
++ Jeg er fra Latvia. | Jeg er i Latvia. | «Из» — fra, а i значит «в».
+c Langt. Bor du i Norge nå? = Далеко. Теперь живёшь в Норвегии?
++ Ja, jeg bor i Bergen. | Ja, jeg bo i Bergen. | Настоящее время: bor.
+c Regn. = Дождь. (Это про Берген всё.)
++ Ja, og jeg liker regn. | Ja, og jeg er liker regn. | Er лишнее: глагол liker справляется один.
+@ Han og hun | Он, она, они | pers | kari
+w han = он ; hun = она ; vi = мы ; dere = вы (несколько человек) ; de = они ; en nabo = сосед, соседка
+s [Han|Hun|Vi] er fra Norge. = Он из Норвегии.
+s [Hun|Han|Dere] heter Kari. = Её зовут Кари.
+s! [Vi|De|Jeg] bor her. = Мы живём здесь.
+s [De|Du|Hun] er naboer. = Они соседи.
+s Hvor bor [dere|du|hun]? = Где вы живёте? (вас двое)
+t kari | Hei! Vi bor her i gata. / Elg er fra Sverige. Han snakker lite. / Sau er fra Island. Hun snakker mye! / Nisse og Troll er fra Norge. De er gamle. / Hvor er du fra?
+q Кто говорит много? | Овца | Лось | Ниссе
+q Откуда Лось? | Из Швеции | Из Исландии | Из Норвегии
+@ Jeg snakker norsk | Языки | pres | maake
+w å snakke = говорить ; norsk = норвежский ; russisk = русский ; engelsk = английский ; litt = немного ; å forstå = понимать
+s Jeg [snakker|snakke|er] litt norsk. = Я немного говорю по-норвежски. #pres
+s! Jeg [forstår|forstå|er forstå] ikke. = Я не понимаю. #pres
+s Snakker [du|jeg|er] engelsk? = Ты говоришь по-английски? #sp
+s Hun snakker russisk [og|er|å] engelsk. = Она говорит по-русски и по-английски.
+s Vi [snakker|snakke|å snakke] norsk hver dag. = Мы говорим по-норвежски каждый день. #pres
+c Skrik! Snakker du måkespråk? = Кря-а! Ты говоришь по-чаячьи?
++ Nei, jeg snakker norsk. | Nei, jeg er snakker norsk. | Er лишнее: snakker справляется один.
+c Du snakker litt norsk! = Немного говоришь!
++ Takk! Hvor er brevet? | Takk! Hvor er brev? | То самое письмо — brevet.
+c Jeg forstår ikke … = Не понимаю… (Всё Чайка понимает.)
++ Du forstår! | Du forstå! | Настоящее время: forstår.
+@ Hva gjør du? | Кем вы работаете | er | sau
+w en kunstner = художник, художница ; en lege = врач ; en student = студент, студентка ; en kokk = повар ; en jobb = работа ; ny = новый
+s! Jeg er [kunstner|kunst|et kunstner]. = Я художник. ~ Jeg er en kunstner.
+s Han [er|har|gjør] lege. = Он врач.
+s Er hun [student|et student|studerer]? = Она студентка? #sp
+s Hva [jobber|jobbe|er] du med? = Кем ты работаешь? #pres
+s Jeg har [en|et|er] ny jobb. = У меня новая работа. #art
+t sau | Hei, jeg er Sau! / I dag er jeg lege. I går var jeg kokk. / Jeg er også kunstner og litt student. / Hva jobber du med? / Jeg liker nye jobber!
+q Кто Овца сегодня? | Врач | Повар | Почтальон
+@ Hyggelig! | Знакомимся как взрослые | pers | kari
+w hyggelig = приятно ; å treffe = встречать ; en venn = друг, подруга ; bra = хорошо ; hvordan = как ; dette = это
+s! [Hyggelig|Hygge|Fint er] å treffe deg! = Приятно познакомиться! #-
+s Hvordan [går|gå|er gå] det? = Как дела? #pres
+s Det går [bra|god|hyggelig], takk. = Хорошо, спасибо. #-
+s Dette [er|har|heter] vennen min, Pelle. = Это мой друг Пелле. #er
+s [Hun|Han|De] er kunstner og bor i Riga. = Она художница и живёт в Риге.
+c Hei! Hvordan går det? = Привет! Как дела?
++ Bra, takk! Og med deg? | Bra, takk! Og du er? | «А у тебя?» — og med deg?
+c Bare bra! Dette er Pelle. = Отлично! А это Пелле.
++ Hyggelig å treffe deg! | Hyggelig å treffer deg! | После å глагол без -r: å treffe.
+c Pelle er fra Lofoten. = Пелле с Лофотенов.
++ Hei, Pelle! Jeg er fra Latvia. | Hei, Pelle! Jeg er av Latvia. | Откуда — fra.
+o Расскажите о себе: имя, откуда вы, где живёте, на чём говорите. | Jeg heter Polly. Jeg er fra Latvia. Jeg bor i Riga. Jeg snakker russisk og litt norsk.
+# Старый двор | рассказать о семье: кто есть, чей это, сколько лет
+R har | Har — «у меня есть». Одна форма на всех. | Jeg har en bror. = У меня есть брат. ; Hun har to barn. = У неё двое детей. | Er — «являюсь», har — «имею». Возраст с er: Jeg er 30 år.
+R min | «Мой» стоит после слова: katten min, huset mitt, barna mine. | broren min = мой брат ; huset mitt = мой дом ; vennene mine = мои друзья | Слово при этом с хвостом: bror → broren min. Min — к en-словам, mitt — к et-словам, mine — когда много.
+@ Jeg har en bror | Кто есть в семье | har | kari
+w en mor = мама ; en far = папа ; en bror = брат ; en søster = сестра ; et barn = ребёнок ; en familie = семья
+s! Jeg [har|er|ha] en bror. = У меня есть брат.
+s Hun [har|er|ha] et barn. = У неё есть ребёнок.
+s Har du [en|et|er] søster? = У тебя есть сестра? #art
+s Kari har [ikke|nei|et] en bror. = У Кари нет брата. #ikke
+s Vi [har|er|ha] en stor familie. = У нас большая семья.
+c Har du en stor familie, Polly? = У тебя большая семья, Полли?
++ Ja, jeg har fem søstre. | Ja, jeg er fem søstre. | «У меня есть» — jeg har.
+c Oi! Jeg har en bror. = Ого! А у меня брат.
++ Hva heter han? | Hva heter hun? | Брат — «он»: han.
+c Han heter Olav. Han bor på et fyr. = Его зовут Улав. Он живёт на маяке.
++ På et fyr? Spennende! | På et fyr? Ha det! | Тут явно тайна, прощаться рано!
+@ Katten min | Мой, твой | min | nisse
+w min = мой (en) ; mitt = мой (et) ; mine = мои ; din = твой (en) ; ditt = твой (et) ; dine = твои
+s Dette er katten [min|mitt|mine]. = Это моя кошка.
+s! Huset [mitt|min|mine] er her. = Мой дом здесь.
+s Hvor er brevet [ditt|din|dine]? = Где твоё письмо?
+s Søstrene [mine|min|mitt] bor i Riga. = Мои сёстры живут в Риге.
+s Er dette broren [din|ditt|dine]? = Это твой брат?
+t nisse | Hei! Dette er familien min. / Broren min bor i skogen. / Søsteren min bor i et tre. / Huset mitt er lite, men katten min er stor. / Har du en katt?
+q Где живёт сестра Ниссе? | На дереве | В лесу | В большом доме
+q Что у Ниссе большое? | Кошка | Дом | Брат
+@ Hvor gammel er du? | Сколько лет | tall | sau
+R tall | Возраст: jeg er … år gammel. Числа до 12 просто запоминаем. | Jeg er ti år gammel. = Мне десять лет. ; Hun er tre år. = Ей три года. | Слово gammel («старый») можно пропустить: Jeg er ti år.
+w en, to, tre = один, два, три ; fire, fem, seks = четыре, пять, шесть ; sju, åtte, ni = семь, восемь, девять ; ti, elleve, tolv = десять, одиннадцать, двенадцать ; et år = год ; gammel = старый
+s Hvor [gammel|gamle|år] er du? = Сколько тебе лет?
+s! Hun [er|har|ha] fem år. = Ей пять лет. ~ Hun er fem år gammel.
+s Jeg har [to|en|et] brødre. = У меня два брата.
+s Barnet er [tre|en|et] år gammelt. = Ребёнку три года.
+s Sau har [sju|en|et] venner. = У Овцы семь друзей.
+c Jeg er 200 år! Hvor gammel er du? = Мне 200 лет! А тебе сколько?
++ Du er ikke 200 år, Sau. | Du har ikke 200 år, Sau. | Возраст с er: du er … år.
+c Ok … jeg er fem. = Ладно… мне пять.
++ Fem år? Så fint! | Fem år? Hvor er du? | Радуемся за Овцу, она наконец сказала правду.
+c Jeg har seks søsken! = У меня шесть братьев и сестёр!
++ Du har en stor familie! | Du er en stor familie! | «У тебя» — du har.
+@ Kona til Olav | Чей это | s | kari
+R s | «Чей» — имя + s, без апострофа: Karis bror. | Karis bror = брат Кари ; Nisses hus = дом Ниссе | Можно и через til: broren til Kari.
+w en kone = жена ; en mann = муж, мужчина ; en datter = дочь ; en sønn = сын ; en bestemor = бабушка ; en bestefar = дедушка
+s Olav er [Karis|Kari er|Kari] bror. = Улав — брат Кари.
+s Dette er [Nisses|Nisse er|Nisse] hus. = Это дом Ниссе.
+s Er han mannen [til|fra|med] Kari? = Он муж Кари?
+s! [Bestemoren|En bestemor|Bestemor er] min bor i Bergen. = Моя бабушка живёт в Бергене. ~ Bestemora mi bor i Bergen. #min
+s [Sønnen|En sønn|Sønn] min er åtte år. = Моему сыну восемь лет. #min
+t kari | Kjære Polly! / Broren min, Olav, bor på et fyr. / Han har ikke kone og barn, men han har en hund. / Hunden til Olav heter Bølge. / Olav skriver mange brev, men han glemmer adressen!
+q Где живёт Улав? | На маяке | В Бергене | У Кари
+q Что Улав забывает? | Адрес | Собаку | Имя сестры
+@ Familien min | Рассказ о семье | min | pelle
+w søsken = братья и сёстры ; foreldre = родители ; en hund = собака ; sammen = вместе ; gift = женат, замужем ; snill = добрый
+s Foreldrene [mine|min|mitt] er snille. = Мои родители добрые.
+s! Jeg [har|er|ha] en hund. = У меня есть собака. #har
+s Hun [er|har|ha] gift. = Она замужем. #er
+s Vi bor [sammen|sammens|familie]. = Мы живём вместе.
+s Har du [søsken|et søsken|en søsken]? = У тебя есть братья или сёстры? #har
+c Hei fra Lofoten! Har du søsken? = Привет с Лофотенов! У тебя есть братья или сёстры?
++ Ja, jeg har en søster. | Ja, jeg er en søster. | «У меня есть» — jeg har.
+c Fint! Familien min er stor og bråkete. = Здорово! Моя семья большая и шумная.
++ Hvor bor familien din? | Hvor bor familien ditt? | Familie — слово с en, значит din.
+c På en øy. Vi bor sammen, alle 300! = На острове. Живём вместе, все 300!
++ Oi! Hyggelig! | Oi! Ha det bra, takk! | Удивляемся и радуемся: Oi! Hyggelig!
+o Напишите о своей семье или друге: кто это, как зовут, где живёт. | Jeg har en søster. Hun heter Anna. Hun bor i Riga.
+# Дом у маяка | описать дом: что где стоит
+R flere | Много предметов: чаще всего -er. Короткие et-слова не меняются. | en stol → stoler = стул → стулья ; et hus → hus = дом → дома | Есть непослушные: en bok → bøker, en mann → menn.
+R prep | I — внутри, på — на поверхности, under — под. | i huset = в доме ; på bordet = на столе ; under senga = под кроватью | Запомните вместе: på kjøkkenet — «на кухне», на обоих языках «на».
+R finnes | Det er … — «там есть». | Det er en katt i huset. = В доме есть кошка. ; Det er to stoler her. = Здесь два стула. | По-русски «в комнате стол», по-норвежски «там есть стол в комнате».
+@ Hjemme | Комнаты | finnes | kari
+w et rom = комната ; et kjøkken = кухня ; et bad = ванная ; en stue = гостиная ; et soverom = спальня ; hjemme = дома
+s Det [er|har|bor] tre rom i huset. = В доме три комнаты. ~ I huset er det tre rom.
+s! Jeg er [hjemme|hjem|hus]. = Я дома. #er
+s Kari er på [kjøkkenet|en kjøkken|kjøkkener]. = Кари на кухне. #best
+s [Hvor|Hva|Hvem] er badet? = Где ванная? #-
+s [Det er|Det har|Er] en katt i stua. = В гостиной кошка. ~ I stua er det en katt.
+c Velkommen! Dette er huset mitt. = Добро пожаловать! Это мой дом.
++ Så fint! Hvor er kjøkkenet? | Så fint! Hvor er kjøkken? | Та самая кухня этого дома: kjøkkenet.
+c Her! Det er kaffe på kjøkkenet. = Вот! На кухне есть кофе.
++ Takk! Jeg liker kaffe. | Takk! Jeg like kaffe. | Настоящее время: liker.
+c Hvem sover i stua? = А кто это спит в гостиной?
++ Det er Sau! | Det har Sau! | «Это» — det er.
+@ På bordet | Где что стоит | prep | nisse
+w et bord = стол ; en stol = стул ; en seng = кровать ; på = на ; under = под ; ved siden av = рядом с
+s Brevet er [på|i|fra] bordet. = Письмо на столе.
+s! Katten er [under|på|i] bordet. = Кошка под столом.
+s Stolen står [ved siden av|under|på] senga. = Стул стоит рядом с кроватью.
+s Nisse bor [i|på|under] huset. = Ниссе живёт в доме.
+s Boka ligger [under|på|i] stolen. = Книга лежит под стулом.
+t nisse | Hei! Jeg har brevet ditt. / Det er ikke på bordet. / Det er ikke under senga. / Det er i et skap, ved siden av kaffen. / Skapet står på kjøkkenet. Lykke til!
+q Где письмо? | В шкафу на кухне | Под кроватью | На столе
+q Что рядом с письмом? | Кофе | Кошка | Стул
+@ To stoler, tre bøker | Один и много | flere | sau
+w stoler = стулья ; bøker = книги ; senger = кровати ; et vindu = окно ; vinduer = окна ; mange = много
+s Det er to [stoler|stol|stolen] her. = Здесь два стула.
+s! Jeg har mange [bøker|bok|boker]. = У меня много книг.
+s Huset har fem [vinduer|vindu|vinduet]. = В доме пять окон.
+s Vi har to [hus|huser|huset]. = У нас два дома.
+s Sau har tre [senger|seng|senga]. = У Овцы три кровати.
+c Jeg har fem senger! = У меня пять кроватей!
++ Fem senger? Hvorfor? | Fem seng? Hvorfor? | Кроватей много: senger.
+c En for meg og fire for bøker. = Одна для меня и четыре для книг.
++ Du har mange bøker! | Du har mange bok! | Много книг: bøker.
+c Vil du lese? = Хочешь почитать?
++ Ja, takk! | Ja, nei! | Соглашаемся вежливо: ja, takk.
+@ Stort og lite | Большой, маленький | adj | troll
+R adj | Признак подстраивается: en stor stol, et stort bord, store hus. | en stor stue = большая гостиная ; et stort rom = большая комната ; store rom = большие комнаты | К et-словам добавляем -t, к «много» — -e.
+w stor = большой ; liten = маленький (en) ; lite = маленький (et) ; gammel = старый ; ny = новый ; fin = красивый, хороший
+s Det er et [stort|stor|store] hus. = Это большой дом.
+s! Jeg har en [ny|nytt|nye] stol. = У меня новый стул.
+s Rommet er [lite|liten|små]. = Комната маленькая.
+s Vinduene er [store|stor|stort]. = Окна большие.
+s Det er et [fint|fin|fine] rom. = Это красивая комната.
+t troll | Jeg har et nytt hus! / Det er under brua. / Huset er stort og mørkt. / Jeg har en gammel stol og et lite bord. / Kom på besøk, men ta med mat!
+q Где новый дом тролля? | Под мостом | На мосту | У маяка
+q Что нужно принести? | Еду | Стул | Лампу
+@ Huset ved sjøen | Опишите свой дом | adj | pelle
+w en sjø = море ; et fyr = маяк ; en lampe = лампа ; lys = светлый ; mørk = тёмный ; ute = снаружи
+s Fyret er [hvitt|hvit|hvite] og rødt. = Маяк белый с красным.
+s! Jeg bor [ved|på|under] sjøen. = Я живу у моря. ~ Jeg bor ved havet. #prep
+s Stua er [lys|lyst|lyse]. = Гостиная светлая.
+s Det er mørkt [ute|ut|under]. = На улице темно. #-
+s Det [er|har|bor] mange lamper i huset. = В доме много ламп. ~ I huset er det mange lamper. #finnes
+c Bor du i et stort hus? = Ты живёшь в большом доме?
++ Nei, jeg har et lite rom. | Nei, jeg har en liten rom. | Rom — слово с et: et lite rom.
+c Jeg ser fyret fra vinduet. = А я вижу из окна маяк.
++ Hvem bor på fyret? | Hva bor på fyret? | «Кто» — hvem.
+c Olav og en hund. Han venter på et brev. = Улав и собака. Он ждёт письмо.
++ Et brev? Jeg har et brev! | Et brev? Jeg er et brev! | «У меня есть» — jeg har.
+o Опишите свою комнату: какая она и что в ней есть. | Rommet mitt er lite. Det er en seng og to stoler her.
