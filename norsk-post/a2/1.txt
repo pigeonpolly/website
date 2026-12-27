@@ -1,0 +1,317 @@
+# Чемоданная улица | рассказать о переезде и своих вещах
+R perf | Уже сделано, а когда — неважно: har + форма на -t или -d. | Jeg har kjøpt en billett. = Я купил билет. ; Hun har flyttet. = Она переехала. | Есть «вчера» или «в 2020» — тогда простое прошлое: Jeg kjøpte den i går.
+R fldef | «Те самые», когда много: -ene, у коротких et-слов часто -a. | bilene = машины (те самые) ; husene = дома (те самые) ; barna = дети (те самые) | Много: biler. Те самые: bilene.
+R leg | Сам лежит — ligge, кладём — legge. Сам стоит — stå, ставим — sette. | Boka ligger her. = Книга лежит здесь. ; Jeg legger boka her. = Я кладу книгу сюда. | С вещами действия: legge, sette, henge. Прошлое: la, satte, hengte.
+@ Jeg har flyttet | Переезд | perf | kari
+w å flytte = переезжать ; en flytting = переезд ; en eske = коробка ; en koffert = чемодан ; et møbel = предмет мебели ; tung = тяжёлый ; lett = лёгкий ; å bære = нести, носить
+s! Jeg har [flyttet|flytte|flytter] til Bergen. = Я переехал в Берген. ~ Jeg flyttet til Bergen.
+s Har du [pakket|pakke|pakker] kofferten? = Ты собрал чемодан?
+s Vi har [kjøpt|kjøpe|kjøper] nye møbler. = Мы купили новую мебель.
+s Esken er for [tung|tungt|tunge]. = Коробка слишком тяжёлая. #adj
+s Han [bærer|bære|båret] kofferten opp trappa. = Он несёт чемодан вверх по лестнице. #pres
+c Så du har flyttet til Bergen? = Так ты переехала в Берген?
++ Ja, jeg har fått ny jobb. | Ja, jeg har få ny jobb. | После har нужна готовая форма: få → fått.
+c Har du pakket ut alt? = Ты уже всё распаковала?
++ Nei, jeg har åpnet to esker. | Nei, jeg har åpne to esker. | После har форма на -t: åpnet.
+c Ring meg når det regner! = Звони, когда пойдёт дождь!
++ Da ringer jeg hver dag! | Da jeg ringer hver dag! | Глагол второй: da ringer jeg.
+@ Hvor skal vi sette sofaen? | Расставляем мебель | leg | troll
+w en sofa = диван ; et teppe = ковёр, одеяло ; et bilde = картина, фотография ; en vegg = стена ; et gulv = пол ; å henge = висеть, вешать ; å sette = ставить ; å legge = класть
+s! Jeg [legger|ligger|lå] nøklene på bordet. = Я кладу ключи на стол.
+s Nøklene [ligger|legger|la] på bordet. = Ключи лежат на столе.
+s Kan du [sette|stå|sitte] lampen der? = Можешь поставить лампу туда?
+s Teppet ligger på [gulvet|et gulv er|gulver]. = Ковёр лежит на полу. #best
+s Vi [henger|hengende|hangt] bildet på veggen. = Мы вешаем картину на стену.
+t troll | Hei nabo! / Jeg har hørt at du har flyttet inn over meg. / I går satte du sofaen på gulvet klokka elleve om kvelden. / Så hengte du opp bilder. Bank, bank, bank! / Kan du legge et teppe på gulvet? Da sover jeg bedre. / Velkommen til huset! Hilsen Troll i kjelleren
+q Что мешало Троллю? | Шум поздно вечером | Музыка утром | Запах краски
+q О чём он просит? | Постелить ковёр | Убрать диван | Снять картины
+@ Tingene mine | Те самые вещи | fldef | sau
+w en ting = вещь ; et håndkle = полотенце ; en pute = подушка ; en dyne = одеяло ; en hylle = полка ; en skuff = ящик ; ryddig = аккуратный, убранный ; rotete = в беспорядке
+s! Hvor er [koppene|kopper|kopp]? = Где чашки (те самые)?
+s [Bøkene|Bøker|Boka er] står på hylla. = Книги стоят на полке.
+s [Barna|Et barn|Barnet er] sover i stua. = Дети спят в гостиной.
+s Alle [tingene|ting|tinger] mine er her. = Все мои вещи здесь.
+s Rommet er [rotete|rotet|roteter]. = В комнате беспорядок. #-
+c Jeg har pakket ut for deg! = Я за тебя всё распаковала!
++ Tusen takk! Hvor er putene? | Tusen takk! Hvor er pute? | «Те самые подушки» — putene.
+c Putene? De var veldig gode. = Подушки? Они были очень вкусные.
++ Har du spist putene mine? | Har du spise putene mine? | После har — spist.
+c Bare to. Skuffene er tomme nå også. = Только две. И ящики теперь пустые.
++ Hva var det i skuffene? | Hva var det i skuffer er? | «В ящиках, тех самых» — i skuffene.
+@ Naboene i oppgangen | Кто живёт рядом | fldef | nisse
+w en oppgang = подъезд ; en leilighet = квартира ; en husleie = плата за жильё ; å leie = снимать, арендовать ; en eier = владелец ; første = первый ; andre = второй ; tredje = третий
+s! Vi [leier|leie|leid] en leilighet. = Мы снимаем квартиру. #pres
+s Hun bor i [andre|to|tos] etasje. = Она живёт на втором этаже. #-
+s [Naboene|Naboer er|Nabo] er hyggelige. = Соседи (наши) приятные.
+s Hvor mye er [husleia|en husleie er|husleier]? = Сколько составляет плата за жильё? #best
+s Leiligheten har [store|stor|stort] vinduer. = В квартире большие окна. #adj
+t nisse | Velkommen til Strandgata 5! / I første etasje bor Troll. Han liker ikke støy. / I andre etasje bor en familie med tre barn. Barna er snille, men de roper mye. / I tredje etasje bor du. / Eieren heter Astrid. Husleia betaler du den første i hver måned. / Vaskerommet er i kjelleren.
+q Кто живёт на втором этаже? | Семья с детьми | Тролль | Хозяйка
+q Когда платить за квартиру? | Первого числа | В конце месяца | По понедельникам
+@ Mitt nye hjem | Дом, милый дом | perf | kari
+w et hjem = дом (родной) ; koselig = уютный ; utsikt = вид (из окна) ; et strøk = район, квартал ; bråkete = шумный ; stille = тихий ; å trives = хорошо себя чувствовать где-то ; å savne = скучать по
+s! Jeg [trives|trive|trivst er] her. = Мне здесь хорошо. #-
+s Vi har [bodd|bor|bo] her i to uker. = Мы живём здесь две недели.
+s Hun har [malt|male|maler] veggen gul. = Она покрасила стену в жёлтый.
+s Leiligheten er [koselig|koseligt|koselige]. = Квартира уютная. #adj
+s Har du [sett|se|så] utsikten? = Ты видел вид из окна?
+c Hvordan er det nye hjemmet ditt? = Как тебе новый дом?
++ Koselig! Jeg har hengt opp bildene. | Koselig! Jeg har henger opp bildene. | После har — hengt.
+c Savner du byen vår? = Скучаешь по нашему городку?
++ Litt, men jeg trives her. | Litt, men jeg trive her. | Trives всегда с -s на конце.
+c Har du møtt naboene? = Познакомилась с соседями?
++ Ja, en av dem er et troll. | Ja, en av de er et troll. | После предлога — dem.
+o Опишите своё жильё: где вы живёте, что вам там нравится, что вы изменили. | Jeg bor i en liten leilighet i tredje etasje. Jeg trives her fordi det er stille. Jeg har malt veggene og kjøpt en ny sofa.
+# Семейный проспект | рассказать о родственниках и отношениях
+R hans | Его — hans, её — hennes, наш — vår/vårt/våre, ваш и их — deres. | huset hennes = её дом ; sønnen vår = наш сын ; barna deres = их дети | Hans, hennes, deres не меняются никогда.
+R sin | «Свой» — sin/sitt/sine: вещь принадлежит тому, кто действует. | Han elsker kona si. = Он любит свою жену. ; Han kjenner kona hans. = Он знает его жену (чужую). | По-русски так же: «свою» и «его». Только для он, она, они.
+R refl | Глаголы с «себя»: jeg — meg, du — deg, он/она/они — seg. | Jeg føler meg bra. = Я чувствую себя хорошо. ; Hun gifter seg. = Она выходит замуж. | Vi — oss, dere — dere. По-русски это часто хвост «-ся».
+@ Slekta mi | Родственники | hans | nisse
+w en slektning = родственник ; ei tante = тётя ; en onkel = дядя ; et søskenbarn = двоюродный брат, сестра ; en niese = племянница ; en nevø = племянник ; et barnebarn = внук, внучка ; svigermor = свекровь, тёща
+s! Dette er sønnen [hennes|hun|henne]. = Это её сын.
+s Onkelen [min|mitt|mine] bor i Trondheim. = Мой дядя живёт в Тронхейме. #min
+s Huset [vårt|vår|våre] er gammelt. = Наш дом старый.
+s Barna [deres|de|dem] går på skole. = Их дети ходят в школу.
+s Har du [møtt|møte|møter] tanten hans? = Ты встречал его тётю? #perf
+c Jeg har 57 søskenbarn. = У меня 57 двоюродных.
++ Oi! Kjenner du alle navnene deres? | Oi! Kjenner du alle navnene de? | «Их» — deres.
+c Nei. Alle heter Nisse. = Нет. Их всех зовут Ниссе.
++ Praktisk! Og tantene dine? | Praktisk! Og tantene din? | Тёть много: dine.
+c Tante Nisse. Onkel Nisse. = Тётя Ниссе. Дядя Ниссе.
++ Familien din er morsom! | Familien ditt er morsom! | Familie — слово с en: din.
+@ Han elsker kona si | Свой или чужой | sin | maake
+w å elske = любить ; en kjæreste = любимый человек, партнёр ; forelsket = влюблённый ; et forhold = отношения ; å krangle = ссориться ; sjalu = ревнивый ; et par = пара ; en hemmelighet = секрет
+s! Hun elsker mannen [sin|hans|si]. = Она любит своего мужа.
+s Han bor sammen med kjæresten [sin|hennes|sitt]. = Он живёт со своей девушкой.
+s Olav har solgt huset [sitt|sin|sine]. = Улав продал свой дом.
+s De [krangler|krangle|kranglet å] hver dag. = Они ссорятся каждый день. #pres
+s Hun er [forelsket|forelske|forelsker] i naboen. = Она влюблена в соседа. #er
+t maake | SISTE NYTT FRA TAKET! / Sjefen på postkontoret er forelsket! / Han sender blomster til en dame i Strandgata. / Kona hans? Nei, han har ikke kone. / Damen har en hund, og hunden hennes hater blomster. / Jeg sier ikke navnet hennes. Det er en hemmelighet. Hun heter Astrid.
+q В кого влюблён начальник? | В Астрид | В свою жену | В Полли
+q Кому не нравятся цветы? | Собаке | Начальнику | Чайке
+@ Vi gifter oss | Свадьба | refl | pelle
+w et bryllup = свадьба ; å gifte seg = жениться, выходить замуж ; en brud = невеста ; en brudgom = жених ; en ring = кольцо ; en tale = речь ; å skille seg = разводиться ; å glede seg = радоваться заранее
+s! De skal [gifte seg|gifter seg|gifte] i juni. = Они поженятся в июне.
+s Jeg gleder [meg|seg|deg] til bryllupet. = Я жду свадьбу с радостью.
+s Vi skal gifte [oss|seg|meg] i kirken. = Мы поженимся в церкви.
+s Onkelen min har [skilt|skille|skiller] seg. = Мой дядя развёлся. #perf
+s Gleder du [deg|seg|meg]? = Ты ждёшь с нетерпением?
+c Søsteren min skal gifte seg! = Моя сестра выходит замуж!
++ Gratulerer! Når er bryllupet? | Gratulerer! Når er bryllup? | Та самая свадьба — bryllupet.
+c På lørdag. Jeg skal holde tale! = В субботу. Я буду говорить речь!
++ Gleder du deg? | Gleder du seg? | К du подходит deg.
+c Nei, jeg er redd. Det kommer 600 gjester. = Нет, боюсь. Придёт 600 гостей.
++ Slapp av, du klarer det! | Slapper av, du klarer det! | Команда без -r: slapp av.
+@ Da jeg var barn | Детство | pret | elg
+w en barndom = детство ; å vokse opp = расти ; en gård = ферма, двор ; streng = строгий ; å leke = играть (о детях) ; en leke = игрушка ; å huske = помнить ; en besteforelder = бабушка или дедушка
+s! Jeg [vokste|vokser|vokset] opp på en gård. = Я вырос на ферме.
+s Vi [lekte|leker|leket] ute hele dagen. = Мы целый день играли на улице.
+s [Husker|Huske|Husket å] du huset vårt? = Ты помнишь наш дом? #pres
+s Faren min var [streng|strengt|strenge]. = Мой папа был строгим. #adj
+s Da jeg [var|er|være] liten, hadde jeg en katt. = Когда я был маленьким, у меня была кошка. #var
+t elg | Barndommen min / Jeg vokste opp i skogen, langt fra folk. / Vi var tre søsken. Broren min snakket hele tiden, så jeg lærte å være stille. / Om vinteren lekte vi i snøen. / Moren min var streng, men snill. Hun sa alltid: Se deg for når du går over veien! / Jeg husker det hver dag.
+q Почему Лось молчаливый? | Брат всё время говорил | Мама запрещала шуметь | В лесу не с кем говорить
+q Чему учила мама? | Смотреть, переходя дорогу | Кататься на лыжах | Не играть в снегу
+@ Et familiebilde | Рассказать по фотографии | sin | kari
+w til venstre = слева ; bak = позади ; foran = впереди, перед ; i midten = посередине ; å ligne på = быть похожим на ; krøllete = кудрявый ; skjegg = борода ; briller = очки
+s! Hun [ligner|ligne|ligner å] på moren sin. = Она похожа на свою маму. #pres
+s Han står [bak|foran av|bakfra i] bestefar. = Он стоит позади дедушки. #-
+s Bestefar har [langt|lang|lange] skjegg. = У дедушки длинная борода. #adj
+s Jenta med [briller|brille er|brilles] er kusinen min. = Девочка в очках — моя двоюродная сестра. #-
+s Olav holder hunden [sin|hans|sitt]. = Улав держит свою собаку.
+c Se! Et bilde av familien. = Смотри! Фото семьи.
++ Hvem er mannen med skjegg? | Hvem er mannen på skjegg? | «С бородой» — med skjegg.
+c Det er bestefar. Olav ligner på ham. = Это дедушка. Улав на него похож.
++ Og du ligner på moren din! | Og du ligner på moren sin! | «На твою» — din, а sin только для он, она, они.
+c Bak oss ser du huset vårt. = Позади нас наш дом.
++ Bor dere fortsatt der? | Bor dere fortsatt dit? | Где? — der. Куда? — dit.
+o Опишите семейное фото: кто где стоит, кто на кого похож. | I midten sitter bestemor. Bak henne står onkelen min. Han har skjegg og briller. Jeg ligner på moren min.
+# Рабочая набережная | рассказать о своей работе и дне на ней
+R matte | Прошлое у «могу, хочу, надо»: kunne, ville, måtte, skulle. | Jeg måtte jobbe. = Мне пришлось работать. ; Hun kunne ikke komme. = Она не смогла прийти. | Дальше голый глагол, как и раньше: måtte jobbe.
+R om | «Ли» — om: Jeg vet ikke om … | Jeg vet ikke om han kommer. = Не знаю, придёт ли он. ; Hun spør om du er hjemme. = Она спрашивает, дома ли ты. | После om порядок прямой: om han kommer, а не om kommer han.
+@ Første dag på jobb | Первый день | perf | kari
+w en kollega = коллега ; en sjef = начальник ; et kontor = офис ; en pause = перерыв ; en arbeidsdag = рабочий день ; en oppgave = задание ; å forklare = объяснять ; erfaring = опыт
+s! Jeg har [begynt|begynne|begynner] i ny jobb. = Я начал новую работу.
+s Sjefen [forklarer|forklare|forklart er] oppgaven. = Начальник объясняет задание. #pres
+s Har du [jobbet|jobbe|jobber] som postbud før? = Ты раньше работал почтальоном?
+s Kollegene mine er [hyggelige|hyggelig|hyggeligt]. = Мои коллеги приятные. #adj
+s Vi tar en [pause|pausen|pauser] klokka tolv. = Мы делаем перерыв в двенадцать. #art
+c Velkommen til postkontoret i Bergen! = Добро пожаловать на почту Бергена!
++ Takk! Jeg gleder meg til å begynne. | Takk! Jeg gleder til å begynne. | Радоваться заранее — glede seg: jeg gleder meg.
+c Har du erfaring? = Опыт есть?
++ Ja, jeg har jobbet et år i en liten by. | Ja, jeg har jobbe et år i en liten by. | После har — jobbet.
+c Her regner det 240 dager i året. = Здесь дождь 240 дней в году.
++ Da trenger jeg en regnjakke! | Da jeg trenger en regnjakke! | Глагол второй: da trenger jeg.
+@ Jeg måtte jobbe sent | Пришлось, не смог | matte | sau
+w sliten = уставший ; travel = занятой, суматошный ; overtid = сверхурочно ; en frist = срок ; å rekke = успевать ; stress = стресс ; å utsette = откладывать ; ferdig = готовый
+s! Jeg [måtte|må|måttet å] jobbe i går. = Вчера мне пришлось работать.
+s Hun [kunne|kan|kunnet å] ikke komme på møtet. = Она не смогла прийти на встречу.
+s Vi [ville|vil|villet å] gå hjem, men vi måtte vente. = Мы хотели уйти домой, но пришлось ждать.
+s Jeg [skulle|skal|skullet å] ringe deg i går. = Я должен был позвонить тебе вчера.
+s Jeg [rakk|rekker|rekket] ikke fristen. = Я не успел к сроку. #sterk
+t sau | Kjære sjef! / I går skulle jeg sortere brevene, men jeg kunne ikke finne brillene mine. / Jeg måtte lukte på brevene. / Noen av dem luktet gress, så jeg måtte smake. / Derfor er jeg ikke ferdig. / Kan vi utsette fristen? Hilsen Sau (fortsatt sulten)
+q Почему Овца не закончила? | Ела письма | Заболела | Ушла домой раньше
+q О чём она просит? | Перенести срок | Купить очки | Дать отпуск
+@ Jeg vet ikke om … | Ли, где, когда | om | elg
+w å lure på = задаваться вопросом ; å vite = знать ; et møte = встреча, собрание ; et referat = протокол ; viktig = важный ; en dagsorden = повестка дня ; å bli med = присоединиться ; å spørre = спрашивать
+s! Jeg vet ikke [om|hvis|at] han kommer. = Я не знаю, придёт ли он.
+s Hun spør om [du er|er du|du være] ferdig. = Она спрашивает, готов ли ты.
+s Jeg lurer på når møtet [begynner|begynne|å begynne]. = Интересно, когда начнётся собрание. #pres
+s Vet du hvor [sjefen er|er sjefen|sjefen være]? = Ты знаешь, где начальник?
+s Vil du [bli|blir|å bli] med på lunsj? = Пойдёшь с нами на обед? #kan
+c Vet du når møtet er? = Знаешь, когда собрание?
++ Jeg lurer på om det er i dag. | Jeg lurer på hvis det er i dag. | «Ли» — om, а hvis — «если».
+c Må vi snakke der? = Там надо говорить?
++ Jeg vet ikke hvem som skal snakke. | Jeg vet ikke hvem skal snakke. | Неизвестно «кто» делает: hvem som.
+c Da sitter jeg ved døra. = Тогда я сяду у двери.
++ Jeg spør om du kan ta notater. | Jeg spør om kan du ta notater. | После om порядок прямой: du kan.
+@ Kundeservice | Клиент недоволен | matte | maake
+w en klage = жалоба ; en pakke = посылка ; å motta = получать ; å levere = доставлять ; en feil = ошибка ; å beklage = извиняться, сожалеть ; en kunde = клиент ; å love = обещать
+s! Vi [beklager|beklage|beklaget å] feilen. = Мы сожалеем об ошибке. #pres
+s Pakken har ikke [kommet|kom|kommer]. = Посылка не пришла. #perf
+s Vi [lover|love|lovet å] å levere den i morgen. = Мы обещаем доставить её завтра. #pres
+s Kunden [måtte|må|måttet å] vente i to timer. = Клиенту пришлось ждать два часа.
+s Hvem har [levert|levere|leverer] pakken? = Кто доставил посылку? #perf
+c Skrik! Jeg vil klage! Pakken min er borte! = Кря! Я хочу пожаловаться! Моя посылка пропала!
++ Jeg beklager. Hva var det i pakken? | Jeg beklager. Hva er det i pakken var? | Глагол один: hva var det.
+c Fisk! Fra i forrige uke! = Рыба! С прошлой недели!
++ Vi har luktet den, men ikke sett den. | Vi har lukte den, men ikke se den. | После har — luktet, sett.
+c Det forsvinner mange pakker i Strandgata … = На Страндгата пропадает много посылок…
++ Vet du hvem som tar dem? | Vet du hvem tar dem? | «Кто именно» внутри фразы — hvem som.
+@ En vanlig dag | Рабочий день целиком | om | kari
+w som regel = как правило ; etter = после ; før = до, перед ; å sortere = сортировать ; en rute = маршрут ; til slutt = в конце ; en vakt = смена ; fleksibel = гибкий
+s! [Som regel|Regel|Som regler] begynner jeg klokka sju. = Как правило, я начинаю в семь. ~ Jeg begynner som regel klokka sju. #-
+s Først [sorterer jeg|jeg sorterer|sortere jeg] brevene. = Сначала я сортирую письма. ~ Jeg sorterer brevene først. #v2
+s Etter lunsj [går jeg|jeg går|gå jeg] ruta mi. = После обеда я иду по своему маршруту. ~ Jeg går ruta mi etter lunsj. #v2
+s Jeg vet ikke [om|hvis|at] jeg har vakt i morgen. = Я не знаю, есть ли у меня завтра смена.
+s Arbeidstiden er [fleksibel|fleksibelt|fleksible]. = Рабочее время гибкое. #adj
+t kari | Hei Polly! / Hvordan går det på den nye jobben? Hos oss er det rolig. / Som regel åpner jeg klokka åtte og sorterer posten. Før lunsj kommer Elg. Han sier ingenting, men han kjøper ett frimerke. / I går måtte jeg jobbe overtid fordi Nisse hadde sendt 57 bursdagskort. / Jeg lurer på om du kommer hjem til jul?
+q Почему Кари работала дольше? | Из-за открыток Ниссе | Из-за Лося | Из-за праздников
+q Что Кари хочет узнать? | Приедет ли Полли на Рождество | Сколько стоит марка | Нравится ли ей Берген
+o Опишите свой обычный рабочий день: когда начинаете, что делаете, что пришлось сделать вчера. | Som regel begynner jeg klokka ni. Først svarer jeg på e-poster. Etter lunsj har jeg møter. I går måtte jeg jobbe overtid.
+# Площадь новостей | понять, что случилось, и пересказать другим
+R som | «Который» — som, для людей и вещей, без изменений. | en mann som jobber her = человек, который здесь работает ; boka som jeg leste = книга, которую я читал | Если после som есть «я, ты, он», его можно пропустить: boka jeg leste.
+R nardah | «Когда» один раз в прошлом — da, в остальных случаях — når. | Da jeg kom hjem, regnet det. = Когда я пришёл домой, шёл дождь. ; Når det regner, leser jeg. = Когда идёт дождь, я читаю. | «Однажды — da, каждый раз — når».
+@ Hva har skjedd? | Что случилось | sterk | maake
+w å skje = происходить ; en ulykke = несчастный случай ; politiet = полиция ; en brann = пожар ; en tyv = вор ; å stjele = красть ; et vitne = свидетель ; plutselig = вдруг
+s! Hva har [skjedd|skje|skjer]? = Что случилось? #perf
+s Noen [stjal|stjeler|stjelte] sykkelen min. = Кто-то украл мой велосипед.
+s Plutselig [hørte jeg|jeg hørte|høre jeg] en lyd. = Вдруг я услышал звук. #v2
+s Politiet [kom|kommer|kommet] etter ti minutter. = Полиция приехала через десять минут.
+s Vi [så|ser|sett] ingenting. = Мы ничего не видели.
+c Har du hørt det? Tre pakker er borte! = Слышала? Три посылки пропали!
++ Nei! Hva har skjedd? | Nei! Hva har skje? | После har — skjedd.
+c Noen stjal dem i natt! = Кто-то украл их ночью!
++ Så du tyven? | Ser du tyven i natt? | Было ночью, значит прошлое: så.
+c Jeg så en skygge. Stor. Med hale. = Я видела тень. Большую. С хвостом.
++ Ringte du politiet? | Ringer du politiet i natt? | Про прошлое: ringte.
+@ Mannen som så alt | Который | som | nisse
+w en skygge = тень ; mistenkelig = подозрительный ; å følge etter = следить, идти следом ; en stemme = голос ; et spor = след ; å gjemme = прятать ; høyre = правый ; en frakk = пальто
+s! Det er mannen [som|hvem|at] bor over meg. = Это человек, который живёт надо мной.
+s Huset [som|hva|den] ligger ved havna, er tomt. = Дом, который стоит у гавани, пустой.
+s Jeg kjenner en jente som [heter|hete|het er] Astrid. = Я знаю девушку, которую зовут Астрид. #pres
+s Er dette pakken [som|hvilken|at] du mistet? = Это посылка, которую ты потерял?
+s Han fant [sporene|spor er|sporet er] i snøen. = Он нашёл следы в снегу. #fldef
+t nisse | Kjære politi! / Jeg er vitne. / I natt så jeg noen som gikk forbi huset mitt. / Det var en stor person som hadde lang frakk og bar en sekk. / Personen luktet våt stein. / Jeg fulgte etter sporene, men de stoppet ved brua. / Hilsen Nisse, som ikke får sove
+q Что нёс незнакомец? | Мешок | Письмо | Фонарь
+q Где кончились следы? | У моста | У дома | В лесу
+@ Da jeg kom hjem | Когда именно | nardah | pelle
+w å oppdage = обнаружить ; tom = пустой ; å bli redd = испугаться ; en lyd = звук ; mørkt = темно ; å slå på = включать ; å ringe til = звонить кому-то ; heldigvis = к счастью
+s! [Da|Når|Om] jeg kom hjem, var døra åpen. = Когда я пришёл домой, дверь была открыта.
+s [Når|Da|Om] jeg er alene, hører jeg på radio. = Когда я один, я слушаю радио.
+s Da det ble mørkt, [slo vi|vi slo|slår vi] på lyset. = Когда стемнело, мы включили свет. #v2
+s Hun ble [redd|redde|redt] da hun hørte lyden. = Она испугалась, когда услышала звук. #er
+s Heldigvis [var det|det var|er det] bare katten. = К счастью, это была всего лишь кошка. #v2
+c Da jeg kom til Bergen, var kofferten min borte! = Когда я приехал в Берген, мой чемодан пропал!
++ Oi! Når oppdaget du det? | Oi! Da oppdaget du det? | Вопрос «когда?» — всегда når.
+c Da jeg gikk av båten. = Когда сошёл с лодки.
++ Hva hadde du i kofferten? | Hva har du i kofferten i går? | Про прошлое: hadde.
+c Fisk til deg! Og frimerker fra Lofoten. = Рыбу для тебя! И марки с Лофотенов.
++ Det er noen som samler på frimerker … | Det er noen hvem samler på frimerker … | «Кто-то, кто» — noen som.
+@ Ring politiet! | Заявить о пропаже | perf | troll
+w å melde = сообщать, заявлять ; et skjema = бланк ; mistet = потерял ; verdifull = ценный ; å beskrive = описывать ; en farge = цвет ; forsikring = страховка ; et nummer = номер
+s! Jeg har [mistet|miste|mister] lommeboka mi. = Я потерял свой кошелёк.
+s Kan du [beskrive|beskriver|å beskrive] den? = Можешь её описать? #kan
+s Den er brun og har [en|et|to] lang stropp. = Она коричневая, с длинным ремешком. #art
+s Var det noe [verdifullt|verdifull|verdifulle] i den? = В ней было что-то ценное? #adj
+s Vi [ringer|ringe|ringt] deg hvis vi finner den. = Мы позвоним вам, если найдём её. #pres
+c Politiet. Hva har du mistet? = Полиция. Что вы потеряли?
++ Jeg har mistet en postsekk. | Jeg har miste en postsekk. | После har — mistet.
+c Kan du beskrive den? = Можете описать?
++ Den er rød og har et hull i bunnen. | Det er rød og har et hull i bunnen. | Sekk — слово с en: den.
+c Et hull? Da vet jeg hvor brevene er. = Дыра? Тогда я знаю, где письма.
++ Hvor da? | Når da? | Спрашиваем «где же?» — hvor da.
+@ Dagens avis | Пересказать новость | som | kari
+w en overskrift = заголовок ; en nyhet = новость ; ifølge = согласно, по словам ; å påstå = утверждать ; sannheten = правда ; en journalist = журналист ; å tro på = верить во что-то ; flere = несколько, больше
+s! Journalisten [som|hvem|at] skrev dette, bor her. = Журналист, который это написал, живёт здесь.
+s [Ifølge|Følge|Ifølger] politiet er det tre tyver. = По словам полиции, воров трое. #-
+s Avisen skriver [at|som|om] pakkene er funnet. = Газета пишет, что посылки найдены.
+s Tror du [på|i|til] det? = Ты в это веришь? #-
+s Hun [påstår|påstå|påsto å] at hun så alt. = Она утверждает, что всё видела. #pres
+t kari | BERGENS MORGENBLAD: Hvor er frimerkene? / Flere pakker har forsvunnet fra postkontoret den siste uka. / Tyven tar ikke pengene. Han tar bare frimerkene og legger pakkene tilbake. / Ifølge et vitne som bor i Strandgata, lukter tyven våt stein. / Et nytt postbud, Polly, sier at hun skal finne sannheten.
+q Что берёт вор? | Только марки | Деньги | Целые посылки
+q Кто обещает разобраться? | Полли | Полиция | Журналист
+o Расскажите о случае: что случилось, когда, кто это видел. | I går mistet jeg nøklene mine. Da jeg kom hjem, var døra låst. Heldigvis var naboen hjemme. Mannen som bor over meg, hjalp meg.
+# Кухонный переулок | пригласить гостей, приготовить и поддержать разговор за столом
+R komp | Сравнение: -ere enn, самый — -est. Длинные слова: mer, mest. | varmere enn = теплее, чем ; den varmeste dagen = самый тёплый день ; mest spennende = самый интересный | god–bedre–best, stor–større–størst, liten–mindre–minst, mange–flere–flest.
+R mengde | Mange — штуки, mye — вещество. Мало: få и lite. | mange kopper = много чашек ; mye kaffe = много кофе ; få venner = мало друзей ; lite tid = мало времени | Можно посчитать — mange и få, нельзя — mye и lite.
+@ Vi lager middag | Готовим вместе | mengde | nisse
+w en ingrediens = ингредиент ; en løk = лук ; hvitløk = чеснок ; krydder = приправа ; olje = масло (растительное) ; å hakke = рубить, крошить ; å smelte = растопить ; en stekepanne = сковорода
+s! Vi har for [mye|mange|flere] løk. = У нас слишком много лука.
+s Hvor [mange|mye|mer] egg trenger vi? = Сколько яиц нам нужно?
+s [Hakk|Hakker|Å hakke] løken og hvitløken! = Поруби лук и чеснок! #imp
+s Vi har for [lite|få|liten] tid. = У нас слишком мало времени.
+s Smøret har [smeltet|smelte|smelter]. = Масло растаяло. #perf
+c I kveld lager vi fårikål! = Сегодня вечером готовим форикол!
++ Hvor mye kål trenger vi? | Hvor mange kål trenger vi? | Капусту в кастрюле не считают поштучно: hvor mye.
+c Mye. Og sauekjøtt … Hysj! Sau hører oss. = Много. И баранина… Тсс! Овца услышит.
++ Kan vi bruke fisk i stedet? | Kan vi bruker fisk i stedet? | После kan глагол без -r: bruke.
+c Da er det ikke fårikål. Det er bare kål. = Тогда это не форикол. Просто капуста.
++ Bare kål er bedre for alle! | Bare kål er godere for alle! | God → bedre.
+@ Bedre og best | Сравниваем | komp | sau
+w sunn = полезный, здоровый ; usunn = вредный ; sterk = острый, сильный ; fersk = свежий ; frossen = замороженный ; vanlig = обычный ; rask = быстрый ; dyr = дорогой
+s! Fersk fisk er [bedre|god|godere] enn frossen fisk. = Свежая рыба лучше замороженной.
+s Dette er den [beste|bedre|best er] kaken i byen. = Это лучший торт в городе.
+s Gulrøtter er [sunnere|sunn|mer sunne enn] enn kake. = Морковь полезнее торта.
+s Hvem lager den [sterkeste|sterkere enn|sterk] suppen? = Кто готовит самый острый суп?
+s Oppskriften din er [mer|mest|mye] spennende enn min. = Твой рецепт интереснее моего.
+t sau | MATSPALTEN MED SAU / I dag tester jeg gress fra tre butikker. / Gresset fra Rema er billigst, men ikke ferskt. / Gresset fra Meny er dyrere og grønnere. / Det beste gresset vokser foran rådhuset. Det er gratis, og det er størst utvalg der. / Vakten er dessverre raskere enn jeg trodde.
+q Где трава лучше всего? | Перед ратушей | В «Мени» | В «Рема»
+q Что помешало Овце? | Быстрый охранник | Высокая цена | Дождь
+@ Kom på middag! | Гости и вежливость | v2 | kari
+w en vert = хозяин (дома) ; en gjest = гость ; å dekke bordet = накрывать на стол ; et besøk = визит ; blomster = цветы ; å ta av seg = снимать (одежду) ; å forsyne seg = угощаться ; skål = будем здоровы
+s! Kan du [dekke|dekker|å dekke] bordet? = Можешь накрыть на стол? #kan
+s Gjestene [tar|ta|tatt] av seg skoene. = Гости снимают обувь. #pres
+s Vær så god, [forsyn|forsyner|å forsyne] deg! = Пожалуйста, угощайся! #imp
+s Klokka sju [kommer gjestene|gjestene kommer|komme gjestene]. = В семь придут гости. ~ Gjestene kommer klokka sju.
+s Så hyggelig at du [kunne|kan å|kunnet] komme! = Как хорошо, что ты смогла прийти! #matte
+c Velkommen! Kom inn! = Добро пожаловать! Заходи!
++ Takk! Skal jeg ta av meg skoene? | Takk! Skal jeg ta av seg skoene? | Про себя — meg: ta av meg.
+c Ja takk. Maten er straks ferdig. = Да, спасибо. Еда почти готова.
++ Jeg har med noen blomster til deg. | Jeg har med litt blomster til deg. | Цветы считают поштучно: noen.
+c Så fine! Forsyn deg! = Какие красивые! Угощайся!
++ Tusen takk, det ser godt ut! | Tusen takk, det ser god ut! | «Выглядит вкусно» — ser godt ut.
+@ Jeg er allergisk | Кто чего не ест | noen | elg
+w allergisk = аллергичный ; en nøtt = орех ; melk = молоко ; vegetarianer = вегетарианец ; å tåle = переносить (еду) ; å unngå = избегать ; i stedet = вместо этого ; en rett = блюдо
+s! Jeg er allergisk [mot|på|for til] nøtter. = У меня аллергия на орехи. #-
+s Hun [tåler|tåle|tålt] ikke melk. = Она не переносит молоко. #pres
+s Er det [noe|noen|ingen] kjøtt i suppen? = В супе есть какое-нибудь мясо?
+s Vi har ikke [noen|noe|ingen] retter uten løk. = У нас нет блюд без лука.
+s Jeg spiser [verken|både|enten] kjøtt eller fisk. = Я не ем ни мяса, ни рыбы. #-
+c Er det nøtter i kaken? = В торте есть орехи?
++ Nei, men det er melk i den. | Nei, men det er melk i det. | Kake — слово с en: i den.
+c Melk går bra. Folk går ikke bra. = Молоко можно. Людей нельзя.
++ Er du allergisk mot folk? | Er du allergisk på folk? | Аллергия «на» — mot.
+c Bare hvis det er mange. = Только если их много.
++ Vi er bare fire i kveld. | Vi er bare fire i kvelden. | «Сегодня вечером» — i kveld.
+@ Oppskriften til bestemor | Семейный рецепт | mengde | pelle
+w en deig = тесто ; å heve = подниматься (о тесте) ; gjær = дрожжи ; kanel = корица ; en bakeplate = противень ; en skive = ломтик ; en slant = капелька ; gyllen = золотистый
+s! Deigen må [heve|hever|å heve] i en time. = Тесто должно подниматься час. #kan
+s Ha i [litt|noen|få] kanel. = Добавь немного корицы. #noen
+s Bollene er [ferdige|ferdig er|ferdigt] når de er gylne. = Булочки готовы, когда они золотистые. #adj
+s Det er [mange|mye|mer] boller igjen. = Осталось много булочек.
+s Jeg har aldri [smakt|smake|smaker] noe bedre. = Я никогда не пробовал ничего лучше. #perf
+t pelle | Bestemors kanelboller / Smelt smøret og ha i melk. Bland inn gjær, sukker og mel. / La deigen heve i en time. Ikke åpne døra, for deigen liker ikke vind! / Legg på mye smør, sukker og kanel. / Stek bollene midt i ovnen i tolv minutter. / Bestemor sa alltid: En bolle er god, men to er bedre.
+q Чего не любит тесто? | Сквозняка | Сахара | Тепла
+q Сколько печь булочки? | 12 минут | 20 минут | Час
+o Напишите короткий рецепт и расскажите, чьё это блюдо. | Dette er suppen til moren min. Først hakker du løk og gulrøtter. Så koker du dem i en halv time. Ha i litt salt til slutt. Den er bedre enn suppen på kafeen!

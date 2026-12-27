@@ -1,0 +1,314 @@
+# Переулок характеров | описать человека и поговорить о чувствах
+R sesut | «Выглядит» — ser … ut, «кажется» — virker. | Du ser trøtt ut. = Ты выглядишь усталым. ; Han virker snill. = Он кажется добрым. | Признак встаёт в середину: ser glad ut. «Похоже, что…» — det ser ut som.
+R bli | Стать — bli/ble, быть — være/var. | Hun ble glad. = Она обрадовалась. ; Hun var glad. = Она была рада. | Перемена — bli, состояние — være.
+@ Hvordan er han? | Характер | sesut | elg
+w en egenskap = качество, черта ; ærlig = честный ; tålmodig = терпеливый ; lat = ленивый ; nysgjerrig = любопытный ; sta = упрямый ; pålitelig = надёжный ; omtenksom = заботливый
+s! Han [virker|virke|virket å] snill. = Он кажется добрым. #pres
+s Hun er den mest [pålitelige|pålitelig er|påliteligste] jeg kjenner. = Она самая надёжная из всех, кого я знаю. #komp
+s Du ser trøtt [ut|på|opp]. = Ты выглядишь усталым.
+s Søsteren min er både [ærlig|ærligt|ærlige] og sta. = Моя сестра и честная, и упрямая. #adj
+s Barn er ofte [nysgjerrige|nysgjerrig er|nysgjerrigt]. = Дети часто любопытны. #adj
+c Troll er ikke slem. = Тролль не злой.
++ Hvordan vet du det? | Hvordan vet du den? | «Это» — det.
+c Han ser farlig ut, men han virker ensom. = Он выглядит опасным, но кажется одиноким.
++ Du er omtenksom, Elg. | Du er omtenksomt, Elg. | Про человека: omtenksom.
+c Ikke si det til noen. = Никому не говори.
++ Hemmeligheten er trygg hos meg. | Hemmeligheten er trygt hos meg. | Hemmelighet — слово с en: trygg.
+@ Hun ble glad | Чувства | bli | kari
+w sint = сердитый ; lei seg = расстроенный ; skuffet = разочарованный ; overrasket = удивлённый ; lettet = с облегчением ; ensom = одинокий ; bekymret = обеспокоенный ; flau = смущённый
+s! Hun [ble|var i|bli] glad da hun så brevet. = Она обрадовалась, когда увидела письмо.
+s Er du [lei|leid|leie] deg? = Ты расстроен? #-
+s Jeg ble [skuffet|skuffe|skuffer] over resultatet. = Меня разочаровал результат. #-
+s Han [ble|blir i går|bli] sint og gikk. = Он рассердился и ушёл.
+s Vi er litt [bekymret|bekymre|bekymrer] for deg. = Мы немного беспокоимся за тебя. #-
+c Du ser bekymret ut. = Ты выглядишь встревоженной.
++ Jeg tror jeg vet hvem tyven er. | Jeg tror jeg vet hvem er tyven. | Внутри фразы порядок прямой: hvem tyven er.
+c Er du sint på ham? = Ты на него сердишься?
++ Nei, jeg ble lei meg da jeg så hulen. | Nei, jeg ble lei seg da jeg så hulen. | Про себя — lei meg.
+c Kanskje han er ensom. = Может, он одинок.
++ Ja. Ingen sender ham brev. | Ja. Ingen sender han brev. | «Ему» — ham.
+@ Trøst | Поддержать | bli | pelle
+w å trøste = утешать ; å støtte = поддерживать ; å gråte = плакать ; en skulder = плечо ; det ordner seg = всё наладится ; å bry seg om = переживать за кого-то ; tung = тяжёлый ; å klemme = обнимать
+s! Det [ordner|ordne|ordnet å] seg! = Всё наладится! #pres
+s Hun [gråt|gråter|grått] hele natten. = Она плакала всю ночь. #sterk
+s Jeg bryr [meg|seg|jeg] om deg. = Ты мне небезразличен. #refl
+s Kan jeg [hjelpe|hjelper|hjulpet] deg med noe? = Могу я тебе чем-то помочь? #kan
+s Det var [leit|lei|leie] å høre. = Грустно это слышать. #-
+c Jeg er lei meg. Søsteren min har flyttet. = Мне грустно. Сестра переехала.
++ Det var leit å høre. Savner du henne? | Det var leit å høre. Savner du hun? | «По ней» — henne.
+c Ja. Nå er vi bare 299 hjemme. = Да. Теперь нас дома всего 299.
++ Det ordner seg. Skal vi skrive til henne? | Det ordner seg. Skal vi skriver til henne? | После skal — skrive.
+c Har du et frimerke? = У тебя есть марка?
++ Ikke akkurat nå, men snart! | Ingen akkurat nå, men snart! | «Не прямо сейчас» — ikke akkurat nå.
+@ Uvenner | Поссорились и помирились | likevel | maake
+w en uvenn = недруг ; uenig = несогласный ; en krangel = ссора ; en misforståelse = недоразумение ; å tilgi = прощать ; skyld = вина ; å mene = иметь в виду ; å be om unnskyldning = просить прощения
+s! Det var ikke [meningen|en mening er|meninger]! = Я не нарочно! #-
+s Vi er [uenige|uenig er|uenigt], men vi er venner. = Мы не согласны, но мы друзья. #adj
+s Jeg vil be om [unnskyldning|unnskylde|unnskylder]. = Я хочу попросить прощения. #-
+s Hun tilga ham. Derfor [er de|de er|være de] venner igjen. = Она его простила. Поэтому они снова друзья.
+s Hva [mener|mene|ment å] du? = Что ты имеешь в виду? #pres
+t maake | En måkes bekjennelse / Ja, jeg visste det. Jeg så Troll med frimerkene i september. / Jeg sa ingenting, fordi han ga meg reker. / Derfor er det litt min skyld også. / Jeg har stjålet mye i livet mitt: vafler, fisk, en hatt. Men jeg har aldri grått over det jeg stjal. Det gjorde han. / Unnskyld. Jeg mener det. Skrik.
+q Почему Чайка молчала? | Тролль давал ей креветок | Она боялась | Ей не верили
+q Что её удивило? | Вор плакал над украденным | Вор был маленький | Вор вернул вафли
+@ En god venn | Дружба | gladi | nisse
+w et vennskap = дружба ; å stole på = доверять ; å kjenne = знать (человека) ; en bestevenn = лучший друг ; å bli kjent = познакомиться ; felles = общий ; å le = смеяться ; å lytte = слушать
+s! Jeg stoler [på|i|til] deg. = Я тебе доверяю. #-
+s Vi ble [kjent|kjenne|kjenner] på et kurs. = Мы познакомились на курсах. #-
+s En god venn [lytter|lytte|lyttet å]. = Хороший друг слушает. #pres
+s Vi har mye til [felles|felleser|fellest]. = У нас много общего. #-
+s Hvor lenge har dere [kjent|kjenne|kjenner] hverandre? = Как давно вы знаете друг друга? #perf
+t nisse | Hva er en venn? / En venn er en som kommer med spade når det snør. / En venn sier at lua er for stor, men sier det pent. / Jeg har kjent Kari i førti år. Vi er forskjellige: Hun snakker, jeg klager. Likevel har vi mye til felles. Begge tåler ikke lutefisk. / Man kan bli kjent med nye venner også når man er tre hundre år gammel. Jeg har prøvd. Det var skummelt, og det gikk bra.
+q Что общего у Ниссе и Кари? | Не выносят лютефиск | Любят жаловаться | Одного возраста
+q Каково заводить новых друзей? | Страшновато, но получается | Легко | Невозможно в его возрасте
+o Опишите друга: какой он, как вы познакомились, почему вы ему доверяете. | Bestevennen min heter Ilze. Vi ble kjent på jobb for ti år siden. Hun virker stille, men hun er veldig morsom. Jeg stoler på henne fordi hun alltid er ærlig.
+# Площадь мнений | высказать мнение, согласиться и возразить
+R synstro | Synes — своё впечатление, tror — предположение, mener — убеждение. | Jeg synes filmen er god. = По-моему, фильм хороший (я смотрел). ; Jeg tror det regner. = Думаю, идёт дождь (не знаю). | По-русски всё «думаю». Проверка: сам попробовал — synes, гадаю — tror.
+R baade | Пары: både … og — и…, и…; enten … eller — или…, или…; verken … eller — ни…, ни…. | både te og kaffe = и чай, и кофе ; verken te eller kaffe = ни чай, ни кофе | В verken уже есть «не», ikke не нужно.
+@ Jeg synes, jeg tror | Своё мнение | synstro | kari
+w en mening = мнение ; å synes = считать (по впечатлению) ; å tro = полагать ; å mene = быть убеждённым ; enig = согласный ; uenig = несогласный ; en debatt = спор, дебаты ; et argument = довод
+s! Jeg [synes|tror å|syne] boka er kjedelig. = По-моему, книга скучная (я её читаю).
+s Jeg [tror|synes å|tro] hun er hjemme, men jeg vet ikke. = Думаю, она дома, но не знаю.
+s Er du [enig|enigt|enige er] med meg? = Ты со мной согласен? #adj
+s Hva [mener|mene|meninger] du om saken? = Что ты думаешь об этом деле? #pres
+s Etter min [mening|meningen|mene] er det for dyrt. = По-моему, это слишком дорого. #-
+c Synes du at tyven skal straffes? = Ты считаешь, вора надо наказать?
++ Jeg synes at vi skal snakke med ham. | Jeg synes at skal vi snakke med ham. | После at порядок прямой: vi skal.
+c Folk er sinte. Tror du de tilgir ham? = Люди сердятся. Думаешь, простят?
++ Jeg tror det, hvis han forklarer seg. | Jeg synes det, hvis han forklarer seg. | Это предположение — tror.
+c Jeg er enig med deg. = Я с тобой согласна.
++ Da inviterer vi alle på møte. | Da vi inviterer alle på møte. | Глагол второй: da inviterer vi.
+@ Både og | И то и другое | baade | sau
+w både = и (то…, и…) ; enten = либо ; verken = ни ; en fordel = плюс, преимущество ; en ulempe = минус, недостаток ; på den ene siden = с одной стороны ; på den andre siden = с другой стороны ; å velge = выбирать
+s! Jeg liker [både|enten|verken] te og kaffe. = Я люблю и чай, и кофе.
+s Han spiser [verken|både|ikke verken] kjøtt eller fisk. = Он не ест ни мяса, ни рыбы.
+s Vi kan reise [enten|både|verken] i dag eller i morgen. = Мы можем поехать либо сегодня, либо завтра.
+s Det har både fordeler og [ulemper|ulempe|ulempen]. = Тут есть и плюсы, и минусы. #flere
+s Hva vil du [velge|velger|valgte]? = Что ты выберешь? #kan
+t sau | Skal jeg klippe meg? En debatt med meg selv / På den ene siden blir jeg lettere. Både ryggen og hodet får hvile. / På den andre siden fryser jeg, og det er november. / Sist gang jeg klippet meg, kjente verken moren min eller speilet meg igjen. / Fordel: Jeg får en genser. Ulempe: Jeg er genseren. / Konklusjon: Jeg klipper bare luggen.
+q Какой минус у стрижки? | Холодно | Дорого | Долго
+q Что она решила? | Подстричь только чёлку | Не стричься | Сделать свитер
+@ Et møte i gata | Собрание соседей | subikke | nisse
+w et forslag = предложение ; å stemme = голосовать ; et flertall = большинство ; å bestemme = решать ; et problem = проблема ; en grunn = причина ; for = за ; mot = против
+s! Hvem er [for|fram|før], og hvem er mot? = Кто за, а кто против? #-
+s Vi må [bestemme|bestemmer|bestemt] oss i dag. = Мы должны решить сегодня. #kan
+s Grunnen er at han [ikke kunne|kunne ikke|ikke kan å] lese. = Причина в том, что он не умел читать.
+s [Flertallet|Et flertall er|Flertall er] stemte for. = Большинство проголосовало за. #best
+s Jeg har et [forslag|forslaget|forslager]. = У меня есть предложение. #art
+t nisse | Møte i Strandgata 5, referat / Til stede: alle, også noen som ikke var invitert (Måke). / Sak 1: Frimerkene. Polly fortalte at Troll hadde tatt dem. Det ble helt stille. / Troll reiste seg og sa: «Jeg tok dem fordi jeg ikke kunne lese brevene. Bildene kunne jeg forstå.» / Forslag fra Elg: Vi hjelper ham. / Stemmer for: alle. Mot: ingen. Måke stemte to ganger.
+q Почему Тролль брал марки? | Он не умел читать, а картинки понимал | Хотел продать | Собирал коллекцию для музея
+q Кто предложил помочь? | Лось | Чайка | Ниссе
+@ Jeg er uenig | Возразить вежливо | synstro | maake
+w å avbryte = перебивать ; et poeng = суть, хороший довод ; delvis = частично ; absolutt = безусловно ; tvert imot = наоборот ; å overbevise = убеждать ; rettferdig = справедливый ; å ha rett = быть правым
+s! Du har [rett|riktig er|retten]. = Ты прав. #-
+s Jeg er [delvis|del|delt er] enig. = Я частично согласен. #-
+s Det er ikke [rettferdig|rettferdige|rettferd er]! = Это несправедливо! #-
+s Unnskyld at jeg [avbryter|avbryte|avbrutt å]. = Извините, что перебиваю. #pres
+s Hun [overbeviste|overbeviser|overbevist] meg til slutt. = В конце концов она меня убедила. #pret
+c Jeg synes han skal betale med fisk! = По-моему, он должен заплатить рыбой!
++ Jeg skjønner poenget, men jeg er uenig. | Jeg skjønner poenget, men jeg er uenigt. | Про человека: uenig.
+c Hvorfor? Fisk er rettferdig! = Почему? Рыба — это справедливо!
++ Han trenger hjelp, ikke straff. | Han trenge hjelp, ikke straff. | Настоящее время: trenger.
+c Ok. Halv straff, halv fisk. = Ладно. Полнаказания, полрыбы.
++ Du gir deg aldri! | Du gir seg aldri! | К «ты» — deg.
+@ Nyheter og meninger | Письмо в газету | baade | elg
+w et innlegg = заметка, пост ; et samfunn = общество ; et eksempel = пример ; for eksempel = например ; først og fremst = прежде всего ; dessuten = кроме того ; en konklusjon = вывод ; kort sagt = короче говоря
+s! [Dessuten|Uten|Dess] er det gratis. = Кроме того, это бесплатно. #-
+s Kort [sagt|si|sier]: Vi trenger mer stillhet. = Короче говоря, нам нужно больше тишины. #-
+s Jeg liker dyr, [for eksempel|som eksempelet|for eksempler er] elger. = Я люблю животных, например лосей. #-
+s Først og fremst [må vi|vi må|måtte å vi] lytte. = Прежде всего мы должны слушать. #v2
+s Verken jeg [eller|og|både] naboen vet svaret. = Ни я, ни сосед не знаем ответа.
+t elg | Leserbrev: Les for noen! / Mange tror at alle voksne kan lese. Det stemmer ikke. / Jeg kjenner en som gjemte det i flere hundre år. Han var verken dum eller lat. Han var flau. / Først og fremst trenger folk tid. Dessuten trenger de noen som ikke ler. / Kort sagt: Spør naboen din om dere skal lese sammen. Dere trenger ikke å snakke etterpå. / Hilsen Elg
+q Почему взрослый скрывал, что не читает? | Ему было стыдно | Ему было лень | Ему не нужно
+q Что предлагает Лось? | Читать вместе с соседом | Открыть школу | Меньше говорить
+o Напишите своё мнение: город или деревня? Два довода и вывод. | Etter min mening er det best å bo i en liten by. På den ene siden er det mindre å gjøre. På den andre siden er det stille, og man kjenner naboene. Dessuten er det billigere. Kort sagt: liten by for meg!
+# Проспект Будущего | рассказать о планах, мечтах и что было бы, если
+R ville | Мечты: hvis + прошедшее, ville + глагол. | Hvis jeg hadde tid, ville jeg reise. = Если бы у меня было время, я бы поехал. ; Jeg ville gjerne bodd der. = Я бы там пожил. | По-русски «бы», по-норвежски сдвиг в прошлое: har → hadde, vil → ville.
+R kommer | Намерение: tenker å, har planer om å, håper å. | Jeg tenker å slutte. = Я думаю уволиться. ; Vi håper å komme. = Мы надеемся прийти. | После них å + глагол. Håper at + кто-то другой.
+@ Planer for året | Намерения | kommer | sau
+w en plan = план ; å tenke å = собираться, думать (сделать) ; å håpe = надеяться ; et mål = цель ; å bestemme seg = решиться ; sannsynligvis = вероятно ; å rekke = успевать ; et nyttårsforsett = новогоднее обещание
+s! Vi tenker [å|at|til] flytte til Oslo. = Мы думаем переехать в Осло.
+s Jeg har [bestemt|bestemme|bestemmer] meg. = Я решился. #perf
+s Jeg håper å [se|ser|sett] deg snart. = Надеюсь скоро тебя увидеть.
+s [Sannsynligvis|Sannsynlig er|Sannhet] blir vi hjemme. = Вероятно, мы останемся дома. #-
+s Jeg har planer om [å|at|til] lære spansk. = У меня в планах выучить испанский.
+c Jeg har tolv nyttårsforsetter! = У меня двенадцать новогодних обещаний!
++ Oi! Hva tenker du å gjøre først? | Oi! Hva tenker du gjøre først? | Tenker å + глагол.
+c Bli pilot, lære fransk og slutte å spise planter på flyplasser. = Стать пилотом, выучить французский и не есть растения в аэропортах.
++ Jeg håper at du klarer det! | Jeg håper å du klarer det! | Другой человек — håper at.
+c Det siste er vanskeligst. = Последнее труднее всего.
++ Begynn med fransk! | Begynner med fransk! | Команда без -r: begynn.
+@ Hvis jeg var rik | Если бы | ville | maake
+w en drøm = мечта ; å vinne = выиграть ; i lotto = в лотерею ; en million = миллион ; jorda rundt = вокруг света ; å slutte = уволиться ; et slott = дворец, замок ; å gi bort = раздавать, дарить
+s! Hvis jeg [hadde|har|hatt] tid, ville jeg lese mer. = Если бы у меня было время, я бы больше читал.
+s Hvis jeg var deg, [ville jeg|jeg ville|vil jeg] vente. = На твоём месте я бы подождал.
+s Hva [ville|vil å|villet] du gjøre med en million? = Что бы ты сделал с миллионом?
+s Jeg skulle [ønske|ønsker|ønsket å] jeg kunne fly. = Хотел бы я уметь летать. #-
+s Hun ville [reist|reiste er|reiser] jorda rundt. = Она бы объехала вокруг света.
+c Hvis jeg var rik, ville jeg kjøpt fisketorget! = Если бы я была богата, купила бы рыбный рынок!
++ Og hva ville du gjort der? | Og hva vil du gjort der? | «Бы» — ville.
+c Spist opp alt. Så ville jeg vært fattig igjen. = Всё съела бы. И снова была бы бедной.
++ Hvis jeg var deg, ville jeg spart litt. | Hvis jeg er deg, ville jeg spart litt. | Мечта сдвигает в прошлое: var.
+c Fisk kan ikke spares! = Рыбу нельзя копить!
++ Du har rett. Den lukter. | Du har rett. Det lukter den. | Рыба — en fisk: den.
+@ Drømmen til Troll | Мечта Тролля | ville | troll
+w å reise = путешествовать ; et eventyr = сказка, приключение ; utlandet = заграница ; Italia = Италия ; Japan = Япония ; et kart = карта ; langt borte = далеко ; å forestille seg = представлять себе
+s! Han har aldri [vært|var|være] i utlandet. = Он никогда не был за границей. #perf
+s Hvis han kunne, [ville han|han ville|vil han] reise til Japan. = Если бы он мог, он поехал бы в Японию.
+s Jeg kan forestille [meg|seg|jeg] det. = Могу себе это представить. #refl
+s Han drømte om å [se|ser|så] verden. = Он мечтал увидеть мир. #inf
+s Landet ligger langt [borte|bort er|bortover]. = Страна находится далеко. #-
+c Jeg har aldri reist lenger enn til kiosken. = Я никогда не ездил дальше киоска.
++ Hvor ville du reist hvis du kunne? | Hvor vil du reist hvis du kunne? | «Бы» — ville.
+c Dit bildene er fra. Italia. Japan. Brasil. = Туда, откуда картинки. Италия. Япония. Бразилия.
++ Så derfor tok du frimerkene. | Så derfor du tok frimerkene. | После derfor глагол: tok du.
+c Hvert frimerke er et lite vindu. = Каждая марка — маленькое окошко.
++ Det var pent sagt, Troll. | Det var pen sagt, Troll. | «Красиво сказано» — pent.
+@ Å søke jobb | Заявка на работу | foraa | kari
+w en søknad = заявка ; en CV = резюме ; et intervju = собеседование ; en utdanning = образование ; ansvar = ответственность ; ledig stilling = вакансия ; å ansette = брать на работу ; en styrke = сильная сторона
+s! Jeg søker på [stillingen|en stilling er|stillinger er] som postbud. = Я подаю заявку на место почтальона. #best
+s Hun ble [ansatt|ansette|ansetter] i går. = Её вчера взяли на работу. #-
+s Jeg har erfaring [med|på|til] kunder. = У меня есть опыт работы с клиентами. #-
+s Hva er [styrkene|styrke er|styrken er] dine? = Каковы твои сильные стороны? #fldef
+s Jeg ringer for å [spørre|spør|spurt] om jobben. = Я звоню, чтобы спросить о работе.
+t kari | Ledig stilling: Nattsorterer / Postkontoret i Bergen søker en person som er sterk, stille og glad i frimerker. / Du trenger verken utdanning eller CV, men du må kunne lese adresser. Vi lærer deg resten. / Arbeidstid: om natten. Kontoret ligger i kjelleren, og det er fuktig der. For noen er det en fordel. / Søknad innen 1. desember. Vi tenker på en bestemt person, men det sier vi ikke.
+q Что нужно уметь кандидату? | Читать адреса | Водить машину | Говорить по-английски
+q Для кого сырость — плюс? | Видимо, для Тролля | Для Чайки | Для Лося
+@ Om ti år | Через десять лет | komtil | pelle
+w framtid = будущее ; å utvikle seg = развиваться ; en endring = перемена ; fornøyd = довольный ; å angre = жалеть ; et valg = выбор ; livet = жизнь ; å ombestemme seg = передумать
+s! Jeg [angrer|angre|angret å] ikke. = Я не жалею. #pres
+s Om ti år [kommer jeg|jeg kommer|komme jeg] til å bo ved sjøen. = Через десять лет я буду жить у моря. #v2
+s Han har [ombestemt|ombestemme|ombestemmer] seg. = Он передумал. #perf
+s Vi er veldig [fornøyde|fornøyd er|fornøydt] med livet. = Мы очень довольны жизнью. #adj
+s Hvor tror du at du [er|er du|være] om ti år? = Где ты, по-твоему, будешь через десять лет? #synstro
+c Hvor er du om ti år, Polly? = Где ты будешь через десять лет, Полли?
++ Kanskje på fjellet. Jeg vil levere post dit ingen går. | Kanskje på fjellet. Jeg vil leverer post dit ingen går. | После vil — levere.
+c Alene?! = Одна?!
++ Nei, jeg håper at noen blir med. | Nei, jeg håper at blir noen med. | После at порядок прямой: noen blir.
+c Jeg blir med til den første bakken! = Я пойду до первого подъёма!
++ Det er alltid en begynnelse! | Den er alltid en begynnelse! | «Это начало» — det er.
+o Расскажите о мечте: что бы вы сделали, если бы было время и деньги, и что планируете на самом деле. | Hvis jeg hadde nok penger, ville jeg reise jorda rundt. Jeg ville tegne i hver by. Men i år tenker jeg å besøke Lofoten. Jeg håper å se hvaler.
+# Улица деловых писем | написать e-mail, договориться и отказаться
+R formell | Деловое письмо: Hei, + дело + Med vennlig hilsen. Просьба: Kunne dere …? | Jeg skriver angående … = Пишу по поводу… ; Jeg ser fram til svar. = Жду ответа. | «Вы» нет даже в письме начальнику: du и dere. Вежливость — в kunne и gjerne.
+R somprep | «О котором, с которым»: предлог уходит в конец. | huset som jeg bor i = дом, в котором я живу ; personen jeg snakket med = человек, с которым я говорил | Som можно пропустить, предлог нельзя.
+@ E-post til sjefen | Письмо начальнику | formell | kari
+w en e-post = электронное письмо ; et emne = тема ; angående = по поводу ; vedlagt = прилагается ; et svar = ответ ; snarest = как можно скорее ; å bekrefte = подтверждать ; på forhånd = заранее
+s! Takk [på forhånd|for forhånd|på hånd]! = Заранее спасибо! #-
+s Kunne du [bekrefte|bekrefter|bekreftet] tidspunktet? = Не могли бы вы подтвердить время? #hoflig
+s Jeg skriver [angående|angår|angå] møtet. = Я пишу по поводу встречи. #-
+s [Vedlagt|Vedlegge|Vedlegger] finner du referatet. = Протокол прилагается. #-
+s Jeg ser [fram|fremme|frem å] til å høre fra deg. = С нетерпением жду ответа. #-
+t kari | Emne: Møte om natteskiftet / Hei! / Jeg skriver angående den ledige stillingen i kjelleren. Vi har fått én søknad. Den er skrevet med veldig store bokstaver og har noen feil, men den er det fineste jeg har lest i år. / Vedlagt finner du søknaden og et album med alle frimerkene. Han har levert dem tilbake selv. / Kunne du bekrefte om vi kan ansette ham? / Med vennlig hilsen Kari
+q Что Тролль сделал с марками? | Сам вернул | Продал | Спрятал
+q Какая у него заявка? | С ошибками, но трогательная | Очень длинная | Без подписи
+@ Personen jeg snakket med | О ком и о чём | somprep | elg
+w å snakke om = говорить о ; å tenke på = думать о ; å vente på = ждать ; å se på = смотреть на ; å lytte til = слушать (кого-то) ; avhengig av = зависящий от ; interessert i = интересующийся ; å lete etter = искать
+s! Hvem snakket du [med|til på|av]? = С кем ты говорил?
+s Dette er huset som jeg bor [i|på i|til]. = Это дом, в котором я живу.
+s Boka jeg leter [etter|for|på], er borte. = Книги, которую я ищу, нет.
+s Hva tenker du [på|i|til]? = О чём ты думаешь?
+s Bussen vi venter [på|for|til], er forsinket. = Автобус, который мы ждём, опаздывает.
+c Hva tenker du på? = О чём ты думаешь?
++ På han jeg møtte i går. | På han jeg møtte med i går. | Møte — без предлога: møtte ham.
+c Troll? = О Тролле?
++ Ja. Han er redd for jobben han har søkt på. | Ja. Han er redd for jobben han har søkt. | Предлог нельзя терять: søkt på.
+c Jeg skal sitte ved siden av ham den første natten. = Я посижу с ним рядом в первую ночь.
++ Du er den beste vennen man kan ha. | Du er den bedre vennen man kan ha. | «Самый лучший» — beste.
+@ Dessverre må jeg si nei | Отказ | formell | nisse
+w å avslå = отказать ; en grunn = причина ; å takke nei = отказаться ; en invitasjon = приглашение ; å delta = участвовать ; forhindret = не могу по обстоятельствам ; en annen gang = в другой раз ; å sette pris på = ценить
+s! Dessverre [må jeg|jeg må|måtte å jeg] si nei. = К сожалению, вынужден отказаться. #v2
+s Jeg setter [pris|prisen|priser] på invitasjonen. = Я ценю приглашение. #-
+s Jeg kan ikke [delta|deltar|deltatt] denne gangen. = В этот раз я не смогу участвовать. #kan
+s Kanskje en [annen|andre|annet] gang? = Может, в другой раз? #-
+s Takk for tilbudet, men jeg må [takke|takker|takket] nei. = Спасибо за предложение, но я откажусь. #kan
+c Vi inviterer deg på skitur på søndag! = Приглашаем тебя в воскресенье на лыжах!
++ Tusen takk, men dessverre er jeg opptatt. | Tusen takk, men dessverre jeg er opptatt. | После dessverre глагол: er jeg.
+c Så synd! Hva med neste helg? = Жаль! А в следующие выходные?
++ Gjerne! Det setter jeg pris på. | Gjerne! Det jeg setter pris på. | Глагол второй: det setter jeg.
+c Bra. Du bærer termosen. = Хорошо. Ты несёшь термос.
++ Avtale! | Avtaler er! | «Договорились!» — avtale.
+@ Avtaler | Перенести встречу | hoflig | sau
+w en avtale = договорённость, встреча ; å utsette = откладывать ; et tidspunkt = время (момент) ; ledig = свободный ; å foreslå = предлагать ; i stedet = вместо этого ; å dukke opp = появиться ; tidligst = самое раннее
+s! Kunne vi [utsette|utsetter|utsatt] møtet? = Не могли бы мы перенести встречу?
+s Passer det bedre [klokka|på klokka er|i klokka] tre? = В три удобнее? #nar
+s Han [dukket|dukker i går|dukke] aldri opp. = Он так и не появился. #pret
+s Jeg er [ledig|ledigt|ledige er] etter fire. = Я свободен после четырёх. #adj
+s Kan du foreslå et [tidspunkt|tidspunktet|tidspunkter]? = Можешь предложить время? #art
+c Kunne vi utsette lunsjen? = Можем перенести обед?
++ Selvfølgelig. Hva passer for deg? | Selvfølgelig. Hva passe for deg? | Настоящее время: passer.
+c Klokka ett, klokka to og klokka tre. = В час, в два и в три.
++ Mener du ett av tidspunktene? | Mener du ett av tidspunkt? | «Одно из» — ett av tidspunktene.
+c Nei, alle. Jeg spiser sakte. = Нет, все. Я медленно ем.
++ Da ses vi klokka ett! | Da vi ses klokka ett! | Глагол второй: da ses vi.
+@ Søknaden til Troll | Настоящая заявка | somprep | troll
+w en setning = предложение ; stolt = гордый ; skjelven = дрожащий ; å innrømme = признаваться ; angre = жалеть ; en sjanse = шанс ; å fortjene = заслуживать ; ærlighet = честность
+s! Jeg [innrømmer|innrømme|innrømt å] at det var feil. = Я признаю, что это было неправильно. #pres
+s Gi meg en [sjanse|sjansen er|sjanser]! = Дай мне шанс! #art
+s Han [fortjener|fortjene|fortjent å] en ny sjanse. = Он заслуживает нового шанса. #pres
+s Dette er jobben jeg har drømt [om|på|til]. = Это работа, о которой я мечтал.
+s Vi er [stolte|stolt er|stoltt] av deg. = Мы гордимся тобой. #adj
+t troll | Hei. / Jeg søker på jobben. / Jeg heter Troll. Jeg har bodd under brua i 900 år. Jeg er sterk, og jeg ser godt i mørket. / Jeg innrømmer at jeg tok frimerkene. Jeg angrer. Jeg har limt dem inn i et album, og nå kan jeg lese hva som står på dem: NORGE, ITALIA, NIPPON. / Elg har lest med meg hver tirsdag. Dette er det første brevet jeg har skrevet. Det tok fire dager. / Hilsen Troll
+q Кто помог Троллю научиться читать? | Лось | Полли | Кари
+q Сколько времени он писал письмо? | Четыре дня | Одну ночь | 900 лет
+o Напишите деловое письмо: перенесите встречу, объясните причину, предложите другое время. | Hei! Jeg skriver angående møtet på torsdag. Dessverre er jeg syk. Kunne vi utsette det til mandag klokka ti? Takk på forhånd. Med vennlig hilsen Anna
+# Большая сортировочная | понять длинную историю и рассказать свою
+R fortell | Рассказ: en dag — однажды, først, så, plutselig, til slutt. Всё в прошлом. | En dag fikk hun et brev. = Однажды она получила письмо. ; Til slutt forsto han alt. = В конце концов он всё понял. | После каждого такого слова сразу глагол.
+@ Første natt på jobb | Начало истории | fortell | elg
+w en natt = ночь ; stille = тихо ; å sortere = сортировать ; en haug = куча ; å nynne = напевать ; en adresse = адрес ; å stave = читать по буквам ; et lys = свет
+s! En natt [satt|sitter|satte seg er] de i kjelleren. = Однажды ночью они сидели в подвале. #sterk
+s Først [leste han|han leste|lese han] adressen høyt. = Сначала он прочитал адрес вслух.
+s Haugen ble [mindre|liten er|minst enn] og mindre. = Куча становилась всё меньше. #komp
+s Mens de jobbet, [nynnet Troll|Troll nynnet|nynne Troll]. = Пока они работали, Тролль напевал. #tidkon
+s Klokka fem [var de|de var|er de i går] ferdige. = В пять они закончили.
+t elg | Første natt / Troll satt på en omvendt postkasse. Hendene hans skalv litt. / Den første adressen brukte han seks minutter på. Jeg så på veggen, for han liker ikke at noen venter. / Så kom den andre: fire minutter. Etter midnatt begynte han å nynne. / Klokka fem var haugen borte. «Alle disse stedene», sa han. «Og jeg vet hvor de er.» / Vi drakk kaffe. Ingen sa noe mer. Det var perfekt.
+q Почему Лось смотрел в стену? | Чтобы не смущать Тролля | Ему было скучно | Там висела карта
+q Что изменилось за ночь? | Тролль стал читать быстрее | Писем стало больше | Лось заговорил
+@ Et brev til Troll | Первое письмо | perf | pelle
+w å motta = получать ; en avsender = отправитель ; en mottaker = получатель ; en konvolutt = конверт ; forsiktig = осторожно ; å klistre = клеить ; ekte = настоящий ; for første gang = впервые
+s! Han fikk et brev for [første|en|først] gang. = Он впервые получил письмо. #dato
+s Hun åpnet konvolutten [forsiktig|forsiktige|forsiktigt]. = Она осторожно открыла конверт. #-
+s Hvem er [avsenderen|en avsender er|avsendere er]? = Кто отправитель? #best
+s Jeg har aldri [fått|fikk|få] et ekte brev. = Я никогда не получал настоящего письма.
+s Navnet ditt [står|stå|stått er] på konvolutten. = На конверте стоит твоё имя. #pres
+c Det ligger et brev i postkassa mi! = В моём почтовом ящике письмо!
++ Hvem er det fra? | Hvem er det av? | «От кого» — fra.
+c Fra Lofoten! Fra 299 lunder! = С Лофотенов! От 299 тупиков!
++ Hva står det? | Hva er det står? | «Что там написано» — hva står det.
+c «Kom på besøk.» Og frimerket er mitt! = «Приезжай в гости». И марка — моя!
++ Nå begynner reisen din! | Nå reisen din begynner! | Глагол второй: nå begynner.
+@ Festen i Strandgata | Праздник | tidkon | sau
+w å samles = собираться ; en tale = речь ; å skåle = поднимать тост ; et fellesskap = единство, своя компания ; å høre til = быть своим ; en utstilling = выставка ; å henge opp = развешивать ; å applaudere = аплодировать
+s! Alle [samlet|samler|samle] seg i gata. = Все собрались на улице. #pret
+s Etter at Troll hadde lest talen sin, [klappet alle|alle klappet|klappe alle]. = После того как Тролль прочитал речь, все захлопали. #v2
+s Vi hører [til|på|med til] her. = Мы здесь свои. #-
+s Frimerkene ble [hengt|henger|henge] opp på veggen. = Марки развесили на стене. #-
+s Hun holdt en kort [tale|talen er|taler]. = Она произнесла короткую речь. #art
+t sau | Utstillingen «Små vinduer» / I kveld åpnet frimerkeutstillingen i kjelleren. Alle kom, også politiet. De kjøpte kaffe. / Troll holdt tale. Han leste den fra et ark, og han leste nesten uten feil. / Han sa: «Før trodde jeg at man måtte reise for å se verden. Nå vet jeg at noen også kan skrive til deg.» / Måka gråt. Hun sa at det var løk. / Det var ingen løk der.
+q Что понял Тролль? | Мир может прийти к тебе в письме | Путешествовать не нужно никому | Марки дороже денег
+q Отчего плакала Чайка? | Она растрогалась | От лука | Её не накормили
+@ Alt vi har lært | Вспоминаем всё | fortell | nisse
+w et år = год ; å se tilbake = оглядываться назад ; et minne = воспоминание ; å forandre seg = меняться ; verdt det = того стоило ; takknemlig = благодарный ; en slutt = конец ; en begynnelse = начало
+s! Mye har [forandret|forandre|forandrer] seg. = Многое изменилось. #perf
+s Hvis jeg ser tilbake, [er jeg|jeg er|være jeg] takknemlig. = Если оглянуться назад, я благодарен. #hvisinv
+s Det var [verdt|verd er|verdi] det. = Оно того стоило. #-
+s Hver slutt er en ny [begynnelse|begynne|begynnelsen er]. = Каждый конец — новое начало. #art
+s Til slutt [ble de|de ble|bli de] venner. = В конце концов они стали друзьями.
+c Så reiser du, da. = Значит, уезжаешь.
++ Ja. Jeg skal levere post på fjellet. | Ja. Jeg skal leverer post på fjellet. | После skal — levere.
+c Der er det kaldt, og bakkene er bratte. = Там холодно, и подъёмы крутые.
++ Det er derfor jeg har lua di på. | Det er derfor har jeg lua di på. | Здесь порядок прямой: derfor jeg har.
+c Hm. Den kler deg. Skriv til meg. = Хм. Она тебе идёт. Пиши мне.
++ Hver uke. Pass på Troll! | Hver uke. Passer på Troll! | Команда без -r: pass.
+@ Min historie | Ваша история | fortell | polly
+w en gang = однажды ; det begynte med at = началось с того, что ; samtidig = одновременно ; heldigvis = к счастью ; dessverre = к сожалению ; uventet = неожиданный ; å innse = осознать ; en lærdom = урок (вывод)
+s! Plutselig [skjedde det|det skjedde|skjer det i går] noe uventet. = Вдруг случилось нечто неожиданное.
+s Det [begynte|begynner|begynt] med at jeg mistet nøkkelen. = Началось с того, что я потерял ключ. #pret
+s Da [innså|innser|innsett] jeg at han hadde rett. = Тогда я осознал, что он был прав. #sterk
+s Heldigvis [kom noen|noen kom|komme noen] og hjalp oss. = К счастью, кто-то пришёл и помог нам.
+s Samtidig [begynte det|det begynte|begynne det] å regne. = Одновременно начался дождь.
+c Jeg drar i morgen tidlig. Har du en historie til meg på veien? = Я уезжаю рано утром. Есть у тебя история мне в дорогу?
++ Ja. En gang mistet jeg alt, og så fant jeg noe bedre. | Ja. En gang mister jeg alt, og så fant jeg noe bedre. | Рассказ в прошлом: mistet.
+c Den må du skrive ned! = Это надо записать!
++ Jeg skal sende den til deg. | Jeg skal sende det til deg. | История — en historie: den.
+c Til fjellet! Uten frimerke går det ikke! = В горы! Без марки не дойдёт!
++ Jeg vet hvem som har mange. | Jeg vet hvem har mange. | «Кто именно» внутри фразы — hvem som.
+o Напишите свою историю: что случилось однажды, что было потом и чем закончилось. | En gang mistet jeg toget til Riga. Først ble jeg sint. Så begynte det å regne. Plutselig kom en gammel venn. Vi drakk kaffe i to timer. Til slutt var jeg glad for at toget hadde gått.
