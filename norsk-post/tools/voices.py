@@ -13,7 +13,7 @@ async def one(sem, f, who, say):
             if time.time() - t0 > LIM: return
             try:
                 with tempfile.TemporaryDirectory() as d:
-                    await asyncio.wait_for(edge_tts.Communicate(say, 'nb-NO-FinnNeural' if who in MALE else 'nb-NO-PernilleNeural', rate='-12%', proxy=os.environ.get('HTTPS_PROXY')).save(d + '/a.mp3'), 25)
+                    await asyncio.wait_for(edge_tts.Communicate(say, 'nb-NO-FinnNeural' if who in MALE else 'nb-NO-PernilleNeural', rate='-12%', proxy=os.environ.get('HTTPS_PROXY')).save(d + '/a.mp3'), 25 + len(say) / 6)
                     if os.path.getsize(d + '/a.mp3') > 2000 and await asyncio.to_thread(T.pack, d + '/a.mp3', d + '/b.mp3'): os.replace(d + '/b.mp3', f'{D}/{f}.mp3') if os.stat(d).st_dev == os.stat(D).st_dev else open(f'{D}/{f}.mp3', 'wb').write(open(d + '/b.mp3', 'rb').read()); return
             except Exception as e: err = e; await asyncio.sleep(.5 + k)
         print('не вышло', say, err)
