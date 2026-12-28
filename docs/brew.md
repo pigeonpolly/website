@@ -126,4 +126,11 @@
 - **Д · Биржа:** worker/brew-market.js, brew-market.js.
 - **Е · Музыка:** brew-music.js.
 - **Ж · Вещи комнат в новом стиле:** room.js (подмена `d`, как `HD`).
-- **З · Рынок, стая, «Мой кабинет»:** catalog-ui.js, shop.html, flock*.js, cabinet.js.
+- **З · Рынок, стая, «Мой кабинет»:** brew-skin.js / brew-skin.css (+ строка в flock-list.js, флаг `brew` в whoami, `brew` в /api/birds). ✅
+
+## Рынок, стая, «Мой кабинет» в пиксельном стиле (часть З, 28.12.2026)
+- **Кто видит:** `/api/whoami` → `user.brew` (1, если `brewOn` 2, или 1 и админ). `site/assets/brew-skin.js` ставит `html.brw-skin` (прошлый ответ помнит `localStorage['pp-brw-skin']`, чтобы не мигало); `PPSkin.ready` → true/false. Остальным — всё по-старому (проверено попиксельно: /ru/flock/ и /ru/bird/ у обычной птички не изменились).
+- **Стили** — `site/assets/brew-skin.css`, только под `.brw-skin`. Подключены в src/pages/shop.html, flock.html, bird.html (css + js).
+- **Рынок /shop/:** логика shop.html и catalog-ui.js не тронута. Поверх — прилавок с навесом, липкая полоска «Новое · Семена · Все товары · Корзина · баланс» (корзина — клик по `.shop-cart-btn`), ряд «Что» (виды вкладки Птичке / Комнате — ссылки `#bird:hat`, повторный клик снимает), крупные плитки (от 168 px, на телефоне 2 в ряд), цена — пиксельная пуговка (`--brw-coin`), «уже есть» — зелёная рамка картинки.
+- **Все птички /flock/:** flock-list.js ждёт `PPSkin.ready`; при true карточка — `PPSkin.card(b)`: портрет `PPBrewBird.create(id, avatar)`, кадр idle без ложки на фоне хижины (лениво, IntersectionObserver; кэш в памяти и sessionStorage `pp-brp:*`), ник, рисунки и пёрышки пиксельными значками, «В комнату →» (профиль с комнатой). Уровень кабинета — `brew` в ответе /api/birds (worker/flock.js: `brew_state.xp` → `levelOf`, только при brewOn > 0 и xp > 0). Миниатюры комнат в новом виде не рисуются.
+- **«Мой кабинет»:** аватар 88 px (телефон 64 px) рядом с ником, вкладки — пиксельные кнопки, на телефоне сеткой в одну строку (значок над подписью), без прокрутки вбок.

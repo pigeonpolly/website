@@ -4,6 +4,8 @@
 // POST /api/feather {nick} — оставить пёрышко (одно от птички в сутки в каждую комнату).
 // Таблицы: room_guests (кто заходил в комнату, последний раз), feathers (пёрышки по дням); users.feathers — сколько всего.
 
+import { levelOf } from './brew.js'; // уровень кабинета зельевара в карточках «Всех птичек»
+
 export const FLOCK_TABLES = [
   `CREATE TABLE IF NOT EXISTS room_guests (owner_id INTEGER NOT NULL, guest_id INTEGER NOT NULL, first_at INTEGER, last_at INTEGER, PRIMARY KEY (owner_id, guest_id))`,
   `CREATE INDEX IF NOT EXISTS room_guests_last ON room_guests(owner_id, last_at)`,
@@ -21,7 +23,7 @@ const SORTS = {
   works: 'works DESC, COALESCE(u.last_seen, 0) DESC, u.id DESC',
 };
 const BIRD = "u.banned = 0 AND u.nick IS NOT NULL AND u.nick != ''";
-const COLS = `u.id, u.nick, u.avatar, u.room, COALESCE(u.feathers, 0) AS feathers, (SELECT COUNT(*) FROM posts p WHERE p.user_id = u.id AND p.hidden = 0) AS works`;
+const COLS = `u.id, u.nick, u.avatar, u.room, COALESCE(u.feathers, 0) AS feathers, (SELECT COUNT(*) FROM posts p WHERE p.user_id = u.id AND p.hidden = 0) AS works, (SELECT xp FROM brew_state b WHERE b.user_id = u.id) AS bxp`; // bxp — опыт кабинета зельевара (worker/brew.js), уровень — в ответе brew
 const parseJ = (s, d) => { try { const v = JSON.parse(s); return v && typeof v === 'object' ? v : d; } catch (e) { return d; } };
 const now = () => Math.floor(Date.now() / 1000);
 
@@ -56,10 +58,11 @@ export async function flockApi(req, env, url, h) {
     const ids = rows.map(r => r.id), days = {};
     if (ids.length) (await env.DB.prepare(`SELECT user_id, day, ai FROM posts WHERE user_id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all()).results
       .forEach(r => (days[r.user_id] = days[r.user_id] || []).push(r));
+    const R = h.rules ? h.rules() : null; // уровень кабинета зельевара — только пока игра не выключена (brewOn > 0)
     const birds = rows.map(r => {
       const room = parseJ(r.room, {});
       const home = !!((room.items || []).length || room.wall || room.floor || room.view || room.curtain);
-      return { id: r.id, nick: r.nick, avatar: parseJ(r.avatar, {}), room: home ? room : null, works: r.works || 0, feathers: r.feathers || 0, streak: h.streakOf(days[r.id] || []), ...(r === first ? { hi: true } : {}) };
+      return { id: r.id, nick: r.nick, avatar: parseJ(r.avatar, {}), room: home ? room : null, works: r.works || 0, feathers: r.feathers || 0, streak: h.streakOf(days[r.id] || []), ...(R && R.brewOn > 0 && r.bxp > 0 ? { brew: levelOf(r.bxp, R).level } : {}), ...(r === first ? { hi: true } : {}) };
     });
     return json({ total, found, sort, birds, more, next: off + PER }, 200, { 'cache-control': 'public, max-age=60' });
   }

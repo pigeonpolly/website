@@ -63,7 +63,9 @@
     const r = e.target._room; if (r && window.PPRoom) try { window.PPRoom.mount(e.target, { id: r.id, nick: r.nick, avatar: r.avatar, room: r.room, still: true }); } catch (x) { /* ок */ }
   }), { rootMargin: '300px' }) : null;
 
+  let skin = false; // пиксельный вид (brew-skin.js, кому виден кабинет зельевара): карточка-портрет из PPSkin.card
   const card = b => {
+    if (skin) return window.PPSkin.card(b);
     const a = document.createElement('a');
     a.className = 'fl-card' + (b.hi ? ' hi' : ''); a.href = pre + '/bird/?nick=' + encodeURIComponent(b.nick);
     a.innerHTML = `<div class="fl-card-room">${b.room ? '' : `<span class="fl-card-empty">${t('empty')}</span>`}</div>
@@ -97,6 +99,6 @@
   const check = () => { if (more && !busy && tail.getBoundingClientRect().top < innerHeight + 600) load(); };
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) check(); }, { rootMargin: '600px' }).observe(tail);
   addEventListener('scroll', check, { passive: true });
-  const go = () => { if (window.PPBirds && window.PPRoom) load(true); else setTimeout(go, 100); };
+  const go = () => { if (window.PPBirds && window.PPRoom) (window.PPSkin ? window.PPSkin.ready : Promise.resolve(false)).then(on => { skin = on; box.classList.toggle('brs-flock', on); load(true); }); else setTimeout(go, 100); };
   go();
 })();
