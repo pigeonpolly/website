@@ -45,7 +45,7 @@
   const LOCK = g => { g.rect(2, 0, 4, 1, '#9A93A8'); g.rect(1, 1, 1, 3, '#9A93A8'); g.rect(6, 1, 1, 3, '#7A7388'); g.rect(0, 4, 8, 6, '#E9C14A'); g.rect(0, 4, 8, 1, '#FFF3A8'); g.rect(0, 9, 8, 1, '#B8902A'); g.rect(3, 6, 2, 2, '#6B4330'); };
   const COIN = g => { g.blob(5, 5, 4.2, 4.2, tone(g, '#E9C14A')); [[4, 4], [6, 4], [4, 6], [6, 6]].forEach(([x, y]) => g.put(x, y, '#8A6A1E')); };
   const XIC = g => { for (let k = 1; k < 8; k++) { g.put(k, k, '#6B2E4E'); g.put(8 - k, k, '#6B2E4E'); g.put(k + 1, k, '#8E3B6E'); g.put(9 - k, k, '#8E3B6E'); } };
-  const PLUS = minus => g => { g.rect(1, 4, 7, 2, '#6B2E4E'); if (!minus) g.rect(4, 1, 2, 7, '#6B2E4E'); };
+  const PLUS = minus => { const g = X.grid(9, 9); g.rect(1, 3, 7, 3, '#6B2E4E'); g.rect(1, 3, 7, 1, '#8E3B6E'); if (!minus) { g.rect(3, 1, 3, 7, '#6B2E4E'); g.rect(3, 1, 3, 1, '#8E3B6E'); } return g; };
   // руна ᚹ (вунь) 5×9
   const WYNN = ['#....', '##...', '#.#..', '#..#.', '#.#..', '##...', '#....', '#....', '#....'];
   const ingIcon = (id, px) => { const I = window.PPBrewIcons; try { if (I && I.icon) { const c = I.icon(id, 2); c.style.width = (px || 24) + 'px'; if (I.name) c.title = I.name(id); return c; } } catch (e) { /* заглушка */ } return cv(sprite(10, 10, g => g.blob(5, 5, 4, 4, tone(g, '#8FD06A'))), px || 24); };
@@ -163,16 +163,17 @@
 .brwm-ib:focus-visible, .brwm-pin:focus-visible, .brwm-take:focus-visible, .brwm a:focus-visible { outline: 3px solid #E9C14A; outline-offset: 2px; }
 .brwm-sc { position: relative; flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #3A2430; scrollbar-width: thin; cursor: grab; touch-action: pan-x pan-y; }
 .brwm-sc.drag { cursor: grabbing; }
-.brwm-in { position: relative; width: 100%; aspect-ratio: 320 / 232; }
+.brwm-in { position: relative; width: 100%; aspect-ratio: 320 / 232; margin: 0 auto; }
 .brwm-in > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .brwm-pin { position: absolute; transform: translate(-50%, -78%); display: flex; flex-direction: column; align-items: center; gap: 1px; width: 9%; min-width: 64px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
 .brwm-pin i { display: block; width: 100%; aspect-ratio: 1.4; }
+.brwm-pin.up { flex-direction: column-reverse; transform: translate(-50%, -100%); }
+.brwm-pin.up i { aspect-ratio: 2.2; }
 .brwm-pin span { font: 800 11px/1.1 'Karla', sans-serif; padding: 1px 4px; background: #F4E6C8; box-shadow: 0 0 0 1.5px #2A1B2E; white-space: nowrap; }
 .brwm-pin.off span { background: #D8D2E4; color: #5A5068; }
 .brwm-pin.new span { background: #E9C14A; animation: brwm-p 1s steps(2) infinite; }
 .brwm-pin:hover span { background: #FFF6DA; }
 @keyframes brwm-p { 50% { background: #FFF3A8; transform: translateY(-1px); } }
-.brwm-pin em { position: absolute; top: -4px; right: 14%; width: 9px; height: 9px; background: #E9C14A; box-shadow: 0 0 0 2px #2A1B2E; animation: brwm-p 1s steps(2) infinite; }
 .brwm-bot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 7px 12px; border-top: 3px solid #2A1B2E; color: #F4E6C8; font: 700 12px/1.3 'Karla', sans-serif; }
 .brwm-bot b { color: #FFF3A8; }
 .brwm-all { margin-left: auto; color: #FFF3A8; }
@@ -202,7 +203,7 @@
 .brwm-lock { display: flex; gap: 10px; align-items: center; } .brwm-lock canvas { width: 32px; height: 40px; flex: none; }
 .brwm-walk { font: 800 13px 'Karla', sans-serif; color: #6B2E4E; }
 @media (max-width: 760px) {
-  .brwm { padding: 0; }
+  .brwm { position: fixed; z-index: 9990; padding: 0; } /* телефон: карта на весь экран, а не в комнате высотой 400 px */
   .brwm-box { width: 100%; height: 100%; box-shadow: none; }
   .brwm-top { padding: 6px 6px 6px 8px; gap: 5px; } .brwm-h b { font-size: 16px; } .brwm-h small { font-size: 10.5px; }
   .brwm-ib { width: 30px; height: 30px; }
@@ -228,9 +229,10 @@
     const sc = ov.querySelector('.brwm-sc');
     const say = host.querySelector('.brw-say'); if (say) say.hidden = true;
     ov.querySelector('.brwm-x').append(cv(sprite(10, 10, XIC)));
-    ov.querySelector('[data-z="1"]').append(cv(sprite(10, 10, PLUS(false))));
-    ov.querySelector('[data-z="-1"]').append(cv(sprite(10, 10, PLUS(true))));
-    const close = () => { ov.remove(); document.removeEventListener('keydown', key); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    ov.querySelector('[data-z="1"]').append(cv(PLUS(false)));
+    ov.querySelector('[data-z="-1"]').append(cv(PLUS(true)));
+    const close = () => { ov.remove(); document.removeEventListener('keydown', key); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); if (rs) window.removeEventListener('resize', rs); };
+    let rs = null;
     let drag = null;
     const move = e => { if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; if (Math.abs(dx) + Math.abs(dy) > 4) sc.classList.add('drag'); sc.scrollLeft = drag[2] - dx; sc.scrollTop = drag[3] - dy; };
     const up = () => { drag = null; sc.classList.remove('drag'); };
@@ -250,14 +252,16 @@
     const inner = ov.querySelector('.brwm-in'), canvas = inner.querySelector('canvas');
     const phone = () => host.clientWidth < 600;
     const ZOOM = [1, 1.5, 2, 3];
-    let zi = phone() ? 2 : 0;
+    const fit = () => Math.max(200, Math.min(sc.clientWidth, sc.clientHeight * MW / MH)); // масштаб 1 — карта видна целиком
+    let zi = 0;
     const setZoom = (k, fx, fy) => {
       const cx = fx == null ? (sc.scrollLeft + sc.clientWidth / 2) / inner.clientWidth : fx, cy = fy == null ? (sc.scrollTop + sc.clientHeight / 2) / inner.clientHeight : fy;
-      zi = Math.max(0, Math.min(ZOOM.length - 1, k)); inner.style.width = (ZOOM[zi] * 100) + '%';
+      zi = Math.max(0, Math.min(ZOOM.length - 1, k)); inner.style.width = Math.round(fit() * ZOOM[zi]) + 'px';
       sc.scrollLeft = cx * inner.clientWidth - sc.clientWidth / 2; sc.scrollTop = cy * inner.clientHeight - sc.clientHeight / 2;
       ov.querySelector('[data-z="1"]').disabled = zi === ZOOM.length - 1; ov.querySelector('[data-z="-1"]').disabled = zi === 0;
     };
     ov.querySelectorAll('[data-z]').forEach(b => b.onclick = () => setZoom(zi + +b.dataset.z));
+    rs = () => setZoom(zi); window.addEventListener('resize', rs);
     // перетаскивание мышью (на телефоне — обычная прокрутка пальцем)
     sc.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button || e.target.closest('.brwm-pin')) return; drag = [e.clientX, e.clientY, sc.scrollLeft, sc.scrollTop]; });
 
@@ -269,10 +273,12 @@
       inner.querySelectorAll('.brwm-pin').forEach(p => p.remove());
       for (const z of list) {
         const b = document.createElement('button'); b.type = 'button'; b.dataset.k = z.key;
-        b.className = 'brwm-pin' + (z.open ? (z.claimed ? '' : ' new') : ' off');
+        // подпись соседа слишком близко (Buttonspire и Департамент) — эту поднять над домиками
+        const up = list.some(o => o !== z && list.indexOf(o) < list.indexOf(z) && Math.abs(o.x - z.x) < 13 && Math.abs(o.y - z.y) < 6);
+        b.className = 'brwm-pin' + (z.open ? (z.claimed ? '' : ' new') : ' off') + (up ? ' up' : '');
         b.style.left = z.x + '%'; b.style.top = z.y + '%';
         const nm = z.short[L] || z.name[L];
-        b.innerHTML = `<i></i><span>${esc(nm)}${z.open ? '' : ' · ' + z.at}</span>${z.open && !z.claimed ? '<em></em>' : ''}`;
+        b.innerHTML = `<i></i><span>${esc(nm)}${z.open ? '' : ' · ' + z.at}</span>`;
         b.setAttribute('aria-label', z.open ? nm : `${nm}: ${t('at', z.at)}`);
         b.onclick = () => card(z.key);
         inner.append(b);
@@ -332,6 +338,7 @@
     };
 
     render();
+    if (phone()) { zi = ZOOM.findIndex(z => fit() * z * MH / MW >= sc.clientHeight - 4); if (zi < 0) zi = ZOOM.length - 1; } // телефон: карта на всю высоту, листается вбок
     setZoom(zi, ...(() => { const l = zs(), f = l.find(z => z.open && !z.claimed) || l.filter(z => z.open).pop() || l[0]; return f ? [f.x / 100, f.y / 100] : [.5, .5]; })());
     if (api.bird && api.bird.act) api.bird.act('think', 900);
   }
