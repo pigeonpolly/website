@@ -209,6 +209,10 @@
       h: ['Wash the cauldron in the Potion Cabinet', 'Помыть котёл в «Кабинете зельевара»', 'Nomazgāt katlu “Dziru kabinetā”'] },
     { k: 'brewLarisa', s: 'medal', bg: '#E8DCEF', n: ['Larisa’s boss', 'Начальство крысы Ларисы', 'Žurkas Larisas priekšnieks'], f: ['Larisa washes, you brew. Fair deal.', 'Лариса моет, вы варите. Честная сделка.', 'Larisa mazgā, tu vāri. Godīgs darījums.'],
       h: ['Hire Larisa the rat to wash the cauldron', 'Нанять крысу Ларису мыть котёл', 'Nolīgt žurku Larisu mazgāt katlu'] },
+    { k: 'brewMap1', s: 'travel', bg: '#F4E6C8', n: ['First district', 'Первый район', 'Pirmais rajons'], f: ['The map unrolled itself. Polite map.', 'Карта развернулась сама. Вежливая карта.', 'Karte atritinājās pati. Pieklājīga karte.'],
+      h: ['Open the first district on the ᚹ map in the Potion Cabinet', 'Открыть первый район на карте ᚹ в «Кабинете зельевара»', 'Atvērt pirmo rajonu ᚹ kartē “Dziru kabinetā”'] },
+    { k: 'brewMapAll', s: 'crown', bg: '#E2F0D0', n: ['All of Wobbleland', 'Весь Воббленд', 'Visa Vobblenda'], f: ['Every town knows your beak now.', 'Теперь каждый город знает ваш клюв.', 'Tagad katra pilsēta pazīst tavu knābi.'],
+      h: ['Open every district on the ᚹ map', 'Открыть все районы на карте ᚹ', 'Atvērt visus rajonus ᚹ kartē'] },
   ];
   const POLLY = ['......ddd.....', '.....dbbbd....', '....dbbwwbd...', '....dbbwkbdoo.', '....dbbbbbdo..', '...dbbbbbbd...', '..dbbsbbbbd...',
     '.dbbssbbbbd...', 'dbbssbbbbbd...', 'dbbbbbbbbd....', '.ddbbbbbdd....', '...ddddd......', '....o..o......', '...oo.oo......'];
@@ -344,7 +348,7 @@
     }
   });
   // бейджи не за рисование (игры, адвент) — во вкладке «Остальное»
-  const NOT_DRAW = new Set(['chatA', 'chatP', 'chatAP', 'collector', 'rain1', 'rain2', 'rain3', 'pan1', 'pan2', 'pan3', 'panstar', 'panwash', 'tr1', 'tr2', 'tr3', 'trpoly', 'trwords', 'pot1', 'pot2', 'pot3', 'potkid', 'maze', 'brewFirst', 'brew10', 'brewRare', 'brewLegend', 'brewWash', 'brewLarisa']);
+  const NOT_DRAW = new Set(['chatA', 'chatP', 'chatAP', 'collector', 'rain1', 'rain2', 'rain3', 'pan1', 'pan2', 'pan3', 'panstar', 'panwash', 'tr1', 'tr2', 'tr3', 'trpoly', 'trwords', 'pot1', 'pot2', 'pot3', 'potkid', 'maze', 'brewFirst', 'brew10', 'brewRare', 'brewLegend', 'brewWash', 'brewLarisa', 'brewMap1', 'brewMapAll']);
   const levelOf = best => [...LEVELS].reverse().find(l => best >= l.d) || null;
   // тема хранится по-английски — показываем на языке страницы
   function themeLocal(en) {

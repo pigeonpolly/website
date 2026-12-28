@@ -111,10 +111,17 @@
 - **Достижения** `BREW_BADGES`: brewFirst, brew10 (10 новых рецептов, старые `old:` не в счёт), brewRare (редкое+), brewLegend, brewWash, brewLarisa — названия в sketch-wall.js, flock-news.js, admin.js. Неудачи подряд — `brew_state.fails` (`BREW_ALTER`).
 - Проверено на wrangler dev: варка, повтор (`known`), полный шкаф, защита от серии (третья варка после двух неудач — `pity`), блок мойки, мойка, Лариса с 10 ур., полка, перенос старых зелий не удваивается (45 → 45), /api/potion/brew работает.
 
+## Карта ᚹ (часть В, сделано 28.12.2026)
+- Кнопка ᚹ → `PPBrewUI.map` (`site/assets/brew-map.js`): карта Воббленда поверх комнаты, рисунок PPPix — пергамент с рваным краем, остров по маске настоящей карты, деревца, городки по 3 домика, тропинки по порядку открытия, печать с руной ᚹ, роза ветров. Закрытые районы — в тумане (дизеринг) с замочком и «· N» уровнем. Телефон: окно на весь экран (fixed), карта на всю высоту, листается пальцем; кнопки +/− (×1…×3), мышью — перетаскивание. Нет файла или GET не ответил — переход на /wobbleland/ (как раньше, cabinet.js не менялся).
+- Данные — `site/assets/brew-map-data.js` (≈21 КБ, грузится при первом открытии) из `python3 tools/wobbleland/brew_map.py`: маска суши 160×116 (RLE из map-pixel.png), районы — координаты, название, девиз, до 6 жителей (медальон ch-*), 1–3 факта (первая фраза описания, первый праздник, первое блюдо) на 3 языках. Пересобрать после правки content/wobbleland*.json.
+- Сервер `worker/brew-map.js` (из brewApi одной строкой): `MAP_ORDER` — столица, LemonVale, Snailhollow, Jamshire, Cheddarford, Pinecrust, Kettleford, Noodleford, Maplewink, Buttonspire, Департамент; район i открыт с уровня `1 + i·brewMapEvery`. **GET /api/brew/map** → `{level, every, btn, ingN, season, zones:[{key, at, open, claimed, ing, got}]}`. **POST /api/brew/map/claim {zone}** — разово: `brewMapBtn` пуговок (award kind `brewmap`, ref `brewmap:<район>`) + `brewMapIng` штук ингредиента сезона (у района свой, по хэшу, не сладкий) в `users.inv`; закрыт → 409 `locked`; повтор → `again: true`, ничего.
+- Таблица **brew_map** `(user_id, zone, ing, n, btn, created_at)`, PK (user_id, zone) — в BREW_TABLES. Бейджи `brewMap1` (5), `brewMapAll` (30) — названия в sketch-wall.js, flock-news.js, admin.js; в журнале пуговок (day-card.js) — «Район на карте Воббленда». Правила: `brewMapEvery` 3, `brewMapBtn` 5, `brewMapIng` 2 — 📜 Правила, бокс «🧪 Кабинет зельевара».
+- Проверено на wrangler: ур. 1 — открыта только столица, claim закрытого → locked; claim дважды (и два параллельных) — пуговки и ингредиенты один раз; ур. 10 — 4 района, ур. 31 — все 11, бейдж brewMapAll; не-админ при brewOn 1 → `on:false`/403; без brew-map.js кнопка ведёт на /ru/wobbleland/.
+
 ## Кто что делает (параллельные сессии)
 Каждая сессия пишет свой файл. В общие файлы (worker/index.js, cabinet.js, brew-room.js) — только точечные строки подключения.
 - **Б · Котёл:** варка, книга, шкаф, мойка, Лариса, XP. Файлы: worker/brew.js (маршруты варки), brew-icons.js, brew-cauldron.js, brew-book.js. ✅
-- **В · Карта ᚹ:** brew-map.js, tools/wobbleland/brew_map.py.
+- **В · Карта ᚹ:** brew-map.js, brew-map-data.js, worker/brew-map.js, tools/wobbleland/brew_map.py. ✅
 - **Г · Игры 🔘 и ингредиенты за всё:** brew-games.js, `ingDrop` в award() (иконки ингредиентов уже есть — brew-icons.js из части Б).
 - **Д · Биржа:** worker/brew-market.js, brew-market.js.
 - **Е · Музыка:** brew-music.js.
