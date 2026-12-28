@@ -825,6 +825,11 @@
         row('Мест в шкафу на старте', num('brewSlots', R.brewSlots, D.brewSlots), String(D.brewSlots), '+1 место каждые ' + R.brewSlotsEvery + ' ур.'),
         row('Мыть котёл каждые … варок', num('brewWashEvery', R.brewWashEvery, D.brewWashEvery), String(D.brewWashEvery), 'тереть грязь пальцем или мышкой'),
         row('Опыт за каждое старое зелье', num('brewOldXp', R.brewOldXp, D.brewOldXp), String(D.brewOldXp), 'разовый перенос из старой Зельеварни (× редкость)'),
+        ...[['brewDropGamePct', 'Ингредиент за игру', 'дождь, блины, поезд, Титос, смена, старая Зельеварня — когда дают пуговки'], ['brewDropArtPct', 'Ингредиент за рисунок', 'загрузка, «Выбор Полли», скетч'],
+          ['brewDropTalkPct', 'Ингредиент за комментарий', 'на форуме'], ['brewDropFriendPct', 'Ингредиент за друга', '«приведи друга»'], ['brewDropDailyPct', 'Ингредиент за вход', 'ежедневный вход и бонус карточки дня']]
+          .map(([k, n, d]) => row(n + ' — шанс', num(k, R[k], D[k]) + ' %', D[k] + ' %', d + '; ингредиент текущего сезона в сумку (общая с лабиринтом), пуговки — как раньше')),
+        row('Сладкий ингредиент — шанс', num('brewDropSweetPct', R.brewDropSweetPct, D.brewDropSweetPct) + ' %', D.brewDropSweetPct + ' %', 'остальное — обычные'),
+        row('Ингредиентов «за всё» — не больше … в сутки', num('brewDropDayMax', R.brewDropDayMax, D.brewDropDayMax), String(D.brewDropDayMax), '0 — выключить; только когда игру видно (brewOn)'),
       ])}
       ${box('🚆 Игра «Поезд Полли»', [
         row(`<label class="adm-r-chk"><input type="checkbox" data-r="trainOn"${R.trainOn ? ' checked' : ''}> Давать пуговки за игру</label>`, 'за станцию ' + pct('trainLevelPct') + ` → сейчас ${btnPct(R.trainLevelPct)} 🔘`, D.trainLevelPct + ' %', 'станции 1–10 — столько, 11–20 — вдвое и т. д.; каждая станция каждого языка платит раз в сутки'),

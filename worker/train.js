@@ -100,7 +100,8 @@ export async function trainApi(req, env, url, h) {
         item = left.length ? await h.give(u.id, left[Math.floor(Math.random() * left.length)], 'train:' + lv) : await h.item(req, u.id, 'train:' + lv);
       }
     }
-    return json({ ok: true, got, rec, today: await today(u.id), best: Math.max(lv, old), lv: lvs, words, badges, item });
+    return json({ ok: true, got, rec, today: await today(u.id), best: Math.max(lv, old), lv: lvs, words, badges, item,
+      ing: got && h.ing ? await h.ing(u.id, 'train', day + ':' + r.lang + ':' + lv) : null }); // ing — ингредиент кабинета зельевара, если выпал
   }
   return null;
 }
