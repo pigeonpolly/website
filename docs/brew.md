@@ -32,7 +32,13 @@
   - Обработчики `on`: cauldron (птичка сначала идёт и мешает), book, shelf, bag, window, bird.
   - Вызовы: `api.setState`, `api.say`, `api.stir`; `bottle(ctx, x, y, форма, цвет, свечение)` — бутылочка.
   - Телефон: сцена высотой до 400 px листается вбок, камера идёт за птичкой.
-- `site/assets/brew.css` — стили `.brw-*`. Подключение: src/pages/bird.html (brew.css + три скрипта перед cabinet.js).
+- `site/assets/brew-music.js` — `PPBrewMusic`, свой чиптюн на WebAudio без файлов:
+  - петли «Вечер у котла» (ля минор, 86 bpm, ≈45 с; с 17 до 7 по Риге) и «Утро у окна» (до мажор, 104 bpm, ≈37 с; днём) — меняются на стыке петли;
+  - звук только после жеста; вкл/выкл — кнопка-динамик (PPPix) справа сверху в HUD, `localStorage['pp-brew-sound']` ('0' — выкл, по умолчанию вкл и тихо);
+  - пауза с затуханием, когда вкладка браузера скрыта или панель «Кабинет зельевара» не видна; AudioContext тогда suspend.
+  - API: `mount(roomApi)` (cabinet.js brewTab, одна строка), `play()`, `stop()`, `toggle()`, `on()`, **`sfx(name)`** — джинглы `'brew'` (сварено), `'rare'` (редкое), `'fail'`, `'level'`, `'wash'`, `'click'`; при выключенном звуке молчат. Части (котёл и др.) зовут `window.PPBrewMusic && PPBrewMusic.sfx('brew')`.
+  - Проверка: `_render(new OfflineAudioContext(...), 'evening'|'day', сек)`.
+- `site/assets/brew.css` — стили `.brw-*`. Подключение: src/pages/bird.html (brew.css + скрипты перед cabinet.js).
 - `site/assets/cabinet.js` — `brewTab()`: вкладка появляется, если GET /api/brew отвечает `on: true`. Открыта по умолчанию, если в адресе нет #вкладки. `window.PPBrew = {api, data}`.
 - `worker/brew.js` — таблицы, правила (`BREW_RULES` / `RANGE` / `INT`), `levelOf`, `kindsOf`, `slotsOf`, `brewVisible`, `brewApi`. Подключён в worker/index.js одной строкой маршрута.
 
