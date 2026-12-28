@@ -911,8 +911,8 @@ async function loadRules(env) {
     env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE nick IS NOT NULL AND banned = 0').first().then(b => (b ? b.n : 0), () => null),
     getMeta(env, 'price_level').catch(() => null)]);
   RULES = cleanRules(parseJ(rulesRaw, null));
-  if (RULES.brewOn === 1 && !(await getMeta(env, 'brew_pause_v1'))) { // 01.12.2026: кабинет зельевара на паузе — скрыть и у Алины (один раз; потом флаг снова можно включить в 📜 Правилах)
-    const saved = parseJ(rulesRaw, null) || {}; saved.brewOn = 0; await setMeta(env, 'rules', JSON.stringify(saved)); await setMeta(env, 'brew_pause_v1', String(now())); RULES = cleanRules(saved);
+  if (RULES.brewOn === 0 && !(await getMeta(env, 'brew_resume_v1'))) { // 28.12.2026: пауза снята — кабинет зельевара снова виден Алине (один раз; дальше флаг — в 📜 Правилах)
+    const saved = parseJ(rulesRaw, null) || {}; saved.brewOn = 1; await setMeta(env, 'rules', JSON.stringify(saved)); await setMeta(env, 'brew_resume_v1', String(now())); RULES = cleanRules(saved);
   }
   // пуговки — в общий объект BTN (по нему всё начисляется и показывается людям)
   STOCK = stockLevels(birdsN == null ? STOCK.birds : birdsN);

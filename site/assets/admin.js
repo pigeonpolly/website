@@ -817,6 +817,15 @@
           .map(([k, n, d]) => row(n, pct(k) + ` → сейчас ${btnPct(R[k])} 🔘`, D[k] + ' %', 'цена 1-го уровня, 2-й — вдвое, 3-й — втрое; ' + d)),
         row('Уровень не засчитывается, если пройден быстрее', num('panMinSec', R.panMinSec, D.panMinSec) + ' с', D.panMinSec + ' с', 'защита от подделки: столько секунд на каждый уровень от начала игры'),
       ], '<a href="/ru/pancakes/">Открыть игру →</a>')}
+      ${box('🧪 Кабинет зельевара (вкладка в /bird/)', [
+        row('Кто видит игру', num('brewOn', R.brewOn, D.brewOn), String(D.brewOn), '0 — никто, 1 — только админ (проверка), 2 — все'),
+        row('Опыт на уровень: основа', num('brewXpBase', R.brewXpBase, D.brewXpBase), String(D.brewXpBase), 'нужно опыта = основа · уровень^степень'),
+        row('Опыт на уровень: степень', num('brewXpPow', R.brewXpPow, D.brewXpPow, 0.1), String(D.brewXpPow), '1 — ровно, больше — круче'),
+        row('+1 вид ингредиента за варку каждые … уровней', num('brewKindsEvery', R.brewKindsEvery, D.brewKindsEvery) + ' ур.', D.brewKindsEvery + ' ур.', 'на старте 2 вида; не больше ' + R.brewKindsMax),
+        row('Мест в шкафу на старте', num('brewSlots', R.brewSlots, D.brewSlots), String(D.brewSlots), '+1 место каждые ' + R.brewSlotsEvery + ' ур.'),
+        row('Мыть котёл каждые … варок', num('brewWashEvery', R.brewWashEvery, D.brewWashEvery), String(D.brewWashEvery), 'тереть грязь пальцем или мышкой'),
+        row('Опыт за каждое старое зелье', num('brewOldXp', R.brewOldXp, D.brewOldXp), String(D.brewOldXp), 'разовый перенос из старой Зельеварни (× редкость)'),
+      ])}
       ${box('🚆 Игра «Поезд Полли»', [
         row(`<label class="adm-r-chk"><input type="checkbox" data-r="trainOn"${R.trainOn ? ' checked' : ''}> Давать пуговки за игру</label>`, 'за станцию ' + pct('trainLevelPct') + ` → сейчас ${btnPct(R.trainLevelPct)} 🔘`, D.trainLevelPct + ' %', 'станции 1–10 — столько, 11–20 — вдвое и т. д.; каждая станция каждого языка платит раз в сутки'),
         row('🏆 Новый рекорд языка — за каждую станцию выше прежней', pct('trainRecordPct') + ` → сейчас ${btnPct(R.trainRecordPct)} 🔘`, D.trainRecordPct + ' %', 'один раз навсегда, у каждого из 4 языков свой рекорд'),
