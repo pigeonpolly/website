@@ -620,7 +620,7 @@ async function setRules(env, patch) { const r = cleanRules({ ...RULES, ...patch 
 const flockEvent = env => (kind, bird, data) => flockEventDb(env, kind, bird, data);
 const cardHelpers = env => ({ json, fail, currentUser, needUser, isAdmin, rigaDay, rules: () => RULES, avgItemPrice: () => avgItemPrice(env), setRules: patch => setRules(env, patch), flockEvent: flockEvent(env) });
 const titosHelpers = env => ({ ...cardHelpers(env), unit: () => gameUnit(env), btnOf, top: (uid, n) => topScore(env, 'titos', uid, n), award: (uid, kind, ref, n) => award(env, uid, kind, ref, n), stamp: (uid, task) => stamp(env, uid, task) });
-const flockHelpers = env => ({ json, fail, currentUser, needUser, rigaDay, flockEvent: flockEvent(env), streakOf: rows => streaks(streakDays(rows)).current });
+const flockHelpers = env => ({ json, fail, currentUser, needUser, rigaDay, flockEvent: flockEvent(env), streakOf: rows => streaks(streakDays(rows)).current, rules: () => RULES });
 const studyHelpers = env => ({ json, fail, currentUser, needUser, isAdmin, adminIdentity, healthErr: (where, e) => healthErr(env, where, e) });
 // аккаунт Алины со словарём учебника норвежского (для Telegram-бота): её админских аккаунтов может быть несколько — берём тот, где учебником пользовались последним
 async function tgOwner(env) {
@@ -2664,7 +2664,7 @@ async function route(req, env, url) {
       ok ? isAdmin(u, env) : false, ok ? adminIdentity(u, env) : false,
       ok ? studyOk(u, env, studyHelpers(env)) : false, ok ? englishOk(u, env, studyHelpers(env)) : false, ok ? norskOk(u, env, studyHelpers(env)) : false, ok ? nederlandsOk(u, env, studyHelpers(env)) : false,
       ok && u.nick && RULES.cookOn ? dishOf(env, u.id).catch(() => null) : null]); // блюдо с кухни — значок в играх (site/assets/dish-chip.js)
-    return json({ user: u && !u.banned ? { id: u.id, nick: u.nick || null, admin: adm, pin: !adm && ident ? 1 : 0, avatar: avatarOf(u), box0: u.box0 || '', buttons: (u.buttons || 0) + earned, earned, streak, news, friendBtns: BTN.friend, dish, titos, study: study ? 1 : 0, english: english ? 1 : 0, norsk: norsk ? 1 : 0, nederlands: nederlands ? 1 : 0, norsklv: (adm || (u.nick && NORSK_LV_NICKS.includes(String(u.nick).toLowerCase()))) ? 1 : 0, pwTemp: u.pw_temp ? 1 : 0, mailAsk: mailAsk(env, u) ? 1 : 0 } : null, clientId: env.GOOGLE_CLIENT_ID, dev: env.DEV_FAKE_LOGIN === '1', mail: mailOn(env) });
+    return json({ user: u && !u.banned ? { id: u.id, nick: u.nick || null, admin: adm, pin: !adm && ident ? 1 : 0, avatar: avatarOf(u), box0: u.box0 || '', buttons: (u.buttons || 0) + earned, earned, streak, news, friendBtns: BTN.friend, dish, titos, study: study ? 1 : 0, english: english ? 1 : 0, norsk: norsk ? 1 : 0, nederlands: nederlands ? 1 : 0, norsklv: (adm || (u.nick && NORSK_LV_NICKS.includes(String(u.nick).toLowerCase()))) ? 1 : 0, pwTemp: u.pw_temp ? 1 : 0, mailAsk: mailAsk(env, u) ? 1 : 0, brew: u.nick && (RULES.brewOn === 2 || (RULES.brewOn === 1 && adm)) ? 1 : 0 /* пиксельный вид рынка и стаи — brew-skin.js */ } : null, clientId: env.GOOGLE_CLIENT_ID, dev: env.DEV_FAKE_LOGIN === '1', mail: mailOn(env) });
   }
   if (m === 'GET' && p === '/api/news') return json({ news: await newsOf(env, req, await currentUser(req, env)) }, 200, { 'cache-control': 'no-store' });
   if (m === 'GET' && p === '/api/news/history') return json({ items: await newsHistory(env, await currentUser(req, env)) }, 200, { 'cache-control': 'no-store' });

@@ -1,0 +1,109 @@
+/* Пиксельная «шкурка» кабинета зельевара (brew-skin.js, docs/brew.md часть З): Птичий рынок, Все птички, Мой кабинет.
+   Всё — только под html.brw-skin (кому виден кабинет зельевара); без класса страницы выглядят как раньше. */
+.brw-skin { --bk-ink: #2A1B2E; --bk-parch: #F4E6C8; --bk-parch2: #EAD6AE; --bk-wood: #8C5A3C; --bk-wood2: #6B4330; --bk-gold: #E9C14A; --bk-plum: #6B2E4E; }
+
+/* ===== Птичий рынок ===== */
+/* прилавок: пергамент в деревянной раме, сверху — полосатый навес */
+.brw-skin .shop.fl-all { position: relative; background: var(--bk-parch); color: var(--bk-ink); border-radius: 0; margin-top: 34px; padding-top: 18px;
+  box-shadow: 0 0 0 3px var(--bk-ink), 0 0 0 9px var(--bk-wood), 0 0 0 12px var(--bk-ink), 8px 10px 0 12px rgba(42, 27, 46, .35); --text: var(--bk-ink); --muted: #6E5A4E; }
+.brw-skin .shop.fl-all::before { content: ''; position: absolute; left: -12px; right: -12px; top: -34px; height: 26px; image-rendering: pixelated;
+  background: repeating-linear-gradient(90deg, #B8452E 0 24px, #F4E6C8 24px 48px); box-shadow: 0 0 0 3px var(--bk-ink), inset 0 -5px 0 rgba(42, 27, 46, .25);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 18px no-repeat, radial-gradient(12px 9px at 12px 18px, #000 98%, transparent) 0 0 / 24px 26px repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% 18px no-repeat, radial-gradient(12px 9px at 12px 18px, #000 98%, transparent) 0 0 / 24px 26px repeat-x; }
+.brw-skin .shop .shop-block-h { font: 800 22px/1.2 'Fredoka', 'Karla', sans-serif; color: var(--bk-plum); letter-spacing: .01em; }
+/* ряды рынка — липкая полоска переходов */
+.brs-nav { display: none; }
+.brw-skin .brs-nav { position: sticky; top: 8px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; padding: 8px;
+  background: var(--bk-wood); box-shadow: 0 0 0 3px var(--bk-ink), inset 0 3px 0 #A9744F, inset 0 -3px 0 var(--bk-wood2), 4px 4px 0 2px rgba(42, 27, 46, .3); }
+.brs-nb { border: 0; cursor: pointer; padding: 8px 14px; background: var(--bk-parch); color: var(--bk-ink); font: 800 14px/1 'Karla', sans-serif;
+  box-shadow: 0 0 0 2px var(--bk-ink), inset 0 -3px 0 #D9BE8E, inset 0 2px 0 #FFF6DA; transition: transform .08s steps(2); }
+.brs-nb:hover { transform: translateY(-2px); } .brs-nb:active { transform: translateY(1px); }
+.brs-nb:focus-visible, .brs-kinds a:focus-visible, .brs-bird:focus-visible { outline: 3px solid var(--bk-gold); outline-offset: 3px; }
+.brs-nb[hidden] { display: none; }
+.brs-cart { background: var(--bk-gold); box-shadow: 0 0 0 2px var(--bk-ink), inset 0 -3px 0 #B98E22, inset 0 2px 0 #FFF0A8; }
+.brs-cart b { margin-left: 6px; padding: 1px 6px; background: var(--bk-plum); color: #FFF3A8; font-size: 12px; }
+.brs-money { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--bk-ink); color: #FFF3A8; font: 800 16px/1 'Karla', sans-serif; }
+.brs-money[hidden] { display: none; }
+.brs-coin { display: inline-block; width: 22px; height: 22px; background: var(--brw-coin) center / contain no-repeat; image-rendering: pixelated; }
+/* вкладки и «Что» */
+.brw-skin .shop .cat-tabs.cat-tabs-big { background: var(--bk-parch2); border-radius: 0; box-shadow: 0 0 0 2px var(--bk-ink); }
+.brw-skin .shop .cat-tabs.cat-tabs-big button { border-radius: 0; font-weight: 800; }
+.brw-skin .shop .cat-tabs.cat-tabs-big button[aria-selected="true"] { background: var(--bk-plum); color: #FFF3A8; box-shadow: inset 0 -3px 0 #4A1E36, inset 0 2px 0 #8E3B6E; }
+.brs-kinds { display: none; }
+.brw-skin .brs-kinds { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 2px; }
+.brw-skin .brs-kinds[hidden] { display: none; }
+.brs-kl { font: 800 12px 'Karla', sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #6E5A4E; margin-right: 2px; }
+.brs-kinds a { padding: 6px 10px; background: #FFF8E6; color: var(--bk-ink); text-decoration: none; font: 700 13px/1 'Karla', sans-serif; box-shadow: 0 0 0 2px var(--bk-ink), inset 0 -2px 0 #E3CFA6; }
+.brs-kinds a:hover { background: #fff; }
+.brs-kinds a[aria-pressed="true"] { background: var(--bk-gold); box-shadow: 0 0 0 2px var(--bk-ink), inset 0 -2px 0 #B98E22; }
+.brw-skin .shop .cat-q, .brw-skin .shop .cat-fbtn { border-radius: 0; border: 0; box-shadow: 0 0 0 2px var(--bk-ink); background: #FFF8E6; }
+/* крупные карточки: пиксельная рамка, цена — пуговка, «уже есть» — зелёная лента */
+.brw-skin .shop .cat-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+.brw-skin .shop .shop-new-row { grid-auto-columns: 150px; gap: 14px; padding: 4px; }
+.brw-skin .shop .cat-tile { border: 0; border-radius: 0; background: #FFF8E6; box-shadow: 0 0 0 2px var(--bk-ink), inset 0 -4px 0 #E3CFA6, 3px 3px 0 2px rgba(42, 27, 46, .25); transition: transform .08s steps(2); }
+.brw-skin .shop .cat-tile:hover { transform: translateY(-2px); }
+.brw-skin .shop .cat-tile.cat-leg { background: #FFF1C2; box-shadow: 0 0 0 2px var(--bk-ink), inset 0 0 0 4px var(--bk-gold), inset 0 -7px 0 #D9A92E, 3px 3px 0 2px rgba(42, 27, 46, .25); }
+.brw-skin .shop .cat-pic { border-radius: 0; background: #EFE0BE; box-shadow: inset 0 0 0 2px #E0C998; image-rendering: pixelated; }
+.brw-skin .shop .cat-name { font: 800 14px/1.2 'Karla', sans-serif; margin-top: 6px; }
+.brw-skin .shop .cat-price { display: inline-flex; align-self: center; align-items: center; gap: 5px; margin-top: 8px; padding: 4px 10px 4px 6px; background: var(--bk-ink); color: #FFF3A8; font: 800 15px/1 'Karla', sans-serif; }
+.brw-skin .shop .cat-price.brs-pr::before { content: ''; width: 18px; height: 18px; background: var(--brw-coin) center / contain no-repeat; image-rendering: pixelated; }
+.brw-skin .shop .cat-tile.dim .cat-price { background: #CBB9A0; color: #4E3E44; }
+.brw-skin .shop .cat-badge { border-radius: 0; box-shadow: 0 0 0 1px var(--bk-ink); }
+.brw-skin .shop .cat-badge.have { background: #3E8E4E; color: #fff; }
+.brw-skin .shop .cat-tile.brs-own .cat-pic { box-shadow: inset 0 0 0 3px #6FB04A; }
+.brw-skin .shop .cat-rest > summary { font: 800 17px 'Fredoka', 'Karla', sans-serif; color: var(--bk-plum); }
+.brw-skin .shop .shop-seed { border-radius: 0; box-shadow: 0 0 0 2px var(--bk-ink), inset 0 -3px 0 #E3CFA6; background: #FFF8E6; border: 0; }
+.brw-skin .shop .pill-btn, .brw-skin .shop .shop-new-cards { border-radius: 0; }
+@media (max-width: 600px) {
+  .brw-skin .shop.fl-all { margin-left: 10px; margin-right: 10px; padding: 14px 10px 22px; }
+  .brw-skin .shop.fl-all::before { top: -32px; }
+  .brw-skin .brs-nav { gap: 6px; padding: 6px; top: 4px; }
+  .brs-nb { padding: 7px 9px; font-size: 13px; }
+  .brs-money { font-size: 14px; padding: 4px 8px; }
+  .brw-skin .shop .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .brw-skin .shop .cat-name { font-size: 13px; }
+}
+
+/* ===== Все птички ===== */
+.brs-flock .fl-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
+.brs-bird { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 8px 10px; background: var(--bk-parch, #F4E6C8); color: #2A1B2E; text-decoration: none;
+  box-shadow: 0 0 0 3px #2A1B2E, inset 0 -4px 0 #D9BE8E, inset 0 3px 0 #FFF6DA, 4px 4px 0 3px rgba(0, 0, 0, .3); transition: transform .08s steps(2); }
+.brs-bird:hover { transform: translateY(-3px); }
+.brs-bird.hi { box-shadow: 0 0 0 3px #2A1B2E, 0 0 0 6px #E9C14A, 0 0 0 9px #2A1B2E, 4px 4px 0 9px rgba(0, 0, 0, .3); }
+.brs-port { display: block; width: 100%; aspect-ratio: 96 / 84; background: #D9B98F; box-shadow: 0 0 0 2px #2A1B2E, 0 0 0 5px #8C5A3C; margin: 4px 0 6px; overflow: hidden; }
+.brs-port img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.brs-lv { position: absolute; top: 2px; left: 2px; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 4px; font: 800 16px/1 'Fredoka', 'Karla', sans-serif; color: #FFF3A8; background: #6B2E4E;
+  box-shadow: 0 0 0 2px #2A1B2E, inset 2px 2px 0 #8E3B6E, inset -2px -2px 0 #4A1E36; text-shadow: 1px 1px 0 #2A1B2E; }
+.brs-nick { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 15px/1.2 'Karla', sans-serif; }
+.brs-st { display: flex; gap: 12px; font: 700 13px/1 'Karla', sans-serif; }
+.brs-st span { display: inline-flex; align-items: center; gap: 4px; }
+.brs-st img { image-rendering: pixelated; }
+.brs-go { margin-top: 2px; padding: 5px 9px; background: #6B2E4E; color: #FFF3A8; font: 800 12px/1 'Karla', sans-serif; box-shadow: 0 0 0 2px #2A1B2E; }
+.brs-flock .fl-q, .brs-flock .fl-sorts button { border-radius: 0; }
+.brs-flock .fl-sorts button[aria-pressed="true"] { background: #6B2E4E; color: #FFF3A8; border-color: #2A1B2E; }
+@media (max-width: 600px) { .brs-flock .fl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .brs-go { font-size: 11px; } }
+
+/* ===== Мой кабинет (/bird/): плотная шапка и узкие вкладки ===== */
+.brw-skin .cab-on .bp-head { gap: 14px; flex-wrap: nowrap; }
+.brw-skin .cab-on .bp-head > .pp-ava { --ava: 88px !important; width: 88px !important; height: 88px !important; }
+.brw-skin .cab-on .bp-who h1 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 2px; }
+.brw-skin .cab-on .bp-line { margin: 0 0 6px; }
+.brw-skin .cab-on .bp-acts .pill-btn { padding: 6px 12px; font-size: 13px; }
+.brw-skin .cab { gap: 14px; }
+.brw-skin .cab-tabs { gap: 6px; padding-bottom: 10px; border-bottom: 0; }
+.brw-skin .cab-tabs button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 0; border-radius: 0; font: 800 13px/1.1 'Karla', sans-serif;
+  background: var(--bk-parch); color: var(--bk-ink); box-shadow: 0 0 0 2px var(--bk-ink), inset 0 -3px 0 #D9BE8E, inset 0 2px 0 #FFF6DA; }
+.brw-skin .cab-tabs button:hover { transform: translateY(-1px); }
+.brw-skin .cab-tabs button[aria-selected="true"] { background: var(--bk-plum); color: #FFF3A8; box-shadow: 0 0 0 2px var(--bk-ink), inset 0 -3px 0 #4A1E36, inset 0 2px 0 #8E3B6E; }
+.brw-skin .cab-tabs button i { font-style: normal; }
+.brw-skin .cab-tabs button[hidden] { display: none; }
+.brw-skin .cab-pane { gap: 14px; }
+@media (max-width: 600px) {
+  .brw-skin .cab-on .bp-head { flex-direction: row; text-align: left; align-items: center; }
+  .brw-skin .cab-on .bp-head > .pp-ava { --ava: 64px !important; width: 64px !important; height: 64px !important; }
+  .brw-skin .cab-on .bp-acts { justify-content: flex-start; }
+  .brw-skin .cab-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); overflow: visible; gap: 6px; }
+  .brw-skin .cab-tabs button { flex-direction: column; justify-content: center; gap: 3px; padding: 6px 2px; font-size: 10.5px; white-space: normal; text-align: center; min-width: 0; }
+  .brw-skin .cab-tabs button i { font-size: 17px; line-height: 1; }
+  .brw-skin .cab-tabs button span { overflow-wrap: anywhere; hyphens: auto; }
+}
