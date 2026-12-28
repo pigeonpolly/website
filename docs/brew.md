@@ -40,6 +40,9 @@
   - Проверка: `_render(new OfflineAudioContext(...), 'evening'|'day', сек)`.
 - `site/assets/brew.css` — стили `.brw-*`. Подключение: src/pages/bird.html (brew.css + скрипты перед cabinet.js).
 - `site/assets/cabinet.js` — `brewTab()`: вкладка появляется, если GET /api/brew отвечает `on: true`. Открыта по умолчанию, если в адресе нет #вкладки. `window.PPBrew = {api, data}`.
+- `site/assets/brew-icons.js` — `PPBrewIcons`: `icon(id, scale)` → холст 16×16 (все 84 ингредиента, рисунки на PPPix), `name(id)`, `ids`, `SEASONS`, `season(id)`, `sweet(id)`.
+- `site/assets/brew-cauldron.js` — `PPBrewUI.cauldron` / `bag` / `wash` / `look` и `PPBrewKit` (окна `panel`/`ask`, `post`, `nameOf` — имя зелья из частей на 3 языках по хэшу рецепта, `bottleCv`, `stars`, `ingsOf`). Стили окон `.brw-pan…` — внутри файла.
+- `site/assets/brew-book.js` — `PPBrewUI.book` (разворот книги, 8 рецептов, на телефоне 4) и `PPBrewUI.shelf` (выпить, купить полку, замочки).
 - `worker/brew.js` — таблицы, правила (`BREW_RULES` / `RANGE` / `INT`), `levelOf`, `kindsOf`, `slotsOf`, `brewVisible`, `brewApi`. Подключён в worker/index.js одной строкой маршрута.
 
 ## Стиль
@@ -96,15 +99,23 @@
   - Ответы игр: новое поле `ing` (id ингредиента или null) у /api/game/level, /api/pancakes/level, /api/train/level. GET /api/brew/drops → `{drops (12 последних), today, max, pct}`.
   - Проверено на wrangler: дождь — пуговки при шансе 0 % и 100 % одинаковые (3 + 2 за рекорд), ингредиент в /api/brew inv; повтор уровня — ни пуговок, ни ингредиента; лимит в сутки; brewOn 0 и не-админ при brewOn 1 — без ингредиентов.
 - **Доска игр** (`site/assets/brew-games.js`, `PPBrewUI.games`): «игровой автомат» поверх комнаты — 8 игр (дождь, лабиринт, блины, поезд, Титос, смена, офис, адвент в дек.–23 янв.), пиксельные значки PPPix, что даёт игра, рекорд из /api/top, шанс ингредиента и найденное сегодня; ссылки с /ru/, /lv/. Esc / крестик / клик по фону закрывают. Стили — внутри файла (`.brwg-*`).
-  - Иконки ингредиентов — `(window.PPBrewIcons || window.PPBrewIconsTmp)`; `brew-icons-games.js` — ВРЕМЕННЫЕ (16×16, по форме и цвету); когда появится brew-icons.js — убрать файл и строку в src/pages/bird.html.
+  - Иконки ингредиентов — `window.PPBrewIcons` (brew-icons.js, часть Б).
 - **Кот:** при `cats_alive > 0` живёт и в кабинете (уже рисуется).
 - **Достижения** — через `addBadge`/`gameBadge`, новые ключи с префиксом `brew`.
 
+## Котёл (часть Б, сделано 28.12.2026)
+- **POST /api/brew/brew** `{steps:[[ing,n]…], confirm}`: канон, проверка сумки (`users.inv` списывается условно — двойной клик не спишет дважды), лимит видов, «шкаф полон» → `{error:'full'}` без списания, повтор из книги без `confirm` → `{known:true}`. Ответ: `rarity, laws, time, pity, fresh, xp, inv, badges, me`.
+- **Законы котла** (`brewResult`): стихии ингредиентов (`ELEM`: земля → вода → воздух → огонь) по порядку — гармония (+1 редкость, −10 % неудачи); вода рядом с огнём — шипит (+15 %); сладкое только в конце — +1; сладкое первым — пригорает (+15 %); закладка ×3 — +1; ночь по Риге с ночным ингредиентом, полнолуние, все ингредиенты сезона (от 3 видов) — по +1. Потолок: 2 вида — 2, 3–4 — 3, 5 — 4, 6+ — 5. Судьба (неудача и базовая редкость) — хэш канона, одна у всех.
+- **Мойка:** после `brewWashEvery` варок без мойки — `{error:'wash'}`; POST /api/brew/wash `{done:true}`. **Лариса:** POST /api/brew/larisa с `brewLarisaLevel`, `larisa` — до какого времени в секундах (как `now()`), пока нанята — варки не пачкают котёл.
+- **Шкаф:** POST /api/brew/drink `{recipe}` (−1 бутылочка, +`brewDrinkXp`); POST /api/brew/shelf `{price}` — цена `brewShelfPrice × номер полки`, пуговки списываются как в магазине (журнал `button_log` kind 'buy', ref `brewshelf:N` / `larisa:время`).
+- **Достижения** `BREW_BADGES`: brewFirst, brew10 (10 новых рецептов, старые `old:` не в счёт), brewRare (редкое+), brewLegend, brewWash, brewLarisa — названия в sketch-wall.js, flock-news.js, admin.js. Неудачи подряд — `brew_state.fails` (`BREW_ALTER`).
+- Проверено на wrangler dev: варка, повтор (`known`), полный шкаф, защита от серии (третья варка после двух неудач — `pity`), блок мойки, мойка, Лариса с 10 ур., полка, перенос старых зелий не удваивается (45 → 45), /api/potion/brew работает.
+
 ## Кто что делает (параллельные сессии)
 Каждая сессия пишет свой файл. В общие файлы (worker/index.js, cabinet.js, brew-room.js) — только точечные строки подключения.
-- **Б · Котёл:** варка, книга, шкаф, мойка, Лариса, XP. Файлы: worker/brew.js (маршруты варки), brew-cauldron.js, brew-book.js.
+- **Б · Котёл:** варка, книга, шкаф, мойка, Лариса, XP. Файлы: worker/brew.js (маршруты варки), brew-icons.js, brew-cauldron.js, brew-book.js. ✅
 - **В · Карта ᚹ:** brew-map.js, tools/wobbleland/brew_map.py.
-- **Г · Игры 🔘 и ингредиенты за всё:** brew-games.js, brew-icons.js, `ingDrop` в award().
+- **Г · Игры 🔘 и ингредиенты за всё:** brew-games.js, `ingDrop` в award() (иконки ингредиентов уже есть — brew-icons.js из части Б).
 - **Д · Биржа:** worker/brew-market.js, brew-market.js.
 - **Е · Музыка:** brew-music.js.
 - **Ж · Вещи комнат в новом стиле:** room.js (подмена `d`, как `HD`).

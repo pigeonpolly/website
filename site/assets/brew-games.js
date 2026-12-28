@@ -1,7 +1,7 @@
 // Кабинет зельевара, часть Г (docs/brew.md): доска игр — «игровой автомат» внутри комнаты. Кнопка-пуговка в сцене → PPBrewUI.games(api, data).
 // Карточки всех игр сайта (как на /games/): пиксельный значок, что даёт игра (пуговки, ингредиенты, вещи), рекорд птички (GET /api/top?g=…&p=all → me.score),
 // шанс ингредиента «за всё» и что уже нашлось сегодня (GET /api/brew/drops). Ссылки — с учётом языка страницы. Нет этого файла — cabinet.js ведёт на /games/, как раньше.
-// Иконки ингредиентов — (window.PPBrewIcons || window.PPBrewIconsTmp); временные — brew-icons-games.js.
+// Иконки ингредиентов — window.PPBrewIcons (brew-icons.js); нет — простая заглушка.
 (function () {
   const X = window.PPPix;
   const L = { en: 0, ru: 1, lv: 2 }[document.documentElement.lang] ?? 0, pre = ['', '/ru', '/lv'][L];
@@ -56,14 +56,14 @@
   };
   const paint = (w, h, f, soft) => { const g = X.grid(w, h); f(g); g.outline(X.INK, soft); const c = g.canvas(); return c; };
   function ingIcon(id) {
-    for (const I of [window.PPBrewIcons, window.PPBrewIconsTmp]) {
+    for (const I of [window.PPBrewIcons]) {
       if (!I) continue;
       try { const c = typeof I.icon === 'function' ? I.icon(id) : typeof I === 'function' ? I(id) : null; if (c && c.nodeName) return c; } catch (e) { /* другая подпись — следующая */ }
     }
     return paint(10, 10, RW.fun);
   }
   const seasonIng = () => { const P = window.PPPotion, s = (window.PPBrew && window.PPBrew.data && window.PPBrew.data.season) || (X.riga().season); const l = P && P.SEASONS && P.SEASONS[s]; return (l && l[0] && (l[0][0] || l[0])) || { autumn: 'amanita', winter: 'snow', spring: 'tulip', summer: 'sun' }[s] || 'snow'; };
-  const ingName = id => { const P = window.PPPotion; return (P && P.IG && P.IG[id] && P.IG[id].n) || id; };
+  const ingName = id => { const I = window.PPBrewIcons; if (I && I.name) { try { const n = I.name(id); if (n) return n; } catch (e) { /* заглушка ниже */ } } const P = window.PPPotion; return (P && P.IG && P.IG[id] && P.IG[id].n) || id; };
 
   function css() {
     if (document.getElementById('brwg-css')) return;
