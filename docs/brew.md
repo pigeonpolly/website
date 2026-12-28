@@ -43,6 +43,8 @@
 - `site/assets/brew-icons.js` — `PPBrewIcons`: `icon(id, scale)` → холст 16×16 (все 84 ингредиента, рисунки на PPPix), `name(id)`, `ids`, `SEASONS`, `season(id)`, `sweet(id)`.
 - `site/assets/brew-cauldron.js` — `PPBrewUI.cauldron` / `bag` / `wash` / `look` и `PPBrewKit` (окна `panel`/`ask`, `post`, `nameOf` — имя зелья из частей на 3 языках по хэшу рецепта, `bottleCv`, `stars`, `ingsOf`). Стили окон `.brw-pan…` — внутри файла.
 - `site/assets/brew-book.js` — `PPBrewUI.book` (разворот книги, 8 рецептов, на телефоне 4) и `PPBrewUI.shelf` (выпить, купить полку, замочки).
+- `site/assets/brew-market.js` — `PPBrewUI.market(api, data, {recipe})`: биржа зелий (доска заказов жителей, мой прилавок, продано). Открывается из шкафа: кнопка «Биржа зелий» и «Продать» у бутылочки.
+- `worker/brew-market.js` — `brewMarketApi` (/api/brew/market*), `brewMarketCron` (покупка жителями), `MARKET_BUYERS`, `MARKET_LAWS`, `demandOf`, `willOf`.
 - `worker/brew.js` — таблицы, правила (`BREW_RULES` / `RANGE` / `INT`), `levelOf`, `kindsOf`, `slotsOf`, `brewVisible`, `brewApi`. Подключён в worker/index.js одной строкой маршрута.
 
 ## Стиль
@@ -111,12 +113,20 @@
 - **Достижения** `BREW_BADGES`: brewFirst, brew10 (10 новых рецептов, старые `old:` не в счёт), brewRare (редкое+), brewLegend, brewWash, brewLarisa — названия в sketch-wall.js, flock-news.js, admin.js. Неудачи подряд — `brew_state.fails` (`BREW_ALTER`).
 - Проверено на wrangler dev: варка, повтор (`known`), полный шкаф, защита от серии (третья варка после двух неудач — `pity`), блок мойки, мойка, Лариса с 10 ур., полка, перенос старых зелий не удваивается (45 → 45), /api/potion/brew работает.
 
+## Биржа (часть Д, сделано 28.12.2026)
+- **Продают игроки, покупают жители Воббленда.** 38 жителей из карточек (`MARKET_BUYERS`, имена en/ru/lv из content/wobbleland.json и i18n), медальоны `/images/wobbleland/ch-<ключ>.png`.
+- **Спрос дня** (`demandOf`): `brewMarketBuyers` жителей (пт–вс +1), каждый ищет стихию (или «что угодно») и редкость от 1–3; хэш дня по Риге — одно для всех. **Законы городов** (`MARKET_LAWS`): New Wobbleton — не дороже подсказки; Maplewink — только со сладким, +%; Snailhollow — только сб/вс, +%; Pinecrust/Noodleford/Kettleford — стихия земли/воды/огня +%; LemonVale — не дороже `brewMarketCheapMax`; Buttonspire — эпическое/легендарное +%, простое −20 %; Jamshire — всё по сезону +%; Cheddarford — лот пролежал сутки, +%. Стихия сезона (зима — огонь, весна — земля, лето — вода, осень — воздух) +`brewMarketSeasonPct`.
+- **Цена**: подсказка `brewMarketBase · редкость^brewMarketPow` (6/19/39/63/93), можно `brewMarketMinPct…MaxPct` %. Лотов у игрока — `brewMarketLots`.
+- **API:** GET /api/brew/market → `{lots (с best — кто сегодня купит и до скольких), sold, total, demand, shelf, range, cfg, admin}`; POST `sell {recipe, price}` (−1 из шкафа условно), `cancel {id}` (назад в шкаф, `full` — нет места), `tick {force}` — только админ.
+- **Покупка** — `brewMarketCron` раз в час из scheduled (`healthErr 'brewMarket'`): житель берёт лоты с ценой ≤ готовности, шанс `brewMarketBuyPct × готовность/цена` (≤ 90 %), бросок — хэш (день, час, лот, житель); не больше `brewMarketBuyerMax` в день (колонка `brew_market.day`, BREW_ALTER). Деньги — `award(kind 'brewsell', ref 'market:<id>')`, без ингредиентов. Достижения brewSell1, brewSell10.
+- Проверено на wrangler dev: диапазон цены, «нет зелья», лимит лотов, отмена (и «шкаф полон»), чужой лот не снять; tick и cron (`/__scheduled`) — продажа, пуговки один раз (повтор — 0), бейджи; не-админ при brewOn 1 — `on:false`, tick — только админ; /api/brew, brew, drink, shelf — как раньше.
+
 ## Кто что делает (параллельные сессии)
 Каждая сессия пишет свой файл. В общие файлы (worker/index.js, cabinet.js, brew-room.js) — только точечные строки подключения.
 - **Б · Котёл:** варка, книга, шкаф, мойка, Лариса, XP. Файлы: worker/brew.js (маршруты варки), brew-icons.js, brew-cauldron.js, brew-book.js. ✅
 - **В · Карта ᚹ:** brew-map.js, tools/wobbleland/brew_map.py.
 - **Г · Игры 🔘 и ингредиенты за всё:** brew-games.js, `ingDrop` в award() (иконки ингредиентов уже есть — brew-icons.js из части Б).
-- **Д · Биржа:** worker/brew-market.js, brew-market.js.
+- **Д · Биржа:** worker/brew-market.js, brew-market.js. ✅
 - **Е · Музыка:** brew-music.js.
 - **Ж · Вещи комнат в новом стиле:** room.js (подмена `d`, как `HD`).
 - **З · Рынок, стая, «Мой кабинет»:** catalog-ui.js, shop.html, flock*.js, cabinet.js.

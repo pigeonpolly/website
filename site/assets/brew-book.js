@@ -15,7 +15,7 @@
     buy: [(n, p) => `Buy a shelf: +${n} places — ${p} buttons`, (n, p) => `Купить полку: +${n} мест — ${p} пуговок`, (n, p) => `Nopirkt plauktu: +${n} vietas — ${p} pogas`],
     bought: ['New shelf!', 'Новая полка!', 'Jauns plaukts!'], maxed: ['All shelves are bought.', 'Все полки куплены.', 'Visi plaukti nopirkti.'],
     poor: ['Not enough buttons.', 'Не хватает пуговок.', 'Nepietiek pogu.'], err: ['Something went wrong. Try again.', 'Что-то не так. Попробуйте ещё раз.', 'Kaut kas nogāja greizi. Mēģini vēlreiz.'],
-    no: ['Not now', 'Не сейчас', 'Ne tagad'], sell: ['To sell potions, wait for the potion exchange.', 'Продавать зелья можно будет на бирже зелий.', 'Dziras varēs pārdot dziru biržā.'],
+    no: ['Not now', 'Не сейчас', 'Ne tagad'], sell: ['Sell', 'Продать', 'Pārdot'], market: ['Potion exchange', 'Биржа зелий', 'Dziru birža'],
   };
   const t = (k, ...a) => { const v = T[k][L]; return typeof v === 'function' ? v(...a) : v; };
   const css = `.brw-book{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;background:#E8D6AE;box-shadow:0 0 0 3px #6B4330,0 0 0 5px #2A1B2E}
@@ -72,7 +72,10 @@
   function shelf(api, d0) {
     const d = d0 || data(), me = d.me || {}, cfg = d.cfg || {}, rows = d.shelf || [];
     const p = panel(api, t('shelf'), t('slots', rows.length, me.slots || 0));
-    p.body.innerHTML = `${rows.length ? '' : `<p class="brw-note">${esc(t('shelfEmpty'))}</p>`}<div class="brw-sh"></div><div class="brw-row brw-buy"></div><p class="brw-note">${esc(t('sell'))}</p>`;
+    p.body.innerHTML = `${rows.length ? '' : `<p class="brw-note">${esc(t('shelfEmpty'))}</p>`}<div class="brw-sh"></div><div class="brw-row brw-buy"></div><div class="brw-row brw-mkt"></div>`;
+    // биржа зелий (часть «Д», brew-market.js): кнопка открывает прилавок
+    const mk = window.PPBrewUI && window.PPBrewUI.market, sell = recipe => () => { p.close(); mk(api, d, { recipe }); };
+    if (mk) { const b = document.createElement('button'); b.type = 'button'; b.className = 'brw-btn brw-plum'; b.textContent = t('market'); b.onclick = sell(null); p.body.querySelector('.brw-mkt').append(b); }
     const grid = p.body.querySelector('.brw-sh');
     for (let i = 0; i < Math.max(me.slots || 0, rows.length); i++) {
       const r = rows[i], c = document.createElement('button'); c.type = 'button'; c.className = 'brw-cell' + (r ? '' : ' off');
@@ -83,7 +86,7 @@
           if (x.error) { api.say(t('err')); return; }
           api.bird.act('happy', 1200, 'happy'); api.say(t('drank', x.xp));
           const nd = await reload(); if (nd) shelf(api, nd);
-        }], [t('no'), '']]);
+        }], ...(mk ? [[t('sell'), 'brw-plum', sell(r.recipe)]] : []), [t('no'), '']]);
       } else c.disabled = true;
       grid.append(c);
     }
