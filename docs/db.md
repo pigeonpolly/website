@@ -2,14 +2,14 @@
 
 _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TABLE / ALTER TABLE и обращений к meta в worker/*.js. Руками не править._
 
-## Таблицы (86)
+## Таблицы (84)
 
 Обозначения: PK — первичный ключ, nn — NOT NULL, =x — DEFAULT x; «+» — столбцы, добавленные ALTER TABLE.
 
 - **about_chat** (worker/about-chat.js): `user_id` int PK, `opened` text, `updated_at` int
 - **about_asks** (worker/about-chat.js): `id` int PK auto, `user_id` int nn, `text` text nn, `lang` text, `status` text ='new', `tr` text, `created_at` int, `answered_at` int, `seen` int =1; + `anon` int =0, `ip` text
 - **reads** (worker/analytics.js): `day` text nn, `vid` text nn, `path` text nn, `ts` int, `sec` int =0, `depth` int =0; PRIMARY KEY (day, vid, path)
-- **stays** (worker/analytics.js): `day` text nn, `vid` text nn, `path` text nn, `ts` int, `sec` int =0; PRIMARY KEY (day, vid, path) — секунды страницы на экране, храним ~13 мес.
+- **stays** (worker/analytics.js): `day` text nn, `vid` text nn, `path` text nn, `ts` int, `sec` int =0; PRIMARY KEY (day, vid, path)
 - **ap_books** (worker/artpill.js): `id` int PK auto, `user_id` int nn, `ai` text nn, `model` text, `pill` text, `style` text, `created_at` int, `updated_at` int
 - **ap_pages** (worker/artpill.js): `id` int PK auto, `book_id` int nn, `user_id` int nn, `img` text nn, `note` text, `created_at` int
 - **ap_reviews** (worker/artpill.js): `id` int PK auto, `user_id` int nn, `pill` text, `stars` int, `text` text nn, `created_at` int
@@ -21,15 +21,11 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **avis** (worker/avis.js): `day` text nn, `level` text nn, `data` text nn, `created_at` int; PRIMARY KEY (day, level)
 - **avis_tr** (worker/avis.js): `k` text PK, `no` text, `ru` text nn, `at` int
 - **avis_ru** (worker/avis.js): `h` text PK, `data` text nn, `at` int
-- **blog_posts** (⏹ не пишется с 28.12.2026, данные остаются): `id` int PK auto, `slug` text UNIQUE nn, `status` text ='draft', `cover` text ='', `t_ru` text ='', `t_en` text ='', `t_lv` text ='', `d_ru` text ='', `d_en` text ='', `d_lv` text ='', `b_ru` text ='', `b_en` text ='', `b_lv` text ='', `tags_ru` text ='', `tags_en` text ='', `tags_lv` text ='', `views` int =0, `likes` int =0, `created_at` int, `updated_at` int, `published_at` int; + `featured` int =0').run(), `pinned` int =0').run(), `members` int =0').run(), `src_lang` text, `client_key` text, `section` text =''
-- **blog_likes** (⏹ не пишется с 28.12.2026, данные остаются): `post_id` int nn, `who` text nn; PRIMARY KEY (post_id, who)
-- **blog_comments** (⏹ не пишется с 28.12.2026, данные остаются): `id` int PK auto, `post_id` int nn, `user_id` int, `anon` text, `body` text nn, `ip` text, `status` text ='ok', `created_at` int
-- **blog_tags** (⏹ не пишется с 28.12.2026, данные остаются): `en` text PK, `ru` text ='', `lv` text =''; + `checked` int =0, `src` text ='', `created_at` int
-- **blog_sections** (⏹ не пишется с 28.12.2026, данные остаются): `slug` text PK, `en` text ='', `ru` text ='', `lv` text ='', `sort` int =0
-- **brew_state** (worker/brew.js): `user_id` int PK, `xp` int =0, `brews` int =0, `dirt` int =0, `shelves` int =0, `larisa` int =0, `migrated` int =0, `created_at` int
+- **brew_state** (worker/brew.js): `user_id` int PK, `xp` int =0, `brews` int =0, `dirt` int =0, `shelves` int =0, `larisa` int =0, `migrated` int =0, `created_at` int; + `fails` int =0']
 - **brew_book** (worker/brew.js): `user_id` int nn, `recipe` text nn, `rarity` int nn, `n` int =1, `created_at` int; PRIMARY KEY (user_id, recipe)
 - **brew_shelf** (worker/brew.js): `user_id` int nn, `recipe` text nn, `rarity` int nn, `n` int =1, `updated_at` int; PRIMARY KEY (user_id, recipe)
 - **brew_market** (worker/brew.js): `id` int PK auto, `seller_id` int nn, `recipe` text nn, `rarity` int nn, `price` int nn, `created_at` int, `sold_at` int, `buyer` text
+- **brew_drop** (worker/brew.js): `user_id` int nn, `ref` text nn, `ing` text nn, `day` text, `created_at` int; PRIMARY KEY (user_id, ref)
 - **cards** (worker/cards.js): `id` int PK auto, `n` int UNIQUE nn, `collection` text nn ='', `rarity` text nn ='common', `price` int =0, `img` text, `hidden` int =0, `src_lang` text ='ru', `t_en` text ='', `t_ru` text ='', `t_lv` text ='', `d_en` text ='', `d_ru` text ='', `d_lv` text ='', `stats` text ='[]', `game` text, `created_at` int, `updated_at` int
 - **card_sets** (worker/cards.js): `slug` text PK, `en` text ='', `ru` text ='', `lv` text ='', `src_lang` text ='ru', `created_at` int
 - **card_owner** (worker/cards.js): `card_id` int PK, `user_id` int nn, `price` int =0, `bought_at` int, `ref` text, `gift` text, `seen` int =1
@@ -43,15 +39,15 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **room_guests** (worker/flock.js): `owner_id` int nn, `guest_id` int nn, `first_at` int, `last_at` int; PRIMARY KEY (owner_id, guest_id)
 - **feathers** (worker/flock.js): `owner_id` int nn, `from_id` int nn, `day` text nn, `created_at` int, `seen` int =0; PRIMARY KEY (owner_id, from_id, day)
 - **garden** (worker/garden.js): `user_id` int PK, `beds` text ='[]', `seeds` text ='{}', `crop` text ='{}', `bug_day` text ='', `bug_got` text ='[]', `harvests` int =0, `bugs` int =0, `created_at` int; + `found` text ='[]', `drop_day` text ='', `drop_n` int =0, `rare_day` text ='', `magic_day` text ='', `water_days` text ='[]', `hide` text ='[]', `pos` text ='{}', `extra` int =0, `forms` text ='{}', `bedbag` int =0, `removed` int =0, `compost` int =0, `cleaned` int =0, `chore_day` text ='', `chore_got` text ='[]', `xp` int =0, `lvl` int =1, `order_day` text =''
-- **users** (worker/index.js): `id` int PK auto, `sub` text UNIQUE nn, `email` text, `nick` text UNIQUE COLLATE NOCASE, `consent` int =0, `banned` int =0, `created_at` int; + `pw` text, `pw_temp` int =0, `email_ok` int =0, `privacy_at` int, `advent_mail` text ='', `advent_sent` int =0'], `news_off` int =0'], `feathers` int =0, `feather_day` text ='', `yt_seen` text ='', `avatar` text ='', `best` int =0, `badges` text ='', `months` text ='', `room` text ='', `picks` int =0, `mcount` text ='', `last_seen` int, `game_best` int =0, `game_best_at` int, `maze_level` int =1, `inv` text ='', `pot_fails` int =0, `pot_days` int =0, `pot_last` text, `cats_alive` int =0, `eyes` int =0, `eye_next` int =0, `room_at` int, `req_n` int =0, `req_mid` int =0, `buttons` int =0, `referrer` int, `box0` text ='', `box_mail` int =0, `office_task` int =0, `atags` text ='', `mail_games` int =0, `mail_feat` int =0, `mail_news` int =0, `mail_asked` int =0, `mail_later` int =0, `mail_lang` text ='', `mail_day` text ='', `mail_g_at` int =0, `mail_g_garden` int =0, `mail_g_titos` int =0, `mail_g_streak` text ='', `pan_best` int =0, `pan_best_at` int, `pan_washes` int =0, `pan_up` text ='', `ink_ok` int =0, `ink_until` int =0'], `shift_min` int =0'], `train_best` int =0, `train_best_at` int, `train_lv` text ='', `train_up` text ='', `train_words` int =0'], `lang` text ='', `wl_mail_off` int =0, `wl_sent` text =''
+- **users** (worker/index.js): `id` int PK auto, `sub` text UNIQUE nn, `email` text, `nick` text UNIQUE COLLATE NOCASE, `consent` int =0, `banned` int =0, `created_at` int; + `pw` text, `pw_temp` int =0, `email_ok` int =0, `privacy_at` int, `advent_mail` text ='', `advent_sent` int =0'], `news_off` int =0'], `feathers` int =0, `feather_day` text ='', `yt_seen` text ='', `avatar` text ='', `best` int =0, `badges` text ='', `months` text ='', `room` text ='', `picks` int =0, `mcount` text ='', `last_seen` int, `game_best` int =0, `game_best_at` int, `maze_level` int =1, `inv` text ='', `pot_fails` int =0, `pot_days` int =0, `pot_last` text, `cats_alive` int =0, `eyes` int =0, `eye_next` int =0, `room_at` int, `req_n` int =0, `req_mid` int =0, `buttons` int =0, `referrer` int, `box0` text ='', `box_mail` int =0, `office_task` int =0, `atags` text ='', `mail_games` int =0, `mail_feat` int =0, `mail_news` int =0, `mail_asked` int =0, `mail_later` int =0, `mail_lang` text ='', `mail_day` text ='', `mail_g_at` int =0, `mail_g_garden` int =0, `mail_g_titos` int =0, `mail_g_streak` text ='', `pan_best` int =0, `pan_best_at` int, `pan_washes` int =0, `pan_up` text ='', `shift_min` int =0'], `train_best` int =0, `train_best_at` int, `train_lv` text ='', `train_up` text ='', `train_words` int =0'], `lang` text ='', `wl_mail_off` int =0, `wl_sent` text =''
 - **sessions** (worker/index.js): `token` text PK, `user_id` int nn, `expires` int nn; + `pin_ok` int =0
 - **posts** (worker/index.js): `id` text PK, `user_id` int nn, `day` text nn, `theme` text, `bw` int =0, `created_at` int, `hidden` int =0; + `tod` int, `picked` int =0, `bytes` int, `store` text, `ai` int =0, `kv` int =1; UNIQUE(user_id, day)
 - **meta** (worker/index.js): `key` text PK, `value` text
-- **subscribers** (worker/index.js): `id` int PK auto, `email` text nn, `topic` text nn ='books', `lang` text, `consent` text, `created_at` int; UNIQUE(email, topic); `kit_at` int =0 (когда ушёл в Kit), `kit_err` text (почему не ушёл; topic 'news' — «Приятная почта от Полли», worker/kit.js)
+- **subscribers** (worker/index.js): `id` int PK auto, `email` text nn, `topic` text nn ='books', `lang` text, `consent` text, `created_at` int; + `kit_at` int =0, `kit_err` text =''; UNIQUE(email, topic)
 - **gifts** (worker/index.js): `id` int PK auto, `user_id` int nn, `kind` text nn, `item` text nn, `note` text, `status` text ='new', `created_at` int, `opened_at` int
 - **site_blocks** (worker/index.js): `id` text nn, `lang` text nn, `html` text, `hidden` int =0, `page` text, `updated_at` int; PRIMARY KEY (id, lang)
 - **button_log** (worker/index.js): `id` int PK auto, `user_id` int nn, `kind` text nn, `ref` text nn, `amount` int nn, `day` text, `created_at` int; + `seen` int =1; UNIQUE (user_id, kind, ref)
-- **visits** (worker/index.js): `id` int PK auto, `day` text nn, `ts` int, `vid` text, `entry` int =0, `path` text, `lang` text, `src` text, `ref` text, `campaign` text, `device` text, `os` text, `browser` text, `country` text; + `rpath` text, `vk` int (в который день браузер на сайте, localStorage без id), `member` int (1 — вошедшая птичка)
+- **visits** (worker/index.js): `id` int PK auto, `day` text nn, `ts` int, `vid` text, `entry` int =0, `path` text, `lang` text, `src` text, `ref` text, `campaign` text, `device` text, `os` text, `browser` text, `country` text; + `rpath` text, `vk` int, `member` int
 - **utm_links** (worker/index.js): `id` int PK auto, `path` text nn, `source` text nn, `campaign` text nn, `note` text, `created_at` int; UNIQUE (path, source, campaign)
 - **art_added** (worker/index.js): `id` int PK auto, `key` text UNIQUE nn, `gallery` text nn, `title` text, `colors` text, `w` int, `h` int, `palette` int =1, `pos` int, `hidden` int =0, `created_at` int, `removed_at` int
 - **art_hidden** (worker/index.js): `src` text PK, `thumb` text, `gallery` text, `created_at` int
@@ -66,24 +62,26 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **potion_gifts** (worker/index.js): `id` int PK auto, `to_id` int nn, `from_nick` text, `ing` text nn, `n` int nn, `created_at` int, `seen` int =0
 - **anon_names** (worker/index.js): `vid` text PK, `code` text UNIQUE nn, `created_at` int
 - **kitchen** (worker/kitchen.js): `user_id` int PK, `cook` text ='', `dish` text ='', `book` text ='{}', `cooked` int =0, `created_at` int
+- **lang_ok** (worker/langs.js): `user_id` int, `lang` text; PRIMARY KEY (user_id, lang)
 - **mail_out** (worker/mail.js): `id` int PK auto, `cat` text nn, `L` text nn, `status` text nn, `total` int =0, `sent` int =0, `created_at` int; + `aud_from` int =0, `aud_to` int =0, `aud_ids` text
 - **mail_sent** (worker/mail.js): `out_id` int nn, `user_id` int nn, `at` int; PRIMARY KEY (out_id, user_id)
+- **blog_posts** (worker/media.js): `id` int PK auto, `slug` text UNIQUE nn, `status` text ='draft', `cover` text ='', `t_ru` text ='', `t_en` text ='', `t_lv` text ='', `d_ru` text ='', `d_en` text ='', `d_lv` text ='', `b_ru` text ='', `b_en` text ='', `b_lv` text ='', `tags_ru` text ='', `tags_en` text ='', `tags_lv` text ='', `views` int =0, `likes` int =0, `created_at` int, `updated_at` int, `published_at` int, `featured` int =0, `pinned` int =0, `members` int =0, `src_lang` text, `client_key` text, `section` text =''
+- **blog_likes** (worker/media.js): `post_id` int nn, `who` text nn; PRIMARY KEY (post_id, who)
+- **blog_comments** (worker/media.js): `id` int PK auto, `post_id` int nn, `user_id` int, `anon` text, `body` text nn, `ip` text, `status` text ='ok', `created_at` int
+- **blog_tags** (worker/media.js): `en` text PK, `ru` text ='', `lv` text ='', `checked` int =0, `src` text ='', `created_at` int
+- **blog_sections** (worker/media.js): `slug` text PK, `en` text ='', `ru` text ='', `lv` text ='', `sort` int =0
 - **mix_prefs** (worker/mixing.js): `user_id` int PK, `data` text, `t` int nn
 - **nederlands_progress** (worker/nederlands.js): `user_id` int PK, `state` text, `updated_at` int
 - **nederlands_access** (worker/nederlands.js): `user_id` int PK, `added_at` int
 - **norsk_progress** (worker/norsk.js): `user_id` int PK, `state` text, `updated_at` int
-- **lang_ok** (worker/langs.js): `user_id` int, `lang` text, PK (user_id, lang) — кому открыт закрытый язык
-- **norsk_post** (worker/norsk.js): `user_id` int PK, `state` text, `updated_at` int — «Почта Полли», прогресс игры
 - **norsk_access** (worker/norsk.js): `user_id` int PK, `added_at` int
+- **norsk_post** (worker/norsk.js): `user_id` int PK, `state` text, `updated_at` int
 - **textbook_notes** (worker/notebook.js): `user_id` int nn, `book` text nn, `page_id` text nn, `data` text, `t` int nn; PRIMARY KEY (user_id, book, page_id)
-- **path_state** (⏹ не пишется с 28.12.2026, данные остаются): `user_id` int PK, `state` text, `updated_at` int — состояние вики «Путь Полли» (дневник, деньги, отметки, `sk` — выложенные посты склада; JSON до 800 КБ)
 - **notes** (worker/notes.js): `id` int PK auto, `L` text nn, `file_key` text, `file_name` text, `file_size` int =0, `file_type` text, `aud` text =\'all\', `days` int =0, `total` int =0, `mail_id` int, `created_at` int
 - **note_to** (worker/notes.js): `note_id` int nn, `user_id` int nn, `seen_at` int =0; PRIMARY KEY (note_id, user_id)
 - **pan_runs** (worker/pancakes.js): `id` text PK, `user_id` int nn, `started` int nn, `level` int =0, `washed` int =0, `stars` int =0, `base` int =0, `spare` int =0
-- **polls**, **poll_votes**, **poll_ideas** — от убранного опроса (29.11.2026, docs/retired.md): данные остались в D1, кодом не используются и не создаются.
 - **postcards** (worker/postcards.js): `id` int PK auto, `token` text UNIQUE nn, `design` text nn, `greet` text, `msg` text, `from_uid` int nn, `from_name` text, `to_name` text, `to_email` text nn, `to_uid` int, `lang` text, `mail` text, `seen` int =0, `created_at` int nn
 - **postcard_block** (worker/postcards.js): `hash` text PK, `at` int
-- **school_works** (⏹ не пишется с 28.12.2026, данные остаются): `id` int PK auto, `user_id` int nn, `lesson` int nn, `img` text nn, `note` text, `status` text ='wait', `comment` text, `created_at` int, `checked_at` int, `seen` int =1; + `comment_tr` text, `course` text ='water'
 - **shift_runs** (worker/shift.js): `id` text PK, `user_id` int nn, `started` int nn, `min` int nn, `done` int =0
 - **study_progress** (worker/study.js): `user_id` int PK, `state` text, `updated_at` int
 - **titos** (worker/titos.js): `user_id` int PK, `level` int =0, `coffee` int =10, `coffee_at` int =0, `drink_at` int =0, `sleep` int =0, `run` int =0, `found` text ='[]', `started` int =0, `bugs` text ='[]', `sell_day` text ='', `sell_n` int =0, `legacy` int =0; + `sort_lv` int =0, `sort_run` text ='', `bugs_run` int =0']
@@ -93,47 +91,43 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **room_visits** (worker/visits.js): `owner_id` int nn, `user_id` int nn, `home` text =\'living\', `at` int, `act` text =\'\', `act_n` int =0; PRIMARY KEY (owner_id, user_id)
 - **out_clicks** (worker/week.js): `id` int PK auto, `day` text nn, `ts` int, `vid` text, `target` text, `path` text, `href` text
 
-## Ключи meta (75)
+## Ключи meta (82)
 
 Таблица `meta (key, value)`. Ключ → где используется.
 
 - `admin_email_off` — worker/index.js
-- `lang_closed` — worker/langs.js (закрытые языки, JSON-список)
 - `admin_ids` — worker/index.js
-- `admin_pin` — worker/media.js, worker/index.js
+- `admin_pin` — worker/index.js, worker/media.js
 - `advent_adv_v1` — worker/index.js
 - `advent_mail_n:` — worker/auth.js, worker/mail.js, worker/wl-holidays.js
 - `anon_names_v1` — worker/index.js
 - `atag_colors` — worker/index.js
 - `avis_level` — worker/avis.js
-- `backup_seen` — worker/media.js, worker/index.js
-- `backup_token` — worker/media.js, worker/index.js
-- `blog_ideas` — ⏹ не используется с 28.12.2026
-- `blog_salt` — worker/media.js, worker/index.js
-- `blog_schema_ver` — ⏹ не используется с 28.12.2026
-- `blog_strict` — ⏹ не используется с 28.12.2026
-- `blog_tags_v1` — ⏹ не используется с 28.12.2026
+- `backup_seen` — worker/index.js, worker/media.js
+- `backup_token` — worker/index.js, worker/media.js
+- `blog_salt` — worker/index.js, worker/media.js
+- `brew_resume_v1` — worker/index.js
 - `buttons_backfill` — worker/index.js
 - `chplan_blank12` — worker/challenge-days.js
 - `chplan_oct` — worker/challenge-days.js
 - `chplan_v4` — worker/challenge-days.js
-- `courier_src` — ⏹ не используется с 28.12.2026
-- `courier_used` — ⏹ не используется с 28.12.2026
 - `cron_at` — worker/index.js
 - `dev_last_mail` — worker/auth.js
 - `drop_my_games` — worker/index.js
 - `gemini_key` — worker/media.js, worker/translate.js
 - `github_size` — worker/index.js
-- `health_log` — worker/index.js
+- `health_log` — worker/index.js, worker/telegram.js
 - `health_mail_at` — worker/index.js
 - `health_mail_day` — worker/index.js
 - `health_week_day` — worker/index.js
 - `inbox_` — worker/index.js
 - `index_base` — worker/index.js
+- `kit_form` — worker/index.js
+- `lang_closed` — worker/langs.js
 - `mail_n:` — worker/mail.js, worker/wl-holidays.js
 - `mail_salt` — worker/wl-holidays.js
 - `mail_secret` — worker/mail.js, worker/postcards.js
-- `media_backup` — worker/media.js, worker/index.js
+- `media_backup` — worker/index.js, worker/media.js
 - `new_seen` — worker/flock-news.js, worker/index.js
 - `pc_mail_n:` — worker/mail.js, worker/postcards.js, worker/wl-holidays.js
 - `pc_mail_n:*` — worker/postcards.js
@@ -141,33 +135,45 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - `pick_post` — worker/index.js
 - `pick_price_11` — worker/index.js
 - `pick_user` — worker/index.js
-- `pin_fail` — worker/media.js, worker/index.js
+- `pin_fail` — worker/index.js, worker/media.js
 - `potfail_v2` — worker/index.js
 - `price_level` — worker/index.js
 - `prices_v1` — worker/index.js
 - `r2_size` — worker/index.js
 - `rc_fail:*` — worker/index.js
 - `recovery_at` — worker/index.js
-- `recovery_hash` — worker/media.js, worker/index.js
+- `recovery_hash` — worker/index.js, worker/media.js
 - `req_closed` — worker/index.js
 - `restock_day` — worker/index.js
 - `restock_last` — worker/index.js, worker/week.js
 - `rules` — worker/index.js, worker/postcards.js
 - `rules_x3` — worker/index.js
 - `schema_ver` — worker/index.js
-- `sections_news` — ⏹ не используется с 28.12.2026
-- `sections_v2` — ⏹ не используется с 28.12.2026
 - `site_pause` — worker/pause.js, worker/week.js
-- `site_pause_at` — worker/analytics.js, worker/pause.js, worker/week.js
+- `site_pause_at` — worker/analytics.js, worker/dash.js, worker/pause.js, worker/week.js
 - `sketchbook` — worker/index.js
 - `starter_box_v1` — worker/index.js
 - `stock_new_sig` — worker/index.js
+- `sub_n:` — worker/index.js
 - `t:` — worker/english-page.js, worker/nederlands-page.js, worker/norsk-page.js
+- `tg_chat` — worker/media.js, worker/telegram.js
+- `tg_checks` — worker/tg-norsk.js
+- `tg_code` — worker/media.js, worker/telegram.js
+- `tg_day` — worker/telegram.js
+- `tg_err_at` — worker/telegram.js
+- `tg_menu` — worker/telegram.js
+- `tg_news` — worker/tg-norsk.js
+- `tg_no` — worker/tg-norsk.js
+- `tg_q` — worker/tg-norsk.js
+- `tg_trends_keep` — worker/telegram.js
+- `tg_uid` — worker/index.js
+- `tg_upd` — worker/telegram.js
+- `tg_want` — worker/telegram.js
+- `tg_words` — worker/tg-norsk.js
 - `titos_pot_n` — worker/titos.js
 - `unit` — worker/index.js
 - `users_total` — worker/auth.js, worker/index.js
-- `v2_guides_base` — worker/index.js
-- `visit_salt` — worker/media.js, worker/auth.js, worker/index.js
+- `visit_salt` — worker/auth.js, worker/index.js, worker/media.js
 - `wl_gift:` — worker/wl-holidays.js
 - `wl_mail_n:` — worker/mail.js, worker/wl-holidays.js
 - `works_total` — worker/index.js

@@ -9,7 +9,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `worker/artpill.js` (10K) — «Art-Pill by Polly» (/art-pill/, site/assets/artpill.js, docs/artpill.md): скетчбуки ИИ по: ARTPILL_VERSIONS, BOOKS_MAX, ARTPILL_TABLES, bookOut, artpillDrop, artpillApi, artpillExport
 - `worker/auth.js` (24K) — Вход с паролем (этап 12): регистрация, вход по почте или нику, смена и сброс пароля, «выйт: FUNNELS, ADVENT_DAY_MAX, DUMMY, ITER, AUTH_ALTER, AUTH_TABLES, rows, failAll, hashPw, ipKey, lockedAny, normEmail
 - `worker/avis.js` (84K) — «Morgenavis» — личная утренняя газета на норвежском для Алины (/norsk/avis/, docs/site.md : PICK, READ, FEEDS, LEVELS, SEC, TRC, wrap, article, tag, feed, state, decode
-- `worker/brew.js` (8K) — Кабинет зельевара — главная игра птички (docs/brew.md): BREW_INT, BREW_RANGE, BREW_RULES, BREW_TABLES, brewVisible, kindsOf, levelOf, slotsOf, stateOf, brewApi
+- `worker/brew.js` (27K) — Кабинет зельевара — главная игра птички (docs/brew.md): BAD, ORDER, DROP_GROUP, ELEM, NIGHT, BREW_ALTER, brewVisible, kindsOf, slotsOf, levelOf, brewDrop, canonStr
 - `worker/cards.js` (47K) — Коллекционные карточки за пуговки (docs/cards.md): каждая — в одном экземпляре на весь сай: DAY, RARITY, DESC, SEL, TRADE_N, CARD_ALTER, listOut, sets, tradeDays, round5, statsOf, asset
 - `worker/challenge-days.js` (34K) — План тем челленджа в D1 (этап 3, docs/challenge.md «Подбор тем»): таблица challenge_days, : BLANK_FROM, FIRST, BANK_TAGS, COLS, ITEMS, LAST, rigaToday, toRow, bankSync, daysIn, ensureMonth, pad
 - `worker/challenge-plan.js` (27K) — Подбор тем челленджа (этап 3, docs/challenge.md «Подбор тем»): план месяца по правилам.: RELAX, BW_GROUPS, MIN_DE, WORD_DAYS, BDAY, CH_DEFAULTS, dayNum, rngFor, hueGap, keyOfNum, pickW, poolOf
@@ -20,7 +20,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `worker/flock.js` (10K) — «Все птички» (/flock/) и пёрышки комнат (этап 13 Б+В, docs/flock.md).: BIRD, PER, COLS, SORTS, FLOCK_ALTER, FLOCK_TABLES, ownerOf, stateOf, featherNews, flockApi
 - `worker/garden.js` (42K) — Огород птички (этап 22, /garden/, site/assets/garden.js, docs/bird.md «Огород»): грядки, с: TIER, CROPS, SIMPLE, FORMS, NOSALE, DAY, out, addXp, fnv, bedOk, needMs, grown
 - `worker/guides.js` (5K) — Кабинет → «📘 Книги» (site/assets/guides-admin.js, docs/admin.md): Алина сама добавляет кни: KEY, GUIDES_ALTER, out, isBook, cut, guidesList, bookOut, okUrl, guidesApi
-- `worker/index.js` (311K) — Worker: site/, страницы через HTMLRewriter, /api, cron: RULES, BTN, STOCK, GIFT_KINDS, LEGEND, PLEVEL, url, prep, healthErr, award, run, btnOf
+- `worker/index.js` (312K) — Worker: site/, страницы через HTMLRewriter, /api, cron: RULES, BTN, STOCK, GIFT_KINDS, LEGEND, PLEVEL, url, prep, healthErr, award, run, btnOf
 - `worker/kit.js` (3K) — «Новости от Полли» → Kit (kit.com, бывший ConvertKit; решение Алины 28.11.2026): адрес из : KIT_ALTER, KIT_FORM, kitAdd, kitFormOf, kitSync
 - `worker/kitchen.js` (10K) — Кухня птички: книга рецептов (этап 89, docs/bird.md «Кухня: книга рецептов»): RECIPES, DISH_GAMES, LATE, HOUR, PERFECT, KITCHEN_BOOL, recipes, rowOf, state, settle, cropOf, effectOf
 - `worker/langs.js` (5K) — Закрытые языки сайта (docs/admin.md «Закрытые языки»): LANGS, LANG_TABLES, closedLangs, openFor, langAdminApi, langGate
@@ -36,7 +36,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `worker/norsk.js` (13K) — Личный учебник норвежского (букмол) A1–C2 (/norsk/, docs/site.md «Учебник норвежского») — : AUDIO, LOCKED, MAX, NORSK_NICKS, TTS_VOICE, POST_PARTS, tts, page, wav, readState, norskOk, postMerge
 - `worker/notebook.js` (5K) — 📒 Блокнот в учебниках (/study/, /english/, /norsk/, /nederlands/; docs/site.md «Блокнот в : BOOKS, NOTEBOOK_TABLES, cleanPage, metaOf, notebookApi
 - `worker/notes.js` (11K) — 📣 Рассылка (10.11.2026, docs/bird.md «Рассылка»): сообщение от Алины на 3 языках (+ файл д: NOTE_FILE_MAX, LANGS, SITE, NOTE_ALTER, NOTE_TABLES, audWhere, fileOut, pickL, audIds, audRange, noteHistory, noteNews
-- `worker/pancakes.js` (12K) — «Блинная Полли» (/pancakes/, site/assets/pancakes.js, docs/games.md): Полли печёт блины жи: PAN_UPS, TOP, PAN_ALTER, PAN_BADGES, PAN_COND, PAN_INT, today, upsOf, price, pancakesApi
+- `worker/pancakes.js` (13K) — «Блинная Полли» (/pancakes/, site/assets/pancakes.js, docs/games.md): Полли печёт блины жи: PAN_UPS, TOP, PAN_ALTER, PAN_BADGES, PAN_COND, PAN_INT, today, upsOf, price, pancakesApi
 - `worker/pause.js` (3K) — ⏸ Пауза сайта (docs/admin.md «Пауза»): meta site_pause = '1' — посетители на любой страниц: TTL, pauseOn, pauseApi, pauseGate
 - `worker/pins.js` (4K) — Кабинет → 📌 Пины (site/assets/posts-admin.js): POST /api/admin/pin-text — Gemini смотрит н: KIND, SCHEMA, pinTextApi
 - `worker/postcards.js` (19K) — 💌 Открытки /postcards/ (docs/postcards.md): вошедшая птичка выбирает открытку, пишет пару : SITE, URLISH, PAGE, POSTCARD_INT, POSTCARD_RANGE, POSTCARD_RULES, normEmail, hex, cleanName, langOf, leftToday, sign
@@ -65,7 +65,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/about-admin.js` (6K) — Кабинет → «📮 Вопросы из чата» (admin.js открывает PPAboutAdmin.mount(main)): вопросы, кото: PPAboutAdmin, ERR, LANG, TABS, mount
 - `site/assets/about-desk.js` (52K) — «Стол Алины» на /about-me/ (docs/site.md): пиксельная картинка site/images/about/desk.webp: PAGE, SKIN, PAINT, rnd, box
 - `site/assets/account.js` (43K) — вход в шапке, меню аккаунта, обязательный ник, `html.is-admin`: PPDevH, PPWhoP, PPWho, ALINA_MAIL, IN_APP
-- `site/assets/admin.js` (228K) — кабинет /admin/ (все разделы): PPGiftDialog, PPAud, BADGE_COND, ADMIN_GROUPS, ADMIN_SECTIONS
+- `site/assets/admin.js` (233K) — кабинет /admin/ (все разделы): PPGiftDialog, PPAud, BADGE_COND, ADMIN_GROUPS, ADMIN_SECTIONS
 - `site/assets/advent-admin.js` (31K) — кабинет → 🎄 Адвент: план окошек: PPAdventAdmin, FILE_MAX, ADV_SP, fthumb, advSet
 - `site/assets/advent.js` (18K) — адвент /advent/: отсчёт, окошки: FIR, LATE, HOUSES, inside, win
 - `site/assets/artpill-claude.js` (50K) — «Art-Pill by Polly»: скетчбук Claude — страницы с первой по последнюю (docs/artpill.md): PP_ARTPILL_CLAUDE, FIRST, SECOND, THIRD
@@ -75,6 +75,11 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/bird-card.js` (14K) — карточка «Моя птичка» (сторис) и ссылка /flock/?bird=: PPBirdCard, GOLD, CSS, RING, rnd
 - `site/assets/birds.js` (57K) — птички: внешность из id, спрайты, вещи и подарки (`PPBirds`): PPBirds, SPECIAL_HATS, HD_ITEMS, HATS, hdHat
 - `site/assets/brew-bird.js` (17K) — Крупная детальная птичка пользователя для кабинета зельевара (docs/brew.md): PPBrewBird, PUPIL, paste, blush, eye
+- `site/assets/brew-book.js` (10K) — Кабинет зельевара (docs/brew.md), часть «Котёл»: книга рецептов на тумбочке (PPBrewUI.book: PPBrewUI, book, shelf, lock
+- `site/assets/brew-cauldron.js` (33K) — Кабинет зельевара (docs/brew.md), часть «Котёл»: окна поверх комнаты — сумка, котёл (закла: PPBrewKit, PPBrewUI, GEN, NOUN, COLORS
+- `site/assets/brew-games.js` (18K) — Кабинет зельевара, часть Г (docs/brew.md): доска игр — «игровой автомат» внутри комнаты: PPBrewUI, GAMES, BTN, ICO, tone
+- `site/assets/brew-icons.js` (26K) — Кабинет зельевара (docs/brew.md): пиксельные иконки 16×16 всех ингредиентов (те же id и по: PPBrewIcons, INFO, SEASONS, draw, icon
+- `site/assets/brew-music.js` (17K) — Музыка кабинета зельевара (docs/brew.md → «Музыка»): свой ретро-чиптюн на WebAudio, без фа: PPBrewMusic, SONGS, JING, KEY, tone
 - `site/assets/brew-pix.js` (7K) — Пиксельный набор кабинета зельевара (docs/brew.md): общая палитра нового стиля, сетка «пик: PPPix, INK, DIG, BAYER, mix
 - `site/assets/brew-room.js` (31K) — Кабинет зельевара — главный экран игры птички (docs/brew.md): PPBrewRoom, SLOT, bag, cauldron, glow
 - `site/assets/broadcast-admin.js` (14K) — Кабинет → «📢 Рассылка» (admin.js открывает PPBroadcast.mount(main)): «кому» (все / новые /: PPAud, PPBroadcast, ERR, AUD, KEY
@@ -96,7 +101,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/extra-palettes.js` (86K) — палитры ЭКСТРА (build.py): EXTRA_PALETTES
 - `site/assets/feathers.js` (5K) — Пёрышки комнаты (этап 13 В, docs/flock.md): полоска под комнатой в профиле /bird/.: PPFeathers, lv1, fall, mount, post
 - `site/assets/flock-list.js` (8K) — «Все птички» — /flock/ (этап 13 Б, docs/flock.md): «В стае N птичек», поиск по нику, «🎲 Сл: SORTS, card, load, check
-- `site/assets/flock-news.js` (19K) — Новости стаи (этап 13 Г, docs/flock.md): лента /flock/news/ и 3 строки на главной над сцен: PPFlockNews, BADGES, BTN, PACK, prof
+- `site/assets/flock-news.js` (20K) — Новости стаи (этап 13 Г, docs/flock.md): лента /flock/news/ и 3 строки на главной над сцен: PPFlockNews, BADGES, BTN, PACK, prof
 - `site/assets/flock.js` (142K) — стая: сцена canvas, локации, действия, предметы: PPFlockDebug, TREE, EVENTS, ORN_C, rnd
 - `site/assets/freebies.js` (14K) — freebies/ (docs/freebies.md): календари и заставки (+ скрытые списки «30-day story» — толь: MON
 - `site/assets/games-hub.js` (2K) — Хаб «Играть» (/games/, этап 14 В): вошедшим — готовность на карточках из GET /api/today («: set, dur
@@ -138,7 +143,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/shift.js` (30K) — «Смена с Полли» (/shift/, этап 29, docs/rooms.md): таймер работы вместе с Полли в её кабин: IMG, STOP, RANKS, sleep, anim
 - `site/assets/site-edit.js` (24K) — режим «✏️ Править страницу» (админ): PPEdit, PRE, TPL, drawText, override
 - `site/assets/site.js` (18K) — меню, шапка «влезает», лайтбокс галерей, /api/hit, `[data-profile]`: PPStay, PPOut, again, narrow, open
-- `site/assets/sketch-wall.js` (88K) — стена работ, вход, загрузка, бейджи, профиль /bird/, сумка: PPProfile, SPECIAL, COL, MTHEMES, bagInto
+- `site/assets/sketch-wall.js` (91K) — стена работ, вход, загрузка, бейджи, профиль /bird/, сумка: PPProfile, SPECIAL, COL, MTHEMES, bagInto
 - `site/assets/sketchbook.js` (15K) — Скетчбук /sketchbook/ (docs/site.md): вкладки-тетрадки, просмотр картин, число картин на о: tabs, select, fromHash, panel, recount
 - `site/assets/spectral.min.js` (12K) — 
 - `site/assets/tarot-admin.js` (11K) — Кабинет → «🃏 Таро» (только админ; admin.js открывает PPTarotAdmin.mount(main)): PPTarotAdmin, FREE_MAX, KEY, CSS, paras
