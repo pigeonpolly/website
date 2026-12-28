@@ -32,10 +32,17 @@ const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'tg-')); fs.writeFi
   // темы для Substack: следующим запуском, один раз; сбой — третья попытка без Gemini
   const T = { posts: [{ t: 'A <b>', u: 'https://x.y/"a', likes: 5, talk: 1 }], searches: ['q'], topics: [{ t: 'T', a: 'a', q: 'q', w: 'w' }], keep: { seen: ['u'] } }; const asked = [];
   h.trends = async o => { asked.push(o.noAi); if (!o.noAi) throw new Error('ai'); return T; };
-  calls.length = 0; for (let i = 0; i < 2; i++) await assert.rejects(tgCron(env, h)); await tgCron(env, h); await tgCron(env, h);
-  assert.deepEqual(asked, [false, false, true]); assert.equal(calls.length, 1); assert(calls[0][1].text.includes('A &lt;b&gt;') && calls[0][1].text.includes('&quot;a')); assert.equal(meta.tg_trends, calls[0][1].text);
-  await msg('/trends'); assert.equal(calls[0][1].text, meta.tg_trends);
-  set('2027-01-11T07:05:00Z'); fail = 'sendMessage'; for (let i = 0; i < 6; i++) await assert.rejects(tgCron(env, h)); calls.length = 0; await tgCron(env, h); assert.equal(calls.length, 0); fail = '';
+  const at = m => set(new Date(Date.parse('2027-01-10T04:20:00Z') + m * 60000).toISOString());
+  at(0); calls.length = 0; await tgCron(env, h); assert.equal(asked.length, 0); // сами не приходят
+  await msg('/trends'); assert.equal(calls.length, 1); assert.equal(errs.splice(0).length, 1); // сбой: ждём cron
+  await msg('/trends'); assert(calls[0][1].text.startsWith('Уже')); calls.length = 0; await tgCron(env, h); assert.equal(asked.length, 1);
+  at(15); await assert.rejects(tgCron(env, h)); at(30); await tgCron(env, h); at(45); await tgCron(env, h);
+  assert.deepEqual(asked, [false, false, true]); assert.equal(calls.length, 1); assert(calls[0][1].text.includes('A &lt;b&gt;') && calls[0][1].text.includes('&quot;a')); assert(!meta.tg_want);
+  h.trends = async () => T; await msg('/trends'); assert.equal(calls.length, 2); assert(!meta.tg_want);
+  // недели: через Новый год, незаконченная помечена, понедельник — только целые
+  const wk = async d => { set(d); await msg('/stats'); return calls[0][1].text; };
+  let W = await wk('2027-01-05T10:00:00Z'); assert(W.includes('идёт') && W.includes('4–10 янв'), W); W = await wk('2027-01-04T10:00:00Z'); assert(!W.includes('идёт') && W.includes('28 дек–3 янв'), W);
+  set('2027-01-11T07:05:00Z'); fail = 'sendMessage'; for (let i = 0; i < 3; i++) await assert.rejects(tgCron(env, h)); calls.length = 0; await tgCron(env, h); assert.equal(calls.length, 0); fail = '';
   assert.equal(errs.length, 0, errs.join());
   // ---------- норвежский ----------
   const st = () => JSON.parse(db.prepare('SELECT state FROM norsk_progress').get().state), rows = () => calls.find(c => c[0] === 'sendMessage')[1].reply_markup.inline_keyboard, upd = { n: 1 };

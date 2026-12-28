@@ -1,4 +1,4 @@
-// 🕊 Личный Telegram-бот Алины «Polly's Post» (docs/admin.md «Telegram-бот»): утром — сводка по сайту и темы для Substack (worker/trends.js), команды /stats /trends /errors.
+// 🕊 Личный Telegram-бот Алины «Polly's Post» (docs/admin.md «Telegram-бот»): утром — сводка по сайту, норвежский (worker/tg-norsk.js), по команде /trends — темы для Substack (worker/trends.js).
 // Ключ — секрет Cloudflare TELEGRAM_BOT_TOKEN. Бот слушает только один чат (meta tg_chat): его привязывает одноразовая ссылка из кабинета → «🕊 Telegram».
 // POST /api/tg/hook — вебхук Telegram (заголовок с секретом); GET/POST /api/admin/tg — кабинет; tgCron — каждые 15 минут, пишет раз в сутки после 6:00 по Риге.
 import { makeNorsk } from './tg-norsk.js'; // 🇳🇴 слова, новость и вопрос дня
@@ -36,21 +36,26 @@ const word = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 &&
 const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 const wd = d => WD[new Date(d + 'T12:00:00Z').getUTCDay()], dm = d => `${Number(d.slice(8))} ${MON[Number(d.slice(5, 7)) - 1]}`;
 export async function statsText(env, h) {
-  const day = plus(riga(Date.now()), -1), t = Date.now() / 1000;
+  const day = plus(riga(Date.now()), -1), t = Date.now() / 1000, dow = (new Date(day + 'T12:00:00Z').getUTCDay() + 6) % 7, mon = plus(day, -dow); // mon — понедельник недели, в которой был вчерашний день
   const one = async (sql, ...a) => Number((await env.DB.prepare(sql).bind(...a).first())?.n) || 0, all = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results;
   const [days, src, seen, birds, com, wait] = await Promise.all([
-    all('SELECT day, COUNT(DISTINCT vid) AS n FROM visits WHERE day >= ? AND day <= ? GROUP BY day', plus(day, -7), day),
+    all('SELECT day, COUNT(DISTINCT vid) AS n FROM visits WHERE day >= ? AND day <= ? GROUP BY day', plus(mon, -35), day),
     all("SELECT src, COUNT(DISTINCT vid) AS n FROM visits WHERE day = ? AND entry = 1 AND src IS NOT NULL AND src != '' GROUP BY src ORDER BY n DESC LIMIT 5", day),
     all('SELECT DISTINCT path, vid FROM visits WHERE day = ? LIMIT 20000', day),
     one('SELECT COUNT(*) AS n FROM users WHERE created_at > ?', t - 86400),
     one('SELECT COUNT(*) AS n FROM blog_comments WHERE created_at > ?', t - 86400).catch(() => 0),
     one("SELECT COUNT(*) AS n FROM blog_comments WHERE status = 'pending'").catch(() => 0)]);
   const N = Object.fromEntries(days.map(x => [x.day, x.n])), v = N[day] || 0, prev = [7, 6, 5, 4, 3, 2, 1].map(i => N[plus(day, -i)] || 0), avg = Math.round(prev.reduce((a, b) => a + b, 0) / 7), diff = v - avg;
+  const weeks = [35, 28, 21, 14, 7, 0].map(i => { // пн–вс; за неделю — сумма посетителей по дням (хеш посетителя меняется каждые сутки)
+    const a = plus(mon, -i), b = plus(a, 6), m = d => MON[Number(d.slice(5, 7)) - 1].slice(0, 3);
+    return [`${Number(a.slice(8))}${m(a) === m(b) ? '' : ' ' + m(a)}–${Number(b.slice(8))} ${m(b)}`, [0, 1, 2, 3, 4, 5, 6].reduce((n, k) => n + (N[plus(a, k)] || 0), 0)];
+  });
+  while (weeks.length > 1 && !weeks[0][1]) weeks.shift(); // до начала статистики
   const secs = new Map(); // разделы: языки вместе, человек в разделе — один раз
   for (const x of seen) { const k = h.secName(x.path); if (!secs.has(k)) secs.set(k, new Set()); secs.get(k).add(x.vid); }
   const top = [...secs].map(([k, s]) => [k, s.size]).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const L = [`🕊 <b>Сайт вчера</b> · ${wd(day)}, ${dm(day)}`, `👀 <b>${v} ${word(v, 'посетитель', 'посетителя', 'посетителей')}</b>\n${diff > 0 ? `📈 на ${diff} больше обычного` : diff < 0 ? `📉 на ${-diff} меньше обычного` : '➖ как обычно'} (${avg})`,
-    '📅 <b>По дням</b>\n' + bars([6, 5, 4, 3, 2, 1, 0].map(i => { const d = plus(day, -i); return [`${wd(d)} ${d.slice(8)}`, N[d] || 0, i ? '' : ' ←']; }), 5)];
+    '📅 <b>По неделям</b>\n' + bars(weeks, 12) + (dow < 6 ? '\n<i>Последняя неделя ещё идёт</i>' : '')];
   if (src.length) L.push('🚪 <b>Откуда пришли</b>\n' + bars(src.map(x => [x.src[0].toUpperCase() + x.src.slice(1), x.n]), 16));
   if (top.length) L.push('🖼 <b>Что смотрели</b>\n' + bars(top, 16));
   const more = [birds && `🐦 Новых птичек: <b>${birds}</b>`, com && `💬 Новых комментариев: <b>${com}</b>`, wait && `⏳ Ждут проверки: <b>${wait}</b>`].filter(Boolean);
@@ -73,11 +78,19 @@ export function trendsText(d, day) {
   if (!d.topics.length) L.push('Темы сегодня придумать не получилось, но данные выше свежие.');
   return L.join('\n\n');
 }
-async function trendsStep(env, h, chat, st) { // своим запуском после сводки; третья попытка — без Gemini, только данные
-  st.tt = (st.tt || 0) + 1; await h.setMeta('tg_day', JSON.stringify(st));
-  const d = await h.trends({ last: J(await h.getMeta('tg_trends_keep'), {}), noAi: st.tt >= 3 }), text = trendsText(d, st.day);
-  await say(env, chat, text);
-  st.trends = 1; await h.setMeta('tg_day', JSON.stringify(st)); await h.setMeta('tg_trends_keep', JSON.stringify(d.keep)); await h.setMeta('tg_trends', text);
+// только по команде /trends: просьба — в meta tg_want; сорвалось (Gemini занят, Telegram не дождался) — cron доделывает, третья попытка без Gemini
+const WANT_WAIT = 7 * 60000;
+async function trendsStep(env, h, chat, n) {
+  await h.setMeta('tg_want', JSON.stringify({ at: Date.now(), n }));
+  const d = await h.trends({ last: J(await h.getMeta('tg_trends_keep'), {}), noAi: n >= 3 });
+  await say(env, chat, trendsText(d, riga(Date.now())));
+  await h.setMeta('tg_want', ''); await h.setMeta('tg_trends_keep', JSON.stringify(d.keep));
+}
+async function trendsAsk(env, h, chat) {
+  if (J(await h.getMeta('tg_want'), null)) return say(env, chat, 'Уже собираю темы, скоро пришлю.');
+  await h.setMeta('tg_want', JSON.stringify({ at: Date.now(), n: 1 }));
+  await say(env, chat, '🔎 Смотрю, что читают и ищут. Обычно это минута-две.');
+  return trendsStep(env, h, chat, 1);
 }
 
 export async function tgCron(env, h) {
@@ -85,12 +98,14 @@ export async function tgCron(env, h) {
   const chat = await h.getMeta('tg_chat'), now = Date.now(), day = riga(now);
   if (!chat) return;
   if ((await h.getMeta('tg_menu')) !== SETUP) await setHook(env).then(() => setMenu(env, h)).catch(e => h.healthErr('telegram меню', e));
+  const want = J(await h.getMeta('tg_want'), null);
+  if (want && now - want.at > WANT_WAIT) {
+    if (want.n < 3) return trendsStep(env, h, chat, want.n + 1);
+    await h.setMeta('tg_want', ''); await say(env, chat, 'Собрать темы не получилось. Попробуйте /trends позже.');
+  }
   if (rigaHour(now) < HOUR) return;
   const s = J(await h.getMeta('tg_day'), {}), st = s.day === day ? s : { day, tries: 0 };
-  if (st.stats || st.tries >= 3) {
-    const hour = rigaHour(now), rest = st.trends || st.tt >= 3;
-    return rest || hour >= 10 ? no.cron(env, h, chat, day, hour, rest) : trendsStep(env, h, chat, st);
-  } // не вышло — ещё две попытки через 15 минут, сводка приходит один раз
+  if (st.stats || st.tries >= 3) return no.cron(env, h, chat, day, rigaHour(now), true); // не вышло — ещё две попытки через 15 минут, сводка приходит один раз
   st.tries++; await h.setMeta('tg_day', JSON.stringify(st));
   const err = await errorsText(h, Number(await h.getMeta('tg_err_at')) || 0);
   await say(env, chat, (await statsText(env, h)) + (err ? '\n\n' + err : ''), MORE);
@@ -107,7 +122,7 @@ async function onUpdate(env, h, u) {
     const c = J(await h.getMeta('tg_code'), null);
     if (!c || c.code !== code || Date.now() - c.at > TTL) return owner === chat ? say(env, chat, 'Бот уже подключён.\n\n' + HELP) : undefined;
     await h.setMeta('tg_code', ''); await h.setMeta('tg_chat', chat); await h.setMeta('tg_err_at', String(Date.now()));
-    return say(env, chat, `🕊 Курлык! Бот подключён и отвечает только вам.\nКаждое утро после ${HOUR}:00 — сводка по сайту и темы для Substack.\n\n${HELP}`);
+    return say(env, chat, `🕊 Курлык! Бот подключён и отвечает только вам.\nКаждое утро после ${HOUR}:00 — сводка по сайту.\n\n${HELP}`);
   }
   if (!owner || owner !== chat) return; // чужим не отвечаем
   if (u.update_id) { // Telegram повторил то же сообщение, пока мы думали; сверяем со списком, а не «больше последнего»: после недели тишины номера начинаются заново
@@ -120,7 +135,7 @@ async function onUpdate(env, h, u) {
   if (/^\/nyhet\b/.test(text)) { if (!(await no.sendNews(env, h, chat, day))) await say(env, chat, 'Сегодняшняя газета ещё не готова, новость придёт сама.'); return; }
   if (await no.text(env, h, chat, text, day)) return;
   if (/^\/stats\b/.test(text)) return say(env, chat, await statsText(env, h), MORE);
-  if (/^\/trends\b/.test(text)) return say(env, chat, (await h.getMeta('tg_trends')) || `Первые темы придут утром после ${HOUR}:00.`);
+  if (/^\/trends\b/.test(text)) return trendsAsk(env, h, chat);
   if (/^\/errors\b/.test(text)) return say(env, chat, (await errorsText(h, Date.now() - 86400000)) || '✅ За сутки ошибок нет.');
   return say(env, chat, HELP);
 }
