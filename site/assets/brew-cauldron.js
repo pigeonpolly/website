@@ -99,7 +99,7 @@
   .brw-ing{position:relative;display:grid;place-items:center;height:52px;border:0;padding:0;cursor:pointer;background:#FFF6DA;box-shadow:0 0 0 2px #2A1B2E,inset 0 -3px 0 #E8D6AE}
   .brw-ing:hover{background:#FFFBEA}.brw-ing:disabled{opacity:.35;cursor:default}
   .brw-ing i{position:absolute;right:2px;bottom:1px;font:800 11px/1 'Karla',sans-serif;font-style:normal;background:#2A1B2E;color:#FFF3A8;padding:1px 3px}
-  .brw-ing.sw::after{content:'';position:absolute;left:3px;top:3px;width:5px;height:5px;background:#EE7DB0;box-shadow:0 0 0 1px #2A1B2E}
+  .brw-ing.brw-sw::after{content:'';position:absolute;left:3px;top:3px;width:5px;height:5px;background:#EE7DB0;box-shadow:0 0 0 1px #2A1B2E}
   .brw-q{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;padding:6px;background:#3A2430;box-shadow:inset 0 0 0 2px #2A1B2E,inset 0 3px 0 #2A1B2E}
   .brw-q>em{color:#D9BE8E;font-style:normal;font-size:12px;align-self:center;padding-left:4px}
   .brw-step{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 4px;padding:4px;background:#F4E6C8;box-shadow:0 0 0 2px #2A1B2E}
@@ -197,7 +197,7 @@
       bagEl.querySelectorAll('.brw-ing').forEach(b => { const left = inv[b.dataset.id] - used(b.dataset.id); b.querySelector('i').textContent = left; b.disabled = left <= 0; });
     };
     for (const id of ids) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'brw-ing' + (I.sweet(id) ? ' sw' : ''); b.dataset.id = id; b.title = I.name(id); b.setAttribute('aria-label', I.name(id));
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'brw-ing' + (I.sweet(id) ? ' brw-sw' : ''); b.dataset.id = id; b.title = I.name(id); b.setAttribute('aria-label', I.name(id));
       b.append(icon(id, 32)); b.insertAdjacentHTML('beforeend', '<i></i>');
       b.onclick = () => {
         if (used(id) >= inv[id]) { api.say(t('noMore')); return; }
@@ -260,7 +260,7 @@
     // котёл сверху: чугунный край и дно; грязь — пятна по хэшу (сколько — по dirt)
     const bg = X.grid(W, H), iron = X.ramp('#4A4258');
     bg.rect(0, 0, W, H, '#6B4330');
-    bg.blob(48, 28, 46, 26, (tt, u, v, x, y) => { const d2 = u * u + v * v; return d2 > .8 ? bg.tone(iron, 1 - tt, x, y) : bg.tone(X.ramp('#3A3346'), .35 + (1 - d2) * .4, x, y); });
+    bg.blob(48, 28, 46, 26, (tt, u, v, x, y) => { const d2 = u * u + v * v; return d2 > .8 ? bg.tone(iron, 1 - tt, x, y) : bg.tone(X.ramp('#3A3346'), .3 + (1 - d2) * .18, x, y); });
     const dirt = new Uint8Array(W * H), cols = ['#6E7A3A', '#8A6A3A', '#5A6A2E', '#7A5A2E', '#9A8A4A'];
     let seed = 7 + (me.dirt || 0) * 13; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
     const spots = 14 + Math.min(30, (me.dirt || 0) * 2);
@@ -276,7 +276,7 @@
     const bgc = bg.canvas();
     const paint = () => {
       ctx.drawImage(bgc, 0, 0);
-      for (let i = 0; i < dirt.length; i++) if (dirt[i]) { const x = i % W, y = (i / W) | 0; ctx.fillStyle = (x + y) % 5 ? cols[dirt[i] - 1] : '#4A5A22'; ctx.fillRect(x, y, 1, 1); }
+      for (let i = 0; i < dirt.length; i++) if (dirt[i]) { const x = i % W, y = (i / W) | 0; ctx.fillStyle = X.bayer(x, y) < .8 ? cols[dirt[i] - 1] : '#4A5A22'; ctx.fillRect(x, y, 1, 1); }
       p.body.querySelector('.brw-bar em').style.width = ((1 - left / total) * 100).toFixed(1) + '%';
     };
     const rub = e => {
@@ -323,7 +323,7 @@
     p.body.innerHTML = `<div class="brw-bag"></div><div class="brw-row"><button type="button" class="brw-btn brw-go">${t('toCauldron')}</button></div>`;
     const el = p.body.querySelector('.brw-bag'); el.style.gridTemplateColumns = 'repeat(auto-fill,minmax(150px,1fr))';
     for (const id of ids) {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'brw-ing' + (I.sweet(id) ? ' sw' : ''); b.style.cssText = 'display:flex;gap:8px;justify-content:flex-start;padding:0 8px;height:44px;text-align:left;font:700 13px/1.1 Karla,sans-serif';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'brw-ing' + (I.sweet(id) ? ' brw-sw' : ''); b.style.cssText = 'display:flex;gap:8px;justify-content:flex-start;padding:0 8px;height:44px;text-align:left;font:700 13px/1.1 Karla,sans-serif';
       b.append(icon(id, 32)); b.insertAdjacentHTML('beforeend', `<span>${esc(I.name(id))}</span><i>${inv[id]}</i>`);
       // нажать — положить в котёл и открыть котёл
       b.onclick = () => { if (!steps.some(s => s[0] === id) && new Set(steps.map(s => s[0])).size < d.me.kinds) steps.push([id, 1]); p.close(); api.stir(900, () => cauldron(api, data())); };
