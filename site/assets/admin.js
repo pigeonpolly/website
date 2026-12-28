@@ -825,6 +825,14 @@
         row('Мест в шкафу на старте', num('brewSlots', R.brewSlots, D.brewSlots), String(D.brewSlots), '+1 место каждые ' + R.brewSlotsEvery + ' ур.'),
         row('Мыть котёл каждые … варок', num('brewWashEvery', R.brewWashEvery, D.brewWashEvery), String(D.brewWashEvery), 'тереть грязь пальцем или мышкой'),
         row('Опыт за каждое старое зелье', num('brewOldXp', R.brewOldXp, D.brewOldXp), String(D.brewOldXp), 'разовый перенос из старой Зельеварни (× редкость)'),
+        row('Шанс, что рецепт не выходит', num('brewFailPct', R.brewFailPct, D.brewFailPct) + ' %', D.brewFailPct + ' %', 'судьба рецепта, одна у всех; «шипит» и «сладкое в начале» — +15 %, стихии по порядку — −10 %'),
+        row('Неудач подряд до верного зелья', num('brewPity', R.brewPity, D.brewPity), String(D.brewPity), 'после стольких неудач следующее зелье выходит точно'),
+        row('Грязь за варку: обычное / редкое / неудача', num('brewDirt', R.brewDirt, D.brewDirt) + ' / ' + num('brewDirtRare', R.brewDirtRare, D.brewDirtRare) + ' / ' + num('brewDirtFail', R.brewDirtFail, D.brewDirtFail), `${D.brewDirt} / ${D.brewDirtRare} / ${D.brewDirtFail}`, 'сколько пятен на котле при мойке; редкое — эпическое и легендарное'),
+        row('Опыт за выпитое зелье', num('brewDrinkXp', R.brewDrinkXp, D.brewDrinkXp), String(D.brewDrinkXp), 'бутылочка из шкафа пропадает'),
+        row('Полка в шкаф: цена', num('brewShelfPrice', R.brewShelfPrice, D.brewShelfPrice) + ' 🔘', D.brewShelfPrice + ' 🔘', `× номер полки (1-я — ${R.brewShelfPrice}, 2-я — ${R.brewShelfPrice * 2}…), каждая +${R.brewShelfSlots} мест`),
+        row('Полок можно купить', num('brewShelfMax', R.brewShelfMax, D.brewShelfMax), String(D.brewShelfMax), '0 — нельзя'),
+        row('Крыса Лариса: с уровня', num('brewLarisaLevel', R.brewLarisaLevel, D.brewLarisaLevel) + ' ур.', D.brewLarisaLevel + ' ур.', 'пока нанята, котёл мыть не нужно'),
+        row('Крыса Лариса: дней / цена', num('brewLarisaDays', R.brewLarisaDays, D.brewLarisaDays) + ' дн. / ' + num('brewLarisaPrice', R.brewLarisaPrice, D.brewLarisaPrice) + ' 🔘', `${D.brewLarisaDays} дн. / ${D.brewLarisaPrice} 🔘`, 'нанять ещё раз — дни прибавляются'),
       ])}
       ${box('🚆 Игра «Поезд Полли»', [
         row(`<label class="adm-r-chk"><input type="checkbox" data-r="trainOn"${R.trainOn ? ' checked' : ''}> Давать пуговки за игру</label>`, 'за станцию ' + pct('trainLevelPct') + ` → сейчас ${btnPct(R.trainLevelPct)} 🔘`, D.trainLevelPct + ' %', 'станции 1–10 — столько, 11–20 — вдвое и т. д.; каждая станция каждого языка платит раз в сутки'),
