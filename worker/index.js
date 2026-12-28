@@ -31,7 +31,7 @@ import { notebookApi, NOTEBOOK_TABLES } from './notebook.js'; // 📒 блокн
 import { artpillApi, artpillDrop, artpillExport, ARTPILL_TABLES } from './artpill.js'; // «Art-Pill by Polly»: скетчбуки ИИ и отзывы (docs/artpill.md)
 import { trainApi, TRAIN_TABLES, TRAIN_ALTER, TRAIN_RULES, TRAIN_RANGE, TRAIN_INT, TRAIN_BADGES, TRAIN_COND, TRAIN_ITEMS } from './train.js'; // «Поезд Полли» (docs/games.md)
 import { pancakesApi, PAN_TABLES, PAN_ALTER, PAN_RULES, PAN_RANGE, PAN_INT, PAN_BADGES, PAN_COND } from './pancakes.js'; // «Блинная Полли» (docs/games.md)
-import { brewApi, BREW_TABLES, BREW_RULES, BREW_RANGE, BREW_INT } from './brew.js'; // кабинет зельевара — главная игра птички (docs/brew.md)
+import { brewApi, brewDrop, dropOf, BREW_TABLES, BREW_RULES, BREW_RANGE, BREW_INT } from './brew.js'; // кабинет зельевара — главная игра птички (docs/brew.md)
 import { gardenApi, gardenDrop, gardenNews, GARDEN_TABLES, GARDEN_ALTER, GARDEN_RULES, GARDEN_RANGE, GARDEN_INT, GARDEN_BOOL, GARDEN_SEASONS } from './garden.js'; // огород птички (этап 22, docs/bird.md «Огород»)
 import { pauseGate, pauseApi } from './pause.js'; // ⏸ пауза сайта: «Ведутся работы» для всех, кроме админа (docs/admin.md)
 import { runesApi } from './runes.js'; // 🔮 Руны в кабинете — только админ (docs/admin.md «Руны»)
@@ -1097,8 +1097,12 @@ async function award(env, uid, kind, ref, amount) {
     const R2 = dish && dish.t === 'seed' ? { ...RULES, gardenDropPct: Math.min(100, RULES.gardenDropPct * (1 + dish.pct / 100)) } : RULES;
     await gardenDrop(env, uid, kind, R2, rigaDay()).catch(e => console.error('seed', e)); // иногда — семечко для огорода (этап 23)
   }
+  if (amount > 0) await ingDrop(env, uid, kind, ref);
   return amount + extra;
 }
+// ингредиенты за всё (кабинет зельевара, этап Г): шанс выпасть ингредиенту сезона в users.inv — worker/brew.js brewDrop; пуговки не меняет
+const ingDrop = (env, uid, kind, ref) => brewDrop(env, uid, kind, String(ref), RULES, { isAdmin: u => isAdmin(u, env), season: seasonNow, pool: s => [SEASON_ING[s] || ING, SWEET], day: rigaDay, now })
+  .catch(e => { healthErr(env, 'ingDrop', e); return null; });
 const SEED_GAMES = ['game', 'potion', 'pan', 'titos', 'shift']; // награды игр, за которые может выпасть семечко (и жуки Титоса — в stamp)
 // пуговки за бейджи: за каждый уровень серии и особый бейдж — один раз (в том числе за полученные раньше)
 async function awardBadges(env, uid, best, badges) {
@@ -1797,10 +1801,10 @@ async function route(req, env, url) {
   if (p.startsWith('/api/wl-mail') || p === '/api/admin/wl-holiday') { const r = await wlMailApi(req, env, url, wlHelpers(env)); if (r) return r; }
   if (p === '/api/birds' || p === '/api/feathers' || p === '/api/feather') { const r = await flockApi(req, env, url, flockHelpers(env)); if (r) return r; }
   if (p === '/api/top' && url.searchParams.get('g')) { const r = await topApi(req, env, url, { json, fail, currentUser, avatarOf }); if (r) return r; }
-  if (p === '/api/brew' || p.startsWith('/api/brew/')) { const r = await brewApi(req, env, url, { json, fail, currentUser, needUser, isAdmin: u => isAdmin(u, env), rules: () => RULES, now, invOf, season: seasonNow }); if (r) return r; }
-  if (p === '/api/pancakes' || p.startsWith('/api/pancakes/')) { const r = await pancakesApi(req, env, url, { ...cardHelpers(env), unit: () => gameUnit(env), btnOf, avatarOf, randomHex, now, top: (uid, n) => topScore(env, 'pan', uid, n),
+  if (p === '/api/brew' || p.startsWith('/api/brew/')) { const r = await brewApi(req, env, url, { json, fail, currentUser, needUser, isAdmin: u => isAdmin(u, env), rules: () => RULES, now, invOf, season: seasonNow, day: rigaDay }); if (r) return r; }
+  if (p === '/api/pancakes' || p.startsWith('/api/pancakes/')) { const r = await pancakesApi(req, env, url, { ...cardHelpers(env), unit: () => gameUnit(env), btnOf, avatarOf, randomHex, now, top: (uid, n) => topScore(env, 'pan', uid, n), ing: (uid, k, ref) => dropOf(env, uid, k, ref).catch(() => null),
     award: (uid, kind, ref, n) => award(env, uid, kind, ref, n), badge: (u, k) => gameBadge(env, u, k), item: (rq, uid, note) => rainItem(env, rq, uid, 0, note) }); if (r) return r; }
-  if (p === '/api/train' || p.startsWith('/api/train/')) { const r = await trainApi(req, env, url, { ...cardHelpers(env), unit: () => gameUnit(env), btnOf, avatarOf, randomHex, now, top: (uid, n) => topScore(env, 'train', uid, n),
+  if (p === '/api/train' || p.startsWith('/api/train/')) { const r = await trainApi(req, env, url, { ...cardHelpers(env), unit: () => gameUnit(env), btnOf, avatarOf, randomHex, now, top: (uid, n) => topScore(env, 'train', uid, n), ing: (uid, k, ref) => dropOf(env, uid, k, ref).catch(() => null),
     award: (uid, kind, ref, n) => award(env, uid, kind, ref, n), badge: (u, k) => gameBadge(env, u, k), item: (rq, uid, note) => rainItem(env, rq, uid, 0, note),
     give: async (uid, key, note) => { const [kind, item] = key.split('|'); await env.DB.prepare('INSERT INTO gifts (user_id, kind, item, note, created_at) VALUES (?, ?, ?, ?, ?)').bind(uid, kind, item, note, now()).run(); return { kind, item }; } }); if (r) return r; }
   if (p === '/api/garden' || p.startsWith('/api/garden/')) { const r = await gardenApi(req, env, url, { ...cardHelpers(env), unit: () => gameUnit(env), btnOf, avatarOf, randomHex, now, award: (uid, kind, ref, n) => award(env, uid, kind, ref, n) }); if (r) return r; }
@@ -2035,7 +2039,8 @@ async function route(req, env, url) {
       const first = await env.DB.prepare('SELECT id FROM users WHERE game_best > 0 AND banned = 0 AND nick IS NOT NULL ORDER BY game_best DESC, COALESCE(game_best_at, 0), id LIMIT 1').first();
       if (first && first.id === u.id) king = await award(env, u.id, 'rainking', day, btnOf(RULES.gameKingPct, unit));
     }
-    return json({ ok: true, got, rec, today: today + (got ? n : 0), max: cap, best: Math.max(lv, oldBest), badges, item, king });
+    const ing = got ? await dropOf(env, u.id, 'game', day + ':' + lv).catch(() => null) : null; // выпавший ингредиент кабинета зельевара (новое поле, старые клиенты не смотрят)
+    return json({ ok: true, got, rec, today: today + (got ? n : 0), max: cap, best: Math.max(lv, oldBest), badges, item, king, ing });
   }
   if (m === 'GET' && p === '/api/potion') {
     const u = await currentUser(req, env);

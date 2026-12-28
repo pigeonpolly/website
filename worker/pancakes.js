@@ -116,7 +116,8 @@ export async function pancakesApi(req, env, url, h) {
       const once = await env.DB.prepare('INSERT OR IGNORE INTO button_log (user_id, kind, ref, amount, day, created_at) VALUES (?, ?, ?, 0, ?, ?)').bind(u.id, 'panitem', day + ':' + lv, day, h.now()).run();
       if (once.meta.changes) item = await h.item(req, u.id, 'pan:' + lv);
     }
-    return json({ ok: true, got, rec, today: await today(u.id), best: Math.max(lv, oldBest), badges, item, wash: lv % R.panWashEvery === 0 });
+    return json({ ok: true, got, rec, today: await today(u.id), best: Math.max(lv, oldBest), badges, item, wash: lv % R.panWashEvery === 0,
+      ing: got && h.ing ? await h.ing(u.id, 'pan', day + ':' + lv) : null }); // ing — ингредиент кабинета зельевара, если выпал
   }
   return null;
 }

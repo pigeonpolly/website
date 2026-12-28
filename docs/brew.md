@@ -89,9 +89,14 @@
   - мыть каждые `brewWashEvery` варок; редкие зелья и неудачи прибавляют `dirt`;
   - мойка — стереть пальцем пиксели грязи;
   - с 10 уровня можно нанять крысу Ларису (`larisa` — до какого времени она моет сама).
-- **Ингредиенты за всё:**
-  - в `award()` worker/index.js добавляется выпадение ингредиента по виду пуговок: игры, рисунок, комментарий, друг, ежедневный вход;
-  - пуговки — как раньше; лимиты — в Правилах.
+- **Ингредиенты за всё** (часть Г, сделано):
+  - `award()` → `ingDrop` → `brewDrop` (worker/brew.js): только новое начисление (amount > 0), при `brewOn > 0` и `brewVisible`; вид пуговок → группа `DROP_GROUP` (game/pan/train/titos/shift/potion — Game; upload/pick/sketch — Art; comment/forum — Talk; friend; daily/daybonus — Daily). Рекорды, бейджи, продажи, огород — без ингредиентов.
+  - Шансы `brewDrop{Game,Art,Talk,Friend,Daily}Pct`, сладкий — `brewDropSweetPct`, лимит `brewDropDayMax` в сутки (Рига) — 📜 Правила, бокс «🧪 Кабинет зельевара». Ингредиент текущего сезона +1 в `users.inv` (одним UPDATE json_set, не больше 99).
+  - Таблица **brew_drop** `(user_id, ref, ing, day, created_at)`, PK (user_id, ref), ref = `вид:ref пуговок` — повторный award ничего не выдаст. Ошибки — healthErr 'ingDrop'.
+  - Ответы игр: новое поле `ing` (id ингредиента или null) у /api/game/level, /api/pancakes/level, /api/train/level. GET /api/brew/drops → `{drops (12 последних), today, max, pct}`.
+  - Проверено на wrangler: дождь — пуговки при шансе 0 % и 100 % одинаковые (3 + 2 за рекорд), ингредиент в /api/brew inv; повтор уровня — ни пуговок, ни ингредиента; лимит в сутки; brewOn 0 и не-админ при brewOn 1 — без ингредиентов.
+- **Доска игр** (`site/assets/brew-games.js`, `PPBrewUI.games`): «игровой автомат» поверх комнаты — 8 игр (дождь, лабиринт, блины, поезд, Титос, смена, офис, адвент в дек.–23 янв.), пиксельные значки PPPix, что даёт игра, рекорд из /api/top, шанс ингредиента и найденное сегодня; ссылки с /ru/, /lv/. Esc / крестик / клик по фону закрывают. Стили — внутри файла (`.brwg-*`).
+  - Иконки ингредиентов — `(window.PPBrewIcons || window.PPBrewIconsTmp)`; `brew-icons-games.js` — ВРЕМЕННЫЕ (16×16, по форме и цвету); когда появится brew-icons.js — убрать файл и строку в src/pages/bird.html.
 - **Кот:** при `cats_alive > 0` живёт и в кабинете (уже рисуется).
 - **Достижения** — через `addBadge`/`gameBadge`, новые ключи с префиксом `brew`.
 
