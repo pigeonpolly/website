@@ -69,10 +69,10 @@
     if (document.getElementById('brwg-css')) return;
     const s = document.createElement('style'); s.id = 'brwg-css';
     s.textContent = `
-.brwg { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 2.4%; background: rgba(42, 27, 46, .62); font-family: 'Karla', system-ui, sans-serif; color: #2A1B2E; }
-.brwg-box { position: relative; width: min(100%, 860px); max-height: 100%; display: flex; flex-direction: column; background: #6B2E4E;
+.brwg { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; padding: 2.4%; background: rgba(42, 27, 46, .62); font-family: 'Karla', system-ui, sans-serif; color: #2A1B2E; }
+.brwg-box { position: relative; width: min(100%, 860px); max-height: 100%; min-height: 0; display: flex; flex-direction: column; background: #6B2E4E;
   box-shadow: 0 0 0 3px #2A1B2E, inset 0 3px 0 #8E3B6E, inset 0 -4px 0 #4A1E36, 5px 5px 0 3px rgba(42, 27, 46, .45); }
-.brwg-top { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 12px; border-bottom: 3px solid #2A1B2E; background: repeating-linear-gradient(90deg, #6B2E4E 0 10px, #74335A 10px 20px); }
+.brwg-top { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 12px; border-bottom: 3px solid #2A1B2E; background: repeating-linear-gradient(90deg, #6B2E4E 0 10px, #74335A 10px 20px); }
 .brwg-lamps { display: flex; gap: 5px; }
 .brwg-lamps i { width: 7px; height: 7px; background: #E9C14A; box-shadow: 0 0 0 2px #2A1B2E; animation: brwg-l 1.2s steps(1) infinite; }
 .brwg-lamps i:nth-child(2n) { animation-delay: .6s; }
@@ -85,7 +85,7 @@
 .brwg-x:focus-visible, .brwg-go:focus-visible, .brwg-all:focus-visible { outline: 3px solid #E9C14A; outline-offset: 2px; }
 .brwg-x canvas, .brwg canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 .brwg-x canvas { width: 18px; height: 18px; }
-.brwg-body { overflow-y: auto; overscroll-behavior: contain; padding: 10px; background: #3A2430; box-shadow: inset 0 3px 0 #2A1B2E; scrollbar-width: thin; }
+.brwg-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px; background: #3A2430; box-shadow: inset 0 3px 0 #2A1B2E; scrollbar-width: thin; }
 .brwg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
 .brwg-c { display: grid; grid-template-columns: 56px 1fr; gap: 4px 10px; align-items: start; padding: 8px; background: #F4E6C8;
   box-shadow: 0 0 0 2px #2A1B2E, inset 0 -3px 0 #D9BE8E, inset 0 2px 0 #FFF6DA, 3px 3px 0 2px rgba(0, 0, 0, .3); }
@@ -103,7 +103,7 @@
 .brwg-go { flex: none; padding: 5px 12px; font: 800 13px/1 'Fredoka', 'Karla', sans-serif; color: #2A1B2E; text-decoration: none; background: #E9C14A;
   box-shadow: 0 0 0 2px #2A1B2E, inset 0 -3px 0 #B8902A, inset 0 2px 0 #FFF3A8; }
 .brwg-go:hover { background: #F2D060; } .brwg-go:active { box-shadow: 0 0 0 2px #2A1B2E, inset 0 3px 0 #B8902A; }
-.brwg-bot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 12px; border-top: 3px solid #2A1B2E; color: #F4E6C8; font: 700 12px/1.3 'Karla', sans-serif; }
+.brwg-bot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 12px; border-top: 3px solid #2A1B2E; color: #F4E6C8; font: 700 12px/1.3 'Karla', sans-serif; }
 .brwg-drops { display: inline-flex; align-items: center; gap: 4px; }
 .brwg-drops canvas { width: 20px; height: 20px; }
 .brwg-drops b { color: #FFF3A8; }
@@ -136,6 +136,7 @@
         <div class="brwg-ft"><span class="brwg-rec${g.top ? '' : ' off'}">${g.top ? '' : ''}</span><a class="brwg-go" href="${pre}${g.url}">${t('play')} ▸</a></div></div>`).join('')}</div></div>
       <div class="brwg-bot"><span class="brwg-drops" hidden></span><span class="brwg-also" hidden></span><a class="brwg-all" href="${pre}/games/">${t('all')} →</a></div></div>`;
     host.append(ov);
+    const say = host.querySelector('.brw-say'); if (say) say.hidden = true;
     // крестик
     ov.querySelector('.brwg-x').append(paint(9, 9, g => { for (let k = 1; k < 8; k++) { g.put(k, k, '#6B2E4E'); g.put(8 - k, k, '#6B2E4E'); g.put(k + 1, k, '#8E3B6E'); g.put(9 - k, k, '#8E3B6E'); } }));
     const sIng = seasonIng();
