@@ -133,6 +133,7 @@
     window.PPBrew = { api, data: d, toState,
       reload: () => fetch('/api/brew', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(x => { if (x && x.on) { window.PPBrew.data = x; api.setState(toState(x)); } return x; }) };
     api.setState(toState(d));
+    if (window.PPBrewMusic) window.PPBrewMusic.mount(api); // музыка и кнопка звука (brew-music.js)
     if (open || cur === 'brew') show('brew');
   }
 })();
