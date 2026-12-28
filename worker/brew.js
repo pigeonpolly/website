@@ -5,6 +5,7 @@
 // API: GET /api/brew → { on, me: {level, xp, need, kinds, slots, brews, washEvery, dirt, cats, larisa}, shelf, inv, season, book, cfg }.
 // POST /api/brew/brew | wash | drink | shelf | larisa — часть «Котёл» (внизу файла).
 
+import { brewMapApi, BREW_MAP_TABLES } from './brew-map.js'; // часть В: карта ᚹ
 export const BREW_TABLES = [
   // brews — варок с последней мойки котла; dirt — сколько грязи набралось (неудачи и редкие зелья — больше); shelves — купленные полки (+brewShelfSlots мест каждая)
   // larisa — до какого времени (с, как now()) крыса Лариса моет котёл сама; migrated — 1, когда старая Зельеварня перенесена
@@ -18,6 +19,7 @@ export const BREW_TABLES = [
   'CREATE INDEX IF NOT EXISTS brew_market_open ON brew_market (sold_at, rarity)',
   // ингредиенты за всё (этап Г): ref = «вид пуговок:ref пуговок» — повторный award ничего не выдаст; day — сутки по Риге (лимит brewDropDayMax)
   'CREATE TABLE IF NOT EXISTS brew_drop (user_id INTEGER NOT NULL, ref TEXT NOT NULL, ing TEXT NOT NULL, day TEXT, created_at INTEGER, PRIMARY KEY (user_id, ref))',
+  ...BREW_MAP_TABLES, // карта ᚹ: brew_map — бонусы за открытые районы (worker/brew-map.js)
 ];
 export const BREW_RULES = {
   brewOn: 1, // 0 — выключено, 1 — видит только админ (проверка Алиной), 2 — все
@@ -35,18 +37,19 @@ export const BREW_RULES = {
   brewDrinkXp: 1, // опыта за выпитое зелье
   brewShelfPrice: 60, brewShelfMax: 5, // полка: цена × номер полки (1-я — 60, 2-я — 120…), больше max не купить
   brewLarisaLevel: 10, brewLarisaDays: 7, brewLarisaPrice: 40, // крыса Лариса: с какого уровня, на сколько дней, цена
+  brewMapEvery: 3, brewMapBtn: 5, brewMapIng: 2, // карта ᚹ: новый район Воббленда каждые N уровней; разовый бонус за район — пуговки и ингредиенты сезона
 };
 export const BREW_RANGE = { brewOn: [0, 2], brewXpBase: [1, 10000], brewXpPow: [1, 3], brewKindsEvery: [1, 100], brewKindsMax: [2, 12], brewSlots: [1, 100], brewSlotsEvery: [1, 100],
   brewShelfSlots: [1, 100], brewWashEvery: [2, 100], brewOldXp: [0, 1000],
   brewDropGamePct: [0, 100], brewDropArtPct: [0, 100], brewDropTalkPct: [0, 100], brewDropFriendPct: [0, 100], brewDropDailyPct: [0, 100], brewDropDayMax: [0, 100], brewDropSweetPct: [0, 100],
   brewFailPct: [0, 80], brewPity: [1, 10], brewDirt: [0, 10], brewDirtRare: [0, 10], brewDirtFail: [0, 10], brewDrinkXp: [0, 100],
-  brewShelfPrice: [1, 10000], brewShelfMax: [0, 50], brewLarisaLevel: [1, 200], brewLarisaDays: [1, 60], brewLarisaPrice: [1, 10000] };
+  brewShelfPrice: [1, 10000], brewShelfMax: [0, 50], brewLarisaLevel: [1, 200], brewLarisaDays: [1, 60], brewLarisaPrice: [1, 10000], brewMapEvery: [1, 50], brewMapBtn: [0, 1000], brewMapIng: [0, 20] };
 export const BREW_INT = ['brewOn', 'brewXpBase', 'brewKindsEvery', 'brewKindsMax', 'brewSlots', 'brewSlotsEvery', 'brewShelfSlots', 'brewWashEvery', 'brewOldXp', 'brewDropDayMax',
-  'brewFailPct', 'brewPity', 'brewDirt', 'brewDirtRare', 'brewDirtFail', 'brewDrinkXp', 'brewShelfPrice', 'brewShelfMax', 'brewLarisaLevel', 'brewLarisaDays', 'brewLarisaPrice'];
+  'brewFailPct', 'brewPity', 'brewDirt', 'brewDirtRare', 'brewDirtFail', 'brewDrinkXp', 'brewShelfPrice', 'brewShelfMax', 'brewLarisaLevel', 'brewLarisaDays', 'brewLarisaPrice', 'brewMapEvery', 'brewMapBtn', 'brewMapIng'];
 // fails — неудач подряд (защита от серии, как pot_fails у старой Зельеварни)
 export const BREW_ALTER = ['ALTER TABLE brew_state ADD COLUMN fails INTEGER DEFAULT 0'];
 // достижения кабинета (пуговки — один раз, как за обычный бейдж); названия — sketch-wall.js, flock-news.js, admin.js
-export const BREW_BADGES = { brewFirst: 5, brew10: 20, brewRare: 15, brewLegend: 50, brewWash: 5, brewLarisa: 10 };
+export const BREW_BADGES = { brewFirst: 5, brew10: 20, brewRare: 15, brewLegend: 50, brewWash: 5, brewLarisa: 10, brewMap1: 5, brewMapAll: 30 };
 
 // уровень по всему опыту: { level, xp — опыт внутри уровня, need — сколько нужно на следующий }
 export function levelOf(total, R) {
@@ -158,6 +161,7 @@ const BAD = (h, code, extra) => h.json(Object.assign({ error: code }, extra || {
 // h: json, fail, currentUser, needUser, isAdmin(u), rules, now, invOf(u), season(), ingSeason, sweet (Set), award, gameBadge, healthErr, rigaDay
 export async function brewApi(req, env, url, h) {
   const p = url.pathname, m = req.method, { json } = h, R = h.rules();
+  if (p === '/api/brew/map' || p.startsWith('/api/brew/map/')) return brewMapApi(req, env, url, h, { stateOf, levelOf, brewVisible }); // карта ᚹ (часть В)
   if (m === 'GET' && p === '/api/brew') {
     const u = await h.currentUser(req, env);
     if (!u || !u.nick || u.banned) return json({ on: false, me: null });
