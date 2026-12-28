@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 532, страниц 67, маршрутов 181, таблиц 78, ключей meta 74, имён 6350, разделов доков 279
+# файлов 532, страниц 67, маршрутов 181, таблиц 78, ключей meta 74, имён 6351, разделов доков 279
 file	build.py	build.py	0	938 строк, 68 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -77,13 +77,13 @@ file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/norsk-post.md	docs/norsk-post.md	0	34 строк, 8 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	331 строк, 108 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	332 строк, 108 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
-file	docs/retired.md	docs/retired.md	0	65 строк, 17 КБ
+file	docs/retired.md	docs/retired.md	0	66 строк, 17 КБ
 file	docs/rooms.md	docs/rooms.md	0	34 строк, 12 КБ
-file	docs/shop.md	docs/shop.md	0	67 строк, 36 КБ
+file	docs/shop.md	docs/shop.md	0	67 строк, 35 КБ
 file	docs/site.md	docs/site.md	0	249 строк, 105 КБ
 file	docs/titos-cast.md	docs/titos-cast.md	0	48 строк, 7 КБ
 file	docs/titos.md	docs/titos.md	0	153 строк, 25 КБ
@@ -115,7 +115,7 @@ file	site/assets/calendar-2027.js	site/assets/calendar-2027.js	0	19 строк, 
 file	site/assets/can-do.js	site/assets/can-do.js	0	43 строк, 5 КБ
 file	site/assets/cards-admin.js	site/assets/cards-admin.js	0	161 строк, 18 КБ
 file	site/assets/cards-ui.js	site/assets/cards-ui.js	0	547 строк, 49 КБ
-file	site/assets/cart.js	site/assets/cart.js	0	37 строк, 3 КБ
+file	site/assets/cart.js	site/assets/cart.js	0	46 строк, 3 КБ
 file	site/assets/catalog-ui.js	site/assets/catalog-ui.js	0	448 строк, 41 КБ
 file	site/assets/challenge-admin.js	site/assets/challenge-admin.js	0	627 строк, 77 КБ
 file	site/assets/challenge-data.js	site/assets/challenge-data.js	0	1915 строк, 155 КБ
@@ -184,7 +184,7 @@ file	site/assets/site.js	site/assets/site.js	0	291 строк, 18 КБ
 file	site/assets/sketch-wall.js	site/assets/sketch-wall.js	0	596 строк, 88 КБ
 file	site/assets/sketchbook.js	site/assets/sketchbook.js	0	150 строк, 15 КБ
 file	site/assets/spectral.min.js	site/assets/spectral.min.js	0	2 строк, 12 КБ
-file	site/assets/style.css	site/assets/style.css	0	4817 строк, 427 КБ
+file	site/assets/style.css	site/assets/style.css	0	4813 строк, 427 КБ
 file	site/assets/tarot-admin.js	site/assets/tarot-admin.js	0	127 строк, 11 КБ
 file	site/assets/telegram-admin.js	site/assets/telegram-admin.js	0	20 строк, 3 КБ
 file	site/assets/titos-bugs.js	site/assets/titos-bugs.js	0	229 строк, 21 КБ
@@ -196,7 +196,7 @@ file	site/assets/train-words.js	site/assets/train-words.js	0	263 строк, 21 
 file	site/assets/train.css	site/assets/train.css	0	102 строк, 10 КБ
 file	site/assets/train.js	site/assets/train.js	0	401 строк, 41 КБ
 file	site/assets/translate-btn.js	site/assets/translate-btn.js	0	31 строк, 3 КБ
-file	site/assets/v2-acct.css	site/assets/v2-acct.css	0	516 строк, 42 КБ
+file	site/assets/v2-acct.css	site/assets/v2-acct.css	0	511 строк, 41 КБ
 file	site/assets/v2-shell.css	site/assets/v2-shell.css	0	211 строк, 26 КБ
 file	site/assets/v2.css	site/assets/v2.css	0	623 строк, 68 КБ
 file	site/assets/v2.js	site/assets/v2.js	0	186 строк, 16 КБ
@@ -208,8 +208,8 @@ file	site/assets/wobbleland.js	site/assets/wobbleland.js	0	530 строк, 41 К
 file	src/blocks/coming-soon.html	src/blocks/coming-soon.html	0	94 строк, 8 КБ
 file	src/blocks/flock.html	src/blocks/flock.html	0	80 строк, 12 КБ
 file	src/blocks/season.html	src/blocks/season.html	0	149 строк, 15 КБ
-file	src/layout-v2-lab.html	src/layout-v2-lab.html	0	126 строк, 15 КБ
-file	src/layout-v2.html	src/layout-v2.html	0	105 строк, 13 КБ
+file	src/layout-v2-lab.html	src/layout-v2-lab.html	0	124 строк, 14 КБ
+file	src/layout-v2.html	src/layout-v2.html	0	103 строк, 13 КБ
 file	src/pages/404.html	src/pages/404.html	0	9 строк, 1 КБ
 file	src/pages/500.html	src/pages/500.html	0	9 строк, 1 КБ
 file	src/pages/503.html	src/pages/503.html	0	9 строк, 1 КБ
@@ -272,7 +272,7 @@ file	src/pages/sb2026b.html	src/pages/sb2026b.html	0	7 строк, 0 КБ
 file	src/pages/sb2026c.html	src/pages/sb2026c.html	0	7 строк, 0 КБ
 file	src/pages/sb2026d.html	src/pages/sb2026d.html	0	7 строк, 0 КБ
 file	src/pages/shift.html	src/pages/shift.html	0	10 строк, 1 КБ
-file	src/pages/shop.html	src/pages/shop.html	0	323 строк, 30 КБ
+file	src/pages/shop.html	src/pages/shop.html	0	322 строк, 30 КБ
 file	src/pages/sketchbook.html	src/pages/sketchbook.html	0	7 строк, 0 КБ
 file	src/pages/snail.html	src/pages/snail.html	0	7 строк, 0 КБ
 file	src/pages/titos.html	src/pages/titos.html	0	25 строк, 1 КБ
@@ -2348,8 +2348,9 @@ sym	set	site/assets/cart.js	13	fn
 sym	add	site/assets/cart.js	19	const
 sym	clear	site/assets/cart.js	20	const
 sym	total	site/assets/cart.js	22	const
-sym	draw	site/assets/cart.js	24	fn
-sym	PPCart	site/assets/cart.js	36	win
+sym	draw	site/assets/cart.js	25	fn
+sym	watch	site/assets/cart.js	37	fn
+sym	PPCart	site/assets/cart.js	45	win
 sym	LANG	site/assets/catalog-ui.js	4	const
 sym	tr	site/assets/catalog-ui.js	5	const
 sym	esc	site/assets/catalog-ui.js	6	const
@@ -7479,9 +7480,9 @@ doc	Пин 3 — челлендж (акварель: кот в гирлянде)
 doc	Порядок	docs/pinterest-dec2026.md	48	h2
 doc	Статус плана	docs/plan-status.md	1	h1
 doc	Открыто	docs/plan-status.md	6	h2
-doc	Этапы (готовые — одной строкой)	docs/plan-status.md	34	h2
-doc	Решения Алины	docs/plan-status.md	201	h2
-doc	Допущения (по открытым этапам)	docs/plan-status.md	209	h2
+doc	Этапы (готовые — одной строкой)	docs/plan-status.md	35	h2
+doc	Решения Алины	docs/plan-status.md	202	h2
+doc	Допущения (по открытым этапам)	docs/plan-status.md	210	h2
 doc	Полли-питомец	docs/polly-pet.md	1	h1
 doc	Кратко	docs/polly-pet.md	3	h2
 doc	Оглавление	docs/polly-pet.md	9	h2

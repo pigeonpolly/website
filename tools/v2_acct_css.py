@@ -5,7 +5,7 @@ import re, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 css = (R / "site/assets/style.css").read_text().lstrip("﻿")
 css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
-KEY = re.compile(r"\.(acct|bell|hd-btns|hd-cart|search|nw-|sal-|fn-|hh-|hatch|pill-btn|pill-fill|pp-toast|pp-pin|pd-|day-card)|#(acct|pp-bell|hd-)")
+KEY = re.compile(r"\.(acct|bell|search|nw-|sal-|fn-|hh-|hatch|pill-btn|pill-fill|pp-toast|pp-pin|pd-|day-card)|#(acct|pp-bell|hd-)")
 
 def blocks(s):
     i, out = 0, []

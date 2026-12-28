@@ -83,7 +83,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/can-do.js` (5K) — Что можно с вещью (этап 7, docs/cards.md «Что можно с вещью»): одна функция и для браузера: TITOS, BOXES, LEGEND, canDo
 - `site/assets/cards-admin.js` (18K) — Кабинет → «🃏 Карточки» (admin.js открывает PPCardsAdmin.mount(main)): список, новая карточ: PPCardsAdmin, LANGS, RAR, ERR, missing
 - `site/assets/cards-ui.js` (49K) — Коллекционные карточки (docs/cards.md): плитка, окно карточки и раздел «🃏 Карточки» на рын: PPCards, PER, RAR, NEED, trade
-- `site/assets/cart.js` (3K) — 🛒 Корзина: вещи откладываются, а не покупаются сразу: PPCart, KEY, read, count, has
+- `site/assets/cart.js` (3K) — 🛒 Корзина: вещи откладываются, а не покупаются сразу: PPCart, KEY, read, count, set
 - `site/assets/catalog-ui.js` (41K) — Каталог вещей: плитка, вкладки, чипы, переключатель; режим «сумка» (профиль птички).: PPCatalog, LANG, PRICES, SORTS, kindsLabel
 - `site/assets/challenge-admin.js` (77K) — Кабинет → «🎨 Темы челленджа» (admin.js открывает PPChallengeAdmin.mount(main)): календарь : PPChallengeAdmin, HARM, WT_NOW, GRIDS, grid
 - `site/assets/challenge-data.js` (155K) — данные челленджа: предметы, цвета, советы (EN/RU/LV): CHALLENGE_DATA

@@ -314,8 +314,7 @@
       else if (location.hash === '#cart' && me) openCart();
     });
   }
-  var hdCart = document.getElementById('hd-cart');
-  if (hdCart) hdCart.addEventListener('click', function (e) { if (!me) return; e.preventDefault(); openCart(); });
+  document.addEventListener('click', function (e) { if (!me || !e.target.closest('#acct [data-cart]')) return; e.preventDefault(); openCart(); }); // «Корзина» в меню профиля
   addEventListener('pp-cart', function () { if (!cartDlg) head(); });
   addEventListener('hashchange', function () { if (location.hash === '#cart' && me) return openCart(); if (fromHash() && ui) { saveF(); ui.draw(); catBox.scrollIntoView({ behavior: 'smooth' }); } });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();

@@ -1,5 +1,5 @@
 // 🛒 Корзина: вещи откладываются, а не покупаются сразу. Хранится в браузере (localStorage `pp-cart`: [[kind, item, n]]).
-// В шапке — #hd-cart рядом с «🔘 N» (src/layout.html; виден, когда видны пуговки — account.js setButtons) с числом вещей → /shop/#cart.
+// Пункт «Корзина · N» — в меню профиля (нажатие на аватарку), после «Птичьего рынка» → /shop/#cart. Из шапки корзина и счёт пуговок убраны (Алина, 28.12.2026).
 // Окно корзины (сумма, количество, «Купить всё») рисует рынок (src/pages/shop.html). PPCart: list, add, set, clear, count, total
 (() => {
   const L = { ru: 1, lv: 2 }[document.documentElement.lang] || 0;
@@ -21,17 +21,26 @@
   // сумма по ценам рынка: price(k, v) → число
   const total = price => list().reduce((s, x) => s + (price(x.kind, x.item) || 0) * x.n, 0);
 
+  // меню аватарки перерисовывается при каждом открытии — дописываем пункт, как только оно появилось
   function draw() {
-    const a = document.getElementById('hd-cart');
-    if (!a) return;
-    const n = count(), b = a.querySelector('.bell-n');
-    b.textContent = n ? String(n) : ''; b.hidden = !n;
-    a.classList.toggle('has', n > 0);
-    a.setAttribute('aria-label', ['Cart', 'Корзина', 'Grozs'][L] + (n ? ` (${n})` : ''));
-    a.title = ['Cart', 'Корзина', 'Grozs'][L];
+    const shop = document.querySelector('#acct .acct-pop a[href$="/shop/"]');
+    if (!shop) return;
+    let a = shop.parentNode.querySelector('[data-cart]');
+    if (!a) {
+      a = document.createElement('a'); a.dataset.cart = ''; a.setAttribute('role', 'menuitem'); a.href = shop.getAttribute('href') + '#cart';
+      a.innerHTML = '<i aria-hidden="true">🛒</i><span></span>';
+      shop.after(a);
+    }
+    const n = count(), txt = ['Cart', 'Корзина', 'Grozs'][L] + (n ? ` · ${n}` : ''), b = a.lastElementChild;
+    if (b.textContent !== txt) b.textContent = txt;
   }
-  // в другой вкладке поменяли корзину — число в шапке тоже
+  function watch() {
+    const box = document.getElementById('acct');
+    if (box) new MutationObserver(draw).observe(box, { childList: true, subtree: true });
+    draw();
+  }
+  // в другой вкладке поменяли корзину — число в меню тоже
   addEventListener('storage', e => { if (e.key === KEY) { draw(); dispatchEvent(new CustomEvent('pp-cart')); } });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
   window.PPCart = { list, add, set, has, clear, count, total };
 })();
