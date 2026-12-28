@@ -2,7 +2,8 @@
 // Ничего старого не меняет и не удаляет: potion_book, users.inv (сумка ингредиентов — общая с лабиринтом), gifts, badges, cats_alive — как были.
 // Перенос — лениво, при первом GET /api/brew игрока: старые рецепты → brew_book (recipe 'old:<combo>'), за них стартовый опыт.
 // Уровень без потолка: на переход L → L+1 нужно round(brewXpBase · L^brewXpPow) опыта; xp в brew_state — всего за всё время.
-// API: GET /api/brew → { on, me: {level, xp, need, kinds, slots, brews, washEvery, dirt, cats, larisa}, shelf, inv, season, book }.
+// API: GET /api/brew → { on, me: {level, xp, need, kinds, slots, brews, washEvery, dirt, cats, larisa}, shelf, inv, season, book, cfg }.
+// POST /api/brew/brew | wash | drink | shelf | larisa — часть «Котёл» (внизу файла).
 
 export const BREW_TABLES = [
   // brews — варок с последней мойки котла; dirt — сколько грязи набралось (неудачи и редкие зелья — больше); shelves — купленные полки (+brewShelfSlots мест каждая)
@@ -135,7 +136,9 @@ export async function brewApi(req, env, url, h) {
     const book = (await env.DB.prepare('SELECT recipe, rarity, n, created_at FROM brew_book WHERE user_id = ? ORDER BY created_at DESC').bind(u.id).all()).results;
     return json({ on: true, season: h.season(), inv: h.invOf(u), shelf, book,
       me: { id: u.id, nick: u.nick, level: lv.level, xp: lv.xp, need: lv.need, total: s.xp, kinds: kindsOf(lv.level, R), slots: slotsOf(lv.level, s.shelves, R),
-        brews: s.brews, washEvery: R.brewWashEvery, dirt: s.dirt, cats: u.cats_alive || 0, larisa: s.larisa > h.now() ? s.larisa : 0, buttons: u.buttons || 0 } });
+        brews: s.brews, washEvery: R.brewWashEvery, dirt: s.dirt, cats: u.cats_alive || 0, larisa: s.larisa > h.now() ? s.larisa : 0, buttons: u.buttons || 0 },
+      // для окон котла и шкафа: цена следующей полки, Лариса
+      cfg: { shelves: s.shelves, shelfMax: R.brewShelfMax, shelfPrice: R.brewShelfPrice * (s.shelves + 1), shelfSlots: R.brewShelfSlots, larisaLevel: R.brewLarisaLevel, larisaDays: R.brewLarisaDays, larisaPrice: R.brewLarisaPrice } });
   }
   if (m !== 'POST' || !p.startsWith('/api/brew/') || p.startsWith('/api/brew/market')) return null;
   const route = p.slice(10);
@@ -156,7 +159,7 @@ export async function brewApi(req, env, url, h) {
   const me = async () => { const x = await env.DB.prepare('SELECT * FROM brew_state WHERE user_id = ?').bind(u.id).first(), l = levelOf(x.xp, R);
     const bt = await env.DB.prepare('SELECT buttons FROM users WHERE id = ?').bind(u.id).first();
     return { level: l.level, xp: l.xp, need: l.need, total: x.xp, kinds: kindsOf(l.level, R), slots: slotsOf(l.level, x.shelves, R), brews: x.brews, dirt: x.dirt,
-      washEvery: R.brewWashEvery, larisa: x.larisa > t ? x.larisa : 0, buttons: (bt && bt.buttons) || 0, levelUp: l.level > lv.level }; };
+      washEvery: R.brewWashEvery, larisa: x.larisa > t ? x.larisa : 0, buttons: (bt && bt.buttons) || 0, levelUp: l.level > lv.level, level0: lv.level }; };
 
   if (route === 'brew') {
     if (!larisa && s.brews >= R.brewWashEvery) return BAD(h, 'wash');
