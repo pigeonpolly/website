@@ -32,6 +32,7 @@ import { artpillApi, artpillDrop, artpillExport, ARTPILL_TABLES } from './artpil
 import { trainApi, TRAIN_TABLES, TRAIN_ALTER, TRAIN_RULES, TRAIN_RANGE, TRAIN_INT, TRAIN_BADGES, TRAIN_COND, TRAIN_ITEMS } from './train.js'; // «Поезд Полли» (docs/games.md)
 import { pancakesApi, PAN_TABLES, PAN_ALTER, PAN_RULES, PAN_RANGE, PAN_INT, PAN_BADGES, PAN_COND } from './pancakes.js'; // «Блинная Полли» (docs/games.md)
 import { brewApi, brewDrop, dropOf, BREW_TABLES, BREW_ALTER, BREW_BADGES, BREW_RULES, BREW_RANGE, BREW_INT } from './brew.js'; // кабинет зельевара — главная игра птички (docs/brew.md)
+import { brewMarketApi, brewMarketCron } from './brew-market.js'; // кабинет зельевара: биржа зелий, покупают жители Воббленда (docs/brew.md «Биржа»)
 import { gardenApi, gardenDrop, gardenNews, GARDEN_TABLES, GARDEN_ALTER, GARDEN_RULES, GARDEN_RANGE, GARDEN_INT, GARDEN_BOOL, GARDEN_SEASONS } from './garden.js'; // огород птички (этап 22, docs/bird.md «Огород»)
 import { pauseGate, pauseApi } from './pause.js'; // ⏸ пауза сайта: «Ведутся работы» для всех, кроме админа (docs/admin.md)
 import { runesApi } from './runes.js'; // 🔮 Руны в кабинете — только админ (docs/admin.md «Руны»)
@@ -119,6 +120,7 @@ export default {
       await mailCron(env, authHelpers(env)).catch(e => healthErr(env, 'mail', e)); // письма из кабинета — порциями до лимита в сутки
       await postcardCron(env, mailHelpers(env)).catch(e => healthErr(env, 'postcards', e)); // открытки, которым не хватило суточного лимита писем
       await mailGamesCron(env, mailHelpers(env)).catch(e => healthErr(env, 'mail games', e)); // уведомления из игр: серия, огород, Титос (worker/mail.js)
+      await brewMarketCron(env, brewMarketH(env)).catch(e => healthErr(env, 'brewMarket', e)); // биржа зелий: жители Воббленда покупают лоты (worker/brew-market.js)
       await flockNewsCron(env).catch(e => healthErr(env, 'flock news', e)); // новости стаи — 30 дней
       await autoNicks(env).catch(e => healthErr(env, 'auto nick', e)); // птички без ника — случайный ник
       await migrateToR2(env); await cleanupInactive(env);
@@ -1103,6 +1105,7 @@ async function award(env, uid, kind, ref, amount) {
 // ингредиенты за всё (кабинет зельевара, этап Г): шанс выпасть ингредиенту сезона в users.inv — worker/brew.js brewDrop; пуговки не меняет
 const ingDrop = (env, uid, kind, ref) => brewDrop(env, uid, kind, String(ref), RULES, { isAdmin: u => isAdmin(u, env), season: seasonNow, pool: s => [SEASON_ING[s] || ING, SWEET], day: rigaDay, now })
   .catch(e => { healthErr(env, 'ingDrop', e); return null; });
+const brewMarketH = env => ({ json, fail, currentUser, needUser, isAdmin: u => isAdmin(u, env), rules: () => RULES, now, rigaDay, season: seasonNow, ingSeason: ING_SEASON, sweet: SWEET, award, gameBadge, healthErr }); // биржа зелий
 const SEED_GAMES = ['game', 'potion', 'pan', 'titos', 'shift']; // награды игр, за которые может выпасть семечко (и жуки Титоса — в stamp)
 // пуговки за бейджи: за каждый уровень серии и особый бейдж — один раз (в том числе за полученные раньше)
 async function awardBadges(env, uid, best, badges) {
@@ -1801,6 +1804,7 @@ async function route(req, env, url) {
   if (p.startsWith('/api/wl-mail') || p === '/api/admin/wl-holiday') { const r = await wlMailApi(req, env, url, wlHelpers(env)); if (r) return r; }
   if (p === '/api/birds' || p === '/api/feathers' || p === '/api/feather') { const r = await flockApi(req, env, url, flockHelpers(env)); if (r) return r; }
   if (p === '/api/top' && url.searchParams.get('g')) { const r = await topApi(req, env, url, { json, fail, currentUser, avatarOf }); if (r) return r; }
+  if (p.startsWith('/api/brew/market')) { const r = await brewMarketApi(req, env, url, brewMarketH(env)); if (r) return r; } // биржа зелий (worker/brew-market.js)
   if (p === '/api/brew' || p.startsWith('/api/brew/')) { const r = await brewApi(req, env, url, { json, fail, currentUser, needUser, isAdmin: u => isAdmin(u, env), rules: () => RULES, now, invOf, season: seasonNow, ingSeason: ING_SEASON, sweet: SWEET, award, gameBadge, healthErr, rigaDay, day: rigaDay }); if (r) return r; }
   if (p === '/api/pancakes' || p.startsWith('/api/pancakes/')) { const r = await pancakesApi(req, env, url, { ...cardHelpers(env), unit: () => gameUnit(env), btnOf, avatarOf, randomHex, now, top: (uid, n) => topScore(env, 'pan', uid, n), ing: (uid, k, ref) => dropOf(env, uid, k, ref).catch(() => null),
     award: (uid, kind, ref, n) => award(env, uid, kind, ref, n), badge: (u, k) => gameBadge(env, u, k), item: (rq, uid, note) => rainItem(env, rq, uid, 0, note) }); if (r) return r; }

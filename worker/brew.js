@@ -38,18 +38,27 @@ export const BREW_RULES = {
   brewShelfPrice: 60, brewShelfMax: 5, // полка: цена × номер полки (1-я — 60, 2-я — 120…), больше max не купить
   brewLarisaLevel: 10, brewLarisaDays: 7, brewLarisaPrice: 40, // крыса Лариса: с какого уровня, на сколько дней, цена
   brewMapEvery: 3, brewMapBtn: 5, brewMapIng: 2, // карта ᚹ: новый район Воббленда каждые N уровней; разовый бонус за район — пуговки и ингредиенты сезона
+  // часть «Биржа» (worker/brew-market.js): лотов у игрока, цена-подсказка = base · редкость^pow, диапазон цены (% подсказки)
+  brewMarketLots: 6, brewMarketBase: 6, brewMarketPow: 1.7, brewMarketMinPct: 50, brewMarketMaxPct: 250,
+  // жители: сколько ходит на биржу в день (пт–вс +1), покупок у одного в день, шанс (%) в час купить лот по подсказке (дешевле — выше, не больше 90)
+  brewMarketBuyers: 5, brewMarketBuyerMax: 3, brewMarketBuyPct: 12,
+  // наценки жителей (%): за стихию, которую житель ищет; за стихию сезона; за свой закон города; «LemonVale» — не дороже N пуговок
+  brewMarketWishPct: 30, brewMarketSeasonPct: 15, brewMarketLawPct: 40, brewMarketCheapMax: 25,
 };
 export const BREW_RANGE = { brewOn: [0, 2], brewXpBase: [1, 10000], brewXpPow: [1, 3], brewKindsEvery: [1, 100], brewKindsMax: [2, 12], brewSlots: [1, 100], brewSlotsEvery: [1, 100],
   brewShelfSlots: [1, 100], brewWashEvery: [2, 100], brewOldXp: [0, 1000],
   brewDropGamePct: [0, 100], brewDropArtPct: [0, 100], brewDropTalkPct: [0, 100], brewDropFriendPct: [0, 100], brewDropDailyPct: [0, 100], brewDropDayMax: [0, 100], brewDropSweetPct: [0, 100],
   brewFailPct: [0, 80], brewPity: [1, 10], brewDirt: [0, 10], brewDirtRare: [0, 10], brewDirtFail: [0, 10], brewDrinkXp: [0, 100],
-  brewShelfPrice: [1, 10000], brewShelfMax: [0, 50], brewLarisaLevel: [1, 200], brewLarisaDays: [1, 60], brewLarisaPrice: [1, 10000], brewMapEvery: [1, 50], brewMapBtn: [0, 1000], brewMapIng: [0, 20] };
+  brewShelfPrice: [1, 10000], brewShelfMax: [0, 50], brewLarisaLevel: [1, 200], brewLarisaDays: [1, 60], brewLarisaPrice: [1, 10000], brewMapEvery: [1, 50], brewMapBtn: [0, 1000], brewMapIng: [0, 20],
+  brewMarketLots: [0, 50], brewMarketBase: [1, 1000], brewMarketPow: [1, 3], brewMarketMinPct: [1, 100], brewMarketMaxPct: [100, 1000], brewMarketBuyers: [0, 38], brewMarketBuyerMax: [1, 50],
+  brewMarketBuyPct: [0, 90], brewMarketWishPct: [0, 500], brewMarketSeasonPct: [0, 500], brewMarketLawPct: [0, 500], brewMarketCheapMax: [1, 10000] };
 export const BREW_INT = ['brewOn', 'brewXpBase', 'brewKindsEvery', 'brewKindsMax', 'brewSlots', 'brewSlotsEvery', 'brewShelfSlots', 'brewWashEvery', 'brewOldXp', 'brewDropDayMax',
-  'brewFailPct', 'brewPity', 'brewDirt', 'brewDirtRare', 'brewDirtFail', 'brewDrinkXp', 'brewShelfPrice', 'brewShelfMax', 'brewLarisaLevel', 'brewLarisaDays', 'brewLarisaPrice', 'brewMapEvery', 'brewMapBtn', 'brewMapIng'];
-// fails — неудач подряд (защита от серии, как pot_fails у старой Зельеварни)
-export const BREW_ALTER = ['ALTER TABLE brew_state ADD COLUMN fails INTEGER DEFAULT 0'];
+  'brewFailPct', 'brewPity', 'brewDirt', 'brewDirtRare', 'brewDirtFail', 'brewDrinkXp', 'brewShelfPrice', 'brewShelfMax', 'brewLarisaLevel', 'brewLarisaDays', 'brewLarisaPrice', 'brewMapEvery', 'brewMapBtn', 'brewMapIng',
+  'brewMarketLots', 'brewMarketBase', 'brewMarketMinPct', 'brewMarketMaxPct', 'brewMarketBuyers', 'brewMarketBuyerMax', 'brewMarketBuyPct', 'brewMarketWishPct', 'brewMarketSeasonPct', 'brewMarketLawPct', 'brewMarketCheapMax'];
+// fails — неудач подряд (защита от серии, как pot_fails у старой Зельеварни); brew_market.day — сутки продажи по Риге (лимит покупок жителя в день)
+export const BREW_ALTER = ['ALTER TABLE brew_state ADD COLUMN fails INTEGER DEFAULT 0', 'ALTER TABLE brew_market ADD COLUMN day TEXT'];
 // достижения кабинета (пуговки — один раз, как за обычный бейдж); названия — sketch-wall.js, flock-news.js, admin.js
-export const BREW_BADGES = { brewFirst: 5, brew10: 20, brewRare: 15, brewLegend: 50, brewWash: 5, brewLarisa: 10, brewMap1: 5, brewMapAll: 30 };
+export const BREW_BADGES = { brewFirst: 5, brew10: 20, brewRare: 15, brewLegend: 50, brewWash: 5, brewLarisa: 10, brewMap1: 5, brewMapAll: 30, brewSell1: 5, brewSell10: 20 };
 
 // уровень по всему опыту: { level, xp — опыт внутри уровня, need — сколько нужно на следующий }
 export function levelOf(total, R) {
@@ -105,12 +114,12 @@ export const dropOf = async (env, uid, kind, ref) => ((await env.DB.prepare('SEL
 
 // ---------- варка (часть «Котёл», docs/brew.md «Механика») ----------
 // стихия ингредиента: e — земля, w — вода, a — воздух, f — огонь. Порядок «подъёма» в котле: земля → вода → воздух → огонь
-const ELEM = Object.fromEntries(('amanita:e pumpkin:e web:a bat:a eye:w mandrake:e moon:a feather:a bone:e candle:f garlic:e pepper:f frog:w clover:e star:a apple:f candy:f choco:e milk:w honey:e cookie:f '
+export const BREW_ELEM = Object.fromEntries(('amanita:e pumpkin:e web:a bat:a eye:w mandrake:e moon:a feather:a bone:e candle:f garlic:e pepper:f frog:w clover:e star:a apple:f candy:f choco:e milk:w honey:e cookie:f '
   + 'snow:w icicle:w pine:e mitten:e bell:a scarf:a snowman:w tea:w salt:e log:f tree:e ribbon:a deer:e owlw:a comet:f tangerine:f cupcake:f hotcoco:w lolly:a pie:f cake:a '
   + 'tulip:e daisy:e sakura:a sprout:e butterfly:a ladybug:e rainbow:a drop:w bee:a snail:w egg:e nest:e worm:e kite:a cloud:w strawberry:e cherry:f pancake:f waffle:f pudding:w croissant:a '
   + 'sun:f shell:w wave:w crab:w palm:e cactus:e sunflower:f fish:w coral:w sand:e compass:a strawhat:a shades:f spark:f dolphin:w watermelon:w icecream:w peach:e lemonade:w sherbet:a pineapple:f')
   .split(' ').map(x => x.split(':')));
-const ORDER = { e: 0, w: 1, a: 2, f: 3 };
+const ELEM = BREW_ELEM, ORDER = { e: 0, w: 1, a: 2, f: 3 };
 // ночные ингредиенты: ночью (по Риге) зелье с ними на ступень редче
 const NIGHT = new Set(['moon', 'star', 'bat', 'owlw', 'feather', 'comet', 'eye', 'web', 'candle', 'cloud']);
 const fnvB = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -174,6 +183,17 @@ export async function brewApi(req, env, url, h) {
         brews: s.brews, washEvery: R.brewWashEvery, dirt: s.dirt, cats: u.cats_alive || 0, larisa: s.larisa > h.now() ? s.larisa : 0, buttons: u.buttons || 0 },
       // для окон котла и шкафа: цена следующей полки, Лариса
       cfg: { shelves: s.shelves, shelfMax: R.brewShelfMax, shelfPrice: R.brewShelfPrice * (s.shelves + 1), shelfSlots: R.brewShelfSlots, larisaLevel: R.brewLarisaLevel, larisaDays: R.brewLarisaDays, larisaPrice: R.brewLarisaPrice } });
+  }
+  // последние найденные ингредиенты (доска игр в кабинете)
+  if (m === 'GET' && p === '/api/brew/drops') {
+    const u = await h.currentUser(req, env);
+    if (!u || !u.nick || u.banned || !(await brewVisible(u, R, x => h.isAdmin(x)))) return json({ drops: [] });
+    const day = h.day ? h.day() : '';
+    const drops = (await env.DB.prepare('SELECT ref, ing, day, created_at FROM brew_drop WHERE user_id = ? ORDER BY created_at DESC LIMIT 12').bind(u.id).all()).results
+      .map(r => ({ kind: r.ref.split(':')[0], ing: r.ing, day: r.day, at: r.created_at }));
+    const today = (await env.DB.prepare('SELECT COUNT(*) AS n FROM brew_drop WHERE user_id = ? AND day = ?').bind(u.id, day).first()).n;
+    const pct = Object.fromEntries(['Game', 'Art', 'Talk', 'Friend', 'Daily'].map(g => [g.toLowerCase(), R['brewDrop' + g + 'Pct']]));
+    return json({ drops, today, max: R.brewDropDayMax, pct });
   }
   if (m !== 'POST' || !p.startsWith('/api/brew/') || p.startsWith('/api/brew/market')) return null;
   const route = p.slice(10);
@@ -270,17 +290,6 @@ export async function brewApi(req, env, url, h) {
     if (!(await pay(price, 'larisa:' + t))) { await env.DB.prepare('UPDATE brew_state SET larisa = ? WHERE user_id = ? AND larisa = ?').bind(s.larisa || 0, u.id, until).run(); return h.json({ error: 'poor', price }, 402); }
     await badge('brewLarisa');
     return h.json({ ok: true, price, until, badges, me: await me() });
-  }
-  // последние найденные ингредиенты (доска игр в кабинете)
-  if (m === 'GET' && p === '/api/brew/drops') {
-    const u = await h.currentUser(req, env);
-    if (!u || !u.nick || u.banned || !(await brewVisible(u, R, x => h.isAdmin(x)))) return json({ drops: [] });
-    const day = h.day ? h.day() : '';
-    const drops = (await env.DB.prepare('SELECT ref, ing, day, created_at FROM brew_drop WHERE user_id = ? ORDER BY created_at DESC LIMIT 12').bind(u.id).all()).results
-      .map(r => ({ kind: r.ref.split(':')[0], ing: r.ing, day: r.day, at: r.created_at }));
-    const today = (await env.DB.prepare('SELECT COUNT(*) AS n FROM brew_drop WHERE user_id = ? AND day = ?').bind(u.id, day).first()).n;
-    const pct = Object.fromEntries(['Game', 'Art', 'Talk', 'Friend', 'Daily'].map(g => [g.toLowerCase(), R['brewDrop' + g + 'Pct']]));
-    return json({ drops, today, max: R.brewDropDayMax, pct });
   }
   return null;
 }

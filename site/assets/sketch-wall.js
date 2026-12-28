@@ -213,6 +213,10 @@
       h: ['Open the first district on the ᚹ map in the Potion Cabinet', 'Открыть первый район на карте ᚹ в «Кабинете зельевара»', 'Atvērt pirmo rajonu ᚹ kartē “Dziru kabinetā”'] },
     { k: 'brewMapAll', s: 'crown', bg: '#E2F0D0', n: ['All of Wobbleland', 'Весь Воббленд', 'Visa Vobblenda'], f: ['Every town knows your beak now.', 'Теперь каждый город знает ваш клюв.', 'Tagad katra pilsēta pazīst tavu knābi.'],
       h: ['Open every district on the ᚹ map', 'Открыть все районы на карте ᚹ', 'Atvērt visus rajonus ᚹ kartē'] },
+    { k: 'brewSell1', s: 'medal', bg: '#F6E3B4', n: ['First sale', 'Первая продажа', 'Pirmais pārdevums'], f: ['Someone in Wobbleland is drinking your potion right now.', 'Где-то в Воббленде прямо сейчас пьют ваше зелье.', 'Kaut kur Vobblendā tieši tagad dzer tavu dziru.'],
+      h: ['Sell a potion on the potion exchange', 'Продать зелье на бирже зелий', 'Pārdot dziru dziru biržā'] },
+    { k: 'brewSell10', s: 'medal', bg: '#E3EFC9', n: ['Potion merchant', 'Торговец зельями', 'Dziru tirgotājs'], f: ['The residents already know your bottles by sight.', 'Жители уже узнают ваши бутылочки издалека.', 'Iedzīvotāji jau pazīst tavas pudelītes pa gabalu.'],
+      h: ['Sell 10 potions on the potion exchange', 'Продать 10 зелий на бирже', 'Pārdot 10 dziras biržā'] },
   ];
   const POLLY = ['......ddd.....', '.....dbbbd....', '....dbbwwbd...', '....dbbwkbdoo.', '....dbbbbbdo..', '...dbbbbbbd...', '..dbbsbbbbd...',
     '.dbbssbbbbd...', 'dbbssbbbbbd...', 'dbbbbbbbbd....', '.ddbbbbbdd....', '...ddddd......', '....o..o......', '...oo.oo......'];
@@ -348,7 +352,7 @@
     }
   });
   // бейджи не за рисование (игры, адвент) — во вкладке «Остальное»
-  const NOT_DRAW = new Set(['chatA', 'chatP', 'chatAP', 'collector', 'rain1', 'rain2', 'rain3', 'pan1', 'pan2', 'pan3', 'panstar', 'panwash', 'tr1', 'tr2', 'tr3', 'trpoly', 'trwords', 'pot1', 'pot2', 'pot3', 'potkid', 'maze', 'brewFirst', 'brew10', 'brewRare', 'brewLegend', 'brewWash', 'brewLarisa', 'brewMap1', 'brewMapAll']);
+  const NOT_DRAW = new Set(['chatA', 'chatP', 'chatAP', 'collector', 'rain1', 'rain2', 'rain3', 'pan1', 'pan2', 'pan3', 'panstar', 'panwash', 'tr1', 'tr2', 'tr3', 'trpoly', 'trwords', 'pot1', 'pot2', 'pot3', 'potkid', 'maze', 'brewFirst', 'brew10', 'brewRare', 'brewLegend', 'brewWash', 'brewLarisa', 'brewMap1', 'brewMapAll', 'brewSell1', 'brewSell10']);
   const levelOf = best => [...LEVELS].reverse().find(l => best >= l.d) || null;
   // тема хранится по-английски — показываем на языке страницы
   function themeLocal(en) {
