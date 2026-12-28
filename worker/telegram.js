@@ -38,13 +38,11 @@ const wd = d => WD[new Date(d + 'T12:00:00Z').getUTCDay()], dm = d => `${Number(
 export async function statsText(env, h) {
   const day = plus(riga(Date.now()), -1), t = Date.now() / 1000, dow = (new Date(day + 'T12:00:00Z').getUTCDay() + 6) % 7, mon = plus(day, -dow); // mon — понедельник недели, в которой был вчерашний день
   const one = async (sql, ...a) => Number((await env.DB.prepare(sql).bind(...a).first())?.n) || 0, all = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results;
-  const [days, src, seen, birds, com, wait] = await Promise.all([
+  const [days, src, seen, birds] = await Promise.all([
     all('SELECT day, COUNT(DISTINCT vid) AS n FROM visits WHERE day >= ? AND day <= ? GROUP BY day', plus(mon, -35), day),
     all("SELECT src, COUNT(DISTINCT vid) AS n FROM visits WHERE day = ? AND entry = 1 AND src IS NOT NULL AND src != '' GROUP BY src ORDER BY n DESC LIMIT 5", day),
     all('SELECT DISTINCT path, vid FROM visits WHERE day = ? LIMIT 20000', day),
-    one('SELECT COUNT(*) AS n FROM users WHERE created_at > ?', t - 86400),
-    one('SELECT COUNT(*) AS n FROM blog_comments WHERE created_at > ?', t - 86400).catch(() => 0),
-    one("SELECT COUNT(*) AS n FROM blog_comments WHERE status = 'pending'").catch(() => 0)]);
+    one('SELECT COUNT(*) AS n FROM users WHERE created_at > ?', t - 86400)]);
   const N = Object.fromEntries(days.map(x => [x.day, x.n])), v = N[day] || 0, prev = [7, 6, 5, 4, 3, 2, 1].map(i => N[plus(day, -i)] || 0), avg = Math.round(prev.reduce((a, b) => a + b, 0) / 7), diff = v - avg;
   const weeks = [35, 28, 21, 14, 7, 0].map(i => { // пн–вс; за неделю — сумма посетителей по дням (хеш посетителя меняется каждые сутки)
     const a = plus(mon, -i), b = plus(a, 6), m = d => MON[Number(d.slice(5, 7)) - 1].slice(0, 3);
@@ -58,8 +56,7 @@ export async function statsText(env, h) {
     '📅 <b>По неделям</b>\n' + bars(weeks, 12) + (dow < 6 ? '\n<i>Последняя неделя ещё идёт</i>' : '')];
   if (src.length) L.push('🚪 <b>Откуда пришли</b>\n' + bars(src.map(x => [x.src[0].toUpperCase() + x.src.slice(1), x.n]), 16));
   if (top.length) L.push('🖼 <b>Что смотрели</b>\n' + bars(top, 16));
-  const more = [birds && `🐦 Новых птичек: <b>${birds}</b>`, com && `💬 Новых комментариев: <b>${com}</b>`, wait && `⏳ Ждут проверки: <b>${wait}</b>`].filter(Boolean);
-  if (more.length) L.push(more.join('\n'));
+  if (birds) L.push(`🐦 Новых птичек: <b>${birds}</b>`);
   return L.join('\n\n');
 }
 const MORE = { reply_markup: { inline_keyboard: [[{ text: '📊 Подробнее в кабинете', url: SITE + '/admin/#analytics' }]] } };

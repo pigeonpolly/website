@@ -49,9 +49,6 @@ WORKER_PAGES = [
     ('/norsk/', 'worker/norsk.js', 'страницу отдаёт worker'),
     ('/norsk/avis/', 'worker/avis.js', 'страницу отдаёт worker'),
     ('/nederlands/', 'worker/nederlands.js', 'страницу отдаёт worker'),
-    ('/blog/', 'worker/blog.js', 'страницу отдаёт worker (запасная — site/blog/)'),
-    ('/blog/v2/', 'worker/blog.js', 'страницу отдаёт worker (шаблон site/blog/v2/)'),
-    ('/learn/v/<id>/', 'worker/index.js', 'страницу отдаёт worker: одна страница site/learn/watch/'),
 ]
 
 # --- символы в коде -------------------------------------------------------
@@ -263,7 +260,7 @@ def build_rows():
     rows += page_rows()
     rows += db_rows()
 
-    for rel, fn in (('worker/index.js', routes_index), ('worker/blog.js', routes_blog)):
+    for rel, fn in (('worker/index.js', routes_index), ('worker/media.js', routes_blog)):
         for ln, name, h in fn((ROOT / rel).read_text(encoding='utf-8')):
             rows.append(('route', name, rel, ln, h))
     rows.sort(key=lambda r: (KINDS.index(r[0]), r[2], r[3], r[1]))

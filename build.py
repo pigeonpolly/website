@@ -24,13 +24,11 @@ SITE_URL = "https://www.pigeonpolly.com"
 PAGES = [
     # редизайн 2.0, часть 5 (11.11): новая главная (бывшая /preview/)
     ("", "Pigeon Polly Art Lab", "preview.html",
-     "Free watercolour and ink lessons, creative guides and books by artist Alina Otkinska, and a little painted world of Pigeon Polly."),
+     "Watercolour and ink art projects, drawing prompts, creative guides and books by artist Alina Otkinska, and a little painted world of Pigeon Polly."),
     ("projects", "Projects", "projects.html",
      "Learning design, EdTech and AI automation projects by Alina Otkinska."),
     ("work-with-me", "Work with me", "work-with-me.html",
      "Learning design, AI in education and sketching workshops by Alina Otkinska."),
-    ("challenge", "Daily Challenge", "challenge.html",
-     "A daily sketch challenge with Pigeon Polly: one subject, a few colours, a few minutes."),
     ("prompts", "Monthly drawing prompts", "prompts.html",
      "Thirty small drawing prompts for this month: three colours, a timer of five to fifteen minutes and a free printable list."),
     # генератор тем: ссылка только в подвале, людей ведём извне (Алина, 24.12.2026)
@@ -60,8 +58,6 @@ PAGES = [
     ("art-pill", "Art-Pill by Polly", "art-pill.html",
      "Art-Pill by Polly: a drawing pill for AI. Download it, give it to your AI and it draws by hand, line by line, in a style it finds for itself. Claude’s sketchbook, sketchbooks of other AIs and reviews."),
     ("art-portfolio", "My Sketchbook", "art-portfolio.html", "Art portfolio of Alina Otkinska: ecoline series, sketchbook pages and AI art."),
-    ("blog", "Blog", "blog.html", "Notes on drawing, learning and creativity by Alina Otkinska and Pigeon Polly."),
-    ("blog-editor", "Blog editor", "blog-editor.html", "Blog editor."),
     ("admin", "Admin", "admin.html", "Admin."),
     ("polly-office", "Polly, Office Clerk", "polly-office.html",
      "Polly's pixel office: old blinds, a water cooler and a desk you can click. Switch to evening and watch the light change."),
@@ -69,10 +65,6 @@ PAGES = [
      "Shift with Polly: a focus timer with a pixel office. Pick 20 minutes to 3 hours and a retro tune, and Polly works next to you. Every full hour brings a promotion and buttons."),
     ("titos", "Detective Titos", "titos.html",
      "Help Detective Titos solve 100 cases in Wobbleland: find clues, question suspects and keep the coffee pot from running dry."),
-    ("polly-helps", "See the World Like an Artist", "polly-helps.html",
-     "See the World Like an Artist: a course of 12 short lessons, from simple shapes to a pixel diploma. Free, in English, Russian and Latvian."),
-    ("ink", "Ink: Sketching Without Fear", "ink.html",
-     "Ink: Sketching Without Fear — a course of 15 lessons from Alina’s book Ink Sketching: Creative Guide. Theory, a test and a task on paper in every lesson, stamps from Polly and a diploma. For signed-in members, in English, Russian and Latvian."),
     ("flock", "The Flock", "flock.html",
      "Our flock of pixel birds: everyone who signs in gets one. Scatter seeds, call the wind or rain, throw a party and watch what happens."),
     ("flock/news", "Flock news", "flock-news.html",
@@ -82,7 +74,7 @@ PAGES = [
     ("games", "Games", "games.html",
      "Pigeon Polly games: Button Rain, Polly’s Potion Lab, Polly’s Pancakes, Polly’s Train, Detective Titos, Polly’s Office, Wobbleland and the advent calendar. Earn buttons and spend them in the shop."),
     ("bird", "Bird profile", "bird.html",
-     "A bird of the Pigeon Polly flock: its room, bag of gifts, achievements and sketches from the Daily Challenge."),
+     "A bird of the Pigeon Polly flock: its room, bag of gifts, achievements and sketches."),
     ("garden", "Bird garden", "garden.html",
      "The garden behind a pixel bird’s house: plant seeds, water them every day, catch bugs and sell the harvest for buttons. The weather follows the real season."),
     ("requests", "Draw this for me", "requests.html",
@@ -141,11 +133,6 @@ PAGES = [
      "Ask Polly: a magic randomizer in a night taiga forest. Think of a question, hold the forest moon and get an answer — yes, no, try more or something funny. Or let the forest pick from your own options."),
     ("how", "How it works", "how.html",
      "A guide for newcomers to Pigeon Polly Art Lab: what the pixel bird is, what buttons are, what the bird market sells, and how to go from a first visit to your own bird and room."),
-    ("learn", "Lessons", "preview-learn.html",
-     "Watercolour and ink lessons by Alina Otkinska: free videos open to everyone and extra video lessons for signed-in visitors."),
-    # страница одного видео: адрес /learn/v/<id>/ (worker отдаёт этот файл), видео рисует v2.js по адресу
-    ("learn/watch", "Video", "watch.html",
-     "A video by artist Alina Otkinska: watch, paint along and come back to it any time."),
     ("books", "Books", "preview-guides.html",
      "Creative guides and books by artist Alina Otkinska: ink and watercolour sketching, a free colouring book, palettes and little drawing guides."),
     ("sketchbook", "Sketchbook", "preview-about.html",
@@ -154,19 +141,19 @@ PAGES = [
      "Wobbleland: an island of eleven towns drawn in pixels. Explore the interactive map and meet every town with Polly as your guide."),
 ]
 # готовые, но пока не открытые страницы: не попадают в sitemap
-UNLISTED = {"blog-editor", "admin", "garden", "learn/watch", "norway", "norway/workshop"}
+UNLISTED = {"admin", "garden", "norway", "norway/workshop"}
 # редизайн 2.0: страницы на новом шаблоне src/layout-v2.html (шапка, подвал, сезоны — site/assets/v2.css, v2.js)
-V2 = {"polly-2026", "polly-2027", "", "learn", "learn/watch", "books", "sketchbook", "blog", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "drawing-prompt-generator", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
+V2 = {"polly-2026", "polly-2027", "", "books", "sketchbook", "freebies", "how", "postcards", "norway", "norway/workshop", "prompts", "drawing-prompt-generator", "advent", "ask-polly", "calendar-2027", "prints", "rolleicord", "autumn-leaves", "world-breakfasts", "persimmon", "palette-book"}
 # часть 5: все остальные страницы — на src/layout-v2-lab.html (новая шапка и подвал, внутри старые style.css и скрипты как есть)
 # ключ правок «Править страницу» (data-ppb): у новых страниц — прежний, с /preview/, чтобы сохранённые правки не потерялись
-EDIT_KEY = {"": "preview", "learn": "preview-learn", "books": "preview-guides", "sketchbook": "preview-about"}
+EDIT_KEY = {"": "preview", "books": "preview-guides", "sketchbook": "preview-about"}
 NOINDEX = {"norway/workshop"}
 # шапка варианта А (3 пункта: Projects · Sketchbook · About me, остальное — в подвале); при запуске — перенести в src/layout-v2*.html (docs/site.md «Проекты»)
 # адреса в шаблонах и словарях content/i18n остались с /preview/ — build.py меняет их на настоящие в готовой странице (v2_urls)
 V2_HOME = "/preview/"
-V2_LEARN, V2_GUIDES = "/preview/learn/", "/preview/guides/"
+V2_GUIDES = "/preview/guides/"
 V2_ABOUT, V2_LAB_URL, V2_WOBBLE = "/preview/about/", "/preview/lab/", "/preview/wobbleland/"
-V2_URLS = [("preview/learn/", "learn/"), ("preview/guides/", "books/"), ("preview/about/", "sketchbook/"),
+V2_URLS = [("preview/guides/", "books/"), ("preview/about/", "sketchbook/"),
            ("preview/lab/", "games/"), ("preview/wobbleland/", "wobbleland/"), ("preview/", "")]
 
 
@@ -181,7 +168,7 @@ def v2_page(layout_v2, title, desc, canonical, robots, content):
     """Страница на новом шаблоне (редизайн 2.0)."""
     return (layout_v2.replace("{{content}}", content).replace("{{title}}", esc(title)).replace("{{description}}", esc(desc))
             .replace("{{canonical}}", canonical).replace("{{home}}", V2_HOME)
-            .replace("{{learn}}", V2_LEARN).replace("{{guides}}", V2_GUIDES)
+            .replace("{{guides}}", V2_GUIDES)
             .replace("{{about}}", V2_ABOUT).replace("{{lab}}", V2_LAB_URL).replace("{{wobble}}", V2_WOBBLE)
             .replace("{{robots}}", '<meta name="robots" content="noindex">\n' if robots else ""))
 
@@ -210,7 +197,6 @@ SOCIAL = [
 # подпункт — (путь, название, значок, описание); путь с «#» — якорь на странице. Переводы — content/i18n (ключи с классами ns-t / ns-d / nm-t).
 SECTIONS = {
     "flock": [("flock", "All birds", "🐦", "Find any bird and pay a visit"),
-              ("challenge#sw-wall", "Flock drawings", "🎨", "What was drawn today and before"),
               ("flock/news", "Flock news", "📰", "Who hatched, what was drawn, who had a housewarming")],
     "play": [("advent", "Advent calendar", "🎄", "31 windows with gifts"),
              ("rain", "Button Rain", "🔘", "Catch buttons, dodge ink blots"),
@@ -221,12 +207,10 @@ SECTIONS = {
              ("shift", "Shift with Polly", "⏱", "A timer, retro music and Polly working next to you"),
              ("polly-office", "Polly’s Office", "📮", "Help Polly with the Council of Towns’ mail"),
              ("wobbleland", "Wobbleland", "🗺", "Map, holidays and recipes of eleven towns")],
-    "draw": [("challenge", "Daily Challenge", "✏️", "A theme, a few colours and a timer — every day"),
-             ("prompts", "Monthly prompts", "🗓", "30 themes to save to your phone or print"),
+    "draw": [("prompts", "Monthly prompts", "🗓", "30 themes to save to your phone or print"),
              ("requests", "Draw this for me", "💡", "Suggest an idea and I’ll draw it"),
              ("palettes", "Palettes", "🎨", "Colours from my paintings and from your photos"),
              ("color-mixing", "Colour mixing", "🖌", "Which paints to mix for any colour"),
-             ("polly-helps", "Polly, help me", "🕊", "How to draw anything from simple shapes"),
              ("e-books", "Books", "📚", "My books about drawing")],
     "about": [("art-portfolio", "Sketchbook", "📓", "Character series, sketchbook pages, AI art"),
               ("on-walls-and-pages", "On Walls & Pages", "🖼", "Exhibitions and publications"),
@@ -235,7 +219,7 @@ SECTIONS = {
               ("art-pill", "Art-Pill by Polly", "💊", "A drawing pill for AI and its sketchbooks")],
 }
 # внизу подменю, через линию — хаб раздела
-SECTION_HUB = {"play": ("games", "All games and the shop →"), "draw": ("challenge", "To today’s theme →"), "about": ("about-me", "About me →")}
+SECTION_HUB = {"play": ("games", "All games and the shop →"), "about": ("about-me", "About me →")}
 # страницы не из меню: в каком они разделе и какой подпункт подсвечен («Стая › Все птички» над заголовком)
 TAB_ALIAS = {"bird": "flock", "garden": "flock", "shop": "games", "games": "games"}
 # подпись над заголовком для страниц раздела, которых нет в подменю
@@ -247,8 +231,7 @@ MENU_HIDE = {}
 NAV = [
     ("flock", "The Flock", "flock"),
     ("games", "Play", "play"),
-    ("challenge", "Draw", "draw"),
-    ("blog", "Blog"),
+    ("prompts", "Draw", "draw"),
     ("about-me", "About me", "about"),
 ]
 # адвент — первым в «Играть» и со счётчиком с 1.10 по 23.01 (site.js по дате)
@@ -343,36 +326,9 @@ GALLERY_LABELS = {
 }
 
 
-POLLY_ROWS = ['......ddd.....', '.....dbbbd....', '....dbbwwbd...', '....dbbwkbdoo.', '....dbbbbbdo..', '...dbbbbbbd...',
-              '..dbbsbbbbd...', '.dbbssbbbbd...', 'dbbssbbbbbd...', 'dbbbbbbbbd....', '.ddbbbbbdd....', '...ddddd......',
-              '....o..o......', '...oo.oo......']
-POLLY_COL = {"d": "#1a1528", "b": "#7f81bf", "s": "#5e5a9c", "w": "#ffffff", "k": "#1a1528", "o": "#f2a73b"}
-POLLY_SVG = ('<svg class="ph-polly" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">' + "".join(
-    f'<rect x="{x}" y="{y}" width="1" height="1" fill="{POLLY_COL[ch]}"/>'
-    for y, row in enumerate(POLLY_ROWS) for x, ch in enumerate(row) if ch in POLLY_COL) + "</svg>")
-
-
-def wall_html():
-    """Стена работ челленджа: настоящие работы + заглушки, 3 ряда, листается вбок."""
-    f = CONTENT / "galleries" / "challenge.json"
-    items = json.loads(f.read_text()) if f.exists() else []
-    cards = []
-    for it in items:
-        cap = esc(it.get("caption", ""))
-        cards.append(f'<figure class="wall-item"><a href="/{it["full"]}" data-lightbox>'
-                     f'<img src="/{it["thumb"]}" alt="{cap or "Daily challenge sketch"}" loading="lazy"></a>'
-                     f'<figcaption>{cap}</figcaption></figure>')
-    tints = ["#F5C4B3", "#CFC7E8", "#F2E3B3", "#BFE3D3", "#F4F0FA"]
-    for i in range(max(0, 15 - len(items))):
-        cards.append(f'<div class="wall-ph" style="--t:{tints[i % len(tints)]};--r:{(i * 37 % 7) - 3}deg">'
-                     f'{POLLY_SVG}<span class="ph-text">Your sketch could be here</span>'
-                     f'<span class="ph-tag">#dailypigeonpolly</span></div>')
-    return '<div class="wall-strip">' + "".join(cards) + "</div>"
 
 
 def gallery_html(name):
-    if name == "challenge":
-        return wall_html()
     f = CONTENT / "galleries" / f"{name}.json"
     items = json.loads(f.read_text()) if f.exists() else []
     if not items and name.startswith("sb"):  # годовой скетчбук: пустой, страницы Алина добавляет с сайта (palettes.js ищет .gallery)
@@ -641,7 +597,7 @@ OG_LOCALE = {"en": "en_US", "ru": "ru_RU", "lv": "lv_LV"}
 
 def og_meta(page, path, lang):
     """Превью ссылки: своя картинка раздела на языке страницы (site/images/og/, tools/og_cards.js) и og:locale."""
-    key = {"learn/watch": "learn"}.get(path, path.replace("/", "-") or "home")
+    key = path.replace("/", "-") or "home"
     title = (re.search(r"<title>([^<]*)</title>", page) or [None, ""])[1]
     img = OUT / "images" / "og" / f"{key}-{lang}.jpg"
     if not img.exists():  # у раздела нет своей — общая картинка сайта в новом дизайне (как у главной)
@@ -780,8 +736,9 @@ def v2_shelf():
     for b in out:
         title = b["title"].replace(" (coming soon)", "").replace(" (free)", "")
         ext = ' target="_blank" rel="noopener"' if b["url"].startswith("http") else ""
-        kind = ("soon", "Coming soon", "Read the news →") if b in soon else ("free", "Free PDF", "Download free →") if b in free else ("buy", "Amazon", "On Amazon →")
-        cards.append(f'<a class="gb {kind[0]}" href="{esc(b["url"])}"{ext}><span class="cvr"><img src="/{esc(b["cover"])}" alt="" loading="lazy"></span>'
+        href = f' href="{esc(b["url"])}"' if b["url"] else ""  # книга «скоро» — без ссылки
+        kind = ("soon", "Coming soon", "Soon") if b in soon else ("free", "Free PDF", "Download free →") if b in free else ("buy", "Amazon", "On Amazon →")
+        cards.append(f'<a class="gb {kind[0]}"{href}{ext}><span class="cvr"><img src="/{esc(b["cover"])}" alt="" loading="lazy"></span>'
                      f'<span class="lbl2">{kind[1]}</span><b>{esc(title)}</b><span class="go">{kind[2]}</span></a>')
     return '<div class="shelf">' + "".join(cards) + "</div>"
 
@@ -796,8 +753,9 @@ def v2_books():
     for i, b in enumerate(out[:3]):
         title = b["title"].replace(" (coming soon)", "")
         ext = ' target="_blank" rel="noopener"' if b["url"].startswith("http") else ""
+        href = f' href="{esc(b["url"])}"' if b["url"] else ""  # книга «скоро» — без ссылки
         lbl = '<span class="lbl">Soon</span>' if b in soon else ""
-        tiles.append(f'<a class="b{i}" href="{esc(b["url"])}"{ext}>{lbl}<img src="/{esc(b["cover"])}" alt="{esc(title)}" loading="lazy"></a>')
+        tiles.append(f'<a class="b{i}"{href}{ext}>{lbl}<img src="/{esc(b["cover"])}" alt="{esc(title)}" loading="lazy"></a>')
     hand = '<span class="hand">start with this one ↑</span>' if out and out[0] not in soon else ""
     # раскраска «World Breakfasts» с 29.11.2026 — не в книгах, а в магазине /world-breakfasts/ (Ko-fi, бесплатно)
     link = '<a class="btn ghost" href="/world-breakfasts/">Free colouring book →</a>'
@@ -904,15 +862,6 @@ def build():
             if path not in UNLISTED:
                 search_index[lang].append(search_entry(page, lang, path))
         print("built", dest.relative_to(ROOT))
-    # редизайн 2.0: шаблон блога на новой шапке — /blog/v2/ (worker/blog.js берёт его вместо /blog/, если стоит метка pp_v2: заход на /preview/ или ?v2=1; ?v2=0 — снять)
-    blog_desc = next(d for pth, _, _, d in PAGES if pth == "blog")
-    for lang, prefix in LANGS.items():
-        canonical, hreflang, switch = lang_bits("blog", lang)
-        page = v2_page(layout_v2, "Blog · Pigeon Polly Art Lab", blog_desc, canonical, False, (SRC / "pages" / "blog.html").read_text())
-        page = v2_urls(localize(page, lang)).replace("{{hreflang}}", hreflang).replace("{{lang_dd}}", lang_dd(switch, lang)).replace("{{lang_switch}}", switch).replace("{{lang}}", lang)
-        dest = OUT / prefix / "blog" / "v2" / "index.html"
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(og_meta(bust(page), "blog", lang))
     # книги Алины для стаи (витрина в книжном: обложки кликабельные, птички их читают)
     books = [b for sec in json.loads((CONTENT / "ebooks.json").read_text())["sections"] for b in sec["books"]]
     (OUT / "assets" / "books.json").write_text(json.dumps([{"title": b["title"], "url": b["url"], "cover": "/" + b["cover"]} for b in books if b.get("cover")], ensure_ascii=False))

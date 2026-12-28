@@ -1,8 +1,33 @@
 // ✍️ «О чём писать в Substack» — для личного Telegram-бота (worker/telegram.js, раз в день утром; docs/admin.md «Telegram-бот»).
 // Источники без ключей: поиск Substack (что читают: лайки и комментарии), подсказки Google (что ищут), архив заметок Алины (чтобы не повторяться).
 // Gemini делает из этого 3 темы. Не ответил источник — работаем с остальными; без Gemini (noAi) — только данные, темы не выдумываем.
-import { geminiKey } from './translate.js';
-import { ask, suggest } from './ideas.js';
+import { geminiKey, GEMINI_MODELS } from './translate.js';
+
+// подсказки поиска Google — что люди допечатывают
+async function suggest(q) {
+  const r = await fetch(`https://suggestqueries.google.com/complete/search?client=firefox&hl=en&q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(5000) });
+  if (!r.ok) return [];
+  const d = await r.json().catch(() => null);
+  return Array.isArray(d) && Array.isArray(d[1]) ? d[1].map(String).filter(s => s !== q).slice(0, 8) : [];
+}
+async function ask(env, key, prompt, schema, ok) {
+  let err = 'ai';
+  for (const model of GEMINI_MODELS.slice().reverse()) { // сначала модель поумнее, лёгкие — запасные
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST', headers: { 'x-goog-api-key': key, 'content-type': 'application/json' }, signal: AbortSignal.timeout(90000),
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7, responseMimeType: 'application/json', responseSchema: schema } }),
+    }).catch(() => null);
+    if (!r) continue;
+    if (r.status === 400 || r.status === 401 || r.status === 403) { const t = await r.text(); if (/API key|PERMISSION|UNAUTHENTICATED|API_KEY/i.test(t)) throw Object.assign(new Error('bad_key'), { code: 'bad_key' }); }
+    if (!r.ok) { err = r.status === 429 ? 'ai_limit' : 'ai'; continue; }
+    try {
+      const d = await r.json();
+      const out = JSON.parse(d.candidates[0].content.parts.map(p => p.text || '').join(''));
+      if (ok(out)) return out;
+    } catch (e) { /* не разобрался — следующая модель */ }
+  }
+  throw Object.assign(new Error(err), { code: err });
+}
 
 const CORE = ['sketchbook', 'artist life', 'watercolor', 'creativity']; // каждый день
 const TURN = ['illustration', 'creative block', 'art journal', 'drawing practice', 'being an artist', 'painting process', 'slow living', 'art supplies', 'creative habits', 'self taught artist', 'art and mental health', 'picture diary']; // по 6 в день, по кругу

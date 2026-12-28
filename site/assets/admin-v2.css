@@ -70,7 +70,6 @@ body[data-p=admin] .wk-more h3{font-size:24px}
 body[data-p=admin] .wk-cols b{font:700 11px Karla,sans-serif;letter-spacing:.2em;color:var(--a-acc)}
 body[data-p=admin] .be-app .wk-cols a{color:var(--a-ink)}
 body[data-p=admin] .be-app .wk-cols a:hover{color:var(--a-acc);text-decoration:none}
-body[data-p=admin] .adm-c.pending{border-color:var(--a-acc2);background:color-mix(in srgb,var(--a-acc2) 12%,var(--a-sheet))}
 
 /* «Всё спокойно» — рукописной подписью */
 body[data-p=admin] .adm-calm{background:var(--a-sheet);border:1px dashed var(--a-line);border-radius:6px;color:var(--a-acc);font:700 34px Caveat,cursive}
@@ -96,10 +95,6 @@ body[data-p=admin] .be-app .be-table tbody tr:hover td{background:color-mix(in s
 body[data-p=admin] .be-app .be-table a{color:var(--a-ink)}
 
 /* переключатели-сегменты и свёрнутые блоки */
-body[data-p=admin] .be-app .be-seg{border-color:var(--a-ink)}
-body[data-p=admin] .be-app .be-seg button{font:700 13px Karla,sans-serif;color:var(--a-ink)}
-body[data-p=admin] .be-app .be-seg button:hover{background:var(--a-soft)}
-body[data-p=admin] .be-app .be-seg button[aria-pressed=true]{background:var(--a-ink);color:var(--a-bg)}
 body[data-p=admin] .adm-fine>summary{background:transparent;border-top:1px solid var(--a-line);border-bottom:1px solid var(--a-line);border-radius:0;padding:14px 4px;
   font:700 12px Karla,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--a-ink)}
 body[data-p=admin] .adm-fine>summary:hover{color:var(--a-acc)}

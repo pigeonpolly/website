@@ -29,23 +29,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/fraunces.css?v=21446b03">
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Caveat:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/v2.css?v=ff1ca636">
-<link rel="stylesheet" href="/assets/v2-acct.css?v=f9f748a5">
-<link rel="stylesheet" href="/assets/v2-shell.css?v=5c2b3fc2">
+<link rel="stylesheet" href="/assets/v2.css?v=f6d1af24">
+<link rel="stylesheet" href="/assets/v2-acct.css?v=4533dbc0">
+<link rel="stylesheet" href="/assets/v2-shell.css?v=13bb20f6">
 <link rel="stylesheet" href="/assets/mailbox.css?v=6e66acb4">
 <!-- шапка как на остальных страницах: вход, меню аватара, пуговки, корзина, колокольчик, поиск (стили — v2-acct.css из tools/v2_acct_css.py) -->
 <script>/* вход: /api/whoami сразу, параллельно с загрузкой скриптов — account.js возьмёт ответ (PPWhoP) */try{if(!/devdate=/.test(location.search)&&!sessionStorage.getItem('pp-devdate'))window.PPWhoP=fetch('/api/whoami',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){}</script>
 <script src="/assets/birds.js?v=80b4bed1" defer></script>
 <script src="/assets/room.js?v=21c77b67" defer></script>
 <script src="/assets/toast.js?v=93392a35" defer></script>
-<script src="/assets/day-card.js?v=afed8e91" defer></script>
+<script src="/assets/day-card.js?v=94556ed2" defer></script>
 <script src="/assets/hatch.js?v=6d36422a" defer></script>
 <script src="/assets/cart.js?v=5d81e85a" defer></script>
 <script src="/assets/account.js?v=4c58db06" defer></script>
-<script src="/assets/news.js?v=77ed546d" defer></script>
-<script src="/assets/search.js?v=fd80358d" defer></script>
+<script src="/assets/news.js?v=3e9e2fd4" defer></script>
+<script src="/assets/search.js?v=118a4df2" defer></script>
 <script src="/assets/emoji-art.js?v=6375cb5b" defer></script>
-<script src="/assets/v2.js?v=25aae834" defer></script>
+<script src="/assets/v2.js?v=b4eba2ef" defer></script>
 <script src="/assets/mailbox.js?v=273c163b" defer></script>
 <script src="/assets/polly.js?v=9e485c1b" defer></script>
 </head>
@@ -128,7 +128,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <div class="hw-hero-tx">
     <span class="k">гид на первые пять минут</span>
     <h1>Что это за <em>место</em>?</h1>
-    <p class="hw-lead">Pigeon Polly Art Lab — это тихая художественная мастерская и маленький пиксельный мир рядом. Смотрите картины и уроки бесплатно — или вылупите птичку, заработайте пуговки и начните жить в Лаборатории.</p>
+    <p class="hw-lead">Pigeon Polly Art Lab — тихая мастерская и крошечный пиксельный мир по соседству. Смотрите картины, палитры и темы для рисования бесплатно — или заведите птичку, собирайте пуговки и живите в Лаборатории.</p>
     <p class="hw-free"><span>Бесплатно</span> · смотреть можно без входа · пуговки зарабатывают, их не покупают</p>
     <div class="hw-ctas">
       <a class="btn pri" href="/ru/flock/" data-how-join>Вылупите свою птичку</a>
@@ -149,14 +149,13 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <article class="hw-door hw-door-draw">
       <span class="hw-door-ico" aria-hidden="true">✏️</span>
       <h2>Рисование и скетчинг</h2>
-      <p class="hw-door-lead">Тема дня, палитры и подсказка, как смешать цвет своими красками, бесплатные уроки и картины, у каждой из которых своя история. Вход не нужен: хватит карандаша и бумаги.</p>
+      <p class="hw-door-lead">Темы для рисования на весь месяц, палитры, подсказки, как смешать цвет своими красками, и картины, у каждой из которых есть история. Вход не нужен: хватит карандаша и бумаги.</p>
       <div class="hw-secs">
         <details class="hw-sec">
-          <summary><b>Челлендж дня</b><i>тема на каждый день, таймер и серия</i><em aria-hidden="true">▾</em></summary>
+          <summary><b>Темы для рисования</b><i>маленькая тема на каждый день: сохранить или распечатать</i><em aria-hidden="true">▾</em></summary>
           <div class="hw-sub">
-            <a href="/ru/challenge/">Тема дня</a>
-            <a href="/ru/challenge/#sw-wall">Стена рисунков</a>
             <a href="/ru/prompts/">Темы на месяц</a>
+            <a href="/ru/drawing-prompt-generator/">Вытяни картину: случайная тема</a>
             <a href="/ru/requests/">Нарисуй мне</a>
           </div>
         </details>
@@ -174,20 +173,10 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
           </div>
         </details>
         <details class="hw-sec">
-          <summary><b>Уроки</b><i>бесплатные видеоуроки — рисуйте вместе</i><em aria-hidden="true">▾</em></summary>
+          <summary><b>Книги и письма</b><i>гайды по рисованию и заметки из мастерской на Substack</i><em aria-hidden="true">▾</em></summary>
           <div class="hw-sub">
-            <a href="/ru/learn/">Бесплатные видеоуроки</a>
-            <a href="/ru/polly-helps/">Смотри на мир как художник</a>
-            <a href="/ru/ink/">Тушь: скетчинг без страха</a>
             <a href="/ru/books/">Книги</a>
-            <a href="/ru/learn/#free">Раскраски</a>
-          </div>
-        </details>
-        <details class="hw-sec">
-          <summary><b>Журнал</b><i>заметки, новости и процесс из мастерской</i><em aria-hidden="true">▾</em></summary>
-          <div class="hw-sub">
-            <a href="/ru/blog/">Все статьи</a>
-            <a href="/ru/blog/?section=art-courier">Art Coo-rier</a>
+            <a href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Письма на Substack</a>
           </div>
         </details>
         <details class="hw-sec">
@@ -216,7 +205,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
           </div>
         </details>
       </div>
-      <a class="btn pri" href="/ru/challenge/">Нарисовать тему дня</a>
+      <div class="hw-door-cta"><a class="btn pri" href="/ru/prompts/">Темы этого месяца</a></div>
     </article>
     <article class="hw-door hw-door-play">
       <span class="hw-door-ico" aria-hidden="true">🎮</span>
@@ -297,7 +286,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <article class="hw-key">
       <span class="hw-ico" aria-hidden="true">🔘</span>
       <h3>Пуговки</h3>
-      <p>Единственные деньги здесь — купить их нельзя. +3 за заход в день, +10 за рисунок; игры, огород и Титос добавят ещё. Тратьте на рынке.</p>
+      <p>Единственные деньги здесь, и купить их нельзя. +3 за ежедневный заход; ещё их дают игры, огород и Титос. Тратить — на рынке.</p>
     </article>
     <article class="hw-key">
       <span class="hw-ico" aria-hidden="true">🛍</span>
@@ -314,8 +303,8 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <li class="hw-stop">
       <div class="hw-stop-card">
         <h3>Сначала осмотритесь</h3>
-        <p>Уроки, палитры, смешивание цветов, проекты и стена челленджа открыты без входа.</p>
-        <a href="/ru/learn/">Открыть уроки →</a>
+        <p>Проекты, палитры, смешивание красок и темы для рисования открыты без входа.</p>
+        <a href="/ru/prints/">Смотреть проекты →</a>
       </div>
       <span class="hw-stop-n" aria-hidden="true">1</span>
     </li>
@@ -330,7 +319,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <li class="hw-stop">
       <div class="hw-stop-card">
         <h3>Заработайте первые пуговки</h3>
-        <p>+3 за заход сегодня, +10 за рисунок; игры, огород и Титос добавят ещё.</p>
+        <p>+3 за сегодняшний заход; ещё пуговки дают игры, огород и Титос.</p>
         <a href="/ru/rain/">Играть в «Пуговичный дождь» →</a>
       </div>
       <span class="hw-stop-n" aria-hidden="true">3</span>
@@ -346,8 +335,8 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <li class="hw-stop">
       <div class="hw-stop-card">
         <h3>Вернитесь завтра</h3>
-        <p>Карточка дня, серия и новые вещи на рынке; птичка подождёт, если пропустите.</p>
-        <a href="/ru/challenge/">Посмотреть тему дня →</a>
+        <p>Карточка дня и новые вещи на рынке; если пропустить день, птичка подождёт.</p>
+        <a href="/ru/bird/">К своей птичке →</a>
       </div>
       <span class="hw-stop-n" aria-hidden="true">5</span>
     </li>
@@ -359,12 +348,12 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <dl class="hw-dl">
     <div><dt><a href="/ru/bird/">Птичка</a></dt><dd>Ваш пиксельный голубь. Полли — нарисованный герой картин и книг; ваша птичка — маленькая пиксельная родственница из того же мира.</dd></div>
     <div><dt><a href="/ru/flock/">Стая</a></dt><dd>Все птички живут на одной стене: <a href="/ru/flock/">Стая</a>. Загляните в чью-нибудь комнату и оставьте пёрышко.</dd></div>
-    <div><dt>Пуговки</dt><dd>Деньги сайта. Их зарабатывают, когда заходят, рисуют и играют; картой их не купить.</dd></div>
+    <div><dt>Buttons</dt><dd>Деньги сайта. Их дают за то, что вы здесь бываете и играете; за настоящие деньги не купить.</dd></div>
     <div><dt><a href="/ru/shop/">Птичий рынок</a></dt><dd>Магазин для птички и её комнаты. Ничего не присылают: всё пиксельное и остаётся на сайте.</dd></div>
     <div><dt><a href="/ru/bird/#bag">Сумка</a></dt><dd>Здесь ждут купленные и подаренные вещи. Из сумки они отправляются на птичку или в комнату.</dd></div>
     <div><dt><a href="/ru/bird/#room">Комната</a></dt><dd>Пиксельная комната птички: обои, пол, вид из окна, шторы, мебель, украшения. В доме шесть комнат; некоторые открываются чуть позже.</dd></div>
     <div><dt><a href="/ru/garden/">Огород</a></dt><dd>За домом. Сажайте семена, поливайте каждый день, ловите жуков и продавайте урожай за пуговки.</dd></div>
-    <div><dt><a href="/ru/challenge/">Челлендж дня</a></dt><dd>Новая тема каждый день: нарисуйте, загрузите и увидьте рисунок на стене. Рисунок в день — и серия жива.</dd></div>
+    <div><dt><a href="/ru/prompts/">Темы для рисования</a></dt><dd>Маленькая тема на каждый день месяца, у каждой три цвета. Список можно сохранить в телефон или распечатать.</dd></div>
     <div><dt><a href="/ru/color-mixing/">Смешивание цветов</a></dt><dd>Выберите цвет и свои краски: страница посчитает, какие смешать и сколько каждой взять. Рецепты считаются по настоящим пигментам.</dd></div>
     <div><dt><a href="/ru/prints/">Проекты</a></dt><dd>Картины со своей страницей: история, фото процесса, иногда игра, иногда файл, чтобы напечатать дома.</dd></div>
     <div><dt><a href="/ru/shop/#cards">Карточки</a></dt><dd>Коллекционные пиксельные карточки. Каждая существует в единственном экземпляре на всём сайте, так что карточка в сумке — единственная такая.</dd></div>
@@ -375,12 +364,12 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 <section data-ppb="how.6" class="hw-qa"><div class="w">
   <div class="hw-h"><span class="k">честные ответы</span><h2>Если интересно…</h2></div>
   <div class="hw-faq">
-    <details><summary>Нужно ли входить на сайт?</summary><p>Нет. Уроки, журнал, палитры, смешивание цветов, проекты, календари, заставки и стена челленджа открыты всем. Вход нужен для птички и открыток: Google или почта с паролем. И то и другое бесплатно.</p></details>
-    <details><summary>Это правда бесплатно?</summary><p>Почти всё. Уроки, палитры, игры и птичка ничего не стоят, а пуговки купить нельзя. За деньги — только некоторые файлы для печати и мои книги: где их взять, написано на странице проекта.</p></details>
+    <details><summary>Do I have to sign in?</summary><p>Нет. Проекты, палитры, смешивание красок, темы для рисования, календари и заставки открыты всем. Вход нужен для птички и открыток: через Google или по почте с паролем. И то и другое бесплатно.</p></details>
+    <details><summary>Is it really free?</summary><p>Почти всё. Палитры, темы для рисования, игры и птичка бесплатны, а пуговки купить нельзя. Денег стоят только некоторые файлы для печати и мои книги: на странице проекта написано, где их взять.</p></details>
     <details><summary>Мне придёт посылка?</summary><p>Нет. Птичий рынок — пиксельный магазин: шапки, мебель и карточки для птички. Картины из проектов — это файлы: их скачивают и печатают сами.</p></details>
     <details><summary>Вы будете мне писать?</summary><p>Только если захотите. У писем из Лаборатории (новости, напоминания об огороде, новое дело) своя галочка в профиле, и её можно выключить в любой момент.</p></details>
-    <details><summary>А если я пропущу неделю?</summary><p>Ничего не пропадёт. Птичка подождёт, огород, может быть, попросит воды, серия начнётся заново с единицы — а заработанные пуговки не сгорают сами.</p></details>
-    <details><summary>Сколько это занимает времени?</summary><p>Две минуты на ежедневный заход, от пяти до пятнадцати — на рисунок. Таймера нет, терять нечего.</p></details>
+    <details><summary>What if I skip a week?</summary><p>Ничего не пропадёт. Птичка подождёт, огород, может быть, захочет воды, а заработанные пуговки сами не исчезают.</p></details>
+    <details><summary>How much time does it take?</summary><p>Две минуты на ежедневный заход, пять-пятнадцать на маленький рисунок из списка. Таймера нет, и потерять ничего нельзя.</p></details>
   </div>
 </div></section>
 
@@ -390,7 +379,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <p>Начните с рисунка или с птички. И то и другое бесплатно, и торопиться некуда.</p>
   <div class="hw-ctas">
     <a class="btn pri" href="/ru/flock/" data-how-join>Вылупите свою птичку</a>
-    <a class="btn" href="/ru/learn/">Начать с бесплатного урока</a>
+    <a class="btn" href="/ru/prompts/">Начать с темы для рисунка</a>
   </div>
 </div></section>
 <script>
@@ -409,17 +398,17 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 <footer class="ft2 ft3"><div class="w">
   <!-- подвал: все страницы сайта по разделам (11.11, просьба Алины); подписи — ключи data-f>…< в content/i18n -->
   <div class="cols">
-    <div class="intro"><h4>Pigeon Polly <em>Art Lab</em></h4><p>Уроки акварели и туши, творческие гайды и маленький мир нарисованных героев, сделано в Риге.</p>
+    <div class="intro"><h4>Pigeon Polly <em>Art Lab</em></h4><p>Арт-проекты, творческие гайды и маленький мир нарисованных героев. Сделано в Риге.</p>
       <a class="ft-how" href="/ru/how/" data-f>Впервые здесь? Как тут всё устроено →</a>
       <a class="ft-rev" href="https://g.page/r/CWlqiO2C3xVVEBM/review" target="_blank" rel="noopener" data-f><span class="ft-stars" aria-hidden="true">★★★★★</span>Понравилось?<br>Оставьте отзыв в Google</a>
       <div class="soc"><a href="https://www.patreon.com/cw/pigeon_polly" target="_blank" rel="noopener">Patreon</a><a href="https://www.instagram.com/pigeonpolly" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@pigeonpolly" target="_blank" rel="noopener">TikTok</a><a href="https://www.pinterest.com/pigeonpollyart/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.facebook.com/profile.php?id=61596806348947" target="_blank" rel="noopener">Facebook</a><a href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Substack</a></div>
       <a class="ft-friend" href="https://libertas.study/" target="_blank" rel="noopener" data-f><span>Наши друзья:</span><img src="/images/train/libertas.png" alt="Libertas.study" width="86" height="35" loading="lazy"></a></div>
-    <div><h4 data-f>Учиться</h4><a href="/ru/learn/" data-f>Уроки</a><a href="/ru/challenge/" data-f>Челлендж дня</a><a href="/ru/prompts/" data-f>Темы месяца для печати</a><a href="/ru/drawing-prompt-generator/" data-f>Генератор тем для рисования</a><a href="/ru/books/" data-f>Книги</a><a href="/ru/blog/" data-f>Журнал</a><a href="/ru/freebies/" data-f>Бесплатно</a><a href="/ru/palettes/" data-f>Палитры</a><a href="/ru/color-mixing/" data-f>Смешивание цветов</a><a href="/ru/polly-helps/" data-f>Смотри на мир как художник</a></div>
+    <div><h4 data-f>Рисовать</h4><a href="/ru/prompts/" data-f>Темы месяца для печати</a><a href="/ru/drawing-prompt-generator/" data-f>Генератор тем для рисования</a><a href="/ru/books/" data-f>Книги</a><a href="/ru/freebies/" data-f>Бесплатно</a><a href="/ru/palettes/" data-f>Палитры</a><a href="/ru/color-mixing/" data-f>Смешивание цветов</a></div>
     <div><h4 data-f>Игры</h4><a href="/ru/games/" data-f>Все игры</a><a href="/ru/shop/" data-f>Птичий рынок</a><a href="/ru/advent/" data-f>Адвент</a><a href="/ru/rain/" data-f>Пуговичный дождь</a><a href="/ru/potions/" data-f>Зельеварня</a><a href="/ru/pancakes/" data-f>Блинная Полли</a><a href="/ru/train/" data-f>Поезд Полли</a><a href="/ru/titos/" data-f>Детектив Титос</a><a href="/ru/shift/" data-f>Смена с Полли</a><a href="/ru/polly-office/" data-f>Офис Полли</a><a href="/ru/wobbleland/" data-f>Воббленд</a><a href="/ru/ask-polly/" data-f>Спроси Полли 🌙</a></div>
-    <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/challenge/#sw-wall" data-f>Рисунки стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
+    <div><h4 data-f>Стая</h4><a href="/ru/flock/" data-f>Все птички</a><a href="/ru/flock/news/" data-f>Новости стаи</a><a href="/ru/requests/" data-f>Нарисуй мне</a><a href="/ru/garden/" data-f>Огород птички</a></div>
     <div><h4 data-f>Алина</h4><a href="/ru/sketchbook/" data-f>Скетчбук</a><a href="/ru/about-me/" data-f>Обо мне</a><a href="/ru/on-walls-and-pages/" data-f>На стенах и страницах</a><a href="/ru/projects/" data-f>Обучение и AI</a><a href="/ru/work-with-me/" data-f>Сотрудничество</a><a href="/ru/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="374">v374 · 28.12 07:55</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
+  <div class="bt"><span>© 2026 Алина Откинская · Pigeon Polly Art Lab · Рига</span><span class="ver" data-ver="376">v376 · 28.12 13:14</span><span><a href="/ru/privacy/">Конфиденциальность</a></span></div>
 </div></footer>
 </body>
 </html>

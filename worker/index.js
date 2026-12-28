@@ -1,11 +1,10 @@
 // Сервер сайта: отдаёт статические файлы из site/ и обслуживает /api/* для «Стены рисунков»:
 // вход через Google, ник, загрузка работы дня, серии, стена, топ, модерация, GDPR (экспорт и удаление).
 // Данные — Cloudflare D1 (env.DB), картинки челленджа — R2 (env.MEDIA, папка challenge/), старые ещё и в KV (env.IMAGES), пока идёт перенос. Блог — worker/blog.js (картинки блога в R2, env.MEDIA).
-import { blogApi, blogPage, blogImgCheck, visitor, anonCode, claimAnon, birdName } from './blog.js';
-import { courierApi } from './courier.js'; // «Art Coo-rier»: выпуск новостей искусства черновиком в блог (docs/blog.md)
+import { filesApi, mediaFile, visitor, anonCode, claimAnon, birdName } from './media.js'; // картинки /media/, загрузка, копия сайта, анонимные подписи
 import { pinTextApi } from './pins.js'; // кабинет → 📌 Пины: тексты для Pinterest по картинке (Gemini)
 import { translateAll, translateTo, ABOUT } from './translate.js';
-import { challengeApi, challengeCron, planDayColors, monthThemeBadges, CHALLENGE_TABLES, CHALLENGE_ALTER } from './challenge-days.js'; // план тем челленджа (docs/challenge.md «Подбор тем»)
+import { challengeApi, challengeCron, planDayColors, CHALLENGE_TABLES, CHALLENGE_ALTER } from './challenge-days.js'; // план тем челленджа (docs/challenge.md «Подбор тем»)
 import { CH_DEFAULTS, CH_RANGE } from './challenge-plan.js';
 import '../site/assets/can-do.js'; // PPCanDo — что можно с вещью (этап 7)
 const PPCanDo = globalThis.PPCanDo;
@@ -28,10 +27,8 @@ import { avisApi, avisCron, AVIS_TABLES, AVIS_RULES, AVIS_RANGE, AVIS_INT, AVIS_
 import { nederlandsApi, nederlandsOk, NEDERLANDS_TABLES } from './nederlands.js'; // личный учебник нидерландского /nederlands/ (docs/site.md «Учебник нидерландского»)
 import { postcardsApi, postcardCron, postcardNews, POSTCARD_TABLES, POSTCARD_RULES, POSTCARD_RANGE, POSTCARD_INT } from './postcards.js'; // 💌 открытки /postcards/ (docs/postcards.md)
 import { mixingApi, MIXING_TABLES } from './mixing.js'; // «Смешивание цветов»: мои краски в профиле (docs/palettes.md)
-import { pathApi, PATH_TABLES } from './path.js'; // «Путь Полли» — закрытая вики Алины /polly-path/ (docs/path.md)
 import { notebookApi, NOTEBOOK_TABLES } from './notebook.js'; // 📒 блокнот в учебниках (docs/site.md «Блокнот в учебниках»)
 import { artpillApi, artpillDrop, artpillExport, ARTPILL_TABLES } from './artpill.js'; // «Art-Pill by Polly»: скетчбуки ИИ и отзывы (docs/artpill.md)
-import { schoolApi, schoolNews, schoolCron, SCHOOL_TABLES, SCHOOL_ALTER, SCHOOL_RULES, SCHOOL_RANGE, SCHOOL_INT, inkOn, INK_YEAR } from './school.js'; // «Школа Полли»: сдача работ и проверка (docs/challenge.md)
 import { trainApi, TRAIN_TABLES, TRAIN_ALTER, TRAIN_RULES, TRAIN_RANGE, TRAIN_INT, TRAIN_BADGES, TRAIN_COND, TRAIN_ITEMS } from './train.js'; // «Поезд Полли» (docs/games.md)
 import { pancakesApi, PAN_TABLES, PAN_ALTER, PAN_RULES, PAN_RANGE, PAN_INT, PAN_BADGES, PAN_COND } from './pancakes.js'; // «Блинная Полли» (docs/games.md)
 import { brewApi, BREW_TABLES, BREW_RULES, BREW_RANGE, BREW_INT } from './brew.js'; // кабинет зельевара — главная игра птички (docs/brew.md)
@@ -42,18 +39,16 @@ import { tarotApi } from './tarot.js'; // 🃏 Таро в кабинете — 
 import { weekApi, outClick, WEEK_TABLES } from './week.js';
 import { tableApi, readHit, stayHit, ANALYTICS_TABLES, ANALYTICS_ALTER } from './analytics.js';
 import { dashApi, DASH_SECS } from './dash.js'; // кабинет → «📊 Аналитика»: 4 вкладки (docs/admin.md) // кабинет → «📊 Аналитика» одной таблицей + чтение статей (docs/admin.md) // кабинет → «🗓 Неделя» и переходы на Amazon (docs/admin.md)
-import { ideasApi } from './ideas.js';
 import { buildTrends } from './trends.js'; // ✍️ темы для Substack — в Telegram-бот
 import { tgApi, tgCron } from './telegram.js'; // 🕊 личный Telegram-бот Алины (docs/admin.md «Telegram-бот»)
 import { langGate, langAdminApi, LANG_TABLES } from './langs.js'; // закрытые языки: кабинет → «🐦 Все птицы» (docs/admin.md)
 import { KIT_ALTER, KIT_FORM, kitFormOf, kitSync } from './kit.js'; // «Новости от Полли» → Kit (почтовый ящик на главной, docs/growth.md «Письма»)
-import { guidesApi, guidesList, guideOut, GUIDES_ALTER } from './guides.js'; // кабинет → «🎬 Видео и гайды», /api/v2/guides (docs/admin.md) // кабинет → «💡 Темы для блога» (docs/admin.md)
+import { guidesApi, GUIDES_ALTER } from './guides.js'; // кабинет → «📘 Книги», /api/v2/guides (docs/admin.md)
 import { titosApi, titosState, importTitos, rewardNews, TITOS_TABLES, TITOS_RULES, TITOS_RANGE, TITOS_INT, TITOS_ALTER } from './titos.js'; // детектив Титос (docs/titos.md) // общий перевод (кнопка «🌐 Перевести» в кабинете, карточки, «Нарисуй мне»)
 
 // sha256 от e-mail администратора (сам адрес в коде не храним)
 const ADMIN_HASHES = ['80ac2786b60d61a30d6691a3d40de5d784cdefc580717add788821a7bf900118'];
 const SESSION_DAYS = 180;
-const MAX_FULL = 2_500_000, MAX_THUMB = 400_000;
 const GOLD_PICKS = 15; // 3 звезды «Выбора Полли» (каждые 5 раз — звезда) = золотой ник
 const INACTIVE_DAYS = 90; // 3 месяца без загрузок и без входа — картинки можно удалить (уровень и бейджи остаются), но только при заполненном хранилище
 
@@ -61,12 +56,21 @@ async function tagColors(env) { // цвета тегов птичек в каб�
   try { return JSON.parse((await env.DB.prepare("SELECT value FROM meta WHERE key = 'atag_colors'").first())?.value || '{}') || {}; } catch (e) { return {}; }
 }
 
+// убранные разделы → куда вести старые ссылки (пины, закладки, Google); язык адреса сохраняется, docs/retired.md
+const GONE = [[/^\/challenge(\/|$)/, '/prompts/'], [/^\/(learn|ink|polly-helps)(\/|$)/, '/books/'], [/^\/(blog|blog-editor|polly-path)(\/|$)/, '/']];
+export function goneTo(url) {
+  const [, lang, rest] = url.pathname.match(/^(\/(?:ru|lv)(?=\/|$))?(.*)$/);
+  if (/^\/learn\/?$/.test(rest) && url.searchParams.get('c') === 'polly-christmas-lights') return '/images/coloring/pigeon-polly-christmas-lights.pdf'; // пин раскраски — сразу к файлу
+  const to = GONE.find(([re]) => re.test(rest));
+  return to ? (lang || '') + to[1] : '';
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname;
     if (/^\/(ru\/|lv\/)?poll\/?$/.test(p)) return Response.redirect(url.origin + '/', 301); // опрос убран 29.11.2026 (docs/retired.md) — старые ссылки /poll/ ведут на главную
-    if (p.startsWith('/members/')) return membersFile(req, env, url); // файлы «для своих» (раскраски vip): только вошедшим
+    const gone = goneTo(url); if (gone) return Response.redirect(url.origin + gone, 301); // убранные разделы (28.12.2026)
     if (!p.startsWith('/api/')) { // страницы: при сбое — своя страница «500 · что-то сломалось» вместо голой ошибки Cloudflare
       try {
         const run = () => langGate(req, env, url, { currentUser, isAdmin, errorPage }, () => pageFetch(req, env, url, p));
@@ -79,8 +83,7 @@ export default {
       await loadRules(env); await loadDayColors(env);
       if (p === '/api/tg/hook' || p === '/api/admin/tg') return await tgApi(req, env, url, tgHelpers(env));
       if (p === '/api/admin/pin-text') return await pinTextApi(req, env, helpers(env));
-      if (p === '/api/blog/admin/courier') return await courierApi(req, env, { ...helpers(env), healthErr: (w, e) => healthErr(env, w, e) });
-      if (p.startsWith('/api/blog/')) return await blogApi(req, env, url, helpers(env));
+      if (p.startsWith('/api/blog/')) return await filesApi(req, env, url, helpers(env));
       return await route(req, env, url);
     } catch (e) {
       if (e instanceof HttpError) return json({ error: e.code }, e.status);
@@ -105,8 +108,7 @@ export default {
       await seedLegends(env, 'train_items_v1', TRAIN_ITEMS, STOCK.norm).catch(e => healthErr(env, 'train items', e)); // вещи темы «🚆 Поезд» (worker/train.js)
       await seedLegends(env, 'garden_leg_v1', ['garden|goldcan', 'garden|orangery']).catch(e => healthErr(env, 'legends', e)); // ★ вещи для огорода (этап 23)
       await seedLegends(env, 'garden_items_v1', ['garden|?', ...['wcan', 'scarecrow', 'greenhouse', 'barrow', 'gnome', 'birdbath', 'beehive', 'lamp', 'sign', 'bench', 'pinwheel', 'flamingo', 'pond'].map(v => 'garden|' + v)], STOCK.norm).catch(e => healthErr(env, 'garden items', e)); // вещи для огорода — сразу в продажу, не ждать пополнения
-      await mediaBackup(env).catch(e => healthErr(env, 'media backup', e)); // новые картинки блога, галерей и карточек — копией во второе хранилище
-      await blogImgCheck(env, 5).catch(e => healthErr(env, 'blog img', e)); // картинки статей со ссылками на Google Docs — копируем на сайт, пока ссылки живы
+      await mediaBackup(env).catch(e => healthErr(env, 'media backup', e)); // новые картинки галерей и карточек — копией во второе хранилище
       await reqBackfill(env).catch(e => healthErr(env, 'req tr', e)); // «Нарисуй мне»: переводы тем на все языки сайта
       await importCards(env, new URL('https://www.pigeonpolly.com/')).catch(e => healthErr(env, 'cards', e)); // новые коллекции карточек из репозитория (один раз)
       await translateMissing(env, 5).catch(e => healthErr(env, 'cards tr', e)); // карточки без перевода (Gemini не успел при импорте) — по 5 в час
@@ -118,7 +120,6 @@ export default {
       await postcardCron(env, mailHelpers(env)).catch(e => healthErr(env, 'postcards', e)); // открытки, которым не хватило суточного лимита писем
       await mailGamesCron(env, mailHelpers(env)).catch(e => healthErr(env, 'mail games', e)); // уведомления из игр: серия, огород, Титос (worker/mail.js)
       await flockNewsCron(env).catch(e => healthErr(env, 'flock news', e)); // новости стаи — 30 дней
-      await schoolCron(env, now(), id => imgDrop(env, id)).catch(e => healthErr(env, 'school', e)); // «Школа Полли»: фото работ — год после диплома
       await autoNicks(env).catch(e => healthErr(env, 'auto nick', e)); // птички без ника — случайный ник
       await migrateToR2(env); await cleanupInactive(env);
       await env.DB.prepare('DELETE FROM game_runs WHERE started < ?').bind(Date.now() - 2 * 86400000).run().catch(() => {}); // старые забеги игр (started — в мс)
@@ -200,13 +201,9 @@ function sketchRewrite(rw, cfg, lang) {
     el.append(`<div class="sk-p" id="sk-${c.id}" role="tabpanel" aria-labelledby="skt-${c.id}" data-sec="${c.id}" style="${st(c)}" hidden><div class="sk-ph"><h3 data-sec-t="${c.id}">${escH(nm(c.id, 't') || '…')}</h3><p data-sec-n="${c.id}">${escH(nm(c.id, 'n'))}</p></div><div class="gallery sk-g" data-gallery="${c.id}"></div></div>`, { html: true });
   } } });
 }
-// страницы сайта (не /api/): блог, учебники, остальное — из site/ через sitePage
+// страницы сайта (не /api/): картинки /media/, учебники, остальное — из site/ через sitePage
 async function pageFetch(req, env, url, p) {
-  if (/^\/(?:(?:ru|lv)\/)?blog\//.test(p) || p.startsWith('/media/') || p === '/sitemap-blog.xml') {
-    if (!env.DB) return env.ASSETS.fetch(req);
-    try { await ensureSchema(env); return await blogPage(req, env, url, helpers(env)); }
-    catch (e) { console.error(e); return env.ASSETS.fetch(req); } // если база недоступна — статическая заглушка
-  }
+  if (p.startsWith('/media/')) return mediaFile(env, url); // картинки из R2 (worker/media.js)
   if (p === '/study' || p === '/study/') { // личный учебник: страница из worker, не из site/ (worker/study.js)
     if (!env.DB) return errorPage(env, url, 503);
     await ensureSchema(env);
@@ -216,11 +213,6 @@ async function pageFetch(req, env, url, p) {
     if (!env.DB) return errorPage(env, url, 503);
     await ensureSchema(env);
     return englishApi(req, env, url, studyHelpers(env));
-  }
-  if (p === '/polly-path' || p === '/polly-path/') { // «Путь Полли» — закрытая вики Алины: страница из worker, только админу (worker/path.js)
-    if (!env.DB) return errorPage(env, url, 503);
-    await ensureSchema(env);
-    return pathApi(req, env, url, studyHelpers(env));
   }
   if (p === '/norsk/avis' || p === '/norsk/avis/') { // «Morgenavis»: страница только для Алины (worker/avis.js)
     if (!env.DB) return errorPage(env, url, 503);
@@ -236,12 +228,6 @@ async function pageFetch(req, env, url, p) {
     if (!env.DB) return errorPage(env, url, 503);
     await ensureSchema(env);
     return nederlandsApi(req, env, url, studyHelpers(env));
-  }
-  // страница видео /learn/v/<id>/ (и /ru/, /lv/): одна готовая страница site/learn/watch/, видео по адресу рисует v2.js (docs/site.md)
-  const wv = p.match(/^(\/(?:ru|lv))?\/learn\/v\/[\w-]{1,40}\/?$/);
-  if (wv) {
-    const u2 = new URL((wv[1] || '') + '/learn/watch/', url);
-    return await sitePage(new Request(u2, req), env, u2);
   }
   // /norway/workshop/ — личная «Мастерская» Room 811 (пустая комната для черновиков): открыта только Алине (как /norsk/avis)
   if (/^\/(?:ru\/|lv\/)?norway\/workshop(?:\/index\.html)?\/?$/.test(p)) {
@@ -451,7 +437,6 @@ async function adventAdv(env) {
   await env.DB.batch(ADVENT_ADV.flatMap((xs, i) => xs.map(x => { const [k, v] = x.split('|'); return st.bind(i + 1, k, v); })));
   await setMeta(env, 'advent_adv_v1', String(now()));
 }
-const INK_DAY = 24; // окно, которое открывает курс туши (users.ink_ok)
 const ADVENT_LAST_JAN_DEFAULT = 23; // теперь RULES.adventLastJan; // до 23 января (включительно) можно открыть пропущенные окошки // особые окошки (31-е — легендарное); то же в site/assets/advent.js
 // бейдж «Коллекционер»: открыты все 31 окошко адвента одного года (пропущенные — до 23 января). true — только что получен
 async function adventCollector(env, uid, year) {
@@ -524,7 +509,6 @@ const NEWS_KINDS = [
   ['seeds', (env, req, u) => gardenNews(env, u.id)], // семечко из игры, редкое или волшебное — пока птичка не зашла в огород (worker/garden.js)
   ['chatnew', (env, req, u) => aboutChatNews(env, u.id, rigaDay())], // письмо о новом чате /about-me/ — пока птичка его не открыла, до 30.11.2026 (worker/about-chat.js)
   ['aboutask', (env, req, u) => aboutAskNews(env, u.id)], // ответ Алины на вопрос из чата /about-me/, пока автор не открыл чат (worker/about-chat.js)
-  ['school', (env, req, u) => schoolNews(env, u.id)], // «Школа Полли»: печать или «на доработку» от Алины, пока ученик не открыл /polly-helps/ (worker/school.js)
   ['note', (env, req, u) => noteNews(env, u, wlLang(req) || u.lang || 'en')], // 📣 сообщения от Алины из «Рассылки» (worker/notes.js), гаснут после «Прочитать»
   ['postcard', (env, req, u) => postcardNews(env, u)], // 💌 открытка от кого-то, пока не открыта (worker/postcards.js)
   ['boxes', (env, req, u) => u.box_mail ? { n: 1, box: u.box0 || 'cardbox' } : null], // письмо о коробках и бардаке (старым птичкам и новым после выбора коробки)
@@ -599,7 +583,7 @@ const okFile = (s) => {
   const url = v => typeof v === 'string' && v.length < 600 && /^(\/|https?:\/\/)/.test(v);
   return !!o && url(o.u) && (!o.p || url(o.p)) && typeof o.n === 'string' && o.n.length < 140;
 }; // '?' — «🎲 Сюрприз» этой категории
-// файл в окно адвента Алина загружает с компьютера: файл и превью — в R2 (advent/…), отдаются по /media/… (worker/blog.js)
+// файл в окно адвента Алина загружает с компьютера: файл и превью — в R2 (advent/…), отдаются по /media/… (worker/media.js)
 const ADVENT_FILE_MAX = 20 * 1024 * 1024; // до 20 МБ, превью — до 6 МБ (как вложение рассылки, worker/notes.js)
 const ADVENT_IMG = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }; // только картинки отдаём как картинки, остальное — файлом вниз
 // ключи файла и превью из записи окна ({u, p}) — только то, что лежит у нас в R2 (advent/…)
@@ -624,7 +608,7 @@ async function adventPut(env, file, id, name, preview) {
   return key;
 }
 
-// общие функции для worker/blog.js
+// общие функции для worker/media.js
 // карточкам: средняя «цена сейчас» обычной вещи в продаже (без легендарных, сюрпризов и игровых), правила, лента событий стаи
 async function avgItemPrice(env) {
   const rows = (await env.DB.prepare('SELECT kind, item, price, stock FROM shop WHERE stock > 0').all()).results.filter(r => !isLeg(r.kind, r.item) && r.item !== '?' && r.kind !== 'any' && PPCanDo(r.kind, r.item).shop);
@@ -649,15 +633,11 @@ const tgHelpers = env => ({ ownerId: () => tgOwner(env), avisA: (day, build) => 
 const newsHelpers = env => ({ json, fail, needUser, isAdmin, rigaMs, getMeta: k => getMeta(env, k) });
 const wlHelpers = env => ({ ...authHelpers(env), surprise: (uid, kind) => surpriseKI(env, new Request('https://www.pigeonpolly.com/'), uid, kind),
   award: async (uid, ref, n) => { const r = await award(env, uid, 'holiday', ref, n); if (r) await env.DB.prepare("UPDATE button_log SET seen = 0 WHERE user_id = ? AND kind = 'holiday' AND ref = ?").bind(uid, ref).run(); return r; }, btnFor: async (kind, item) => RULES.wlBtn >= 0 ? RULES.wlBtn : baseNow(kind, item, ((await catalog(env, new Request('https://www.pigeonpolly.com/'))).prices || {})[kind + '|' + item]) || 30 }); // праздники Воббленда: вещь уже есть — другая того же вида, вещей вида больше нет — пуговки
-// письма — уведомления из игр (worker/mail.js mailGamesCron): серия челленджа под угрозой — есть серия, сегодня (UTC, как streaks) рисунка нет и сегодня не день свободы
-const mailHelpers = env => ({ ...authHelpers(env), rules: () => RULES, streakRisk: async uid => {
-  const days = streakDays((await env.DB.prepare('SELECT day, ai FROM posts WHERE user_id = ?').bind(uid).all()).results), last = Math.max(0, ...days.map(dayNum)), today = utcToday();
-  return { current: streaks(days).current, risk: last < today && !isExtraNum(today) };
-} });
-const guidesHelpers = env => ({ json, fail, currentUser, needUser, isAdmin, getMeta: k => getMeta(env, k), setMeta: (k, v) => setMeta(env, k, v), imgPut, imgDrop: id => imgDrop(env, id), randomHex, now, db: env.DB,
-  translate: (texts, from, langs) => translateTo(env, texts, from, langs, 'The string is the title or the description of an art video (a lesson or a "paint along with me" video) or of an illustrated drawing guide/book by the artist Alina. Titles: short, natural and catchy. Descriptions: keep the warm, friendly tone, line breaks and lists.') });
+const mailHelpers = env => ({ ...authHelpers(env), rules: () => RULES });
+const guidesHelpers = env => ({ json, fail, currentUser, needUser, isAdmin, getMeta: k => getMeta(env, k), setMeta: (k, v) => setMeta(env, k, v), imgPut, imgDrop: id => imgDrop(env, id), randomHex, now,
+  translate: (texts, from, langs) => translateTo(env, texts, from, langs, 'The string is the title of an art book by the artist Alina. Short, natural and catchy.') });
 const authHelpers = env => ({ json, fail, currentUser, needUser, isAdmin, rigaDay, sessionCookie, sessionDays: SESSION_DAYS, getMeta: k => getMeta(env, k), setMeta: (k, v) => setMeta(env, k, v), bump: (k, sql) => bump(env, k, sql) });
-const helpers = env => ({ json, fail, cookie, currentUser, needUser, isAdmin, now, getMeta: k => getMeta(env, k), setMeta: (k, v) => setMeta(env, k, v), awardComment: (uid, cid) => awardComment(env, uid, cid) });
+const helpers = env => ({ json, fail, cookie, currentUser, needUser, isAdmin, now, getMeta: k => getMeta(env, k), setMeta: (k, v) => setMeta(env, k, v) });
 
 class HttpError extends Error { constructor(status, code) { super(code); this.status = status; this.code = code; } }
 const fail = (status, code) => { throw new HttpError(status, code); };
@@ -740,13 +720,11 @@ async function ensureSchemaRun(env) {
     ...KITCHEN_TABLES.map(sql => prep(sql)), // кухня: kitchen (worker/kitchen.js)
     ...VISIT_TABLES.map(sql => prep(sql)), // гости в комнате: room_visits (worker/visits.js)
     ...SHIFT_TABLES.map(sql => prep(sql)), // «Смена с Полли»: shift_runs (worker/shift.js)
-    ...SCHOOL_TABLES.map(sql => prep(sql)), // «Школа Полли»: school_works (worker/school.js)
     ...STUDY_TABLES.map(sql => prep(sql)), // учебник: study_progress (worker/study.js)
     ...ENGLISH_TABLES.map(sql => prep(sql)), // учебник английского: english_progress (worker/english.js)
     ...POSTCARD_TABLES.map(sql => prep(sql)), // открытки: postcards, postcard_block (worker/postcards.js)
     ...MIXING_TABLES.map(sql => prep(sql)), // смешивание цветов: mix_prefs (worker/mixing.js)
     ...NOTEBOOK_TABLES.map(sql => prep(sql)), // блокнот в учебниках: textbook_notes (worker/notebook.js)
-    ...PATH_TABLES.map(sql => prep(sql)), // «Путь Полли»: path_state (worker/path.js)
     ...AVIS_TABLES.map(sql => prep(sql)), // «Morgenavis»: avis_src, avis (worker/avis.js)
     ...LANG_TABLES.map(sql => prep(sql)), // закрытые языки: lang_ok (worker/langs.js)
     ...NORSK_TABLES.map(sql => prep(sql)), // учебник норвежского: norsk_progress, norsk_access (worker/norsk.js)
@@ -767,7 +745,7 @@ async function ensureSchemaRun(env) {
     // перенос картинок в R2: store = 'r2' — картинка уже в R2; kv = 1 — копия ещё лежит в KV
     'ALTER TABLE posts ADD COLUMN store TEXT', 'ALTER TABLE posts ADD COLUMN ai INTEGER DEFAULT 0', 'ALTER TABLE shop ADD COLUMN added_at INTEGER', 'ALTER TABLE button_log ADD COLUMN seen INTEGER DEFAULT 1', 'ALTER TABLE users ADD COLUMN game_best INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN game_best_at INTEGER', 'ALTER TABLE users ADD COLUMN maze_level INTEGER DEFAULT 1', "ALTER TABLE users ADD COLUMN inv TEXT DEFAULT ''", 'ALTER TABLE users ADD COLUMN pot_fails INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN pot_days INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN pot_last TEXT', 'ALTER TABLE users ADD COLUMN cats_alive INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN eyes INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN eye_next INTEGER DEFAULT 0', 'ALTER TABLE maze_runs ADD COLUMN eye INTEGER DEFAULT 0', 'ALTER TABLE maze_runs ADD COLUMN safe INTEGER DEFAULT 0', 'ALTER TABLE maze_runs ADD COLUMN hint INTEGER DEFAULT 0', 'ALTER TABLE cards ADD COLUMN game TEXT', 'ALTER TABLE draw_requests ADD COLUMN text_en TEXT', 'ALTER TABLE draw_requests ADD COLUMN ip TEXT', 'ALTER TABLE sessions ADD COLUMN pin_ok INTEGER DEFAULT 0', 'ALTER TABLE draw_requests ADD COLUMN text_ru TEXT', 'ALTER TABLE draw_requests ADD COLUMN text_lv TEXT', 'ALTER TABLE users ADD COLUMN room_at INTEGER', 'ALTER TABLE users ADD COLUMN req_n INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN req_mid INTEGER DEFAULT 0', 'ALTER TABLE posts ADD COLUMN kv INTEGER DEFAULT 1',
     'ALTER TABLE users ADD COLUMN buttons INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN referrer INTEGER', ...ANALYTICS_ALTER, ...TITOS_ALTER, ...NOTE_ALTER,
-    "ALTER TABLE users ADD COLUMN box0 TEXT DEFAULT ''", 'ALTER TABLE users ADD COLUMN box_mail INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN office_task INTEGER DEFAULT 0', "ALTER TABLE users ADD COLUMN atags TEXT DEFAULT ''", ...AUTH_ALTER, ...FLOCK_ALTER, ...FLOCK_NEWS_ALTER, ...CARD_ALTER, ...PAN_ALTER, ...TRAIN_ALTER, ...SHIFT_ALTER, ...SCHOOL_ALTER, ...ABOUT_CHAT_ALTER, ...CHALLENGE_ALTER, ...GARDEN_ALTER, ...WL_ALTER, ...MAIL_ALTER, ...GUIDES_ALTER, ...KIT_ALTER];
+    "ALTER TABLE users ADD COLUMN box0 TEXT DEFAULT ''", 'ALTER TABLE users ADD COLUMN box_mail INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN office_task INTEGER DEFAULT 0', "ALTER TABLE users ADD COLUMN atags TEXT DEFAULT ''", ...AUTH_ALTER, ...FLOCK_ALTER, ...FLOCK_NEWS_ALTER, ...CARD_ALTER, ...PAN_ALTER, ...TRAIN_ALTER, ...SHIFT_ALTER, ...ABOUT_CHAT_ALTER, ...CHALLENGE_ALTER, ...GARDEN_ALTER, ...WL_ALTER, ...MAIL_ALTER, ...GUIDES_ALTER, ...KIT_ALTER];
   const ver = strHash(ensureSchemaRun.toString() + '\n' + sig.join('\n') + '\n' + alters.join('\n'));
   try { if (((await env.DB.prepare("SELECT value FROM meta WHERE key = 'schema_ver'").first()) || {}).value === ver) { schemaReady = true; return; } } catch (e) { /* новой базы ещё нет — создать */ }
   await env.DB.batch(stmts);
@@ -862,7 +840,7 @@ const RULE_DEFAULTS = {
   adventLastJan: 23, adventButtons: 10, adventSpecialButtons: 25,
   wlBtn: -1, // праздник Воббленда, а вещей этого вида у птички уже все: столько пуговок (-1 — цена праздничной вещи), worker/wl-holidays.js
   welcomeBtn: -1, // подарок новичку после ника (этап 14): случайная дешёвая вещь (welcomeOf) и столько пуговок (-1 — цена этой вещи)
-  dayBonusNeed: 5, dayBonusOf: 8, dayBonusPct: 10, // карточка дня: бонус за dayBonusNeed штампов (из dayBonusOf) — dayBonusPct % опорной цены, раз в сутки
+  dayBonusNeed: 4, dayBonusOf: 6, dayBonusPct: 10, // карточка дня: бонус за dayBonusNeed штампов (из dayBonusOf) — dayBonusPct % опорной цены, раз в сутки
   // дом птички (этап 20): что открывает комнату — уровень в Блинной Полли, пёрышек в чужих комнатах, дел Титоса, уровень Пуговичного дождя, задача Оффис Полли (0 — открыта сразу)
   homeKitchen: 10, homeBedroom: 1, homeCrypt: 2, homeBath: 10, homeOffice: 1,
   aiStreak: true, aiUpload: true,
@@ -887,7 +865,6 @@ const RULE_DEFAULTS = {
   ...MAIL_RULES, // уведомления из игр на почту: серия, огород, Титос (worker/mail.js)
   ...KITCHEN_RULES, // кухня: сила и длительность блюд, неудачное блюдо (worker/kitchen.js)
   ...SHIFT_RULES, // «Смена с Полли»: 🔘 за каждый отработанный час (worker/shift.js)
-  ...SCHOOL_RULES, // «Школа Полли»: 🔘 за диплом (worker/school.js)
   ...ACHAT_RULES, // чат /about-me/: 🔘 за ступени 25/50/75 % (worker/about-chat.js)
   ...TRAIN_RULES, // «Поезд Полли»: пуговки за станцию, рекорд, вещь, улучшения (worker/train.js)
   ...BREW_RULES, // кабинет зельевара: флаг brewOn, опыт, шкаф, мойка котла (worker/brew.js)
@@ -898,7 +875,7 @@ const RULE_DEFAULTS = {
 const COND_RANGE = { earlyBefore: [1, 23], owlFrom: [0, 23], owlTo: [0, 23], clockWin: [1, 720], collector: [1, 31] };
 const RULE_NUM = { homeKitchen: [0, 1000], homeBedroom: [0, 1000], homeCrypt: [0, 1000], homeBath: [0, 1000], homeOffice: [0, 1], welcomeBtn: [-1, 10000], wlBtn: [-1, 10000], daily: [0, 1000], upload: [0, 1000], comment: [0, 1000], commentsPerDay: [0, 100], friend: [0, 1000], pick: [0, 1000],
   shopMax: [1, 99], legendMax: [1, 99], lowPct: [0.1, 1000], normPct: [0.1, 1000], manyPct: [0.1, 10000], legendPct: [1, 100], priceMin: [0.1, 1], priceMax: [1, 10],
-  adventLastJan: [0, 31], adventButtons: [0, 1000], adventSpecialButtons: [0, 1000], sellPrice: [0, 10000], restockTo: [0, 10000], indexBase: [0, 100000], priceDays: [1, 60], gameLevelPct: [0, 100], gameRecordPct: [0, 100], gameDayMaxPct: [0, 10000], gameMinSec: [1, 60], gameItemEvery: [0, 1000], gameKingPct: [0, 1000], potionRevive: [0, 30], potion1Pct: [0, 1000], potion2Pct: [0, 1000], potion3Pct: [0, 1000], potionAgainPct: [0, 1000], potionDayMaxPct: [0, 10000], potionMinSec: [1, 120], cardMult: [10, 1000], cardsFirstDay: [0, 1000], tradeDays: [1, 60], cardSurprisePct: [10, 1000], dayBonusNeed: [1, 20], dayBonusOf: [1, 20], dayBonusPct: [0, 1000], ...TITOS_RANGE, ...BREW_RANGE, ...PAN_RANGE, ...TRAIN_RANGE, ...GARDEN_RANGE, ...SHIFT_RANGE, ...KITCHEN_RANGE, ...SCHOOL_RANGE, ...ACHAT_RANGE, ...MAIL_RANGE, ...POSTCARD_RANGE, ...AVIS_RANGE, ...CH_RANGE };
+  adventLastJan: [0, 31], adventButtons: [0, 1000], adventSpecialButtons: [0, 1000], sellPrice: [0, 10000], restockTo: [0, 10000], indexBase: [0, 100000], priceDays: [1, 60], gameLevelPct: [0, 100], gameRecordPct: [0, 100], gameDayMaxPct: [0, 10000], gameMinSec: [1, 60], gameItemEvery: [0, 1000], gameKingPct: [0, 1000], potionRevive: [0, 30], potion1Pct: [0, 1000], potion2Pct: [0, 1000], potion3Pct: [0, 1000], potionAgainPct: [0, 1000], potionDayMaxPct: [0, 10000], potionMinSec: [1, 120], cardMult: [10, 1000], cardsFirstDay: [0, 1000], tradeDays: [1, 60], cardSurprisePct: [10, 1000], dayBonusNeed: [1, 20], dayBonusOf: [1, 20], dayBonusPct: [0, 1000], ...TITOS_RANGE, ...BREW_RANGE, ...PAN_RANGE, ...TRAIN_RANGE, ...GARDEN_RANGE, ...SHIFT_RANGE, ...KITCHEN_RANGE, ...ACHAT_RANGE, ...MAIL_RANGE, ...POSTCARD_RANGE, ...AVIS_RANGE, ...CH_RANGE };
 let RULES = JSON.parse(JSON.stringify(RULE_DEFAULTS)), rulesAt = 0;
 // сколько штук — «мало», «обычно» (цена = ценности), «много» — по числу птичек; считается в loadRules (раз в 15 с)
 function stockLevels(birds) {
@@ -915,7 +892,7 @@ function cleanRules(r) {
   for (const g of ['levels', 'badges']) for (const k of Object.keys(out[g])) if (r[g] && r[g][k] != null && Number.isFinite(Number(r[g][k]))) out[g][k] = Math.max(0, Math.min(10000, Math.round(Number(r[g][k]))));
   for (const k of ['aiStreak', 'aiUpload', 'sellOn', 'restockOn', 'gameOn', 'potionOn', 'potionShelf', 'indexOn', 'titosOn', 'panOn', 'trainOn', 'shiftOn', 'mailGamesOn', 'avisOn', ...GARDEN_BOOL, ...KITCHEN_BOOL]) if (typeof r[k] === 'boolean') out[k] = r[k];
   for (const k of Object.keys(out.cond)) if (r.cond && r.cond[k] != null && Number.isFinite(Number(r.cond[k]))) { const [lo, hi] = COND_RANGE[k] || [1, 10000]; out.cond[k] = Math.max(lo, Math.min(hi, Math.round(Number(r.cond[k])))); }
-  for (const k of ['homeKitchen', 'homeBedroom', 'homeCrypt', 'homeBath', 'homeOffice', 'daily', 'upload', 'comment', 'commentsPerDay', 'friend', 'pick', 'shopMax', 'legendMax', 'adventLastJan', 'adventButtons', 'adventSpecialButtons', 'sellPrice', 'restockTo', 'gameMinSec', 'gameItemEvery', 'potionMinSec', 'potionRevive', 'cardMult', 'cardsFirstDay', 'tradeDays', 'cardSurprisePct', 'dayBonusNeed', 'dayBonusOf', ...TITOS_INT, ...PAN_INT, ...TRAIN_INT, ...GARDEN_INT, ...SHIFT_INT, ...KITCHEN_INT, ...SCHOOL_INT, ...ACHAT_INT, ...MAIL_INT, ...POSTCARD_INT, ...AVIS_INT, ...Object.keys(CH_RANGE), ...BREW_INT]) out[k] = Math.round(out[k]);
+  for (const k of ['homeKitchen', 'homeBedroom', 'homeCrypt', 'homeBath', 'homeOffice', 'daily', 'upload', 'comment', 'commentsPerDay', 'friend', 'pick', 'shopMax', 'legendMax', 'adventLastJan', 'adventButtons', 'adventSpecialButtons', 'sellPrice', 'restockTo', 'gameMinSec', 'gameItemEvery', 'potionMinSec', 'potionRevive', 'cardMult', 'cardsFirstDay', 'tradeDays', 'cardSurprisePct', 'dayBonusNeed', 'dayBonusOf', ...TITOS_INT, ...PAN_INT, ...TRAIN_INT, ...GARDEN_INT, ...SHIFT_INT, ...KITCHEN_INT, ...ACHAT_INT, ...MAIL_INT, ...POSTCARD_INT, ...AVIS_INT, ...Object.keys(CH_RANGE), ...BREW_INT]) out[k] = Math.round(out[k]);
   for (const k of Object.keys(out)) if (k.endsWith('Pct')) out[k] = Math.round(out[k] * 10) / 10; // проценты — с точностью до 0.1
   if (['auto', 'autumn', 'winter', 'spring', 'summer'].includes(r.potionSeason)) out.potionSeason = r.potionSeason;
   if (GARDEN_SEASONS.includes(r.gardenSeason)) out.gardenSeason = r.gardenSeason;
@@ -1123,11 +1100,6 @@ async function award(env, uid, kind, ref, amount) {
   return amount + extra;
 }
 const SEED_GAMES = ['game', 'potion', 'pan', 'titos', 'shift']; // награды игр, за которые может выпасть семечко (и жуки Титоса — в stamp)
-// комментарий: пуговки только за первые три в сутки
-async function awardComment(env, uid, commentId) {
-  const n = (await env.DB.prepare("SELECT COUNT(*) AS n FROM button_log WHERE user_id = ? AND kind = 'comment' AND day = ?").bind(uid, rigaDay()).first()).n;
-  return n < BTN.commentsPerDay ? award(env, uid, 'comment', commentId, BTN.comment) : 0;
-}
 // пуговки за бейджи: за каждый уровень серии и особый бейдж — один раз (в том числе за полученные раньше)
 async function awardBadges(env, uid, best, badges) {
   const want = [...Object.entries(BTN.levels).filter(([d]) => best >= +d).map(([d, n]) => ['lv' + d, n]),
@@ -1171,8 +1143,6 @@ async function buttonStatus(env, u) {
 // задание: id, название [en, ru, lv], ссылка, вкл. ли сейчас. Сделано ли — по журналу пуговок за сутки (button_log.day) или по штампу (kind 'stamp', ref 'день:id')
 const TASKS = [
   { id: 'daily', n: ['Visit the site', 'Зайти на сайт', 'Ienākt vietnē'], url: '/' },
-  { id: 'draw', n: ['Drawing of the day', 'Рисунок дня', 'Dienas zīmējums'], url: '/challenge/' },
-  { id: 'comment', n: ['Comment in the blog', 'Комментарий в блоге', 'Komentārs blogā'], url: '/blog/' },
   { id: 'rain', n: ['Button Rain', 'Пуговичный дождь', 'Pogu lietus'], url: '/rain/', on: () => RULES.gameOn },
   { id: 'potion', n: ['Brew a potion', 'Сварить зелье', 'Izvārīt dziru'], url: '/potions/', on: () => RULES.potionOn },
   { id: 'pan', n: ['Bake pancakes', 'Испечь блины', 'Izcept pankūkas'], url: '/pancakes/', on: () => RULES.panOn },
@@ -1196,11 +1166,9 @@ async function dayCard(env, req, u, L, withLog) {
   const ts = titosState(tr, RULES, { rigaDay }), cases = (await env.DB.prepare('SELECT COUNT(*) AS n FROM titos_cases').first().catch(() => null) || {}).n || 0;
   const [y, m, d] = day.split('-').map(Number), tomorrow = rigaMs(y, m, d + 1);
   const adv = t.day ? (await env.DB.prepare('SELECT created_at FROM advent_open WHERE user_id = ? AND year = ? AND day = ?').bind(u.id, t.year, t.day).first()) : null;
-  const tl = (ts.level || 0) + 1, cmt = cnt('comment');
+  const tl = (ts.level || 0) + 1;
   const st = {
     daily: { done: cnt('daily') > 0, reward: BTN.daily, at: at('daily') },
-    draw: { done: cnt('upload') > 0, reward: BTN.upload, at: at('upload') },
-    comment: { done: cmt > 0, reward: BTN.comment, at: at('comment'), prog: [Math.min(cmt, BTN.commentsPerDay), BTN.commentsPerDay] },
     rain: { done: cnt('game') > 0, reward: gp.level, at: at('game') },
     potion: { done: cnt('potion') > 0, reward: gp.p1, at: at('potion') },
     pan: { done: cnt('pan') > 0, reward: btnOf(RULES.panLevelPct, unit), at: at('pan') }, // «Блинная Полли»: хоть один пройденный уровень
@@ -1218,11 +1186,8 @@ async function dayCard(env, req, u, L, withLog) {
   if (done >= need && u.nick && !rows.some(r => r.kind === 'stamp' && r.ref === day + ':five')) await stamp(env, u.id, 'five');
   if (!got && done >= need && amount > 0 && u.nick && !u.banned) { just = await award(env, u.id, 'daybonus', day, amount); got = true; }
   const earned = rows.filter(r => r.amount > 0 && !['admin', 'salary', 'sell', 'welcome'].includes(r.kind)).reduce((a, r) => a + r.amount, 0) + just;
-  // ближайший бейдж: следующий уровень серии (по рекорду), сколько дней текущей серии до него
-  const posts = (await env.DB.prepare('SELECT day, ai FROM posts WHERE user_id = ?').bind(u.id).all()).results, days = streakDays(posts);
-  const best = mergedBest(u, days), cur = streaks(days).current, nd = Object.keys(BTN.levels).map(Number).sort((a, b) => a - b).find(x => x > best);
-  const out = { day, tasks, done, bonus: { need, of: Math.max(RULES.dayBonusOf, tasks.length), amount, got, just }, earned, buttons: (u.buttons || 0) + just, nextAt: tomorrow, now: Date.now(),
-    friend: BTN.friend, badge: nd ? { d: nd, left: Math.max(1, nd - cur), reward: BTN.levels[nd] } : null };
+  const out = { day, tasks, done, bonus: { need, of: tasks.length, amount, got, just }, earned, buttons: (u.buttons || 0) + just, nextAt: tomorrow, now: Date.now(),
+    friend: BTN.friend };
   if (withLog) out.log = (await env.DB.prepare("SELECT kind, ref, amount, created_at FROM button_log WHERE user_id = ? AND amount != 0 ORDER BY id DESC LIMIT 40").bind(u.id).all()).results;
   return out;
 }
@@ -1249,7 +1214,7 @@ async function mediaBackup(env, max = 50) {
 }
 
 // ---------- 🩺 сбои: ошибки записываются в meta health_log (последние 60), админу приходит письмо ----------
-// новые ошибки — не чаще раза в сутки; по понедельникам (Рига) ещё проверка картинок блога (blogImgCheck) и автокопии в Google Drive (meta backup_seen)
+// новые ошибки — не чаще раза в сутки; по понедельникам (Рига) ещё проверка места и автокопии в Google Drive (meta backup_seen)
 async function healthErr(env, where, e) {
   console.error(where, e);
   try {
@@ -1270,8 +1235,6 @@ async function healthMail(env) {
   if (errs.length) parts.push('⚠️ Ошибки на сайте:\n' + errs.map(x => `• ${new Date(x.at).toLocaleString('ru-RU', { timeZone: 'Europe/Riga' })} — ${x.w}${x.n > 1 ? ` (×${x.n})` : ''}\n  ${x.m}`).join('\n'));
   if (monday && (await getMeta(env, 'health_week_day')) !== day) {
     await setMeta(env, 'health_week_day', day);
-    const r = await blogImgCheck(env, 0), bad = r.posts.filter(x => x.missing || x.dead || x.foreign);
-    if (bad.length) parts.push(`🖼 В блоге не открываются картинки (${bad.length}):\n` + bad.map(x => `• ${x.title} — не видно ${x.missing + x.dead + x.foreign} из ${x.total}\n  https://www.pigeonpolly.com/blog-editor/#${x.id}`).join('\n') + '\nВсё сразу: редактор блога → «🖼 Проверить картинки».');
     // место: Cloudflare R2 — бесплатно 10 ГБ, GitHub — репозиторию комфортно до ~5 ГБ; письмо, если занято больше половины
     let size = 0; // 10 ГБ бесплатно — на весь аккаунт, оба хранилища вместе
     for (const b of [env.MEDIA, env.MEDIA_BACKUP].filter(Boolean)) { let cursor; do { const r = await b.list({ cursor, limit: 1000 }); size += r.objects.reduce((a, o) => a + (o.size || 0), 0); cursor = r.truncated ? r.cursor : null; } while (cursor); }
@@ -1328,7 +1291,7 @@ async function hit(req, env) {
   if (!ua || BOT_RE.test(ua)) return ok;
   let b; try { b = JSON.parse(await req.text()); } catch (e) { return ok; }
   const path = String(b.p || '/').slice(0, 200).split(/[?#]/)[0];
-  if (/^\/(admin|blog-editor)\b/.test(path)) return ok;
+  if (/^\/admin\b/.test(path)) return ok;
   const u = await currentUser(req, env).catch(() => null);
   if (u && await isAdmin(u, env)) return ok; // свои заходы Алины не считаем
   const site = new URL(req.url).hostname.replace(/^www\./, '');
@@ -1364,7 +1327,6 @@ function cookie(req, name) {
   return m ? m[1] : null;
 }
 const sessionCookie = (token, maxAge) => `pp_s=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
-const VIP_VIDEOS = [{ id: 'PaypNmVZFOw', key: 'review' }]; // VIP-видео для вошедших (/api/v2/vip, site/assets/v2.js)
 async function currentUser(req, env) {
   const token = cookie(req, 'pp_s');
   if (!token || !/^[0-9a-f]{64}$/.test(token)) return null;
@@ -1373,17 +1335,6 @@ async function currentUser(req, env) {
   // «был недавно» для стаи на главной: обновляем не чаще раза в 10 минут
   if (u && (u.last_seen || 0) < now() - 600) await env.DB.prepare('UPDATE users SET last_seen = ? WHERE id = ?').bind(now(), u.id).run();
   return u;
-}
-// /members/… — статические файлы только для вошедших (site/members/, docs/coloring.md); гостю — на /learn/?c=<id> с окном входа
-async function membersFile(req, env, url) {
-  const id = (url.pathname.match(/\/([\w-]+)\.\w+$/) || [])[1] || '';
-  const back = Response.redirect(new URL('/learn/' + (id ? '?c=' + id : '') + '#signin', url.origin).toString(), 302);
-  if (!env.DB) return back;
-  const u = await currentUser(req, env).catch(() => null);
-  if (!u || u.banned) return back;
-  const r = await env.ASSETS.fetch(req), h = new Headers(r.headers);
-  h.set('cache-control', 'private, no-store');
-  return new Response(r.body, { status: r.status, headers: h });
 }
 async function needUser(req, env) {
   const u = await currentUser(req, env);
@@ -1855,8 +1806,7 @@ async function route(req, env, url) {
   if (p === '/api/garden' || p.startsWith('/api/garden/')) { const r = await gardenApi(req, env, url, { ...cardHelpers(env), unit: () => gameUnit(env), btnOf, avatarOf, randomHex, now, award: (uid, kind, ref, n) => award(env, uid, kind, ref, n) }); if (r) return r; }
   if (p === '/api/admin/runes') { const r = await runesApi(req, env, url, { json, fail, currentUser, isAdmin }); if (r) return r; }
   if (p === '/api/admin/tarot') { const r = await tarotApi(req, env, url, { json, fail, currentUser, isAdmin }); if (r) return r; }
-  if (p === '/api/admin/guides' || p === '/api/v2/guides' || p === '/api/v2/seen' || p.startsWith('/api/v2/howto/')) { const r = await guidesApi(req, env, url, guidesHelpers(env)); if (r) return r; }
-  if (p === '/api/admin/ideas' || p === '/api/admin/ideas/write') { const r = await ideasApi(req, env, url, authHelpers(env)); if (r) return r; }
+  if (p === '/api/admin/guides' || p === '/api/v2/guides') { const r = await guidesApi(req, env, url, guidesHelpers(env)); if (r) return r; }
   if (p.startsWith('/api/note/') || p.startsWith('/api/admin/notes')) { const r = await notesApi(req, env, url, helpers(env)); if (r) { if (p === '/api/admin/notes/send') await mailCron(env, authHelpers(env)).catch(() => {}); return r; } }
   if (p.startsWith('/api/mail/') || p.startsWith('/api/admin/mail')) { const r = await mailApi(req, env, url, authHelpers(env)); if (r) return r; }
   if (p === '/api/study') { const r = await studyApi(req, env, url, studyHelpers(env)); if (r) return r; }
@@ -1864,12 +1814,10 @@ async function route(req, env, url) {
   if (p.startsWith('/api/postcards/')) { const r = await postcardsApi(req, env, url, mailHelpers(env)); if (r) return r; }
   if (p === '/api/mixing') { const r = await mixingApi(req, env, url, studyHelpers(env)); if (r) return r; }
   if (p === '/api/notebook') { const r = await notebookApi(req, env, url, studyHelpers(env)); if (r) return r; }
-  if (p === '/api/path') { const r = await pathApi(req, env, url, studyHelpers(env)); if (r) return r; }
   if (p === '/api/avis' || p.startsWith('/api/avis/')) { const r = await avisApi(req, env, url, studyHelpers(env)); if (r) return r; }
   if (p === '/api/norsk' || p === '/api/norsk/access' || p === '/api/norsk/tts' || p === '/api/norsk/post' || p === '/api/norsk/post/check') { const r = await norskApi(req, env, url, studyHelpers(env)); if (r) return r; }
   if (p === '/api/nederlands' || p === '/api/nederlands/access' || p === '/api/nederlands/tts') { const r = await nederlandsApi(req, env, url, studyHelpers(env)); if (r) return r; }
   if (p === '/api/artpill' || p.startsWith('/api/artpill/')) { const r = await artpillApi(req, env, url, { json, fail, currentUser, needUser, isAdmin, imgPut, imgDrop: id => imgDrop(env, id), randomHex, now }); if (r) return r; }
-  if (p === '/api/school' || p.startsWith('/api/school/') || p === '/api/admin/school' || p === '/api/admin/school/check') { const r = await schoolApi(req, env, url, { json, fail, currentUser, needUser, isAdmin, imgPut, imgDrop: id => imgDrop(env, id), randomHex, now, rules: () => RULES, award: (uid, kind, ref, n) => award(env, uid, kind, ref, n), translate: (texts, from, langs) => translateTo(env, texts, from, langs, 'The string is a short friendly comment from an art teacher (Polly, a pigeon) on a student\'s drawing made on paper. Keep it warm, simple and encouraging.') }); if (r) return r; }
   if (p === '/api/about-chat' || p.startsWith('/api/about-chat/') || p === '/api/admin/about-asks') { const r = await aboutChatApi(req, env, url, { json, fail, currentUser, needUser, isAdmin, now, rules: () => RULES, award: (uid, kind, ref, n) => award(env, uid, kind, ref, n), badge: (u, k) => gameBadge(env, u, k), asset: path => env.ASSETS.fetch(new Request(new URL(path, url.origin))).then(r => r.ok ? r.json() : null), ipKey: async r => { let salt = await getMeta(env, 'blog_salt'); if (!salt) { salt = randomHex(16); await setMeta(env, 'blog_salt', salt); } return (await sha256(salt + (r.headers.get('cf-connecting-ip') || '0'))).slice(0, 24); }, translate: (texts, from, langs) => translateTo(env, texts, from, langs, 'The strings are a question a visitor asked in a cosy retro chat on an artist\'s website, or the answer of the artist Alina or of her character Polly, a dramatic, funny pigeon from the island of Wobbleland. Keep the casual, playful tone; keep names (Alina, Polly, Milka, Wobbleland) as they are.') }); if (r) return r; }
   if (m === 'POST' && p === '/api/admin/pause') return pauseApi(req, env, { json, fail, needUser, isAdmin, now });
   if (p === '/api/admin/dash') { const r = await dashApi(req, env, url, { json, fail, needUser, isAdmin }); if (r) return r; }
@@ -2372,7 +2320,7 @@ async function route(req, env, url) {
     const all = (await env.DB.prepare('SELECT day, kind, item FROM advent_plan ORDER BY day').all()).results;
     // прошедшие окошки открыты для всех (и для гостей): в декабре — дни до сегодняшнего, в январе — все; будущее — секрет (целиком видит только админ)
     const shownTo = t.day ? t.day - 1 : t.month === 1 ? 31 : 0;
-    return json({ v: 2, year: t.year, month: t.month, today: t.day, claimTo: t.claimTo, catchUp: t.catchUp, lastJan: RULES.adventLastJan, startsAt: t.startsAt, now: t.nowMs, nextAt: t.nextAt, date: t.date, special: ADVENT_SPECIAL, user: u ? { id: u.id, nick: u.nick } : null, ink: inkOn(u, now()), inkUntil: (u && u.ink_until) || 0, opened,
+    return json({ v: 2, year: t.year, month: t.month, today: t.day, claimTo: t.claimTo, catchUp: t.catchUp, lastJan: RULES.adventLastJan, startsAt: t.startsAt, now: t.nowMs, nextAt: t.nextAt, date: t.date, special: ADVENT_SPECIAL, user: u ? { id: u.id, nick: u.nick } : null, opened,
       past: all.filter(r => r.day <= shownTo), shownTo, plan: admin ? all : undefined }, 200, { 'cache-control': 'no-store' });
   }
   if (m === 'POST' && p === '/api/advent/open') {
@@ -2382,17 +2330,11 @@ async function route(req, env, url) {
     if (!(day >= 1 && day <= t.claimTo)) fail(403, 'locked');
     if ((day === 24 || day === 31) && day !== t.day) fail(403, 'locked'); // 24 и 31 — только в свой день // сегодняшнее и пропущенные (до 23 января), будущие — нет
     const ins = await env.DB.prepare('INSERT OR IGNORE INTO advent_open (user_id, year, day, created_at) VALUES (?, ?, ?, ?)').bind(u.id, t.year, day, now()).run();
-    const nowS = now(), inkTill = nowS + INK_YEAR; // доступ к курсу туши — на год с открытия окна 24
     if (!ins.meta.changes) {
-      let till = u.ink_until || 0;
-      if (day === INK_DAY && !inkOn(u, nowS)) { till = inkTill; await env.DB.prepare('UPDATE users SET ink_ok = 1, ink_until = ? WHERE id = ?').bind(till, u.id).run().catch(() => {}); } // окно 24 открыли раньше, чем появился срок — выдаём год сейчас
       const o = await env.DB.prepare('SELECT day, kind, item, buttons, got FROM advent_open WHERE user_id = ? AND year = ? AND day = ?').bind(u.id, t.year, day).first();
-      return json({ ok: true, again: true, ink: till > nowS, inkUntil: till, ...o, got: parseJ(o.got, o.kind ? [[o.kind, o.item]] : []) });
+      return json({ ok: true, again: true, ...o, got: parseJ(o.got, o.kind ? [[o.kind, o.item]] : []) });
     }
     // у всех одинаково: птичка получает все вещи окошка (кроме тех, которых у неё уже максимум); пустое окошко — пуговки
-    let inkTo = u.ink_until || 0;
-    if (day === INK_DAY) { inkTo = inkTill; await env.DB.prepare('UPDATE users SET ink_ok = 1, ink_until = ? WHERE id = ?').bind(inkTo, u.id).run(); } // сюрприз: курс туши на год
-    const inkOk = inkTo > nowS; // в окне 24 — доступ к курсу туши (/ink/), показываем его карточкой
     const plan = (await env.DB.prepare('SELECT kind, item FROM advent_plan WHERE day = ?').bind(day).all()).results;
     const got = [], files = [];
     for (const r of plan) {
@@ -2407,20 +2349,20 @@ async function route(req, env, url) {
     if (files.length && got.length) { // в окошке и файлы, и вещи (вещи адвента 2026 + файлы Алины): kind 'mix', got — пары [вид, вещь] и ['file', файл]
       const mix = [...files.map(f => ['file', f]), ...got];
       await env.DB.prepare('UPDATE advent_open SET kind = \'mix\', item = ?, got = ? WHERE user_id = ? AND year = ? AND day = ?').bind(files[0], JSON.stringify(mix), u.id, t.year, day).run();
-      return json({ ok: true, day, kind: 'mix', item: files[0], files, got: mix, ink: inkOk, inkUntil: inkTo, collector: await adventCollector(env, u.id, t.year), collectorBtns: BTN.badges.collector });
+      return json({ ok: true, day, kind: 'mix', item: files[0], files, got: mix, collector: await adventCollector(env, u.id, t.year), collectorBtns: BTN.badges.collector });
     }
     if (files.length) {
       await env.DB.prepare('UPDATE advent_open SET kind = \'file\', item = ?, got = ? WHERE user_id = ? AND year = ? AND day = ?').bind(files[0], JSON.stringify(files), u.id, t.year, day).run();
-      return json({ ok: true, day, kind: 'file', files, ink: inkOk, inkUntil: inkTo, collector: await adventCollector(env, u.id, t.year), collectorBtns: BTN.badges.collector });
+      return json({ ok: true, day, kind: 'file', files, collector: await adventCollector(env, u.id, t.year), collectorBtns: BTN.badges.collector });
     }
     if (got.length) {
       await env.DB.prepare('UPDATE advent_open SET kind = ?, item = ?, got = ? WHERE user_id = ? AND year = ? AND day = ?').bind(got[0][0], got[0][1], JSON.stringify(got), u.id, t.year, day).run();
-      return json({ ok: true, day, kind: got[0][0], item: got[0][1], got, ink: inkOk, inkUntil: inkTo, collector: await adventCollector(env, u.id, t.year), collectorBtns: BTN.badges.collector });
+      return json({ ok: true, day, kind: got[0][0], item: got[0][1], got, collector: await adventCollector(env, u.id, t.year), collectorBtns: BTN.badges.collector });
     }
     const n = ADVENT_SPECIAL.includes(day) ? BTN.adventSpecial : BTN.advent;
     await award(env, u.id, 'advent', `${t.year}-${day}`, n);
     await env.DB.prepare('UPDATE advent_open SET buttons = ? WHERE user_id = ? AND year = ? AND day = ?').bind(n, u.id, t.year, day).run();
-    return json({ ok: true, day, buttons: n, ink: inkOk, inkUntil: inkTo, collector: await adventCollector(env, u.id, t.year), collectorBtns: BTN.badges.collector });
+    return json({ ok: true, day, buttons: n, collector: await adventCollector(env, u.id, t.year), collectorBtns: BTN.badges.collector });
   }
   if (m === 'POST' && p === '/api/admin/advent') { // Алина отмечает в кабинете, какую вещь или файл положить в какое окошко
     const u = await needUser(req, env);
@@ -2718,21 +2660,6 @@ async function route(req, env, url) {
       ok ? studyOk(u, env, studyHelpers(env)) : false, ok ? englishOk(u, env, studyHelpers(env)) : false, ok ? norskOk(u, env, studyHelpers(env)) : false, ok ? nederlandsOk(u, env, studyHelpers(env)) : false,
       ok && u.nick && RULES.cookOn ? dishOf(env, u.id).catch(() => null) : null]); // блюдо с кухни — значок в играх (site/assets/dish-chip.js)
     return json({ user: u && !u.banned ? { id: u.id, nick: u.nick || null, admin: adm, pin: !adm && ident ? 1 : 0, avatar: avatarOf(u), box0: u.box0 || '', buttons: (u.buttons || 0) + earned, earned, streak, news, friendBtns: BTN.friend, dish, titos, study: study ? 1 : 0, english: english ? 1 : 0, norsk: norsk ? 1 : 0, nederlands: nederlands ? 1 : 0, norsklv: (adm || (u.nick && NORSK_LV_NICKS.includes(String(u.nick).toLowerCase()))) ? 1 : 0, pwTemp: u.pw_temp ? 1 : 0, mailAsk: mailAsk(env, u) ? 1 : 0 } : null, clientId: env.GOOGLE_CLIENT_ID, dev: env.DEV_FAKE_LOGIN === '1', mail: mailOn(env) });
-  }
-  // название видео YouTube (oEmbed), чтобы подписи уроков на сайте совпадали с видео; кэш на сутки
-  if (m === 'GET' && p === '/api/v2/yt') {
-    const id = url.searchParams.get('id') || '';
-    if (!/^[\w-]{6,20}$/.test(id)) return json({ title: '' }, 400);
-    const r = await fetch(`https://www.youtube.com/oembed?format=json&url=https://youtu.be/${id}`, { cf: { cacheTtl: 86400, cacheEverything: true } }).catch(() => null);
-    const d = r && r.ok ? await r.json().catch(() => null) : null;
-    return json({ title: (d && d.title) || '' }, 200, { 'cache-control': 'public, max-age=86400' });
-  }
-  // VIP-видео (редизайн 2.0, 10.11.2026): ссылка YouTube «по ссылке» отдаётся только вошедшим — в HTML её нет
-  if (m === 'GET' && p === '/api/v2/vip') {
-    const u = await currentUser(req, env);
-    if (!u || u.banned) return json({ login: true, videos: [] }, 200, { 'cache-control': 'no-store' });
-    const added = (await guidesList(guidesHelpers(env))).filter(x => x.kind === 'video' && x.vip && !x.hidden && !x.soon && x.yt).map(x => guideOut(x, true)); // добавленные в кабинете — новее
-    return json({ videos: [...added.map(x => ({ id: x.yt, key: x.id, t: x.t, cover: x.cover })), ...(await getMeta(env, 'v2_guides_base') === '1' ? [] : VIP_VIDEOS.filter(v => !added.some(x => x.yt === v.id)))] } /* встроенный VIP уже в списке кабинета (worker/guides.js withBase) */, 200, { 'cache-control': 'no-store' });
   }
   if (m === 'GET' && p === '/api/news') return json({ news: await newsOf(env, req, await currentUser(req, env)) }, 200, { 'cache-control': 'no-store' });
   if (m === 'GET' && p === '/api/news/history') return json({ items: await newsHistory(env, await currentUser(req, env)) }, 200, { 'cache-control': 'no-store' });
@@ -3091,46 +3018,6 @@ async function route(req, env, url) {
     return json({ ok: true, nick: n, welcome });
   }
 
-  if (m === 'POST' && p === '/api/upload') {
-    const u = await needUser(req, env);
-    if (!u.nick) fail(400, 'nick');
-    const f = await req.formData();
-    const full = f.get('image'), thumb = f.get('thumb'), day = String(f.get('day') || '');
-    if (f.get('consent') === 'yes' && !u.consent) await env.DB.prepare('UPDATE users SET consent = 1 WHERE id = ?').bind(u.id).run();
-    else if (!u.consent) fail(400, 'consent');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || dayNum(day) < utcToday() - 3 || dayNum(day) > utcToday() + 2) fail(400, 'day'); // завтра, сегодня, вчера, позавчера (с запасом на часовые пояса)
-    if (!(full instanceof File) || !(thumb instanceof File)) fail(400, 'file');
-    if (full.size > MAX_FULL || thumb.size > MAX_THUMB) fail(413, 'big');
-    const fb = await full.arrayBuffer(), tb = await thumb.arrayBuffer();
-    const isJpeg = b => { const a = new Uint8Array(b, 0, 3); return a[0] === 0xff && a[1] === 0xd8 && a[2] === 0xff; };
-    if (!isJpeg(fb) || !isJpeg(tb)) fail(400, 'file');
-    const old = await env.DB.prepare('SELECT id, store, kv FROM posts WHERE user_id = ? AND day = ?').bind(u.id, day).first();
-    const id = randomHex(12);
-    const where = await imgPut(env, id, fb, tb);
-    if (old) {
-      await env.DB.prepare('DELETE FROM posts WHERE id = ?').bind(old.id).run();
-      await imgDelete(env, old);
-    }
-    if (!old) await bump(env, 'works_total', 'SELECT COUNT(*) + 1 AS n FROM posts'); // замена работы дня не считается
-    const tod = Number(f.get('tod'));
-    await env.DB.prepare('INSERT INTO posts (id, user_id, day, theme, bw, ai, tod, bytes, created_at, store, kv) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(id, u.id, day, String(f.get('theme') || '').slice(0, 120), f.get('bw') === '1' ? 1 : 0, f.get('ai') === '1' ? 1 : 0,
-        Number.isInteger(tod) && tod >= 0 && tod < 1440 ? tod : null, fb.byteLength + tb.byteLength, now(), where.store, where.kv).run();
-    // бейджи и рекорд записываем сразу — их не отнимет ни очистка, ни пропуск
-    const months = [...new Set([...monthsOf(u), day.slice(0, 7)])].sort().slice(-24);
-    const mc = mcountOf(u);
-    if (!old) mc[day.slice(0, 7)] = (mc[day.slice(0, 7)] || 0) + 1; // замена работы дня не считается
-    const mcount = Object.keys(mc).sort().slice(-48).map(k => `${k}:${mc[k]}`).join(',');
-    const all = (await env.DB.prepare('SELECT day, bw, ai, tod, created_at FROM posts WHERE user_id = ?').bind(u.id).all()).results;
-    const uu = { ...u, months: months.join(','), mcount };
-    const mtb = await monthThemeBadges(env, all); // тематика месяца: рисунок каждый день месяца — бейдж «тема + год»
-    await env.DB.prepare('UPDATE users SET months = ?, mcount = ?, best = ?, badges = ? WHERE id = ?')
-      .bind(uu.months, mcount, mergedBest(u, streakDays(all)), [...new Set([...mergedBadges(uu, all), ...mtb])].join(','), u.id).run();
-    const earned = f.get('ai') === '1' && !RULES.aiUpload ? 0 : await award(env, u.id, 'upload', day, BTN.upload); // за работу с 🤖 — если разрешено в правилах
-    if (!old) await flockEventDb(env, 'drawing', u, { day }); // новости стаи; скрытая потом работа в ленте не показывается
-    return json({ ok: true, id, earned });
-  }
-
   if (m === 'POST' && p === '/api/delete-post') {
     const u = await needUser(req, env);
     const { id } = await req.json().catch(() => ({}));
@@ -3139,40 +3026,6 @@ async function route(req, env, url) {
     await env.DB.prepare('DELETE FROM posts WHERE id = ?').bind(post.id).run();
     await imgDelete(env, post);
     return json({ ok: true });
-  }
-
-  if (m === 'GET' && p === '/api/wall') {
-    const before = Number(url.searchParams.get('before')) || 9e12;
-    // фильтр стены (каждый выбирает себе): human — работы людей, ai — работы с пометкой 🤖, иначе все
-    const wf = url.searchParams.get('f'), aiCond = wf === 'human' ? ' AND COALESCE(p.ai, 0) = 0' : wf === 'ai' ? ' AND p.ai > 0' : '';
-    const rows = (await env.DB.prepare(`SELECT p.id, p.day, p.theme, p.bw, p.ai, p.created_at, u.nick, u.id AS uid, (COALESCE(u.picks, 0) >= ${GOLD_PICKS}) AS gold FROM posts p JOIN users u ON u.id = p.user_id
-      WHERE p.hidden = 0${aiCond} AND u.banned = 0 AND u.nick IS NOT NULL AND p.created_at < ? ORDER BY p.created_at DESC LIMIT 24`).bind(before).all()).results;
-    return json({ posts: rows, pick: await getMeta(env, 'pick_post') });
-  }
-
-  if (m === 'GET' && p === '/api/top') {
-    const since = new Date((utcToday() - 1) * 864e5).toISOString().slice(0, 10);
-    const active = (await env.DB.prepare(`SELECT DISTINCT p.user_id FROM posts p JOIN users u ON u.id = p.user_id
-      WHERE p.day >= ? AND u.banned = 0 AND u.nick IS NOT NULL`).bind(since).all()).results.map(r => r.user_id);
-    const top = [];
-    for (const uid of active.slice(0, 500)) {
-      const rows = (await env.DB.prepare('SELECT day, ai FROM posts WHERE user_id = ?').bind(uid).all()).results;
-      const u = await env.DB.prepare('SELECT nick, best, picks FROM users WHERE id = ?').bind(uid).first();
-      const days = streakDays(rows);
-      top.push({ nick: u.nick, current: streaks(days).current, best: mergedBest(u, days), gold: (u.picks || 0) >= GOLD_PICKS });
-    }
-    top.sort((a, b) => b.current - a.current || b.best - a.best);
-    const pickUser = Number(await getMeta(env, 'pick_user'));
-    const pu = pickUser ? await env.DB.prepare('SELECT nick, picks FROM users WHERE id = ? AND banned = 0').bind(pickUser).first() : null;
-    // «Самые длинные серии» — рекорд за всё время (users.best), сверху самый длинный
-    const longest = [];
-    for (const u of (await env.DB.prepare(`SELECT id, nick, best, picks FROM users WHERE banned = 0 AND nick IS NOT NULL AND COALESCE(best, 0) > 0
-      ORDER BY best DESC, id LIMIT 20`).all()).results) {
-      const days = streakDays((await env.DB.prepare('SELECT day, ai FROM posts WHERE user_id = ?').bind(u.id).all()).results);
-      longest.push({ nick: u.nick, best: mergedBest(u, days), current: streaks(days).current, gold: (u.picks || 0) >= GOLD_PICKS });
-    }
-    longest.sort((a, b) => b.best - a.best || b.current - a.current);
-    return json({ top: top.slice(0, 10), longest, pick: pu?.nick || null, pickGold: (pu?.picks || 0) >= GOLD_PICKS });
   }
 
   const img = p.match(/^\/api\/img\/([0-9a-f]{24})$/);
@@ -3266,9 +3119,8 @@ async function route(req, env, url) {
     const t = now(), [ry, rm, rd] = rigaDay().split('-').map(Number);
     // всё разом, а не по очереди — так кабинет открывается быстрее
     const seen = k => getMeta(env, 'inbox_' + k + '_seen').then(v => Number(v) || 0).catch(() => 0);
-    const [subsSeen, reqSeen, editsSeen, sched, filledRows, autoAll] = await Promise.all([
+    const [subsSeen, reqSeen, editsSeen, filledRows, autoAll] = await Promise.all([
       seen('subs'), seen('req'), seen('edits'),
-      env.DB.prepare("SELECT id, t_ru, t_en, t_lv, published_at FROM blog_posts WHERE status = 'published' AND published_at > ? ORDER BY published_at").bind(t).all().then(r => r.results).catch(() => []),
       rm >= 10 ? env.DB.prepare('SELECT DISTINCT day FROM advent_plan').all().then(r => r.results).catch(() => []) : [],
       autopilot(env, req).catch(() => []),
     ]);
@@ -3280,18 +3132,15 @@ async function route(req, env, url) {
       advent = days;
     }
     const auto = autoAll.filter(x => x.ok === false).map(x => ({ t: x.t, d: x.d }));
-    const [comments, requests, school, asks, subs, edits] = await Promise.all([
-      cnt("SELECT COUNT(*) AS n FROM blog_comments WHERE status = 'pending'"),
+    const [requests, asks, subs, edits] = await Promise.all([
       cnt("SELECT COUNT(*) AS n FROM draw_requests WHERE status = 'open' AND created_at > ?", reqSeen), // только новые с прошлого просмотра
-      cnt("SELECT COUNT(*) AS n FROM school_works WHERE status = 'wait'"), // «Школа Полли»: работы ждут проверки
       cnt("SELECT COUNT(*) AS n FROM about_asks WHERE status = 'new'"), // вопросы из чата /about-me/ ждут ответа
       cnt('SELECT COUNT(*) AS n FROM subscribers WHERE created_at > ?', subsSeen),
       cnt("SELECT COUNT(*) AS n FROM site_blocks WHERE lang != '*' AND html IS NOT NULL AND id NOT LIKE 'custom-%' AND updated_at > ?", editsSeen), // свой текст поверх блока из кода — новые с прошлого просмотра
     ]);
     return json({
-      comments, requests, school, asks, subs, subsSeen,
+      requests, asks, subs, subsSeen,
       auto, advent, adventYear: ry, edits,
-      scheduled: sched,
     }, 200, { 'cache-control': 'no-store' });
   }
   if (m === 'GET' && p === '/api/admin/autopilot') {

@@ -21,11 +21,11 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **avis** (worker/avis.js): `day` text nn, `level` text nn, `data` text nn, `created_at` int; PRIMARY KEY (day, level)
 - **avis_tr** (worker/avis.js): `k` text PK, `no` text, `ru` text nn, `at` int
 - **avis_ru** (worker/avis.js): `h` text PK, `data` text nn, `at` int
-- **blog_posts** (worker/blog.js): `id` int PK auto, `slug` text UNIQUE nn, `status` text ='draft', `cover` text ='', `t_ru` text ='', `t_en` text ='', `t_lv` text ='', `d_ru` text ='', `d_en` text ='', `d_lv` text ='', `b_ru` text ='', `b_en` text ='', `b_lv` text ='', `tags_ru` text ='', `tags_en` text ='', `tags_lv` text ='', `views` int =0, `likes` int =0, `created_at` int, `updated_at` int, `published_at` int; + `featured` int =0').run(), `pinned` int =0').run(), `members` int =0').run(), `src_lang` text, `client_key` text, `section` text =''
-- **blog_likes** (worker/blog.js): `post_id` int nn, `who` text nn; PRIMARY KEY (post_id, who)
-- **blog_comments** (worker/blog.js): `id` int PK auto, `post_id` int nn, `user_id` int, `anon` text, `body` text nn, `ip` text, `status` text ='ok', `created_at` int
-- **blog_tags** (worker/blog.js): `en` text PK, `ru` text ='', `lv` text =''; + `checked` int =0, `src` text ='', `created_at` int
-- **blog_sections** (worker/blog.js): `slug` text PK, `en` text ='', `ru` text ='', `lv` text ='', `sort` int =0
+- **blog_posts** (⏹ не пишется с 28.12.2026, данные остаются): `id` int PK auto, `slug` text UNIQUE nn, `status` text ='draft', `cover` text ='', `t_ru` text ='', `t_en` text ='', `t_lv` text ='', `d_ru` text ='', `d_en` text ='', `d_lv` text ='', `b_ru` text ='', `b_en` text ='', `b_lv` text ='', `tags_ru` text ='', `tags_en` text ='', `tags_lv` text ='', `views` int =0, `likes` int =0, `created_at` int, `updated_at` int, `published_at` int; + `featured` int =0').run(), `pinned` int =0').run(), `members` int =0').run(), `src_lang` text, `client_key` text, `section` text =''
+- **blog_likes** (⏹ не пишется с 28.12.2026, данные остаются): `post_id` int nn, `who` text nn; PRIMARY KEY (post_id, who)
+- **blog_comments** (⏹ не пишется с 28.12.2026, данные остаются): `id` int PK auto, `post_id` int nn, `user_id` int, `anon` text, `body` text nn, `ip` text, `status` text ='ok', `created_at` int
+- **blog_tags** (⏹ не пишется с 28.12.2026, данные остаются): `en` text PK, `ru` text ='', `lv` text =''; + `checked` int =0, `src` text ='', `created_at` int
+- **blog_sections** (⏹ не пишется с 28.12.2026, данные остаются): `slug` text PK, `en` text ='', `ru` text ='', `lv` text ='', `sort` int =0
 - **brew_state** (worker/brew.js): `user_id` int PK, `xp` int =0, `brews` int =0, `dirt` int =0, `shelves` int =0, `larisa` int =0, `migrated` int =0, `created_at` int
 - **brew_book** (worker/brew.js): `user_id` int nn, `recipe` text nn, `rarity` int nn, `n` int =1, `created_at` int; PRIMARY KEY (user_id, recipe)
 - **brew_shelf** (worker/brew.js): `user_id` int nn, `recipe` text nn, `rarity` int nn, `n` int =1, `updated_at` int; PRIMARY KEY (user_id, recipe)
@@ -76,14 +76,14 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **norsk_post** (worker/norsk.js): `user_id` int PK, `state` text, `updated_at` int — «Почта Полли», прогресс игры
 - **norsk_access** (worker/norsk.js): `user_id` int PK, `added_at` int
 - **textbook_notes** (worker/notebook.js): `user_id` int nn, `book` text nn, `page_id` text nn, `data` text, `t` int nn; PRIMARY KEY (user_id, book, page_id)
-- **path_state** (worker/path.js): `user_id` int PK, `state` text, `updated_at` int — состояние вики «Путь Полли» (дневник, деньги, отметки, `sk` — выложенные посты склада; JSON до 800 КБ)
+- **path_state** (⏹ не пишется с 28.12.2026, данные остаются): `user_id` int PK, `state` text, `updated_at` int — состояние вики «Путь Полли» (дневник, деньги, отметки, `sk` — выложенные посты склада; JSON до 800 КБ)
 - **notes** (worker/notes.js): `id` int PK auto, `L` text nn, `file_key` text, `file_name` text, `file_size` int =0, `file_type` text, `aud` text =\'all\', `days` int =0, `total` int =0, `mail_id` int, `created_at` int
 - **note_to** (worker/notes.js): `note_id` int nn, `user_id` int nn, `seen_at` int =0; PRIMARY KEY (note_id, user_id)
 - **pan_runs** (worker/pancakes.js): `id` text PK, `user_id` int nn, `started` int nn, `level` int =0, `washed` int =0, `stars` int =0, `base` int =0, `spare` int =0
 - **polls**, **poll_votes**, **poll_ideas** — от убранного опроса (29.11.2026, docs/retired.md): данные остались в D1, кодом не используются и не создаются.
 - **postcards** (worker/postcards.js): `id` int PK auto, `token` text UNIQUE nn, `design` text nn, `greet` text, `msg` text, `from_uid` int nn, `from_name` text, `to_name` text, `to_email` text nn, `to_uid` int, `lang` text, `mail` text, `seen` int =0, `created_at` int nn
 - **postcard_block** (worker/postcards.js): `hash` text PK, `at` int
-- **school_works** (worker/school.js): `id` int PK auto, `user_id` int nn, `lesson` int nn, `img` text nn, `note` text, `status` text ='wait', `comment` text, `created_at` int, `checked_at` int, `seen` int =1; + `comment_tr` text, `course` text ='water'
+- **school_works** (⏹ не пишется с 28.12.2026, данные остаются): `id` int PK auto, `user_id` int nn, `lesson` int nn, `img` text nn, `note` text, `status` text ='wait', `comment` text, `created_at` int, `checked_at` int, `seen` int =1; + `comment_tr` text, `course` text ='water'
 - **shift_runs** (worker/shift.js): `id` text PK, `user_id` int nn, `started` int nn, `min` int nn, `done` int =0
 - **study_progress** (worker/study.js): `user_id` int PK, `state` text, `updated_at` int
 - **titos** (worker/titos.js): `user_id` int PK, `level` int =0, `coffee` int =10, `coffee_at` int =0, `drink_at` int =0, `sleep` int =0, `run` int =0, `found` text ='[]', `started` int =0, `bugs` text ='[]', `sell_day` text ='', `sell_n` int =0, `legacy` int =0; + `sort_lv` int =0, `sort_run` text ='', `bugs_run` int =0']
@@ -100,29 +100,29 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - `admin_email_off` — worker/index.js
 - `lang_closed` — worker/langs.js (закрытые языки, JSON-список)
 - `admin_ids` — worker/index.js
-- `admin_pin` — worker/blog.js, worker/index.js
+- `admin_pin` — worker/media.js, worker/index.js
 - `advent_adv_v1` — worker/index.js
 - `advent_mail_n:` — worker/auth.js, worker/mail.js, worker/wl-holidays.js
 - `anon_names_v1` — worker/index.js
 - `atag_colors` — worker/index.js
 - `avis_level` — worker/avis.js
-- `backup_seen` — worker/blog.js, worker/index.js
-- `backup_token` — worker/blog.js, worker/index.js
-- `blog_ideas` — worker/ideas.js
-- `blog_salt` — worker/blog.js, worker/index.js
-- `blog_schema_ver` — worker/blog.js
-- `blog_strict` — worker/blog.js
-- `blog_tags_v1` — worker/blog.js
+- `backup_seen` — worker/media.js, worker/index.js
+- `backup_token` — worker/media.js, worker/index.js
+- `blog_ideas` — ⏹ не используется с 28.12.2026
+- `blog_salt` — worker/media.js, worker/index.js
+- `blog_schema_ver` — ⏹ не используется с 28.12.2026
+- `blog_strict` — ⏹ не используется с 28.12.2026
+- `blog_tags_v1` — ⏹ не используется с 28.12.2026
 - `buttons_backfill` — worker/index.js
 - `chplan_blank12` — worker/challenge-days.js
 - `chplan_oct` — worker/challenge-days.js
 - `chplan_v4` — worker/challenge-days.js
-- `courier_src` — worker/courier.js
-- `courier_used` — worker/courier.js
+- `courier_src` — ⏹ не используется с 28.12.2026
+- `courier_used` — ⏹ не используется с 28.12.2026
 - `cron_at` — worker/index.js
 - `dev_last_mail` — worker/auth.js
 - `drop_my_games` — worker/index.js
-- `gemini_key` — worker/blog.js, worker/translate.js
+- `gemini_key` — worker/media.js, worker/translate.js
 - `github_size` — worker/index.js
 - `health_log` — worker/index.js
 - `health_mail_at` — worker/index.js
@@ -133,7 +133,7 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - `mail_n:` — worker/mail.js, worker/wl-holidays.js
 - `mail_salt` — worker/wl-holidays.js
 - `mail_secret` — worker/mail.js, worker/postcards.js
-- `media_backup` — worker/blog.js, worker/index.js
+- `media_backup` — worker/media.js, worker/index.js
 - `new_seen` — worker/flock-news.js, worker/index.js
 - `pc_mail_n:` — worker/mail.js, worker/postcards.js, worker/wl-holidays.js
 - `pc_mail_n:*` — worker/postcards.js
@@ -141,22 +141,22 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - `pick_post` — worker/index.js
 - `pick_price_11` — worker/index.js
 - `pick_user` — worker/index.js
-- `pin_fail` — worker/blog.js, worker/index.js
+- `pin_fail` — worker/media.js, worker/index.js
 - `potfail_v2` — worker/index.js
 - `price_level` — worker/index.js
 - `prices_v1` — worker/index.js
 - `r2_size` — worker/index.js
 - `rc_fail:*` — worker/index.js
 - `recovery_at` — worker/index.js
-- `recovery_hash` — worker/blog.js, worker/index.js
+- `recovery_hash` — worker/media.js, worker/index.js
 - `req_closed` — worker/index.js
 - `restock_day` — worker/index.js
 - `restock_last` — worker/index.js, worker/week.js
 - `rules` — worker/index.js, worker/postcards.js
 - `rules_x3` — worker/index.js
 - `schema_ver` — worker/index.js
-- `sections_news` — worker/blog.js
-- `sections_v2` — worker/blog.js
+- `sections_news` — ⏹ не используется с 28.12.2026
+- `sections_v2` — ⏹ не используется с 28.12.2026
 - `site_pause` — worker/pause.js, worker/week.js
 - `site_pause_at` — worker/analytics.js, worker/pause.js, worker/week.js
 - `sketchbook` — worker/index.js
@@ -165,9 +165,9 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - `t:` — worker/english-page.js, worker/nederlands-page.js, worker/norsk-page.js
 - `titos_pot_n` — worker/titos.js
 - `unit` — worker/index.js
-- `users_total` — worker/auth.js, worker/blog.js, worker/index.js
+- `users_total` — worker/auth.js, worker/index.js
 - `v2_guides_base` — worker/index.js
-- `visit_salt` — worker/auth.js, worker/blog.js, worker/index.js
+- `visit_salt` — worker/media.js, worker/auth.js, worker/index.js
 - `wl_gift:` — worker/wl-holidays.js
 - `wl_mail_n:` — worker/mail.js, worker/wl-holidays.js
-- `works_total` — worker/blog.js, worker/index.js
+- `works_total` — worker/index.js

@@ -18,8 +18,6 @@
     feathers: ['Cosy rooms 🪶', 'Красивые комнаты 🪶', 'Skaistas istabas 🪶'],
     works: ['Most sketches', 'Много рисунков', 'Daudz skiču'],
     empty: ['empty for now', 'пока пусто', 'pagaidām tukšs'],
-    streak: [n => `🔥 ${n}`, n => `🔥 ${n}`, n => `🔥 ${n}`],
-    streakT: ['days in a row', 'дней подряд', 'dienas pēc kārtas'],
     worksT: ['sketches', 'рисунков', 'skices'],
     feathersT: ['feathers', 'пёрышек', 'spalviņas'],
     none: ['No birds with this nickname.', 'Птичек с таким ником нет.', 'Putniņu ar tādu segvārdu nav.'],
@@ -70,7 +68,7 @@
     a.className = 'fl-card' + (b.hi ? ' hi' : ''); a.href = pre + '/bird/?nick=' + encodeURIComponent(b.nick);
     a.innerHTML = `<div class="fl-card-room">${b.room ? '' : `<span class="fl-card-empty">${t('empty')}</span>`}</div>
       <div class="fl-card-who"><span class="fl-card-ava"></span><b>@${esc(b.nick)}</b></div>
-      <p class="fl-card-st"><span title="${t('streakT')}">${t('streak', b.streak)}</span><span title="${t('worksT')}">🎨 ${b.works}</span><span title="${t('feathersT')}">🪶 ${b.feathers}</span></p>`;
+      <p class="fl-card-st"><span title="${t('worksT')}">🎨 ${b.works}</span><span title="${t('feathersT')}">🪶 ${b.feathers}</span></p>`;
     if (window.PPBirds) a.querySelector('.fl-card-ava').replaceWith(window.PPBirds.avatar(b.id, b.avatar, 44));
     if (b.room) { const rm = a.querySelector('.fl-card-room'); rm._room = b; if (io) io.observe(rm); else if (window.PPRoom) window.PPRoom.mount(rm, { id: b.id, nick: b.nick, avatar: b.avatar, room: b.room, still: true }); }
     return a;

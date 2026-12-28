@@ -83,7 +83,7 @@
   function head() {
     if (me) {
       var n = window.PPCart ? PPCart.count() : 0;
-      meEl.innerHTML = '<b>' + t('have').replace('{n}', money()) + '</b> · <a href="' + pre + '/challenge/#works">' + t('how') + '</a> <button type="button" class="shop-cart-btn' + (n ? ' has' : '') + '">' + t('cartBtn') + (n ? ' · ' + n : '') + '</button>';
+      meEl.innerHTML = '<b>' + t('have').replace('{n}', money()) + '</b> · <a href="' + pre + '/how/#minute">' + t('how') + '</a> <button type="button" class="shop-cart-btn' + (n ? ' has' : '') + '">' + t('cartBtn') + (n ? ' · ' + n : '') + '</button>';
       meEl.querySelector('.shop-cart-btn').onclick = openCart;
     } else meEl.textContent = t('login');
   }

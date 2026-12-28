@@ -2,7 +2,7 @@
 // Таблица flock_events: одно событие на (птичка, вид, ref) — повтор не записывается. Хранятся 30 дней (cron flockNewsCron).
 // Виды: new (ник выбран), drawing (рисунок дня, ref — день), room (≥ 3 новых вещей за сутки, ref — день, data.n копится),
 // badge, card, legend, titos (дело №10, 20…), pick («Выбор Полли»), feathers (каждое 10-е пёрышко), note — объявление Алины (user_id 0).
-// Строки «от Полли» (статья, коллекция, пополнение магазина, адвент) не хранятся — собираются при чтении из blog_posts, card_sets, meta new_seen.
+// Строки «от Полли» (коллекция, пополнение магазина, адвент) не хранятся — собираются при чтении из card_sets, meta new_seen.
 // GET /api/flock/news?lang= — лента; GET/POST /api/admin/flock-notes — объявления; POST /api/news-off {off} — «Не показывать меня в новостях стаи».
 
 export const FLOCK_NEWS_TABLES = [
@@ -104,8 +104,6 @@ export async function flockNewsApi(req, env, url, h) {
     }
     // строки «от Полли»
     const polly = (ts, x) => events.push({ id: 'p' + events.length, ts, day: rigaDayOf(ts), kind: 'polly', ...x });
-    for (const b of (await env.DB.prepare(`SELECT slug, cover, t_en, t_${lang} AS t, published_at FROM blog_posts WHERE status = 'published' AND published_at > ? AND published_at <= ?`).bind(since, now()).all().catch(() => ({ results: [] }))).results)
-      polly(b.published_at, { what: 'post', title: b.t || b.t_en, url: `${lang === 'en' ? '' : '/' + lang}/blog/${b.slug}/`, img: b.cover || '' });
     for (const s of (await env.DB.prepare('SELECT s.slug, s.en, s.ru, s.lv, s.created_at, COUNT(c.id) AS n FROM card_sets s JOIN cards c ON c.collection = s.slug AND COALESCE(c.hidden, 0) = 0 WHERE s.created_at > ? GROUP BY s.slug').bind(since).all().catch(() => ({ results: [] }))).results)
       polly(s.created_at, { what: 'set', title: s[lang] || s.en || s.slug, url: '/shop/#cards' });
     const seen = parseJ(await h.getMeta('new_seen'), {}), byDay = {};

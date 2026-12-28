@@ -1,13 +1,9 @@
-// «Стена рисунков»: вход через Google, ник, загрузка работы дня, серии и бейджи, топ, стена, модерация, GDPR.
-// Сервер — worker/index.js (/api/*). Пока сервер не подключён, показываем «Скоро».
+// Профиль птички /bird/: ник, сумка, подарки, бейджи, рисунки прошлого челленджа, настройки, GDPR. Челлендж (загрузка, стена, топ) убран 28.12.2026.
+// Сервер — worker/index.js (/api/*).
 (() => {
-  const app = document.getElementById('sw-app');
   const L = { en: 0, ru: 1, lv: 2 }[document.documentElement.lang] ?? 0;
   const locale = ['en-GB', 'ru-RU', 'lv-LV'][L];
   const T = {
-    soon: ['The Sketch Wall opens very soon. Meanwhile, draw today’s theme on the Daily Challenge page!', 'Стена рисунков скоро откроется. А пока нарисуйте тему дня на странице челленджа!', 'Skiču siena drīz atvērsies. Pagaidām uzzīmē dienas tēmu izaicinājuma lapā!'],
-    toChallenge: ['To the Daily Challenge', 'К челленджу', 'Uz izaicinājumu'],
-    myProfile: ['🐦 My profile', '🐦 Мой профиль', '🐦 Mans profils'],
     sellAsk: [(nm, n) => `Sell “${nm}” back to the market for ${n} 🔘? It will go back on sale.`, (nm, n) => `Продать «${nm}» обратно на рынок за ${n} 🔘? Вещь снова появится в продаже.`, (nm, n) => `Pārdot “${nm}” atpakaļ tirgusm par ${n} 🔘? Lieta atkal būs pārdošanā.`],
     sold: [n => `Sold! +${n} 🔘`, n => `Продано! +${n} 🔘`, n => `Pārdots! +${n} 🔘`],
     toRoom: ['🏠 Put it in my room', '🏠 Поставить в комнату', '🏠 Ielikt istabā'],
@@ -15,28 +11,15 @@
     pSign: ['Sign in and get your own pixel bird: a profile, a room, a bag for gifts and a place on the sketch wall.', 'Войдите и получите свою пиксельную птичку: профиль, комнату, сумку для подарков и место на стене рисунков.', 'Ienāc un saņem savu pikseļu putniņu: profilu, istabu, somu dāvanām un vietu skiču sienā.'],
     pSignBtn: ['Sign in', 'Войти', 'Ienākt'], pNone: ['There is no bird with this nickname.', 'Птички с таким ником нет.', 'Putniņa ar tādu segvārdu nav.'],
     pAll: ['To the flock →', 'В стаю →', 'Uz baru →'], pChallenge: ['🎨 Daily Challenge', '🎨 Челлендж', '🎨 Izaicinājums'],
-    signTitle: ['Join the wall', 'Присоединяйтесь к стене', 'Pievienojies sienai'],
-    signText: ['Sign in with Google to upload your daily sketch, keep your streak and collect badges. No passwords.', 'Войдите через Google, чтобы загружать рисунок дня, вести серию и собирать бейджи. Без паролей.', 'Ienāc ar Google, lai augšupielādētu dienas skici, turētu sēriju un krātu nozīmītes. Bez parolēm.'],
-    devLogin: ['Dev login', 'Тестовый вход', 'Testa ieeja'],
     nickTitle: ['Choose your nickname', 'Выберите ник', 'Izvēlies segvārdu'],
     nickText: ['It will be shown under your sketches and in the top. 2–24 letters, numbers, _ . -', 'Он будет под вашими рисунками и в топе. 2–24 символа: буквы, цифры, _ . -', 'Tas būs redzams zem tavām skicēm un topā. 2–24 simboli: burti, cipari, _ . -'],
     save: ['Save', 'Сохранить', 'Saglabāt'],
     nickBad: ['Use 2–24 letters, numbers, _ . -', 'Нужно 2–24 символа: буквы, цифры, _ . -', 'Vajag 2–24 simbolus: burti, cipari, _ . -'],
     nickTaken: ['This nickname is taken, try another one.', 'Этот ник уже занят, попробуйте другой.', 'Šis segvārds ir aizņemts, pamēģini citu.'],
-    streak: [n => `${n} day${n === 1 ? '' : 's'} in a row`, n => `${n} ${pl(n, 'день', 'дня', 'дней')} подряд`, n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'diena' : 'dienas'} pēc kārtas`],
     best: [n => `Best: ${n}`, n => `Рекорд: ${n}`, n => `Rekords: ${n}`],
-    toNext: [(n, l) => `${n} more day${n === 1 ? '' : 's'} to “${l}”`, (n, l) => `Ещё ${n} ${pl(n, 'день', 'дня', 'дней')} до «${l}»`, (n, l) => `Vēl ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'diena' : 'dienas'} līdz “${l}”`],
-    maxLevel: ['You reached the top level!', 'Вы на высшем уровне!', 'Tu esi augstākajā līmenī!'],
     badges: ['Badges', 'Бейджи', 'Nozīmītes'],
-    today: ['Today’s theme', 'Тема дня', 'Dienas tēma'],
     pick: ['Choose a photo of your sketch', 'Выбрать фото рисунка', 'Izvēlēties skices foto'],
-    consent: ['I agree that my sketch is shown publicly on this wall with my nickname, and I am 13 or older.', 'Я согласен(на), что мой рисунок будет публично показан на этой стене с моим ником, и мне есть 13 лет.', 'Piekrītu, ka mana skice tiks publiski rādīta šajā sienā ar manu segvārdu, un man ir vismaz 13 gadi.'],
-    upload: ['Put it on the wall', 'Повесить на стену', 'Likt uz sienas'],
-    uploading: ['Uploading…', 'Загружаю…', 'Augšupielādē…'],
-    posted: ['Today’s sketch is on the wall ✓', 'Рисунок дня уже на стене ✓', 'Dienas skice ir uz sienas ✓'],
     replace: ['Replace', 'Заменить', 'Aizstāt'],
-    del: ['Delete', 'Удалить', 'Dzēst'],
-    delAsk: ['Delete this sketch?', 'Удалить этот рисунок?', 'Dzēst šo skici?'],
     logout: ['Sign out', 'Выйти', 'Iziet'],
     myData: ['Download my data', 'Скачать мои данные', 'Lejupielādēt manus datus'],
     delAcc: ['Delete my account', 'Удалить аккаунт', 'Dzēst kontu'],
@@ -53,31 +36,16 @@
     delAccAsk: ['Delete your account, all your sketches and your streak? This can’t be undone.', 'Удалить аккаунт, все ваши рисунки и серию? Это нельзя отменить.', 'Dzēst kontu, visas tavas skices un sēriju? To nevarēs atsaukt.'],
     err: ['Something went wrong. Please try again.', 'Что-то пошло не так. Попробуйте ещё раз.', 'Kaut kas nogāja greizi. Pamēģini vēlreiz.'],
     banned: ['This account is blocked.', 'Этот аккаунт заблокирован.', 'Šis konts ir bloķēts.'],
-    big: ['This file is too big or isn’t a picture.', 'Файл слишком большой или это не картинка.', 'Fails ir par lielu vai nav attēls.'],
-    emptyTop: ['No streaks yet. Be the first!', 'Серий пока нет. Будьте первым!', 'Sēriju vēl nav. Esi pirmais!'],
-    longT: ['Longest streaks', 'Самые длинные серии', 'Garākās sērijas'],
-    longS: ['A streak is days in a row with an uploaded sketch.', 'Серия — дни подряд, когда загружен рисунок.', 'Sērija — dienas pēc kārtas ar augšupielādētu skici.'],
-    longD: [n => `${n} ${n === 1 ? 'day' : 'days'}`, n => `${n} ${pl(n, 'день', 'дня', 'дней')}`, n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'diena' : 'dienas'}`],
-    longNow: [n => `now 🔥 ${n}`, n => `сейчас 🔥 ${n}`, n => `tagad 🔥 ${n}`],
-    emptyWall: ['The wall is waiting for the first sketch.', 'Стена ждёт первый рисунок.', 'Siena gaida pirmo skici.'],
-    levelUp: ['New level!', 'Новый уровень!', 'Jauns līmenis!'],
     have: ['You have it ✓', 'Получен ✓', 'Iegūta ✓'],
-    storage: ['storage', 'хранилище', 'krātuve'],
     noWorks: ['No sketches on the wall right now.', 'Сейчас работ на стене нет.', 'Šobrīd uz sienas nav skiču.'],
-    dTomorrow: ['Tomorrow', 'Завтра', 'Rīt'], dToday: ['Today', 'Сегодня', 'Šodien'], dYesterday: ['Yesterday', 'Вчера', 'Vakar'], d2ago: ['2 days ago', 'Позавчера', 'Aizvakar'],
-    themeOf: ['Theme of', 'Тема за', 'Tēma par'],
     hadIt: ['You had it once', 'Был у вас', 'Tev tā bija'],
     notYet: ['Not yet', 'Ещё впереди', 'Vēl priekšā'],
     tapBadge: ['Tap a badge to see it up close and how to get it.', 'Нажмите на значок, чтобы рассмотреть его и узнать, как получить.', 'Pieskaries nozīmītei, lai to apskatītu un uzzinātu, kā to iegūt.'],
-    newBadge: ['New badge!', 'Новый бейдж!', 'Jauna nozīmīte!'],
-    unpick: ['Remove', 'Снять', 'Noņemt'],
     picked: [n => `Picked ${n} time${n === 1 ? '' : 's'}. Every 5 picks = a star, 3 stars = a golden nickname.`, n => `Выбран(а) ${n} ${pl(n, 'раз', 'раза', 'раз')}. Каждые 5 раз — звезда, 3 звезды — золотой ник.`, n => `Izvēlēts ${n} reizi. Katras 5 reizes — zvaigzne, 3 zvaigznes — zelta segvārds.`],
     giftNew: [n => `A gift for you!${n > 1 ? ' (' + n + ')' : ''}`, n => `Тебе подарок!${n > 1 ? ' (' + n + ')' : ''}`, n => `Tev dāvana!${n > 1 ? ' (' + n + ')' : ''}`],
     bag: ['Bag', 'Сумка', 'Soma'],
     shareBird: ['Share my bird', 'Поделиться птичкой', 'Dalīties ar putniņu'],
-    btnHave: [n => `You have ${n}`, n => `У вас ${n}`, n => `Tev ir ${n}`],
     btnBadge: [n => `🔘 +${n} button${n === 1 ? '' : 's'} for this badge`, n => `🔘 +${n} ${pl(n, 'пуговка', 'пуговки', 'пуговок')} за этот бейдж`, n => `🔘 +${n} ${n % 10 === 1 && n % 100 !== 11 ? 'poga' : 'pogas'} par šo nozīmīti`],
-    btnForBadges: [n => `+${n} 🔘 buttons for your badges!`, n => `+${n} 🔘 пуговок за достижения!`, n => `+${n} 🔘 pogas par sasniegumiem!`],
     giveT: ['Gift it to another bird', 'Подарить другой птичке', 'Uzdāvināt citam putniņam'],
     giveText: ['The thing leaves your bag and arrives as an unopened gift. Only things bought at the market can be gifted, except legendary ones.', 'Вещь уйдёт из вашей сумки и придёт птичке неоткрытым подарком. Дарить можно только купленное на рынке, кроме легендарных вещей.', 'Lieta pazudīs no tavas somas un pienāks putniņam kā neatvērta dāvana. Dāvināt var tikai tirgū pirktās lietas, izņemot leģendārās.'],
     givePh: ['bird’s nickname', 'ник птички', 'putniņa segvārds'],
@@ -87,7 +55,6 @@
     giveHas: ['This bird already has three of these.', 'У этой птички уже три такие вещи.', 'Šim putniņam jau ir trīs tādas lietas.'],
     giveLegend: ['Legendary things cannot be gifted.', 'Легендарные вещи дарить нельзя.', 'Leģendārās lietas nevar dāvināt.'],
     fromBird: [n => `🎁 A gift from @${n}`, n => `🎁 Подарок от @${n}`, n => `🎁 Dāvana no @${n}`],
-    btnEarned: [n => `+${n} 🔘 buttons!`, n => `+${n} 🔘 пуговок!`, n => `+${n} 🔘 pogas!`],
     btnOther: [n => `🔘 ${n} buttons`, n => `🔘 ${n} пуговок`, n => `🔘 ${n} pogas`],
     shareThis: ['Share', 'Поделиться', 'Dalīties'],
     seedOf: [k => `A seed: ${k}`, k => `Семечко: ${k}`, k => `Sēkla: ${k}`],
@@ -103,17 +70,9 @@
     bagEmptyOther: ['The bag is empty for now.', 'Сумка пока пустая.', 'Soma pagaidām ir tukša.'],
     bagEmpty: ['Empty for now. Gifts from Alina will appear here.', 'Пока пусто. Здесь появятся подарки от Алины.', 'Pagaidām tukšs. Šeit parādīsies Alīnas dāvanas.'],
     kinds: [{ bg: 'background', shoes: 'shoes', hat: 'hat', anim: 'animation', frame: 'frame', item: 'a treat to hold', scarf: 'scarf', furn: 'furniture & things', deco: 'decorations', wall: 'wallpaper', floor: 'floor', view: 'window view', curtain: 'curtains' }, { bg: 'фон', shoes: 'обувь', hat: 'головной убор', anim: 'анимация', frame: 'рамка', item: 'вкусняшка в клюв', scarf: 'шарфик', furn: 'мебель и вещи', deco: 'украшения', wall: 'обои', floor: 'пол', view: 'вид из окна', curtain: 'шторы' }, { bg: 'fons', shoes: 'apavi', hat: 'galvassega', anim: 'animācija', frame: 'rāmis', item: 'gardums knābī', scarf: 'šalle', furn: 'mēbeles un lietas', deco: 'rotājumi', wall: 'tapetes', floor: 'grīda', view: 'skats pa logu', curtain: 'aizkari' }],
-    pageN: [n => `Page ${n}`, n => `Страница ${n}`, n => `Lapa ${n}`],
     aiNote: ['We can’t control or check whether you upload AI-generated pictures instead of your own drawings. We can only say for sure: those who uploaded their own work have improved their drawing skills. You, most likely, have improved your prompting skills… or have you?',
       'Мы не можем контролировать и влиять на то, загружаете ли вы ИИ-контент вместо своих рисунков. Мы лишь можем с уверенностью сказать, что те, кто загрузил свои работы, улучшили свой навык рисования. Вы же, вероятно, улучшили навык промптинга… или нет?',
       'Mēs nevaram kontrolēt vai ietekmēt, vai jūs augšupielādējat MI ģenerētu saturu savu zīmējumu vietā. Varam tikai droši teikt: tie, kas augšupielādēja savus darbus, uzlaboja savas zīmēšanas prasmes. Jūs, visticamāk, uzlabojāt savas promptošanas prasmes… vai tomēr nē?'],
-    wfLabel: ['Show works', 'Какие работы показывать', 'Kādus darbus rādīt'], wfAll: ['All works', 'Все работы', 'Visi darbi'], wfHuman: ['🎨 By people', '🎨 Работы людей', '🎨 Cilvēku darbi'], wfAi: ['🤖 By robots', '🤖 Работы роботов', '🤖 Robotu darbi'],
-    emptyAi: ['No robot works here yet.', 'Здесь пока нет работ роботов.', 'Šeit vēl nav robotu darbu.'], emptyHuman: ['No works by people yet.', 'Здесь пока нет работ людей.', 'Šeit vēl nav cilvēku darbu.'],
-    aiAdmin: ['The site author reserves the right to mark your work as AI content if they suspect it. But they can be wrong, so please don’t take offence 🙂', 'Автор сайта оставляет за собой право пометить вашу работу как ИИ-контент, если заподозрит его. Но может и ошибиться — так что не обижайтесь 🙂', 'Vietnes autors patur tiesības atzīmēt jūsu darbu kā MI saturu, ja tam radīsies aizdomas. Taču var arī kļūdīties, tāpēc neapvainojieties 🙂'],
-    aiMarkAdm: ['Mark as AI-generated', 'Пометить как ИИ-генерацию', 'Atzīmēt kā MI ģenerētu'], aiUnmark: ['Remove the AI mark', 'Снять пометку ИИ', 'Noņemt MI atzīmi'],
-    aiMark: ['This is AI-generated', 'Это ИИ-генерация', 'Tas ir MI ģenerēts'], aiTag: ['AI-generated', 'ИИ-генерация', 'MI ģenerēts'],
-    hide: ['Hide', 'Скрыть', 'Paslēpt'], ban: ['Block', 'Блок', 'Bloķēt'],
-    banAsk: ['Block this user? Their sketches disappear from the wall.', 'Заблокировать пользователя? Его рисунки пропадут со стены.', 'Bloķēt lietotāju? Viņa skices pazudīs no sienas.'],
   };
   const t = (k, ...a) => { const v = T[k][L]; return typeof v === 'function' ? v(...a) : v; };
   function pl(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
@@ -370,140 +329,29 @@
         h: whole ? [`Draw every day of ${mon(0)} (theme of the month: “${tt(0)}”; the EXTRA day can be skipped)`, `Рисовать каждый день месяца: ${mon(1)} (тематика месяца — «${tt(1)}»; день ЭКСТРА можно пропустить)`, `Zīmēt katru dienu: ${mon(2)} (mēneša tēma — “${tt(2)}”; EKSTRA dienu var izlaist)`]
           : [`Draw every day, ${rng(0)} (theme: “${tt(0)}”; EXTRA days can be skipped)`, `Рисовать каждый день: ${rng(1)} (тематика — «${tt(1)}»; день ЭКСТРА можно пропустить)`, `Zīmēt katru dienu: ${rng(2)} (tēma — “${tt(2)}”; EKSTRA dienu var izlaist)`] });
     }
-    monthBar();
   });
-  // шкала тематики на /challenge/ (#ch-mbar): видна, пока идёт тематика (с первого по последний день; их может быть несколько); в конце — силуэт бейджа (получен — цветной)
-  function monthBar() {
-    const box = document.getElementById('ch-mbar'); if (!box) return;
-    const now = todayKey(), on = MTHEMES.filter(it => it.s <= now && now <= it.e && SPECIAL.some(v => v.k === 'mt' + it.ym));
-    if (!on.length) { box.hidden = true; return; }
-    const isEx = k => window.ChallengeTheme && +k.slice(8) === window.ChallengeTheme.extraDay(+k.slice(0, 4), +k.slice(5, 7) - 1);
-    const posted = new Set(((me && me.posts) || []).map(p => p.day));
-    box.hidden = false;
-    box.innerHTML = on.map(it => {
-      const x = SPECIAL.find(v => v.k === 'mt' + it.ym), all = [];
-      for (let d = new Date(it.s + 'T12:00:00'); keyOfD(d) <= it.e; d.setDate(d.getDate() + 1)) all.push(keyOfD(d));
-      const need = all.filter(k => !isEx(k)).length, done = all.filter(k => !isEx(k) && posted.has(k)).length;
-      const got = !!(me && (me.keptBadges || []).includes(x.k)) || done >= need;
-      const lost = !got && !!me && all.some(k => k < keyOfD(dayAgo(2)) && !isEx(k) && !posted.has(k)); // загрузить можно за сегодня, вчера и позавчера
-      const tt = it.t[L] || it.t[1] || it.t[0], whole = it.ym.length === 7;
-      const txt = got ? ['Badge earned! 🎉', 'Бейдж получен! 🎉', 'Nozīmīte iegūta! 🎉'][L]
-        : lost ? ['A day was missed — this badge can’t be earned anymore, but keep drawing!', 'Пропущен день — этот бейдж уже не получить, но рисовать всё равно здорово!', 'Diena izlaista — šo nozīmīti vairs neiegūt, bet zīmē tāpat!'][L]
-        : me ? [`${done} of ${need} days`, `${done} из ${need} дней`, `${done} no ${need} dienām`][L]
-        : whole ? ['Sign in and draw every day of the month to earn the badge', 'Войдите и рисуйте каждый день месяца — получите бейдж', 'Pieslēdzies un zīmē katru mēneša dienu — iegūsi nozīmīti'][L]
-        : [`Sign in and draw every day until ${fmtDay(it.e)} to earn the badge`, `Войдите и рисуйте каждый день до ${fmtDay(it.e)} — получите бейдж`, `Pieslēdzies un zīmē katru dienu līdz ${fmtDay(it.e)} — iegūsi nozīmīti`][L];
-      const head = whole ? ['Theme of the month', 'Тематика месяца', 'Mēneša tēma'][L] : `${['Theme', 'Тематика', 'Tēma'][L]} ${fmtDay(it.s)} – ${fmtDay(it.e)}`;
-      return `<div class="chm-row" data-mt="${esc(x.k)}"><div class="chm-info"><b>🏅 ${esc(head)}: «${esc(tt)}»</b><span>${esc(txt)}</span>
-        <div class="chm-bar${lost ? ' lost' : ''}" role="progressbar" aria-valuemin="0" aria-valuemax="${need}" aria-valuenow="${done}"><i style="width:${Math.min(100, Math.round(done / need * 100))}%"></i></div></div>${medal(x, got, false, 'button')}</div>`;
-    }).join('');
-    box.querySelectorAll('.chm-row').forEach(r => { const x = SPECIAL.find(v => v.k === r.dataset.mt); r.querySelector('.sw-medal').onclick = () => showBadge(x, !r.querySelector('.sw-medal').classList.contains('off')); });
-  }
   // бейджи не за рисование (игры, адвент) — во вкладке «Остальное»
   const NOT_DRAW = new Set(['chatA', 'chatP', 'chatAP', 'collector', 'rain1', 'rain2', 'rain3', 'pan1', 'pan2', 'pan3', 'panstar', 'panwash', 'tr1', 'tr2', 'tr3', 'trpoly', 'trwords', 'pot1', 'pot2', 'pot3', 'potkid', 'maze']);
-  const stateOf = (s, got) => s.k === 'pick' ? (got.has('pick') ? true : got.has('pick_past') ? 'past' : false) : got.has(s.k);
   const levelOf = best => [...LEVELS].reverse().find(l => best >= l.d) || null;
-  function specials(posts) {
-    const got = new Set(me?.keptBadges || []);
-    for (const p of posts) {
-      const d = new Date(p.day + 'T12:00:00');
-      if (p.bw) got.add('bw');
-      if (p.ai) got.add('robot');
-      if (d.getMonth() === 0 && d.getDate() === 23) got.add('bday');
-      if (window.ChallengeTheme && (d.getDate() === window.ChallengeTheme.extraDay(d.getFullYear(), d.getMonth()) || p.day === '2026-10-02')) got.add('extra');
-    }
-    return got;
-  }
   // тема хранится по-английски — показываем на языке страницы
   function themeLocal(en) {
     const row = (window.CHALLENGE_DATA?.subjects || []).find(r => r[0] === en);
     return row ? row[L] : en;
   }
-  // загрузка за завтра, сегодня, вчера или позавчера (upOff = -1…2)
-  let upOff = 0;
-  const dayAgo = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
-  const keyOfD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const fmtDay = k => new Date(k + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'short' });
 
   // ---------- состояние ----------
-  let cfg = null, me = null;
-  async function start() {
-    try { cfg = await api('config'); } catch (e) { cfg = null; }
-    if (!cfg || !cfg.ready) {
-      app.innerHTML = `<div class="sw-card sw-soon">${spriteSvg('polly')}<div><p>${t('soon')}</p><a class="cta-btn" href="${L === 1 ? '/ru' : L === 2 ? '/lv' : ''}/challenge/">${t('toChallenge')}</a></div></div>`;
-      document.querySelector('.sw-cols').hidden = true;
-      return;
-    }
-    await refresh();
-    loadTop(); loadWall();
-  }
-  async function refresh(prev) {
-    if (!app) return page && renderPage(); // на странице профиля — перерисовать её
-    try { me = (await api('me?full=1')).user; } catch (e) { me = null; }
-    if (me && me.badgeEarned && me.badgeEarned.total && window.PPToast) window.PPToast(t('btnForBadges', me.badgeEarned.total));
-    render(prev);
-  }
-
-  function render(prev) {
-    const dz = document.getElementById('sw-danger'); if (dz) dz.innerHTML = '';
-    monthBar();
-    renderQuick();
-    if (!me) return renderSignIn();
-    if (me.banned) { app.innerHTML = `<div class="sw-card"><p>${t('banned')}</p></div>`; return; }
-    if (!me.nick) return renderNick();
-    renderProfile(prev);
-  }
-
-  function renderSignIn() {
-    app.innerHTML = `<div class="sw-card sw-signin"><span class="sw-signin-polly">${spriteSvg('polly')}</span><div>
-      <h2>${t('signTitle')}</h2><p>${t('signText')}</p><div id="sw-gbtn" class="sw-gbtn"></div>
-      ${cfg.dev ? `<button class="pill-btn" type="button" id="sw-dev">${t('devLogin')}</button>` : ''}
-      <p class="sw-status" id="sw-status"></p></div></div>`;
-    const dev = document.getElementById('sw-dev');
-    dev && dev.addEventListener('click', () => login('dev:' + (prompt('nick?', 'tester') || 'tester')));
-    googleButton(document.getElementById('sw-gbtn'), 'large');
-  }
-  // кнопка Google: одна инициализация, кнопок может быть несколько (внизу и в шапке страницы)
-  let gsiInit = false;
-  function googleButton(el, size, n = 0) {
-    if (!el) return;
-    if (!window.google?.accounts?.id) { if (n < 50) setTimeout(() => googleButton(el, size, n + 1), 200); return; }
-    if (!gsiInit) { google.accounts.id.initialize({ client_id: cfg.clientId, callback: r => login(r.credential), ux_mode: 'popup' }); gsiInit = true; }
-    google.accounts.id.renderButton(el, { theme: 'outline', size, shape: 'pill', text: size === 'large' ? 'continue_with' : 'signin_with', locale: ['en', 'ru', 'lv'][L] });
-  }
-  // шапка челленджа: «Войти» или плашка с ником, уровнем и серией
-  function renderQuick() {
-    const q = document.getElementById('sw-quick');
-    if (!q) return;
-    if (!cfg || !cfg.ready || (me && me.banned)) { q.innerHTML = ''; return; }
-    if (!me) {
-      q.innerHTML = '<span class="sw-quick-g"></span>' + (cfg.dev ? `<button class="pill-btn" type="button" id="sw-dev-top">${t('devLogin')}</button>` : '');
-      googleButton(q.querySelector('.sw-quick-g'), 'medium');
-      const d = document.getElementById('sw-dev-top');
-      d && d.addEventListener('click', () => login('dev:' + (prompt('nick?', 'tester') || 'tester')));
-      return;
-    }
-    const lv = levelOf(me.best || 0);
-    q.innerHTML = `<a class="sw-chip" href="#works">${lv ? medal(lv) : ''}<span>${me.nick ? `<b class="sw-nickname${me.gold ? ' gold' : ''}">@${esc(me.nick)}</b> · 🔥 ${me.current || 0}` : t('nickTitle')}</span></a><button type="button" class="sw-link sw-out-top">${t('logout')}</button>`;
-    q.querySelector('.sw-out-top').onclick = async () => { await post('logout'); me = null; render(); loadWall(true); };
-  }
-  async function login(credential) {
-    const st = document.getElementById('sw-status');
-    try {
-      await post('login', { credential }); window.PPAccount && window.PPAccount.check(); await refresh(); loadTop(); loadWall(true);
-      if (window.PPChallengeOpen) window.PPChallengeOpen('up'); else document.getElementById('works')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    catch (e) { if (st) st.textContent = e.code === 'banned' ? t('banned') : t('err'); }
-  }
-
+  let me = null;
+  const refresh = () => page && renderPage();
+  // ник ещё не выбран — спрашиваем прямо в кабинете
   function renderNick() {
-    app.innerHTML = `<form class="sw-card sw-nickform" id="sw-nick"><h2>${t('nickTitle')}</h2><p>${t('nickText')}</p>
+    page.innerHTML = `<form class="sw-card sw-nickform" id="sw-nick"><h2>${t('nickTitle')}</h2><p>${t('nickText')}</p>
       <div class="sw-row"><input name="nick" required maxlength="24" placeholder="@pigeonpolly" autocomplete="nickname"><button class="cta-btn" type="submit">${t('save')}</button></div>
       <p class="sw-status" id="sw-status"></p></form>`;
     document.getElementById('sw-nick').addEventListener('submit', async e => {
       e.preventDefault();
       const st = document.getElementById('sw-status');
-      try { await post('nick', { nick: e.target.nick.value }); await refresh(); }
+      try { await post('nick', { nick: e.target.nick.value }); location.reload(); }
       catch (err) { st.textContent = err.code === 'taken' ? t('nickTaken') : err.code === 'nick' ? t('nickBad') : t('err'); }
     });
   }
@@ -557,7 +405,6 @@
   const useItem = (kind, item, after) => window.PPCatalog.use(kind, item, { me, after });
   let shopN = null; // сколько вещей каждого вида в продаже — для пустого вида в сумке
   let curBag = null; // сумка на странице — пересчитать ✓, когда меняется комната
-  function openBag() { const m = modal(''); m.card.classList.add('bag-card'); bagInto(m.card, null, true); }
   function bagInto(box, changed, inModal) {
     const B = window.PPBirds, C = window.PPCatalog, isRoom = k => B.isRoomKind && B.isRoomKind(k);
     const items = () => bagItems().map(g => { const n = (me.gifts || []).filter(x => x.status === 'bag' && x.kind === g.kind && x.item === g.item).length;
@@ -574,7 +421,7 @@
       top: inModal ? `<button type="button" class="sw-bv-close" aria-label="Close">✕</button><h3>🎒 ${t('bagTitle')}</h3>` : '',
       onUse: async g => {
         if (isRoom(g.kind)) { if (inModal) box.closest('.sw-bv') && box.closest('.sw-bv').remove(); await useItem(g.kind, g.item); return; }
-        await useItem(g.kind, g.item, () => { redraw(); if (app) renderProfile(); if (changed) changed(); });
+        await useItem(g.kind, g.item, () => { redraw(); if (changed) changed(); });
       },
       onGive: g => { const x = me.gifts.find(y => y.id === g.gid); box.closest('.sw-bv') && box.closest('.sw-bv').remove(); giveDialog(x); },
       onSell: async g => {
@@ -587,7 +434,7 @@
       },
       onMore: g => bagMore(g),
       onSwap: () => { box.closest('.sw-bv') && box.closest('.sw-bv').remove(); window.PPNews && window.PPNews.pickBox(); }, // другая коробка при регистрации (news.js)
-      undo: { can: () => !!C.lastUndo, run: async () => { const u = C.lastUndo; C.lastUndo = null; if (u) await u(); if (app) renderProfile(); if (changed) changed(); } },
+      undo: { can: () => !!C.lastUndo, run: async () => { const u = C.lastUndo; C.lastUndo = null; if (u) await u(); if (changed) changed(); } },
       shopUrl: (tab, kind) => `${pre}/shop/#${tab}${kind ? ':' + kind : ''}`,
       shopCount: k => shopN ? shopN[k] || 0 : null,
     });
@@ -621,119 +468,6 @@
   }
   const pre = L === 1 ? '/ru' : L === 2 ? '/lv' : '';
   const profileUrl = nick => `${pre}/bird/?nick=${encodeURIComponent(nick)}`;
-  // челлендж: компактная карточка — птичка, серия, загрузка; всё остальное (сумка, бейджи, пуговки) — на странице профиля
-  // пришёл план месяца (challenge-theme.js) — обновить тему над загрузкой
-  document.addEventListener('pp:chplan', () => {
-    const h = app && app.querySelector('#sw-up h2'); if (!h || !me || !window.ChallengeTheme) return;
-    h.textContent = window.ChallengeTheme.themeFor(dayAgo(upOff), L).subject;
-  });
-  function renderProfile(prev) {
-    const lv = levelOf(me.best), next = LEVELS.find(l => l.d > me.best);
-    const upDate = dayAgo(upOff), upKey = keyOfD(upDate);
-    const got = specials(me.posts), mine = me.posts.find(p => p.day === upKey);
-    const th = window.ChallengeTheme ? window.ChallengeTheme.themeFor(upDate, L) : null;
-    const dayBtns = [2, 1, 0, -1].map(n => `<button type="button" data-off="${n}" aria-pressed="${n === upOff}">${t(['dTomorrow', 'dToday', 'dYesterday', 'd2ago'][n + 1])}${me.posts.some(p => p.day === keyOfD(dayAgo(n))) ? ' ✓' : ''}</button>`).join('');
-    const base = (LEVELS.indexOf(next) > 0 ? LEVELS[LEVELS.indexOf(next) - 1].d : 0);
-    const progress = next ? Math.round((me.best - base) / (next.d - base) * 100) : 100;
-    const newGifts = (me.gifts || []).filter(g => g.status === 'new');
-    app.innerHTML = `<div class="sw-grid">
-      <div class="sw-card sw-profile sw-profile-mini">
-        ${window.PPBirds && me.id ? '<span class="sw-ava-slot"></span>' : lv ? medal(lv, true, true) : `<span class="sw-medal big off" style="--bg:#F4F0FA">${spriteSvg('egg')}</span>`}
-        <div class="sw-who"><h2><span class="sw-nickname${me.gold ? ' gold' : ''}">@${esc(me.nick)}</span></h2><p class="sw-level">${lv ? esc(lv.n[L]) : '—'}</p>
-          <p class="sw-streak">🔥 ${t('streak', me.current)} · ${t('best', me.best)}</p>
-          <div class="sw-bar"><i style="width:${progress}%"></i></div>
-          <p class="sw-next">${next ? t('toNext', next.d - me.best, next.n[L]) : t('maxLevel')}</p></div>
-        <div class="sw-gifts"><a class="pill-btn pill-fill" href="${profileUrl(me.nick)}">${t('myProfile')}</a>${newGifts.length ? `<button type="button" class="pill-btn sw-gift-btn" id="sw-gift">🎁 ${t('giftNew', newGifts.length)}</button>` : ''}</div>
-        ${me.admin ? `<p class="sw-acc"><b>admin</b> · ${t('storage')}: ${me.storage ?? 0}%${me.migration && me.migration.total ? ` · R2: ${me.migration.r2 + me.migration.missing >= me.migration.total ? `✓ ${me.migration.r2}/${me.migration.total}` : `${me.migration.r2}/${me.migration.total}…`}` : ''}</p>` : ''}
-      </div>
-      <form class="sw-card sw-upload" id="sw-up">
-        <div class="ch-level sw-days" role="group">${dayBtns}</div>
-        <p class="sw-kicker">${upOff ? `${t('themeOf')} ${upDate.toLocaleDateString(locale, { day: 'numeric', month: 'long' })}` : t('today')}</p><h2>${th ? esc(th.subject) : ''}</h2>
-        ${mine ? `<div class="sw-mine"><img src="/api/img/${mine.id}?t=1" alt=""><div><p>${t('posted')}</p><button type="button" class="sw-link danger" data-del="${mine.id}">${t('del')}</button></div></div>` : ''}
-        <label class="pill-btn sw-file">${mine ? t('replace') : t('pick')}<input type="file" accept="image/*" name="file" hidden></label>
-        <div class="sw-prev" hidden><img alt=""></div>
-        <label class="sw-check sw-aicheck"><input type="checkbox" name="ai"> <span>🤖 ${t('aiMark')}</span></label>
-        ${me.consent ? '' : `<label class="sw-check"><input type="checkbox" name="consent" required> <span>${t('consent')} <a href="/privacy/">↗</a></span></label>`}
-        <button class="cta-btn" type="submit" disabled>${t('upload')}</button>
-        <p class="sw-status" id="sw-status"></p>
-        <p class="sw-ainote">🤖 ${t('aiNote')}</p>
-        <p class="sw-ainote">${t('aiAdmin')}</p>
-      </form></div>`;
-    const slot = app.querySelector('.sw-ava-slot'); if (slot) { const av = window.PPBirds.avatar(me.id, me.avatar, 96); const a = document.createElement('a'); a.href = profileUrl(me.nick); a.className = 'sw-ava-link'; a.appendChild(av); slot.replaceWith(a); }
-    const gb = document.getElementById('sw-gift'); if (gb) gb.onclick = () => openGift(newGifts[newGifts.length - 1]);
-    if (prev) celebrate(prev, lv, got);
-    app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
-      if (!confirm(t('delAsk'))) return;
-      try { await post('delete-post', { id: b.dataset.del }); await refresh(); loadTop(); loadWall(true); } catch (e) { alert(t('err')); }
-    });
-    app.querySelectorAll('.sw-days [data-off]').forEach(b => b.onclick = () => { upOff = +b.dataset.off; renderProfile(); });
-    setupUpload(th, upDate, upKey);
-  }
-
-  // ---------- загрузка ----------
-  async function shrink(file, max, q) {
-    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
-    const k = Math.min(1, max / Math.max(img.width, img.height));
-    const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-    URL.revokeObjectURL(img.src);
-    return new Promise(r => c.toBlob(r, 'image/jpeg', q));
-  }
-  function setupUpload(th, upDate, upKey) {
-    const form = document.getElementById('sw-up'), input = form.file, btn = form.querySelector('button[type="submit"]');
-    const prev = form.querySelector('.sw-prev'), st = document.getElementById('sw-status');
-    let full = null, thumb = null;
-    input.addEventListener('change', async () => {
-      st.textContent = ''; full = thumb = null; btn.disabled = true; prev.hidden = true;
-      const f = input.files[0]; if (!f) return;
-      try {
-        if (!/^image\//.test(f.type)) throw 0;
-        full = await shrink(f, 1000, 0.76); thumb = await shrink(f, 400, 0.72);
-        if (!full || full.size > 2.4e6) throw 0;
-        prev.querySelector('img').src = URL.createObjectURL(thumb); prev.hidden = false; btn.disabled = false;
-      } catch (e) { st.textContent = t('big'); }
-    });
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!full) return;
-      btn.disabled = true; st.textContent = t('uploading');
-      const fd = new FormData();
-      fd.append('image', new File([full], 'sketch.jpg', { type: 'image/jpeg' }));
-      fd.append('thumb', new File([thumb], 'thumb.jpg', { type: 'image/jpeg' }));
-      fd.append('day', upKey);
-      // время суток — только для сегодняшней работы (для бейджа «Как по часам»)
-      if (upKey === todayKey()) { const nowD = new Date(); fd.append('tod', String(nowD.getHours() * 60 + nowD.getMinutes())); }
-      const th0 = th ? window.ChallengeTheme.themeFor(upDate, 0) : null; // план ещё не пришёл — тему не пишем
-      fd.append('theme', th0 && !th0.loading ? th0.subject : '');
-      let bw = false; try { bw = localStorage.getItem('ch-bw') === '1'; } catch (err) { /* без памяти */ }
-      fd.append('bw', bw ? '1' : '0');
-      fd.append('ai', form.ai && form.ai.checked ? '1' : '0'); // пометка 🤖 «ИИ-генерация»
-      if (form.consent) fd.append('consent', form.consent.checked ? 'yes' : '');
-      try {
-        const up = await api('upload', { method: 'POST', body: fd });
-        if (up.earned && window.PPToast) window.PPToast(t('btnEarned', up.earned));
-        const before = { best: me.best, got: specials(me.posts) };
-        await refresh(before); loadTop(); loadWall(true);
-      } catch (err) { st.textContent = err.code === 'big' || err.code === 'file' ? t('big') : t('err'); btn.disabled = false; }
-    });
-  }
-
-  // праздник: новый уровень или бейдж
-  function celebrate(prev, lv, got) {
-    const oldLv = levelOf(prev.best);
-    const newSpecial = SPECIAL.find(s => got.has(s.k) && !prev.got.has(s.k) && s.k !== 'pick');
-    let html = '';
-    if (lv && lv !== oldLv) html = `${medal(lv, true, true)}<b>${t('levelUp')}</b><span>${esc(lv.n[L])}</span>`;
-    else if (newSpecial) html = `${medal(newSpecial, true, true)}<b>${t('newBadge')}</b><span>${esc(newSpecial.n[L])}</span>`;
-    if (!html) return;
-    const pop = document.createElement('div');
-    pop.className = 'sw-pop'; pop.innerHTML = html + [...Array(16)].map((_, i) => `<i style="--a:${i * 22.5}deg;--c:${['#F0A987', '#E9A93B', '#7F81BF', '#D85A30'][i % 4]}"></i>`).join('');
-    document.body.appendChild(pop);
-    pop.addEventListener('click', () => pop.remove());
-    setTimeout(() => pop.classList.add('out'), 3200);
-    setTimeout(() => pop.remove(), 3800);
-  }
-
   // ---------- публичный профиль ----------
   // карточка «Моя птичка в стае» (bird-card.js грузится, только когда нужна)
   function shareBird(o) {
@@ -743,10 +477,6 @@
   }
   // профиль птички — отдельная страница /bird/?nick=… (клик по нику или птичке в любом месте сайта — site.js)
   function openProfile(nick) { location.href = profileUrl(nick); }
-  // старые ссылки вида /challenge/#@ник ведут в профиль
-  const hashGo = () => { if (location.hash.startsWith('#@')) location.replace(profileUrl(decodeURIComponent(location.hash.slice(2)))); };
-  hashGo(); addEventListener('hashchange', hashGo);
-
   // ---------- страница профиля (/bird/): птичка, комната, сумка, достижения, рисунки, пуговки ----------
   const page = document.getElementById('bird-profile');
   async function renderPage() {
@@ -754,6 +484,7 @@
     const mineP = nick ? null : api('profile?me=1').catch(() => null); // свой кабинет: профиль грузится вместе с /api/me, а не после
     try { me = (await api('me')).user; } catch (e) { me = null; }
     const who = nick || (me && me.nick);
+    if (!who && me && !me.banned) return renderNick();
     if (!who) {
       page.innerHTML = `<div class="bp-sign"><span class="sw-signin-polly">${spriteSvg('polly')}</span><p>${t('pSign')}</p><button type="button" class="cta-btn" id="bp-in">${t('pSignBtn')}</button></div>`;
       document.getElementById('bp-in').onclick = () => window.PPAccount && window.PPAccount.openSignIn();
@@ -769,9 +500,9 @@
     page.innerHTML = `<div class="bp-head">
         <span class="sw-ava-slot"></span>
         <div class="bp-who"><h1><span class="sw-nickname${pr.gold ? ' gold' : ''}">@${esc(pr.nick)}</span></h1>
-          <p class="bp-line">${lv ? esc(lv.n[L]) + ' · ' : ''}🔥 ${t('streak', pr.current)} · ${t('best', pr.best)} · ${t('btnOther', mine && me.btn ? me.btn.buttons : pr.buttons)}</p>
+          <p class="bp-line">${lv ? esc(lv.n[L]) + ' · ' : ''}${pr.best ? `🔥 ${t('best', pr.best)} · ` : ''}${t('btnOther', mine && me.btn ? me.btn.buttons : pr.buttons)}</p>
           <div class="bp-acts">${newGifts.length ? `<button type="button" class="pill-btn pill-fill sw-gift-btn" id="bp-gift">🎁 ${t('giftNew', newGifts.length)}</button>` : ''}
-            <button type="button" class="pill-btn" id="bp-share">📤 ${t(mine ? 'shareBird' : 'shareThis')}</button>${mine ? `<a class="pill-btn" href="${pre}/challenge/">${t('pChallenge')}</a>` : ''}</div></div></div>
+            <button type="button" class="pill-btn" id="bp-share">📤 ${t(mine ? 'shareBird' : 'shareThis')}</button></div></div></div>
       ${mine ? '<div class="bp-day" id="bp-day"></div>' : ''}<div class="bp-room" id="bp-room" hidden></div><div class="bp-feathers" id="bp-feathers" hidden></div>
       <div class="bp-tabs" role="tablist">${[['bag', t('tabBag')], ['badges', t('tabBadges')], ['works', t('tabWorks') + ` (${pr.posts.length})`], ...(window.PPCards ? [['cards', t('tabCards')]] : [])]
         .map(([k, n], i) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${i === 0}">${n}</button>`).join('')}<button type="button" class="bp-tab-shop bp-tab-album" id="bp-album">${['🃏 Album', '🃏 Альбом', '🃏 Albums'][L]}</button><a class="bp-tab-shop" href="${L === 1 ? '/ru' : L === 2 ? '/lv' : ''}/shop/">${t('tabShop')}</a></div>
@@ -800,11 +531,13 @@
         const bagEl = panel.querySelector('.sw-pv-bag');
         for (const g of pr.bag || []) { const it = document.createElement('span'); it.className = 'sw-pv-item' + (pr.avatar && pr.avatar[g.kind] === g.item ? ' on' : ''); it.title = window.PPBirds.giftName(g.kind, g.item, L); it.appendChild(window.PPBirds.giftPic(g.kind, g.item, pr.id, 56, pr.avatar)); bagEl.appendChild(it); }
       } else if (k === 'badges') {
-        const grp = (() => { try { return localStorage.getItem('pp-badge-grp') || 'draw'; } catch (e) { return 'draw'; } })();
-        const mts = SPECIAL.filter(x => x.mt), rest = SPECIAL.filter(x => !x.mt), isDraw = x => !NOT_DRAW.has(x.k);
-        panel.innerHTML = `<div class="ch-level bp-grp" role="group">${[['draw', ['🎨 Drawing', '🎨 Рисование', '🎨 Zīmēšana'][L]], ['other', ['✨ Everything else', '✨ Остальное', '✨ Pārējais'][L]]].map(([k, n]) => `<button type="button" data-grp="${k}" aria-pressed="${k === grp}">${n}</button>`).join('')}</div>
-          ${grp === 'draw' ? `${mts.length ? `<p class="bp-sub">🏅 ${['Themes of the month', 'Тематики месяцев', 'Mēnešu tēmas'][L]}</p><div class="bp-badges bp-mt">${mts.map(x => medal(x, st(x), false, 'button')).join('')}</div><p class="bp-sub">🔥 ${['Drawing streaks and challenge', 'Серии и челлендж', 'Sērijas un izaicinājums'][L]}</p>` : ''}
-            <div class="bp-badges">${LEVELS.map(l => medal(l, pr.best >= l.d, false, 'button')).join('')}${rest.filter(isDraw).map(x => medal(x, st(x), false, 'button', pr.picks)).join('')}</div>`
+        let grp = (() => { try { return localStorage.getItem('pp-badge-grp') || 'other'; } catch (e) { return 'other'; } })();
+        const isDraw = x => !NOT_DRAW.has(x.k), rest = SPECIAL.filter(x => !x.mt); // челлендж закрыт: бейджи за рисование — только полученные
+        const mts = SPECIAL.filter(x => x.mt && st(x)), lvs = LEVELS.filter(l => pr.best >= l.d), drawn = rest.filter(x => isDraw(x) && st(x)), hasDraw = mts.length + lvs.length + drawn.length > 0;
+        if (!hasDraw) grp = 'other';
+        panel.innerHTML = `<div class="ch-level bp-grp" role="group"${hasDraw ? '' : ' hidden'}>${[['draw', ['🎨 Drawing', '🎨 Рисование', '🎨 Zīmēšana'][L]], ['other', ['✨ Everything else', '✨ Остальное', '✨ Pārējais'][L]]].map(([k, n]) => `<button type="button" data-grp="${k}" aria-pressed="${k === grp}">${n}</button>`).join('')}</div>
+          ${grp === 'draw' ? `${mts.length ? `<p class="bp-sub">🏅 ${['Themes of the month', 'Тематики месяцев', 'Mēnešu tēmas'][L]}</p><div class="bp-badges bp-mt">${mts.map(x => medal(x, st(x), false, 'button')).join('')}</div><p class="bp-sub">🔥 ${['Drawing streaks', 'Серии рисунков', 'Zīmējumu sērijas'][L]}</p>` : ''}
+            <div class="bp-badges">${lvs.map(l => medal(l, true, false, 'button')).join('')}${drawn.map(x => medal(x, st(x), false, 'button', pr.picks)).join('')}</div>`
           : `<div class="bp-badges">${rest.filter(x => !isDraw(x)).map(x => medal(x, st(x), false, 'button', pr.picks)).join('')}</div>`}<p class="sw-how">${t('tapBadge')}</p>`;
         panel.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { try { localStorage.setItem('pp-badge-grp', b.dataset.grp); } catch (e) { /* без памяти */ } show('badges'); });
         panel.querySelectorAll('.sw-medal').forEach(b => b.onclick = () => {
@@ -859,97 +592,5 @@
   }
   if (page) renderPage();
 
-  // ---------- топ и стена ----------
-  // парад над заголовком: впереди — «Выбор Полли» в короне, за ним — ники из топа
-  function parade(top, pick, pickGold) {
-    const el = document.getElementById('parade');
-    if (!el) return;
-    const birds = [];
-    if (pick) birds.push({ nick: pick, crown: true, gold: pickGold });
-    top.filter(r => r.nick !== pick).slice(0, 8).forEach(r => birds.push({ nick: r.nick, fire: r.current, gold: r.gold }));
-    if (!birds.length) { el.innerHTML = ''; el.classList.remove('on'); return; }
-    const key = JSON.stringify(birds);
-    if (el.dataset.key === key) return; // те же птицы — не перезапускаем шествие
-    el.dataset.key = key;
-    const pickName = SPECIAL.find(x => x.k === 'pick').n[L];
-    // идут слева направо, поэтому первый (лидер) — последний в ряду, самый правый
-    el.innerHTML = `<div class="parade-track">${birds.slice().reverse().map((b, i) => `<span class="pb${b.crown ? ' crown' : ''}" style="--d:${(i % 3) * .17}s">
-      <span class="pb-tag${b.gold ? ' gold' : ''}" data-profile="${esc(b.nick)}">${b.crown ? `★ ${esc(pickName)} · ` : ''}@${esc(b.nick)}${b.fire ? ` 🔥${b.fire}` : ''}</span>
-      <span class="pb-bird">${spriteSvg(b.crown ? 'crown' : 'polly')}</span></span>`).join('')}</div>`;
-    el.classList.add('on');
-    const track = el.firstElementChild;
-    // скорость ~45 px/с независимо от ширины экрана
-    const dist = innerWidth + track.scrollWidth;
-    track.style.setProperty('--w', track.scrollWidth + 'px');
-    track.style.animationDuration = Math.round(dist / 45) + 's';
-  }
-
-  async function loadTop() {
-    const el = document.getElementById('sw-top');
-    try {
-      const { top, longest, pick, pickGold } = await api('top');
-      parade(top, pick, pickGold);
-      el.innerHTML = top.length ? top.map((r, i) => {
-        const lv = levelOf(r.best);
-        return `<li><span class="sw-pos">${i + 1}</span>${lv ? medal(lv) : ''}<span class="sw-topnick"><button type="button" class="sw-nickname sw-plink${r.gold ? ' gold' : ''}" data-profile="${esc(r.nick)}">@${esc(r.nick)}</button></span><span class="sw-fire">🔥 ${r.current}</span></li>`;
-      }).join('') : `<li class="sw-empty">${t('emptyTop')}</li>`;
-      longList(longest || []);
-    } catch (e) { el.innerHTML = ''; }
-  }
-  // «Самые длинные серии» на /challenge/ — рекорд серии, сверху самый длинный; 🔥 — если серия идёт сейчас
-  function longList(rows) {
-    const el = document.getElementById('sw-long');
-    if (!el) return;
-    el.hidden = false;
-    el.innerHTML = `<h2 class="section-title">${t('longT')}</h2><p class="sw-long-sub">${t('longS')}</p><ol class="sw-long-list">${rows.length ? rows.map((r, i) => {
-      const lv = levelOf(r.best);
-      return `<li><span class="sw-pos">${i + 1}</span>${lv ? medal(lv) : ''}<span class="sw-topnick"><button type="button" class="sw-nickname sw-plink${r.gold ? ' gold' : ''}" data-profile="${esc(r.nick)}">@${esc(r.nick)}</button>${r.current ? `<small>${t('longNow', r.current)}</small>` : ''}</span><b class="sw-long-d">${t('longD', r.best)}</b></li>`;
-    }).join('') : `<li class="sw-empty">${t('emptyTop')}</li>`}</ol>`;
-  }
-  // работы участников — страницами по 24, первыми самые новые
-  let pageCursors = [null], pageIdx = 0;
-  async function loadWall(reset) {
-    const el = document.getElementById('sw-wall'), more = document.getElementById('sw-more'), newer = document.getElementById('sw-newer'), pg = document.getElementById('sw-page');
-    if (reset) { pageCursors = [null]; pageIdx = 0; }
-    const cursor = pageCursors[pageIdx];
-    try {
-      wallFilterBar(el);
-      const qs = [cursor ? `before=${cursor}` : '', wf !== 'all' ? `f=${wf}` : ''].filter(Boolean).join('&');
-      const { posts, pick } = await api('wall' + (qs ? '?' + qs : ''));
-      el.innerHTML = posts.length ? posts.map(p => `<figure class="sw-tile${p.bw ? ' bw' : ''}${p.id === pick ? ' pick' : ''}" data-id="${p.id}">${me && me.admin ? `<button type="button" class="sw-aitag sw-aitog${p.ai ? ' on' : ''}" data-ai="${p.id}" data-on="${p.ai ? 0 : 1}" aria-pressed="${!!p.ai}" title="${esc(p.ai ? t('aiUnmark') : t('aiMarkAdm'))}">🤖</button>` : p.ai ? `<span class="sw-aitag" title="${esc(t('aiTag'))}" aria-label="${esc(t('aiTag'))}">🤖</span>` : ''}
-        ${p.id === pick ? `<span class="sw-stamp">★ ${esc(SPECIAL.find(x => x.k === 'pick').n[L])}</span>` : ''}
-        <a href="/api/img/${p.id}" data-lightbox><img src="/api/img/${p.id}?t=1" alt="${esc(themeLocal(p.theme))}" loading="lazy"></a>
-        <figcaption><button type="button" class="sw-nickname sw-plink${p.gold ? ' gold' : ''}" data-profile="${esc(p.nick)}">@${esc(p.nick)}</button> <span>${esc(themeLocal(p.theme))} · ${fmtDay(p.day)}</span></figcaption>
-        ${me && me.admin ? `<div class="sw-mod">${p.id === pick ? `<button type="button" data-unpick="1">☆ ${t('unpick')}</button>` : `<button type="button" data-pick="${p.id}" title="${esc(SPECIAL.find(x => x.k === 'pick').n[L])}">★</button>`}<button type="button" data-hide="${p.id}">${t('hide')}</button><button type="button" data-ban="${p.uid}">${t('ban')}</button></div>` : ''}
-      </figure>`).join('') : `<p class="sw-empty">${wf === 'ai' ? t('emptyAi') : wf === 'human' ? t('emptyHuman') : t('emptyWall')}</p>`;
-      if (posts.length) pageCursors[pageIdx + 1] = posts[posts.length - 1].created_at;
-      if (more) more.hidden = posts.length < 24;
-      if (newer) newer.hidden = pageIdx === 0;
-      if (pg) pg.textContent = more && more.hidden && !pageIdx ? '' : t('pageN', pageIdx + 1);
-    } catch (e) { if (more) more.hidden = true; }
-  }
-  // фильтр стены: все работы / работы людей / работы роботов — каждый выбирает себе (запоминается в браузере)
-  let wf = 'all'; try { wf = localStorage.getItem('pp-wall-f') || 'all'; } catch (e) { /* без хранилища — все */ }
-  function wallFilterBar(el) {
-    let bar = document.getElementById('sw-wf');
-    if (!bar) { bar = document.createElement('div'); bar.id = 'sw-wf'; bar.className = 'sw-wf'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', t('wfLabel')); el.before(bar); }
-    bar.innerHTML = [['all', t('wfAll')], ['human', t('wfHuman')], ['ai', t('wfAi')]].map(([k, l]) => `<button type="button" class="pill-btn" data-wf="${k}" aria-pressed="${wf === k}">${l}</button>`).join('');
-    bar.querySelectorAll('[data-wf]').forEach(b => b.onclick = () => { wf = b.dataset.wf; try { localStorage.setItem('pp-wall-f', wf); } catch (e) { /* ок */ } loadWall(true); });
-  }
-  const toPage = d => { pageIdx = Math.max(0, pageIdx + d); loadWall().then(() => document.getElementById('sw-wall')?.closest('.sw-wall-box')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); };
-  document.getElementById('sw-more')?.addEventListener('click', () => toPage(1));
-  document.getElementById('sw-newer')?.addEventListener('click', () => toPage(-1));
-  document.getElementById('sw-wall')?.addEventListener('click', async e => {
-    const h = e.target.closest('[data-hide]'), b = e.target.closest('[data-ban]'), pk = e.target.closest('[data-pick]'), ai = e.target.closest('[data-ai]');
-    try {
-      if (ai) { await post('admin/ai', { id: ai.dataset.ai, ai: ai.dataset.on === '1' }); loadWall(); }
-      if (pk) { await post('admin/pick', { id: pk.dataset.pick }); loadWall(true); refresh(); }
-      if (e.target.closest('[data-unpick]')) { await post('admin/pick', { undo: true }); loadWall(true); refresh(); }
-      if (h) { await post('admin/hide', { id: h.dataset.hide }); h.closest('.sw-tile').remove(); }
-      if (b && confirm(t('banAsk'))) { await post('admin/ban', { uid: b.dataset.ban }); loadWall(true); loadTop(); }
-    } catch (err) { alert(t('err')); }
-  });
-
   window.PPProfile = openProfile;
-  if (app) start();
 })();

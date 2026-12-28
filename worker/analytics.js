@@ -119,7 +119,7 @@ export async function tableApi(req, env, url, h) {
   }
   if (by === 'article') { // название, лайки, комментарии, дата и счётчик за всё время
     const posts = await q(`SELECT p.id, p.slug, p.t_ru, p.t_en, p.t_lv, p.views AS total, p.likes, p.published_at,
-      (SELECT COUNT(*) FROM blog_comments c WHERE c.post_id = p.id AND c.status = 'ok') AS comments FROM blog_posts p WHERE p.status = 'published'`);
+      (SELECT COUNT(*) FROM blog_comments c WHERE c.post_id = p.id AND c.status = 'ok') AS comments FROM blog_posts p WHERE p.status = 'published'`).catch(() => []); // блог убран (28.12.2026), цифры старых статей остались
     const bySlug = Object.fromEntries(posts.map(p => [p.slug, p]));
     rows = rows.filter(r => bySlug[r.k]).map(r => ({ ...r, post: bySlug[r.k] }));
   }
@@ -138,7 +138,7 @@ export async function tableApi(req, env, url, h) {
   // ---- пометки периода: вышли статьи, завели метки, сайт был на паузе ----
   const inRange = ts => { const d = rDay(ts); return !!d && d >= from && d <= to; };
   const events = [];
-  for (const p of await q("SELECT slug, t_ru, t_en, t_lv, published_at FROM blog_posts WHERE status = 'published' AND published_at IS NOT NULL"))
+  for (const p of await q("SELECT slug, t_ru, t_en, t_lv, published_at FROM blog_posts WHERE status = 'published' AND published_at IS NOT NULL").catch(() => []))
     if (inRange(p.published_at)) events.push({ day: rDay(p.published_at), ic: '📰', t: `вышла статья «${p.t_ru || p.t_en || p.t_lv || p.slug}»` });
   for (const l of await q('SELECT campaign, created_at FROM utm_links')) if (inRange(l.created_at)) events.push({ day: rDay(l.created_at), ic: '🏷', t: `завели ссылку ${l.campaign}` });
   const pauseAt = Number((await q("SELECT value FROM meta WHERE key = 'site_pause_at'").catch(() => []))[0]?.value || 0);

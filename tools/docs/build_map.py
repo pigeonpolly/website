@@ -16,8 +16,7 @@ COMMON = '## Общее'
 
 # что в файле (коротко); если файла нет в списке — первая строка комментария в начале файла
 DESC = {
-    'worker/index.js': 'Worker: site/, страницы через HTMLRewriter, /api (кроме блога), cron',
-    'worker/blog.js': 'блог: страницы /blog/, /api/blog/*, редактор, перевод Gemini, копии',
+    'worker/index.js': 'Worker: site/, страницы через HTMLRewriter, /api, cron',
     'site/assets/account.js': 'вход в шапке, меню аккаунта, обязательный ник, `html.is-admin`',
     'site/assets/admin.js': 'кабинет /admin/ (все разделы)',
     'site/assets/advent-admin.js': 'кабинет → 🎄 Адвент: план окошек',
@@ -25,17 +24,11 @@ DESC = {
     'site/assets/backup.js': 'резервные копии (кабинет)',
     'site/assets/bird-card.js': 'карточка «Моя птичка» (сторис) и ссылка /flock/?bird=',
     'site/assets/birds.js': 'птички: внешность из id, спрайты, вещи и подарки (`PPBirds`)',
-    'site/assets/blog-editor.js': 'редактор блога /blog-editor/',
-    'site/assets/blog.js': 'блог для посетителя: лайк, комментарии, кнопки админа',
-    'site/assets/carousel.js': 'карусели для Instagram/TikTok из работ челленджа',
     'site/assets/challenge-data.js': 'данные челленджа: предметы, цвета, советы (EN/RU/LV)',
     'site/assets/challenge-theme.js': 'тема дня (общая для /challenge и главной), день ЭКСТРА',
-    'site/assets/challenge.js': 'страница челленджа: тема, таймер, календарь, карточка, серии',
     'site/assets/extra-palettes.js': 'палитры ЭКСТРА (build.py)',
     'site/assets/flock.js': 'стая: сцена canvas, локации, действия, предметы',
-    'site/assets/home-blog.js': 'блок блога на главной',
     'site/assets/palettes.js': 'страница /palettes/, палитра из фото, добавление палитр админом',
-    'site/assets/polly-help.js': '«Полли, помоги нарисовать»: гайды /polly-helps/',
     'site/assets/polly.js': 'Полли-питомец в левом нижнем углу (`PollyPet`)',
     'site/assets/potion-names.js': 'общие данные Зельеварни: ингредиенты, названия зелий (`PPPotion`)',
     'site/assets/potions.js': 'игра «Зельеварня» /potions/: лабиринт, котёл, рецепты',
@@ -52,7 +45,6 @@ DESC = {
     'site/assets/site-edit.js': 'режим «✏️ Править страницу» (админ)',
     'site/assets/site.js': 'меню, шапка «влезает», лайтбокс галерей, /api/hit, `[data-profile]`',
     'site/assets/sketch-wall.js': 'стена работ, вход, загрузка, бейджи, профиль /bird/, сумка',
-    'site/assets/today.js': 'блок «Тема дня» (с главной убран)',
     'site/assets/wobbleland-data.en.js': 'из content/wobbleland.json (build.py)',
     'site/assets/wobbleland-data.lv.js': 'то же, LV',
     'site/assets/wobbleland-data.ru.js': 'то же, RU',
@@ -280,12 +272,12 @@ def main():
         out += [file_line(p) for p in files if p.relative_to(ROOT).as_posix().startswith(prefix)]
         out.append('')
     idx = (ROOT / 'worker' / 'index.js').read_text(encoding='utf-8')
-    blog = (ROOT / 'worker' / 'blog.js').read_text(encoding='utf-8')
+    blog = (ROOT / 'worker' / 'media.js').read_text(encoding='utf-8')
     r1, r2 = routes_index(idx), routes_blog(blog)
     r1 = [r.replace(' /api/', ' /').replace('/api/', '/', 1) if r.startswith('/api/') else r.replace(' /api/', ' /') for r in r1]
     r2 = [r.replace(' /api/blog/', ' ').replace('/api/blog/', '', 1) for r in r2]
     out += [f'## Маршруты worker/index.js ({len(r1)})', '', '_без `/api`; `f` — возвращает f(); `~f` — код в `route()`, главная вызываемая f; — — только SQL_', '', ' · '.join(r1), '']
-    out += [f'## Маршруты worker/blog.js ({len(r2)})', '', '_пути без `/api/blog/`; обозначения те же_', '', ' · '.join(r2), '']
+    out += [f'## Маршруты worker/media.js ({len(r2)})', '', '_пути без `/api/blog/`; обозначения те же_', '', ' · '.join(r2), '']
     out += ['## RULE_DEFAULTS (worker/index.js) по группам', '', '_правка — кабинет → 📜 Правила (meta `rules`)_', '']
     out += [f'- {g}: ' + ', '.join(ks) for g, ks in rule_defaults(idx)]
     out += ['', old_common or f'{COMMON}\n\n_Сюда следующие этапы дописывают общие сведения о коде._']

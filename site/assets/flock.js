@@ -1768,7 +1768,7 @@
       inv.querySelector('b').textContent = '@' + invited.replace(/^@/, '');
       inv.querySelector('button').addEventListener('click', e => {
         e.stopPropagation();
-        if (window.PPAccount && !window.PPAccount.signedIn()) window.PPAccount.openSignIn(); else location.href = (lang === 'en' ? '' : '/' + lang) + '/challenge/';
+        if (window.PPAccount && !window.PPAccount.signedIn()) window.PPAccount.openSignIn(); else location.href = (lang === 'en' ? '' : '/' + lang) + '/bird/';
       });
       findForm.before(inv);
       findForm.querySelector('input').value = invited.replace(/^@/, '');

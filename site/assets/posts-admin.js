@@ -29,14 +29,14 @@
     { id: 'prompts', type: 'prompts', name: 'Список тем' },
     { id: 'grid', type: 'grid', name: 'Сетка / шаги' },
   ];
-  const LINKS = [['/', 'Главная'], ['/blog/', 'Блог'], ['/learn/', 'Уроки'], ['/ink/', 'Курс туши'], ['/palettes/', 'Палитры'], ['/challenge/', 'Челлендж'],
+  const LINKS = [['/', 'Главная'], ['/drawing-prompt-generator/', 'Вытяни картину'], ['/prompts/', 'Темы месяца'], ['/freebies/', 'Бесплатное'], ['/palettes/', 'Палитры'],
     ['/art-portfolio/', 'Портфолио'], ['/art-portfolio/bird/', 'Полли'], ['/art-portfolio/snail/', 'Мистер Чу'], ['/art-portfolio/sketchbook/', 'Скетчбук'],
     ['/art-portfolio/halloween/', 'Хеллоуин'], ['/titos/', 'Титос'], ['/books/', 'Книги']];
   const DEF = { // тексты по умолчанию — пока не нажали ✨
     art: { kicker: '', headline: 'A small painting, a big mood', hand: 'A small painting, a big mood', sub: 'Watercolor · Alina Otkinska · Pigeon Polly Art Lab' },
     palette: { name: 'Cozy Studio', headline: 'Cozy Studio', sub: 'from my painting' },
     meme: { headline: 'Me: just one quick sketch. Also me, four hours later:', hand: 'worth it' },
-    read: { kicker: 'on the blog ✎', headline: 'How to find your *signature style*', hand: 'A simple framework that helped me when I was starting out.', tag: 'free video lesson' },
+    read: { kicker: 'from my letters ✎', headline: 'How to find your *signature style*', hand: 'A simple framework that helped me when I was starting out.', tag: 'free video lesson' },
     prompts: { kicker: 'draw this week', headline: 'Tiny things *worth painting*', items: ['a cup of tea', 'your keys', 'a window at night', 'a houseplant', 'old sneakers', 'a jar of jam', 'your pet asleep', 'one red apple'] },
     grid: { kicker: 'from start to finish', headline: 'From pencil *to paint*', items: ['pencil', 'ink', 'color', 'done', '', ''] },
   };
@@ -125,7 +125,7 @@
       x.fillStyle = C.cream; let s = 60, ls; do { x.font = `700 ${s}px ${KA}`; ls = wrap(x, f.headline, 870); s -= 4; } while (ls.length > 3 && s > 36); s += 4;
       ls.forEach((l, i) => x.fillText(l, 64, 1120 + i * s * 1.15));
       if (f.hand) hand(x, '— ' + f.hand, 64, 1140 + ls.length * s * 1.15, 870, 52); url(x); },
-    read(x, f) { bg(x, C.bg); kicker(x, f.kicker || 'on the blog ✎', 64, 100); const t = fitRich(x, f.headline, 880, 84, 2); t.draw(62, 200);
+    read(x, f) { bg(x, C.bg); kicker(x, f.kicker || 'from my letters ✎', 64, 100); const t = fitRich(x, f.headline, 880, 84, 2); t.draw(62, 200);
       const top = 200 + t.lines.length * t.size * 1.02; pic(x, photo(0), 62, top + 10, 876, 1190 - top - 10, { rot: -1 });
       hand(x, f.hand, 66, 1265, 870, 44, C.blue, 2); url(x, C.mut, 'read it on'); },
     video(x, f) { bg(x, C.bg); x.font = `700 24px ${KA}`; const tag = (f.tag || 'free video lesson').toUpperCase(), tw = x.measureText(tag).width + 44; x.fillStyle = C.blue; rr(x, 62, 62, tw, 50, 25); x.fill(); x.fillStyle = C.bg; x.fillText(tag, 84, 96);
@@ -190,7 +190,7 @@
         <div class="pp-pg-side">
           <h3>4. Тексты</h3>
           <label>Куда ведёт пин<select class="be-input" data-link>${LINKS.map(([p, t]) => `<option value="${p}">${t} — ${p}</option>`).join('')}</select></label>
-          <label>…или своя ссылка (статья, видео)<input class="be-input" data-custom placeholder="/blog/how-did-sketching-begin/"></label>
+          <label>…или своя ссылка (статья Substack, видео)<input class="be-input" data-custom placeholder="https://pigeonpolly.substack.com/…"></label>
           <label>Подсказка для ✨ (что на картинке, о чём пин — по-русски можно)<textarea class="be-input" rows="2" data-hint></textarea></label>
           <div class="adm-quick"><button type="button" class="pill-btn pill-fill" data-ai>✨ Сгенерировать тексты</button><span class="be-note" data-aimsg></span></div>
           <div data-fields></div>

@@ -16,7 +16,6 @@
     of: [(a, b) => `${a} of ${b}`, (a, b) => `${a} из ${b}`, (a, b) => `${a} no ${b}`],
     coffee: [n => `+${n} ☕`, n => `+${n} ☕`, n => `+${n} ☕`],
     invite: [n => `👥 Invite a friend — +${n} 🔘`, n => `👥 Позвать друга — +${n} 🔘`, n => `👥 Uzaicināt draugu — +${n} 🔘`],
-    badge: [(b, d) => `🏅 ${b} — ${d} more day${d === 1 ? '' : 's'} of streak`, (b, d) => `🏅 ${b} — ещё ${d} ${pl(d, 'день', 'дня', 'дней')} серии`, (b, d) => `🏅 ${b} — vēl ${d} ${d % 10 === 1 && d % 100 !== 11 ? 'diena' : 'dienas'} sērijā`],
     guest: ['Hatch a bird — and collect stamps', 'Вылупи птичку — и собирай штампы', 'Izperē putniņu — un krāj zīmogus'],
     guestBtn: ['Hatch a bird', 'Вылупить птичку', 'Izperēt putniņu'],
     stamp: ['Stamp!', 'Штамп!', 'Zīmogs!'],
@@ -31,9 +30,7 @@
   function pl(n, a, b, c) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   // уровни серии — те же, что в sketch-wall.js LEVELS
-  const LV = { 1: ['Egg', 'Яйцо', 'Ola'], 3: ['Chick', 'Птенец', 'Cālis'], 7: ['Little pigeon', 'Голубёнок', 'Balodītis'], 14: ['Carrier pigeon', 'Почтовый голубь', 'Pasta balodis'],
-    30: ['Travelling pigeon', 'Голубь-путешественник', 'Ceļotājs balodis'], 60: ['Artist pigeon', 'Голубь-художник', 'Mākslinieks balodis'], 100: ['Astronaut pigeon', 'Голубь-астронавт', 'Astronauts balodis'], 365: ['Polly legend', 'Легенда Полли', 'Pollija leģenda'] };
-  const ICON = { daily: '🚪', draw: '🎨', comment: '💬', rain: '🌧', potion: '🧪', pan: '🥞', titos: '🕵️', bugs: '🪲', advent: '🎄' };
+  const ICON = { daily: '🚪', rain: '🌧', potion: '🧪', pan: '🥞', titos: '🕵️', bugs: '🪲', advent: '🎄' };
   // история пуговок: за что
   const KIND = { daily: ['Visit', 'Заход', 'Apmeklējums'], upload: ['Drawing', 'Рисунок', 'Zīmējums'], comment: ['Comment', 'Комментарий', 'Komentārs'], friend: ['Friend', 'Друг', 'Draugs'], welcome: ['Welcome gift', 'Подарок новичку', 'Dāvana jaunpienācējam'], holiday: ['Wobbleland holiday', 'Праздник Воббленда', 'Vobblendas svētki'],
     pick: ['Polly’s pick', 'Выбор Полли', 'Pollija izvēle'], badge: ['Badge', 'Бейдж', 'Nozīmīte'], game: ['Button Rain', 'Пуговичный дождь', 'Pogu lietus'], gamerec: ['Rain record', 'Рекорд дождя', 'Lietus rekords'],
@@ -122,11 +119,10 @@
         <ul class="pd-dots">${d.tasks.map(x => `<li class="${x.done ? 'done' : x.wait ? 'wait' : ''}" title="${esc(x.name)}">${x.done ? stampSvg('') : ICON[x.id] || ''}</li>`).join('')}</ul>${bar}</a>`;
       return;
     }
-    const lv = d.badge && LV[d.badge.d];
     el.innerHTML = `<section class="pd-card"><div class="pd-head"><h3>📮 ${t('title')} <span class="pd-date">${day.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}</span></h3>
         <p class="pd-earned">${t('earned', d.earned)}</p></div>${bar}
       <ul class="pd-grid">${d.tasks.map(x => cell(x, dd)).join('')}</ul>
-      <p class="pd-foot"><button type="button" class="pd-link" data-invite>${t('invite', d.friend)}</button>${lv ? `<span>${esc(t('badge', lv[L], d.badge.left))}${d.badge.reward ? ` · +${d.badge.reward} 🔘` : ''}</span>` : ''}</p></section>
+      <p class="pd-foot"><button type="button" class="pd-link" data-invite>${t('invite', d.friend)}</button></p></section>
       ${o.log && d.log ? logHtml(d) : ''}`;
     el.querySelector('[data-invite]').onclick = () => {
       if (o.onInvite) return o.onInvite();

@@ -28,22 +28,16 @@
     { id: 'inbox', ic: '📥', name: 'Входящие', about: 'Только то, что ждёт вас. Пусто — значит, всё спокойно.', count: 'total' },
     { id: 'runes', ic: '🔮', name: 'Руны', about: 'Ваши руны (колода «Runic Oracle»): выбрать расклад, отметить выпавшие карты — толкование каждой и общее по раскладу. Видите только вы.' },
     { id: 'tarot', ic: '🃏', name: 'Таро', about: 'Ваше «Таро кошек»: выбрать расклад и отметить выпавшие карты — у каждой ключевые слова и описание. Видите только вы.' },
-    { id: 'blog', ic: '✍️', name: 'Блог', group: 'pub', href: '/blog-editor/', count: 'scheduled' },
     { id: 'requests', ic: '🖍', name: 'Нарисуй мне', group: 'pub', href: '/ru/requests/', count: 'requests' },
-    { id: 'themes', ic: '🗓', name: 'Темы челленджа', group: 'pub', about: 'Темы челленджа на любой месяц вперёд: тема на трёх языках, цвета, время; банк ваших тем.' },
-    { id: 'prompts', ic: '📋', name: 'Страница тем', group: 'pub', about: 'Как /prompts/ видят посетители: 30 тем месяца, картинка для телефона и печать. Темы берутся из «🎨 Темы челленджа».' },
+    { id: 'themes', ic: '🗓', name: 'Темы месяца', group: 'pub', about: 'Темы на любой месяц вперёд: тема на трёх языках, цвета, время; банк ваших тем.' },
+    { id: 'prompts', ic: '📋', name: 'Страница тем', group: 'pub', about: 'Как /prompts/ видят посетители: 30 тем месяца, картинка для телефона и печать. Темы берутся из «🗓 Темы месяца».' },
     { id: 'art', ic: '🎨', name: 'Картины и палитры', group: 'pub', about: 'Картины, добавленные с сайта, скрытые картины и очередь палитр дня ЭКСТРА.' },
     { id: 'posts', ic: '🖼', name: 'Пины', group: 'pub', about: 'Генератор пинов для Pinterest: тип → дизайн (10 вариантов) → ваше фото или из базы сайта → ✨ тексты. Скачать JPG и скопировать поля для Pinterest.' },
-    { id: 'cheats', ic: '🧩', name: 'Конструктор шпаргалок', group: 'pub', about: 'Собрать шпаргалку из блоков: картинки, шаги, текст, советы. Переставлять, делать широкими или в полстроки, перевести на EN/RU/LV и выложить в «Шпаргалки» на «Уроках» — для всех или для своих.' },
-    { id: 'guides', ic: '🎬', name: 'Видео и книги', group: 'pub', about: 'Новые видеоуроки с YouTube (бесплатные или VIP — только тем, кто вошёл) и книги со ссылкой и обложкой. Добавили — сразу на сайте: «Уроки», «Книги», главная, кабинет ученика.' },
-    { id: 'ideas', ic: '💡', name: 'Темы для блога', group: 'pub', about: 'Кнопка: что сейчас ищут в Google и обсуждают на Reddit по вашим темам — и 10 тем статей с ключевыми словами.' },
+    { id: 'guides', ic: '📘', name: 'Книги', group: 'pub', about: 'Книги со ссылкой и обложкой: добавили — сразу на полке «Книги» и на главной.' },
     { id: 'notes', ic: '📌', name: 'Объявления', group: 'pub', about: 'Объявления в «Новостях стаи» (/flock/news/): закреплены сверху до выбранной даты, потом — обычной строкой «от Полли».' },
     { id: 'birds', ic: '🐦', name: 'Птицы', group: 'birds', about: 'Все птички стаи: пуговки, подарки, зарплата. Нажмите на ник — откроется профиль.' },
     { id: 'gifts', hide: 1, ic: '🎁', name: 'Подарки и зарплата', open: 'birds', focus: '#adm-giftall', about: 'Подарить вещь одной птичке или всем, выдать зарплату пуговками.' },
-    { id: 'school', ic: '🎓', name: 'Курсы', group: 'birds', about: 'Работы учеников курсов «Смотри на мир как художник» и «Тушь»: поставить печать или вернуть на доработку с комментарием; с печатью — по ученикам.', count: 'school' },
     { id: 'asks', ic: '📮', name: 'Вопросы из чата', group: 'birds', about: 'Вопросы посетителей из чата «Поболтать с Алиной и Полли»: ответить за себя и за Полли — и вопрос появится в игре с ником автора.', count: 'asks' },
-    { id: 'comments', ic: '💬', name: 'Комментарии', group: 'birds', about: 'Комментарии к статьям блога: одобрить, ответить, удалить.', count: 'comments' },
-    { id: 'strict', hide: 1, ic: '🛡', name: 'Строгий режим', open: 'comments', focus: '#adm-strict', about: 'Строгий режим комментариев: не больше одного комментария в час с одного адреса.' },
     { id: 'broadcast', ic: '📢', name: 'Рассылка', group: 'birds', about: 'Одной кнопкой: сообщение с файлом, подарок или пуговки — всем, новым или старым птичкам. На почту — только тем, кто согласился.' },
     { id: 'mail', ic: '✉️', name: 'Письма', group: 'birds', about: 'Письма птичкам на почту — только тем, кто согласился: уведомления из игр, новые фишки, новости от Полли.' },
     { id: 'subscribers', ic: '📬', name: 'Подписчики', group: 'birds', about: '«Приятная почта от Полли» (почтовый ящик в шапке → Kit) и адреса тех, кто ждёт новость о книге.', count: 'subs' },
@@ -58,7 +52,6 @@
     { id: 'antable', hide: 1, ic: '📋', name: 'Таблица', group: 'stats' }, // старая «одна таблица» (20.11) — ссылка из «📰 Контент»
     { id: 'funnels', ic: '🔻', name: 'Воронки', group: 'stats', about: 'Сколько людей проходит каждый шаг: например, открыли окно входа → вошли.' },
     { id: 'visitors', hide: 1, ic: '👥', name: 'Посетители', open: 'analytics', by: 'page' }, // старый адрес: теперь одна таблица
-    { id: 'blogstats', hide: 1, ic: '📰', name: 'Блог', open: 'analytics', by: 'article' }, // старый адрес
     { id: 'overview', hide: 1, ic: '📊', name: 'Сводка', open: 'analytics', by: 'page' }, // старый адрес
     { id: 'challenge', hide: 1, ic: '📊', name: 'Обзор', open: 'analytics', by: 'page' },
     { id: 'flock', hide: 1, ic: '📊', name: 'Обзор', open: 'analytics', by: 'page' },
@@ -67,23 +60,19 @@
     { id: 'telegram', ic: '🕊', name: 'Telegram', group: 'service', about: 'Личный бот: утром сводка по сайту, днём — норвежский, темы для Substack — по команде.' },
     { id: 'security', ic: '🔐', name: 'Защита', group: 'service', about: 'PIN админа и код восстановления на случай, если потеряете Google.' },
     { id: 'edits', ic: '🧩', name: 'Правки страниц', group: 'service', about: 'Блоки, которые вы поменяли или скрыли прямо на сайте («✏️ Править страницу»), — здесь их можно вернуть как было.', count: 'edits' },
-    { id: 'gemini', hide: 1, ic: '🔑', name: 'Ключ Gemini', href: '/blog-editor/#gemini' },
+    { id: 'gemini', ic: '🔑', name: 'Ключ Gemini', group: 'service', about: 'Ключ для переводов, тем Telegram-бота и газеты: проверить, сменить или убрать.' },
   ];
-  const SECTIONS = { week, notes, titos, prompts: promptsScreen, inbox, security, analytics: dashScreen, antable: analytics, comments, funnels: () => funnelsScreen(), backup, subscribers, birds, shop, edits, advent, rules, art,
+  const SECTIONS = { week, notes, titos, prompts: promptsScreen, inbox, security, analytics: dashScreen, antable: analytics, gemini, funnels: () => funnelsScreen(), backup, subscribers, birds, shop, edits, advent, rules, art,
     themes: () => window.PPChallengeAdmin ? window.PPChallengeAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился challenge-admin.js</p>'), // 🎨 Темы челленджа (challenge-admin.js)
     asks: () => window.PPAboutAdmin ? window.PPAboutAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился about-admin.js</p>'), // 📮 Вопросы из чата (about-admin.js)
-    school: () => window.PPSchoolAdmin ? window.PPSchoolAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился school-admin.js</p>'), // 🎓 Школа Полли (school-admin.js)
     cards: () => window.PPCardsAdmin && window.PPCards ? window.PPCardsAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился cards-admin.js</p>'), // 🃏 Карточки (cards-admin.js)
     posts: () => window.PPPostsAdmin ? window.PPPostsAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился posts-admin.js</p>'), // 🖼 Пины (posts-admin.js)
-    cheats: () => window.PPCheatAdmin ? window.PPCheatAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился cheatsheet-admin.js</p>'), // 🧩 Конструктор шпаргалок (cheatsheet-admin.js)
-    guides: () => window.PPGuidesAdmin ? window.PPGuidesAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился guides-admin.js</p>'), // 🎬 Видео и книги (guides-admin.js)
+    guides: () => window.PPGuidesAdmin ? window.PPGuidesAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился guides-admin.js</p>'), // 📘 Книги (guides-admin.js)
     runes: () => window.PPRunesAdmin ? window.PPRunesAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился runes-admin.js</p>'), // 🔮 Руны (runes-admin.js)
     tarot: () => window.PPTarotAdmin ? window.PPTarotAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился tarot-admin.js</p>'), // 🃏 Таро (tarot-admin.js)
     telegram: () => window.PPTelegramAdmin ? window.PPTelegramAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился telegram-admin.js</p>'), // 🕊 личный бот (telegram-admin.js)
-    ideas: () => window.PPIdeasAdmin ? window.PPIdeasAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился ideas-admin.js</p>'), // 💡 Темы для блога (ideas-admin.js)
     broadcast: () => window.PPBroadcast ? window.PPBroadcast.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился broadcast-admin.js</p>'), // 📢 Рассылка (broadcast-admin.js)
-    mail: () => window.PPMailAdmin ? window.PPMailAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился mail-admin.js</p>'), // ✉️ Письма (mail-admin.js)
-    carousel: () => window.PPCarousel ? window.PPCarousel(main) : (main.innerHTML = '<p class="be-note">Не загрузился carousel.js</p>') };
+    mail: () => window.PPMailAdmin ? window.PPMailAdmin.mount(main) : (main.innerHTML = '<p class="be-note">Не загрузился mail-admin.js</p>') }; // ✉️ Письма (mail-admin.js)
   const secOf = id => ADMIN_SECTIONS.find(x => x.id === id);
   const nav = document.getElementById('adm-nav');
   // меню слева — только группы (6 строк); разделы группы — вкладками над экраном
@@ -95,18 +84,17 @@
   // ⭐ «Часто» — полоска над экраном: 6 разделов, куда админ заходит чаще всего (счёт в localStorage этого устройства, pp-adm-freq)
   const FREQ_KEY = 'pp-adm-freq', FREQ_N = 6;
   const freqGet = () => { try { return JSON.parse(localStorage.getItem(FREQ_KEY) || '{}') || {}; } catch (e) { return {}; } };
-  { const f = freqGet(); if (f.blog == null) { f.blog = Math.max(2, ...Object.values(f).map(Number).filter(n => n > 0)); try { localStorage.setItem(FREQ_KEY, JSON.stringify(f)); } catch (e) {} } } // 20.11: заходы в редактор блога раньше не считались — стартовый счёт, чтобы «Блог» сразу был в «Часто»
   const freqAdd = id => { const x = secOf(id); if (!x || x.hide) return; const f = freqGet(); f[id] = (f[id] || 0) + 1; try { localStorage.setItem(FREQ_KEY, JSON.stringify(f)); } catch (e) {} };
   const freqBar = cur => { const f = freqGet(), top = Object.keys(f).filter(id => f[id] >= 2 && secOf(id) && !secOf(id).hide).sort((a, b) => f[b] - f[a]).slice(0, FREQ_N);
     return top.length ? `<nav class="adm-tabs adm-freq" aria-label="Часто"><span class="adm-freq-h">⭐ Часто</span>${top.map(id => tabLink(secOf(id), cur)).join('')}</nav>` : ''; };
-  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.adm-ext'); if (a) { const x = ADMIN_SECTIONS.find(t => t.href === a.getAttribute('href')); if (x && x.id !== 'blog') freqAdd(x.id); } }); // блог считает сам blog-editor.js
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.adm-ext'); if (a) { const x = ADMIN_SECTIONS.find(t => t.href === a.getAttribute('href')); if (x) freqAdd(x.id); } });
   // экран: строка «что здесь делается» сверху, потом сам раздел; focus — прокрутить к нужному месту
   async function route() {
     const raw = (location.hash || '#week').slice(1), qi = raw.indexOf('?');
     const id = qi < 0 ? raw : raw.slice(0, qi);
     const x = secOf(id) || (SECTIONS[id] ? { id } : secOf('week'));
     if (qi >= 0) anParse(raw.slice(qi + 1)); // период и фильтры из ссылки (#analytics?p=7&by=src…)
-    if (x.by) { const s = anState(); s.by = x.by; s.row = ''; } // старые адреса: #visitors → таблица по страницам, #blogstats → по статьям
+    if (x.by) { const s = anState(); s.by = x.by; s.row = ''; } // старые адреса: #visitors → таблица по страницам
     const cur = x.hide ? x.open || x.id : x.id, g = (secOf(cur) || x).group || '';
     const adm = document.getElementById('adm'); if (adm) adm.classList.toggle('adm-wk', x.id === 'week'); // «Неделя» — на всю ширину, без меню слева
     document.querySelectorAll('.adm-nav [data-grp]').forEach(a => a.setAttribute('aria-current', a.dataset.grp === (x.id === 'week' || x.id === 'runes' || x.id === 'tarot' ? x.id : g) ? 'page' : 'false'));
@@ -147,35 +135,29 @@
   // «Нарисуй мне» открывается на своей странице: нажала — новые заявки уже не новые
   document.addEventListener('click', e => { const a = e.target.closest('#adm [data-seen]'); if (a) api('admin/inbox/seen', { k: a.dataset.seen }).then(() => counts()).catch(() => {}); });
   function badges(d) {
-    const v = { ...d, comments: d.comments, requests: d.requests, school: d.school, asks: d.asks, subs: d.subs, edits: d.edits, advent: (d.advent || []).length, scheduled: (d.scheduled || []).length };
+    const v = { ...d, requests: d.requests, asks: d.asks, subs: d.subs, edits: d.edits, advent: (d.advent || []).length };
     v.total = inboxItems(d).length; // сколько разных дел ждёт
     document.querySelectorAll('#adm [data-count]').forEach(b => { const k = b.dataset.count.split(',').reduce((a, c) => a + (v[c] || 0), 0); b.hidden = !k; b.textContent = k || ''; });
   }
   const counts = () => api('admin/inbox').then(d => { inboxData = d; badges(d); return d; });
   const plural = (k, one, few, many) => k % 10 === 1 && k % 100 !== 11 ? one : [2, 3, 4].includes(k % 10) && ![12, 13, 14].includes(k % 100) ? few : many;
-  const dm = ts => { const d = new Date(ts * 1000), p = v => String(v).padStart(2, '0'); return `${p(d.getDate())}.${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`; };
   function inboxItems(d) {
-    const out = [], adv = d.advent || [], sch = d.scheduled || [];
-    if (d.comments) out.push({ ic: '💬', n: d.comments, t: `${plural(d.comments, 'комментарий ждёт', 'комментария ждут', 'комментариев ждут')} проверки`, d: 'в них есть ссылки — одобрить или удалить', href: '#comments', cf: 'pending', go: 'Проверить' });
+    const out = [], adv = d.advent || [];
     if (d.requests) out.push({ ic: '🖍', n: d.requests, t: `${plural(d.requests, 'новая заявка', 'новые заявки', 'новых заявок')} «Нарисуй мне»`, d: 'темы, пришедшие с прошлого раза: открыли — строка уйдёт', href: '/ru/requests/', go: 'Открыть ↗', seen: 'req' });
-    if (d.school) out.push({ ic: '🎓', n: d.school, t: `${plural(d.school, 'работа ждёт', 'работы ждут', 'работ ждут')} проверки`, d: 'Курсы: печать или на доработку', href: '#school', go: 'Проверить' });
     if (d.asks) out.push({ ic: '📮', n: d.asks, t: `${plural(d.asks, 'вопрос', 'вопроса', 'вопросов')} из чата ${plural(d.asks, 'ждёт', 'ждут', 'ждут')} ответа`, d: 'About me: ответить за себя и Полли — и вопрос появится в игре', href: '#asks', go: 'Ответить' });
     if (d.subs) out.push({ ic: '📬', n: d.subs, t: `${plural(d.subs, 'новый подписчик', 'новых подписчика', 'новых подписчиков')}`, d: 'ждут письма о книге', href: '#subscribers', go: 'Посмотреть' });
     if ((d.auto || []).length) out.push({ ic: '🤖', n: d.auto.length, t: 'автопилот: нужно внимание', d: d.auto.map(a => `${esc(a.t)} — ${esc(a.d)}`).join('<br>'), href: '#rules', go: 'Открыть', raw: 1 });
     if (adv.length) out.push({ ic: '🎄', n: adv.length, t: `${plural(adv.length, 'окошко', 'окошка', 'окошек')} адвента ${plural(adv.length, 'пустое', 'пустые', 'пустые')}`, d: `декабрь: ${adv.length > 12 ? adv.slice(0, 12).join(', ') + '…' : adv.join(', ')} — в пустом окошке будут только пуговки`, href: '#advent', go: 'Заполнить' });
     if (d.edits) out.push({ ic: '🧩', n: d.edits, t: `${plural(d.edits, 'новая правка', 'новые правки', 'новых правок')} сайта поверх кода`, d: 'ваш текст закрывает блок из кода: если блок обновят в коде, на сайте всё равно будет ваша правка. Открыли — строка уйдёт', href: '#edits', go: 'Проверить' });
-    if (sch.length) out.push({ ic: '⏰', n: sch.length, t: `${plural(sch.length, 'статья запланирована', 'статьи запланированы', 'статей запланировано')}`, d: sch.slice(0, 5).map(p => `«${esc(title(p))}» — ${dm(p.published_at)}`).join('<br>'), href: '/blog-editor/#scheduled', go: 'Открыть', raw: 1 });
     return out;
   }
   async function inbox() {
     main.innerHTML = '<p class="be-note">Загрузка…</p>';
     let d; try { d = await counts(); } catch (e) { main.innerHTML = `<p class="be-note">${err(e)}</p>`; return; }
     const items = inboxItems(d);
-    main.innerHTML = `<div class="adm-quick"><a class="pill-btn pill-fill" href="/blog-editor/#new">＋ Новая статья</a></div>
-      ${items.length ? `<ul class="adm-inbox">${items.map(it => `<li><span class="adm-in-ic">${it.ic}</span><span class="adm-in-n">${n(it.n)}</span>
-        <span class="adm-in-t"><b>${it.t}</b><small>${it.raw ? it.d : esc(it.d)}</small></span><a class="pill-btn" href="${it.href}"${it.cf ? ` data-cf-go="${it.cf}"` : ''}${it.seen ? ` data-seen="${it.seen}"` : ''}>${it.go}</a></li>`).join('')}</ul>`
-        : '<p class="adm-calm">Всё спокойно ✓<small>Ничего не ждёт: комментарии проверены, заявок и новых подписчиков нет, автопилот работает.</small></p>'}`;
-    main.querySelectorAll('[data-cf-go]').forEach(a => a.addEventListener('click', () => { cFilter = a.dataset.cfGo; }));
+    main.innerHTML = `${items.length ? `<ul class="adm-inbox">${items.map(it => `<li><span class="adm-in-ic">${it.ic}</span><span class="adm-in-n">${n(it.n)}</span>
+        <span class="adm-in-t"><b>${it.t}</b><small>${it.raw ? it.d : esc(it.d)}</small></span><a class="pill-btn" href="${it.href}"${it.seen ? ` data-seen="${it.seen}"` : ''}>${it.go}</a></li>`).join('')}</ul>`
+        : '<p class="adm-calm">Всё спокойно ✓<small>Ничего не ждёт: заявок и новых подписчиков нет, автопилот работает.</small></p>'}`;
   }
 
   // ---------- 🗓 неделя (редизайн 2.0, часть 4): 5 цифр за 7 дней, 5 главных кнопок, остальное свёрнуто ----------
@@ -206,10 +188,9 @@
     const inboxTxt = items.length ? items.slice(0, 3).map(it => `${it.ic} ${n(it.n)} — ${it.t}`).join('<br>') + (items.length > 3 ? `<br>и ещё ${items.length - 3}` : '') : 'Всё спокойно ✓ Ничего не ждёт ответа.';
     const acts = [
       { ic: '📥', t: 'Входящие', badge: items.length, d: inboxTxt, btn: `<a class="pill-btn${items.length ? ' pill-fill' : ''}" href="#inbox">Открыть</a>`, hot: items.length },
-      { ic: '✍️', t: 'Написать статью', d: 'Редактор с переводчиком на три языка. Темы подскажет «💡 Темы для блога».', btn: '<a class="pill-btn pill-fill" href="/blog-editor/#new">＋ Новая статья</a><a class="pill-btn" href="#ideas">💡 Темы</a>' },
       { ic: '🛍', t: 'Птичий рынок', d: rs && rs.at ? `Последнее пополнение — ${wkDay(rs.at)}${rs.items ? `, ${n(rs.items)} ${plural(rs.items, 'вещь', 'вещи', 'вещей')}` : ''}.` : 'Закончившиеся вещи пополняются одной кнопкой.', btn: '<button class="pill-btn pill-fill" type="button" id="wk-restock">🔄 Пополнить</button><a class="pill-btn" href="#shop">Открыть</a>' },
       { ic: '🔘', t: 'Зарплата птичкам', d: sal ? `Последняя — ${wkDay(sal.at)}: по ${n(sal.amount)} 🔘, ${n(sal.birds)} ${plural(sal.birds, 'птичке', 'птичкам', 'птичкам')}.` : 'Ещё не выдавалась.', btn: `<label class="wk-sal"><input type="number" min="1" max="10000" value="${sal ? sal.amount : 10}" id="wk-sal-n" aria-label="Сколько пуговок каждой"> 🔘</label><button class="pill-btn pill-fill" type="button" id="wk-salary">Выдать всем</button><a class="pill-btn" href="#broadcast" title="Выбрать, кому: новым, старым, выбранным">📢 Кому…</a>` },
-      { ic: '🎨', t: 'Челлендж сезона', d: 'Темы челленджа на месяц вперёд: три языка, цвета, банк ваших тем.', btn: '<a class="pill-btn pill-fill" href="#themes">Темы</a>' },
+      { ic: '🎨', t: 'Темы месяца', d: 'Темы на месяц вперёд: три языка, цвета, банк ваших тем.', btn: '<a class="pill-btn pill-fill" href="#themes">Темы</a>' },
     ];
     const more = Object.entries(ADMIN_GROUPS).map(([g, name]) => `<div><b>${name}</b>${inGroup(g).map(x => `<a href="${x.href || '#' + x.id}"${x.href ? ' class="adm-ext"' : ''}>${x.ic} ${x.name}${x.href ? ' ↗' : ''}</a>`).join('')}</div>`).join('');
     main.innerHTML = `<div class="adm-week">
@@ -318,47 +299,6 @@
         <div class="adm-card"><span class="adm-ic">🎨</span><b>${n((d.queue || []).length)}</b><span>палитр в очереди дня ЭКСТРА</span></div>
         <div class="adm-card"><span class="adm-ic">🙈</span><b>${n(hidden.length)}</b><span>картин скрыто</span></div></div>
       <section class="adm-box"><h2>Добавлены с сайта</h2>${added.length ? `<div class="adm-works">${added.slice().reverse().map(a => `<a href="/${esc(a.img)}" target="_blank" title="${esc(a.title.ru || a.title.en || '')}"><img src="/${esc(a.thumb)}" alt="" loading="lazy"><span>${esc(a.gallery)}${a.palette ? ' · 🎨' : ''}</span></a>`).join('')}</div>` : '<p class="be-note">Пока ничего.</p>'}</section>`;
-  }
-
-  // ---------- комментарии ----------
-  let cFilter = 'all';
-  async function comments() {
-    main.innerHTML = '<p class="be-note">Загрузка…</p>';
-    let d; try { d = await api('blog/admin/comments?filter=' + cFilter); } catch (e) { main.innerHTML = `<p class="be-note">${err(e)}</p>`; return; }
-    const list = d.comments;
-    if (cFilter === 'all') pend(list.filter(c => c.status === 'pending').length);
-    main.innerHTML = `
-      <div class="adm-cbar"><div class="be-seg adm-seg">${[['all', 'Все'], ['pending', 'Ждут проверки']].map(([k, l]) => `<button type="button" data-cf="${k}" aria-pressed="${cFilter === k}">${l}</button>`).join('')}</div>
-        <label class="be-switch"><input type="checkbox" id="adm-strict" ${d.strict ? 'checked' : ''}><span></span><b>Строгий режим</b><small>не больше 1 комментария в час с одного адреса (если начнётся спам)</small></label></div>
-      ${list.length ? `<ol class="adm-comments">${list.map(c => `<li class="adm-c${c.status === 'pending' ? ' pending' : ''}" data-cid="${c.id}" data-post="${c.post_id}" data-name="${esc(c.name)}">
-        <p class="adm-c-head"><b>${esc(c.name)}</b> → <a href="/ru/blog/${esc(c.slug)}/#comments" target="_blank">${esc(title(c))}</a> <span>${fmt(c.created_at)}</span>${c.status === 'pending' ? ' <em>ждёт проверки (есть ссылка)</em>' : ''}</p>
-        <p class="adm-c-body">${esc(c.body).replace(/\n/g, '<br>')}</p>
-        <p class="adm-c-acts">${c.status === 'pending' ? '<button type="button" class="pill-btn pill-fill" data-ok>✓ Одобрить</button>' : ''}
-          <button type="button" class="pill-btn" data-reply>↩ Ответить</button>
-          <button type="button" class="pill-btn be-danger" data-del>🗑 Удалить</button></p></li>`).join('')}</ol>` : `<p class="be-note">${cFilter === 'pending' ? 'Нет комментариев, которые ждут проверки 🎉' : 'Комментариев пока нет.'}</p>`}`;
-    main.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { cFilter = b.dataset.cf; comments(); });
-    const st = main.querySelector('#adm-strict');
-    st.onchange = async () => { try { await api('blog/admin/settings', { strict: st.checked }); } catch (e) { st.checked = !st.checked; alert(err(e)); } };
-    main.querySelectorAll('.adm-c').forEach(li => {
-      const id = Number(li.dataset.cid);
-      const ok = li.querySelector('[data-ok]');
-      ok && (ok.onclick = async () => { try { await api('blog/admin/comment', { id, action: 'approve' }); comments(); } catch (e) { alert(err(e)); } });
-      li.querySelector('[data-del]').onclick = async () => { if (!confirm('Удалить комментарий?')) return; try { await api('blog/admin/comment', { id, action: 'delete' }); li.remove(); } catch (e) { alert(err(e)); } };
-      li.querySelector('[data-reply]').onclick = () => {
-        if (li.querySelector('.adm-reply')) return;
-        const f = document.createElement('form'); f.className = 'adm-reply';
-        const name = li.dataset.name.replace(/^@/, '');
-        f.innerHTML = `<textarea rows="3" maxlength="1500" required>${li.dataset.name.startsWith('@') ? '@' + esc(name) + ', ' : ''}</textarea><p><button class="pill-btn pill-fill" type="submit">Отправить ответ</button> <button class="bc-link" type="button" data-cancel>отмена</button></p>`;
-        li.appendChild(f);
-        const ta = f.querySelector('textarea'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
-        f.querySelector('[data-cancel]').onclick = () => f.remove();
-        f.onsubmit = async e => {
-          e.preventDefault();
-          try { await api('blog/comment', { id: Number(li.dataset.post), lang: 'ru', body: ta.value }); if (li.classList.contains('pending')) await api('blog/admin/comment', { id, action: 'approve' }); comments(); }
-          catch (er) { alert(err(er)); }
-        };
-      };
-    });
   }
 
   // ---------- 📊 Аналитика: одна таблица (20.11.2026) ----------
@@ -550,7 +490,7 @@
   const anName = (r, a) => {
     if (a.by === 'page') return `<a href="${esc(r.k)}" target="_blank">${esc(pageName(r.k))}</a>`;
     if (a.by === 'article') return r.post
-      ? `<a href="/ru/blog/${esc(r.post.slug)}/" target="_blank">📰 ${esc(title(r.post))}</a><small>${r.post.published_at ? dLoc(new Date(r.post.published_at * 1000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Riga' }), { day: 'numeric', month: 'short', year: 'numeric' }) : ''}${r.post.likes || r.post.comments ? ` · ♥ ${n(r.post.likes)} · 💬 ${n(r.post.comments)}` : ''}</small>`
+      ? `📰 ${esc(title(r.post))}<small>${r.post.published_at ? dLoc(new Date(r.post.published_at * 1000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Riga' }), { day: 'numeric', month: 'short', year: 'numeric' }) : ''}${r.post.likes || r.post.comments ? ` · ♥ ${n(r.post.likes)} · 💬 ${n(r.post.comments)}` : ''}</small>`
       : esc(r.k);
     if (a.by === 'day') return `<b>${esc(dLoc(r.k, { weekday: 'long', day: 'numeric', month: 'long' }))}</b>`;
     if (a.by === 'src') return `${SRC_IC[r.k] || '🌐'} ${esc(r.k)}`;
@@ -653,7 +593,7 @@
       const c = main.querySelector('[data-utm-c]').value.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9а-яё_-]/gi, '');
       if (!c) { out.textContent = 'Напишите название ссылки, например pin-001.'; return; }
       const ok = await fetch(p.split('?')[0], { method: 'HEAD' }).then(r => r.ok).catch(() => true);
-      if (!ok) { out.innerHTML = `Страницы <code>${esc(p)}</code> на сайте нет — проверьте адрес (например, <code>/flock/</code>, <code>/challenge/</code>).`; return; }
+      if (!ok) { out.innerHTML = `Страницы <code>${esc(p)}</code> на сайте нет — проверьте адрес (например, <code>/flock/</code>, <code>/prompts/</code>).`; return; }
       go.disabled = true;
       try { await api('admin/links', { path: p, source: main.querySelector('[data-utm-s]').value, campaign: c, note: main.querySelector('[data-utm-n]').value.trim() }); }
       catch (e) { go.disabled = false; out.textContent = err(e); return; }
@@ -730,7 +670,7 @@
     const nm = nxt.getFullYear() + '-' + String(nxt.getMonth() + 1).padStart(2, '0');
     const nName = nxt.toLocaleString('ru', { month: 'long' });
     main.innerHTML = `<section class="adm-box"><h2>📋 Страница тем</h2>
-      <p class="be-note">Так её видят посетители: 30 тем месяца, кнопка «Сохранить список картинкой» (без принтера) и печать. Темы, цвета и время берутся из «🎨 Темы челленджа» — правка там меняет и эту страницу.</p>
+      <p class="be-note">Так её видят посетители: 30 тем месяца, кнопка «Сохранить список картинкой» (без принтера) и печать. Темы, цвета и время берутся из «🗓 Темы месяца» — правка там меняет и эту страницу.</p>
       <p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0">
         <a class="pill-btn" href="${url}" target="_blank" rel="noopener">Открыть на сайте ↗</a>
         <button type="button" class="pill-btn" id="adm-pr-fill">📚 Заполнить ${nName} из банка тем</button>
@@ -816,9 +756,9 @@
     const num = (path, v, def, step = 1, w = 70) => `<input type="number" step="${step}" data-r="${path}" value="${v}" style="width:${w}px" title="По умолчанию: ${def}"${String(v) !== String(def) ? ' class="adm-r-changed"' : ''}>`;
     const row = (label, inner, def, note = '') => `<tr><td>${label}${note ? `<br><small class="be-note">${note}</small>` : ''}</td><td>${inner}</td><td class="be-note">${def}</td></tr>`;
     const box = (h, rows, lead = '') => `<section class="adm-box adm-rules"><h3>${h}</h3>${lead ? `<p class="be-note">${lead}</p>` : ''}<table class="be-table adm-table"><thead><tr><th>Что</th><th>Сейчас</th><th>По умолчанию</th></tr></thead><tbody>${rows.join('')}</tbody></table></section>`;
-    const btnRows = [['daily', 'Первый заход за сутки'], ['upload', 'Рисунок в челлендж (раз в день)'], ['comment', 'Комментарий'], ['commentsPerDay', 'Сколько комментариев в день приносят пуговки', ''], ['friend', 'Друг указал тебя при регистрации'], ['pick', '«★ Выбор Полли» (за каждую выбранную работу)']]
-      .map(([k, l]) => row(l, num(k, R[k], D[k]) + (k === 'commentsPerDay' ? ' шт.' : ' 🔘'), D[k]));
-    btnRows.push(row('📮 Карточка дня: бонус за … штампов', num('dayBonusNeed', R.dayBonusNeed, D.dayBonusNeed) + ' из ' + num('dayBonusOf', R.dayBonusOf, D.dayBonusOf), D.dayBonusNeed + ' из ' + D.dayBonusOf, 'штамп — задание дня (заход, рисунок, комментарий, игры, Титос, адвент); бонус раз в сутки'),
+    const btnRows = [['daily', 'Первый заход за сутки'], ['friend', 'Друг указал тебя при регистрации']]
+      .map(([k, l]) => row(l, num(k, R[k], D[k]) + ' 🔘', D[k]));
+    btnRows.push(row('📮 Карточка дня: бонус за … штампов', num('dayBonusNeed', R.dayBonusNeed, D.dayBonusNeed) + ' из ' + num('dayBonusOf', R.dayBonusOf, D.dayBonusOf), D.dayBonusNeed + ' из ' + D.dayBonusOf, 'штамп — задание дня (заход, игры, Титос, адвент); бонус раз в сутки'),
       row('🥚 Подарок новичку после ника', `случайная вещь для птички до ${d.welcomeMax || 30} 🔘 — сейчас таких <b>${d.welcomeCount || 0}</b>`, 'случайная', 'кладётся в сумку, в окне «Добро пожаловать» — кнопка «Надеть»'),
       row('🥚 Стартовые пуговки новичку', num('welcomeBtn', R.welcomeBtn, D.welcomeBtn) + ' 🔘', 'цена подарка', '−1 — столько, сколько стоит выпавший подарок; 0 — без пуговок'),
       row('🎉 Праздник Воббленда: вещей нет — пуговки', num('wlBtn', R.wlBtn, D.wlBtn) + ' 🔘', 'цена вещи', '−1 — столько, сколько стоит праздничная вещь; когда у птички уже все вещи этого вида'),
@@ -849,7 +789,6 @@
       row('Пуговки в окошке без вещей', num('adventButtons', R.adventButtons, D.adventButtons) + ' 🔘', D.adventButtons),
       row(`Пуговки в особом пустом окошке (${d.special.join(', ')} декабря)`, num('adventSpecialButtons', R.adventSpecialButtons, D.adventSpecialButtons) + ' 🔘', D.adventSpecialButtons),
     ];
-    const chk = (k, l, note) => `<label class="adm-r-chk"><input type="checkbox" data-r="${k}"${R[k] ? ' checked' : ''}> ${l}${note ? ` <small class="be-note">${note}</small>` : ''}</label>`;
     main.innerHTML = `${autoCard(d.auto || [])}<details class="adm-fine"${sessionStorage.getItem('pp-fine') ? ' open' : ''}><summary>⚙️ Тонкая настройка — можно не трогать</summary><section class="adm-box"><h2>📜 Правила</h2>
       <p class="be-note">Здесь можно поменять пуговки, бейджи, рынок, адвент и ИИ-работы. Изменения действуют сразу после «Сохранить» (до минуты на всех страницах). Поле с жёлтой рамкой отличается от значения по умолчанию. Уже полученные бейджи и пуговки при изменениях не отнимаются; если снизить условие бейджа, птички, которые ему уже соответствуют, получат его при следующем заходе.</p>
       <p class="adm-r-bar"><button type="button" class="pill-btn pill-fill" id="adm-r-save">💾 Сохранить правила</button> <span class="be-note" id="adm-r-st"></span></p></section>
@@ -928,8 +867,7 @@
       ], 'Вход — кухня птички → кнопка 📖 (рецепты — worker/kitchen.js RECIPES)')}
       ${box('✉️ Уведомления из игр на почту', [
         row(`<label class="adm-r-chk"><input type="checkbox" data-r="mailGamesOn"${R.mailGamesOn ? ' checked' : ''}> Присылать уведомления из игр</label>`, '', 'вкл', 'только птичкам, которые включили «🎮 Уведомления из игр»; одно письмо-сводка в день: всё, что ждёт птичку в играх; и вообще не больше одного письма в день (рассылка, праздник, адвент); что не уместилось — завтра'),
-        row('🔥 Серия сгорит сегодня — серия от', num('mailStreakMin', R.mailStreakMin, D.mailStreakMin) + ' дн.', D.mailStreakMin + ' дн.', 'если сегодня ещё нет рисунка и сегодня не день свободы'),
-        row('🕖 Письмо из игр — с', num('mailGamesHour', R.mailGamesHour, D.mailGamesHour) + ' ч по Риге', D.mailGamesHour + ' ч', 'всё, что ждёт птичку (серия, огород, Титос), — одним письмом; уходит с этого часа до 23'),
+        row('🕖 Письмо из игр — с', num('mailGamesHour', R.mailGamesHour, D.mailGamesHour) + ' ч по Риге', D.mailGamesHour + ' ч', 'всё, что ждёт птичку (огород, Титос), — одним письмом; уходит с этого часа до 23'),
         row('🥕🌱 Огород — не чаще раза в', num('mailGardenDays', R.mailGardenDays, D.mailGardenDays) + ' дн.', D.mailGardenDays + ' дн.', 'урожай созрел или грядки сухие, а птичка не заходила больше суток'),
         row('🕵️ Титос ждёт — если птичка не заходила', num('mailTitosDays', R.mailTitosDays, D.mailTitosDays) + ' дн.', D.mailTitosDays + ' дн.', 'про каждое следующее дело — одно письмо'),
       ], 'Письма уходят сами раз в час, в пределах бесплатного лимита (90 в сутки вместе с остальными письмами). <a href="#mail">✉️ Письма →</a>')}
@@ -941,10 +879,6 @@
         row(`<label class="adm-r-chk"><input type="checkbox" data-r="avisOn"${R.avisOn ? ' checked' : ''}> Готовить утреннюю газету на норвежском</label>`, '', 'вкл', 'мир, Латвия, искусство за сутки — пересказ на A1–B2 с переводом слов; страница только для вас'),
         row('🕕 Выпуск готов — с', num('avisHour', R.avisHour, D.avisHour) + ' ч по Риге', D.avisHour + ' ч', 'выпуск уровня, выбранного последним; другие уровни пишутся по нажатию'),
       ], '<a href="/norsk/avis/">Открыть Morgenavis →</a>')}
-      ${box('🎓 «Школа Полли»', [
-        row('Диплом (печать у всех 12 уроков)', num('schoolDiplomaBtn', R.schoolDiplomaBtn, D.schoolDiplomaBtn) + ' 🔘', D.schoolDiplomaBtn + ' 🔘', 'один раз, когда вы ставите двенадцатую печать; 0 — без пуговок'),
-        row('Диплом курса туши (печать у всех 15 уроков)', num('inkDiplomaBtn', R.inkDiplomaBtn, D.inkDiplomaBtn) + ' 🔘', D.inkDiplomaBtn + ' 🔘', 'один раз, когда вы ставите пятнадцатую печать курса /ink/; 0 — без пуговок'),
-      ], '<a href="#school">🎓 Работы учеников →</a>')}
       ${box('💬 Чат «Поболтать с Алиной и Полли»', [
         row('Ступени 25 / 50 / 75 % ответов', num('achatStepBtn', R.achatStepBtn, D.achatStepBtn) + ' 🔘', D.achatStepBtn + ' 🔘', 'за каждую ступень отдельно у Алины и у Полли, один раз; «все ответы» — число в условиях бейджей «Знает Алину» / «Знает Полли» (сейчас ' + ((R.cond || {}).chatFull || 100) + '), за бейджи — пуговки бейджей; обе стороны — бейдж «Завсегдатай» и ноутбук PollyChat в сумку'),
       ], '<a href="#asks">📮 Вопросы из чата →</a>')}
@@ -987,31 +921,23 @@
         row('💼 Кабинет: задача Оффис Полли', num('homeOffice', R.homeOffice, D.homeOffice), D.homeOffice, '1 — «Ответ Совету городов»'),
       ], '0 — комната открыта сразу. Уже выполнившим условие раньше комната открыта сама.')}
       ${box('🎄 Адвент', advRows)}
-      ${box('🎨 Темы челленджа — подбор плана месяца', [
+      ${box('🗓 Темы месяца — подбор плана месяца', [
         row('Одна семья предметов (яблоко, корзина яблок…) — не ближе', num('chFamilyGap', R.chFamilyGap, D.chFamilyGap) + ' дн.', D.chFamilyGap + ' дн.', 'и никогда дважды в одном месяце'),
         row('В любые … дней подряд', num('chCatWindow', R.chCatWindow, D.chCatWindow) + ' дн.', D.chCatWindow + ' дн.', 'одна категория (еда, дом, птица…) — никогда два дня подряд'),
         row('… не меньше разных категорий', num('chCatMin', R.chCatMin, D.chCatMin) + ' шт.', D.chCatMin + ' шт.'),
         row('Колода сложности: простых · средних · сложных', num('chEasy', R.chEasy, D.chEasy, 1, 50) + ' · ' + num('chMid', R.chMid, D.chMid, 1, 50) + ' · ' + num('chHard', R.chHard, D.chHard, 1, 50), `${D.chEasy} · ${D.chMid} · ${D.chHard}`, 'на каждые (сумма) дней подряд; сложный — сцена, место, персонаж в действии'),
         row('Дней с предметами сезона', num('chSeasonDaysPct', R.chSeasonDaysPct, D.chSeasonDaysPct) + ' %', D.chSeasonDaysPct + ' %', '80 % — 5–6 дней в неделю'),
-      ], 'Действует на месяцы, которые ещё не созданы (следующий создаётся 20-го). Уже созданный месяц правится в ✍️ Публиковать → 🎨 Темы челленджа.')}
-      <section class="adm-box adm-rules"><h3>🤖 ИИ-работы</h3>${chk('aiStreak', 'Работа с пометкой 🤖 засчитывается в серию', '(выключить — такие дни не продлевают серию)')}<br>${chk('aiUpload', 'За работу с пометкой 🤖 дают пуговки за загрузку')}</section>
+      ], 'Действует на месяцы, которые ещё не созданы (следующий создаётся 20-го). Уже созданный месяц правится в ✍️ Публиковать → 🗓 Темы месяца.')}
       </details><details class="adm-fine"><summary>📖 Как всё устроено — простыми словами</summary><section class="adm-box adm-rules" id="adm-rules-all"></section></details>
       <section class="adm-danger"><h3>⚠️ Осторожно</h3><button type="button" class="pill-btn be-danger" id="adm-r-reset">↺ Вернуть все правила по умолчанию</button><p class="be-note">Все числа в тонкой настройке станут такими, как были сначала.</p></section>`;
     const fine = main.querySelector('.adm-fine'); fine.addEventListener('toggle', () => { try { fine.open ? sessionStorage.setItem('pp-fine', '1') : sessionStorage.removeItem('pp-fine'); } catch (e) {} });
     // полный свод правил — обычным текстом, с текущими числами
     const pc = n => n + ' 🔘';
     main.querySelector('#adm-rules-all').innerHTML = `
-      <h4>Челлендж</h4><ul>
-        <li>Каждый день — тема дня. Рисунок можно загрузить за завтра, сегодня, вчера и позавчера (одна работа на день; новая заменяет старую).</li>
-        <li>Раз в месяц — день ЭКСТРА (день свободы: своя тема или свой референс). Если в этот день ничего не загружено, серия не прерывается.</li>
-        <li>Темы на месяц подбираются сами (20-го — на следующий месяц): одна семья предметов — не ближе ${R.chFamilyGap} дней и никогда дважды в месяце; одна категория — не два дня подряд, в любые ${R.chCatWindow} дней — не меньше ${R.chCatMin} разных; сложность «колодой»: ${R.chEasy} простых, ${R.chMid} средних, ${R.chHard} сложный на ${R.chEasy + R.chMid + R.chHard} дней; ${R.chSeasonDaysPct} % дней — предметы сезона. Любой день можно поправить в «🎨 Темы челленджа».</li>
-        <li>Серия — сколько дней подряд есть рисунки; рекорд серии даёт уровни. ${R.aiStreak ? 'Работы с пометкой 🤖 тоже засчитываются в серию.' : 'Работы с пометкой 🤖 в серию <b>не</b> засчитываются.'}</li>
-        <li>Галочка «Ч/Б» — рисунок в чёрно-белом режиме (бейджи «Нарисовал(а) в Ч/Б» и «Мастер туши»).</li>
-        <li>Галочка 🤖 «ИИ-генерация» ставит значок робота на работе. Админ тоже может пометить работу 🤖 (голова робота в углу работы). На стене каждый выбирает: все работы, работы людей или работы роботов.</li>
-        <li>«★ Выбор Полли» — одна работа на всём сайте; ставит и снимает админ. Каждые 5 выборов — звезда на бейдже, 3 звезды (${d.goldPicks} выборов) — золотой ник. Если снять выбор, бейдж становится чёрно-белым, пуговки и счётчик остаются.</li>
-        <li>Админ может скрыть работу со стены и заблокировать птичку (её работы пропадают со стены).</li></ul>
+      <h4>Темы месяца</h4><ul>
+        <li>Темы на месяц подбираются сами (20-го — на следующий месяц): одна семья предметов — не ближе ${R.chFamilyGap} дней и никогда дважды в месяце; одна категория — не два дня подряд, в любые ${R.chCatWindow} дней — не меньше ${R.chCatMin} разных; сложность «колодой»: ${R.chEasy} простых, ${R.chMid} средних, ${R.chHard} сложный на ${R.chEasy + R.chMid + R.chHard} дней; ${R.chSeasonDaysPct} % дней — предметы сезона. Любой день можно поправить в «🗓 Темы месяца».</li></ul>
       <h4>Пуговки 🔘</h4><ul>
-        <li>Первый заход за сутки — ${pc(R.daily)}; рисунок — ${pc(R.upload)} (за день один раз)${R.aiUpload ? '' : ', за работу с 🤖 — 0'}; комментарий — ${pc(R.comment)} (первые ${R.commentsPerDay} в день); друг указал тебя при регистрации — ${pc(R.friend)}; «Выбор Полли» — ${pc(R.pick)}.</li>
+        <li>Первый заход за сутки — ${pc(R.daily)}; друг указал тебя при регистрации — ${pc(R.friend)}.</li>
         <li>Уровни: ${Object.keys(R.levels).map(k => `${LEVEL_RU[k]} (${k}) — ${R.levels[k]}`).join(', ')}.</li>
         <li>Бейджи: ${Object.keys(R.badges).map(k => `${BADGE_RU[k] || k} — ${R.badges[k]}`).join(', ')}. За каждый бейдж и уровень пуговки дают один раз.</li></ul>
       <h4>Птичий рынок</h4><ul>
@@ -1057,8 +983,7 @@
         <li>1–31 декабря, окошко открывается в свой день (по Риге); у всех одинаковые вещи. Прошедшие окошки видны всем, и гостям.</li>
         <li>Пропущенные окошки можно открыть ${R.adventLastJan ? `до ${R.adventLastJan} января` : 'только в декабре'}, даже если птичка зарегистрировалась позже.</li>
         <li>Окошко без вещей — ${pc(R.adventButtons)}, особое (${d.special.join(', ')}) — ${pc(R.adventSpecialButtons)}. Открыть ${R.cond.collector} окошек — бейдж «Коллекционер».</li></ul>
-      <h4>Комната птички</h4><ul><li>Вещи для комнаты — из сумки (покупки, подарки, адвент). Подарил вещь — она уходит из комнаты.</li></ul>
-      <h4>Блог</h4><ul><li>Комментарии: аноним («птица + номер») или под ником из челленджа. Комментарий со ссылкой ждёт проверки в кабинете.</li></ul>`;
+      <h4>Комната птички</h4><ul><li>Вещи для комнаты — из сумки (покупки, подарки, адвент). Подарил вещь — она уходит из комнаты.</li></ul>`;
     const st = main.querySelector('#adm-r-st');
     main.querySelector('#adm-r-save').onclick = async e => {
       const r = JSON.parse(JSON.stringify(R));
@@ -1566,9 +1491,25 @@
     });
   }
 
+  // ---------- 🔑 ключ Gemini (переводы, темы Substack для бота, газета); сервер — worker/media.js ----------
+  async function gemini() {
+    main.innerHTML = '<p class="be-note">Загрузка…</p>';
+    let d; try { d = await api('blog/admin/gemini-key'); } catch (e) { main.innerHTML = `<p class="be-note">${err(e)}</p>`; return; }
+    main.innerHTML = `<section class="adm-box"><h2>🔑 Ключ Gemini</h2>
+      <p>${d.connected ? `<b>Подключён ✓</b>${d.from === 'cloudflare' ? ' (из настроек Cloudflare)' : ''}` : '<b>Не подключён</b> — переводы и темы не работают.'}</p>
+      ${d.connected ? '<div class="adm-quick"><button type="button" class="pill-btn" id="gk-test">🔄 Проверить</button></div>' : ''}
+      <form class="adm-sec-f" id="gk-f"><input type="password" autocomplete="off" placeholder="Новый ключ" required><button class="pill-btn pill-fill">Сохранить</button></form>
+      <p class="be-note" id="gk-st" role="status"></p>
+      <p class="be-note">Новый ключ создаётся бесплатно: <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com ↗</a> → Create API key. Хранится на сервере, посетители его не видят.</p></section>`;
+    const st = main.querySelector('#gk-st');
+    const test = async body => { st.textContent = 'Проверяю…'; try { const r = await api('blog/admin/gemini-key?test=1', body); st.textContent = !r.test || String(r.test).startsWith('ERROR:') ? '⚠ Ключ не отвечает: ' + String(r.test || '').slice(6) : `✓ Работает: «${r.test}»`; } catch (e) { st.textContent = err(e); } };
+    const b = main.querySelector('#gk-test'); if (b) b.onclick = () => test();
+    main.querySelector('#gk-f').onsubmit = e => { e.preventDefault(); test({ key: e.target.querySelector('input').value.trim() }); };
+  }
+
   // ---------- копии сайта ----------
   const backupBox = () => `<section class="adm-box"><h2>💾 Копии сайта</h2>
-      <p class="be-note">Полная копия — два архива: данные (статьи, комментарии, челлендж, все картинки) и код сайта с GitHub. Автокопия кладёт их в ваш Google Drive каждый понедельник.</p>
+      <p class="be-note">Полная копия — два архива: данные (птички, рисунки, старые статьи, все картинки) и код сайта с GitHub. Автокопия кладёт их в ваш Google Drive каждый понедельник.</p>
       <div class="adm-quick"><button type="button" class="pill-btn pill-fill" data-bk="download">💾 Скачать полную копию</button>
         <button type="button" class="pill-btn" data-bk="auto">🔁 Автокопия в Google Drive</button>
 </div></section>

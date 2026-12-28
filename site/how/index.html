@@ -29,23 +29,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/fraunces.css?v=21446b03">
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&family=Caveat:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/v2.css?v=ff1ca636">
-<link rel="stylesheet" href="/assets/v2-acct.css?v=f9f748a5">
-<link rel="stylesheet" href="/assets/v2-shell.css?v=5c2b3fc2">
+<link rel="stylesheet" href="/assets/v2.css?v=f6d1af24">
+<link rel="stylesheet" href="/assets/v2-acct.css?v=4533dbc0">
+<link rel="stylesheet" href="/assets/v2-shell.css?v=13bb20f6">
 <link rel="stylesheet" href="/assets/mailbox.css?v=6e66acb4">
 <!-- шапка как на остальных страницах: вход, меню аватара, пуговки, корзина, колокольчик, поиск (стили — v2-acct.css из tools/v2_acct_css.py) -->
 <script>/* вход: /api/whoami сразу, параллельно с загрузкой скриптов — account.js возьмёт ответ (PPWhoP) */try{if(!/devdate=/.test(location.search)&&!sessionStorage.getItem('pp-devdate'))window.PPWhoP=fetch('/api/whoami',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){}</script>
 <script src="/assets/birds.js?v=80b4bed1" defer></script>
 <script src="/assets/room.js?v=21c77b67" defer></script>
 <script src="/assets/toast.js?v=93392a35" defer></script>
-<script src="/assets/day-card.js?v=afed8e91" defer></script>
+<script src="/assets/day-card.js?v=94556ed2" defer></script>
 <script src="/assets/hatch.js?v=6d36422a" defer></script>
 <script src="/assets/cart.js?v=5d81e85a" defer></script>
 <script src="/assets/account.js?v=4c58db06" defer></script>
-<script src="/assets/news.js?v=77ed546d" defer></script>
-<script src="/assets/search.js?v=fd80358d" defer></script>
+<script src="/assets/news.js?v=3e9e2fd4" defer></script>
+<script src="/assets/search.js?v=118a4df2" defer></script>
 <script src="/assets/emoji-art.js?v=6375cb5b" defer></script>
-<script src="/assets/v2.js?v=25aae834" defer></script>
+<script src="/assets/v2.js?v=b4eba2ef" defer></script>
 <script src="/assets/mailbox.js?v=273c163b" defer></script>
 <script src="/assets/polly.js?v=9e485c1b" defer></script>
 </head>
@@ -128,7 +128,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <div class="hw-hero-tx">
     <span class="k">a guide for the first five minutes</span>
     <h1>What is <em>this place</em>?</h1>
-    <p class="hw-lead">Pigeon Polly Art Lab is a quiet art studio and a tiny pixel world next door. Look at paintings and lessons for free — or hatch a bird, earn buttons and start living in the Lab.</p>
+    <p class="hw-lead">Pigeon Polly Art Lab is a quiet art studio and a tiny pixel world next door. Look at paintings, palettes and drawing prompts for free — or hatch a bird, earn buttons and start living in the Lab.</p>
     <p class="hw-free"><span>Free</span> · no sign-up to look around · buttons are earned, never bought</p>
     <div class="hw-ctas">
       <a class="btn pri" href="/flock/" data-how-join>Hatch my bird</a>
@@ -149,14 +149,13 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <article class="hw-door hw-door-draw">
       <span class="hw-door-ico" aria-hidden="true">✏️</span>
       <h2>Draw &amp; sketch</h2>
-      <p class="hw-door-lead">A daily theme, colour palettes and a guide to mixing them with your own paints, free lessons, and paintings with a story behind each one. No sign-in needed: pencil and paper are enough.</p>
+      <p class="hw-door-lead">Drawing prompts for the whole month, colour palettes, a guide to mixing them with your own paints, and paintings with a story behind each one. No sign-in needed: pencil and paper are enough.</p>
       <div class="hw-secs">
         <details class="hw-sec">
-          <summary><b>Daily Challenge</b><i>a theme a day, a timer and a streak</i><em aria-hidden="true">▾</em></summary>
+          <summary><b>Drawing prompts</b><i>a small theme for every day, to save or print</i><em aria-hidden="true">▾</em></summary>
           <div class="hw-sub">
-            <a href="/challenge/">Today’s theme</a>
-            <a href="/challenge/#sw-wall">The wall of drawings</a>
             <a href="/prompts/">Monthly prompts</a>
+            <a href="/drawing-prompt-generator/">Drawing prompt generator</a>
             <a href="/requests/">Draw this for me</a>
           </div>
         </details>
@@ -174,20 +173,10 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
           </div>
         </details>
         <details class="hw-sec">
-          <summary><b>Lessons</b><i>free video lessons to paint along with</i><em aria-hidden="true">▾</em></summary>
+          <summary><b>Books and letters</b><i>drawing guides, and notes from the studio on Substack</i><em aria-hidden="true">▾</em></summary>
           <div class="hw-sub">
-            <a href="/learn/">Free video lessons</a>
-            <a href="/polly-helps/">See the World Like an Artist</a>
-            <a href="/ink/">Ink: Sketching Without Fear</a>
             <a href="/books/">Books</a>
-            <a href="/learn/#free">Colouring pages</a>
-          </div>
-        </details>
-        <details class="hw-sec">
-          <summary><b>Journal</b><i>notes, news and process from the studio</i><em aria-hidden="true">▾</em></summary>
-          <div class="hw-sub">
-            <a href="/blog/">All articles</a>
-            <a href="/blog/?section=art-courier">Art Coo-rier</a>
+            <a href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Letters on Substack</a>
           </div>
         </details>
         <details class="hw-sec">
@@ -216,7 +205,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
           </div>
         </details>
       </div>
-      <div class="hw-door-cta"><a class="btn pri" href="/challenge/">Draw today’s theme</a></div>
+      <div class="hw-door-cta"><a class="btn pri" href="/prompts/">See this month’s prompts</a></div>
     </article>
     <article class="hw-door hw-door-play">
       <span class="hw-door-ico" aria-hidden="true">🎮</span>
@@ -297,7 +286,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <article class="hw-key">
       <span class="hw-ico" aria-hidden="true">🔘</span>
       <h3>Buttons</h3>
-      <p>The only money here — you cannot buy it. +3 for a daily visit, +10 for a drawing; games, the garden and Titos add more. Spend it at the market.</p>
+      <p>The only money here — you cannot buy it. +3 for a daily visit; games, the garden and Titos add more. Spend it at the market.</p>
     </article>
     <article class="hw-key">
       <span class="hw-ico" aria-hidden="true">🛍</span>
@@ -314,8 +303,8 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <li class="hw-stop">
       <div class="hw-stop-card">
         <h3>Look around first</h3>
-        <p>Lessons, palettes, colour mixing, projects and the challenge wall are all open without signing in.</p>
-        <a href="/learn/">Open the lessons →</a>
+        <p>Projects, palettes, colour mixing and drawing prompts are all open without signing in.</p>
+        <a href="/prints/">See the projects →</a>
       </div>
       <span class="hw-stop-n" aria-hidden="true">1</span>
     </li>
@@ -330,7 +319,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <li class="hw-stop">
       <div class="hw-stop-card">
         <h3>Earn the first buttons</h3>
-        <p>+3 for coming back today, +10 for a drawing; games, the garden and Titos add more.</p>
+        <p>+3 for coming back today; games, the garden and Titos add more.</p>
         <a href="/rain/">Play Button Rain →</a>
       </div>
       <span class="hw-stop-n" aria-hidden="true">3</span>
@@ -346,8 +335,8 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
     <li class="hw-stop">
       <div class="hw-stop-card">
         <h3>Come back tomorrow</h3>
-        <p>The daily card, the streak and new stock at the market; the bird waits if you skip.</p>
-        <a href="/challenge/">See today’s theme →</a>
+        <p>The daily card and new stock at the market; the bird waits if you skip.</p>
+        <a href="/bird/">Visit your bird →</a>
       </div>
       <span class="hw-stop-n" aria-hidden="true">5</span>
     </li>
@@ -359,12 +348,12 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <dl class="hw-dl">
     <div><dt><a href="/bird/">Bird</a></dt><dd>Your pixel pigeon. Polly is the painted character from the paintings and books; your bird is a small pixel cousin from the same world.</dd></div>
     <div><dt><a href="/flock/">Flock</a></dt><dd>All the birds live on one wall: <a href="/flock/">the Flock</a>. Visit someone’s room and leave a feather.</dd></div>
-    <div><dt>Buttons</dt><dd>The site money. Earned for being here, drawing and playing; never bought with a card.</dd></div>
+    <div><dt>Buttons</dt><dd>The site money. Earned for being here and playing; never bought with a card.</dd></div>
     <div><dt><a href="/shop/">Bird market</a></dt><dd>The shop for your bird and its room. Nothing is posted: everything is pixel, and it stays on the site.</dd></div>
     <div><dt><a href="/bird/#bag">Bag</a></dt><dd>Where bought and gifted things wait. From the bag they go onto the bird or into the room.</dd></div>
     <div><dt><a href="/bird/#room">Room</a></dt><dd>The bird’s pixel room: wallpaper, floor, a view from the window, curtains, furniture, decorations. There are six rooms in the house; some open a little later.</dd></div>
     <div><dt><a href="/garden/">Garden</a></dt><dd>Behind the house. Plant seeds, water every day, catch bugs and sell the harvest for buttons.</dd></div>
-    <div><dt><a href="/challenge/">Daily challenge</a></dt><dd>A new theme every day: draw it, upload it and see it on the wall. A drawing a day keeps the streak alive.</dd></div>
+    <div><dt><a href="/prompts/">Drawing prompts</a></dt><dd>A small theme for every day of the month, with three colours each. Save the list to your phone or print it.</dd></div>
     <div><dt><a href="/color-mixing/">Colour mixing</a></dt><dd>Pick a colour and the paints you own: the page counts which ones to mix and how much of each. Recipes come from real pigments.</dd></div>
     <div><dt><a href="/prints/">Projects</a></dt><dd>Paintings with their own page: a story, photos of the process, sometimes a game, sometimes a file to print at home.</dd></div>
     <div><dt><a href="/shop/#cards">Cards</a></dt><dd>Collectible pixel cards. Each exists in a single copy on the whole site, so the one in your bag is the only one like it.</dd></div>
@@ -375,12 +364,12 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 <section data-ppb="how.6" class="hw-qa"><div class="w">
   <div class="hw-h"><span class="k">honest answers</span><h2>If you’re wondering…</h2></div>
   <div class="hw-faq">
-    <details><summary>Do I have to sign in?</summary><p>No. Lessons, the journal, palettes, colour mixing, projects, calendars, wallpapers and the challenge wall are open to everyone. A bird and postcards need a sign-in: Google, or an email and a password. Both are free.</p></details>
-    <details><summary>Is it really free?</summary><p>Almost everything is. Lessons, palettes, games and your bird cost nothing, and buttons cannot be bought. Only some files to print and my books cost money: each project page shows where to get them.</p></details>
+    <details><summary>Do I have to sign in?</summary><p>No. Projects, palettes, colour mixing, drawing prompts, calendars and wallpapers are open to everyone. A bird and postcards need a sign-in: Google, or an email and a password. Both are free.</p></details>
+    <details><summary>Is it really free?</summary><p>Almost everything is. Palettes, drawing prompts, games and your bird cost nothing, and buttons cannot be bought. Only some files to print and my books cost money: each project page shows where to get them.</p></details>
     <details><summary>Will a parcel arrive?</summary><p>No. The bird market is a pixel shop: hats, furniture and cards for your bird. Paintings from the projects are files you download and print yourself.</p></details>
     <details><summary>Will you write to me?</summary><p>Only if you want it. Letters from the Lab (news, garden reminders, a new case) have their own switches in your profile, and you can turn them off at any time.</p></details>
-    <details><summary>What if I skip a week?</summary><p>Nothing disappears. The bird waits, the garden may need water, the streak starts again from one — the buttons you earned don’t disappear on their own.</p></details>
-    <details><summary>How much time does it take?</summary><p>Two minutes for a daily visit, five to fifteen for a drawing. There is no timer and nothing to lose.</p></details>
+    <details><summary>What if I skip a week?</summary><p>Nothing disappears. The bird waits, the garden may need water — the buttons you earned don’t disappear on their own.</p></details>
+    <details><summary>How much time does it take?</summary><p>Two minutes for a daily visit, five to fifteen for a small drawing from the list. There is no timer and nothing to lose.</p></details>
   </div>
 </div></section>
 
@@ -390,7 +379,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
   <p>Start with a drawing or with a bird. Both are free, and neither is in a hurry.</p>
   <div class="hw-ctas">
     <a class="btn pri" href="/flock/" data-how-join>Hatch my bird</a>
-    <a class="btn" href="/learn/">Start with a free lesson</a>
+    <a class="btn" href="/prompts/">Start with a drawing prompt</a>
   </div>
 </div></section>
 <script>
@@ -409,17 +398,17 @@ addEventListener('pageshow',function(e){if(e.persisted)hide()});
 <footer class="ft2 ft3"><div class="w">
   <!-- подвал: все страницы сайта по разделам (11.11, просьба Алины); подписи — ключи data-f>…< в content/i18n -->
   <div class="cols">
-    <div class="intro"><h4>Pigeon Polly <em>Art Lab</em></h4><p>Watercolour and ink lessons, creative guides and a small world of painted characters, made in Riga.</p>
+    <div class="intro"><h4>Pigeon Polly <em>Art Lab</em></h4><p>Art projects, creative guides and a small world of painted characters, made in Riga.</p>
       <a class="ft-how" href="/how/" data-f>New here? How it works →</a>
       <a class="ft-rev" href="https://g.page/r/CWlqiO2C3xVVEBM/review" target="_blank" rel="noopener" data-f><span class="ft-stars" aria-hidden="true">★★★★★</span>Enjoyed it?<br>Leave a Google review</a>
       <div class="soc"><a href="https://www.patreon.com/cw/pigeon_polly" target="_blank" rel="noopener">Patreon</a><a href="https://www.instagram.com/pigeonpolly" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@pigeonpolly" target="_blank" rel="noopener">TikTok</a><a href="https://www.pinterest.com/pigeonpollyart/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.facebook.com/profile.php?id=61596806348947" target="_blank" rel="noopener">Facebook</a><a href="https://pigeonpolly.substack.com/" target="_blank" rel="noopener">Substack</a></div>
       <a class="ft-friend" href="https://libertas.study/" target="_blank" rel="noopener" data-f><span>Our friends:</span><img src="/images/train/libertas.png" alt="Libertas.study" width="86" height="35" loading="lazy"></a></div>
-    <div><h4 data-f>Learn</h4><a href="/learn/" data-f>Lessons</a><a href="/challenge/" data-f>Daily Challenge</a><a href="/prompts/" data-f>Monthly drawing prompts</a><a href="/drawing-prompt-generator/" data-f>Drawing prompt generator</a><a href="/books/" data-f>Books</a><a href="/blog/" data-f>Journal</a><a href="/freebies/" data-f>Freebies</a><a href="/palettes/" data-f>Palettes</a><a href="/color-mixing/" data-f>Colour mixing</a><a href="/polly-helps/" data-f>See the World Like an Artist</a></div>
+    <div><h4 data-f>Draw</h4><a href="/prompts/" data-f>Monthly drawing prompts</a><a href="/drawing-prompt-generator/" data-f>Drawing prompt generator</a><a href="/books/" data-f>Books</a><a href="/freebies/" data-f>Freebies</a><a href="/palettes/" data-f>Palettes</a><a href="/color-mixing/" data-f>Colour mixing</a></div>
     <div><h4 data-f>Games</h4><a href="/games/" data-f>All games</a><a href="/shop/" data-f>Bird market</a><a href="/advent/" data-f>Advent calendar</a><a href="/rain/" data-f>Button Rain</a><a href="/potions/" data-f>Potion Lab</a><a href="/pancakes/" data-f>Polly’s Pancakes</a><a href="/train/" data-f>Polly’s Train</a><a href="/titos/" data-f>Detective Titos</a><a href="/shift/" data-f>Shift with Polly</a><a href="/polly-office/" data-f>Polly’s Office</a><a href="/wobbleland/" data-f>Wobbleland</a><a href="/ask-polly/" data-f>Ask Polly 🌙</a></div>
-    <div><h4 data-f>The Flock</h4><a href="/flock/" data-f>All birds</a><a href="/flock/news/" data-f>Flock news</a><a href="/challenge/#sw-wall" data-f>Flock drawings</a><a href="/requests/" data-f>Draw this for me</a><a href="/garden/" data-f>Bird garden</a></div>
+    <div><h4 data-f>The Flock</h4><a href="/flock/" data-f>All birds</a><a href="/flock/news/" data-f>Flock news</a><a href="/requests/" data-f>Draw this for me</a><a href="/garden/" data-f>Bird garden</a></div>
     <div><h4 data-f>Alina</h4><a href="/sketchbook/" data-f>Sketchbook</a><a href="/about-me/" data-f>About me</a><a href="/on-walls-and-pages/" data-f>On Walls &amp; Pages</a><a href="/projects/" data-f>Learning &amp; AI</a><a href="/work-with-me/" data-f>Work with me</a><a href="/art-pill/" data-f>Art-Pill by Polly</a><a href="https://lv.linkedin.com/in/otkinska" target="_blank" rel="noopener" data-f>LinkedIn</a><a href="https://www.amazon.com/stores/Alina-Otkinska/author/B0FTMCBTQJ" target="_blank" rel="noopener" data-f>Amazon</a></div>
   </div>
-  <div class="bt"><span>© 2026 Alina Otkinska · Pigeon Polly Art Lab · Riga</span><span class="ver" data-ver="374">v374 · 28.12 07:55</span><span><a href="/privacy/">Privacy</a></span></div>
+  <div class="bt"><span>© 2026 Alina Otkinska · Pigeon Polly Art Lab · Riga</span><span class="ver" data-ver="376">v376 · 28.12 13:14</span><span><a href="/privacy/">Privacy</a></span></div>
 </div></footer>
 </body>
 </html>

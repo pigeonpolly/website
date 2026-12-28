@@ -19,9 +19,9 @@ export const MAIL_ALTER = ['ALTER TABLE users ADD COLUMN mail_games INTEGER DEFA
   "ALTER TABLE users ADD COLUMN mail_day TEXT DEFAULT ''", // день (по Риге) последнего письма: больше одного письма в день птичке нельзя (решение Алины) — mailFree/mailSent
   'ALTER TABLE users ADD COLUMN mail_g_at INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN mail_g_garden INTEGER DEFAULT 0', 'ALTER TABLE users ADD COLUMN mail_g_titos INTEGER DEFAULT 0', "ALTER TABLE users ADD COLUMN mail_g_streak TEXT DEFAULT ''"];
 // числа уведомлений из игр — в «📜 Правилах» (кабинет → Все правила → ✉️ Уведомления из игр)
-export const MAIL_RULES = { mailGamesOn: true, mailStreakMin: 3, mailGamesHour: 19, mailGardenDays: 3, mailTitosDays: 4 };
-export const MAIL_RANGE = { mailStreakMin: [1, 365], mailGamesHour: [8, 22], mailGardenDays: [1, 30], mailTitosDays: [1, 60] };
-export const MAIL_INT = ['mailStreakMin', 'mailGamesHour', 'mailGardenDays', 'mailTitosDays'];
+export const MAIL_RULES = { mailGamesOn: true, mailGamesHour: 19, mailGardenDays: 3, mailTitosDays: 4 };
+export const MAIL_RANGE = { mailGamesHour: [8, 22], mailGardenDays: [1, 30], mailTitosDays: [1, 60] };
+export const MAIL_INT = ['mailGamesHour', 'mailGardenDays', 'mailTitosDays'];
 export const MAIL_DAY_MAX = 90, MAIL_BATCH = 30;
 const LATER = 30 * 86400, SITE = 'https://www.pigeonpolly.com', REPLY = 'lina.otkinska@gmail.com'; // ответы на письма — Алине
 const now = () => Math.floor(Date.now() / 1000);
@@ -67,20 +67,13 @@ async function sendOne(env, h, u, cat, L) {
 // ---------- уведомления из игр (вид games) ----------
 // Одно письмо-сводка в день: всё, что сейчас ждёт птичку в играх, — в одном письме (решение Алины). Раз в час с mailGamesHour по Риге до 23,
 // только с согласием mail_games = 1 и если сегодня птичке ещё не было никакого письма (mail_day). Пункты сводки:
-// 🔥 серия челленджа ≥ mailStreakMin дней сгорит сегодня (сегодня ещё нет рисунка и не день свободы);
 // 🥕/🌱 огород: созрел урожай или грядки сухие — птичка не заходила больше суток, этот пункт — не чаще раза в mailGardenDays дней;
 // 🕵️ Титос: следующее дело ждёт, а птичка не заходила mailTitosDays дней — один раз на каждое дело.
-// Новый пункт = запрос кандидатов в mailGamesCron (items) + строки en/ru/lv в ITEM. h.streakRisk(uid) → {current, risk} (worker/index.js), h.rules() → RULES.
-const ruN = (n, f) => f[n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2];
+// Новый пункт = запрос кандидатов в mailGamesCron (items) + строки en/ru/lv в ITEM. h.rules() → RULES.
 const pageUrl = (L, path, kind) => `${SITE}${pre(L)}${path}?utm_source=email&utm_campaign=game-${kind}`;
 const parseJ = (s, d) => { try { return JSON.parse(s) || d; } catch (e) { return d; } };
 // пункт сводки: [короткое для темы, абзац письма]
 const ITEM = {
-  streak: (L, x) => ({
-    en: [`your ${x.n}-day streak`, `🔥 Your ${x.n}-day drawing streak ends tonight — today’s theme is still waiting. Even a quick 10-minute sketch keeps it going.\n${pageUrl(L, '/challenge/', 'streak')}`],
-    ru: [`серия ${x.n} ${ruN(x.n, ['день', 'дня', 'дней'])}`, `🔥 Серия из ${x.n} ${ruN(x.n, ['дня', 'дней', 'дней'])} с рисунком сгорит сегодня — а тема дня ещё ждёт. Хватит даже быстрого скетча на 10 минут.\n${pageUrl(L, '/challenge/', 'streak')}`],
-    lv: [`${x.n} dienu sērija`, `🔥 Tava ${x.n} dienu zīmēšanas sērija beigsies šovakar — dienas tēma vēl gaida. Pietiks pat ar ātru 10 minūšu skici.\n${pageUrl(L, '/challenge/', 'streak')}`],
-  }[L]),
   garden: (L, x) => ({
     en: [x.ripe ? 'harvest' : 'garden', x.ripe ? `🥕 Something has grown in your garden — come and pick it. The harvest sells for buttons 🔘.${x.dry ? ' And some beds are dry: plants only grow in wet soil.' : ''}\n${pageUrl(L, '/garden/', 'ripe')}` : `🌱 The beds in your garden are dry, and plants only grow in wet soil. One watering is enough for today.\n${pageUrl(L, '/garden/', 'dry')}`],
     ru: [x.ripe ? 'урожай' : 'огород', x.ripe ? `🥕 В огороде что-то выросло — приходи собрать. Урожай можно продать за пуговки 🔘.${x.dry ? ' А некоторые грядки высохли: растения растут только во влажной земле.' : ''}\n${pageUrl(L, '/garden/', 'ripe')}` : `🌱 Грядки в огороде высохли, а растения растут только во влажной земле. Одного полива на сегодня хватит.\n${pageUrl(L, '/garden/', 'dry')}`],
@@ -97,7 +90,7 @@ const DIGEST = {
   hi: { en: n => `Hi, ${n}!`, ru: n => `Привет, ${n}!`, lv: n => `Sveiki, ${n}!` },
   bye: { en: 'Polly 🐦', ru: 'Полли 🐦', lv: 'Pollijs 🐦' },
 };
-const ORDER = ['streak', 'garden', 'titos'];
+const ORDER = ['garden', 'titos'];
 
 export async function mailGamesCron(env, h) {
   const R = h.rules();
@@ -106,18 +99,11 @@ export async function mailGamesCron(env, h) {
   if (hour < R.mailGamesHour || hour >= 23) return;
   let left = Math.min(MAIL_BATCH, MAIL_DAY_MAX - await usedToday(h)), n = 0;
   if (left <= 0) return;
-  const t = now(), ms = Date.now(), day = new Date().toISOString().slice(0, 10), riga = h.rigaDay();
+  const t = now(), ms = Date.now(), riga = h.rigaDay();
   const base = `u.mail_games = 1 AND u.email IS NOT NULL AND u.email != '' AND u.banned = 0 AND u.nick IS NOT NULL AND u.nick != '' AND COALESCE(u.mail_day, '') != '${riga}'`; // одно письмо в день — любое
-  const birds = new Map(); // id → {u, items: {streak, garden, titos}}
+  const birds = new Map(); // id → {u, items: {garden, titos}}
   const add = (u, k, x) => { const b = birds.get(u.id) || { u, items: {} }; b.items[k] = x; birds.set(u.id, b); };
 
-  // 🔥 серия сгорит сегодня
-  for (const u of (await env.DB.prepare(`SELECT u.id, u.email, u.nick, u.mail_lang FROM users u WHERE ${base} AND COALESCE(u.mail_g_streak, '') != ?
-    AND EXISTS (SELECT 1 FROM posts p WHERE p.user_id = u.id AND p.day >= ?) AND NOT EXISTS (SELECT 1 FROM posts p WHERE p.user_id = u.id AND p.day >= ?) LIMIT 100`)
-    .bind(day, new Date(ms - 3 * 864e5).toISOString().slice(0, 10), day).all()).results) {
-    const s = await h.streakRisk(u.id);
-    if (s.risk && s.current >= R.mailStreakMin) add(u, 'streak', { n: s.current });
-  }
   // 🥕 / 🌱 огород
   const wetH = R.gardenWetH || 24;
   for (const u of (await env.DB.prepare(`SELECT u.id, u.email, u.nick, u.mail_lang, g.beds FROM users u JOIN garden g ON g.user_id = u.id WHERE ${base}
@@ -146,7 +132,6 @@ export async function mailGamesCron(env, h) {
     const r = await sendOne(env, h, u, 'games', { [L]: { s: subject, t: text }, en: { s: subject, t: text } });
     if (!r.ok) break; // лимит Resend или ошибка — через час
     const set = ['mail_g_at = ?', 'mail_day = ?'], vals = [t, riga];
-    if (items.streak) { set.push('mail_g_streak = ?'); vals.push(day); }
     if (items.garden) { set.push('mail_g_garden = ?'); vals.push(t); }
     if (items.titos) { set.push('mail_g_titos = ?'); vals.push(items.titos.n); }
     await env.DB.prepare(`UPDATE users SET ${set.join(', ')} WHERE id = ?`).bind(...vals, u.id).run();

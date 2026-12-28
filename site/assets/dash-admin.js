@@ -291,7 +291,7 @@
       <p class="dh-note">${depthNote(d.depth)}</p>` : (isArt ? '<p class="dh-empty">Чтений этой статьи за период пока нет.</p>' : '');
     const first = isArt && d.first ? `<h4>Первые 7 дней <i>${d.typical ? 'пунктир — обычная статья' : ''}</i></h4>${lineSvg(d.first, d.typical, { h: 80, w: 300, tips: d.first.map((v, i) => `день ${i + 1}: ${v} чел.${d.typical ? ` (обычно ${d.typical[i]})` : ''}`), label: 'Первые 7 дней' })}` : '';
     const nextRows = [...(d.next || []).slice(0, 6).map(x => ({ k: x.label, n: x.n })), { k: 'ушли с сайта', n: d.left, off: 1 }];
-    return `<section class="dh-card dh-det"><h3><span>${esc(name)}</span>${isArt ? ` <a class="dh-link" href="/ru/blog/${esc(key)}/" target="_blank">открыть ↗</a>` : ''}</h3>
+    return `<section class="dh-card dh-det"><h3><span>${esc(name)}</span></h3>
       <div class="dh-mstats">${top.map(([l, v]) => `<div><small>${l}</small><b>${v}</b></div>`).join('')}</div>
       <h4>По дням</h4>${lineSvg(all, null, { h: 70, w: 400, label: 'Люди по дням' })}
       ${depth}
