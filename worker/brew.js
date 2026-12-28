@@ -6,7 +6,7 @@
 
 export const BREW_TABLES = [
   // brews — варок с последней мойки котла; dirt — сколько грязи набралось (неудачи и редкие зелья — больше); shelves — купленные полки (+brewShelfSlots мест каждая)
-  // larisa — до какого времени (мс) крыса Лариса моет котёл сама; migrated — 1, когда старая Зельеварня перенесена
+  // larisa — до какого времени (с, как now()) крыса Лариса моет котёл сама; migrated — 1, когда старая Зельеварня перенесена
   'CREATE TABLE IF NOT EXISTS brew_state (user_id INTEGER PRIMARY KEY, xp INTEGER DEFAULT 0, brews INTEGER DEFAULT 0, dirt INTEGER DEFAULT 0, shelves INTEGER DEFAULT 0, larisa INTEGER DEFAULT 0, migrated INTEGER DEFAULT 0, created_at INTEGER)',
   // книга: recipe — канонический рецепт «ing×n>ing×n» (порядок важен) или 'old:<combo>' из старой Зельеварни; rarity 0 — не получилось, 1…5 — обычное…легендарное
   'CREATE TABLE IF NOT EXISTS brew_book (user_id INTEGER NOT NULL, recipe TEXT NOT NULL, rarity INTEGER NOT NULL, n INTEGER DEFAULT 1, created_at INTEGER, PRIMARY KEY (user_id, recipe))',
@@ -102,8 +102,8 @@ export function brewResult(c, ctx) {
   const el = c.map(x => ORDER[ELEM[x[0]] || 'e']);
   const laws = [];
   // порядок стихий: всё по подъёму (и хотя бы две разные) — гармония; вода сразу после огня или огонь после воды — шипит
-  const harmony = new Set(el).size >= 2 && el.every((v, i) => !i || v >= el[i - 1]);
   const hiss = el.some((v, i) => i && ((v === 3 && el[i - 1] === 1) || (v === 1 && el[i - 1] === 3)));
+  const harmony = !hiss && new Set(el).size >= 2 && el.every((v, i) => !i || v >= el[i - 1]);
   const sw = c.map(x => ctx.sweet.has(x[0])), firstSweet = sw.indexOf(true);
   const sweetEnd = firstSweet > 0 && sw.slice(firstSweet).every(Boolean); // сладкое — только в конце
   const sweetFirst = sw[0] && sw.some(v => !v); // сладкое в начале — пригорает
@@ -171,7 +171,7 @@ export async function brewApi(req, env, url, h) {
     const canon = canonStr(c);
     const was = await env.DB.prepare('SELECT rarity, n FROM brew_book WHERE user_id = ? AND recipe = ?').bind(u.id, canon).first();
     if (was && !b.confirm) return h.json({ known: true, recipe: canon, rarity: was.rarity, n: was.n });
-    const res = brewResult(c, { R, season: h.season(), night: (x => x < 7 || x >= 20)(riga(t)), moon: fullMoon(t), sweet: h.sweet, ingSeason: h.ingSeason, fails: s.fails || 0 });
+    const res = brewResult(c, { R, season: h.season(), night: (x => x < 7 || x >= 20)(riga(Date.now())), moon: fullMoon(Date.now()), sweet: h.sweet, ingSeason: h.ingSeason, fails: s.fails || 0 });
     const ok = res.rarity > 0, fresh = ok && (!was || was.rarity === 0);
     // шкаф: новое место нужно, только если зелье вышло и такого ещё нет на полке
     if (ok) {
@@ -226,7 +226,7 @@ export async function brewApi(req, env, url, h) {
   }
   if (route === 'larisa') {
     if (lv.level < R.brewLarisaLevel) return BAD(h, 'level', { level: R.brewLarisaLevel });
-    const price = R.brewLarisaPrice, until = Math.max(t, s.larisa || 0) + R.brewLarisaDays * 864e5;
+    const price = R.brewLarisaPrice, until = Math.max(t, s.larisa || 0) + R.brewLarisaDays * 86400; // now() — в секундах
     const r = await env.DB.prepare('UPDATE brew_state SET larisa = ?, brews = 0, dirt = 0 WHERE user_id = ? AND larisa = ?').bind(until, u.id, s.larisa || 0).run();
     if (!r.meta.changes) return BAD(h, 'busy');
     if (!(await pay(price, 'larisa:' + t))) { await env.DB.prepare('UPDATE brew_state SET larisa = ? WHERE user_id = ? AND larisa = ?').bind(s.larisa || 0, u.id, until).run(); return h.json({ error: 'poor', price }, 402); }
