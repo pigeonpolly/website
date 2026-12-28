@@ -2,7 +2,7 @@
 
 _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TABLE / ALTER TABLE и обращений к meta в worker/*.js. Руками не править._
 
-## Таблицы (84)
+## Таблицы (85)
 
 Обозначения: PK — первичный ключ, nn — NOT NULL, =x — DEFAULT x; «+» — столбцы, добавленные ALTER TABLE.
 
@@ -21,10 +21,11 @@ _Собрано скриптом `python3 tools/docs/build_db.py` из CREATE TA
 - **avis** (worker/avis.js): `day` text nn, `level` text nn, `data` text nn, `created_at` int; PRIMARY KEY (day, level)
 - **avis_tr** (worker/avis.js): `k` text PK, `no` text, `ru` text nn, `at` int
 - **avis_ru** (worker/avis.js): `h` text PK, `data` text nn, `at` int
-- **brew_state** (worker/brew.js): `user_id` int PK, `xp` int =0, `brews` int =0, `dirt` int =0, `shelves` int =0, `larisa` int =0, `migrated` int =0, `created_at` int; + `fails` int =0']
+- **brew_map** (worker/brew-map.js): `user_id` int nn, `zone` text nn, `ing` text, `n` int =0, `btn` int =0, `created_at` int; PRIMARY KEY (user_id, zone)
+- **brew_state** (worker/brew.js): `user_id` int PK, `xp` int =0, `brews` int =0, `dirt` int =0, `shelves` int =0, `larisa` int =0, `migrated` int =0, `created_at` int; + `fails` int =0
 - **brew_book** (worker/brew.js): `user_id` int nn, `recipe` text nn, `rarity` int nn, `n` int =1, `created_at` int; PRIMARY KEY (user_id, recipe)
 - **brew_shelf** (worker/brew.js): `user_id` int nn, `recipe` text nn, `rarity` int nn, `n` int =1, `updated_at` int; PRIMARY KEY (user_id, recipe)
-- **brew_market** (worker/brew.js): `id` int PK auto, `seller_id` int nn, `recipe` text nn, `rarity` int nn, `price` int nn, `created_at` int, `sold_at` int, `buyer` text
+- **brew_market** (worker/brew.js): `id` int PK auto, `seller_id` int nn, `recipe` text nn, `rarity` int nn, `price` int nn, `created_at` int, `sold_at` int, `buyer` text; + `day` text
 - **brew_drop** (worker/brew.js): `user_id` int nn, `ref` text nn, `ing` text nn, `day` text, `created_at` int; PRIMARY KEY (user_id, ref)
 - **cards** (worker/cards.js): `id` int PK auto, `n` int UNIQUE nn, `collection` text nn ='', `rarity` text nn ='common', `price` int =0, `img` text, `hidden` int =0, `src_lang` text ='ru', `t_en` text ='', `t_ru` text ='', `t_lv` text ='', `d_en` text ='', `d_ru` text ='', `d_lv` text ='', `stats` text ='[]', `game` text, `created_at` int, `updated_at` int
 - **card_sets** (worker/cards.js): `slug` text PK, `en` text ='', `ru` text ='', `lv` text ='', `src_lang` text ='ru', `created_at` int

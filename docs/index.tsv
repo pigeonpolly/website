@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 537, страниц 67, маршрутов 181, таблиц 84, ключей meta 82, имён 6454, разделов доков 280
+# файлов 545, страниц 67, маршрутов 182, таблиц 85, ключей meta 82, имён 6547, разделов доков 283
 file	build.py	build.py	0	938 строк, 68 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -61,18 +61,18 @@ file	docs/artpill.md	docs/artpill.md	0	66 строк, 12 КБ
 file	docs/basics.md	docs/basics.md	0	48 строк, 10 КБ
 file	docs/bird.md	docs/bird.md	0	125 строк, 68 КБ
 file	docs/blog.md	docs/blog.md	0	7 строк, 1 КБ
-file	docs/brew.md	docs/brew.md	0	122 строк, 17 КБ
+file	docs/brew.md	docs/brew.md	0	145 строк, 26 КБ
 file	docs/cards.md	docs/cards.md	0	104 строк, 20 КБ
 file	docs/challenge.md	docs/challenge.md	0	116 строк, 46 КБ
 file	docs/coloring.md	docs/coloring.md	0	4 строк, 1 КБ
-file	docs/db.md	docs/db.md	0	179 строк, 18 КБ
+file	docs/db.md	docs/db.md	0	180 строк, 18 КБ
 file	docs/flock.md	docs/flock.md	0	35 строк, 16 КБ
 file	docs/freebies.md	docs/freebies.md	0	31 строк, 14 КБ
 file	docs/games.md	docs/games.md	0	100 строк, 40 КБ
 file	docs/growth.md	docs/growth.md	0	195 строк, 54 КБ
 file	docs/history.md	docs/history.md	0	105 строк, 25 КБ
 file	docs/index.md	docs/index.md	0	44 строк, 5 КБ
-file	docs/map.md	docs/map.md	0	466 строк, 90 КБ
+file	docs/map.md	docs/map.md	0	473 строк, 91 КБ
 file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/norsk-post.md	docs/norsk-post.md	0	34 строк, 8 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
@@ -92,7 +92,7 @@ file	site/assets/about-admin.js	site/assets/about-admin.js	0	47 строк, 6 К
 file	site/assets/about-desk.js	site/assets/about-desk.js	0	738 строк, 52 КБ
 file	site/assets/account.js	site/assets/account.js	0	435 строк, 43 КБ
 file	site/assets/admin-v2.css	site/assets/admin-v2.css	0	337 строк, 33 КБ
-file	site/assets/admin.js	site/assets/admin.js	0	1553 строк, 233 КБ
+file	site/assets/admin.js	site/assets/admin.js	0	1563 строк, 237 КБ
 file	site/assets/advent-admin.js	site/assets/advent-admin.js	0	398 строк, 31 КБ
 file	site/assets/advent.css	site/assets/advent.css	0	303 строк, 28 КБ
 file	site/assets/advent.js	site/assets/advent.js	0	234 строк, 18 КБ
@@ -105,13 +105,18 @@ file	site/assets/backup.js	site/assets/backup.js	0	159 строк, 14 КБ
 file	site/assets/bird-card.js	site/assets/bird-card.js	0	140 строк, 14 КБ
 file	site/assets/birds.js	site/assets/birds.js	0	512 строк, 57 КБ
 file	site/assets/brew-bird.js	site/assets/brew-bird.js	0	206 строк, 17 КБ
-file	site/assets/brew-book.js	site/assets/brew-book.js	0	107 строк, 10 КБ
+file	site/assets/brew-book.js	site/assets/brew-book.js	0	110 строк, 11 КБ
 file	site/assets/brew-cauldron.js	site/assets/brew-cauldron.js	0	338 строк, 33 КБ
 file	site/assets/brew-games.js	site/assets/brew-games.js	0	179 строк, 18 КБ
 file	site/assets/brew-icons.js	site/assets/brew-icons.js	0	165 строк, 26 КБ
+file	site/assets/brew-map-data.js	site/assets/brew-map-data.js	0	2 строк, 21 КБ
+file	site/assets/brew-map.js	site/assets/brew-map.js	0	348 строк, 30 КБ
+file	site/assets/brew-market.js	site/assets/brew-market.js	0	269 строк, 24 КБ
 file	site/assets/brew-music.js	site/assets/brew-music.js	0	235 строк, 17 КБ
 file	site/assets/brew-pix.js	site/assets/brew-pix.js	0	96 строк, 7 КБ
 file	site/assets/brew-room.js	site/assets/brew-room.js	0	330 строк, 31 КБ
+file	site/assets/brew-skin.css	site/assets/brew-skin.css	0	109 строк, 11 КБ
+file	site/assets/brew-skin.js	site/assets/brew-skin.js	0	163 строк, 13 КБ
 file	site/assets/brew.css	site/assets/brew.css	0	43 строк, 4 КБ
 file	site/assets/broadcast-admin.js	site/assets/broadcast-admin.js	0	125 строк, 14 КБ
 file	site/assets/cabinet.js	site/assets/cabinet.js	0	139 строк, 13 КБ
@@ -132,7 +137,7 @@ file	site/assets/dish-chip.js	site/assets/dish-chip.js	0	50 строк, 5 КБ
 file	site/assets/emoji-art.js	site/assets/emoji-art.js	0	693 строк, 139 КБ
 file	site/assets/extra-palettes.js	site/assets/extra-palettes.js	0	2 строк, 86 КБ · СОБРАН, руками не править
 file	site/assets/feathers.js	site/assets/feathers.js	0	55 строк, 5 КБ
-file	site/assets/flock-list.js	site/assets/flock-list.js	0	102 строк, 8 КБ
+file	site/assets/flock-list.js	site/assets/flock-list.js	0	104 строк, 8 КБ
 file	site/assets/flock-news.js	site/assets/flock-news.js	0	153 строк, 20 КБ
 file	site/assets/flock.js	site/assets/flock.js	0	1829 строк, 142 КБ
 file	site/assets/fraunces.css	site/assets/fraunces.css	0	4 строк, 1 КБ
@@ -186,7 +191,7 @@ file	site/assets/shift-music.js	site/assets/shift-music.js	0	151 строк, 11 
 file	site/assets/shift.js	site/assets/shift.js	0	408 строк, 30 КБ
 file	site/assets/site-edit.js	site/assets/site-edit.js	0	288 строк, 24 КБ
 file	site/assets/site.js	site/assets/site.js	0	291 строк, 18 КБ
-file	site/assets/sketch-wall.js	site/assets/sketch-wall.js	0	609 строк, 91 КБ
+file	site/assets/sketch-wall.js	site/assets/sketch-wall.js	0	617 строк, 93 КБ
 file	site/assets/sketchbook.js	site/assets/sketchbook.js	0	150 строк, 15 КБ
 file	site/assets/spectral.min.js	site/assets/spectral.min.js	0	2 строк, 12 КБ
 file	site/assets/style.css	site/assets/style.css	0	4813 строк, 427 КБ
@@ -227,14 +232,14 @@ file	src/pages/art-pill.html	src/pages/art-pill.html	0	8 строк, 1 КБ
 file	src/pages/art-portfolio.html	src/pages/art-portfolio.html	0	14 строк, 1 КБ
 file	src/pages/ask-polly.html	src/pages/ask-polly.html	0	8 строк, 1 КБ
 file	src/pages/autumn-leaves.html	src/pages/autumn-leaves.html	0	62 строк, 6 КБ
-file	src/pages/bird.html	src/pages/bird.html	0	22 строк, 2 КБ
+file	src/pages/bird.html	src/pages/bird.html	0	26 строк, 2 КБ
 file	src/pages/calendar-2027.html	src/pages/calendar-2027.html	0	73 строк, 10 КБ
 file	src/pages/color-mixing.html	src/pages/color-mixing.html	0	9 строк, 1 КБ
 file	src/pages/detective.html	src/pages/detective.html	0	7 строк, 0 КБ
 file	src/pages/drawing-prompt-generator.html	src/pages/drawing-prompt-generator.html	0	38 строк, 3 КБ
 file	src/pages/e-books.html	src/pages/e-books.html	0	7 строк, 0 КБ
 file	src/pages/flock-news.html	src/pages/flock-news.html	0	7 строк, 0 КБ
-file	src/pages/flock.html	src/pages/flock.html	0	8 строк, 0 КБ
+file	src/pages/flock.html	src/pages/flock.html	0	10 строк, 1 КБ
 file	src/pages/freebies.html	src/pages/freebies.html	0	7 строк, 1 КБ
 file	src/pages/games.html	src/pages/games.html	0	33 строк, 4 КБ
 file	src/pages/garden.html	src/pages/garden.html	0	3 строк, 0 КБ
@@ -277,7 +282,7 @@ file	src/pages/sb2026b.html	src/pages/sb2026b.html	0	7 строк, 0 КБ
 file	src/pages/sb2026c.html	src/pages/sb2026c.html	0	7 строк, 0 КБ
 file	src/pages/sb2026d.html	src/pages/sb2026d.html	0	7 строк, 0 КБ
 file	src/pages/shift.html	src/pages/shift.html	0	10 строк, 1 КБ
-file	src/pages/shop.html	src/pages/shop.html	0	322 строк, 30 КБ
+file	src/pages/shop.html	src/pages/shop.html	0	324 строк, 31 КБ
 file	src/pages/sketchbook.html	src/pages/sketchbook.html	0	7 строк, 0 КБ
 file	src/pages/snail.html	src/pages/snail.html	0	7 строк, 0 КБ
 file	src/pages/titos.html	src/pages/titos.html	0	25 строк, 1 КБ
@@ -481,6 +486,7 @@ file	tools/video/render.py	tools/video/render.py	0	123 строк, 6 КБ
 file	tools/video/school.js	tools/video/school.js	0	309 строк, 21 КБ
 file	tools/video/school_music.py	tools/video/school_music.py	0	211 строк, 8 КБ
 file	tools/wobbleland/anno.py	tools/wobbleland/anno.py	0	143 строк, 11 КБ
+file	tools/wobbleland/brew_map.py	tools/wobbleland/brew_map.py	0	108 строк, 5 КБ
 file	tools/wobbleland/crests3.py	tools/wobbleland/crests3.py	0	180 строк, 11 КБ
 file	tools/wobbleland/dishes.py	tools/wobbleland/dishes.py	0	217 строк, 18 КБ
 file	tools/wobbleland/make_map4.py	tools/wobbleland/make_map4.py	0	144 строк, 10 КБ
@@ -492,7 +498,9 @@ file	worker/analytics.js	worker/analytics.js	0	181 строк, 14 КБ
 file	worker/artpill.js	worker/artpill.js	0	124 строк, 10 КБ
 file	worker/auth.js	worker/auth.js	0	299 строк, 24 КБ
 file	worker/avis.js	worker/avis.js	0	799 строк, 84 КБ
-file	worker/brew.js	worker/brew.js	0	282 строк, 27 КБ
+file	worker/brew-map.js	worker/brew-map.js	0	54 строк, 5 КБ
+file	worker/brew-market.js	worker/brew-market.js	0	213 строк, 20 КБ
+file	worker/brew.js	worker/brew.js	0	295 строк, 30 КБ
 file	worker/cards.js	worker/cards.js	0	571 строк, 47 КБ
 file	worker/challenge-days.js	worker/challenge-days.js	0	386 строк, 34 КБ
 file	worker/challenge-plan.js	worker/challenge-plan.js	0	360 строк, 27 КБ
@@ -500,10 +508,10 @@ file	worker/dash.js	worker/dash.js	0	308 строк, 30 КБ
 file	worker/english-page.js	worker/english-page.js	0	2 строк, 1184 КБ · СОБРАН, руками не править
 file	worker/english.js	worker/english.js	0	59 строк, 5 КБ
 file	worker/flock-news.js	worker/flock-news.js	0	121 строк, 10 КБ
-file	worker/flock.js	worker/flock.js	0	124 строк, 10 КБ
+file	worker/flock.js	worker/flock.js	0	127 строк, 10 КБ
 file	worker/garden.js	worker/garden.js	0	489 строк, 42 КБ
 file	worker/guides.js	worker/guides.js	0	72 строк, 5 КБ
-file	worker/index.js	worker/index.js	0	3191 строк, 312 КБ
+file	worker/index.js	worker/index.js	0	3195 строк, 313 КБ
 file	worker/kit.js	worker/kit.js	0	34 строк, 3 КБ
 file	worker/kitchen.js	worker/kitchen.js	0	135 строк, 10 КБ
 file	worker/langs.js	worker/langs.js	0	70 строк, 5 КБ
@@ -551,14 +559,14 @@ page	/art-pill/	src/pages/art-pill.html	0	en,ru,lv; скрипты: artpill-clau
 page	/art-portfolio/	src/pages/art-portfolio.html	0	en,ru,lv; lab-шаблон
 page	/ask-polly/	src/pages/ask-polly.html	0	en,ru,lv; v2; скрипты: ask-polly.js
 page	/autumn-leaves/	src/pages/autumn-leaves.html	0	en,ru,lv; v2; скрипты: calendar-2027.js, loupe.js
-page	/bird/	src/pages/bird.html	0	en,ru,lv; скрипты: brew-bird.js, brew-book.js, brew-cauldron.js, brew-games.js, brew-icons.js, brew-music.js, brew-pix.js, brew-room.js, cabinet.js, cards-ui.js, catalog-ui.js, challenge-data.js, feathers.js, flock-news.js, sketch-wall.js; lab-шаблон
+page	/bird/	src/pages/bird.html	0	en,ru,lv; скрипты: brew-bird.js, brew-book.js, brew-cauldron.js, brew-games.js, brew-icons.js, brew-map.js, brew-market.js, brew-music.js, brew-pix.js, brew-room.js, brew-skin.js, cabinet.js, cards-ui.js, catalog-ui.js, challenge-data.js, feathers.js, flock-news.js, sketch-wall.js; lab-шаблон
 page	/calendar-2027/	src/pages/calendar-2027.html	0	en,ru,lv; v2; скрипты: calendar-2027.js, loupe.js
 page	/color-mixing/	src/pages/color-mixing.html	0	en,ru,lv; скрипты: mixing.js, spectral.min.js; lab-шаблон
 page	/art-portfolio/detective/	src/pages/detective.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/drawing-prompt-generator/	src/pages/drawing-prompt-generator.html	0	en,ru,lv; v2; скрипты: prompt-gen-data.js, prompt-gen.js
 page	/e-books/	src/pages/e-books.html	0	en,ru,lv; lab-шаблон
 page	/flock/news/	src/pages/flock-news.html	0	en,ru,lv; скрипты: flock-news.js; lab-шаблон
-page	/flock/	src/pages/flock.html	0	en,ru,lv; скрипты: flock-list.js, flock.js; lab-шаблон
+page	/flock/	src/pages/flock.html	0	en,ru,lv; скрипты: brew-skin.js, flock-list.js, flock.js; lab-шаблон
 page	/freebies/	src/pages/freebies.html	0	en,ru,lv; v2; скрипты: freebies.js
 page	/games/	src/pages/games.html	0	en,ru,lv; скрипты: flock.js, games-hub.js; lab-шаблон
 page	/garden/	src/pages/garden.html	0	en,ru,lv; скрипты: dish-chip.js, garden.js; lab-шаблон
@@ -596,7 +604,7 @@ page	/art-portfolio/sketchbook-2026-2/	src/pages/sb2026b.html	0	en,ru,lv; скр
 page	/art-portfolio/sketchbook-2026-3/	src/pages/sb2026c.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/art-portfolio/sketchbook-2026-4/	src/pages/sb2026d.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/shift/	src/pages/shift.html	0	en,ru,lv; скрипты: dish-chip.js, shift-music.js, shift.js; lab-шаблон
-page	/shop/	src/pages/shop.html	0	en,ru,lv; скрипты: cards-ui.js, catalog-ui.js, garden.js; lab-шаблон
+page	/shop/	src/pages/shop.html	0	en,ru,lv; скрипты: brew-skin.js, cards-ui.js, catalog-ui.js, garden.js; lab-шаблон
 page	/art-portfolio/sketchbook/	src/pages/sketchbook.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/art-portfolio/snail/	src/pages/snail.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/titos/	src/pages/titos.html	0	en,ru,lv; скрипты: dish-chip.js, quest-titos.js, rooms-data.js, rooms.js, titos-bugs.js, titos-sort.js, titos-ui.js, top-board.js; lab-шаблон
@@ -609,180 +617,181 @@ page	/english/	worker/english.js	0	страницу отдаёт worker
 page	/nederlands/	worker/nederlands.js	0	страницу отдаёт worker
 page	/norsk/	worker/norsk.js	0	страницу отдаёт worker
 page	/study/	worker/study.js	0	страницу отдаёт worker
-route	/api/admin/tg	worker/index.js	84	→ tgApi
-route	/api/tg/hook	worker/index.js	84	—
-route	/api/admin/pin-text	worker/index.js	85	→ pinTextApi
-route	/api/blog/*	worker/index.js	86	→ filesApi
-route	/api/admin/funnels	worker/index.js	1799	~authApi
-route	/api/admin/pw-reset	worker/index.js	1799	—
-route	/api/funnel	worker/index.js	1799	—
-route	/api/pw/*	worker/index.js	1799	—
-route	/api/admin/flock-notes	worker/index.js	1800	~flockNewsApi
-route	/api/flock/news	worker/index.js	1800	—
-route	/api/news-off	worker/index.js	1800	—
-route	/api/admin/wl-holiday	worker/index.js	1801	~wlMailApi
-route	/api/wl-mail*	worker/index.js	1801	—
-route	/api/birds	worker/index.js	1802	—
-route	/api/feather	worker/index.js	1802	~flockApi
-route	/api/feathers	worker/index.js	1802	—
-route	/api/top	worker/index.js	1803	~topApi
-route	/api/brew	worker/index.js	1804	—
-route	/api/brew/*	worker/index.js	1804	~brewApi
-route	/api/pancakes	worker/index.js	1805	—
-route	/api/pancakes/*	worker/index.js	1805	~pancakesApi
-route	/api/train	worker/index.js	1807	—
-route	/api/train/*	worker/index.js	1807	~trainApi
-route	/api/garden	worker/index.js	1810	—
-route	/api/garden/*	worker/index.js	1810	~gardenApi
-route	/api/admin/runes	worker/index.js	1811	~runesApi
-route	/api/admin/tarot	worker/index.js	1812	~tarotApi
-route	/api/admin/guides	worker/index.js	1813	—
-route	/api/v2/guides	worker/index.js	1813	~guidesApi
-route	/api/admin/notes*	worker/index.js	1814	~notesApi
-route	/api/admin/notes/send	worker/index.js	1814	~mailCron
-route	/api/note/*	worker/index.js	1814	—
-route	/api/admin/mail*	worker/index.js	1815	~mailApi
-route	/api/mail/*	worker/index.js	1815	—
-route	/api/study	worker/index.js	1816	~studyApi
-route	/api/english	worker/index.js	1817	—
-route	/api/english/access	worker/index.js	1817	~englishApi
-route	/api/postcards/*	worker/index.js	1818	~postcardsApi
-route	/api/mixing	worker/index.js	1819	~mixingApi
-route	/api/notebook	worker/index.js	1820	~notebookApi
-route	/api/avis	worker/index.js	1821	—
-route	/api/avis/*	worker/index.js	1821	~avisApi
-route	/api/norsk	worker/index.js	1822	—
-route	/api/norsk/access	worker/index.js	1822	—
-route	/api/norsk/post	worker/index.js	1822	—
-route	/api/norsk/post/check	worker/index.js	1822	~norskApi
-route	/api/norsk/tts	worker/index.js	1822	—
-route	/api/nederlands	worker/index.js	1823	—
-route	/api/nederlands/access	worker/index.js	1823	—
-route	/api/nederlands/tts	worker/index.js	1823	~nederlandsApi
-route	/api/artpill	worker/index.js	1824	—
-route	/api/artpill/*	worker/index.js	1824	~artpillApi
-route	/api/about-chat	worker/index.js	1825	—
-route	/api/about-chat/*	worker/index.js	1825	—
-route	/api/admin/about-asks	worker/index.js	1825	~aboutChatApi
-route	POST /api/admin/pause	worker/index.js	1826	→ pauseApi
-route	/api/admin/dash	worker/index.js	1827	~dashApi
-route	/api/admin/analytics	worker/index.js	1828	~tableApi
-route	/api/admin/week	worker/index.js	1829	~weekApi
-route	/api/room/leave	worker/index.js	1830	~visitsApi
-route	/api/room/visit	worker/index.js	1830	—
-route	/api/room/visitors	worker/index.js	1830	—
-route	/api/kitchen	worker/index.js	1831	—
-route	/api/kitchen/*	worker/index.js	1831	~kitchenApi
-route	/api/shift	worker/index.js	1832	—
-route	/api/shift/*	worker/index.js	1832	~shiftApi
-route	/api/admin/titos*	worker/index.js	1833	~titosApi
-route	/api/titos*	worker/index.js	1833	—
-route	/api/admin/cards*	worker/index.js	1834	~cardsApi
-route	/api/cards*	worker/index.js	1834	—
-route	/api/admin/challenge*	worker/index.js	1835	~challengeApi
-route	/api/challenge/*	worker/index.js	1835	—
-route	POST /api/admin/translate	worker/index.js	1837	~translateTo
-route	POST /api/dev/migrate	worker/index.js	1848	→ migrateToR2
-route	POST /api/dev/cleanup	worker/index.js	1849	→ cleanupInactive
-route	GET /api/profile	worker/index.js	1851	~doorsOf
-route	POST /api/birdcard	worker/index.js	1871	—
-route	GET /api/birdcard	worker/index.js	1879	—
-route	GET /api/stats	worker/index.js	1888	—
-route	GET /api/flock	worker/index.js	1896	~avatarOf
-route	POST /api/subscribe	worker/index.js	1906	~kitSync
-route	POST /api/unsubscribe	worker/index.js	1922	—
-route	POST /api/hit	worker/index.js	1929	→ hit
-route	POST /api/admin/links	worker/index.js	1930	—
-route	POST /api/office/done	worker/index.js	1942	—
-route	POST /api/room	worker/index.js	1947	~roomEvent
-route	POST /api/box0	worker/index.js	1960	~roomItems
-route	POST /api/box0/seen	worker/index.js	1979	—
-route	GET /api/rooms	worker/index.js	1985	~roomOf
-route	GET /api/game	worker/index.js	1995	~gamePrices
-route	POST /api/game/start	worker/index.js	2002	—
-route	POST /api/game/level	worker/index.js	2009	~rainItem
-route	GET /api/potion	worker/index.js	2045	~comboSeason
-route	POST /api/potion/level	worker/index.js	2056	~mazeItems
-route	POST /api/potion/done	worker/index.js	2072	~potDay
-route	POST /api/potion/eye	worker/index.js	2092	—
-route	GET /api/potion/bag	worker/index.js	2104	~hintOk
-route	POST /api/potion/hint	worker/index.js	2110	~hintOk
-route	POST /api/potion/give	worker/index.js	2128	~invOf
-route	POST /api/potion/revive	worker/index.js	2147	~cleanRoom
-route	POST /api/potion/seen	worker/index.js	2162	—
-route	POST /api/potion/brew	worker/index.js	2168	~potionOf
-route	GET /api/requests	worker/index.js	2213	~anonCode
-route	POST /api/requests/tr	worker/index.js	2233	~reqFill
-route	POST /api/requests	worker/index.js	2243	~anonCode
-route	POST /api/requests/like	worker/index.js	2274	~visitor
-route	POST /api/admin/requests/answer	worker/index.js	2288	~imgPut
-route	POST /api/admin/requests/closed	worker/index.js	2305	—
-route	POST /api/admin/requests/hide	worker/index.js	2312	—
-route	GET /api/advent	worker/index.js	2321	~adventAdv
-route	POST /api/advent/open	worker/index.js	2331	~legMax
-route	POST /api/admin/advent	worker/index.js	2372	~adventFileDrop
-route	POST /api/admin/advent/file	worker/index.js	2384	~adventPut
-route	POST /api/admin/advent/file/edit	worker/index.js	2407	~advFileUsed
-route	GET /api/palettes	worker/index.js	2444	~extraQueue
-route	GET /api/extra-palettes.js	worker/index.js	2449	~extraQueue
-route	POST /api/admin/art	worker/index.js	2453	~artEntry
-route	GET /api/sketchbook	worker/index.js	2483	→ sketchCfg
-route	POST /api/admin/sketchbook	worker/index.js	2484	~sketchCfg
-route	POST /api/admin/art/hide	worker/index.js	2492	—
-route	POST /api/admin/art/delete	worker/index.js	2504	~extraQueue
-route	/api/admin/langs	worker/index.js	2519	→ langAdminApi
-route	GET /api/admin/users	worker/index.js	2520	~tagColors
-route	POST /api/admin/tag-color	worker/index.js	2529	~tagColors
-route	POST /api/admin/tags	worker/index.js	2539	—
-route	/api/admin/blocks	worker/index.js	2547	—
-route	/api/admin/subscribers	worker/index.js	2571	~kitFormOf
-route	GET /api/flock/find	worker/index.js	2583	—
-route	GET /api/admin/sec	worker/index.js	2593	~secLocked
-route	POST /api/admin/pin/verify	worker/index.js	2598	~pinHash
-route	POST /api/admin/pin/set	worker/index.js	2610	~pinHash
-route	POST /api/admin/recovery/new	worker/index.js	2622	~loadSec
-route	POST /api/recover	worker/index.js	2631	~rcNorm
-route	GET /api/whoami	worker/index.js	2652	~englishOk
-route	GET /api/news	worker/index.js	2669	~newsOf
-route	GET /api/news/history	worker/index.js	2670	~newsHistory
-route	GET /api/config	worker/index.js	2671	~mailOn
-route	POST /api/login	worker/index.js	2673	~funnelStep
-route	POST /api/logout	worker/index.js	2698	~sessionCookie
-route	GET /api/today	worker/index.js	2704	→ dayCard
-route	GET /api/me	worker/index.js	2710	~adventAsk
-route	GET /api/shop	worker/index.js	2734	~stockNew
-route	GET /api/new	worker/index.js	2741	~catalog
-route	POST /api/shop/buy	worker/index.js	2754	~legMax
-route	POST /api/admin/shop/cats	worker/index.js	2781	~cleanRules
-route	POST /api/admin/shop/reprice	worker/index.js	2789	~gameUnit
-route	POST /api/admin/shop/restock	worker/index.js	2805	~ensurePrices
-route	/api/admin/shop	worker/index.js	2823	~shopRow
-route	POST /api/gift/give	worker/index.js	2842	~cleanRoom
-route	POST /api/gift/sell	worker/index.js	2863	~toShop
-route	POST /api/salary/seen	worker/index.js	2879	—
-route	POST /api/admin/salary	worker/index.js	2885	~audWhere
-route	POST /api/admin/tax	worker/index.js	2899	—
-route	POST /api/admin/buttons-backfill	worker/index.js	2918	~backfillButtons
-route	POST /api/admin/buttons	worker/index.js	2924	—
-route	POST /api/gift	worker/index.js	2936	~avatarOf
-route	POST /api/avatar	worker/index.js	2946	~avatarOf
-route	GET /api/admin/gifts	worker/index.js	2961	—
-route	POST /api/admin/gift-all	worker/index.js	2967	~audWhere
-route	POST /api/admin/gift	worker/index.js	2986	~okItem
-route	GET /api/nick/random	worker/index.js	2998	~freeNick
-route	POST /api/nick	worker/index.js	2999	~welcomeOf
-route	POST /api/delete-post	worker/index.js	3026	~imgDelete
-route	GET /api/export	worker/index.js	3044	~artpillExport
-route	POST /api/delete-account	worker/index.js	3057	~artpillDrop
-route	POST /api/admin/pick	worker/index.js	3083	~addBadge
-route	POST /api/admin/shop/autorestock	worker/index.js	3109	~autoRestock
-route	/api/admin/inbox	worker/index.js	3115	—
-route	/api/admin/inbox/seen	worker/index.js	3115	~autopilot
-route	GET /api/admin/autopilot	worker/index.js	3151	~autopilot
-route	/api/admin/rules	worker/index.js	3156	~welcomeCheap
-route	POST /api/admin/ai	worker/index.js	3167	—
-route	POST /api/admin/ban	worker/index.js	3174	—
-route	POST /api/admin/hide	worker/index.js	3174	—
+route	/api/admin/tg	worker/index.js	85	→ tgApi
+route	/api/tg/hook	worker/index.js	85	—
+route	/api/admin/pin-text	worker/index.js	86	→ pinTextApi
+route	/api/blog/*	worker/index.js	87	→ filesApi
+route	/api/admin/funnels	worker/index.js	1802	~authApi
+route	/api/admin/pw-reset	worker/index.js	1802	—
+route	/api/funnel	worker/index.js	1802	—
+route	/api/pw/*	worker/index.js	1802	—
+route	/api/admin/flock-notes	worker/index.js	1803	~flockNewsApi
+route	/api/flock/news	worker/index.js	1803	—
+route	/api/news-off	worker/index.js	1803	—
+route	/api/admin/wl-holiday	worker/index.js	1804	~wlMailApi
+route	/api/wl-mail*	worker/index.js	1804	—
+route	/api/birds	worker/index.js	1805	—
+route	/api/feather	worker/index.js	1805	~flockApi
+route	/api/feathers	worker/index.js	1805	—
+route	/api/top	worker/index.js	1806	~topApi
+route	/api/brew/market*	worker/index.js	1807	~brewMarketApi
+route	/api/brew	worker/index.js	1808	—
+route	/api/brew/*	worker/index.js	1808	~brewApi
+route	/api/pancakes	worker/index.js	1809	—
+route	/api/pancakes/*	worker/index.js	1809	~pancakesApi
+route	/api/train	worker/index.js	1811	—
+route	/api/train/*	worker/index.js	1811	~trainApi
+route	/api/garden	worker/index.js	1814	—
+route	/api/garden/*	worker/index.js	1814	~gardenApi
+route	/api/admin/runes	worker/index.js	1815	~runesApi
+route	/api/admin/tarot	worker/index.js	1816	~tarotApi
+route	/api/admin/guides	worker/index.js	1817	—
+route	/api/v2/guides	worker/index.js	1817	~guidesApi
+route	/api/admin/notes*	worker/index.js	1818	~notesApi
+route	/api/admin/notes/send	worker/index.js	1818	~mailCron
+route	/api/note/*	worker/index.js	1818	—
+route	/api/admin/mail*	worker/index.js	1819	~mailApi
+route	/api/mail/*	worker/index.js	1819	—
+route	/api/study	worker/index.js	1820	~studyApi
+route	/api/english	worker/index.js	1821	—
+route	/api/english/access	worker/index.js	1821	~englishApi
+route	/api/postcards/*	worker/index.js	1822	~postcardsApi
+route	/api/mixing	worker/index.js	1823	~mixingApi
+route	/api/notebook	worker/index.js	1824	~notebookApi
+route	/api/avis	worker/index.js	1825	—
+route	/api/avis/*	worker/index.js	1825	~avisApi
+route	/api/norsk	worker/index.js	1826	—
+route	/api/norsk/access	worker/index.js	1826	—
+route	/api/norsk/post	worker/index.js	1826	—
+route	/api/norsk/post/check	worker/index.js	1826	~norskApi
+route	/api/norsk/tts	worker/index.js	1826	—
+route	/api/nederlands	worker/index.js	1827	—
+route	/api/nederlands/access	worker/index.js	1827	—
+route	/api/nederlands/tts	worker/index.js	1827	~nederlandsApi
+route	/api/artpill	worker/index.js	1828	—
+route	/api/artpill/*	worker/index.js	1828	~artpillApi
+route	/api/about-chat	worker/index.js	1829	—
+route	/api/about-chat/*	worker/index.js	1829	—
+route	/api/admin/about-asks	worker/index.js	1829	~aboutChatApi
+route	POST /api/admin/pause	worker/index.js	1830	→ pauseApi
+route	/api/admin/dash	worker/index.js	1831	~dashApi
+route	/api/admin/analytics	worker/index.js	1832	~tableApi
+route	/api/admin/week	worker/index.js	1833	~weekApi
+route	/api/room/leave	worker/index.js	1834	~visitsApi
+route	/api/room/visit	worker/index.js	1834	—
+route	/api/room/visitors	worker/index.js	1834	—
+route	/api/kitchen	worker/index.js	1835	—
+route	/api/kitchen/*	worker/index.js	1835	~kitchenApi
+route	/api/shift	worker/index.js	1836	—
+route	/api/shift/*	worker/index.js	1836	~shiftApi
+route	/api/admin/titos*	worker/index.js	1837	~titosApi
+route	/api/titos*	worker/index.js	1837	—
+route	/api/admin/cards*	worker/index.js	1838	~cardsApi
+route	/api/cards*	worker/index.js	1838	—
+route	/api/admin/challenge*	worker/index.js	1839	~challengeApi
+route	/api/challenge/*	worker/index.js	1839	—
+route	POST /api/admin/translate	worker/index.js	1841	~translateTo
+route	POST /api/dev/migrate	worker/index.js	1852	→ migrateToR2
+route	POST /api/dev/cleanup	worker/index.js	1853	→ cleanupInactive
+route	GET /api/profile	worker/index.js	1855	~doorsOf
+route	POST /api/birdcard	worker/index.js	1875	—
+route	GET /api/birdcard	worker/index.js	1883	—
+route	GET /api/stats	worker/index.js	1892	—
+route	GET /api/flock	worker/index.js	1900	~avatarOf
+route	POST /api/subscribe	worker/index.js	1910	~kitSync
+route	POST /api/unsubscribe	worker/index.js	1926	—
+route	POST /api/hit	worker/index.js	1933	→ hit
+route	POST /api/admin/links	worker/index.js	1934	—
+route	POST /api/office/done	worker/index.js	1946	—
+route	POST /api/room	worker/index.js	1951	~roomEvent
+route	POST /api/box0	worker/index.js	1964	~roomItems
+route	POST /api/box0/seen	worker/index.js	1983	—
+route	GET /api/rooms	worker/index.js	1989	~roomOf
+route	GET /api/game	worker/index.js	1999	~gamePrices
+route	POST /api/game/start	worker/index.js	2006	—
+route	POST /api/game/level	worker/index.js	2013	~rainItem
+route	GET /api/potion	worker/index.js	2049	~comboSeason
+route	POST /api/potion/level	worker/index.js	2060	~mazeItems
+route	POST /api/potion/done	worker/index.js	2076	~potDay
+route	POST /api/potion/eye	worker/index.js	2096	—
+route	GET /api/potion/bag	worker/index.js	2108	~hintOk
+route	POST /api/potion/hint	worker/index.js	2114	~hintOk
+route	POST /api/potion/give	worker/index.js	2132	~invOf
+route	POST /api/potion/revive	worker/index.js	2151	~cleanRoom
+route	POST /api/potion/seen	worker/index.js	2166	—
+route	POST /api/potion/brew	worker/index.js	2172	~potionOf
+route	GET /api/requests	worker/index.js	2217	~anonCode
+route	POST /api/requests/tr	worker/index.js	2237	~reqFill
+route	POST /api/requests	worker/index.js	2247	~anonCode
+route	POST /api/requests/like	worker/index.js	2278	~visitor
+route	POST /api/admin/requests/answer	worker/index.js	2292	~imgPut
+route	POST /api/admin/requests/closed	worker/index.js	2309	—
+route	POST /api/admin/requests/hide	worker/index.js	2316	—
+route	GET /api/advent	worker/index.js	2325	~adventAdv
+route	POST /api/advent/open	worker/index.js	2335	~legMax
+route	POST /api/admin/advent	worker/index.js	2376	~adventFileDrop
+route	POST /api/admin/advent/file	worker/index.js	2388	~adventPut
+route	POST /api/admin/advent/file/edit	worker/index.js	2411	~advFileUsed
+route	GET /api/palettes	worker/index.js	2448	~extraQueue
+route	GET /api/extra-palettes.js	worker/index.js	2453	~extraQueue
+route	POST /api/admin/art	worker/index.js	2457	~artEntry
+route	GET /api/sketchbook	worker/index.js	2487	→ sketchCfg
+route	POST /api/admin/sketchbook	worker/index.js	2488	~sketchCfg
+route	POST /api/admin/art/hide	worker/index.js	2496	—
+route	POST /api/admin/art/delete	worker/index.js	2508	~extraQueue
+route	/api/admin/langs	worker/index.js	2523	→ langAdminApi
+route	GET /api/admin/users	worker/index.js	2524	~tagColors
+route	POST /api/admin/tag-color	worker/index.js	2533	~tagColors
+route	POST /api/admin/tags	worker/index.js	2543	—
+route	/api/admin/blocks	worker/index.js	2551	—
+route	/api/admin/subscribers	worker/index.js	2575	~kitFormOf
+route	GET /api/flock/find	worker/index.js	2587	—
+route	GET /api/admin/sec	worker/index.js	2597	~secLocked
+route	POST /api/admin/pin/verify	worker/index.js	2602	~pinHash
+route	POST /api/admin/pin/set	worker/index.js	2614	~pinHash
+route	POST /api/admin/recovery/new	worker/index.js	2626	~loadSec
+route	POST /api/recover	worker/index.js	2635	~rcNorm
+route	GET /api/whoami	worker/index.js	2656	~englishOk
+route	GET /api/news	worker/index.js	2673	~newsOf
+route	GET /api/news/history	worker/index.js	2674	~newsHistory
+route	GET /api/config	worker/index.js	2675	~mailOn
+route	POST /api/login	worker/index.js	2677	~funnelStep
+route	POST /api/logout	worker/index.js	2702	~sessionCookie
+route	GET /api/today	worker/index.js	2708	→ dayCard
+route	GET /api/me	worker/index.js	2714	~adventAsk
+route	GET /api/shop	worker/index.js	2738	~stockNew
+route	GET /api/new	worker/index.js	2745	~catalog
+route	POST /api/shop/buy	worker/index.js	2758	~legMax
+route	POST /api/admin/shop/cats	worker/index.js	2785	~cleanRules
+route	POST /api/admin/shop/reprice	worker/index.js	2793	~gameUnit
+route	POST /api/admin/shop/restock	worker/index.js	2809	~ensurePrices
+route	/api/admin/shop	worker/index.js	2827	~shopRow
+route	POST /api/gift/give	worker/index.js	2846	~cleanRoom
+route	POST /api/gift/sell	worker/index.js	2867	~toShop
+route	POST /api/salary/seen	worker/index.js	2883	—
+route	POST /api/admin/salary	worker/index.js	2889	~audWhere
+route	POST /api/admin/tax	worker/index.js	2903	—
+route	POST /api/admin/buttons-backfill	worker/index.js	2922	~backfillButtons
+route	POST /api/admin/buttons	worker/index.js	2928	—
+route	POST /api/gift	worker/index.js	2940	~avatarOf
+route	POST /api/avatar	worker/index.js	2950	~avatarOf
+route	GET /api/admin/gifts	worker/index.js	2965	—
+route	POST /api/admin/gift-all	worker/index.js	2971	~audWhere
+route	POST /api/admin/gift	worker/index.js	2990	~okItem
+route	GET /api/nick/random	worker/index.js	3002	~freeNick
+route	POST /api/nick	worker/index.js	3003	~welcomeOf
+route	POST /api/delete-post	worker/index.js	3030	~imgDelete
+route	GET /api/export	worker/index.js	3048	~artpillExport
+route	POST /api/delete-account	worker/index.js	3061	~artpillDrop
+route	POST /api/admin/pick	worker/index.js	3087	~addBadge
+route	POST /api/admin/shop/autorestock	worker/index.js	3113	~autoRestock
+route	/api/admin/inbox	worker/index.js	3119	—
+route	/api/admin/inbox/seen	worker/index.js	3119	~autopilot
+route	GET /api/admin/autopilot	worker/index.js	3155	~autopilot
+route	/api/admin/rules	worker/index.js	3160	~welcomeCheap
+route	POST /api/admin/ai	worker/index.js	3171	—
+route	POST /api/admin/ban	worker/index.js	3178	—
+route	POST /api/admin/hide	worker/index.js	3178	—
 route	GET /api/blog/media-list	worker/media.js	70	—
 route	GET /api/blog/backup	worker/media.js	76	→ fullBackup
 route	/api/blog/admin/gemini-key	worker/media.js	88	~gemini
@@ -805,157 +814,158 @@ tbl	avis_read	docs/db.md	20	worker/avis.js
 tbl	avis	docs/db.md	21	worker/avis.js
 tbl	avis_tr	docs/db.md	22	worker/avis.js
 tbl	avis_ru	docs/db.md	23	worker/avis.js
-tbl	brew_state	docs/db.md	24	worker/brew.js
-tbl	brew_book	docs/db.md	25	worker/brew.js
-tbl	brew_shelf	docs/db.md	26	worker/brew.js
-tbl	brew_market	docs/db.md	27	worker/brew.js
-tbl	brew_drop	docs/db.md	28	worker/brew.js
-tbl	cards	docs/db.md	29	worker/cards.js
-tbl	card_sets	docs/db.md	30	worker/cards.js
-tbl	card_owner	docs/db.md	31	worker/cards.js
-tbl	card_trades	docs/db.md	32	worker/cards.js
-tbl	challenge_days	docs/db.md	33	worker/challenge-days.js
-tbl	challenge_bank	docs/db.md	34	worker/challenge-days.js
-tbl	challenge_months	docs/db.md	35	worker/challenge-days.js
-tbl	english_progress	docs/db.md	36	worker/english.js
-tbl	english_access	docs/db.md	37	worker/english.js
-tbl	flock_events	docs/db.md	38	worker/flock-news.js
-tbl	room_guests	docs/db.md	39	worker/flock.js
-tbl	feathers	docs/db.md	40	worker/flock.js
-tbl	garden	docs/db.md	41	worker/garden.js
-tbl	users	docs/db.md	42	worker/index.js
-tbl	sessions	docs/db.md	43	worker/index.js
-tbl	posts	docs/db.md	44	worker/index.js
-tbl	meta	docs/db.md	45	worker/index.js
-tbl	subscribers	docs/db.md	46	worker/index.js
-tbl	gifts	docs/db.md	47	worker/index.js
-tbl	site_blocks	docs/db.md	48	worker/index.js
-tbl	button_log	docs/db.md	49	worker/index.js
-tbl	visits	docs/db.md	50	worker/index.js
-tbl	utm_links	docs/db.md	51	worker/index.js
-tbl	art_added	docs/db.md	52	worker/index.js
-tbl	art_hidden	docs/db.md	53	worker/index.js
-tbl	advent_plan	docs/db.md	54	worker/index.js
-tbl	advent_open	docs/db.md	55	worker/index.js
-tbl	shop	docs/db.md	56	worker/index.js
-tbl	game_runs	docs/db.md	57	worker/index.js
-tbl	maze_runs	docs/db.md	58	worker/index.js
-tbl	potion_book	docs/db.md	59	worker/index.js
-tbl	draw_requests	docs/db.md	60	worker/index.js
-tbl	draw_likes	docs/db.md	61	worker/index.js
-tbl	potion_gifts	docs/db.md	62	worker/index.js
-tbl	anon_names	docs/db.md	63	worker/index.js
-tbl	kitchen	docs/db.md	64	worker/kitchen.js
-tbl	lang_ok	docs/db.md	65	worker/langs.js
-tbl	mail_out	docs/db.md	66	worker/mail.js
-tbl	mail_sent	docs/db.md	67	worker/mail.js
-tbl	blog_posts	docs/db.md	68	worker/media.js
-tbl	blog_likes	docs/db.md	69	worker/media.js
-tbl	blog_comments	docs/db.md	70	worker/media.js
-tbl	blog_tags	docs/db.md	71	worker/media.js
-tbl	blog_sections	docs/db.md	72	worker/media.js
-tbl	mix_prefs	docs/db.md	73	worker/mixing.js
-tbl	nederlands_progress	docs/db.md	74	worker/nederlands.js
-tbl	nederlands_access	docs/db.md	75	worker/nederlands.js
-tbl	norsk_progress	docs/db.md	76	worker/norsk.js
-tbl	norsk_access	docs/db.md	77	worker/norsk.js
-tbl	norsk_post	docs/db.md	78	worker/norsk.js
-tbl	textbook_notes	docs/db.md	79	worker/notebook.js
-tbl	notes	docs/db.md	80	worker/notes.js
-tbl	note_to	docs/db.md	81	worker/notes.js
-tbl	pan_runs	docs/db.md	82	worker/pancakes.js
-tbl	postcards	docs/db.md	83	worker/postcards.js
-tbl	postcard_block	docs/db.md	84	worker/postcards.js
-tbl	shift_runs	docs/db.md	85	worker/shift.js
-tbl	study_progress	docs/db.md	86	worker/study.js
-tbl	titos	docs/db.md	87	worker/titos.js
-tbl	titos_cases	docs/db.md	88	worker/titos.js
-tbl	top_week	docs/db.md	89	worker/top.js
-tbl	train_runs	docs/db.md	90	worker/train.js
-tbl	room_visits	docs/db.md	91	worker/visits.js
-tbl	out_clicks	docs/db.md	92	worker/week.js
-meta	admin_email_off	docs/db.md	98	worker/index.js
-meta	admin_ids	docs/db.md	99	worker/index.js
-meta	admin_pin	docs/db.md	100	worker/index.js, worker/media.js
-meta	advent_adv_v1	docs/db.md	101	worker/index.js
-meta	advent_mail_n:	docs/db.md	102	worker/auth.js, worker/mail.js, worker/wl-holidays.js
-meta	anon_names_v1	docs/db.md	103	worker/index.js
-meta	atag_colors	docs/db.md	104	worker/index.js
-meta	avis_level	docs/db.md	105	worker/avis.js
-meta	backup_seen	docs/db.md	106	worker/index.js, worker/media.js
-meta	backup_token	docs/db.md	107	worker/index.js, worker/media.js
-meta	blog_salt	docs/db.md	108	worker/index.js, worker/media.js
-meta	brew_resume_v1	docs/db.md	109	worker/index.js
-meta	buttons_backfill	docs/db.md	110	worker/index.js
-meta	chplan_blank12	docs/db.md	111	worker/challenge-days.js
-meta	chplan_oct	docs/db.md	112	worker/challenge-days.js
-meta	chplan_v4	docs/db.md	113	worker/challenge-days.js
-meta	cron_at	docs/db.md	114	worker/index.js
-meta	dev_last_mail	docs/db.md	115	worker/auth.js
-meta	drop_my_games	docs/db.md	116	worker/index.js
-meta	gemini_key	docs/db.md	117	worker/media.js, worker/translate.js
-meta	github_size	docs/db.md	118	worker/index.js
-meta	health_log	docs/db.md	119	worker/index.js, worker/telegram.js
-meta	health_mail_at	docs/db.md	120	worker/index.js
-meta	health_mail_day	docs/db.md	121	worker/index.js
-meta	health_week_day	docs/db.md	122	worker/index.js
-meta	inbox_	docs/db.md	123	worker/index.js
-meta	index_base	docs/db.md	124	worker/index.js
-meta	kit_form	docs/db.md	125	worker/index.js
-meta	lang_closed	docs/db.md	126	worker/langs.js
-meta	mail_n:	docs/db.md	127	worker/mail.js, worker/wl-holidays.js
-meta	mail_salt	docs/db.md	128	worker/wl-holidays.js
-meta	mail_secret	docs/db.md	129	worker/mail.js, worker/postcards.js
-meta	media_backup	docs/db.md	130	worker/index.js, worker/media.js
-meta	new_seen	docs/db.md	131	worker/flock-news.js, worker/index.js
-meta	pc_mail_n:	docs/db.md	132	worker/mail.js, worker/postcards.js, worker/wl-holidays.js
-meta	pc_mail_n:*	docs/db.md	133	worker/postcards.js
-meta	pc_rule_89	docs/db.md	134	worker/postcards.js
-meta	pick_post	docs/db.md	135	worker/index.js
-meta	pick_price_11	docs/db.md	136	worker/index.js
-meta	pick_user	docs/db.md	137	worker/index.js
-meta	pin_fail	docs/db.md	138	worker/index.js, worker/media.js
-meta	potfail_v2	docs/db.md	139	worker/index.js
-meta	price_level	docs/db.md	140	worker/index.js
-meta	prices_v1	docs/db.md	141	worker/index.js
-meta	r2_size	docs/db.md	142	worker/index.js
-meta	rc_fail:*	docs/db.md	143	worker/index.js
-meta	recovery_at	docs/db.md	144	worker/index.js
-meta	recovery_hash	docs/db.md	145	worker/index.js, worker/media.js
-meta	req_closed	docs/db.md	146	worker/index.js
-meta	restock_day	docs/db.md	147	worker/index.js
-meta	restock_last	docs/db.md	148	worker/index.js, worker/week.js
-meta	rules	docs/db.md	149	worker/index.js, worker/postcards.js
-meta	rules_x3	docs/db.md	150	worker/index.js
-meta	schema_ver	docs/db.md	151	worker/index.js
-meta	site_pause	docs/db.md	152	worker/pause.js, worker/week.js
-meta	site_pause_at	docs/db.md	153	worker/analytics.js, worker/dash.js, worker/pause.js, worker/week.js
-meta	sketchbook	docs/db.md	154	worker/index.js
-meta	starter_box_v1	docs/db.md	155	worker/index.js
-meta	stock_new_sig	docs/db.md	156	worker/index.js
-meta	sub_n:	docs/db.md	157	worker/index.js
-meta	t:	docs/db.md	158	worker/english-page.js, worker/nederlands-page.js, worker/norsk-page.js
-meta	tg_chat	docs/db.md	159	worker/media.js, worker/telegram.js
-meta	tg_checks	docs/db.md	160	worker/tg-norsk.js
-meta	tg_code	docs/db.md	161	worker/media.js, worker/telegram.js
-meta	tg_day	docs/db.md	162	worker/telegram.js
-meta	tg_err_at	docs/db.md	163	worker/telegram.js
-meta	tg_menu	docs/db.md	164	worker/telegram.js
-meta	tg_news	docs/db.md	165	worker/tg-norsk.js
-meta	tg_no	docs/db.md	166	worker/tg-norsk.js
-meta	tg_q	docs/db.md	167	worker/tg-norsk.js
-meta	tg_trends_keep	docs/db.md	168	worker/telegram.js
-meta	tg_uid	docs/db.md	169	worker/index.js
-meta	tg_upd	docs/db.md	170	worker/telegram.js
-meta	tg_want	docs/db.md	171	worker/telegram.js
-meta	tg_words	docs/db.md	172	worker/tg-norsk.js
-meta	titos_pot_n	docs/db.md	173	worker/titos.js
-meta	unit	docs/db.md	174	worker/index.js
-meta	users_total	docs/db.md	175	worker/auth.js, worker/index.js
-meta	visit_salt	docs/db.md	176	worker/auth.js, worker/index.js, worker/media.js
-meta	wl_gift:	docs/db.md	177	worker/wl-holidays.js
-meta	wl_mail_n:	docs/db.md	178	worker/mail.js, worker/wl-holidays.js
-meta	works_total	docs/db.md	179	worker/index.js
+tbl	brew_map	docs/db.md	24	worker/brew-map.js
+tbl	brew_state	docs/db.md	25	worker/brew.js
+tbl	brew_book	docs/db.md	26	worker/brew.js
+tbl	brew_shelf	docs/db.md	27	worker/brew.js
+tbl	brew_market	docs/db.md	28	worker/brew.js
+tbl	brew_drop	docs/db.md	29	worker/brew.js
+tbl	cards	docs/db.md	30	worker/cards.js
+tbl	card_sets	docs/db.md	31	worker/cards.js
+tbl	card_owner	docs/db.md	32	worker/cards.js
+tbl	card_trades	docs/db.md	33	worker/cards.js
+tbl	challenge_days	docs/db.md	34	worker/challenge-days.js
+tbl	challenge_bank	docs/db.md	35	worker/challenge-days.js
+tbl	challenge_months	docs/db.md	36	worker/challenge-days.js
+tbl	english_progress	docs/db.md	37	worker/english.js
+tbl	english_access	docs/db.md	38	worker/english.js
+tbl	flock_events	docs/db.md	39	worker/flock-news.js
+tbl	room_guests	docs/db.md	40	worker/flock.js
+tbl	feathers	docs/db.md	41	worker/flock.js
+tbl	garden	docs/db.md	42	worker/garden.js
+tbl	users	docs/db.md	43	worker/index.js
+tbl	sessions	docs/db.md	44	worker/index.js
+tbl	posts	docs/db.md	45	worker/index.js
+tbl	meta	docs/db.md	46	worker/index.js
+tbl	subscribers	docs/db.md	47	worker/index.js
+tbl	gifts	docs/db.md	48	worker/index.js
+tbl	site_blocks	docs/db.md	49	worker/index.js
+tbl	button_log	docs/db.md	50	worker/index.js
+tbl	visits	docs/db.md	51	worker/index.js
+tbl	utm_links	docs/db.md	52	worker/index.js
+tbl	art_added	docs/db.md	53	worker/index.js
+tbl	art_hidden	docs/db.md	54	worker/index.js
+tbl	advent_plan	docs/db.md	55	worker/index.js
+tbl	advent_open	docs/db.md	56	worker/index.js
+tbl	shop	docs/db.md	57	worker/index.js
+tbl	game_runs	docs/db.md	58	worker/index.js
+tbl	maze_runs	docs/db.md	59	worker/index.js
+tbl	potion_book	docs/db.md	60	worker/index.js
+tbl	draw_requests	docs/db.md	61	worker/index.js
+tbl	draw_likes	docs/db.md	62	worker/index.js
+tbl	potion_gifts	docs/db.md	63	worker/index.js
+tbl	anon_names	docs/db.md	64	worker/index.js
+tbl	kitchen	docs/db.md	65	worker/kitchen.js
+tbl	lang_ok	docs/db.md	66	worker/langs.js
+tbl	mail_out	docs/db.md	67	worker/mail.js
+tbl	mail_sent	docs/db.md	68	worker/mail.js
+tbl	blog_posts	docs/db.md	69	worker/media.js
+tbl	blog_likes	docs/db.md	70	worker/media.js
+tbl	blog_comments	docs/db.md	71	worker/media.js
+tbl	blog_tags	docs/db.md	72	worker/media.js
+tbl	blog_sections	docs/db.md	73	worker/media.js
+tbl	mix_prefs	docs/db.md	74	worker/mixing.js
+tbl	nederlands_progress	docs/db.md	75	worker/nederlands.js
+tbl	nederlands_access	docs/db.md	76	worker/nederlands.js
+tbl	norsk_progress	docs/db.md	77	worker/norsk.js
+tbl	norsk_access	docs/db.md	78	worker/norsk.js
+tbl	norsk_post	docs/db.md	79	worker/norsk.js
+tbl	textbook_notes	docs/db.md	80	worker/notebook.js
+tbl	notes	docs/db.md	81	worker/notes.js
+tbl	note_to	docs/db.md	82	worker/notes.js
+tbl	pan_runs	docs/db.md	83	worker/pancakes.js
+tbl	postcards	docs/db.md	84	worker/postcards.js
+tbl	postcard_block	docs/db.md	85	worker/postcards.js
+tbl	shift_runs	docs/db.md	86	worker/shift.js
+tbl	study_progress	docs/db.md	87	worker/study.js
+tbl	titos	docs/db.md	88	worker/titos.js
+tbl	titos_cases	docs/db.md	89	worker/titos.js
+tbl	top_week	docs/db.md	90	worker/top.js
+tbl	train_runs	docs/db.md	91	worker/train.js
+tbl	room_visits	docs/db.md	92	worker/visits.js
+tbl	out_clicks	docs/db.md	93	worker/week.js
+meta	admin_email_off	docs/db.md	99	worker/index.js
+meta	admin_ids	docs/db.md	100	worker/index.js
+meta	admin_pin	docs/db.md	101	worker/index.js, worker/media.js
+meta	advent_adv_v1	docs/db.md	102	worker/index.js
+meta	advent_mail_n:	docs/db.md	103	worker/auth.js, worker/mail.js, worker/wl-holidays.js
+meta	anon_names_v1	docs/db.md	104	worker/index.js
+meta	atag_colors	docs/db.md	105	worker/index.js
+meta	avis_level	docs/db.md	106	worker/avis.js
+meta	backup_seen	docs/db.md	107	worker/index.js, worker/media.js
+meta	backup_token	docs/db.md	108	worker/index.js, worker/media.js
+meta	blog_salt	docs/db.md	109	worker/index.js, worker/media.js
+meta	brew_resume_v1	docs/db.md	110	worker/index.js
+meta	buttons_backfill	docs/db.md	111	worker/index.js
+meta	chplan_blank12	docs/db.md	112	worker/challenge-days.js
+meta	chplan_oct	docs/db.md	113	worker/challenge-days.js
+meta	chplan_v4	docs/db.md	114	worker/challenge-days.js
+meta	cron_at	docs/db.md	115	worker/index.js
+meta	dev_last_mail	docs/db.md	116	worker/auth.js
+meta	drop_my_games	docs/db.md	117	worker/index.js
+meta	gemini_key	docs/db.md	118	worker/media.js, worker/translate.js
+meta	github_size	docs/db.md	119	worker/index.js
+meta	health_log	docs/db.md	120	worker/index.js, worker/telegram.js
+meta	health_mail_at	docs/db.md	121	worker/index.js
+meta	health_mail_day	docs/db.md	122	worker/index.js
+meta	health_week_day	docs/db.md	123	worker/index.js
+meta	inbox_	docs/db.md	124	worker/index.js
+meta	index_base	docs/db.md	125	worker/index.js
+meta	kit_form	docs/db.md	126	worker/index.js
+meta	lang_closed	docs/db.md	127	worker/langs.js
+meta	mail_n:	docs/db.md	128	worker/mail.js, worker/wl-holidays.js
+meta	mail_salt	docs/db.md	129	worker/wl-holidays.js
+meta	mail_secret	docs/db.md	130	worker/mail.js, worker/postcards.js
+meta	media_backup	docs/db.md	131	worker/index.js, worker/media.js
+meta	new_seen	docs/db.md	132	worker/flock-news.js, worker/index.js
+meta	pc_mail_n:	docs/db.md	133	worker/mail.js, worker/postcards.js, worker/wl-holidays.js
+meta	pc_mail_n:*	docs/db.md	134	worker/postcards.js
+meta	pc_rule_89	docs/db.md	135	worker/postcards.js
+meta	pick_post	docs/db.md	136	worker/index.js
+meta	pick_price_11	docs/db.md	137	worker/index.js
+meta	pick_user	docs/db.md	138	worker/index.js
+meta	pin_fail	docs/db.md	139	worker/index.js, worker/media.js
+meta	potfail_v2	docs/db.md	140	worker/index.js
+meta	price_level	docs/db.md	141	worker/index.js
+meta	prices_v1	docs/db.md	142	worker/index.js
+meta	r2_size	docs/db.md	143	worker/index.js
+meta	rc_fail:*	docs/db.md	144	worker/index.js
+meta	recovery_at	docs/db.md	145	worker/index.js
+meta	recovery_hash	docs/db.md	146	worker/index.js, worker/media.js
+meta	req_closed	docs/db.md	147	worker/index.js
+meta	restock_day	docs/db.md	148	worker/index.js
+meta	restock_last	docs/db.md	149	worker/index.js, worker/week.js
+meta	rules	docs/db.md	150	worker/index.js, worker/postcards.js
+meta	rules_x3	docs/db.md	151	worker/index.js
+meta	schema_ver	docs/db.md	152	worker/index.js
+meta	site_pause	docs/db.md	153	worker/pause.js, worker/week.js
+meta	site_pause_at	docs/db.md	154	worker/analytics.js, worker/dash.js, worker/pause.js, worker/week.js
+meta	sketchbook	docs/db.md	155	worker/index.js
+meta	starter_box_v1	docs/db.md	156	worker/index.js
+meta	stock_new_sig	docs/db.md	157	worker/index.js
+meta	sub_n:	docs/db.md	158	worker/index.js
+meta	t:	docs/db.md	159	worker/english-page.js, worker/nederlands-page.js, worker/norsk-page.js
+meta	tg_chat	docs/db.md	160	worker/media.js, worker/telegram.js
+meta	tg_checks	docs/db.md	161	worker/tg-norsk.js
+meta	tg_code	docs/db.md	162	worker/media.js, worker/telegram.js
+meta	tg_day	docs/db.md	163	worker/telegram.js
+meta	tg_err_at	docs/db.md	164	worker/telegram.js
+meta	tg_menu	docs/db.md	165	worker/telegram.js
+meta	tg_news	docs/db.md	166	worker/tg-norsk.js
+meta	tg_no	docs/db.md	167	worker/tg-norsk.js
+meta	tg_q	docs/db.md	168	worker/tg-norsk.js
+meta	tg_trends_keep	docs/db.md	169	worker/telegram.js
+meta	tg_uid	docs/db.md	170	worker/index.js
+meta	tg_upd	docs/db.md	171	worker/telegram.js
+meta	tg_want	docs/db.md	172	worker/telegram.js
+meta	tg_words	docs/db.md	173	worker/tg-norsk.js
+meta	titos_pot_n	docs/db.md	174	worker/titos.js
+meta	unit	docs/db.md	175	worker/index.js
+meta	users_total	docs/db.md	176	worker/auth.js, worker/index.js
+meta	visit_salt	docs/db.md	177	worker/auth.js, worker/index.js, worker/media.js
+meta	wl_gift:	docs/db.md	178	worker/wl-holidays.js
+meta	wl_mail_n:	docs/db.md	179	worker/mail.js, worker/wl-holidays.js
+meta	works_total	docs/db.md	180	worker/index.js
 sym	ROOT	build.py	17	const
 sym	SRC	build.py	18	const
 sym	CONTENT	build.py	19	const
@@ -1986,23 +1996,23 @@ sym	LEVEL_RU	site/assets/admin.js	732	const
 sym	BADGE_COND	site/assets/admin.js	734	const
 sym	BADGE_FIXED	site/assets/admin.js	748	const
 sym	rules	site/assets/admin.js	749	fn
-sym	taxDialog	site/assets/admin.js	1032	fn
-sym	PPGiftDialog	site/assets/admin.js	1067	win
-sym	giftDialog	site/assets/admin.js	1068	fn
-sym	PR	site/assets/admin.js	1189	const
-sym	effPrice	site/assets/admin.js	1190	const
-sym	sFilter	site/assets/admin.js	1191	const
-sym	shop	site/assets/admin.js	1192	fn
-sym	bSort	site/assets/admin.js	1329	const
-sym	bPick	site/assets/admin.js	1330	const
-sym	sendDialog	site/assets/admin.js	1332	const
-sym	pickLabel	site/assets/admin.js	1342	const
-sym	birds	site/assets/admin.js	1343	fn
-sym	subscribers	site/assets/admin.js	1480	fn
-sym	gemini	site/assets/admin.js	1517	fn
-sym	backupBox	site/assets/admin.js	1533	const
-sym	wireBackup	site/assets/admin.js	1539	fn
-sym	backup	site/assets/admin.js	1545	fn
+sym	taxDialog	site/assets/admin.js	1042	fn
+sym	PPGiftDialog	site/assets/admin.js	1077	win
+sym	giftDialog	site/assets/admin.js	1078	fn
+sym	PR	site/assets/admin.js	1199	const
+sym	effPrice	site/assets/admin.js	1200	const
+sym	sFilter	site/assets/admin.js	1201	const
+sym	shop	site/assets/admin.js	1202	fn
+sym	bSort	site/assets/admin.js	1339	const
+sym	bPick	site/assets/admin.js	1340	const
+sym	sendDialog	site/assets/admin.js	1342	const
+sym	pickLabel	site/assets/admin.js	1352	const
+sym	birds	site/assets/admin.js	1353	fn
+sym	subscribers	site/assets/admin.js	1490	fn
+sym	gemini	site/assets/admin.js	1527	fn
+sym	backupBox	site/assets/admin.js	1543	const
+sym	wireBackup	site/assets/admin.js	1549	fn
+sym	backup	site/assets/admin.js	1555	fn
 sym	ADV_SP	site/assets/advent-admin.js	35	const
 sym	FILE_MAX	site/assets/advent-admin.js	36	const
 sym	advSet	site/assets/advent-admin.js	37	fn
@@ -2234,7 +2244,7 @@ sym	lock	site/assets/brew-book.js	38	const
 sym	page	site/assets/brew-book.js	41	const
 sym	book	site/assets/brew-book.js	42	fn
 sym	shelf	site/assets/brew-book.js	72	fn
-sym	PPBrewUI	site/assets/brew-book.js	106	win
+sym	PPBrewUI	site/assets/brew-book.js	109	win
 sym	esc	site/assets/brew-cauldron.js	48	const
 sym	NOUN	site/assets/brew-cauldron.js	51	const
 sym	GEN	site/assets/brew-cauldron.js	53	const
@@ -2283,6 +2293,52 @@ sym	draw	site/assets/brew-icons.js	39	fn
 sym	cache	site/assets/brew-icons.js	147	const
 sym	icon	site/assets/brew-icons.js	148	fn
 sym	PPBrewIcons	site/assets/brew-icons.js	161	win
+sym	esc	site/assets/brew-map.js	26	const
+sym	hdr	site/assets/brew-map.js	27	const
+sym	get	site/assets/brew-map.js	28	const
+sym	post	site/assets/brew-map.js	29	const
+sym	fallback	site/assets/brew-map.js	30	const
+sym	dataP	site/assets/brew-map.js	33	const
+sym	loadData	site/assets/brew-map.js	34	const
+sym	tone	site/assets/brew-map.js	42	const
+sym	sprite	site/assets/brew-map.js	43	const
+sym	cv	site/assets/brew-map.js	44	const
+sym	LOCK	site/assets/brew-map.js	45	const
+sym	COIN	site/assets/brew-map.js	46	const
+sym	XIC	site/assets/brew-map.js	47	const
+sym	PLUS	site/assets/brew-map.js	48	const
+sym	WYNN	site/assets/brew-map.js	50	const
+sym	ingIcon	site/assets/brew-map.js	51	const
+sym	ingName	site/assets/brew-map.js	52	const
+sym	MW	site/assets/brew-map.js	55	const
+sym	ROOF	site/assets/brew-map.js	56	const
+sym	landMask	site/assets/brew-map.js	57	fn
+sym	rnd	site/assets/brew-map.js	62	fn
+sym	drawMap	site/assets/brew-map.js	63	fn
+sym	css	site/assets/brew-map.js	148	fn
+sym	open	site/assets/brew-map.js	218	fn
+sym	PPBrewUI	site/assets/brew-map.js	346	win
+sym	tt	site/assets/brew-market.js	54	const
+sym	css	site/assets/brew-market.js	56	const
+sym	PAL	site/assets/brew-market.js	87	const
+sym	ELEM_ROWS	site/assets/brew-market.js	88	const
+sym	elemIcon	site/assets/brew-market.js	94	fn
+sym	coin	site/assets/brew-market.js	99	fn
+sym	pin	site/assets/brew-market.js	105	fn
+sym	awnUrl	site/assets/brew-market.js	111	const
+sym	awning	site/assets/brew-market.js	112	fn
+sym	awnTile	site/assets/brew-market.js	117	fn
+sym	money	site/assets/brew-market.js	126	const
+sym	nm	site/assets/brew-market.js	127	const
+sym	portrait	site/assets/brew-market.js	128	const
+sym	dateOf	site/assets/brew-market.js	129	const
+sym	call	site/assets/brew-market.js	131	fn
+sym	errText	site/assets/brew-market.js	137	const
+sym	tab	site/assets/brew-market.js	139	const
+sym	market	site/assets/brew-market.js	140	fn
+sym	CITY	site/assets/brew-market.js	265	const
+sym	cityName	site/assets/brew-market.js	267	const
+sym	PPBrewUI	site/assets/brew-market.js	268	win
 sym	KEY	site/assets/brew-music.js	8	const
 sym	NOTE	site/assets/brew-music.js	9	const
 sym	hz	site/assets/brew-music.js	10	const
@@ -2352,6 +2408,25 @@ sym	candle	site/assets/brew-room.js	215	fn
 sym	bag	site/assets/brew-room.js	220	fn
 sym	mount	site/assets/brew-room.js	232	fn
 sym	PPBrewRoom	site/assets/brew-room.js	329	win
+sym	esc	site/assets/brew-skin.js	17	const
+sym	html	site/assets/brew-skin.js	18	const
+sym	was	site/assets/brew-skin.js	21	const
+sym	ready	site/assets/brew-skin.js	23	const
+sym	INK	site/assets/brew-skin.js	31	const
+sym	bmp	site/assets/brew-skin.js	32	fn
+sym	ICON	site/assets/brew-skin.js	38	const
+sym	shop	site/assets/brew-skin.js	47	fn
+sym	need	site/assets/brew-skin.js	103	const
+sym	libs	site/assets/brew-skin.js	104	const
+sym	loadLibs	site/assets/brew-skin.js	105	const
+sym	PORT	site/assets/brew-skin.js	106	const
+sym	cacheBox	site/assets/brew-skin.js	107	const
+sym	portrait	site/assets/brew-skin.js	108	fn
+sym	io	site/assets/brew-skin.js	126	const
+sym	draw	site/assets/brew-skin.js	129	fn
+sym	card	site/assets/brew-skin.js	132	fn
+sym	cabTabs	site/assets/brew-skin.js	145	fn
+sym	PPSkin	site/assets/brew-skin.js	156	win
 sym	esc	site/assets/broadcast-admin.js	5	const
 sym	ERR	site/assets/broadcast-admin.js	6	const
 sym	api	site/assets/broadcast-admin.js	7	const
@@ -2775,11 +2850,12 @@ sym	grid	site/assets/flock-list.js	42	const
 sym	get	site/assets/flock-list.js	44	const
 sym	qt	site/assets/flock-list.js	56	const
 sym	io	site/assets/flock-list.js	60	const
-sym	card	site/assets/flock-list.js	66	const
-sym	load	site/assets/flock-list.js	77	fn
-sym	tail	site/assets/flock-list.js	96	const
-sym	check	site/assets/flock-list.js	97	const
-sym	go	site/assets/flock-list.js	100	const
+sym	skin	site/assets/flock-list.js	66	const
+sym	card	site/assets/flock-list.js	67	const
+sym	load	site/assets/flock-list.js	79	fn
+sym	tail	site/assets/flock-list.js	98	const
+sym	check	site/assets/flock-list.js	99	const
+sym	go	site/assets/flock-list.js	102	const
 sym	esc	site/assets/flock-news.js	6	const
 sym	ru	site/assets/flock-news.js	7	const
 sym	lvp	site/assets/flock-news.js	8	const
@@ -4147,51 +4223,51 @@ sym	post	site/assets/sketch-wall.js	86	const
 sym	HOW_LEVEL	site/assets/sketch-wall.js	89	const
 sym	LEVELS	site/assets/sketch-wall.js	90	const
 sym	SPECIAL	site/assets/sketch-wall.js	100	const
-sym	POLLY	site/assets/sketch-wall.js	213	const
-sym	SPR	site/assets/sketch-wall.js	215	const
-sym	COL	site/assets/sketch-wall.js	221	const
-sym	EXTRA_PIX	site/assets/sketch-wall.js	224	const
-sym	MONO	site/assets/sketch-wall.js	286	const
-sym	spriteSvg	site/assets/sketch-wall.js	287	fn
-sym	COND0	site/assets/sketch-wall.js	299	const
-sym	condVals	site/assets/sketch-wall.js	300	const
-sym	howTo	site/assets/sketch-wall.js	303	const
-sym	medal	site/assets/sketch-wall.js	305	const
-sym	DIG	site/assets/sketch-wall.js	314	const
-sym	SEAS_C	site/assets/sketch-wall.js	315	const
-sym	monthIcon	site/assets/sketch-wall.js	316	fn
-sym	mtLen	site/assets/sketch-wall.js	325	const
-sym	ruDays	site/assets/sketch-wall.js	326	const
-sym	MTHEMES	site/assets/sketch-wall.js	328	const
-sym	pixelLib	site/assets/sketch-wall.js	329	const
-sym	NOT_DRAW	site/assets/sketch-wall.js	347	const
-sym	levelOf	site/assets/sketch-wall.js	348	const
-sym	themeLocal	site/assets/sketch-wall.js	350	fn
-sym	fmtDay	site/assets/sketch-wall.js	354	const
-sym	me	site/assets/sketch-wall.js	357	const
-sym	refresh	site/assets/sketch-wall.js	358	const
-sym	renderNick	site/assets/sketch-wall.js	360	fn
-sym	kindName	site/assets/sketch-wall.js	373	const
-sym	bagItems	site/assets/sketch-wall.js	374	const
-sym	modal	site/assets/sketch-wall.js	375	fn
-sym	openGift	site/assets/sketch-wall.js	384	fn
-sym	noteHtml	site/assets/sketch-wall.js	402	const
-sym	giveDialog	site/assets/sketch-wall.js	404	fn
-sym	useItem	site/assets/sketch-wall.js	418	const
-sym	shopN	site/assets/sketch-wall.js	419	const
-sym	curBag	site/assets/sketch-wall.js	420	const
-sym	bagInto	site/assets/sketch-wall.js	421	fn
-sym	bagMore	site/assets/sketch-wall.js	459	fn
-sym	badgeReward	site/assets/sketch-wall.js	467	const
-sym	showBadge	site/assets/sketch-wall.js	469	fn
-sym	pre	site/assets/sketch-wall.js	482	const
-sym	profileUrl	site/assets/sketch-wall.js	483	const
-sym	shareBird	site/assets/sketch-wall.js	486	fn
-sym	openProfile	site/assets/sketch-wall.js	492	fn
-sym	page	site/assets/sketch-wall.js	494	const
-sym	renderPage	site/assets/sketch-wall.js	495	fn
-sym	__ppHashFn	site/assets/sketch-wall.js	583	win
-sym	PPProfile	site/assets/sketch-wall.js	608	win
+sym	POLLY	site/assets/sketch-wall.js	221	const
+sym	SPR	site/assets/sketch-wall.js	223	const
+sym	COL	site/assets/sketch-wall.js	229	const
+sym	EXTRA_PIX	site/assets/sketch-wall.js	232	const
+sym	MONO	site/assets/sketch-wall.js	294	const
+sym	spriteSvg	site/assets/sketch-wall.js	295	fn
+sym	COND0	site/assets/sketch-wall.js	307	const
+sym	condVals	site/assets/sketch-wall.js	308	const
+sym	howTo	site/assets/sketch-wall.js	311	const
+sym	medal	site/assets/sketch-wall.js	313	const
+sym	DIG	site/assets/sketch-wall.js	322	const
+sym	SEAS_C	site/assets/sketch-wall.js	323	const
+sym	monthIcon	site/assets/sketch-wall.js	324	fn
+sym	mtLen	site/assets/sketch-wall.js	333	const
+sym	ruDays	site/assets/sketch-wall.js	334	const
+sym	MTHEMES	site/assets/sketch-wall.js	336	const
+sym	pixelLib	site/assets/sketch-wall.js	337	const
+sym	NOT_DRAW	site/assets/sketch-wall.js	355	const
+sym	levelOf	site/assets/sketch-wall.js	356	const
+sym	themeLocal	site/assets/sketch-wall.js	358	fn
+sym	fmtDay	site/assets/sketch-wall.js	362	const
+sym	me	site/assets/sketch-wall.js	365	const
+sym	refresh	site/assets/sketch-wall.js	366	const
+sym	renderNick	site/assets/sketch-wall.js	368	fn
+sym	kindName	site/assets/sketch-wall.js	381	const
+sym	bagItems	site/assets/sketch-wall.js	382	const
+sym	modal	site/assets/sketch-wall.js	383	fn
+sym	openGift	site/assets/sketch-wall.js	392	fn
+sym	noteHtml	site/assets/sketch-wall.js	410	const
+sym	giveDialog	site/assets/sketch-wall.js	412	fn
+sym	useItem	site/assets/sketch-wall.js	426	const
+sym	shopN	site/assets/sketch-wall.js	427	const
+sym	curBag	site/assets/sketch-wall.js	428	const
+sym	bagInto	site/assets/sketch-wall.js	429	fn
+sym	bagMore	site/assets/sketch-wall.js	467	fn
+sym	badgeReward	site/assets/sketch-wall.js	475	const
+sym	showBadge	site/assets/sketch-wall.js	477	fn
+sym	pre	site/assets/sketch-wall.js	490	const
+sym	profileUrl	site/assets/sketch-wall.js	491	const
+sym	shareBird	site/assets/sketch-wall.js	494	fn
+sym	openProfile	site/assets/sketch-wall.js	500	fn
+sym	page	site/assets/sketch-wall.js	502	const
+sym	renderPage	site/assets/sketch-wall.js	503	fn
+sym	__ppHashFn	site/assets/sketch-wall.js	591	win
+sym	PPProfile	site/assets/sketch-wall.js	616	win
 sym	root	site/assets/sketchbook.js	5	const
 sym	esc	site/assets/sketchbook.js	25	const
 sym	tabsBox	site/assets/sketchbook.js	26	const
@@ -6392,6 +6468,14 @@ sym	APTS	tools/wobbleland/anno.py	6	const
 sym	STATIONS	tools/wobbleland/anno.py	137	const
 sym	RAIL	tools/wobbleland/anno.py	139	const
 sym	CHARS	tools/wobbleland/anno.py	143	const
+sym	ROOT	tools/wobbleland/brew_map.py	15	const
+sym	OUT	tools/wobbleland/brew_map.py	17	const
+sym	WATER	tools/wobbleland/brew_map.py	19	const
+sym	load	tools/wobbleland/brew_map.py	22	fn
+sym	first_sentence	tools/wobbleland/brew_map.py	26	fn
+sym	land_rle	tools/wobbleland/brew_map.py	32	fn
+sym	_b36	tools/wobbleland/brew_map.py	57	fn
+sym	main	tools/wobbleland/brew_map.py	66	fn
 sym	INK	tools/wobbleland/crests3.py	4	const
 sym	NAVY	tools/wobbleland/crests3.py	5	const
 sym	shield_mask	tools/wobbleland/crests3.py	6	fn
@@ -6556,31 +6640,49 @@ sym	page	worker/avis.js	407	const
 sym	LOCKED	worker/avis.js	408	const
 sym	MAGPIE	worker/avis.js	413	const
 sym	AVIS_HTML	worker/avis.js	414	const
-sym	BREW_TABLES	worker/brew.js	8	const
-sym	BREW_RULES	worker/brew.js	22	const
-sym	BREW_RANGE	worker/brew.js	39	const
-sym	BREW_INT	worker/brew.js	44	const
-sym	BREW_ALTER	worker/brew.js	47	const
-sym	BREW_BADGES	worker/brew.js	49	const
-sym	levelOf	worker/brew.js	52	fn
-sym	kindsOf	worker/brew.js	56	const
-sym	slotsOf	worker/brew.js	57	const
-sym	brewVisible	worker/brew.js	60	fn
-sym	stateOf	worker/brew.js	63	fn
-sym	DROP_GROUP	worker/brew.js	78	const
-sym	brewDrop	worker/brew.js	82	fn
-sym	dropOf	worker/brew.js	100	const
-sym	ELEM	worker/brew.js	105	const
-sym	ORDER	worker/brew.js	110	const
-sym	NIGHT	worker/brew.js	112	const
-sym	fnvB	worker/brew.js	113	const
-sym	canonOf	worker/brew.js	115	fn
-sym	canonStr	worker/brew.js	127	const
-sym	fullMoon	worker/brew.js	129	fn
-sym	brewResult	worker/brew.js	132	fn
-sym	riga	worker/brew.js	155	const
-sym	BAD	worker/brew.js	156	const
-sym	brewApi	worker/brew.js	159	fn
+sym	BREW_MAP_TABLES	worker/brew-map.js	8	const
+sym	MAP_ORDER	worker/brew-map.js	13	const
+sym	mapAt	worker/brew-map.js	14	const
+sym	zoneIng	worker/brew-map.js	17	fn
+sym	brewMapApi	worker/brew-map.js	25	fn
+sym	MARKET_BUYERS	worker/brew-market.js	8	const
+sym	MARKET_LAWS	worker/brew-market.js	52	const
+sym	LAW_ELEM	worker/brew-market.js	54	const
+sym	SEASON_ELEM	worker/brew-market.js	56	const
+sym	fnv	worker/brew-market.js	57	const
+sym	rigaParts	worker/brew-market.js	58	const
+sym	hintOf	worker/brew-market.js	61	const
+sym	rangeOf	worker/brew-market.js	62	const
+sym	traitsOf	worker/brew-market.js	65	fn
+sym	demandOf	worker/brew-market.js	74	fn
+sym	willOf	worker/brew-market.js	86	fn
+sym	brewMarketCron	worker/brew-market.js	107	fn
+sym	brewMarketApi	worker/brew-market.js	145	fn
+sym	BREW_TABLES	worker/brew.js	9	const
+sym	BREW_RULES	worker/brew.js	24	const
+sym	BREW_RANGE	worker/brew.js	48	const
+sym	BREW_INT	worker/brew.js	55	const
+sym	BREW_ALTER	worker/brew.js	59	const
+sym	BREW_BADGES	worker/brew.js	61	const
+sym	levelOf	worker/brew.js	64	fn
+sym	kindsOf	worker/brew.js	68	const
+sym	slotsOf	worker/brew.js	69	const
+sym	brewVisible	worker/brew.js	72	fn
+sym	stateOf	worker/brew.js	75	fn
+sym	DROP_GROUP	worker/brew.js	90	const
+sym	brewDrop	worker/brew.js	94	fn
+sym	dropOf	worker/brew.js	112	const
+sym	BREW_ELEM	worker/brew.js	117	const
+sym	ELEM	worker/brew.js	122	const
+sym	NIGHT	worker/brew.js	124	const
+sym	fnvB	worker/brew.js	125	const
+sym	canonOf	worker/brew.js	127	fn
+sym	canonStr	worker/brew.js	139	const
+sym	fullMoon	worker/brew.js	141	fn
+sym	brewResult	worker/brew.js	144	fn
+sym	riga	worker/brew.js	167	const
+sym	BAD	worker/brew.js	168	const
+sym	brewApi	worker/brew.js	171	fn
 sym	RARITY	worker/cards.js	8	const
 sym	DESC	worker/cards.js	9	const
 sym	CARD_TABLES	worker/cards.js	10	const
@@ -6762,18 +6864,18 @@ sym	roomEvent	worker/flock-news.js	31	fn
 sym	flockNewsCron	worker/flock-news.js	39	fn
 sym	note	worker/flock-news.js	43	const
 sym	flockNewsApi	worker/flock-news.js	45	fn
-sym	FLOCK_TABLES	worker/flock.js	7	const
-sym	FLOCK_ALTER	worker/flock.js	14	const
-sym	PER	worker/flock.js	16	const
-sym	SORTS	worker/flock.js	17	const
-sym	BIRD	worker/flock.js	23	const
-sym	COLS	worker/flock.js	24	const
-sym	parseJ	worker/flock.js	25	const
-sym	now	worker/flock.js	26	const
-sym	flockApi	worker/flock.js	28	fn
-sym	ownerOf	worker/flock.js	100	const
-sym	stateOf	worker/flock.js	106	fn
-sym	featherNews	worker/flock.js	120	fn
+sym	FLOCK_TABLES	worker/flock.js	9	const
+sym	FLOCK_ALTER	worker/flock.js	16	const
+sym	PER	worker/flock.js	18	const
+sym	SORTS	worker/flock.js	19	const
+sym	BIRD	worker/flock.js	25	const
+sym	COLS	worker/flock.js	26	const
+sym	parseJ	worker/flock.js	27	const
+sym	now	worker/flock.js	28	const
+sym	flockApi	worker/flock.js	30	fn
+sym	ownerOf	worker/flock.js	103	const
+sym	stateOf	worker/flock.js	109	fn
+sym	featherNews	worker/flock.js	123	fn
 sym	GARDEN_TABLES	worker/garden.js	17	const
 sym	GARDEN_ALTER	worker/garden.js	24	const
 sym	GARDEN_RULES	worker/garden.js	30	const
@@ -6818,228 +6920,229 @@ sym	guidesList	worker/guides.js	12	fn
 sym	bookOut	worker/guides.js	15	const
 sym	guidesApi	worker/guides.js	17	fn
 sym	PPCanDo	worker/index.js	10	const
-sym	ADMIN_HASHES	worker/index.js	50	const
-sym	SESSION_DAYS	worker/index.js	51	const
-sym	GOLD_PICKS	worker/index.js	52	const
-sym	INACTIVE_DAYS	worker/index.js	53	const
-sym	tagColors	worker/index.js	55	fn
-sym	GONE	worker/index.js	60	const
-sym	goneTo	worker/index.js	61	fn
-sym	blocksCache	worker/index.js	140	const
-sym	siteBlocks	worker/index.js	141	fn
-sym	hiddenArtCache	worker/index.js	148	const
-sym	hiddenArt	worker/index.js	149	fn
-sym	sketchCache	worker/index.js	157	const
-sym	SK_ID	worker/index.js	158	const
-sym	cleanSketch	worker/index.js	159	fn
-sym	sketchCfg	worker/index.js	169	fn
-sym	escH	worker/index.js	180	const
-sym	sketchRewrite	worker/index.js	181	fn
-sym	pageFetch	worker/index.js	205	fn
-sym	NORSK_LV_NICKS	worker/index.js	249	const
-sym	norskLvOk	worker/index.js	250	fn
-sym	errorPage	worker/index.js	256	fn
-sym	sitePage	worker/index.js	268	fn
-sym	roomOf	worker/index.js	331	const
-sym	ownedRoom	worker/index.js	332	fn
-sym	HOME_ROOMS	worker/index.js	339	const
-sym	roomItems	worker/index.js	340	const
-sym	cleanRoom	worker/index.js	341	fn
-sym	cleanOne	worker/index.js	349	fn
-sym	doorsOf	worker/index.js	380	fn
-sym	STARTER_BOXES	worker/index.js	391	const
-sym	boxSpot	worker/index.js	393	fn
-sym	starterBoxSql	worker/index.js	402	fn
-sym	catalogCache	worker/index.js	410	const
-sym	catalog	worker/index.js	411	fn
-sym	surpriseKI	worker/index.js	418	fn
-sym	surprise	worker/index.js	428	const
-sym	ADVENT_SPECIAL	worker/index.js	431	const
-sym	ADVENT_ADV	worker/index.js	433	const
-sym	adventAdv	worker/index.js	434	fn
-sym	ADVENT_LAST_JAN_DEFAULT	worker/index.js	440	const
-sym	adventCollector	worker/index.js	442	fn
-sym	rigaMs	worker/index.js	452	fn
-sym	adventNow	worker/index.js	457	fn
-sym	NEWS_KINDS	worker/index.js	476	const
-sym	newsOf	worker/index.js	516	fn
-sym	newsHistory	worker/index.js	525	fn
-sym	ART_GALLERIES	worker/index.js	548	const
-sym	EXTRA0	worker/index.js	549	const
-sym	extraMonth	worker/index.js	550	const
-sym	parseJ	worker/index.js	551	const
-sym	artEntry	worker/index.js	552	fn
-sym	extraQueue	worker/index.js	559	fn
-sym	GIFT_KINDS	worker/index.js	575	const
-sym	ROOM_KINDS	worker/index.js	576	const
-sym	avatarOf	worker/index.js	577	const
-sym	okItem	worker/index.js	578	const
-sym	okFile	worker/index.js	580	const
-sym	ADVENT_FILE_MAX	worker/index.js	587	const
-sym	ADVENT_IMG	worker/index.js	588	const
-sym	advFileKeys	worker/index.js	590	const
-sym	advFileUsed	worker/index.js	595	const
-sym	adventFileDrop	worker/index.js	598	fn
-sym	adventPut	worker/index.js	603	fn
-sym	avgItemPrice	worker/index.js	613	fn
-sym	setRules	worker/index.js	618	fn
-sym	flockEvent	worker/index.js	620	const
-sym	cardHelpers	worker/index.js	621	const
-sym	titosHelpers	worker/index.js	622	const
-sym	flockHelpers	worker/index.js	623	const
-sym	studyHelpers	worker/index.js	624	const
-sym	tgOwner	worker/index.js	626	fn
-sym	tgHelpers	worker/index.js	632	const
-sym	newsHelpers	worker/index.js	633	const
-sym	wlHelpers	worker/index.js	634	const
-sym	mailHelpers	worker/index.js	636	const
-sym	guidesHelpers	worker/index.js	637	const
-sym	authHelpers	worker/index.js	639	const
-sym	helpers	worker/index.js	640	const
-sym	HttpError	worker/index.js	642	class
-sym	fail	worker/index.js	643	const
-sym	json	worker/index.js	644	const
-sym	schemaReady	worker/index.js	653	const
-sym	ensureSchema	worker/index.js	654	fn
-sym	strHash	worker/index.js	658	const
-sym	ensureSchemaRun	worker/index.js	659	fn
-sym	now	worker/index.js	804	const
-sym	NICK_A	worker/index.js	806	const
-sym	NICK_B	worker/index.js	807	const
-sym	pickOne	worker/index.js	808	const
-sym	freeNick	worker/index.js	809	fn
-sym	autoNicks	worker/index.js	816	fn
-sym	BTN	worker/index.js	824	const
-sym	LEGEND	worker/index.js	832	const
-sym	RULE_DEFAULTS	worker/index.js	834	const
-sym	COND_RANGE	worker/index.js	875	const
-sym	RULE_NUM	worker/index.js	876	const
-sym	RULES	worker/index.js	879	const
-sym	stockLevels	worker/index.js	881	fn
-sym	STOCK	worker/index.js	887	const
-sym	cleanRules	worker/index.js	888	fn
-sym	loadRules	worker/index.js	906	fn
-sym	DAYCOL	worker/index.js	941	const
-sym	loadDayColors	worker/index.js	942	fn
-sym	toShop	worker/index.js	951	fn
-sym	hintOk	worker/index.js	963	const
-sym	legMax	worker/index.js	964	const
-sym	streakDays	worker/index.js	966	const
-sym	effPrice	worker/index.js	969	fn
-sym	PLEVEL	worker/index.js	977	const
-sym	isLeg	worker/index.js	978	const
-sym	catMul	worker/index.js	979	const
-sym	baseNow	worker/index.js	980	fn
-sym	priceNow	worker/index.js	985	fn
-sym	WELCOME_MAX	worker/index.js	992	const
-sym	welcomeCheap	worker/index.js	993	fn
-sym	welcomeOf	worker/index.js	997	fn
-sym	shopRow	worker/index.js	1002	const
-sym	autoPrice	worker/index.js	1005	fn
-sym	autoRestock	worker/index.js	1035	fn
-sym	seedLegends	worker/index.js	1051	fn
-sym	stockNew	worker/index.js	1060	fn
-sym	ensurePrices	worker/index.js	1075	fn
-sym	copies	worker/index.js	1083	const
-sym	rigaDay	worker/index.js	1084	const
-sym	award	worker/index.js	1085	fn
-sym	ingDrop	worker/index.js	1104	const
-sym	SEED_GAMES	worker/index.js	1106	const
-sym	awardBadges	worker/index.js	1108	fn
-sym	backfillButtons	worker/index.js	1119	fn
-sym	buttonStatus	worker/index.js	1139	fn
-sym	TASKS	worker/index.js	1148	const
-sym	stamp	worker/index.js	1159	fn
-sym	dayCard	worker/index.js	1163	fn
-sym	randomHex	worker/index.js	1198	const
-sym	BACKUP_PREFIXES	worker/index.js	1200	const
-sym	r2Try	worker/index.js	1202	fn
-sym	r2Keys	worker/index.js	1203	fn
-sym	mediaBackup	worker/index.js	1204	fn
-sym	healthErr	worker/index.js	1222	fn
-sym	healthMail	worker/index.js	1232	fn
-sym	sha256	worker/index.js	1265	fn
-sym	BOT_RE	worker/index.js	1272	const
-sym	SOURCES	worker/index.js	1273	const
-sym	sourceOf	worker/index.js	1279	const
-sym	utmSource	worker/index.js	1280	const
-sym	uaInfo	worker/index.js	1281	fn
-sym	hit	worker/index.js	1292	fn
-sym	cookie	worker/index.js	1329	fn
-sym	sessionCookie	worker/index.js	1333	const
-sym	currentUser	worker/index.js	1334	fn
-sym	needUser	worker/index.js	1343	fn
-sym	SEC	worker/index.js	1352	const
-sym	loadSec	worker/index.js	1353	fn
-sym	adminIdentity	worker/index.js	1362	fn
-sym	isAdmin	worker/index.js	1370	const
-sym	pinHash	worker/index.js	1376	fn
-sym	secLocked	worker/index.js	1382	fn
-sym	secFail	worker/index.js	1383	fn
-sym	RC_ABC	worker/index.js	1384	const
-sym	rcNorm	worker/index.js	1385	const
-sym	jwks	worker/index.js	1388	const
-sym	b64url	worker/index.js	1389	const
-sym	verifyGoogle	worker/index.js	1390	fn
-sym	dayNum	worker/index.js	1408	const
-sym	utcToday	worker/index.js	1409	const
-sym	streaks	worker/index.js	1410	fn
-sym	rngFor	worker/index.js	1420	fn
-sym	extraMemo	worker/index.js	1428	const
-sym	extraDay	worker/index.js	1429	fn
-sym	isExtraNum	worker/index.js	1442	const
-sym	bridged	worker/index.js	1443	const
-sym	badgesOf	worker/index.js	1444	fn
-sym	mergedBest	worker/index.js	1474	const
-sym	monthsOf	worker/index.js	1475	const
-sym	VETERAN_MONTHS	worker/index.js	1477	const
-sym	mcountOf	worker/index.js	1478	const
-sym	isVeteran	worker/index.js	1479	fn
-sym	moreBadges	worker/index.js	1486	fn
-sym	mergedBadges	worker/index.js	1510	const
-sym	r2Key	worker/index.js	1513	const
-sym	R2_LIMIT	worker/index.js	1514	const
-sym	imgPut	worker/index.js	1515	fn
-sym	imgGet	worker/index.js	1525	fn
-sym	imgDrop	worker/index.js	1530	const
-sym	imgDelete	worker/index.js	1532	fn
-sym	migrateToR2	worker/index.js	1540	fn
-sym	migrationStatus	worker/index.js	1557	fn
-sym	storageUsed	worker/index.js	1562	fn
-sym	KV_LIMIT	worker/index.js	1569	const
-sym	cleanupInactive	worker/index.js	1570	fn
-sym	getMeta	worker/index.js	1602	const
-sym	setMeta	worker/index.js	1603	const
-sym	bump	worker/index.js	1605	fn
-sym	UNIT	worker/index.js	1612	const
-sym	gameUnit	worker/index.js	1613	fn
-sym	btnOf	worker/index.js	1621	const
-sym	gamePrices	worker/index.js	1623	const
-sym	autopilot	worker/index.js	1627	fn
-sym	rainItem	worker/index.js	1657	fn
-sym	guessLang	worker/index.js	1670	const
-sym	REQ_COL	worker/index.js	1672	const
-sym	reqTranslate	worker/index.js	1673	fn
-sym	REQ_FAIL	worker/index.js	1683	const
-sym	reqFill	worker/index.js	1684	fn
-sym	reqBackfill	worker/index.js	1706	fn
-sym	reqReward	worker/index.js	1712	fn
-sym	gameBadge	worker/index.js	1730	fn
-sym	potDay	worker/index.js	1738	fn
-sym	ING	worker/index.js	1752	const
-sym	SEASON_ING	worker/index.js	1754	const
-sym	ALL_ING	worker/index.js	1758	const
-sym	SWEET	worker/index.js	1759	const
-sym	seasonNow	worker/index.js	1761	fn
-sym	fnv	worker/index.js	1766	const
-sym	combosOf	worker/index.js	1769	const
-sym	COMBO_IX	worker/index.js	1770	const
-sym	comboSeason	worker/index.js	1771	const
-sym	potionOf	worker/index.js	1773	fn
-sym	invOf	worker/index.js	1779	const
-sym	mazeItems	worker/index.js	1781	fn
-sym	addBadge	worker/index.js	1789	fn
-sym	route	worker/index.js	1797	fn
+sym	ADMIN_HASHES	worker/index.js	51	const
+sym	SESSION_DAYS	worker/index.js	52	const
+sym	GOLD_PICKS	worker/index.js	53	const
+sym	INACTIVE_DAYS	worker/index.js	54	const
+sym	tagColors	worker/index.js	56	fn
+sym	GONE	worker/index.js	61	const
+sym	goneTo	worker/index.js	62	fn
+sym	blocksCache	worker/index.js	142	const
+sym	siteBlocks	worker/index.js	143	fn
+sym	hiddenArtCache	worker/index.js	150	const
+sym	hiddenArt	worker/index.js	151	fn
+sym	sketchCache	worker/index.js	159	const
+sym	SK_ID	worker/index.js	160	const
+sym	cleanSketch	worker/index.js	161	fn
+sym	sketchCfg	worker/index.js	171	fn
+sym	escH	worker/index.js	182	const
+sym	sketchRewrite	worker/index.js	183	fn
+sym	pageFetch	worker/index.js	207	fn
+sym	NORSK_LV_NICKS	worker/index.js	251	const
+sym	norskLvOk	worker/index.js	252	fn
+sym	errorPage	worker/index.js	258	fn
+sym	sitePage	worker/index.js	270	fn
+sym	roomOf	worker/index.js	333	const
+sym	ownedRoom	worker/index.js	334	fn
+sym	HOME_ROOMS	worker/index.js	341	const
+sym	roomItems	worker/index.js	342	const
+sym	cleanRoom	worker/index.js	343	fn
+sym	cleanOne	worker/index.js	351	fn
+sym	doorsOf	worker/index.js	382	fn
+sym	STARTER_BOXES	worker/index.js	393	const
+sym	boxSpot	worker/index.js	395	fn
+sym	starterBoxSql	worker/index.js	404	fn
+sym	catalogCache	worker/index.js	412	const
+sym	catalog	worker/index.js	413	fn
+sym	surpriseKI	worker/index.js	420	fn
+sym	surprise	worker/index.js	430	const
+sym	ADVENT_SPECIAL	worker/index.js	433	const
+sym	ADVENT_ADV	worker/index.js	435	const
+sym	adventAdv	worker/index.js	436	fn
+sym	ADVENT_LAST_JAN_DEFAULT	worker/index.js	442	const
+sym	adventCollector	worker/index.js	444	fn
+sym	rigaMs	worker/index.js	454	fn
+sym	adventNow	worker/index.js	459	fn
+sym	NEWS_KINDS	worker/index.js	478	const
+sym	newsOf	worker/index.js	518	fn
+sym	newsHistory	worker/index.js	527	fn
+sym	ART_GALLERIES	worker/index.js	550	const
+sym	EXTRA0	worker/index.js	551	const
+sym	extraMonth	worker/index.js	552	const
+sym	parseJ	worker/index.js	553	const
+sym	artEntry	worker/index.js	554	fn
+sym	extraQueue	worker/index.js	561	fn
+sym	GIFT_KINDS	worker/index.js	577	const
+sym	ROOM_KINDS	worker/index.js	578	const
+sym	avatarOf	worker/index.js	579	const
+sym	okItem	worker/index.js	580	const
+sym	okFile	worker/index.js	582	const
+sym	ADVENT_FILE_MAX	worker/index.js	589	const
+sym	ADVENT_IMG	worker/index.js	590	const
+sym	advFileKeys	worker/index.js	592	const
+sym	advFileUsed	worker/index.js	597	const
+sym	adventFileDrop	worker/index.js	600	fn
+sym	adventPut	worker/index.js	605	fn
+sym	avgItemPrice	worker/index.js	615	fn
+sym	setRules	worker/index.js	620	fn
+sym	flockEvent	worker/index.js	622	const
+sym	cardHelpers	worker/index.js	623	const
+sym	titosHelpers	worker/index.js	624	const
+sym	flockHelpers	worker/index.js	625	const
+sym	studyHelpers	worker/index.js	626	const
+sym	tgOwner	worker/index.js	628	fn
+sym	tgHelpers	worker/index.js	634	const
+sym	newsHelpers	worker/index.js	635	const
+sym	wlHelpers	worker/index.js	636	const
+sym	mailHelpers	worker/index.js	638	const
+sym	guidesHelpers	worker/index.js	639	const
+sym	authHelpers	worker/index.js	641	const
+sym	helpers	worker/index.js	642	const
+sym	HttpError	worker/index.js	644	class
+sym	fail	worker/index.js	645	const
+sym	json	worker/index.js	646	const
+sym	schemaReady	worker/index.js	655	const
+sym	ensureSchema	worker/index.js	656	fn
+sym	strHash	worker/index.js	660	const
+sym	ensureSchemaRun	worker/index.js	661	fn
+sym	now	worker/index.js	806	const
+sym	NICK_A	worker/index.js	808	const
+sym	NICK_B	worker/index.js	809	const
+sym	pickOne	worker/index.js	810	const
+sym	freeNick	worker/index.js	811	fn
+sym	autoNicks	worker/index.js	818	fn
+sym	BTN	worker/index.js	826	const
+sym	LEGEND	worker/index.js	834	const
+sym	RULE_DEFAULTS	worker/index.js	836	const
+sym	COND_RANGE	worker/index.js	877	const
+sym	RULE_NUM	worker/index.js	878	const
+sym	RULES	worker/index.js	881	const
+sym	stockLevels	worker/index.js	883	fn
+sym	STOCK	worker/index.js	889	const
+sym	cleanRules	worker/index.js	890	fn
+sym	loadRules	worker/index.js	908	fn
+sym	DAYCOL	worker/index.js	943	const
+sym	loadDayColors	worker/index.js	944	fn
+sym	toShop	worker/index.js	953	fn
+sym	hintOk	worker/index.js	965	const
+sym	legMax	worker/index.js	966	const
+sym	streakDays	worker/index.js	968	const
+sym	effPrice	worker/index.js	971	fn
+sym	PLEVEL	worker/index.js	979	const
+sym	isLeg	worker/index.js	980	const
+sym	catMul	worker/index.js	981	const
+sym	baseNow	worker/index.js	982	fn
+sym	priceNow	worker/index.js	987	fn
+sym	WELCOME_MAX	worker/index.js	994	const
+sym	welcomeCheap	worker/index.js	995	fn
+sym	welcomeOf	worker/index.js	999	fn
+sym	shopRow	worker/index.js	1004	const
+sym	autoPrice	worker/index.js	1007	fn
+sym	autoRestock	worker/index.js	1037	fn
+sym	seedLegends	worker/index.js	1053	fn
+sym	stockNew	worker/index.js	1062	fn
+sym	ensurePrices	worker/index.js	1077	fn
+sym	copies	worker/index.js	1085	const
+sym	rigaDay	worker/index.js	1086	const
+sym	award	worker/index.js	1087	fn
+sym	ingDrop	worker/index.js	1106	const
+sym	brewMarketH	worker/index.js	1108	const
+sym	SEED_GAMES	worker/index.js	1109	const
+sym	awardBadges	worker/index.js	1111	fn
+sym	backfillButtons	worker/index.js	1122	fn
+sym	buttonStatus	worker/index.js	1142	fn
+sym	TASKS	worker/index.js	1151	const
+sym	stamp	worker/index.js	1162	fn
+sym	dayCard	worker/index.js	1166	fn
+sym	randomHex	worker/index.js	1201	const
+sym	BACKUP_PREFIXES	worker/index.js	1203	const
+sym	r2Try	worker/index.js	1205	fn
+sym	r2Keys	worker/index.js	1206	fn
+sym	mediaBackup	worker/index.js	1207	fn
+sym	healthErr	worker/index.js	1225	fn
+sym	healthMail	worker/index.js	1235	fn
+sym	sha256	worker/index.js	1268	fn
+sym	BOT_RE	worker/index.js	1275	const
+sym	SOURCES	worker/index.js	1276	const
+sym	sourceOf	worker/index.js	1282	const
+sym	utmSource	worker/index.js	1283	const
+sym	uaInfo	worker/index.js	1284	fn
+sym	hit	worker/index.js	1295	fn
+sym	cookie	worker/index.js	1332	fn
+sym	sessionCookie	worker/index.js	1336	const
+sym	currentUser	worker/index.js	1337	fn
+sym	needUser	worker/index.js	1346	fn
+sym	SEC	worker/index.js	1355	const
+sym	loadSec	worker/index.js	1356	fn
+sym	adminIdentity	worker/index.js	1365	fn
+sym	isAdmin	worker/index.js	1373	const
+sym	pinHash	worker/index.js	1379	fn
+sym	secLocked	worker/index.js	1385	fn
+sym	secFail	worker/index.js	1386	fn
+sym	RC_ABC	worker/index.js	1387	const
+sym	rcNorm	worker/index.js	1388	const
+sym	jwks	worker/index.js	1391	const
+sym	b64url	worker/index.js	1392	const
+sym	verifyGoogle	worker/index.js	1393	fn
+sym	dayNum	worker/index.js	1411	const
+sym	utcToday	worker/index.js	1412	const
+sym	streaks	worker/index.js	1413	fn
+sym	rngFor	worker/index.js	1423	fn
+sym	extraMemo	worker/index.js	1431	const
+sym	extraDay	worker/index.js	1432	fn
+sym	isExtraNum	worker/index.js	1445	const
+sym	bridged	worker/index.js	1446	const
+sym	badgesOf	worker/index.js	1447	fn
+sym	mergedBest	worker/index.js	1477	const
+sym	monthsOf	worker/index.js	1478	const
+sym	VETERAN_MONTHS	worker/index.js	1480	const
+sym	mcountOf	worker/index.js	1481	const
+sym	isVeteran	worker/index.js	1482	fn
+sym	moreBadges	worker/index.js	1489	fn
+sym	mergedBadges	worker/index.js	1513	const
+sym	r2Key	worker/index.js	1516	const
+sym	R2_LIMIT	worker/index.js	1517	const
+sym	imgPut	worker/index.js	1518	fn
+sym	imgGet	worker/index.js	1528	fn
+sym	imgDrop	worker/index.js	1533	const
+sym	imgDelete	worker/index.js	1535	fn
+sym	migrateToR2	worker/index.js	1543	fn
+sym	migrationStatus	worker/index.js	1560	fn
+sym	storageUsed	worker/index.js	1565	fn
+sym	KV_LIMIT	worker/index.js	1572	const
+sym	cleanupInactive	worker/index.js	1573	fn
+sym	getMeta	worker/index.js	1605	const
+sym	setMeta	worker/index.js	1606	const
+sym	bump	worker/index.js	1608	fn
+sym	UNIT	worker/index.js	1615	const
+sym	gameUnit	worker/index.js	1616	fn
+sym	btnOf	worker/index.js	1624	const
+sym	gamePrices	worker/index.js	1626	const
+sym	autopilot	worker/index.js	1630	fn
+sym	rainItem	worker/index.js	1660	fn
+sym	guessLang	worker/index.js	1673	const
+sym	REQ_COL	worker/index.js	1675	const
+sym	reqTranslate	worker/index.js	1676	fn
+sym	REQ_FAIL	worker/index.js	1686	const
+sym	reqFill	worker/index.js	1687	fn
+sym	reqBackfill	worker/index.js	1709	fn
+sym	reqReward	worker/index.js	1715	fn
+sym	gameBadge	worker/index.js	1733	fn
+sym	potDay	worker/index.js	1741	fn
+sym	ING	worker/index.js	1755	const
+sym	SEASON_ING	worker/index.js	1757	const
+sym	ALL_ING	worker/index.js	1761	const
+sym	SWEET	worker/index.js	1762	const
+sym	seasonNow	worker/index.js	1764	fn
+sym	fnv	worker/index.js	1769	const
+sym	combosOf	worker/index.js	1772	const
+sym	COMBO_IX	worker/index.js	1773	const
+sym	comboSeason	worker/index.js	1774	const
+sym	potionOf	worker/index.js	1776	fn
+sym	invOf	worker/index.js	1782	const
+sym	mazeItems	worker/index.js	1784	fn
+sym	addBadge	worker/index.js	1792	fn
+sym	route	worker/index.js	1800	fn
 sym	KIT_FORM	worker/kit.js	6	const
 sym	KIT_ALTER	worker/kit.js	7	const
 sym	kitFormOf	worker/kit.js	10	const
@@ -7466,12 +7569,15 @@ doc	Кабинет зельевара (главная игра птички)	doc
 doc	Кратко	docs/brew.md	3	h2
 doc	Оглавление	docs/brew.md	9	h2
 doc	Файлы	docs/brew.md	17	h2
-doc	Стиль	docs/brew.md	48	h2
-doc	Данные и перенос	docs/brew.md	54	h2
-doc	API	docs/brew.md	65	h2
-doc	Механика (договор для этапов)	docs/brew.md	71	h2
-doc	Котёл (часть Б, сделано 28.12.2026)	docs/brew.md	106	h2
-doc	Кто что делает (параллельные сессии)	docs/brew.md	114	h2
+doc	Стиль	docs/brew.md	50	h2
+doc	Данные и перенос	docs/brew.md	56	h2
+doc	API	docs/brew.md	67	h2
+doc	Механика (договор для этапов)	docs/brew.md	73	h2
+doc	Котёл (часть Б, сделано 28.12.2026)	docs/brew.md	108	h2
+doc	Карта ᚹ (часть В, сделано 28.12.2026)	docs/brew.md	116	h2
+doc	Биржа (часть Д, сделано 28.12.2026)	docs/brew.md	122	h2
+doc	Кто что делает (параллельные сессии)	docs/brew.md	130	h2
+doc	Рынок, стая, «Мой кабинет» в пиксельном стиле (часть З, 28.12.2026)	docs/brew.md	140	h2
 doc	Коллекционные карточки	docs/cards.md	1	h1
 doc	ТЗ (этап 2)	docs/cards.md	3	h2
 doc	Как устроено (этап 2 А)	docs/cards.md	47	h2
@@ -7497,8 +7603,8 @@ doc	Генератор, план в D1, сайт, кабинет (части 2�
 doc	Генератор тем (/drawing-prompt-generator/)	docs/challenge.md	109	h2
 doc	Раскраски	docs/coloring.md	1	h1
 doc	База D1 и ключи meta	docs/db.md	1	h1
-doc	Таблицы (84)	docs/db.md	5	h2
-doc	Ключи meta (82)	docs/db.md	94	h2
+doc	Таблицы (85)	docs/db.md	5	h2
+doc	Ключи meta (82)	docs/db.md	95	h2
 doc	Стая	docs/flock.md	1	h1
 doc	Кратко	docs/flock.md	3	h2
 doc	Оглавление	docs/flock.md	13	h2
@@ -7566,13 +7672,13 @@ doc	Большие файлы	docs/index.md	33	h2
 doc	Перед пушем	docs/index.md	43	h2
 doc	Карта кода	docs/map.md	1	h1
 doc	Сервер	docs/map.md	5	h2
-doc	Браузер (site/assets)	docs/map.md	63	h2
-doc	Сборка	docs/map.md	166	h2
-doc	Инструменты (tools)	docs/map.md	170	h2
-doc	Маршруты worker/index.js (174)	docs/map.md	370	h2
-doc	Маршруты worker/media.js (7)	docs/map.md	376	h2
-doc	RULE_DEFAULTS (worker/index.js) по группам	docs/map.md	382	h2
-doc	Общее	docs/map.md	405	h2
+doc	Браузер (site/assets)	docs/map.md	65	h2
+doc	Сборка	docs/map.md	172	h2
+doc	Инструменты (tools)	docs/map.md	176	h2
+doc	Маршруты worker/index.js (175)	docs/map.md	377	h2
+doc	Маршруты worker/media.js (7)	docs/map.md	383	h2
+doc	RULE_DEFAULTS (worker/index.js) по группам	docs/map.md	389	h2
+doc	Общее	docs/map.md	412	h2
 doc	Norsk A1 latviski — курс норвежского на латышском (отдельный HTML)	docs/norsk-lv-a1.md	1	h1
 doc	На сайте (30.11, на проверке у Алины)	docs/norsk-lv-a1.md	5	h2
 doc	Где что	docs/norsk-lv-a1.md	11	h2
