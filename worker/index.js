@@ -1281,7 +1281,7 @@ async function healthMail(env) {
     if (env.MEDIA && !env.MEDIA_BACKUP) parts.push('🗄 Второе хранилище картинок (pigeonpolly-backup) не подключено — копия картинок не делается.');
     else if (!mb || Date.now() - mb.at > 2 * 86400000) parts.push('🗄 Копия картинок во второе хранилище не делалась больше двух суток.');
     const gh = await fetch('https://api.github.com/repos/pigeonpolly/website', { headers: { 'User-Agent': 'pigeonpolly-health', Accept: 'application/vnd.github+json' } }).then(r => r.ok ? r.json() : null).catch(() => null);
-    if (gh && gh.size) { await setMeta(env, 'github_size', String(gh.size * 1024)); if (gh.size * 1024 > 2.5e9) parts.push(`📦 Репозиторий сайта на GitHub — ${(gh.size / 1048576).toFixed(1)} ГБ (комфортно до ~5 ГБ).`); }
+    if (gh && gh.size) { await setMeta(env, 'github_size', String(gh.size * 1024)); if (gh.size * 1024 > 4e9) parts.push(`📦 Репозиторий сайта на GitHub — ${(gh.size / 1048576).toFixed(1)} ГБ (комфортно до ~5 ГБ).`); }
     const seen = Number(await getMeta(env, 'backup_seen')) || 0;
     if (now() - seen > 9 * 86400) parts.push(`💾 Автокопия в Google Drive ${seen ? 'не приходила с ' + new Date(seen * 1000).toLocaleDateString('ru-RU') : 'ещё ни разу не приходила'}. Кабинет → «⚙️ Сервис» → «Копии» → «🔁 Автокопия в Google Drive»: вставить скрипт заново и запустить setup.`);
   }
