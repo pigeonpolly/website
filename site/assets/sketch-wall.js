@@ -196,6 +196,19 @@
       h: ['Brew a “Taste of childhood” potion (three sweet ingredients)', 'Сварить зелье «Вкус детства» (три сладких ингредиента)', 'Izvārīt dziru “Bērnības garša” (trīs saldas sastāvdaļas)'] },
     { k: 'maze', s: 'maze', bg: '#F7C9A3', n: ['Maze walker', 'Лабиринтоход', 'Labirintu gājējs'], f: ['No dead end can stop you.', 'Вас не остановит ни один тупик.', 'Tevi neapturēs neviens strupceļš.'],
       h: ['Pass maze level {n} in “Polly’s Potion Lab”', 'Пройти {n}-й уровень лабиринта в «Зельеварне Полли»', 'Pārvarēt {n}. labirinta līmeni “Pollija dziru virtuvē”'] },
+    // «Кабинет зельевара» (/bird/, worker/brew.js)
+    { k: 'brewFirst', s: 'pot1', bg: '#E2F0D0', n: ['First brew', 'Первая варка', 'Pirmā vārīšana'], f: ['The cauldron burped happily. That means yes.', 'Котёл довольно булькнул. Это значит «да».', 'Katls apmierināti burbuļoja. Tas nozīmē “jā”.'],
+      h: ['Brew your first potion in the Potion Cabinet', 'Сварить первое зелье в «Кабинете зельевара»', 'Izvārīt pirmo dziru “Dziru kabinetā”'] },
+    { k: 'brew10', s: 'pot2', bg: '#F1E2C2', n: ['Recipe hunter', 'Охотник за рецептами', 'Receptu mednieks'], f: ['Your recipe book is getting thick and smells of herbs.', 'Книга рецептов толстеет и пахнет травами.', 'Receptu grāmata kļūst bieza un smaržo pēc zālītēm.'],
+      h: ['Discover 10 different potions in the Potion Cabinet', 'Открыть 10 разных зелий в «Кабинете зельевара»', 'Atklāt 10 dažādas dziras “Dziru kabinetā”'] },
+    { k: 'brewRare', s: 'pot3', bg: '#DCE3F7', n: ['Rare find', 'Редкая находка', 'Rets atradums'], f: ['Even the cat came to sniff it.', 'Даже кот пришёл понюхать.', 'Pat kaķis atnāca pasmaržot.'],
+      h: ['Brew a rare potion (or better)', 'Сварить редкое зелье (или ещё лучше)', 'Izvārīt retu dziru (vai vēl labāku)'] },
+    { k: 'brewLegend', s: 'potkid', bg: '#FBE7A6', n: ['Legendary brewer', 'Легендарный зельевар', 'Leģendārais dziru vārītājs'], f: ['The bottle glows. So do you.', 'Бутылочка светится. И вы тоже.', 'Pudelīte spīd. Un tu arī.'],
+      h: ['Brew a legendary potion (6 kinds of ingredients or more)', 'Сварить легендарное зелье (от 6 видов ингредиентов)', 'Izvārīt leģendāru dziru (no 6 sastāvdaļu veidiem)'] },
+    { k: 'brewWash', s: 'panwash', bg: '#D6EEF2', n: ['Shiny cauldron', 'Котёл блестит', 'Spīdīgs katls'], f: ['You can see your beak in it.', 'В нём видно собственный клюв.', 'Tajā var redzēt savu knābi.'],
+      h: ['Wash the cauldron in the Potion Cabinet', 'Помыть котёл в «Кабинете зельевара»', 'Nomazgāt katlu “Dziru kabinetā”'] },
+    { k: 'brewLarisa', s: 'medal', bg: '#E8DCEF', n: ['Larisa’s boss', 'Начальство крысы Ларисы', 'Žurkas Larisas priekšnieks'], f: ['Larisa washes, you brew. Fair deal.', 'Лариса моет, вы варите. Честная сделка.', 'Larisa mazgā, tu vāri. Godīgs darījums.'],
+      h: ['Hire Larisa the rat to wash the cauldron', 'Нанять крысу Ларису мыть котёл', 'Nolīgt žurku Larisu mazgāt katlu'] },
   ];
   const POLLY = ['......ddd.....', '.....dbbbd....', '....dbbwwbd...', '....dbbwkbdoo.', '....dbbbbbdo..', '...dbbbbbbd...', '..dbbsbbbbd...',
     '.dbbssbbbbd...', 'dbbssbbbbbd...', 'dbbbbbbbbd....', '.ddbbbbbdd....', '...ddddd......', '....o..o......', '...oo.oo......'];
@@ -331,7 +344,7 @@
     }
   });
   // бейджи не за рисование (игры, адвент) — во вкладке «Остальное»
-  const NOT_DRAW = new Set(['chatA', 'chatP', 'chatAP', 'collector', 'rain1', 'rain2', 'rain3', 'pan1', 'pan2', 'pan3', 'panstar', 'panwash', 'tr1', 'tr2', 'tr3', 'trpoly', 'trwords', 'pot1', 'pot2', 'pot3', 'potkid', 'maze']);
+  const NOT_DRAW = new Set(['chatA', 'chatP', 'chatAP', 'collector', 'rain1', 'rain2', 'rain3', 'pan1', 'pan2', 'pan3', 'panstar', 'panwash', 'tr1', 'tr2', 'tr3', 'trpoly', 'trwords', 'pot1', 'pot2', 'pot3', 'potkid', 'maze', 'brewFirst', 'brew10', 'brewRare', 'brewLegend', 'brewWash', 'brewLarisa']);
   const levelOf = best => [...LEVELS].reverse().find(l => best >= l.d) || null;
   // тема хранится по-английски — показываем на языке страницы
   function themeLocal(en) {
