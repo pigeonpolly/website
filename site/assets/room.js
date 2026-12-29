@@ -2683,7 +2683,7 @@
   const skinRedraw = new Set(), skinOrig = new Map();
   const SKIN_DICT = { furn: FURN, deco: DECO, wall: WALL, floor: FLOOR, view: VIEW, curtain: CURT, glow: GLOW };
   const SKIN_OTHER = { HOMES, GLOW, WALL, FLOOR, VIEW, CURT, FURN, DECO };
-  let skinHooked = false, skinState = false, skinReady = document.readyState !== 'loading';
+  let skinHooked = false, skinState = false, skinReady = document.readyState === 'complete'; // defer-файлы идут при 'interactive', до DOMContentLoaded
   const skinWanted = () => { if (document.documentElement.classList.contains('brw-skin')) return true; if (window.PPSkin) return false; try { return localStorage.getItem('pp-brw-skin') === '1'; } catch (e) { return false; } };
   const skinSet = (obj, f, val, id) => { if (!skinOrig.has(id)) skinOrig.set(id, [obj, f, obj[f]]); obj[f] = val; };
   // оригинальный рисунок вещи, даже если подмена уже включена (для файлов рисунков, загруженных позже)
@@ -2711,7 +2711,7 @@
   }
   window.PPRoomSkinApply = skinApply;
   const skinGo = () => { skinReady = true; if ((window.PPRoomSkinParts || []).length) skinApply(); };
-  if (skinReady) skinGo(); else document.addEventListener('DOMContentLoaded', skinGo); // к этому времени есть все файлы рисунков и brew-skin.js (PPSkin.ready)
+  if (skinReady) skinGo(); else { document.addEventListener('DOMContentLoaded', skinGo); window.addEventListener('load', () => { if (!skinReady) skinGo(); }); } // к DOMContentLoaded есть все файлы рисунков и brew-skin.js (PPSkin.ready)
   // для рисунков нового вида: цвета вариантов и перекраски — те же, что у оригиналов
   const skinKit = { origOf, SOFA_C, GIFT_C, ORN_C, RUG_C, CUSH_C, SHELF_C, KID_C, TCLOTH, RECOLOR, potCoffee, darker, lighter, OUT, FURN, DECO, HOMES,
     rc: (k, i, c) => { const r = RECOLOR[k]; const m = i && r && r[i] ? r[i][1] : null; return m && m[c] || c; } };
