@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 545, страниц 67, маршрутов 182, таблиц 85, ключей meta 82, имён 6547, разделов доков 283
+# файлов 548, страниц 67, маршрутов 182, таблиц 85, ключей meta 82, имён 6652, разделов доков 285
 file	build.py	build.py	0	938 строк, 68 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -61,7 +61,7 @@ file	docs/artpill.md	docs/artpill.md	0	66 строк, 12 КБ
 file	docs/basics.md	docs/basics.md	0	48 строк, 10 КБ
 file	docs/bird.md	docs/bird.md	0	125 строк, 68 КБ
 file	docs/blog.md	docs/blog.md	0	7 строк, 1 КБ
-file	docs/brew.md	docs/brew.md	0	145 строк, 26 КБ
+file	docs/brew.md	docs/brew.md	0	159 строк, 31 КБ
 file	docs/cards.md	docs/cards.md	0	104 строк, 20 КБ
 file	docs/challenge.md	docs/challenge.md	0	116 строк, 46 КБ
 file	docs/coloring.md	docs/coloring.md	0	4 строк, 1 КБ
@@ -72,12 +72,12 @@ file	docs/games.md	docs/games.md	0	100 строк, 40 КБ
 file	docs/growth.md	docs/growth.md	0	195 строк, 54 КБ
 file	docs/history.md	docs/history.md	0	105 строк, 25 КБ
 file	docs/index.md	docs/index.md	0	44 строк, 5 КБ
-file	docs/map.md	docs/map.md	0	473 строк, 91 КБ
+file	docs/map.md	docs/map.md	0	476 строк, 92 КБ
 file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/norsk-post.md	docs/norsk-post.md	0	34 строк, 8 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	332 строк, 108 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	332 строк, 109 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
@@ -107,14 +107,17 @@ file	site/assets/birds.js	site/assets/birds.js	0	512 строк, 57 КБ
 file	site/assets/brew-bird.js	site/assets/brew-bird.js	0	206 строк, 17 КБ
 file	site/assets/brew-book.js	site/assets/brew-book.js	0	110 строк, 11 КБ
 file	site/assets/brew-cauldron.js	site/assets/brew-cauldron.js	0	338 строк, 33 КБ
+file	site/assets/brew-door.js	site/assets/brew-door.js	0	175 строк, 13 КБ
 file	site/assets/brew-games.js	site/assets/brew-games.js	0	179 строк, 18 КБ
 file	site/assets/brew-icons.js	site/assets/brew-icons.js	0	165 строк, 26 КБ
+file	site/assets/brew-items.js	site/assets/brew-items.js	0	645 строк, 49 КБ
 file	site/assets/brew-map-data.js	site/assets/brew-map-data.js	0	2 строк, 21 КБ
 file	site/assets/brew-map.js	site/assets/brew-map.js	0	348 строк, 30 КБ
 file	site/assets/brew-market.js	site/assets/brew-market.js	0	269 строк, 24 КБ
 file	site/assets/brew-music.js	site/assets/brew-music.js	0	235 строк, 17 КБ
 file	site/assets/brew-pix.js	site/assets/brew-pix.js	0	96 строк, 7 КБ
 file	site/assets/brew-room.js	site/assets/brew-room.js	0	330 строк, 31 КБ
+file	site/assets/brew-rooms.js	site/assets/brew-rooms.js	0	321 строк, 29 КБ
 file	site/assets/brew-skin.css	site/assets/brew-skin.css	0	109 строк, 11 КБ
 file	site/assets/brew-skin.js	site/assets/brew-skin.js	0	163 строк, 13 КБ
 file	site/assets/brew.css	site/assets/brew.css	0	43 строк, 4 КБ
@@ -182,7 +185,7 @@ file	site/assets/quest-polly.js	site/assets/quest-polly.js	0	120 строк, 15 
 file	site/assets/quest-titos.js	site/assets/quest-titos.js	0	318 строк, 34 КБ
 file	site/assets/rain.js	site/assets/rain.js	0	303 строк, 27 КБ
 file	site/assets/requests.js	site/assets/requests.js	0	251 строк, 32 КБ
-file	site/assets/room.js	site/assets/room.js	0	2677 строк, 407 КБ
+file	site/assets/room.js	site/assets/room.js	0	2719 строк, 413 КБ
 file	site/assets/rooms-data.js	site/assets/rooms-data.js	0	2 строк, 5 КБ · СОБРАН, руками не править
 file	site/assets/rooms.js	site/assets/rooms.js	0	289 строк, 39 КБ
 file	site/assets/runes-admin.js	site/assets/runes-admin.js	0	174 строк, 16 КБ
@@ -232,14 +235,14 @@ file	src/pages/art-pill.html	src/pages/art-pill.html	0	8 строк, 1 КБ
 file	src/pages/art-portfolio.html	src/pages/art-portfolio.html	0	14 строк, 1 КБ
 file	src/pages/ask-polly.html	src/pages/ask-polly.html	0	8 строк, 1 КБ
 file	src/pages/autumn-leaves.html	src/pages/autumn-leaves.html	0	62 строк, 6 КБ
-file	src/pages/bird.html	src/pages/bird.html	0	26 строк, 2 КБ
+file	src/pages/bird.html	src/pages/bird.html	0	29 строк, 2 КБ
 file	src/pages/calendar-2027.html	src/pages/calendar-2027.html	0	73 строк, 10 КБ
 file	src/pages/color-mixing.html	src/pages/color-mixing.html	0	9 строк, 1 КБ
 file	src/pages/detective.html	src/pages/detective.html	0	7 строк, 0 КБ
 file	src/pages/drawing-prompt-generator.html	src/pages/drawing-prompt-generator.html	0	38 строк, 3 КБ
 file	src/pages/e-books.html	src/pages/e-books.html	0	7 строк, 0 КБ
 file	src/pages/flock-news.html	src/pages/flock-news.html	0	7 строк, 0 КБ
-file	src/pages/flock.html	src/pages/flock.html	0	10 строк, 1 КБ
+file	src/pages/flock.html	src/pages/flock.html	0	13 строк, 1 КБ
 file	src/pages/freebies.html	src/pages/freebies.html	0	7 строк, 1 КБ
 file	src/pages/games.html	src/pages/games.html	0	33 строк, 4 КБ
 file	src/pages/garden.html	src/pages/garden.html	0	3 строк, 0 КБ
@@ -282,7 +285,7 @@ file	src/pages/sb2026b.html	src/pages/sb2026b.html	0	7 строк, 0 КБ
 file	src/pages/sb2026c.html	src/pages/sb2026c.html	0	7 строк, 0 КБ
 file	src/pages/sb2026d.html	src/pages/sb2026d.html	0	7 строк, 0 КБ
 file	src/pages/shift.html	src/pages/shift.html	0	10 строк, 1 КБ
-file	src/pages/shop.html	src/pages/shop.html	0	324 строк, 31 КБ
+file	src/pages/shop.html	src/pages/shop.html	0	327 строк, 31 КБ
 file	src/pages/sketchbook.html	src/pages/sketchbook.html	0	7 строк, 0 КБ
 file	src/pages/snail.html	src/pages/snail.html	0	7 строк, 0 КБ
 file	src/pages/titos.html	src/pages/titos.html	0	25 строк, 1 КБ
@@ -559,14 +562,14 @@ page	/art-pill/	src/pages/art-pill.html	0	en,ru,lv; скрипты: artpill-clau
 page	/art-portfolio/	src/pages/art-portfolio.html	0	en,ru,lv; lab-шаблон
 page	/ask-polly/	src/pages/ask-polly.html	0	en,ru,lv; v2; скрипты: ask-polly.js
 page	/autumn-leaves/	src/pages/autumn-leaves.html	0	en,ru,lv; v2; скрипты: calendar-2027.js, loupe.js
-page	/bird/	src/pages/bird.html	0	en,ru,lv; скрипты: brew-bird.js, brew-book.js, brew-cauldron.js, brew-games.js, brew-icons.js, brew-map.js, brew-market.js, brew-music.js, brew-pix.js, brew-room.js, brew-skin.js, cabinet.js, cards-ui.js, catalog-ui.js, challenge-data.js, feathers.js, flock-news.js, sketch-wall.js; lab-шаблон
+page	/bird/	src/pages/bird.html	0	en,ru,lv; скрипты: brew-bird.js, brew-book.js, brew-cauldron.js, brew-door.js, brew-games.js, brew-icons.js, brew-items.js, brew-map.js, brew-market.js, brew-music.js, brew-pix.js, brew-room.js, brew-rooms.js, brew-skin.js, cabinet.js, cards-ui.js, catalog-ui.js, challenge-data.js, feathers.js, flock-news.js, sketch-wall.js; lab-шаблон
 page	/calendar-2027/	src/pages/calendar-2027.html	0	en,ru,lv; v2; скрипты: calendar-2027.js, loupe.js
 page	/color-mixing/	src/pages/color-mixing.html	0	en,ru,lv; скрипты: mixing.js, spectral.min.js; lab-шаблон
 page	/art-portfolio/detective/	src/pages/detective.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/drawing-prompt-generator/	src/pages/drawing-prompt-generator.html	0	en,ru,lv; v2; скрипты: prompt-gen-data.js, prompt-gen.js
 page	/e-books/	src/pages/e-books.html	0	en,ru,lv; lab-шаблон
 page	/flock/news/	src/pages/flock-news.html	0	en,ru,lv; скрипты: flock-news.js; lab-шаблон
-page	/flock/	src/pages/flock.html	0	en,ru,lv; скрипты: brew-skin.js, flock-list.js, flock.js; lab-шаблон
+page	/flock/	src/pages/flock.html	0	en,ru,lv; скрипты: brew-items.js, brew-pix.js, brew-rooms.js, brew-skin.js, flock-list.js, flock.js; lab-шаблон
 page	/freebies/	src/pages/freebies.html	0	en,ru,lv; v2; скрипты: freebies.js
 page	/games/	src/pages/games.html	0	en,ru,lv; скрипты: flock.js, games-hub.js; lab-шаблон
 page	/garden/	src/pages/garden.html	0	en,ru,lv; скрипты: dish-chip.js, garden.js; lab-шаблон
@@ -604,7 +607,7 @@ page	/art-portfolio/sketchbook-2026-2/	src/pages/sb2026b.html	0	en,ru,lv; скр
 page	/art-portfolio/sketchbook-2026-3/	src/pages/sb2026c.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/art-portfolio/sketchbook-2026-4/	src/pages/sb2026d.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/shift/	src/pages/shift.html	0	en,ru,lv; скрипты: dish-chip.js, shift-music.js, shift.js; lab-шаблон
-page	/shop/	src/pages/shop.html	0	en,ru,lv; скрипты: brew-skin.js, cards-ui.js, catalog-ui.js, garden.js; lab-шаблон
+page	/shop/	src/pages/shop.html	0	en,ru,lv; скрипты: brew-items.js, brew-pix.js, brew-rooms.js, brew-skin.js, cards-ui.js, catalog-ui.js, garden.js; lab-шаблон
 page	/art-portfolio/sketchbook/	src/pages/sketchbook.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/art-portfolio/snail/	src/pages/snail.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/titos/	src/pages/titos.html	0	en,ru,lv; скрипты: dish-chip.js, quest-titos.js, rooms-data.js, rooms.js, titos-bugs.js, titos-sort.js, titos-ui.js, top-board.js; lab-шаблон
@@ -2273,6 +2276,26 @@ sym	wash	site/assets/brew-cauldron.js	255	fn
 sym	bag	site/assets/brew-cauldron.js	319	fn
 sym	PPBrewKit	site/assets/brew-cauldron.js	336	win
 sym	PPBrewUI	site/assets/brew-cauldron.js	337	win
+sym	SW	site/assets/brew-door.js	15	const
+sym	calm	site/assets/brew-door.js	16	const
+sym	css	site/assets/brew-door.js	17	const
+sym	styled	site/assets/brew-door.js	30	const
+sym	style	site/assets/brew-door.js	31	const
+sym	art	site/assets/brew-door.js	34	const
+sym	drawArt	site/assets/brew-door.js	35	fn
+sym	overlay	site/assets/brew-door.js	63	fn
+sym	doorAnim	site/assets/brew-door.js	71	fn
+sym	walk	site/assets/brew-door.js	95	const
+sym	wait	site/assets/brew-door.js	96	const
+sym	flash	site/assets/brew-door.js	100	fn
+sym	tab	site/assets/brew-door.js	101	const
+sym	bar	site/assets/brew-door.js	102	fn
+sym	nextRoom	site/assets/brew-door.js	115	fn
+sym	go	site/assets/brew-door.js	125	fn
+sym	back	site/assets/brew-door.js	145	fn
+sym	comeBack	site/assets/brew-door.js	154	fn
+sym	watched	site/assets/brew-door.js	168	const
+sym	PPBrewUI	site/assets/brew-door.js	169	win
 sym	GAMES	site/assets/brew-games.js	22	const
 sym	tone	site/assets/brew-games.js	34	const
 sym	BTN	site/assets/brew-games.js	35	const
@@ -2293,6 +2316,25 @@ sym	draw	site/assets/brew-icons.js	39	fn
 sym	cache	site/assets/brew-icons.js	147	const
 sym	icon	site/assets/brew-icons.js	148	fn
 sym	PPBrewIcons	site/assets/brew-icons.js	161	win
+sym	INK	site/assets/brew-items.js	11	const
+sym	rampC	site/assets/brew-items.js	13	const
+sym	hex2	site/assets/brew-items.js	14	const
+sym	tone	site/assets/brew-items.js	15	const
+sym	PAD	site/assets/brew-items.js	18	const
+sym	snap	site/assets/brew-items.js	19	fn
+sym	hashOf	site/assets/brew-items.js	26	fn
+sym	restyle	site/assets/brew-items.js	28	fn
+sym	auto	site/assets/brew-items.js	75	fn
+sym	art	site/assets/brew-items.js	93	fn
+sym	slab	site/assets/brew-items.js	118	fn
+sym	wood	site/assets/brew-items.js	128	fn
+sym	ball	site/assets/brew-items.js	132	const
+sym	dot	site/assets/brew-items.js	133	const
+sym	ART	site/assets/brew-items.js	134	const
+sym	FURN0	site/assets/brew-items.js	628	const
+sym	register	site/assets/brew-items.js	629	fn
+sym	PPRoomSkinParts	site/assets/brew-items.js	639	win
+sym	PPBrewItems	site/assets/brew-items.js	644	win
 sym	esc	site/assets/brew-map.js	26	const
 sym	hdr	site/assets/brew-map.js	27	const
 sym	get	site/assets/brew-map.js	28	const
@@ -2408,6 +2450,61 @@ sym	candle	site/assets/brew-room.js	215	fn
 sym	bag	site/assets/brew-room.js	220	fn
 sym	mount	site/assets/brew-room.js	232	fn
 sym	PPBrewRoom	site/assets/brew-room.js	329	win
+sym	RW	site/assets/brew-rooms.js	10	const
+sym	INK	site/assets/brew-rooms.js	11	const
+sym	BAY	site/assets/brew-rooms.js	12	const
+sym	bay	site/assets/brew-rooms.js	13	const
+sym	hex	site/assets/brew-rooms.js	14	const
+sym	css	site/assets/brew-rooms.js	15	const
+sym	mix	site/assets/brew-rooms.js	16	const
+sym	lum	site/assets/brew-rooms.js	17	const
+sym	hash	site/assets/brew-rooms.js	18	const
+sym	parseCol	site/assets/brew-rooms.js	19	const
+sym	canvas	site/assets/brew-rooms.js	20	const
+sym	ctx2	site/assets/brew-rooms.js	21	const
+sym	lit	site/assets/brew-rooms.js	23	const
+sym	riga	site/assets/brew-rooms.js	24	const
+sym	readBuf	site/assets/brew-rooms.js	28	fn
+sym	writeBuf	site/assets/brew-rooms.js	33	fn
+sym	same	site/assets/brew-rooms.js	38	const
+sym	key	site/assets/brew-rooms.js	39	const
+sym	baseOf	site/assets/brew-rooms.js	40	fn
+sym	epx	site/assets/brew-rooms.js	42	fn
+sym	relief	site/assets/brew-rooms.js	55	fn
+sym	print	site/assets/brew-rooms.js	66	fn
+sym	glint	site/assets/brew-rooms.js	78	const
+sym	RELIEF_W	site/assets/brew-rooms.js	81	const
+sym	winLight	site/assets/brew-rooms.js	82	const
+sym	edge	site/assets/brew-rooms.js	83	const
+sym	wallLight	site/assets/brew-rooms.js	84	fn
+sym	makeWall	site/assets/brew-rooms.js	85	fn
+sym	wallD	site/assets/brew-rooms.js	105	const
+sym	PRINT_F	site/assets/brew-rooms.js	108	const
+sym	floorLight	site/assets/brew-rooms.js	109	fn
+sym	makeFloor	site/assets/brew-rooms.js	114	fn
+sym	floorD	site/assets/brew-rooms.js	125	const
+sym	DAY_V	site/assets/brew-rooms.js	128	const
+sym	SNOW_V	site/assets/brew-rooms.js	129	const
+sym	LEG_V	site/assets/brew-rooms.js	130	const
+sym	bands	site/assets/brew-rooms.js	131	fn
+sym	makeView	site/assets/brew-rooms.js	138	fn
+sym	viewD	site/assets/brew-rooms.js	158	fn
+sym	CX0	site/assets/brew-rooms.js	175	const
+sym	GOLD_ROD	site/assets/brew-rooms.js	176	const
+sym	VALANCE	site/assets/brew-rooms.js	177	const
+sym	LEG_C	site/assets/brew-rooms.js	178	const
+sym	rampA	site/assets/brew-rooms.js	179	fn
+sym	toneOf	site/assets/brew-rooms.js	180	const
+sym	makeCurtain	site/assets/brew-rooms.js	181	fn
+sym	curtainD	site/assets/brew-rooms.js	234	const
+sym	PAD	site/assets/brew-rooms.js	241	const
+sym	grab	site/assets/brew-rooms.js	243	fn
+sym	makeItem	site/assets/brew-rooms.js	249	fn
+sym	runs	site/assets/brew-rooms.js	279	fn
+sym	itemD	site/assets/brew-rooms.js	280	fn
+sym	build	site/assets/brew-rooms.js	298	fn
+sym	PPRoomSkinParts	site/assets/brew-rooms.js	313	win
+sym	PPRoomSkin2	site/assets/brew-rooms.js	315	win
 sym	esc	site/assets/brew-skin.js	17	const
 sym	html	site/assets/brew-skin.js	18	const
 sym	was	site/assets/brew-skin.js	21	const
@@ -3936,85 +4033,96 @@ sym	houses	site/assets/room.js	53	const
 sym	VIEW	site/assets/room.js	54	const
 sym	CURT	site/assets/room.js	68	const
 sym	drawCurtains	site/assets/room.js	78	fn
-sym	SOFA_C	site/assets/room.js	95	const
-sym	GIFT_C	site/assets/room.js	96	const
-sym	ORN_C	site/assets/room.js	98	const
-sym	ORN_N	site/assets/room.js	99	const
-sym	spr	site/assets/room.js	104	const
-sym	FURN	site/assets/room.js	105	const
-sym	DECO	site/assets/room.js	169	const
-sym	tileWall	site/assets/room.js	214	const
-sym	KID_C	site/assets/room.js	272	const
-sym	TC	site/assets/room.js	297	const
-sym	RUG_C	site/assets/room.js	717	const
-sym	CUSH_C	site/assets/room.js	718	const
-sym	CNAME	site/assets/room.js	719	const
-sym	named	site/assets/room.js	720	const
-sym	PIC	site/assets/room.js	734	const
-sym	g2	site/assets/room.js	840	fn
-sym	OUT	site/assets/room.js	842	const
-sym	rbox	site/assets/room.js	844	const
-sym	HD	site/assets/room.js	845	const
-sym	blob	site/assets/room.js	903	const
-sym	darker	site/assets/room.js	904	const
-sym	lighter	site/assets/room.js	905	const
-sym	HD_DECO	site/assets/room.js	916	const
-sym	hsl	site/assets/room.js	962	const
-sym	potCoffee	site/assets/room.js	963	const
-sym	ABOUT	site/assets/room.js	964	const
-sym	RECOLOR	site/assets/room.js	1039	const
-sym	SHELF_C	site/assets/room.js	1173	const
-sym	SHELF_N	site/assets/room.js	1174	const
-sym	brk	site/assets/room.js	1175	const
-sym	SMALL	site/assets/room.js	1369	const
-sym	isSmall	site/assets/room.js	1373	const
-sym	GLOW	site/assets/room.js	1375	const
-sym	lidUp	site/assets/room.js	1386	const
-sym	plainWall	site/assets/room.js	1419	const
-sym	PLAIN_WALLS	site/assets/room.js	1438	const
-sym	nfFir	site/assets/room.js	1440	const
-sym	nfSky	site/assets/room.js	1441	const
-sym	nfSnow	site/assets/room.js	1442	const
-sym	TCLOTH	site/assets/room.js	1455	const
-sym	steam	site/assets/room.js	1456	const
-sym	ICE	site/assets/room.js	1457	const
-sym	glint	site/assets/room.js	1458	const
-sym	drift	site/assets/room.js	1459	const
-sym	AP	site/assets/room.js	1524	const
-sym	AD	site/assets/room.js	1526	const
-sym	ADA	site/assets/room.js	1527	const
-sym	ablink	site/assets/room.js	1528	const
-sym	h3	site/assets/room.js	1569	fn
-sym	vals	site/assets/room.js	1606	const
-sym	parse	site/assets/room.js	1607	const
-sym	defOf	site/assets/room.js	1608	const
-sym	ROOM_KINDS	site/assets/room.js	1609	const
-sym	nameOf	site/assets/room.js	1610	const
-sym	LEG	site/assets/room.js	1616	const
-sym	th	site/assets/room.js	1622	const
-sym	LIGHTS	site/assets/room.js	1623	const
-sym	addTh	site/assets/room.js	1624	const
-sym	WINTER_NEW	site/assets/room.js	1677	const
-sym	icon	site/assets/room.js	1682	fn
-sym	isRoom	site/assets/room.js	1701	const
-sym	SUR	site/assets/room.js	1703	const
-sym	SUR_C	site/assets/room.js	1706	const
-sym	surpriseIcon	site/assets/room.js	1707	fn
-sym	kindLabel	site/assets/room.js	1715	const
-sym	oldName	site/assets/room.js	1716	const
-sym	isSur	site/assets/room.js	1717	const
-sym	SUR_CARD	site/assets/room.js	1719	const
-sym	surName	site/assets/room.js	1720	const
-sym	surIcon	site/assets/room.js	1721	const
-sym	web	site/assets/room.js	1749	const
-sym	CANDLES	site/assets/room.js	1754	const
-sym	sconce	site/assets/room.js	1755	const
-sym	HOMES	site/assets/room.js	1756	const
-sym	freeSpot	site/assets/room.js	1788	fn
-sym	albumOf	site/assets/room.js	1817	fn
-sym	mount	site/assets/room.js	1819	fn
-sym	aboutOf	site/assets/room.js	2675	const
-sym	PPRoom	site/assets/room.js	2676	win
+sym	SOFA_C	site/assets/room.js	96	const
+sym	GIFT_C	site/assets/room.js	97	const
+sym	ORN_C	site/assets/room.js	99	const
+sym	ORN_N	site/assets/room.js	100	const
+sym	spr	site/assets/room.js	106	const
+sym	FURN	site/assets/room.js	107	const
+sym	DECO	site/assets/room.js	171	const
+sym	tileWall	site/assets/room.js	216	const
+sym	KID_C	site/assets/room.js	274	const
+sym	TC	site/assets/room.js	299	const
+sym	RUG_C	site/assets/room.js	719	const
+sym	CUSH_C	site/assets/room.js	720	const
+sym	CNAME	site/assets/room.js	721	const
+sym	named	site/assets/room.js	722	const
+sym	PIC	site/assets/room.js	736	const
+sym	g2	site/assets/room.js	842	fn
+sym	OUT	site/assets/room.js	844	const
+sym	rbox	site/assets/room.js	846	const
+sym	HD	site/assets/room.js	847	const
+sym	blob	site/assets/room.js	905	const
+sym	darker	site/assets/room.js	906	const
+sym	lighter	site/assets/room.js	907	const
+sym	HD_DECO	site/assets/room.js	918	const
+sym	hsl	site/assets/room.js	964	const
+sym	potCoffee	site/assets/room.js	965	const
+sym	ABOUT	site/assets/room.js	966	const
+sym	RECOLOR	site/assets/room.js	1041	const
+sym	SHELF_C	site/assets/room.js	1175	const
+sym	SHELF_N	site/assets/room.js	1176	const
+sym	brk	site/assets/room.js	1177	const
+sym	SMALL	site/assets/room.js	1371	const
+sym	isSmall	site/assets/room.js	1375	const
+sym	GLOW	site/assets/room.js	1377	const
+sym	lidUp	site/assets/room.js	1388	const
+sym	plainWall	site/assets/room.js	1421	const
+sym	PLAIN_WALLS	site/assets/room.js	1440	const
+sym	nfFir	site/assets/room.js	1442	const
+sym	nfSky	site/assets/room.js	1443	const
+sym	nfSnow	site/assets/room.js	1444	const
+sym	TCLOTH	site/assets/room.js	1457	const
+sym	steam	site/assets/room.js	1458	const
+sym	ICE	site/assets/room.js	1459	const
+sym	glint	site/assets/room.js	1460	const
+sym	drift	site/assets/room.js	1461	const
+sym	AP	site/assets/room.js	1526	const
+sym	AD	site/assets/room.js	1528	const
+sym	ADA	site/assets/room.js	1529	const
+sym	ablink	site/assets/room.js	1530	const
+sym	h3	site/assets/room.js	1571	fn
+sym	vals	site/assets/room.js	1608	const
+sym	parse	site/assets/room.js	1609	const
+sym	defOf	site/assets/room.js	1610	const
+sym	ROOM_KINDS	site/assets/room.js	1611	const
+sym	nameOf	site/assets/room.js	1612	const
+sym	LEG	site/assets/room.js	1618	const
+sym	th	site/assets/room.js	1624	const
+sym	LIGHTS	site/assets/room.js	1625	const
+sym	addTh	site/assets/room.js	1626	const
+sym	WINTER_NEW	site/assets/room.js	1679	const
+sym	icon	site/assets/room.js	1684	fn
+sym	isRoom	site/assets/room.js	1703	const
+sym	SUR	site/assets/room.js	1705	const
+sym	SUR_C	site/assets/room.js	1708	const
+sym	surpriseIcon	site/assets/room.js	1709	fn
+sym	kindLabel	site/assets/room.js	1717	const
+sym	oldName	site/assets/room.js	1718	const
+sym	isSur	site/assets/room.js	1719	const
+sym	SUR_CARD	site/assets/room.js	1721	const
+sym	surName	site/assets/room.js	1722	const
+sym	surIcon	site/assets/room.js	1723	const
+sym	web	site/assets/room.js	1751	const
+sym	CANDLES	site/assets/room.js	1756	const
+sym	sconce	site/assets/room.js	1757	const
+sym	HOMES	site/assets/room.js	1758	const
+sym	freeSpot	site/assets/room.js	1790	fn
+sym	albumOf	site/assets/room.js	1819	fn
+sym	mount	site/assets/room.js	1821	fn
+sym	aboutOf	site/assets/room.js	2678	const
+sym	skinRedraw	site/assets/room.js	2683	const
+sym	SKIN_DICT	site/assets/room.js	2684	const
+sym	SKIN_OTHER	site/assets/room.js	2685	const
+sym	skinHooked	site/assets/room.js	2686	const
+sym	skinWanted	site/assets/room.js	2687	const
+sym	skinSet	site/assets/room.js	2688	const
+sym	origOf	site/assets/room.js	2690	const
+sym	skinApply	site/assets/room.js	2691	fn
+sym	PPRoomSkinApply	site/assets/room.js	2712	win
+sym	skinGo	site/assets/room.js	2713	const
+sym	skinKit	site/assets/room.js	2716	const
+sym	PPRoom	site/assets/room.js	2718	win
 sym	box	site/assets/rooms.js	4	const
 sym	room	site/assets/rooms.js	5	const
 sym	esc	site/assets/rooms.js	7	const
@@ -7578,6 +7686,8 @@ doc	Карта ᚹ (часть В, сделано 28.12.2026)	docs/brew.md	116	h
 doc	Биржа (часть Д, сделано 28.12.2026)	docs/brew.md	122	h2
 doc	Кто что делает (параллельные сессии)	docs/brew.md	130	h2
 doc	Рынок, стая, «Мой кабинет» в пиксельном стиле (часть З, 28.12.2026)	docs/brew.md	140	h2
+doc	Стены, пол, виды, шторы, легендарные вещи и дверь (часть Ж2, 29.12.2026)	docs/brew.md	147	h2
+doc	Мебель и украшения в новом стиле (часть Ж1, 29.12.2026)	docs/brew.md	154	h2
 doc	Коллекционные карточки	docs/cards.md	1	h1
 doc	ТЗ (этап 2)	docs/cards.md	3	h2
 doc	Как устроено (этап 2 А)	docs/cards.md	47	h2
@@ -7673,12 +7783,12 @@ doc	Перед пушем	docs/index.md	43	h2
 doc	Карта кода	docs/map.md	1	h1
 doc	Сервер	docs/map.md	5	h2
 doc	Браузер (site/assets)	docs/map.md	65	h2
-doc	Сборка	docs/map.md	172	h2
-doc	Инструменты (tools)	docs/map.md	176	h2
-doc	Маршруты worker/index.js (175)	docs/map.md	377	h2
-doc	Маршруты worker/media.js (7)	docs/map.md	383	h2
-doc	RULE_DEFAULTS (worker/index.js) по группам	docs/map.md	389	h2
-doc	Общее	docs/map.md	412	h2
+doc	Сборка	docs/map.md	175	h2
+doc	Инструменты (tools)	docs/map.md	179	h2
+doc	Маршруты worker/index.js (175)	docs/map.md	380	h2
+doc	Маршруты worker/media.js (7)	docs/map.md	386	h2
+doc	RULE_DEFAULTS (worker/index.js) по группам	docs/map.md	392	h2
+doc	Общее	docs/map.md	415	h2
 doc	Norsk A1 latviski — курс норвежского на латышском (отдельный HTML)	docs/norsk-lv-a1.md	1	h1
 doc	На сайте (30.11, на проверке у Алины)	docs/norsk-lv-a1.md	5	h2
 doc	Где что	docs/norsk-lv-a1.md	11	h2

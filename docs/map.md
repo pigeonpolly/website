@@ -79,14 +79,17 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/brew-bird.js` (17K) — Крупная детальная птичка пользователя для кабинета зельевара (docs/brew.md): PPBrewBird, PUPIL, paste, blush, eye
 - `site/assets/brew-book.js` (11K) — Кабинет зельевара (docs/brew.md), часть «Котёл»: книга рецептов на тумбочке (PPBrewUI.book: PPBrewUI, book, shelf, lock
 - `site/assets/brew-cauldron.js` (33K) — Кабинет зельевара (docs/brew.md), часть «Котёл»: окна поверх комнаты — сумка, котёл (закла: PPBrewKit, PPBrewUI, GEN, NOUN, COLORS
+- `site/assets/brew-door.js` (13K) — Кабинет зельевара, часть Ж2 (docs/brew.md): дверь 🚪 — PPBrewUI.door(api, data).: PPBrewUI, bar, back, tab, style
 - `site/assets/brew-games.js` (18K) — Кабинет зельевара, часть Г (docs/brew.md): доска игр — «игровой автомат» внутри комнаты: PPBrewUI, GAMES, BTN, ICO, tone
 - `site/assets/brew-icons.js` (26K) — Кабинет зельевара (docs/brew.md): пиксельные иконки 16×16 всех ингредиентов (те же id и по: PPBrewIcons, INFO, SEASONS, draw, icon
+- `site/assets/brew-items.js` (49K) — Вещи комнат в новом стиле кабинета зельевара (docs/brew.md, часть Ж1): мебель (FURN) и укр: PPRoomSkinParts, PPBrewItems, INK, ART, PAD
 - `site/assets/brew-map-data.js` (21K) — сгенерировано tools/wobbleland/brew_map.py из данных Воббленда — не править руками (docs/b: PPBrewMapData
 - `site/assets/brew-map.js` (30K) — Кабинет зельевара, часть В (docs/brew.md → Карта ᚹ): кнопка ᚹ в комнате → PPBrewUI.map(api: PPBrewUI, LOCK, PLUS, ROOF, sprite
 - `site/assets/brew-market.js` (24K) — Кабинет зельевара (docs/brew.md «Биржа»), часть «Д»: биржа зелий поверх комнаты — PPBrewUI: PPBrewUI, CITY, ELEM_ROWS, PAL, call
 - `site/assets/brew-music.js` (17K) — Музыка кабинета зельевара (docs/brew.md → «Музыка»): свой ретро-чиптюн на WebAudio, без фа: PPBrewMusic, SONGS, JING, KEY, tone
 - `site/assets/brew-pix.js` (7K) — Пиксельный набор кабинета зельевара (docs/brew.md): общая палитра нового стиля, сетка «пик: PPPix, INK, DIG, BAYER, mix
 - `site/assets/brew-room.js` (31K) — Кабинет зельевара — главный экран игры птички (docs/brew.md): PPBrewRoom, SLOT, bag, cauldron, glow
+- `site/assets/brew-rooms.js` (29K) — Кабинет зельевара, часть Ж2 (docs/brew.md): стены, пол, виды за окном, шторы, легендарные : PPRoomSkinParts, PPRoomSkin2, PAD, CX0, INK
 - `site/assets/brew-skin.js` (13K) — Пиксельная «шкурка» кабинета зельевара для Птичьего рынка /shop/, «Всех птичек» /flock/ и : PPSkin, ICON, INK, PORT, shop
 - `site/assets/broadcast-admin.js` (14K) — Кабинет → «📢 Рассылка» (admin.js открывает PPBroadcast.mount(main)): «кому» (все / новые /: PPAud, PPBroadcast, ERR, AUD, KEY
 - `site/assets/cabinet.js` (13K) — : PPCab, PPBrew, TABS, BOOK, HASH
@@ -140,7 +143,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/quest-titos.js` (34K) — дела детектива Титоса: LANG, HOTS, OLD, openClue, openBoard
 - `site/assets/rain.js` (27K) — игра «Пуговичный дождь» /rain/: SKIES, COLORS, MISS, pop, showOverlay
 - `site/assets/requests.js` (32K) — «Нарисуй мне» /requests/: HID, lists, pollyPick, saveImg, translateRest
-- `site/assets/room.js` (407K) — комната птички: каталог мебели, расстановка, поведение (`PPRoom`): PPRoom, OUT, FURN, ICE, rbox
+- `site/assets/room.js` (413K) — комната птички: каталог мебели, расстановка, поведение (`PPRoom`): PPRoomSkinApply, PPRoom, OUT, FURN, DECO
 - `site/assets/rooms-data.js` (5K) — зоны комнат (build.py): ROOMS
 - `site/assets/rooms.js` (39K) — пиксельные комнаты (офис Полли, Титос): зоны, реплики, эффекты (`ROOM`): ROOM, API, IDX, pct, setEvening
 - `site/assets/runes-admin.js` (16K) — Кабинет → «🔮 Руны» (только админ; admin.js открывает PPRunesAdmin.mount(main)): PPRunesAdmin, KEY, CSS, grid, isGod
