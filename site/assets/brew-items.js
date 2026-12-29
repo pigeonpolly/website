@@ -84,7 +84,7 @@
       }
       p.img(e.cv, -PAD, -PAD, w + PAD * 2, h + PAD * 2);
     };
-    f._skin = true; f._orig = orig; return f;
+    f._skin = true; f._auto = true; f._orig = orig; return f;
   }
 
   // ================= 2) нарисовано заново =================
@@ -453,7 +453,7 @@
   function register() {
     const k = K(); if (!k || register.done) return !!register.done; register.done = true;
     const orig = { furn: {}, deco: {} };
-    for (const [kind, D] of [['furn', k.FURN], ['deco', k.DECO]]) Object.entries(D).forEach(([key, d]) => { const o = d.d && d.d._skin ? d.d._orig : d.d; orig[kind][key] = o; });
+    for (const [kind, D] of [['furn', k.FURN], ['deco', k.DECO]]) Object.entries(D).forEach(([key, d]) => { const o = k.origOf ? k.origOf(kind, key) : d.d; orig[kind][key] = o && o._skin && o._orig ? o._orig : o; }); // оригиналы, даже если подмена уже включена
     FURN0 = () => orig.furn;
     const part = { furn: {}, deco: {} };
     for (const [kind, D] of [['furn', k.FURN], ['deco', k.DECO]]) Object.entries(D).forEach(([key, d]) => {

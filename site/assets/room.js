@@ -75,10 +75,9 @@
     lace: [['Lace curtains', 'Кружевные шторы', 'Mežģīņu aizkari'], ['rgba(250,247,240,.9)', 'rgba(225,220,210,.9)'], 'rgba(0,0,0,0)'],
     plaid: [['Plaid curtains', 'Шторы в клетку', 'Rūtaini aizkari'], ['#C0392B', '#8E2A20'], '#F2C27B'],
   };
-  const SKIN_CURT = {}; // новый вид: свой рисунок штор (g, v) — из PPRoomSkinParts.curtain (см. PPRoomSkinApply)
   function drawCurtains(g, v) {
-    if (SKIN_CURT[v]) return SKIN_CURT[v](g, v);
     const c = CURT[v]; if (!c) return;
+    if (c.d) return c.d(g, performance.now()); // новый вид (PPRoomSkinApply): шторы рисует brew-rooms.js
     const [a, b] = c[1], dot = c[2];
     R(g, WX - 16, WY - 7, WW + 32, 2, '#5B3A1E'); R(g, WX - 18, WY - 8, 3, 4, '#E9C46A'); R(g, WX + WW + 15, WY - 8, 3, 4, '#E9C46A');
     const tie = WH - 8, top = WY - 5, len = WH + 16;
@@ -2684,32 +2683,37 @@
   const skinRedraw = new Set(), skinOrig = new Map();
   const SKIN_DICT = { furn: FURN, deco: DECO, wall: WALL, floor: FLOOR, view: VIEW, curtain: CURT, glow: GLOW };
   const SKIN_OTHER = { HOMES, GLOW, WALL, FLOOR, VIEW, CURT, FURN, DECO };
-  let skinHooked = false, skinState = false;
+  let skinHooked = false, skinState = false, skinReady = document.readyState !== 'loading';
   const skinWanted = () => { if (document.documentElement.classList.contains('brw-skin')) return true; if (window.PPSkin) return false; try { return localStorage.getItem('pp-brw-skin') === '1'; } catch (e) { return false; } };
   const skinSet = (obj, f, val, id) => { if (!skinOrig.has(id)) skinOrig.set(id, [obj, f, obj[f]]); obj[f] = val; };
+  // оригинальный рисунок вещи, даже если подмена уже включена (для файлов рисунков, загруженных позже)
+  const origOf = (kind, k) => { const o = skinOrig.get(kind + '|' + k) || skinOrig.get('glow|' + k); const D = kind === 'deco' ? DECO : FURN; return o && o[0] === D[k] ? o[2] : D[k] && D[k].d; };
   function skinApply() {
+    if (!skinReady) return; // подмена — только после загрузки всех defer-файлов: каждый успевает взять оригиналы (PPRoom.defOf / ROOM_KINDS)
     if (!skinHooked && window.PPSkin && window.PPSkin.ready) { skinHooked = true; window.PPSkin.ready.then(skinApply); }
     const on = skinWanted();
     skinOrig.forEach(([obj, f, v]) => { if (v === undefined) delete obj[f]; else obj[f] = v; }); skinOrig.clear(); // сначала всё как было
-    Object.keys(SKIN_CURT).forEach(k => delete SKIN_CURT[k]);
-    if (on) (window.PPRoomSkinParts || []).forEach(part => Object.entries(part || {}).forEach(([kind, map]) => Object.entries(map || {}).forEach(([k, v]) => {
+    const parts = on ? (window.PPRoomSkinParts || []) : [], glowed = new Set();
+    // glow (легендарные и светящиеся вещи, d.dict — furn/deco) — первыми: рисунок вещи из furn/deco для того же ключа главнее; GLOW (цвет, радиус) не трогаем
+    parts.forEach(part => Object.entries((part && part.glow) || {}).forEach(([k, v]) => { const D = v && v.dict === 'deco' ? DECO : FURN; if (D[k] && typeof v === 'function') { skinSet(D[k], 'd', v, (D === DECO ? 'deco|' : 'furn|') + k); glowed.add((D === DECO ? 'deco|' : 'furn|') + k); } }));
+    parts.forEach(part => Object.entries(part || {}).forEach(([kind, map]) => Object.entries(map || {}).forEach(([k, v]) => {
+      if (kind === 'glow') return;
       if (kind === 'other') { const D = SKIN_OTHER[k]; if (!D) return; Object.entries(v || {}).forEach(([kk, vv]) => {
         if (D[kk] && vv && typeof vv === 'object' && !Array.isArray(vv) && typeof D[kk] === 'object' && !Array.isArray(D[kk])) Object.entries(vv).forEach(([f, x]) => skinSet(D[kk], f, x, `o|${k}|${kk}|${f}`));
         else skinSet(D, kk, vv, `o|${k}|${kk}`); }); return; }
-      const D = SKIN_DICT[kind]; if (!D) return;
-      if (kind === 'furn' || kind === 'deco') { if (D[k] && typeof v === 'function') skinSet(D[k], 'd', v, `${kind}|${k}`); }
-      else if (kind === 'curtain') { if (typeof v === 'function') SKIN_CURT[k] = v; }
-      else if (kind === 'glow') skinSet(D, k, v, `glow|${k}`);
-      else if (D[k] && typeof v === 'function') skinSet(D[k], 1, v, `${kind}|${k}`); // wall/floor/view: [имена, рисунок]
+      const D = SKIN_DICT[kind]; if (!D || !D[k] || typeof v !== 'function') return;
+      if (kind === 'furn' || kind === 'deco') { if (!(v._auto && glowed.has(kind + '|' + k))) skinSet(D[k], 'd', v, `${kind}|${k}`); } // общая перерисовка (_auto) не перебивает свой рисунок из glow
+      else if (kind === 'curtain') skinSet(D[k], 'd', v, `curtain|${k}`); // CURT[k] — данные; drawCurtains зовёт CURT[k].d(g, t)
+      else skinSet(D[k], 1, v, `${kind}|${k}`); // wall/floor/view: [подпись, рисунок]
     })));
     if (on !== skinState || on) skinRedraw.forEach(f => { if (f() === false) skinRedraw.delete(f); });
     skinState = on;
   }
   window.PPRoomSkinApply = skinApply;
-  if ((window.PPRoomSkinParts || []).length) skinApply(); // файлы рисунков загрузились раньше room.js
-  document.addEventListener('DOMContentLoaded', () => { if ((window.PPRoomSkinParts || []).length) skinApply(); }); // к этому времени есть brew-skin.js (PPSkin.ready)
+  const skinGo = () => { skinReady = true; if ((window.PPRoomSkinParts || []).length) skinApply(); };
+  if (skinReady) skinGo(); else document.addEventListener('DOMContentLoaded', skinGo); // к этому времени есть все файлы рисунков и brew-skin.js (PPSkin.ready)
   // для рисунков нового вида: цвета вариантов и перекраски — те же, что у оригиналов
-  const skinKit = { SOFA_C, GIFT_C, ORN_C, RUG_C, CUSH_C, SHELF_C, KID_C, TCLOTH, RECOLOR, potCoffee, darker, lighter, OUT, FURN, DECO, HOMES,
+  const skinKit = { origOf, SOFA_C, GIFT_C, ORN_C, RUG_C, CUSH_C, SHELF_C, KID_C, TCLOTH, RECOLOR, potCoffee, darker, lighter, OUT, FURN, DECO, HOMES,
     rc: (k, i, c) => { const r = RECOLOR[k]; const m = i && r && r[i] ? r[i][1] : null; return m && m[c] || c; } };
   window.PPRoom = { skinKit, mount, albumOf, icon, nameOf, aboutOf, potCoffee, isRoom, RW, RH, defOf, ROOM_KINDS, freeSpot, isSmall, GLOW, live: null }; // live — своя комната на странице (для useItem) // defOf и ROOM_KINDS — ещё и для tools/catalog.js (ценность вещей)
 })();
