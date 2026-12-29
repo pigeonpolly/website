@@ -407,6 +407,182 @@
     slab(g, 26, 6, 12, 4, '#F4E6C8'); g.line(40, 9, 46, 3, '#E5484D'); // тетрадь и карандаш
     g.outline(INK, SOFT);
   });
+  // ----- вторая очередь: частые вещи магазина -----
+  // кресло-мешок 22×13 (RECOLOR.beanbag: #F08A3B), сиденье на 5
+  ART.furn.beanbag = art(22, 13, (g, i, f, k) => {
+    const c = k.rc ? k.rc('beanbag', i, '#F08A3B') : '#F08A3B', r = RMP(c);
+    g.blob(22, 16, 21, 10, (tt, u, v, x, y) => ((x * 5 + y * 3) % 23 === 0 ? r.sh : g.tone(r, tt, x, y)));
+    g.blob(22, 10, 13, 5, (tt, u, v, x, y) => g.tone(r, tt * .8 + .25, x, y)); // вмятина-сиденье
+    g.line(6, 14, 12, 18, r.sh); g.line(38, 14, 32, 18, r.sh); g.rect(20, 3, 4, 2, '#4E7A2E'); g.put(22, 2, '#6E9A4A');
+    g.outline(INK, SOFT);
+  });
+  // круглый столик 24×18 на одной ножке, со скатертью и вазочкой
+  ART.furn.roundtable = art(24, 18, g => {
+    g.blob(24, 3, 24, 3.2, (tt, u, v, x, y) => g.tone(RMP('#A86F47'), tt, x, y));
+    for (let x = 4; x < 44; x++) { const h = 6 + ((x % 6) < 3 ? 1 : 0); for (let y = 3; y < h; y++) g.put(x, y, y === h - 1 ? '#E3D3B0' : '#F4E6C8'); }
+    for (let y = 7; y < 32; y++) { g.put(22, y, '#8C5B3F'); g.put(23, y, '#6B4330'); g.put(24, y, '#6B4330'); g.put(25, y, '#4A2C22'); }
+    g.blob(24, 34, 9, 2, (tt, u, v, x, y) => g.tone(RMP('#6B4330'), tt, x, y));
+    g.outline(INK, SOFT);
+  });
+  // чайник 12×8 — носик, крышка, цветочек
+  ART.furn.teapot = art(12, 8, (g, i, f) => {
+    g.blob(12, 10, 8, 6, (tt, u, v, x, y) => (Math.abs(v) < .14 ? '#E9C14A' : g.tone(RMP('#7FB3E8'), tt, x, y)));
+    g.blob(12, 4, 3.5, 1.5, (tt, u, v, x, y) => g.tone(RMP('#7FB3E8'), tt, x, y)); ball(g, 12, 2, 1.2, 1.2, '#E9C14A');
+    g.line(19, 10, 23, 5, '#5F93C8'); g.line(19, 11, 23, 6, '#7FB3E8'); g.rect(1, 7, 2, 1, '#7FB3E8'); g.rect(1, 7, 1, 6, '#7FB3E8'); g.rect(1, 12, 3, 1, '#7FB3E8');
+    ball(g, 10, 11, 1.4, 1.4, '#F08BC0'); g.put(10, 11, '#FFF6DA');
+    g.outline(INK, SOFT);
+    g.put(23 + (f ? 1 : 0), 2, '#FFFFFF', 'nol'); g.put(24 - (f ? 1 : 0), 0, '#FFFFFF', 'nol');
+  }, { frames: 2, ms: 500 });
+  // торт 12×11 со свечкой
+  ART.furn.cake = art(12, 11, (g, i, f) => {
+    slab(g, 1, 20, 22, 2, '#E3E8EE'); slab(g, 3, 8, 18, 12, '#F7B6C8'); g.rect(3, 13, 18, 2, '#FFF6DA');
+    for (let x = 3; x < 21; x++) g.put(x, 8 + ((x % 4) === 1 ? 1 : 0), '#FFFFFF');
+    [[6, 7], [12, 7], [18, 7]].forEach(([x, y]) => ball(g, x, y, 1.2, 1.2, '#E5484D'));
+    g.rect(11, 2, 2, 5, '#9BD3E8'); g.put(11, 3, '#FFFFFF');
+    g.outline(INK, SOFT);
+    g.put(11 + (f % 2), 0, '#F6C445', 'nol'); g.put(12, 1, '#FFF3B0', 'nol');
+  }, { frames: 2, ms: 160 });
+  // радио 14×10 — деревянный корпус, сетка динамика, шкала
+  ART.furn.radio = art(14, 10, g => {
+    wood(g, 0, 2, 28, 18, '#8C5B3F'); g.blob(14, 3, 14, 2.5, (tt, u, v, x, y) => v > 0 ? null : g.tone(RMP('#A86F47'), tt, x, y));
+    for (let y = 6; y < 17; y++) for (let x = 3; x < 15; x++) g.put(x, y, (x + y) % 2 ? '#C9A479' : '#6B4330');
+    slab(g, 17, 6, 8, 4, '#F4E6C8'); g.put(20, 7, '#E5484D'); ball(g, 19, 14, 1.6, 1.6, '#E9C14A'); ball(g, 23, 14, 1.6, 1.6, '#E9C14A');
+    g.line(22, 2, 26, -3, '#3A3346');
+    g.outline(INK, SOFT);
+  });
+  // глобус 10×14
+  ART.furn.globe = art(10, 14, g => {
+    g.blob(10, 10, 7.5, 7.5, (tt, u, v, x, y) => { const land = Math.sin(x * .7) + Math.cos(y * .6 + x * .2) > .6; return g.tone(RMP(land ? '#6E9A4A' : '#3F8FC9'), tt, x, y); });
+    for (let a = 0; a < 20; a++) { const t = a / 19 * Math.PI * 1.1 - .2; g.put(10 + Math.round(Math.cos(t + 2.2) * 9), 10 - Math.round(Math.sin(t + 2.2) * 9), '#B8862E'); }
+    g.rect(9, 18, 2, 5, '#8C5B3F'); g.blob(10, 25, 6, 2, (tt, u, v, x, y) => g.tone(RMP('#6B4330'), tt, x, y));
+    g.outline(INK, SOFT);
+  });
+  // аквариум-шар 12×11: рыбка плавает
+  ART.furn.fishbowl = art(12, 11, (g, i, f) => {
+    g.blob(12, 12, 11, 9.5, (tt, u, v, x, y) => v < -.55 ? null : v < -.35 ? '#DCEBF2' : g.tone(RMP('#7FC2E0'), tt * .5 + .4, x, y));
+    g.rect(4, 19, 16, 2, '#E9C14A'); for (let x = 6; x < 18; x += 3) g.put(x, 18, '#C98AD8');
+    g.line(7, 18, 7, 12, '#6E9A4A'); g.line(8, 18, 9, 13, '#9BC46A');
+    const fx = [9, 12, 15, 12][f]; ball(g, fx, 11, 2, 1.4, '#F08A3B'); g.put(fx + (f < 2 ? -3 : 3), 11, '#F08A3B'); g.put(fx + (f < 2 ? 1 : -1), 10, INK);
+    g.put(6, 7, '#FFFFFF'); g.put(6, 8, '#FFFFFF');
+    g.outline(INK, SOFT);
+    g.put(fx + 1, 6 - f % 2, '#FFFFFF', 'nol');
+  }, { frames: 4, ms: 400 });
+  // граммофон 14×17 — труба и пластинка
+  ART.furn.gramophone = art(14, 17, (g, i, f) => {
+    wood(g, 2, 22, 24, 12, '#8C5B3F'); g.rect(6, 26, 16, 1, '#4A2C22');
+    g.blob(14, 21.5, 10, 1.8, (tt, u, v, x, y) => ((x + f) % 4 === 0 ? '#5E5570' : '#2B2340'));
+    g.rect(13, 12, 2, 9, '#B8862E');
+    for (let n = 0; n < 9; n++) { const r0 = .8 + n * .55; g.blob(14 + n * 1.2, 12 - n * 1.1, r0, r0, (tt, u, v, x, y) => g.tone(RMP('#E9C14A'), tt, x, y)); }
+    g.blob(25, 2.5, 4.5, 4.5, (tt, u, v, x, y) => (u * u + v * v < .45 ? '#8A6418' : g.tone(RMP('#E9C14A'), tt, x, y)));
+    g.outline(INK, SOFT);
+  }, { frames: 4, ms: 150 });
+  // тыква 11×9
+  ART.furn.pumpkin = art(11, 9, g => {
+    for (const [cx, rx] of [[6, 5], [16, 5], [11, 6]]) g.blob(cx, 11, rx, 7, (tt, u, v, x, y) => g.tone(RMP('#E8812E'), tt - (Math.abs(u) > .8 ? .2 : 0), x, y));
+    g.rect(10, 1, 2, 4, '#6B4330'); g.line(12, 2, 15, 1, '#6E9A4A'); ball(g, 15, 2, 1.5, 1, '#6E9A4A');
+    g.outline(INK, SOFT);
+  });
+  // снеговик 12×19 — шарф, ведро, морковка
+  ART.furn.snowman = art(12, 19, g => {
+    const sn = RMP('#F4F6FA'); ball(g, 12, 29, 10, 8.5, '#F4F6FA'); ball(g, 12, 15, 7, 6.5, '#F4F6FA');
+    slab(g, 6, 1, 12, 6, '#3A3346'); g.rect(4, 6, 16, 2, '#3A3346');
+    g.put(10, 12, INK); g.put(14, 12, INK); g.line(13, 14, 19, 15, '#F08A3B'); g.put(13, 15, '#E07B5A');
+    g.rect(6, 19, 13, 3, '#E5484D'); g.rect(15, 21, 3, 7, '#E5484D'); for (let y = 21; y < 28; y += 2) g.put(16, y, '#FFF6DA');
+    [25, 29, 33].forEach(y => ball(g, 12, y, 1, 1, '#3A3346'));
+    g.line(3, 18, -1, 13, '#6B4330'); g.line(21, 18, 25, 14, '#6B4330'); g.rect(1, 36, 22, 2, sn.sh);
+    g.outline(INK, SOFT);
+  });
+  // кактус 8×13 в горшочке, с цветком
+  ART.furn.cactus = art(8, 13, g => {
+    const r = RMP('#5E8A3E');
+    for (let y = 2; y < 18; y++) for (let x = 5; x < 11; x++) g.put(x, y, (x === 7 && y % 3 === 0) ? '#E8F0C8' : g.tone(r, .8 - (x - 5) / 8, x, y));
+    for (let y = 7; y < 12; y++) { g.put(2, y, r.li); g.put(3, y, r.base); } g.rect(2, 12, 4, 2, r.base);
+    for (let y = 5; y < 10; y++) { g.put(12, y, r.base); g.put(13, y, r.sh); } g.rect(10, 10, 4, 2, r.base);
+    ball(g, 8, 1, 2, 1.6, '#F08BC0');
+    for (let y = 18; y < 26; y++) { const h = 6 - (y - 18) / 4; for (let x = Math.round(8 - h); x < Math.round(8 + h); x++) g.put(x, y, g.tone(RMP('#C8643C'), .7 - (x - 8 + h) / (h * 4) + (y === 18 ? .25 : 0), x, y)); }
+    g.outline(INK, SOFT);
+  });
+  // холодильник 18×36 (RECOLOR.fridge: #F4F0FA) — магнитики, рисунок, ручки
+  ART.furn.fridge = art(18, 36, (g, i, f, k) => {
+    const c = k.rc ? k.rc('fridge', i, '#F4F0FA') : '#F4F0FA';
+    slab(g, 0, 0, 36, 72, c); g.rect(2, 22, 32, 1, RMP(c).sh); g.rect(2, 23, 32, 1, RMP(c).hi);
+    g.rect(29, 6, 2, 10, '#9A96A8'); g.rect(29, 28, 2, 16, '#9A96A8');
+    slab(g, 8, 30, 12, 14, '#FFF6DA'); g.line(10, 40, 13, 34, '#E5484D'); g.line(13, 34, 17, 41, '#4A7BD8'); ball(g, 16, 33, 1.2, 1.2, '#E9C14A'); // рисунок на магните
+    [[6, 8, '#E5484D'], [12, 12, '#4CC38A'], [20, 6, '#E9C14A'], [10, 50, '#C98AD8']].forEach(([x, y, cc]) => ball(g, x, y, 1.6, 1.6, cc));
+    g.rect(2, 70, 4, 2, '#5E5570'); g.rect(30, 70, 4, 2, '#5E5570');
+    g.outline(INK, SOFT);
+  });
+  // плита 22×26 — духовка светится, кастрюлька
+  ART.furn.stove = art(22, 26, (g, i, f) => {
+    slab(g, 0, 12, 44, 40, '#F4F0FA'); slab(g, 0, 10, 44, 3, '#C9CDD6');
+    for (let x = 6; x < 40; x += 8) ball(g, x, 15, 1.5, 1.5, '#3A3346');
+    g.rect(5, 22, 34, 22, '#3A3346'); g.rect(7, 24, 30, 18, f ? '#F08A3B' : '#E07A2E'); g.rect(7, 24, 30, 2, '#F6C445'); g.rect(9, 33, 26, 1, '#B8662E');
+    g.rect(8, 20, 28, 1, '#9A96A8');
+    g.blob(14, 5, 8, 5, (tt, u, v, x, y) => v < -.3 ? null : g.tone(RMP('#E5484D'), tt, x, y)); g.rect(5, 3, 18, 2, '#B83A32'); g.rect(22, 5, 6, 1, '#3A3346');
+    g.outline(INK, SOFT);
+    g.put(12 + f, 0, '#FFFFFF', 'nol'); g.put(16 - f, -2, '#FFFFFF', 'nol');
+  }, { frames: 2, ms: 450 });
+  // пианино 36×26 — ноты на пюпитре, клавиши, свеча
+  ART.furn.piano = art(36, 26, g => {
+    const c = '#3A2A3A', r = RMP(c);
+    slab(g, 0, 0, 72, 30, c); slab(g, -1, -1, 74, 3, r.li);
+    slab(g, 20, 6, 32, 12, '#F4E6C8'); for (let y = 9; y < 17; y += 3) g.rect(22, y, 28, 1, '#C9A479'); [[26, 10], [32, 13], [40, 9], [45, 12]].forEach(([x, y]) => { g.put(x, y, INK); g.put(x + 1, y - 2, INK); g.put(x + 1, y - 1, INK); });
+    g.rect(0, 30, 72, 6, '#F4F6FA'); for (let x = 2; x < 72; x += 4) g.rect(x, 30, 1, 6, '#C9CDD6'); for (let x = 3; x < 70; x += 8) { g.rect(x, 30, 2, 3, INK); g.rect(x + 4, 30, 2, 3, INK); }
+    slab(g, 0, 36, 72, 10, c); for (const lx of [4, 64]) g.rect(lx, 46, 4, 6, r.dk);
+    slab(g, 6, -6, 3, 5, '#F4EBDD'); g.put(7, -7, '#F6C445');
+    g.outline(INK, SOFT);
+  });
+  // гитара 9×26 (RECOLOR.guitar: #E8812E)
+  ART.furn.guitar = art(9, 26, (g, i, f, k) => {
+    const c = k.rc ? k.rc('guitar', i, '#E8812E') : '#E8812E';
+    ball(g, 9, 40, 8, 9, c); ball(g, 9, 28, 6, 6.5, c);
+    g.blob(9, 34, 2.6, 2.6, () => '#2B1D24'); g.rect(5, 43, 8, 2, '#4A2C22');
+    for (let y = 2; y < 34; y++) { g.put(8, y, '#6B4330'); g.put(9, y, '#8C5B3F'); g.put(10, y, '#6B4330'); }
+    slab(g, 6, 0, 6, 5, '#4A2C22'); [1, 3].forEach(y => { g.put(5, y, '#E9C14A'); g.put(12, y, '#E9C14A'); });
+    for (let y = 5; y < 44; y += 1) g.put(9, y, y % 2 ? '#FFF6DA' : '#C9C9D6', 'nol');
+    g.outline(INK, SOFT);
+  });
+  // бочка 12×15 — обручи, кран
+  ART.furn.barrel = art(12, 15, g => {
+    for (let y = 0; y < 30; y++) { const half = 10 + Math.sin(y / 29 * Math.PI) * 2; for (let x = Math.round(12 - half); x < Math.round(12 + half); x++) g.put(x, y, (x - 2) % 5 === 0 ? '#6B4330' : g.tone(RMP('#A86F47'), .78 - (x - 12 + half) / (half * 3.2) + (y === 0 ? .2 : 0), x, y)); }
+    for (const y of [3, 14, 26]) for (let x = 0; x < 24; x++) if (g.has(x, y)) { g.put(x, y, '#5E5570'); g.put(x, y + 1, '#3A3346'); }
+    g.rect(10, 18, 4, 2, '#B8862E'); g.rect(11, 20, 2, 2, '#B8862E');
+    g.outline(INK, SOFT);
+  });
+  // кресло-качалка 18×20 (сиденье на 10) с пледом
+  ART.furn.rockingchair = art(18, 20, (g, i, f) => {
+    const w = '#8C5B3F';
+    for (let x = 4; x < 30; x += 5) for (let y = 0; y < 20; y++) { g.put(x, y, RMP(w).li); g.put(x + 1, y, w); }
+    g.rect(3, 0, 28, 2, w); slab(g, 2, 18, 32, 4, w);
+    for (let y = 2; y < 18; y++) for (let x = 8; x < 26; x++) if ((x + y) % 5 !== 0) g.put(x, y, g.tone(RMP('#B85A68'), .7 - y / 40, x, y)); else g.put(x, y, '#E9C14A');
+    for (const lx of [6, 28]) for (let y = 22; y < 34; y++) { g.put(lx, y, w); g.put(lx + 1, y, RMP(w).sh); }
+    for (let x = 0; x < 36; x++) g.put(x, 35 + Math.round(((x - 18) / 18) ** 2 * -2 + 2), '#6B4330');
+    for (let x = 0; x < 36; x++) g.put(x, 36 + Math.round(((x - 18) / 18) ** 2 * -2 + 2), '#4A2C22');
+    g.outline(INK, SOFT);
+  });
+  // приставной столик 12×12
+  ART.furn.sidetable = art(12, 12, g => {
+    wood(g, 0, 0, 24, 4, '#A86F47'); slab(g, 2, 4, 20, 6, '#8C5B3F'); ball(g, 12, 7, 1.3, 1.3, '#E9C14A');
+    for (const lx of [3, 19]) g.rect(lx, 10, 2, 14, '#6B4330'); g.rect(3, 18, 18, 2, '#6B4330');
+    g.outline(INK, SOFT);
+  });
+  // монстера 18×26
+  ART.furn.monstera = art(18, 26, g => {
+    for (const [x1, y1] of [[6, 8], [18, 2], [30, 10], [10, 22], [28, 24]]) g.line(18, 38, x1, y1 + 4, '#4A6B33');
+    [[8, 9, 7, 6], [18, 6, 7, 7], [29, 11, 7, 6], [9, 22, 7, 5], [28, 24, 7, 5], [18, 18, 6, 5]].forEach(([cx, cy, rx, ry], n) => {
+      const r = RMP(n % 2 ? '#3E8E5A' : '#2E7D4F');
+      g.blob(cx, cy, rx, ry, (tt, u, v, x, y) => { if (Math.abs(v) > .25 && Math.abs(v) < .45 && Math.abs(u) > .35) return null; return Math.abs(u) < .1 ? r.li : g.tone(r, tt, x, y); });
+    });
+    for (let y = 38; y < 52; y++) { const h = 9 - (y - 38) / 5; for (let x = Math.round(18 - h); x < Math.round(18 + h); x++) g.put(x, y, g.tone(RMP('#F4E6C8'), .7 - (x - 18 + h) / (h * 4) + (y === 38 ? .25 : 0), x, y)); }
+    g.rect(10, 43, 16, 2, '#C98AD8');
+    g.outline(INK, SOFT);
+  });
+  // печенье 12×8 на тарелке
+  ART.furn.cookies = art(12, 8, g => {
+    g.blob(12, 13, 12, 2.5, (tt, u, v, x, y) => g.tone(RMP('#E3E8EE'), tt, x, y));
+    [[7, 10], [12, 8], [17, 10], [10, 5], [15, 5]].forEach(([x, y], n) => { g.blob(x, y, 3.5, 2.6, (tt, u, v, xx, yy) => ((xx * 3 + yy * 5 + n) % 7 === 0 ? '#5A3A28' : g.tone(RMP('#D9A45B'), tt, xx, yy))); });
+    g.outline(INK, SOFT);
+  });
   // ----- украшения -----
   // часы 11×11 (стрелки идут)
   ART.deco.clock = art(11, 11, (g, i, f) => {
