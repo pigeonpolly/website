@@ -17,13 +17,17 @@
     e.append(...kids.filter(k => k != null));
     return e;
   }
-  async function json(url) {
+  async function json(url, again = true) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
     try {
       const r = await fetch(url, { signal: c.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return await r.json();
+    } catch (e) {
+      if (!again || c.signal.aborted) throw e;
     } finally { clearTimeout(t); }
+    await new Promise(k => setTimeout(k, 1200));
+    return json(url, false);
   }
 
   /* ---------- адрес страницы ---------- */
@@ -58,27 +62,23 @@
   const btn = (text, fn, cls = 'btn') => el('button', { type: 'button', className: cls, textContent: text, onclick: fn });
   const later = () => st.y < MAX ? [btn(`Try ${Math.min(MAX, st.y + 3)}`, () => move({ y: Math.min(MAX, st.y + 3) }))] : [];
   const lost = text => out.replaceChildren(scene('lost', 'We haven’t found this one yet', text, ...later()));
-  const silent = () => out.replaceChildren(scene('lost', 'The archive isn’t answering', 'It gets tired sometimes. Give it a minute.', btn('Try again', render)));
+  // Справочник копий лежит, а сами копии могут открываться: тогда можно зайти без проверки даты, архив возьмёт ближайшую к середине года
+  const silent = () => out.replaceChildren(scene('lost', 'The archive isn’t answering', 'It gets tired sometimes. Give it a minute.' + (st.go ? ' Or go in without checking the date, it may be a bit off.' : ''), btn('Try again', render), ...(st.go ? [btn('Open it anyway', () => showSite(st.y + '0701', true))] : [])));
   const wait = text => out.replaceChildren(scene('leaf', text));
 
   /* ---------- источники ---------- */
   // Последняя копия сайта не новее даты. Архив отдаёт ближайшую в обе стороны, поэтому отступаем назад, пока не попадём.
   async function copy(url, end) {
     const day = Date.parse(iso(end) + 'T23:59:59Z');
-    let answered = false, err;
     for (const back of [0, 0.5, 1, 2, 4, 8]) {
       const ts = new Date(day - back * 31557600000).toISOString().replace(/\D/g, '').slice(0, 14);
       if (ts < '1996') break;
-      try {
-        const r = await json('https://archive.org/wayback/available?url=' + encodeURIComponent(url) + '&timestamp=' + ts);
-        if (r.error && /403/.test(r.error.message)) return null; // хозяин сайта закрыл его от архива (neopets.com)
-        if (r.error) throw new Error(r.error.message);
-        const c = r.archived_snapshots.closest;
-        answered = true;
-        if (c && c.available && c.timestamp.slice(0, 8) <= end) return c.timestamp;
-      } catch (e) { err = e; }
+      const r = await json('https://archive.org/wayback/available?url=' + encodeURIComponent(url) + '&timestamp=' + ts);
+      if (r.error && /403/.test(r.error.message)) return null; // хозяин сайта закрыл его от архива (neopets.com)
+      if (r.error) throw new Error(r.error.message);
+      const c = r.archived_snapshots.closest;
+      if (c && c.available && c.timestamp.slice(0, 8) <= end) return c.timestamp;
     }
-    if (!answered) throw err;
     return null;
   }
 
@@ -140,7 +140,7 @@
   };
   const FIND = { sites, pictures, videos };
 
-  function showSite(ts) {
+  function showSite(ts, rough) {
     const at = 'https://web.archive.org/web/' + ts, url = /^https?:/i.test(st.go) ? st.go : 'http://' + st.go;
     const f = el('iframe', { title: host(st.go) + ' in ' + ts.slice(0, 4), referrerPolicy: 'no-referrer' });
     // без allow-popups и allow-top-navigation: старый сайт не уведёт со страницы и не откроет окон
@@ -152,7 +152,7 @@
     f.src = at + 'if_/' + url;
     out.replaceChildren(el('div', { className: 'tm-bar' },
       st.q ? btn('Back to results', () => move({ go: '' })) : btn('Another place', () => move({ go: '' })),
-      el('b', { textContent: host(st.go) }), el('span', { textContent: 'Saved on ' + nice(ts) }), link(at + '/' + url, 'Open in a new tab')), win);
+      el('b', { textContent: host(st.go) }), el('span', { textContent: rough ? 'Somewhere around ' + st.y : 'Saved on ' + nice(ts) }), link(at + '/' + url, 'Open in a new tab')), win);
   }
 
   function hello() {

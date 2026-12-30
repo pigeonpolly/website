@@ -202,7 +202,7 @@ file	site/assets/style.css	site/assets/style.css	0	4813 строк, 427 КБ
 file	site/assets/tarot-admin.js	site/assets/tarot-admin.js	0	127 строк, 11 КБ
 file	site/assets/telegram-admin.js	site/assets/telegram-admin.js	0	20 строк, 3 КБ
 file	site/assets/time-machine.css	site/assets/time-machine.css	0	74 строк, 6 КБ
-file	site/assets/time-machine.js	site/assets/time-machine.js	0	200 строк, 13 КБ
+file	site/assets/time-machine.js	site/assets/time-machine.js	0	200 строк, 14 КБ
 file	site/assets/titos-bugs.js	site/assets/titos-bugs.js	0	229 строк, 21 КБ
 file	site/assets/titos-sort.js	site/assets/titos-sort.js	0	337 строк, 35 КБ
 file	site/assets/titos-ui.js	site/assets/titos-ui.js	0	133 строк, 13 КБ
@@ -481,7 +481,7 @@ file	tools/study_page.py	tools/study_page.py	0	14 строк, 1 КБ
 file	tools/substack_html.py	tools/substack_html.py	0	57 строк, 3 КБ
 file	tools/telegram_check.js	tools/telegram_check.js	0	83 строк, 12 КБ
 file	tools/tg_words.js	tools/tg_words.js	0	8 строк, 1 КБ
-file	tools/time_machine_test.js	tools/time_machine_test.js	0	51 строк, 6 КБ
+file	tools/time_machine_test.js	tools/time_machine_test.js	0	52 строк, 6 КБ
 file	tools/titos_cast.py	tools/titos_cast.py	0	37 строк, 2 КБ
 file	tools/titos_check.py	tools/titos_check.py	0	267 строк, 16 КБ
 file	tools/titos_clicks.py	tools/titos_clicks.py	0	74 строк, 4 КБ
@@ -4429,18 +4429,18 @@ sym	host	site/assets/time-machine.js	12	const
 sym	isSite	site/assets/time-machine.js	13	const
 sym	el	site/assets/time-machine.js	15	fn
 sym	json	site/assets/time-machine.js	20	fn
-sym	read	site/assets/time-machine.js	30	fn
-sym	move	site/assets/time-machine.js	34	fn
-sym	sheet	site/assets/time-machine.js	42	const
-sym	pile	site/assets/time-machine.js	43	const
-sym	PAPERS	site/assets/time-machine.js	47	const
-sym	scene	site/assets/time-machine.js	52	fn
-sym	btn	site/assets/time-machine.js	58	const
-sym	later	site/assets/time-machine.js	59	const
-sym	lost	site/assets/time-machine.js	60	const
-sym	silent	site/assets/time-machine.js	61	const
-sym	wait	site/assets/time-machine.js	62	const
-sym	copy	site/assets/time-machine.js	66	fn
+sym	read	site/assets/time-machine.js	34	fn
+sym	move	site/assets/time-machine.js	38	fn
+sym	sheet	site/assets/time-machine.js	46	const
+sym	pile	site/assets/time-machine.js	47	const
+sym	PAPERS	site/assets/time-machine.js	51	const
+sym	scene	site/assets/time-machine.js	56	fn
+sym	btn	site/assets/time-machine.js	62	const
+sym	later	site/assets/time-machine.js	63	const
+sym	lost	site/assets/time-machine.js	64	const
+sym	silent	site/assets/time-machine.js	66	const
+sym	wait	site/assets/time-machine.js	67	const
+sym	copy	site/assets/time-machine.js	71	fn
 sym	sites	site/assets/time-machine.js	85	fn
 sym	plain	site/assets/time-machine.js	98	const
 sym	pictures	site/assets/time-machine.js	99	fn
