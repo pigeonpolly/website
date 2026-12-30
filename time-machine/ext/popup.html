@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polly's Time Machine</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1>Polly's Time Machine</h1>
+  <label class="power"><span id="powerText">On</span><input type="checkbox" id="on" role="switch"><i></i></label>
+</header>
+
+<main>
+  <div class="port">
+    <svg id="gear" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+    <img src="img/polly.png" alt="">
+  </div>
+
+  <output id="year" for="dial">2019</output>
+  <p id="memory"></p>
+
+  <div class="dial">
+    <input type="range" id="dial" step="1" aria-label="Year">
+    <div class="ends" aria-hidden="true"><span id="min"></span><span id="max"></span></div>
+  </div>
+
+  <fieldset>
+    <legend>What to show</legend>
+    <label><input type="radio" name="mode" value="until"><span id="untilText"></span></label>
+    <label><input type="radio" name="mode" value="only"><span id="onlyText"></span></label>
+  </fieldset>
+</main>
+
+<form id="search">
+  <input id="q" type="text" placeholder="What are we looking for?" aria-label="Search" autocomplete="off">
+  <div class="go">
+    <button value="web">Web</button>
+    <button value="images">Images</button>
+    <button value="youtube">YouTube</button>
+  </div>
+</form>
+
+<footer><a href="https://www.pigeonpolly.com/?utm_source=time-machine" target="_blank" rel="noopener">Made by Pigeon Polly Art Lab</a></footer>
+<script src="core.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

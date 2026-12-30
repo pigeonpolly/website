@@ -1,0 +1,51 @@
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Karla;src:url(fonts/karla.woff2) format("woff2");font-weight:200 800}
+:root{--plum:#3B3054;--deep:#2A2140;--cream:#FBF4E9;--soft:#D8CDE6;--beret:#C0335A;--gold:#F6C453;--line:#5D4F7C}
+*{box-sizing:border-box;margin:0}
+body{width:340px;background:var(--plum);color:var(--cream);font:500 15px/1.4 Karla,system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 0}
+h1{font:600 17px/1.2 Fraunces,Georgia,serif}
+.power{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--soft);position:relative}
+.power input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.power i{width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.power i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--cream);transition:transform .2s}
+.power input:checked+i{background:var(--beret)}
+.power input:checked+i::after{transform:translateX(18px)}
+.power input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+
+main{padding:10px 18px 16px;text-align:center}
+.port{position:relative;width:140px;height:140px;margin:0 auto}
+.port svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.port img{position:absolute;inset:15px;width:110px;height:110px;border-radius:50%;transition:filter .3s}
+#year{display:block;font:600 62px/1 Fraunces,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--gold);margin-top:8px}
+#memory{color:var(--soft);min-height:42px;margin:6px auto 10px;max-width:280px;text-wrap:balance}
+
+.dial input{width:100%;height:28px;appearance:none;background:none;cursor:pointer;display:block}
+.dial input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--line)}
+.dial input::-moz-range-track{height:6px;border-radius:9px;background:var(--line)}
+.dial input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--beret);border:4px solid var(--cream)}
+.dial input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--beret);border:4px solid var(--cream)}
+.dial input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:99px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+
+fieldset{border:0;padding:4px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;border-radius:99px;background:var(--deep)}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+fieldset span{display:block;padding:7px 10px;border-radius:99px;color:var(--soft)}
+fieldset input:checked+span{background:var(--cream);color:var(--deep);font-weight:700}
+fieldset input:focus-visible+span{outline:2px solid var(--gold);outline-offset:1px}
+
+form{background:var(--cream);padding:16px 18px 10px}
+#q{width:100%;font:inherit;font-size:16px;color:var(--deep);background:#fff;border:2px solid var(--plum);border-radius:12px;padding:10px 12px}
+#q::placeholder{color:#756A88}
+#q:focus-visible{outline:2px solid var(--beret);outline-offset:1px}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.go button{font:inherit;font-weight:700;cursor:pointer;padding:9px 4px;border-radius:12px;border:2px solid var(--plum);background:none;color:var(--plum)}
+.go button:hover,.go button:focus-visible{background:var(--plum);color:var(--cream);outline:none}
+footer{background:var(--cream);padding:0 18px 14px;text-align:center;font-size:13px}
+footer a{color:#6A5C86;text-underline-offset:3px}
+
+.off .port img{filter:grayscale(1)}
+.off #year{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

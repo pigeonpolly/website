@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 548, страниц 67, маршрутов 182, таблиц 85, ключей meta 82, имён 6652, разделов доков 285
+# файлов 549, страниц 67, маршрутов 182, таблиц 85, ключей meta 82, имён 6652, разделов доков 288
 file	build.py	build.py	0	938 строк, 68 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -77,7 +77,7 @@ file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/norsk-post.md	docs/norsk-post.md	0	34 строк, 8 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	332 строк, 109 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	333 строк, 109 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
@@ -85,6 +85,7 @@ file	docs/retired.md	docs/retired.md	0	66 строк, 17 КБ
 file	docs/rooms.md	docs/rooms.md	0	34 строк, 12 КБ
 file	docs/shop.md	docs/shop.md	0	67 строк, 35 КБ
 file	docs/site.md	docs/site.md	0	249 строк, 105 КБ
+file	docs/time-machine.md	docs/time-machine.md	0	15 строк, 2 КБ
 file	docs/titos-cast.md	docs/titos-cast.md	0	48 строк, 7 КБ
 file	docs/titos.md	docs/titos.md	0	153 строк, 25 КБ
 file	docs/wobbleland.md	docs/wobbleland.md	0	42 строк, 13 КБ
@@ -7819,9 +7820,9 @@ doc	Пин 3 — челлендж (акварель: кот в гирлянде)
 doc	Порядок	docs/pinterest-dec2026.md	48	h2
 doc	Статус плана	docs/plan-status.md	1	h1
 doc	Открыто	docs/plan-status.md	6	h2
-doc	Этапы (готовые — одной строкой)	docs/plan-status.md	35	h2
-doc	Решения Алины	docs/plan-status.md	202	h2
-doc	Допущения (по открытым этапам)	docs/plan-status.md	210	h2
+doc	Этапы (готовые — одной строкой)	docs/plan-status.md	36	h2
+doc	Решения Алины	docs/plan-status.md	203	h2
+doc	Допущения (по открытым этапам)	docs/plan-status.md	211	h2
 doc	Полли-питомец	docs/polly-pet.md	1	h1
 doc	Кратко	docs/polly-pet.md	3	h2
 doc	Оглавление	docs/polly-pet.md	9	h2
@@ -7878,6 +7879,9 @@ doc	Скетчбук /sketchbook/ (11.11.2026, была «Обо мне» /about
 doc	Главная: принты вместо бесплатных уроков (29.11.2026)	docs/site.md	222	h2
 doc	Нарисованные эмодзи	docs/site.md	228	h2
 doc	Подвал: отзыв Google	docs/site.md	235	h2
+doc	Polly's Time Machine — расширение для браузера	docs/time-machine.md	1	h1
+doc	Как работает	docs/time-machine.md	5	h2
+doc	Проверка и сборка	docs/time-machine.md	12	h2
 doc	Жители Воббленда для дел Титоса	docs/titos-cast.md	1	h1
 doc	Детектив Титос (этап 8)	docs/titos.md	1	h1
 doc	ТЗ (от Алины, этап 8)	docs/titos.md	3	h2
