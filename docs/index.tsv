@@ -4,8 +4,8 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 549, страниц 67, маршрутов 182, таблиц 85, ключей meta 82, имён 6652, разделов доков 288
-file	build.py	build.py	0	938 строк, 68 КБ
+# файлов 553, страниц 68, маршрутов 182, таблиц 85, ключей meta 82, имён 6685, разделов доков 289
+file	build.py	build.py	0	941 строк, 68 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
 file	content/english/b1.js	content/english/b1.js	0	262 строк, 69 КБ
@@ -85,7 +85,7 @@ file	docs/retired.md	docs/retired.md	0	66 строк, 17 КБ
 file	docs/rooms.md	docs/rooms.md	0	34 строк, 12 КБ
 file	docs/shop.md	docs/shop.md	0	67 строк, 35 КБ
 file	docs/site.md	docs/site.md	0	249 строк, 105 КБ
-file	docs/time-machine.md	docs/time-machine.md	0	15 строк, 2 КБ
+file	docs/time-machine.md	docs/time-machine.md	0	24 строк, 4 КБ
 file	docs/titos-cast.md	docs/titos-cast.md	0	48 строк, 7 КБ
 file	docs/titos.md	docs/titos.md	0	153 строк, 25 КБ
 file	docs/wobbleland.md	docs/wobbleland.md	0	42 строк, 13 КБ
@@ -201,6 +201,8 @@ file	site/assets/spectral.min.js	site/assets/spectral.min.js	0	2 строк, 12 
 file	site/assets/style.css	site/assets/style.css	0	4813 строк, 427 КБ
 file	site/assets/tarot-admin.js	site/assets/tarot-admin.js	0	127 строк, 11 КБ
 file	site/assets/telegram-admin.js	site/assets/telegram-admin.js	0	20 строк, 3 КБ
+file	site/assets/time-machine.css	site/assets/time-machine.css	0	74 строк, 6 КБ
+file	site/assets/time-machine.js	site/assets/time-machine.js	0	200 строк, 13 КБ
 file	site/assets/titos-bugs.js	site/assets/titos-bugs.js	0	229 строк, 21 КБ
 file	site/assets/titos-sort.js	site/assets/titos-sort.js	0	337 строк, 35 КБ
 file	site/assets/titos-ui.js	site/assets/titos-ui.js	0	133 строк, 13 КБ
@@ -222,7 +224,7 @@ file	site/assets/wobbleland.js	site/assets/wobbleland.js	0	530 строк, 41 К
 file	src/blocks/coming-soon.html	src/blocks/coming-soon.html	0	94 строк, 8 КБ
 file	src/blocks/flock.html	src/blocks/flock.html	0	80 строк, 12 КБ
 file	src/blocks/season.html	src/blocks/season.html	0	149 строк, 15 КБ
-file	src/layout-v2-lab.html	src/layout-v2-lab.html	0	124 строк, 14 КБ
+file	src/layout-v2-lab.html	src/layout-v2-lab.html	0	124 строк, 15 КБ
 file	src/layout-v2.html	src/layout-v2.html	0	103 строк, 13 КБ
 file	src/pages/404.html	src/pages/404.html	0	9 строк, 1 КБ
 file	src/pages/500.html	src/pages/500.html	0	9 строк, 1 КБ
@@ -289,6 +291,7 @@ file	src/pages/shift.html	src/pages/shift.html	0	10 строк, 1 КБ
 file	src/pages/shop.html	src/pages/shop.html	0	327 строк, 31 КБ
 file	src/pages/sketchbook.html	src/pages/sketchbook.html	0	7 строк, 0 КБ
 file	src/pages/snail.html	src/pages/snail.html	0	7 строк, 0 КБ
+file	src/pages/time-machine.html	src/pages/time-machine.html	0	19 строк, 2 КБ
 file	src/pages/titos.html	src/pages/titos.html	0	25 строк, 1 КБ
 file	src/pages/titos.lv.html	src/pages/titos.lv.html	0	25 строк, 1 КБ
 file	src/pages/titos.ru.html	src/pages/titos.ru.html	0	25 строк, 2 КБ
@@ -310,7 +313,7 @@ file	tools/cards/halloween_remix.py	tools/cards/halloween_remix.py	0	456 стр�
 file	tools/cards/pixfont.py	tools/cards/pixfont.py	0	153 строк, 9 КБ
 file	tools/cards/props.py	tools/cards/props.py	0	130 строк, 4 КБ
 file	tools/cards/unique_crop.py	tools/cards/unique_crop.py	0	212 строк, 11 КБ
-file	tools/catalog.js	tools/catalog.js	0	63 строк, 6 КБ
+file	tools/catalog.js	tools/catalog.js	0	63 строк, 7 КБ
 file	tools/challenge_check.js	tools/challenge_check.js	0	40 строк, 3 КБ
 file	tools/challenge_items.js	tools/challenge_items.js	0	16 строк, 2 КБ
 file	tools/challenge_oct.js	tools/challenge_oct.js	0	33 строк, 3 КБ
@@ -478,6 +481,7 @@ file	tools/study_page.py	tools/study_page.py	0	14 строк, 1 КБ
 file	tools/substack_html.py	tools/substack_html.py	0	57 строк, 3 КБ
 file	tools/telegram_check.js	tools/telegram_check.js	0	83 строк, 12 КБ
 file	tools/tg_words.js	tools/tg_words.js	0	8 строк, 1 КБ
+file	tools/time_machine_test.js	tools/time_machine_test.js	0	51 строк, 6 КБ
 file	tools/titos_cast.py	tools/titos_cast.py	0	37 строк, 2 КБ
 file	tools/titos_check.py	tools/titos_check.py	0	267 строк, 16 КБ
 file	tools/titos_clicks.py	tools/titos_clicks.py	0	74 строк, 4 КБ
@@ -611,6 +615,7 @@ page	/shift/	src/pages/shift.html	0	en,ru,lv; скрипты: dish-chip.js, shif
 page	/shop/	src/pages/shop.html	0	en,ru,lv; скрипты: brew-items.js, brew-pix.js, brew-rooms.js, brew-skin.js, cards-ui.js, catalog-ui.js, garden.js; lab-шаблон
 page	/art-portfolio/sketchbook/	src/pages/sketchbook.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/art-portfolio/snail/	src/pages/snail.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
+page	/time-machine/	src/pages/time-machine.html	0	en,ru,lv; v2; скрипты: time-machine.js
 page	/titos/	src/pages/titos.html	0	en,ru,lv; скрипты: dish-chip.js, quest-titos.js, rooms-data.js, rooms.js, titos-bugs.js, titos-sort.js, titos-ui.js, top-board.js; lab-шаблон
 page	/train/	src/pages/train.html	0	en,ru,lv; скрипты: top-board.js, train-words.js, train.js; lab-шаблон
 page	/wobbleland/	src/pages/wobbleland.html	0	en,ru,lv; скрипты: wl-town.js, wobbleland-data.en.js, wobbleland.js; lab-шаблон
@@ -976,59 +981,59 @@ sym	CONTENT	build.py	19	const
 sym	OUT	build.py	20	const
 sym	SITE_URL	build.py	21	const
 sym	PAGES	build.py	24	const
-sym	UNLISTED	build.py	144	const
-sym	EDIT_KEY	build.py	149	const
-sym	NOINDEX	build.py	150	const
-sym	V2_HOME	build.py	153	const
-sym	V2_GUIDES	build.py	154	const
-sym	V2_URLS	build.py	156	const
-sym	v2_urls	build.py	160	fn
-sym	v2_page	build.py	167	fn
-sym	PORTFOLIO	build.py	176	const
-sym	SOCIAL	build.py	187	const
-sym	SECTIONS	build.py	198	const
-sym	SECTION_HUB	build.py	222	const
-sym	TAB_ALIAS	build.py	224	const
-sym	CRUMB_ONLY	build.py	226	const
-sym	MENU_HIDE	build.py	230	const
-sym	NAV	build.py	231	const
-sym	SEASONAL	build.py	238	const
-sym	section_of	build.py	241	fn
-sym	section_tabs	build.py	252	fn
-sym	href	build.py	266	fn
-sym	nav_link	build.py	273	fn
-sym	nav_subs	build.py	280	fn
-sym	nav_html	build.py	284	fn
-sym	footer_html	build.py	309	fn
-sym	GALLERY_LABELS	build.py	320	const
-sym	gallery_html	build.py	331	fn
-sym	SK_T	build.py	352	const
-sym	SK_SHELF	build.py	357	const
-sym	sketchbook_html	build.py	360	fn
-sym	bust	build.py	404	fn
-sym	ebooks_html	build.py	417	fn
-sym	scope_css	build.py	433	fn
-sym	block_html	build.py	462	fn
-sym	mark_editable	build.py	469	fn
-sym	projects_html	build.py	480	fn
-sym	cv_html	build.py	540	fn
-sym	LANGS	build.py	568	const
-sym	localize	build.py	571	fn
-sym	lang_bits	build.py	583	fn
-sym	OG_LOCALE	build.py	595	const
-sym	og_meta	build.py	598	fn
-sym	LANG_NAMES	build.py	616	const
-sym	lang_dd	build.py	619	fn
-sym	wobbleland_data	build.py	626	fn
-sym	rooms_data	build.py	657	fn
-sym	search_entry	build.py	663	fn
-sym	titos_cases	build.py	679	fn
-sym	about_chat	build.py	722	fn
-sym	v2_shelf	build.py	729	fn
-sym	v2_books	build.py	746	fn
-sym	site_version	build.py	765	fn
-sym	v3_layout	build.py	790	fn
-sym	build	build.py	806	fn
+sym	UNLISTED	build.py	147	const
+sym	EDIT_KEY	build.py	152	const
+sym	NOINDEX	build.py	153	const
+sym	V2_HOME	build.py	156	const
+sym	V2_GUIDES	build.py	157	const
+sym	V2_URLS	build.py	159	const
+sym	v2_urls	build.py	163	fn
+sym	v2_page	build.py	170	fn
+sym	PORTFOLIO	build.py	179	const
+sym	SOCIAL	build.py	190	const
+sym	SECTIONS	build.py	201	const
+sym	SECTION_HUB	build.py	225	const
+sym	TAB_ALIAS	build.py	227	const
+sym	CRUMB_ONLY	build.py	229	const
+sym	MENU_HIDE	build.py	233	const
+sym	NAV	build.py	234	const
+sym	SEASONAL	build.py	241	const
+sym	section_of	build.py	244	fn
+sym	section_tabs	build.py	255	fn
+sym	href	build.py	269	fn
+sym	nav_link	build.py	276	fn
+sym	nav_subs	build.py	283	fn
+sym	nav_html	build.py	287	fn
+sym	footer_html	build.py	312	fn
+sym	GALLERY_LABELS	build.py	323	const
+sym	gallery_html	build.py	334	fn
+sym	SK_T	build.py	355	const
+sym	SK_SHELF	build.py	360	const
+sym	sketchbook_html	build.py	363	fn
+sym	bust	build.py	407	fn
+sym	ebooks_html	build.py	420	fn
+sym	scope_css	build.py	436	fn
+sym	block_html	build.py	465	fn
+sym	mark_editable	build.py	472	fn
+sym	projects_html	build.py	483	fn
+sym	cv_html	build.py	543	fn
+sym	LANGS	build.py	571	const
+sym	localize	build.py	574	fn
+sym	lang_bits	build.py	586	fn
+sym	OG_LOCALE	build.py	598	const
+sym	og_meta	build.py	601	fn
+sym	LANG_NAMES	build.py	619	const
+sym	lang_dd	build.py	622	fn
+sym	wobbleland_data	build.py	629	fn
+sym	rooms_data	build.py	660	fn
+sym	search_entry	build.py	666	fn
+sym	titos_cases	build.py	682	fn
+sym	about_chat	build.py	725	fn
+sym	v2_shelf	build.py	732	fn
+sym	v2_books	build.py	749	fn
+sym	site_version	build.py	768	fn
+sym	v3_layout	build.py	793	fn
+sym	build	build.py	809	fn
 sym	esc	content/english/engine.js	6	const
 sym	fmt	content/english/engine.js	7	const
 sym	shuffle	content/english/engine.js	8	const
@@ -4415,6 +4420,38 @@ sym	esc	site/assets/telegram-admin.js	3	const
 sym	api	site/assets/telegram-admin.js	4	const
 sym	mount	site/assets/telegram-admin.js	5	fn
 sym	PPTelegramAdmin	site/assets/telegram-admin.js	19	win
+sym	MIN	site/assets/time-machine.js	5	const
+sym	st	site/assets/time-machine.js	6	const
+sym	cut	site/assets/time-machine.js	9	const
+sym	iso	site/assets/time-machine.js	10	const
+sym	nice	site/assets/time-machine.js	11	const
+sym	host	site/assets/time-machine.js	12	const
+sym	isSite	site/assets/time-machine.js	13	const
+sym	el	site/assets/time-machine.js	15	fn
+sym	json	site/assets/time-machine.js	20	fn
+sym	read	site/assets/time-machine.js	30	fn
+sym	move	site/assets/time-machine.js	34	fn
+sym	sheet	site/assets/time-machine.js	42	const
+sym	pile	site/assets/time-machine.js	43	const
+sym	PAPERS	site/assets/time-machine.js	47	const
+sym	scene	site/assets/time-machine.js	52	fn
+sym	btn	site/assets/time-machine.js	58	const
+sym	later	site/assets/time-machine.js	59	const
+sym	lost	site/assets/time-machine.js	60	const
+sym	silent	site/assets/time-machine.js	61	const
+sym	wait	site/assets/time-machine.js	62	const
+sym	copy	site/assets/time-machine.js	66	fn
+sym	sites	site/assets/time-machine.js	85	fn
+sym	plain	site/assets/time-machine.js	98	const
+sym	pictures	site/assets/time-machine.js	99	fn
+sym	videos	site/assets/time-machine.js	117	fn
+sym	open	site/assets/time-machine.js	127	fn
+sym	link	site/assets/time-machine.js	134	const
+sym	DRAW	site/assets/time-machine.js	136	const
+sym	FIND	site/assets/time-machine.js	141	const
+sym	showSite	site/assets/time-machine.js	143	fn
+sym	hello	site/assets/time-machine.js	158	fn
+sym	render	site/assets/time-machine.js	163	fn
 sym	kit	site/assets/titos-bugs.js	5	const
 sym	GOAL	site/assets/titos-bugs.js	9	const
 sym	SAY	site/assets/titos-bugs.js	32	const
@@ -6343,6 +6380,7 @@ sym	TMP	tools/telegram_check.js	4	const
 sym	fs	tools/tg_words.js	2	const
 sym	any	tools/tg_words.js	3	const
 sym	out	tools/tg_words.js	5	const
+sym	out	tools/time_machine_test.js	4	const
 sym	ROOT	tools/titos_cast.py	9	const
 sym	slug	tools/titos_cast.py	12	fn
 sym	cast	tools/titos_cast.py	16	fn
@@ -7879,9 +7917,10 @@ doc	Скетчбук /sketchbook/ (11.11.2026, была «Обо мне» /about
 doc	Главная: принты вместо бесплатных уроков (29.11.2026)	docs/site.md	222	h2
 doc	Нарисованные эмодзи	docs/site.md	228	h2
 doc	Подвал: отзыв Google	docs/site.md	235	h2
-doc	Polly's Time Machine — расширение для браузера	docs/time-machine.md	1	h1
+doc	Polly's Time Machine — страница и расширение	docs/time-machine.md	1	h1
 doc	Как работает	docs/time-machine.md	5	h2
 doc	Проверка и сборка	docs/time-machine.md	12	h2
+doc	Страница /time-machine/ (Алина, 30.12.2026)	docs/time-machine.md	17	h2
 doc	Жители Воббленда для дел Титоса	docs/titos-cast.md	1	h1
 doc	Детектив Титос (этап 8)	docs/titos.md	1	h1
 doc	ТЗ (от Алины, этап 8)	docs/titos.md	3	h2

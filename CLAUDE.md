@@ -40,7 +40,7 @@
 | Почта Полли — игра-курс норвежского в духе Дуолинго (norsk-post/) | docs/norsk-post.md |
 | ArtPill — «таблетка рисования» для ИИ | docs/artpill.md |
 | A1 English Pack: курс английского A1, кот Оскар, скилл `a1-pack` | docs/a1-pack.md, a1-pack/SCHEMA.md |
-| Polly's Time Machine — расширение для браузера, поиск «до года N» (time-machine/) | docs/time-machine.md |
+| Polly's Time Machine — страница /time-machine/ и расширение для браузера (time-machine/), поиск «до года N» | docs/time-machine.md |
 | Убранное: от чего отказались, хвосты, маркеры | docs/retired.md |
 | Устаревшее | docs/history.md |
 

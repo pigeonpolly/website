@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="/assets/time-machine.css">
+<!-- Машина времени: поиск и сайты не новее выбранного года, всё открывается внутри страницы (Алина, 30.12.2026). Только на английском. Рисует site/assets/time-machine.js, docs/time-machine.md -->
+<section class="ls tm"><div class="w">
+  <div class="tm-hd"><h1>Polly’s Time <em>Machine</em></h1>
+    <p>Tired of AI everything? Pick a year. Search, pictures, videos and whole websites, and nothing newer than that.</p></div>
+  <form class="tm-panel" id="tm-form">
+    <div class="tm-dial"><output id="tm-year" for="tm-range">2014</output>
+      <div><input type="range" id="tm-range" min="2005" max="2022" step="1" value="2014" aria-label="Year"><div class="tm-ends" aria-hidden="true"><span>2005</span><span>2022</span></div></div></div>
+    <div class="tm-q"><input id="tm-q" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="watercolor frog, or pinterest.com" aria-label="Search, or type a website address"><button class="btn pri">Go back in time</button></div>
+    <div class="tm-tabs" role="group" aria-label="What to look for"><button type="button" data-t="sites">Websites</button><button type="button" data-t="pictures">Pictures</button><button type="button" data-t="videos">Videos</button></div>
+  </form>
+  <div class="tm-out" id="tm-out" aria-live="polite"></div>
+  <p class="tm-note">Websites are saved copies from the <a href="https://web.archive.org/" target="_blank" rel="noopener">Internet Archive</a>. You can’t log in or buy anything there, and links inside a copy open the nearest saved version, which can be a little newer. Pictures come from Wikimedia Commons, videos from the Internet Archive, website search from Wikipedia and Hacker News. Your search goes straight to them, I don’t keep it.</p>
+  <aside class="tm-sub"><div><h2>Also made <em>by hand</em></h2>
+    <p>I paint in watercolour and ink, and write about how it goes. My letters are on Substack.</p></div>
+    <a class="btn pri" href="https://pigeonpolly.substack.com/?utm_source=site&amp;utm_medium=time-machine" target="_blank" rel="noopener">Read my letters</a></aside>
+</div></section>
+<dialog class="tm-view" id="tm-view" aria-label="Viewer"></dialog>
+<script src="/assets/time-machine.js" defer></script>

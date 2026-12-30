@@ -1,0 +1,74 @@
+/* /time-machine/ — машина времени (docs/time-machine.md) */
+.tm{padding:54px 0 70px}
+.tm-hd{max-width:760px;margin:0 0 30px}
+.tm-hd h1{font-size:clamp(2.5rem,6vw,4.4rem)}
+.tm-hd p{margin-top:16px;font-size:1.1rem;color:var(--mut)}
+.tm-panel{background:#3B3054;color:#FBF4E9;border-radius:22px;padding:clamp(18px,3vw,34px);display:grid;gap:20px}
+.tm-dial{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,44px)}
+#tm-year{font:600 clamp(3.4rem,9vw,6rem)/1 Fraunces,Lora,serif;font-variant-numeric:lining-nums tabular-nums;color:#F6C453}
+#tm-range{display:block;width:100%;height:36px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+#tm-range::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:#6A5B8B}
+#tm-range::-moz-range-track{height:6px;border-radius:9px;background:#6A5B8B}
+#tm-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:#C0335A;border:4px solid #FBF4E9}
+#tm-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#C0335A;border:4px solid #FBF4E9}
+.tm-ends{display:flex;justify-content:space-between;font-size:14px;color:#D8CDE6}
+.tm-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#tm-q{font:500 17px Karla,'Nunito Sans',sans-serif;color:#2A2140;background:#fff;border:0;border-radius:999px;padding:14px 22px;min-width:0;width:100%}
+#tm-q::placeholder{color:#756A88}
+.v2 .tm-q .btn.pri{background:#F6C453;border-color:#F6C453;color:#2A2140;box-shadow:none}
+.tm-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tm-tabs button{font:700 15px Karla,'Nunito Sans',sans-serif;color:#FBF4E9;background:none;border:1.5px solid #8D7CAE;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tm-tabs button[aria-pressed=true]{background:#FBF4E9;border-color:#FBF4E9;color:#2A2140}
+.tm-panel :focus-visible{outline:3px solid #F6C453;outline-offset:3px}
+.tm-out{padding:34px 0 10px;scroll-margin-top:16px;min-height:380px}
+.v2 .tm-out h2{font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:16px}
+/* Полли в бумагах: пиксель спрайта = 2px */
+.tm-scene{text-align:center;max-width:520px;margin:0 auto}
+.tm-scene p{color:var(--mut);margin:0 0 18px}
+.tm-room{position:relative;width:340px;height:248px;margin:0 auto 18px}
+.tm-room svg{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges}
+.tm-polly{position:absolute;left:70px;bottom:14px;width:208px;height:240px;background:url(/images/shift/polly.png) 0 0/1664px 1008px;image-rendering:pixelated}
+.tm-leaf .tm-polly{animation:tmleaf .9s infinite}
+.tm-lost .tm-polly{animation:tmlost 5s infinite}
+@keyframes tmleaf{0%,49%{background-position:0 -480px}50%,100%{background-position:-208px -480px}}
+@keyframes tmlost{0%,14%,30%,44%{background-position:0 -480px}15%,29%,45%,60%{background-position:-208px -480px}61%,64%{background-position:-208px 0}65%,80%{background-position:-832px -480px}81%,100%{background-position:0 -480px}}
+.tm-fly{animation:tmfly 2.4s steps(8) infinite}
+.tm-fly+.tm-fly{animation-delay:-1.3s}
+@keyframes tmfly{0%{transform:translateY(-14px)}50%{transform:translate(5px,16px)}100%{transform:translateY(-14px)}}
+.tm-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.v2 .tm-chips .btn{padding:12px 18px}
+/* списки */
+.tm-list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.tm-list button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:15px 4px;cursor:pointer;color:var(--ink);font:400 1.25rem/1.3 Fraunces,Lora,serif;overflow-wrap:anywhere}
+.tm-list button:hover{color:var(--acc)}
+.tm-list small{display:block;font:500 14px/1.4 Karla,'Nunito Sans',sans-serif;color:var(--mut);margin-top:3px}
+.tm-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,44%),1fr));gap:14px}
+.tm-pics button{background:var(--sheet);border:1px solid var(--line);padding:8px;cursor:pointer;text-align:left;color:var(--ink);font:500 14px/1.35 Karla,'Nunito Sans',sans-serif;overflow-wrap:anywhere}
+.v2 .tm-pics img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--line);margin-bottom:8px}
+.tm-pics.vid img{aspect-ratio:4/3}
+.tm-pics small{display:block;color:var(--mut);font-size:13px}
+/* сайт из архива */
+.tm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-bottom:12px}
+.tm-bar b{overflow-wrap:anywhere}
+.tm-bar span{color:var(--mut)}
+.tm-bar a{color:var(--acc);font-weight:700;padding:8px 0}
+.v2 .tm-bar .btn{padding:11px 18px}
+.tm-win{position:relative;border:1px solid var(--line);background:var(--sheet);height:min(82vh,900px);min-height:480px;overflow:hidden}
+.tm-win iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.tm-win.wait iframe{opacity:0}
+.tm-win .tm-scene{padding-top:60px}
+.tm-win:not(.wait) .tm-scene{display:none}
+.tm-note{font-size:14px;color:var(--mut);max-width:820px;margin:26px 0 0}
+.tm-note a{color:var(--acc)}
+.tm-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;border-top:1px solid var(--line);margin-top:40px;padding-top:34px}
+.v2 .tm-sub h2{font-size:clamp(1.6rem,2.8vw,2.2rem)}
+.tm-sub p{color:var(--mut);margin-top:8px;max-width:560px}
+.tm-view{border:0;padding:16px;background:var(--sheet);color:var(--ink);width:min(960px,94vw);max-height:94vh;margin:auto}
+.tm-view::backdrop{background:rgba(30,20,40,.72)}
+.tm-view img{display:block;max-width:100%;max-height:70vh;margin:0 auto}
+.tm-view iframe{display:block;width:100%;aspect-ratio:4/3;max-height:70vh;border:0;background:#000}
+.tm-view div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-top:12px}
+.tm-view p{margin:0;font-size:15px;overflow-wrap:anywhere;flex:1 1 260px}
+.tm-view a{color:var(--acc)}
+@media(max-width:600px){.tm-q{grid-template-columns:1fr}.v2 .tm-q .btn{justify-content:center}.tm-dial{grid-template-columns:1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){.tm-polly,.tm-fly{animation:none!important}.tm-polly{background-position:0 -480px}}

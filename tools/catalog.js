@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path');
 const root = process.argv[2];
 const stubEl = () => ({ style: { setProperty() {} }, classList: { add() {}, toggle() {} }, appendChild() {}, addEventListener() {}, getContext: () => new Proxy({}, { get: () => () => ({ data: [] }) }) });
-global.window = {}; global.document = { documentElement: { lang: 'en' }, createElement: stubEl, querySelector: () => null, addEventListener() {} };
+global.window = { addEventListener() {} }; global.document = { documentElement: { lang: 'en' }, createElement: stubEl, querySelector: () => null, addEventListener() {} };
 global.matchMedia = () => ({ matches: false });
 for (const f of ['birds.js', 'room.js', 'garden-items.js']) new Function(fs.readFileSync(path.join(root, 'site/assets', f), 'utf8'))();
 const B = window.PPBirds;
