@@ -79,8 +79,10 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/brew-bird.js` (17K) — Крупная детальная птичка пользователя для кабинета зельевара (docs/brew.md): PPBrewBird, PUPIL, paste, blush, eye
 - `site/assets/brew-book.js` (11K) — Кабинет зельевара (docs/brew.md), часть «Котёл»: книга рецептов на тумбочке (PPBrewUI.book: PPBrewUI, book, shelf, lock
 - `site/assets/brew-cauldron.js` (33K) — Кабинет зельевара (docs/brew.md), часть «Котёл»: окна поверх комнаты — сумка, котёл (закла: PPBrewKit, PPBrewUI, GEN, NOUN, COLORS
-- `site/assets/brew-door.js` (13K) — Кабинет зельевара, часть Ж2 (docs/brew.md): дверь 🚪 — PPBrewUI.door(api, data).: PPBrewUI, bar, back, tab, style
-- `site/assets/brew-games.js` (18K) — Кабинет зельевара, часть Г (docs/brew.md): доска игр — «игровой автомат» внутри комнаты: PPBrewUI, GAMES, BTN, ICO, tone
+- `site/assets/brew-door.js` (14K) — Кабинет зельевара, часть Ж2 (docs/brew.md): дверь 🚪 — PPBrewUI.door(api, data).: PPBrewUI, bar, back, tab, comeBack
+- `site/assets/brew-frame.js` (20K) — Кабинет зельевара (docs/brew.md → «Всё внутри комнаты»): окно-в-комнате: PPBrewUI, SUFFIX, room, flock, visit
+- `site/assets/brew-games.js` (19K) — Кабинет зельевара, часть Г (docs/brew.md): доска игр — «игровой автомат» внутри комнаты: PPBrewUI, GAMES, BTN, ICO, tone
+- `site/assets/brew-garden.js` (63K) — Огород в пиксельном стиле кабинета зельевара (docs/brew.md «Огород в новом стиле»): небо, : PPGardenSkin, INK, ITEM_ORIG, CACHE, ball
 - `site/assets/brew-icons.js` (26K) — Кабинет зельевара (docs/brew.md): пиксельные иконки 16×16 всех ингредиентов (те же id и по: PPBrewIcons, INFO, SEASONS, draw, icon
 - `site/assets/brew-items.js` (49K) — Вещи комнат в новом стиле кабинета зельевара (docs/brew.md, часть Ж1): мебель (FURN) и укр: PPRoomSkinParts, PPBrewItems, INK, ART, PAD
 - `site/assets/brew-map-data.js` (21K) — сгенерировано tools/wobbleland/brew_map.py из данных Воббленда — не править руками (docs/b: PPBrewMapData
@@ -115,7 +117,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/freebies.js` (14K) — freebies/ (docs/freebies.md): календари и заставки (+ скрытые списки «30-day story» — толь: MON
 - `site/assets/games-hub.js` (2K) — Хаб «Играть» (/games/, этап 14 В): вошедшим — готовность на карточках из GET /api/today («: set, dur
 - `site/assets/garden-items.js` (21K) — Вещи для огорода (этап 23, docs/bird.md «Огород»): вид подарка garden — в магазине, сумке,: PPGardenItems, ITEMS, LEG, ORDER, layout
-- `site/assets/garden.js` (83K) — Огород птички (этап 22, /garden/?nick=, docs/bird.md «Огород»): пиксельная сцена 240×150 (: PPGardenPlants, EDIT, CROP, POS, act
+- `site/assets/garden.js` (84K) — Огород птички (этап 22, /garden/?nick=, docs/bird.md «Огород»): пиксельная сцена 240×150 (: PPGardenSkin, PPGardenPlants, EDIT, GSK, CROP
 - `site/assets/guides-admin.js` (8K) — Кабинет → «📘 Книги» (admin.js открывает PPGuidesAdmin.mount(main)): добавить книгу (ссылка: PPGuidesAdmin, ERR, form, jpeg, mount
 - `site/assets/hatch.js` (9K) — Вылупление (этап 14, docs/site.md «Главная»): пиксельное яйцо, трещины и птичка из скорлуп: PPHatch, EGG, KEY, SPOTS, step
 - `site/assets/loupe.js` (4K) — Лупа на арте в начале страниц проектов (Алина 23.12.2026): .c27-post img (страницы магазин: big
@@ -157,6 +159,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/spectral.min.js` (12K) — 
 - `site/assets/tarot-admin.js` (11K) — Кабинет → «🃏 Таро» (только админ; admin.js открывает PPTarotAdmin.mount(main)): PPTarotAdmin, FREE_MAX, KEY, CSS, paras
 - `site/assets/telegram-admin.js` (3K) — Кабинет → «🕊 Telegram» (admin.js открывает PPTelegramAdmin.mount(main)): подключить личног: PPTelegramAdmin, mount
+- `site/assets/time-machine.js` (14K) — : DRAW, FIND, MIN, btn, move
 - `site/assets/titos-bugs.js` (21K) — «Жуки» на /titos/ (этап 9 Б, docs/titos.md): в кабинет Титоса заползли жуки и жучки-прослу: DEMO, GOAL, SAY, drawCard, cupsOf
 - `site/assets/titos-sort.js` (35K) — «Разбери дела» на /titos/ (этап 9 А, docs/titos.md): у Титоса упали коробки — документы из: PPTitos, SAY, DEMO, BLOT, setPot
 - `site/assets/titos-ui.js` (13K) — «Детектив Титос» /titos/ (docs/titos.md): кофейник (полный / половина / пустой — Титос спи: PPTitos, REWARDS, COL, CSS, pot
@@ -189,7 +192,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `tools/cards/pixfont.py` (9K) — Пиксельный шрифт 5x7 с кириллицей — для карточек (таро, коллекция).: MARKS, text, width, glyph, ctext
 - `tools/cards/props.py` (4K) — Мелкие предметы для карт «Птичье таро» — 13x13, пиксель-арт, с контуром.: GOLD, CREAM, BERRY, candle, cookie
 - `tools/cards/unique_crop.py` (11K) — Фото карточек Алины (collectible_card_raw_*.JPEG) → ровная карточка 5:7.: ROOT, erase, order, tone, find_card
-- `tools/catalog.js` (6K) — каталог вещей → site/assets/catalog.json (для сервера): FOOD, GEMS, SPECIAL_HATS, animated, stubEl
+- `tools/catalog.js` (7K) — каталог вещей → site/assets/catalog.json (для сервера): FOOD, GEMS, SPECIAL_HATS, animated, stubEl
 - `tools/challenge_check.js` (3K) — Проверка подбора тем челленджа: 24 месяца с ноября 2026 тем же модулем worker/challenge-pl
 - `tools/challenge_items.js` (2K) — Предметы челленджа с тегами для сервера: challenge-data.js + content/challenge-tags.json →
 - `tools/challenge_oct.js` (3K) — Октябрь 2026 в план челленджа: темы, как их считает нынешний themeFor (challenge-theme.js)
@@ -267,6 +270,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `tools/pins/np28.js` (31K) — 20 новых стилей для старых досок (образцы Алине 26.12.2026; пока не одобрены — в Notion не: FONT, ROOT, LUPA, bars
 - `tools/pins/np29.js` (8K) — 10 стилей «живой скетчбук» по референсам Алины 26.12.2026 (№21–30): фото, краска, бумага, : ROOT, LAB, site, box
 - `tools/pins/np29.py` (4K) — Заготовки к стилям «живой скетчбук» (np29.js): настоящие пятна краски из работ Алины: blob, noise, paper, patch
+- `tools/pins/np30.js` (15K) — «30 … things to draw» с артом из проекта сайта и ссылкой на страницу этого арта (Алина 2.0: START, ROOT, FONTS, link
 - `tools/pins/pins10-data.js` (31K) — Данные пинов №429–475 для tools/pins/pins10.js
 - `tools/pins/pins10.js` (11K) — Пины №429–475 «Арт-лаборатория»: ведут на статьи блога, видеоуроки, курс туши, галереи; мо: ROOT, CSS, PINS, cov, url
 - `tools/pins/pins11.js` (19K) — Пины №476–487 «Книги»: две книги Алины на Amazon — «Ink Sketching: Creative Guide» и «Wate: INK, ROOT, BOOK, cov, url
@@ -357,6 +361,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `tools/substack_html.py` (3K) — Заметка Substack (content/substack/*.md) → страница-превью site/files/substack/<имя>.html.: inline
 - `tools/telegram_check.js` (12K) — Проверка личного Telegram-бота без сети: node tools/telegram_check.js (worker/telegram.js): TMP, msg, press, call
 - `tools/tg_words.js` (1K) — Слова уроков A2, потом A1 учебника /norsk/ → worker/norsk-words.js (новые слова для Telegr
+- `tools/time_machine_test.js` (6K) — node tools/time_machine_test.js [папка для снимков] — нужен сервер: cd site && python3 -m 
 - `tools/titos_cast.py` (2K) — Жители Воббленда для дел Титоса → docs/titos-cast.md (одна строка на жителя: ключ, имя, го: ROOT, cast, slug
 - `tools/titos_check.py` (16K) — Проверка дел Титоса (content/titos/NNN.json, формат — docs/titos.md) и прохождение каждого: DIR, HOT, ROOT, texts, covered
 - `tools/titos_clicks.py` (4K) — Дела Титоса в браузере: можно ли нажать каждую улику (зоны кабинета, спрайты, лупа, места : PROBE, CASES, ROOT

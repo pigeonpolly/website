@@ -184,6 +184,9 @@
   const isTree = p => TIER_OF[p] === 'tree';
   const W = 240, H = 150, K = 4;
   const R = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  // новый вид (кабинет зельевара, brew-garden.js, docs/brew.md «Огород»): window.PPGardenSkin = { bg, bed, plant, tree, bug, chore, drop, icon } — те же аргументы;
+  // только при html.brw-skin (brew-skin.js: кому виден кабинет), иначе — старые рисунки пиксель в пиксель
+  const GSK = (n, f) => { const s = document.documentElement.classList.contains('brw-skin') && window.PPGardenSkin; return (s && s[n]) || f; };
   const SKY = { autumn: ['#F6C89A', '#F3B489', '#E9A07F'], winter: ['#CFE1F2', '#BCD3EA', '#AAC4E2'], spring: ['#BFE6F6', '#D4EEF6', '#E8F6F2'], summer: ['#7FC8F0', '#9CD6F4', '#BDE4F6'] };
   const NIGHT = ['#2B1A51', '#3A2670', '#4B3488'];
   const GROUND = { autumn: ['#8C8A3E', '#7A7836', '#9C9A48'], winter: ['#F4F8FC', '#E2EAF4', '#FFFFFF'], spring: ['#7CC45A', '#6BB34C', '#8ED26A'], summer: ['#6DB548', '#5EA43E', '#80C65A'] };
@@ -379,12 +382,13 @@
   // иконка растения для панели (выросшее, 16×16 × 3)
   const icons = {};
   function icon(p) {
-    if (icons[p]) return icons[p];
+    const si = GSK('icon', null), ik = (si ? 's:' : '') + p; if (icons[ik]) return icons[ik];
+    if (si) return (icons[ik] = si(p)); // новый вид: своя картинка (brew-garden.js)
     const c = document.createElement('canvas'), k = 3; c.width = 16 * k; c.height = 18 * k;
     const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0);
-    if (isTree(p)) { g.setTransform(k / 2, 0, 0, k / 2, 0, 0); drawTree(g, p, 1, 16, 35, 0, 'summer', true, true, true); } // дерево — вдвое мельче
-    else drawPlant(g, p, 1, 8, TALL.includes(p) ? 17 : 15, 1, 0, true);
-    return (icons[p] = c.toDataURL());
+    if (isTree(p)) { g.setTransform(k / 2, 0, 0, k / 2, 0, 0); GSK('tree', drawTree)(g, p, 1, 16, 35, 0, 'summer', true, true, true); } // дерево — вдвое мельче
+    else GSK('plant', drawPlant)(g, p, 1, 8, TALL.includes(p) ? 17 : 15, 1, 0, true);
+    return (icons[ik] = c.toDataURL());
   }
   const pic = p => `<img class="gd-ic" src="${icon(p)}" alt="" width="24" height="27">`;
 
@@ -436,7 +440,7 @@
     const season = D.season || 'autumn', wx = weatherOf(season, D.today || ''), hr = +new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Riga', hour: '2-digit', hour12: false });
     const night = hr >= 19 || hr < 7; NIGHT_ON = night;
     app.querySelector('.gd-wx').textContent = T.seasons[season][L] + ' · ' + T.weather[wx][L];
-    const bg = bgLayer(season, night, wx), parts = particles(season, wx);
+    let bg = null, bgBy = null; const parts = particles(season, wx); // фон — заново, если сменился вид (GSK)
     let FR = null;
     try { const B = window.PPBirds; FR = [0, 1, 2].map(f => B.sprite(B.dress(B.looks(o.id), o.avatar || {}), f)); } catch (e) { FR = null; }
     const bird = { x: 60, y: 57, tx: 60, ty: 57, dir: 1, frame: 0, wait: 0, peck: 0 };
@@ -451,6 +455,7 @@
       requestAnimationFrame(frame);
       if (now - last < 33) return; last = now;
       g.setTransform(K, 0, 0, K, 0, 0); g.imageSmoothingEnabled = false;
+      const bgF = GSK('bg', bgLayer); if (bgF !== bgBy) { bgBy = bgF; bg = bgF(season, night, wx); }
       g.drawImage(bg, 0, 0, W, H);
       const GI = window.PPGardenItems; // вещи для огорода: вдоль забора и под домиком (garden-items.js) или где поставил хозяин (pos)
       const its = GI ? GI.layout(shown(), POS()).filter(it => !it.over || EDIT) : [];
@@ -483,16 +488,16 @@
       }]); });
       rs.forEach((r, i) => L2.push([zKey('b' + i, r.y + r.h), 1, () => {
         const b = D.beds[i];
-        drawBed(g, r, b, season, !EDIT && D.mine && sel === i);
-        if (b && isTree(b.p)) drawTree(g, b.p, b.k, r.x + r.w / 2, r.y + r.h - 3, now, season, b.k > 0 || b.wet, b.ready, b.m);
-        else if (b) for (let j = 0; j < 3; j++) drawPlant(g, b.p, b.k, r.x + r.w * (r.f === 'round' || r.f === 'heart' || r.f === 'square' ? [.27, .5, .73][j] : (1 + j * 2) / 6), r.y + r.h - (r.f === 'heart' ? 7 : r.f === 'round' ? 4 : 3), now, i * 3 + j, b.k > 0 || b.wet);
-        if (D.mine && !EDIT && b && !b.today && !b.ready) { const x = r.x + r.w - 2, y = r.y - 4 + Math.round(Math.sin(now / 300 + i)); R(g, x - 1, y, 4, 4, '#5FB8F0'); R(g, x, y - 1, 2, 1, '#5FB8F0'); R(g, x + .5, y - 2, 1, 1, '#5FB8F0'); R(g, x, y + 1, 1, 1, '#BFE6FA'); } // капля на углу грядки: полей сегодня
+        GSK('bed', drawBed)(g, r, b, season, !EDIT && D.mine && sel === i);
+        if (b && isTree(b.p)) GSK('tree', drawTree)(g, b.p, b.k, r.x + r.w / 2, r.y + r.h - 3, now, season, b.k > 0 || b.wet, b.ready, b.m);
+        else if (b) for (let j = 0; j < 3; j++) GSK('plant', drawPlant)(g, b.p, b.k, r.x + r.w * (r.f === 'round' || r.f === 'heart' || r.f === 'square' ? [.27, .5, .73][j] : (1 + j * 2) / 6), r.y + r.h - (r.f === 'heart' ? 7 : r.f === 'round' ? 4 : 3), now, i * 3 + j, b.k > 0 || b.wet);
+        if (D.mine && !EDIT && b && !b.today && !b.ready) { const x = r.x + r.w - 2, y = r.y - 4 + Math.round(Math.sin(now / 300 + i)); if (GSK('drop', null)) { GSK('drop', null)(g, x, y, now); return; } R(g, x - 1, y, 4, 4, '#5FB8F0'); R(g, x, y - 1, 2, 1, '#5FB8F0'); R(g, x + .5, y - 2, 1, 1, '#5FB8F0'); R(g, x, y + 1, 1, 1, '#BFE6FA'); } // капля на углу грядки: полей сегодня
         if (EDIT) { g.strokeStyle = EDIT.drag && EDIT.drag.key === 'b' + i ? '#F0A987' : 'rgba(255,255,255,.75)'; g.lineWidth = .5; g.strokeRect(r.x - 2.5, r.y - 2.5, r.w + 5, r.h + 5); if (EDIT.sel === 'b' + i) { g.strokeStyle = '#F0A987'; g.lineWidth = 1.5; g.strokeRect(r.x - 3.5, r.y - 3.5, r.w + 7, r.h + 7); } }
       }]));
-      if (!EDIT) (D.chores || []).forEach(c => L2.push([mz ? c.y / H * (mz + 1) : c.y + 4, .5, () => drawChore(g, c, now)]));
+      if (!EDIT) (D.chores || []).forEach(c => L2.push([mz ? c.y / H * (mz + 1) : c.y + 4, .5, () => GSK('chore', drawChore)(g, c, now)]));
       L2.push([mz ? bird.y / H * (mz + 1) : bird.y, 2, drawB]);
       L2.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(x => x[2]());
-      (D.bugs || []).forEach(b => { const p = bugPos(b), mv = Math.sin(now / 700 + b.i) * 2; drawBug(g, p.x + mv, p.y, now, b.i); });
+      (D.bugs || []).forEach(b => { const p = bugPos(b), mv = Math.sin(now / 700 + b.i) * 2; GSK('bug', drawBug)(g, p.x + mv, p.y, now, b.i); });
       // погода
       for (const p of parts) {
         if (wx === 'rain') { p.y += 3 * p.s + 1; p.x -= .4; R(g, p.x, p.y, .5, 2, 'rgba(160,190,230,.8)'); }
@@ -773,7 +778,7 @@
     };
     draw(); document.body.appendChild(dlg); dlg.addEventListener('close', () => dlg.remove()); dlg.showModal();
   }
-  window.PPGardenPlants = { icon, name: cname, CROP };
+  window.PPGardenPlants = { icon, name: cname, CROP, kit: { W, H, K, TREES, TIER_OF, TALL, TULIP, bedSpans, inBed, fnv, night: () => NIGHT_ON } }; // kit — для рисунков нового вида (brew-garden.js)
   if (!app) return;
   load();
   setInterval(() => { if (!document.hidden && !busy && D && D.owner) api(nick ? '?nick=' + encodeURIComponent(nick) : '').then(d => { D = d; panel(); }).catch(() => {}); }, 60000); // жуки вылезают, таймеры тикают
