@@ -333,3 +333,4 @@
 - 2026-12-24: личный Telegram-бот Алины (утром сводка; «О чём писать в Substack» с 28.12 только по /trends, worker/trends.js; пин дня убран), кабинет → «🕊 Telegram». Ждём: Алина нажимает «Подключить». docs/admin.md → Telegram-бот.
 - 2026-12-24: 🇳🇴 норвежский в Telegram-боте, A2: слова 10/14/18, новость Morgenavis утром, вопрос в 20 с проверкой (worker/tg-norsk.js). Вживую не проверены ответы Gemini. docs/admin.md → Telegram-бот
 - 2027-01-02: 8 пинов «30 … things to draw» со ссылками на страницы артов (ID 839–846, np30), New Pinterest. docs/growth.md
+- 2027-01-02: листы для ежедневника (bujo) на /freebies/ — 8 PDF A4+Letter, tools/pins/bujo.js; ждёт согласия Алины на вид, потом пуш и пины (Free Printables).
