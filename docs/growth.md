@@ -193,3 +193,6 @@
 - `node tools/pins/pullacard.js [№…]` — шаблоны `list` (арт целиком + 12 тем), `pal` (арт уходит в тёмный фон + 6 цветов с HEX), `fan`/`grid`/`pick`/`one` (колода); итог `pullacard.json` → `python3 tools/pins/scf_create.py tools/pins/pullacard.json 692 711`.
 - «Город коз» уже не секрет (Алина, 24.12.2026) — в пины брать можно.
 - 28.12.2026 (Алина: «чтобы остались только из активной»): с сайта удалены 2660 картинок пинов и постов из удалённых баз Notion (ENG Pinterest, Facebook EN/LV, Norsk, LinkedIn, Склад, Pinterest pins 3.0), ~630 МБ: `images/fb/` целиком, почти все `images/pins/`, `images/social/card-*`. Остались картинки «New Pinterest» (767 страниц), нужные вики /polly-path/, обложки профилей и `social/src/`. Вернуть файл — из истории git (коммит до этой записи). История репозитория от удаления не уменьшается.
+
+## «30 … things to draw» со ссылкой на арт (2.01.2027)
+- По успеху №477 (5,3 тыс. показов, 329 кликов по пину, 162 сохранения, но 2 перехода: весь список на картинке): та же раскладка popen, внизу строка-приглашение на страницу проекта с этим артом (этапы, палитра). ID 839–846, `node tools/pins/np30.js`, `python3 tools/pins/new_pins.py tools/pins/np30.json` (ссылка — 7-й столбец), utm_campaign=np30, доска Drawing Prompts. Проекты: polly-2027 ×2, calendar-2027 ×2, autumn-leaves, rolleicord, world-breakfasts, persimmon.
