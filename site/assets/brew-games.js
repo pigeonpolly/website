@@ -150,6 +150,10 @@
     document.addEventListener('keydown', key);
     ov.querySelector('.brwg-x').onclick = close;
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
+    // «Играть» и «Страница всех игр» — игра в рамке внутри комнаты (brew-frame.js), после неё — свежие ингредиенты и пуговки; нет его — обычный переход
+    ov.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.brwg-go, a.brwg-all'), F = window.PPBrewUI && window.PPBrewUI.frame; if (!a || !F || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); close(); const c = a.closest('.brwg-c'), g = c && GAMES.find(x => x.id === c.dataset.g);
+      F(api, { title: g ? g.n[L] : t('all'), url: a.href, onClose: () => window.PPBrew && window.PPBrew.reload && window.PPBrew.reload() }); });
     ov.querySelector('.brwg-x').focus({ preventScroll: true });
     if (api.bird && api.bird.act) api.bird.act('happy', 900, 'happy');
     // рекорды — доски топа (за всё время)
