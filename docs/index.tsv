@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 554, страниц 68, маршрутов 182, таблиц 85, ключей meta 82, имён 6703, разделов доков 290
+# файлов 555, страниц 68, маршрутов 182, таблиц 85, ключей meta 82, имён 6708, разделов доков 291
 file	build.py	build.py	0	941 строк, 68 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -69,15 +69,15 @@ file	docs/db.md	docs/db.md	0	180 строк, 18 КБ
 file	docs/flock.md	docs/flock.md	0	35 строк, 16 КБ
 file	docs/freebies.md	docs/freebies.md	0	31 строк, 14 КБ
 file	docs/games.md	docs/games.md	0	100 строк, 40 КБ
-file	docs/growth.md	docs/growth.md	0	195 строк, 54 КБ
+file	docs/growth.md	docs/growth.md	0	198 строк, 55 КБ
 file	docs/history.md	docs/history.md	0	105 строк, 25 КБ
 file	docs/index.md	docs/index.md	0	44 строк, 5 КБ
-file	docs/map.md	docs/map.md	0	479 строк, 92 КБ
+file	docs/map.md	docs/map.md	0	480 строк, 92 КБ
 file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/norsk-post.md	docs/norsk-post.md	0	34 строк, 8 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
 file	docs/pinterest-dec2026.md	docs/pinterest-dec2026.md	0	55 строк, 4 КБ
-file	docs/plan-status.md	docs/plan-status.md	0	334 строк, 110 КБ
+file	docs/plan-status.md	docs/plan-status.md	0	335 строк, 110 КБ
 file	docs/polly-pet.md	docs/polly-pet.md	0	40 строк, 9 КБ
 file	docs/postcards.md	docs/postcards.md	0	25 строк, 6 КБ
 file	docs/requests.md	docs/requests.md	0	31 строк, 14 КБ
@@ -380,7 +380,7 @@ file	tools/pins/holidays27.js	tools/pins/holidays27.js	0	168 строк, 17 КБ
 file	tools/pins/igtwin.py	tools/pins/igtwin.py	0	11 строк, 1 КБ
 file	tools/pins/life_pal.py	tools/pins/life_pal.py	0	24 строк, 2 КБ
 file	tools/pins/nails.js	tools/pins/nails.js	0	61 строк, 6 КБ
-file	tools/pins/new_pins.py	tools/pins/new_pins.py	0	21 строк, 2 КБ
+file	tools/pins/new_pins.py	tools/pins/new_pins.py	0	22 строк, 2 КБ
 file	tools/pins/newyears.py	tools/pins/newyears.py	0	44 строк, 10 КБ
 file	tools/pins/notion_create.py	tools/pins/notion_create.py	0	30 строк, 2 КБ
 file	tools/pins/np27-data.js	tools/pins/np27-data.js	0	40 строк, 16 КБ
@@ -392,6 +392,7 @@ file	tools/pins/np27/pal.py	tools/pins/np27/pal.py	0	34 строк, 3 КБ
 file	tools/pins/np28.js	tools/pins/np28.js	0	88 строк, 31 КБ
 file	tools/pins/np29.js	tools/pins/np29.js	0	32 строк, 8 КБ
 file	tools/pins/np29.py	tools/pins/np29.py	0	45 строк, 4 КБ
+file	tools/pins/np30.js	tools/pins/np30.js	0	90 строк, 15 КБ
 file	tools/pins/pins10-data.js	tools/pins/pins10-data.js	0	160 строк, 31 КБ
 file	tools/pins/pins10.js	tools/pins/pins10.js	0	103 строк, 11 КБ
 file	tools/pins/pins11.js	tools/pins/pins11.js	0	161 строк, 19 КБ
@@ -5488,6 +5489,11 @@ sym	noise	tools/pins/np29.py	8	fn
 sym	blob	tools/pins/np29.py	10	fn
 sym	patch	tools/pins/np29.py	17	fn
 sym	paper	tools/pins/np29.py	25	fn
+sym	fs	tools/pins/np30.js	4	const
+sym	ROOT	tools/pins/np30.js	6	const
+sym	esc	tools/pins/np30.js	7	const
+sym	START	tools/pins/np30.js	8	const
+sym	GT	tools/pins/np30.js	9	const
 sym	SB	tools/pins/pins10-data.js	5	const
 sym	by	tools/pins/pins10-data.js	8	const
 sym	fs	tools/pins/pins10.js	4	const
@@ -7822,6 +7828,7 @@ doc	Пины и пост «Polly meets 2027» (23.12.2026)	docs/growth.md	180	h2
 doc	80 пинов на две картины: Полли 2027 и город коз (24.12.2026)	docs/growth.md	183	h2
 doc	Пины на заметку «New Year’s in bed» (24.12.2026)	docs/growth.md	187	h2
 doc	Пины к «Вытяни картину» (№692–711, 24.12.2026)	docs/growth.md	191	h3
+doc	«30 … things to draw» со ссылкой на арт (2.01.2027)	docs/growth.md	197	h2
 doc	История: устаревшее и заменённое	docs/history.md	1	h1
 doc	Кратко	docs/history.md	3	h2
 doc	Оглавление	docs/history.md	9	h2
@@ -7844,10 +7851,10 @@ doc	Сервер	docs/map.md	5	h2
 doc	Браузер (site/assets)	docs/map.md	65	h2
 doc	Сборка	docs/map.md	177	h2
 doc	Инструменты (tools)	docs/map.md	181	h2
-doc	Маршруты worker/index.js (175)	docs/map.md	383	h2
-doc	Маршруты worker/media.js (7)	docs/map.md	389	h2
-doc	RULE_DEFAULTS (worker/index.js) по группам	docs/map.md	395	h2
-doc	Общее	docs/map.md	418	h2
+doc	Маршруты worker/index.js (175)	docs/map.md	384	h2
+doc	Маршруты worker/media.js (7)	docs/map.md	390	h2
+doc	RULE_DEFAULTS (worker/index.js) по группам	docs/map.md	396	h2
+doc	Общее	docs/map.md	419	h2
 doc	Norsk A1 latviski — курс норвежского на латышском (отдельный HTML)	docs/norsk-lv-a1.md	1	h1
 doc	На сайте (30.11, на проверке у Алины)	docs/norsk-lv-a1.md	5	h2
 doc	Где что	docs/norsk-lv-a1.md	11	h2

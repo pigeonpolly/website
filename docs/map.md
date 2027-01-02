@@ -269,6 +269,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `tools/pins/np28.js` (31K) — 20 новых стилей для старых досок (образцы Алине 26.12.2026; пока не одобрены — в Notion не: FONT, ROOT, LUPA, bars
 - `tools/pins/np29.js` (8K) — 10 стилей «живой скетчбук» по референсам Алины 26.12.2026 (№21–30): фото, краска, бумага, : ROOT, LAB, site, box
 - `tools/pins/np29.py` (4K) — Заготовки к стилям «живой скетчбук» (np29.js): настоящие пятна краски из работ Алины: blob, noise, paper, patch
+- `tools/pins/np30.js` (15K) — «30 … things to draw» с артом из проекта сайта и ссылкой на страницу этого арта (Алина 2.0: START, ROOT, FONTS, link
 - `tools/pins/pins10-data.js` (31K) — Данные пинов №429–475 для tools/pins/pins10.js
 - `tools/pins/pins10.js` (11K) — Пины №429–475 «Арт-лаборатория»: ведут на статьи блога, видеоуроки, курс туши, галереи; мо: ROOT, CSS, PINS, cov, url
 - `tools/pins/pins11.js` (19K) — Пины №476–487 «Книги»: две книги Алины на Amazon — «Ink Sketching: Creative Guide» и «Wate: INK, ROOT, BOOK, cov, url

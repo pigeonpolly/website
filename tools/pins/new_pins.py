@@ -1,5 +1,5 @@
 """Пины в новую базу Notion «New Pinterest» (ключ подставляет прокси). python3 tools/pins/new_pins.py tools/pins/<файл>.json
-Строка: [картинка в site/images/, содержимое RU, Pin Title, Pin Description, Pin Alt Text, сезон]; доска и ссылка — в шапке файла. Повторы (по содержимому) пропускает."""
+Строка: [картинка в site/images/, содержимое RU, Pin Title, Pin Description, Pin Alt Text, сезон]; доска и ссылка — в шапке файла (ссылку можно дать 7-м столбцом строки). Повторы (по содержимому) пропускает."""
 import json, sys, time, urllib.request
 DB = '44134395245b80ff9689c68897b24706'
 H = {"Notion-Version": "2022-06-28", "Authorization": "Bearer proxy-injected", "Content-Type": "application/json"}
@@ -11,11 +11,12 @@ while True:
     cur = r.get('next_cursor')
     if not cur: break
 tx = lambda s: {"rich_text": [{"text": {"content": s}}]}
-for f, ru, t, desc, alt, sea in d['pins']:
+for row in d['pins']:
+    f, ru, t, desc, alt, sea = row[:6]; link = row[6] if len(row) > 6 else d['link']  # 7-й столбец — своя ссылка пина
     assert len(t) <= 100 and len(desc) <= 500 and len(alt) <= 500, ru
     if ru in have: print('уже есть:', ru); continue
     p = rq('pages', {"parent": {"database_id": DB}, "properties": {
         "Содержимое пина": {"title": [{"text": {"content": ru}}]}, "Pin Title": tx(t), "Pin Description": tx(desc), "Pin Alt Text": tx(alt),
-        "Pin Link": {"url": d['link']}, "Pin Board": {"select": {"name": d['board']}}, "Сезон": {"select": {"name": sea}}, "Выставлен": {"checkbox": False}},
+        "Pin Link": {"url": link}, "Pin Board": {"select": {"name": d['board']}}, "Сезон": {"select": {"name": sea}}, "Выставлен": {"checkbox": False}},
         "children": [{"object": "block", "type": "image", "image": {"type": "external", "external": {"url": 'https://www.pigeonpolly.com/images/' + f}}}]})
     print(p['properties']['ID']['unique_id']['number'], ru); time.sleep(.34)
