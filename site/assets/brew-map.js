@@ -241,6 +241,8 @@
     document.addEventListener('keydown', key);
     ov.querySelector('.brwm-x').onclick = close;
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
+    // «Прогуляться по городу», «Открыть весь Wobbleland» — страница в рамке внутри комнаты (brew-frame.js); нет его — обычный переход
+    ov.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.brwm-all, a.brwm-walk'), F = window.PPBrewUI && window.PPBrewUI.frame; if (!a || !F || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); close(); F(api, { title: a.textContent.replace(/\s*→\s*$/, ''), url: a.href }); });
     ov.querySelector('.brwm-x').focus({ preventScroll: true });
 
     const [d, st] = await Promise.all([loadData(), get('/api/brew/map')]);

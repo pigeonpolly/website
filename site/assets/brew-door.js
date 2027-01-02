@@ -2,6 +2,7 @@
 // Птичка идёт к волшебной двери у окна, дверь открывается, тёплый свет — и плавный переход в комнату птички (вкладка «Птичка и игры», #bp-room).
 // Над комнатой — полоска: «← В кабинет» (птичка выходит из той же двери), «Соседняя комната →» (по открытым комнатам дома — тот же план дома room.js),
 // «В гости →» (случайная птичка, /api/birds?random=1 — как кнопка в стае). Нет этого файла — cabinet.js делает как раньше: show('bird').
+// С brew-frame.js (02.01.2027) комната, «Соседняя комната» и «В гости» — внутри рамки сцены (PPBrewUI.roomIn), без вкладок; закрыли рамку — птичка выходит из двери.
 (function () {
   const L = { ru: 1, lv: 2 }[document.documentElement.lang] || 0, pre = ['', '/ru', '/lv'][L];
   const T = {
@@ -135,8 +136,11 @@
     await walk(bird, DX + DW / 2, 1);
     if (bird) { bird.x = SW + 80; bird.target = null; }
     D.tween('glow', 1, 420); await flash(true);
-    tab('bird'); bar(api); away = true;
-    const rb = document.getElementById('bp-room');
+    const inRoom = window.PPBrewUI && window.PPBrewUI.roomIn; // brew-frame.js: комната открывается внутри рамки сцены, вкладку не переключаем
+    const rb = inRoom ? null : document.getElementById('bp-room');
+    if (inRoom) inRoom(api, { onClose: () => { if (away && !busy) { busy = true; comeBack(api).finally(() => { busy = false; }); } } });
+    else { tab('bird'); bar(api); }
+    away = true;
     if (rb) { rb.classList.remove('brd-in'); void rb.offsetWidth; rb.classList.add('brd-in'); const top = (document.querySelector('.brd-bar') || rb).getBoundingClientRect().top + scrollY - 70; scrollTo({ top: Math.max(0, top), behavior: 'auto' }); }
     await flash(false);
     D.show = 0; D.open = 0; D.glow = 0; api.el.classList.remove('brd-busy');
@@ -169,7 +173,7 @@
   window.PPBrewUI = window.PPBrewUI || {};
   window.PPBrewUI.door = api => {
     if (!api || !api.el) { tab('bird'); return; }
-    if (!watched && 'IntersectionObserver' in window) { watched = true; new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && away && !busy) comeBack(api); })).observe(api.el); }
+    if (!watched && 'IntersectionObserver' in window) { watched = true; new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && away && !busy && !api.el.querySelector('.brf')) comeBack(api); })).observe(api.el); }
     go(api).catch(() => { busy = false; api.el.classList.remove('brd-busy'); tab('bird'); });
   };
 })();
