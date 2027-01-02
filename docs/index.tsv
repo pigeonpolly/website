@@ -4,7 +4,7 @@
 #       sym — имя в коде; doc — раздел docs/*.md.
 # Читать целиком не нужно: grep по нужному виду, или python3 tools/index.py find СЛОВО / where ФАЙЛ.
 # Свежесть: python3 tools/index.py check (перед пушем).
-# файлов 555, страниц 68, маршрутов 182, таблиц 85, ключей meta 82, имён 6708, разделов доков 291
+# файлов 556, страниц 68, маршрутов 182, таблиц 85, ключей meta 82, имён 6759, разделов доков 292
 file	build.py	build.py	0	941 строк, 68 КБ
 file	content/english/a1.js	content/english/a1.js	0	239 строк, 45 КБ
 file	content/english/a2.js	content/english/a2.js	0	229 строк, 46 КБ
@@ -61,7 +61,7 @@ file	docs/artpill.md	docs/artpill.md	0	66 строк, 12 КБ
 file	docs/basics.md	docs/basics.md	0	48 строк, 10 КБ
 file	docs/bird.md	docs/bird.md	0	125 строк, 68 КБ
 file	docs/blog.md	docs/blog.md	0	7 строк, 1 КБ
-file	docs/brew.md	docs/brew.md	0	164 строк, 34 КБ
+file	docs/brew.md	docs/brew.md	0	169 строк, 37 КБ
 file	docs/cards.md	docs/cards.md	0	104 строк, 20 КБ
 file	docs/challenge.md	docs/challenge.md	0	116 строк, 46 КБ
 file	docs/coloring.md	docs/coloring.md	0	4 строк, 1 КБ
@@ -72,7 +72,7 @@ file	docs/games.md	docs/games.md	0	100 строк, 40 КБ
 file	docs/growth.md	docs/growth.md	0	198 строк, 55 КБ
 file	docs/history.md	docs/history.md	0	105 строк, 25 КБ
 file	docs/index.md	docs/index.md	0	44 строк, 5 КБ
-file	docs/map.md	docs/map.md	0	480 строк, 92 КБ
+file	docs/map.md	docs/map.md	0	481 строк, 93 КБ
 file	docs/norsk-lv-a1.md	docs/norsk-lv-a1.md	0	69 строк, 17 КБ
 file	docs/norsk-post.md	docs/norsk-post.md	0	34 строк, 8 КБ
 file	docs/palettes.md	docs/palettes.md	0	83 строк, 47 КБ
@@ -111,6 +111,7 @@ file	site/assets/brew-cauldron.js	site/assets/brew-cauldron.js	0	338 строк,
 file	site/assets/brew-door.js	site/assets/brew-door.js	0	179 строк, 14 КБ
 file	site/assets/brew-frame.js	site/assets/brew-frame.js	0	256 строк, 20 КБ
 file	site/assets/brew-games.js	site/assets/brew-games.js	0	183 строк, 19 КБ
+file	site/assets/brew-garden.js	site/assets/brew-garden.js	0	600 строк, 63 КБ
 file	site/assets/brew-icons.js	site/assets/brew-icons.js	0	165 строк, 26 КБ
 file	site/assets/brew-items.js	site/assets/brew-items.js	0	645 строк, 49 КБ
 file	site/assets/brew-map-data.js	site/assets/brew-map-data.js	0	2 строк, 21 КБ
@@ -150,7 +151,7 @@ file	site/assets/freebies.css	site/assets/freebies.css	0	24 строк, 2 КБ
 file	site/assets/freebies.js	site/assets/freebies.js	0	108 строк, 14 КБ
 file	site/assets/games-hub.js	site/assets/games-hub.js	0	40 строк, 2 КБ
 file	site/assets/garden-items.js	site/assets/garden-items.js	0	172 строк, 21 КБ
-file	site/assets/garden.js	site/assets/garden.js	0	780 строк, 83 КБ
+file	site/assets/garden.js	site/assets/garden.js	0	785 строк, 84 КБ
 file	site/assets/guides-admin.js	site/assets/guides-admin.js	0	85 строк, 8 КБ
 file	site/assets/hatch.js	site/assets/hatch.js	0	123 строк, 9 КБ
 file	site/assets/how.css	site/assets/how.css	0	150 строк, 10 КБ
@@ -239,7 +240,7 @@ file	src/pages/art-pill.html	src/pages/art-pill.html	0	8 строк, 1 КБ
 file	src/pages/art-portfolio.html	src/pages/art-portfolio.html	0	14 строк, 1 КБ
 file	src/pages/ask-polly.html	src/pages/ask-polly.html	0	8 строк, 1 КБ
 file	src/pages/autumn-leaves.html	src/pages/autumn-leaves.html	0	62 строк, 6 КБ
-file	src/pages/bird.html	src/pages/bird.html	0	30 строк, 2 КБ
+file	src/pages/bird.html	src/pages/bird.html	0	31 строк, 2 КБ
 file	src/pages/calendar-2027.html	src/pages/calendar-2027.html	0	73 строк, 10 КБ
 file	src/pages/color-mixing.html	src/pages/color-mixing.html	0	9 строк, 1 КБ
 file	src/pages/detective.html	src/pages/detective.html	0	7 строк, 0 КБ
@@ -249,7 +250,7 @@ file	src/pages/flock-news.html	src/pages/flock-news.html	0	7 строк, 0 КБ
 file	src/pages/flock.html	src/pages/flock.html	0	13 строк, 1 КБ
 file	src/pages/freebies.html	src/pages/freebies.html	0	7 строк, 1 КБ
 file	src/pages/games.html	src/pages/games.html	0	33 строк, 4 КБ
-file	src/pages/garden.html	src/pages/garden.html	0	3 строк, 0 КБ
+file	src/pages/garden.html	src/pages/garden.html	0	6 строк, 0 КБ
 file	src/pages/halloween.html	src/pages/halloween.html	0	7 строк, 1 КБ
 file	src/pages/how.html	src/pages/how.html	0	270 строк, 15 КБ
 file	src/pages/norway-workshop.html	src/pages/norway-workshop.html	0	10 строк, 0 КБ
@@ -289,7 +290,7 @@ file	src/pages/sb2026b.html	src/pages/sb2026b.html	0	7 строк, 0 КБ
 file	src/pages/sb2026c.html	src/pages/sb2026c.html	0	7 строк, 0 КБ
 file	src/pages/sb2026d.html	src/pages/sb2026d.html	0	7 строк, 0 КБ
 file	src/pages/shift.html	src/pages/shift.html	0	10 строк, 1 КБ
-file	src/pages/shop.html	src/pages/shop.html	0	327 строк, 31 КБ
+file	src/pages/shop.html	src/pages/shop.html	0	328 строк, 31 КБ
 file	src/pages/sketchbook.html	src/pages/sketchbook.html	0	7 строк, 0 КБ
 file	src/pages/snail.html	src/pages/snail.html	0	7 строк, 0 КБ
 file	src/pages/time-machine.html	src/pages/time-machine.html	0	19 строк, 2 КБ
@@ -569,7 +570,7 @@ page	/art-pill/	src/pages/art-pill.html	0	en,ru,lv; скрипты: artpill-clau
 page	/art-portfolio/	src/pages/art-portfolio.html	0	en,ru,lv; lab-шаблон
 page	/ask-polly/	src/pages/ask-polly.html	0	en,ru,lv; v2; скрипты: ask-polly.js
 page	/autumn-leaves/	src/pages/autumn-leaves.html	0	en,ru,lv; v2; скрипты: calendar-2027.js, loupe.js
-page	/bird/	src/pages/bird.html	0	en,ru,lv; скрипты: brew-bird.js, brew-book.js, brew-cauldron.js, brew-door.js, brew-frame.js, brew-games.js, brew-icons.js, brew-items.js, brew-map.js, brew-market.js, brew-music.js, brew-pix.js, brew-room.js, brew-rooms.js, brew-skin.js, cabinet.js, cards-ui.js, catalog-ui.js, challenge-data.js, feathers.js, flock-news.js, sketch-wall.js; lab-шаблон
+page	/bird/	src/pages/bird.html	0	en,ru,lv; скрипты: brew-bird.js, brew-book.js, brew-cauldron.js, brew-door.js, brew-frame.js, brew-games.js, brew-garden.js, brew-icons.js, brew-items.js, brew-map.js, brew-market.js, brew-music.js, brew-pix.js, brew-room.js, brew-rooms.js, brew-skin.js, cabinet.js, cards-ui.js, catalog-ui.js, challenge-data.js, feathers.js, flock-news.js, sketch-wall.js; lab-шаблон
 page	/calendar-2027/	src/pages/calendar-2027.html	0	en,ru,lv; v2; скрипты: calendar-2027.js, loupe.js
 page	/color-mixing/	src/pages/color-mixing.html	0	en,ru,lv; скрипты: mixing.js, spectral.min.js; lab-шаблон
 page	/art-portfolio/detective/	src/pages/detective.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
@@ -579,7 +580,7 @@ page	/flock/news/	src/pages/flock-news.html	0	en,ru,lv; скрипты: flock-ne
 page	/flock/	src/pages/flock.html	0	en,ru,lv; скрипты: brew-items.js, brew-pix.js, brew-rooms.js, brew-skin.js, flock-list.js, flock.js; lab-шаблон
 page	/freebies/	src/pages/freebies.html	0	en,ru,lv; v2; скрипты: freebies.js
 page	/games/	src/pages/games.html	0	en,ru,lv; скрипты: flock.js, games-hub.js; lab-шаблон
-page	/garden/	src/pages/garden.html	0	en,ru,lv; скрипты: dish-chip.js, garden.js; lab-шаблон
+page	/garden/	src/pages/garden.html	0	en,ru,lv; скрипты: brew-garden.js, brew-pix.js, brew-skin.js, dish-chip.js, garden.js; lab-шаблон
 page	/art-portfolio/halloween/	src/pages/halloween.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/how/	src/pages/how.html	0	en,ru,lv; v2
 page	/norway/workshop/	src/pages/norway-workshop.html	0	en,ru,lv; v2
@@ -614,7 +615,7 @@ page	/art-portfolio/sketchbook-2026-2/	src/pages/sb2026b.html	0	en,ru,lv; скр
 page	/art-portfolio/sketchbook-2026-3/	src/pages/sb2026c.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/art-portfolio/sketchbook-2026-4/	src/pages/sb2026d.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/shift/	src/pages/shift.html	0	en,ru,lv; скрипты: dish-chip.js, shift-music.js, shift.js; lab-шаблон
-page	/shop/	src/pages/shop.html	0	en,ru,lv; скрипты: brew-items.js, brew-pix.js, brew-rooms.js, brew-skin.js, cards-ui.js, catalog-ui.js, garden.js; lab-шаблон
+page	/shop/	src/pages/shop.html	0	en,ru,lv; скрипты: brew-garden.js, brew-items.js, brew-pix.js, brew-rooms.js, brew-skin.js, cards-ui.js, catalog-ui.js, garden.js; lab-шаблон
 page	/art-portfolio/sketchbook/	src/pages/sketchbook.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/art-portfolio/snail/	src/pages/snail.html	0	en,ru,lv; скрипты: palettes.js; lab-шаблон
 page	/time-machine/	src/pages/time-machine.html	0	en,ru,lv; v2; скрипты: time-machine.js
@@ -2336,6 +2337,56 @@ sym	esc	site/assets/brew-games.js	123	const
 sym	get	site/assets/brew-games.js	124	const
 sym	open	site/assets/brew-games.js	126	fn
 sym	PPBrewUI	site/assets/brew-games.js	181	win
+sym	INK	site/assets/brew-garden.js	9	const
+sym	kit	site/assets/brew-garden.js	10	const
+sym	fnv	site/assets/brew-garden.js	11	const
+sym	RP	site/assets/brew-garden.js	12	const
+sym	CACHE	site/assets/brew-garden.js	14	const
+sym	spr	site/assets/brew-garden.js	15	fn
+sym	blit	site/assets/brew-garden.js	21	const
+sym	hp	site/assets/brew-garden.js	22	const
+sym	spark	site/assets/brew-garden.js	23	const
+sym	ball	site/assets/brew-garden.js	25	const
+sym	slab	site/assets/brew-garden.js	27	fn
+sym	post	site/assets/brew-garden.js	29	fn
+sym	log	site/assets/brew-garden.js	31	fn
+sym	specks	site/assets/brew-garden.js	32	fn
+sym	leaf	site/assets/brew-garden.js	34	fn
+sym	snowCap	site/assets/brew-garden.js	45	fn
+sym	STAR	site/assets/brew-garden.js	55	const
+sym	GR	site/assets/brew-garden.js	59	const
+sym	BUSHY	site/assets/brew-garden.js	60	const
+sym	mound	site/assets/brew-garden.js	61	fn
+sym	seedSpr	site/assets/brew-garden.js	62	fn
+sym	sproutSpr	site/assets/brew-garden.js	63	fn
+sym	growSpr	site/assets/brew-garden.js	64	fn
+sym	TULIPS	site/assets/brew-garden.js	83	const
+sym	ripeSpr	site/assets/brew-garden.js	84	fn
+sym	plant	site/assets/brew-garden.js	139	fn
+sym	TM	site/assets/brew-garden.js	162	const
+sym	treeSpr	site/assets/brew-garden.js	163	fn
+sym	tree	site/assets/brew-garden.js	215	fn
+sym	bedSpr	site/assets/brew-garden.js	227	fn
+sym	bed	site/assets/brew-garden.js	260	fn
+sym	bug	site/assets/brew-garden.js	279	fn
+sym	chore	site/assets/brew-garden.js	291	fn
+sym	drop	site/assets/brew-garden.js	301	fn
+sym	icon	site/assets/brew-garden.js	305	fn
+sym	SKY2	site/assets/brew-garden.js	319	const
+sym	NIGHT2	site/assets/brew-garden.js	320	const
+sym	GROUND2	site/assets/brew-garden.js	321	const
+sym	CROWN	site/assets/brew-garden.js	322	const
+sym	bg	site/assets/brew-garden.js	323	fn
+sym	sub	site/assets/brew-garden.js	428	fn
+sym	tw	site/assets/brew-garden.js	433	const
+sym	WOOD	site/assets/brew-garden.js	434	const
+sym	ART	site/assets/brew-garden.js	436	const
+sym	tri	site/assets/brew-garden.js	568	fn
+sym	itemDraw	site/assets/brew-garden.js	577	fn
+sym	ITEM_ORIG	site/assets/brew-garden.js	586	const
+sym	applyItems	site/assets/brew-garden.js	587	fn
+sym	PPGardenSkin	site/assets/brew-garden.js	597	win
+sym	go	site/assets/brew-garden.js	598	const
 sym	SEASONS	site/assets/brew-icons.js	8	const
 sym	INFO	site/assets/brew-icons.js	34	const
 sym	draw	site/assets/brew-icons.js	39	fn
@@ -3161,58 +3212,59 @@ sym	fnv	site/assets/garden.js	178	const
 sym	NIGHT_ON	site/assets/garden.js	181	const
 sym	TIER_OF	site/assets/garden.js	182	const
 sym	isTree	site/assets/garden.js	184	const
-sym	SKY	site/assets/garden.js	187	const
-sym	NIGHT	site/assets/garden.js	188	const
-sym	GROUND	site/assets/garden.js	189	const
-sym	TREE	site/assets/garden.js	190	const
-sym	bgLayer	site/assets/garden.js	192	fn
-sym	pumpkinAt	site/assets/garden.js	236	fn
-sym	FORM_SZ	site/assets/garden.js	240	const
-sym	bedRects	site/assets/garden.js	241	fn
-sym	bedSpans	site/assets/garden.js	251	fn
-sym	bedShape	site/assets/garden.js	260	fn
-sym	inBed	site/assets/garden.js	261	const
-sym	drawBed	site/assets/garden.js	262	fn
-sym	TULIP	site/assets/garden.js	274	const
-sym	drawPlant	site/assets/garden.js	275	fn
-sym	TREES	site/assets/garden.js	310	const
-sym	drawTree	site/assets/garden.js	322	fn
-sym	drawBug	site/assets/garden.js	367	fn
-sym	drawChore	site/assets/garden.js	374	fn
-sym	icons	site/assets/garden.js	380	const
-sym	icon	site/assets/garden.js	381	fn
-sym	pic	site/assets/garden.js	389	const
-sym	weatherOf	site/assets/garden.js	392	fn
-sym	particles	site/assets/garden.js	396	fn
-sym	nick	site/assets/garden.js	403	const
-sym	load	site/assets/garden.js	404	fn
-sym	scene	site/assets/garden.js	409	const
-sym	render	site/assets/garden.js	410	fn
-sym	mountScene	site/assets/garden.js	420	fn
-sym	shown	site/assets/garden.js	562	const
-sym	EDIT	site/assets/garden.js	564	const
-sym	POS	site/assets/garden.js	565	const
-sym	bedsAt	site/assets/garden.js	566	const
-sym	zAt	site/assets/garden.js	568	const
-sym	maxZ	site/assets/garden.js	569	const
-sym	zKey	site/assets/garden.js	570	const
-sym	layerList	site/assets/garden.js	571	fn
-sym	setLayers	site/assets/garden.js	578	fn
-sym	moveLayer	site/assets/garden.js	584	fn
-sym	editMode	site/assets/garden.js	596	fn
-sym	float	site/assets/garden.js	604	fn
-sym	syncMenu	site/assets/garden.js	606	fn
-sym	setButtons	site/assets/garden.js	616	fn
-sym	act	site/assets/garden.js	617	fn
-sym	catchBug	site/assets/garden.js	630	fn
-sym	cleanPile	site/assets/garden.js	631	fn
-sym	cleanAll	site/assets/garden.js	632	fn
-sym	removeBed	site/assets/garden.js	637	fn
-sym	placeBed	site/assets/garden.js	640	fn
-sym	sellBed	site/assets/garden.js	643	fn
-sym	panel	site/assets/garden.js	650	fn
-sym	shop	site/assets/garden.js	765	fn
-sym	PPGardenPlants	site/assets/garden.js	776	win
+sym	GSK	site/assets/garden.js	189	const
+sym	SKY	site/assets/garden.js	190	const
+sym	NIGHT	site/assets/garden.js	191	const
+sym	GROUND	site/assets/garden.js	192	const
+sym	TREE	site/assets/garden.js	193	const
+sym	bgLayer	site/assets/garden.js	195	fn
+sym	pumpkinAt	site/assets/garden.js	239	fn
+sym	FORM_SZ	site/assets/garden.js	243	const
+sym	bedRects	site/assets/garden.js	244	fn
+sym	bedSpans	site/assets/garden.js	254	fn
+sym	bedShape	site/assets/garden.js	263	fn
+sym	inBed	site/assets/garden.js	264	const
+sym	drawBed	site/assets/garden.js	265	fn
+sym	TULIP	site/assets/garden.js	277	const
+sym	drawPlant	site/assets/garden.js	278	fn
+sym	TREES	site/assets/garden.js	313	const
+sym	drawTree	site/assets/garden.js	325	fn
+sym	drawBug	site/assets/garden.js	370	fn
+sym	drawChore	site/assets/garden.js	377	fn
+sym	icons	site/assets/garden.js	383	const
+sym	icon	site/assets/garden.js	384	fn
+sym	pic	site/assets/garden.js	393	const
+sym	weatherOf	site/assets/garden.js	396	fn
+sym	particles	site/assets/garden.js	400	fn
+sym	nick	site/assets/garden.js	407	const
+sym	load	site/assets/garden.js	408	fn
+sym	scene	site/assets/garden.js	413	const
+sym	render	site/assets/garden.js	414	fn
+sym	mountScene	site/assets/garden.js	424	fn
+sym	shown	site/assets/garden.js	567	const
+sym	EDIT	site/assets/garden.js	569	const
+sym	POS	site/assets/garden.js	570	const
+sym	bedsAt	site/assets/garden.js	571	const
+sym	zAt	site/assets/garden.js	573	const
+sym	maxZ	site/assets/garden.js	574	const
+sym	zKey	site/assets/garden.js	575	const
+sym	layerList	site/assets/garden.js	576	fn
+sym	setLayers	site/assets/garden.js	583	fn
+sym	moveLayer	site/assets/garden.js	589	fn
+sym	editMode	site/assets/garden.js	601	fn
+sym	float	site/assets/garden.js	609	fn
+sym	syncMenu	site/assets/garden.js	611	fn
+sym	setButtons	site/assets/garden.js	621	fn
+sym	act	site/assets/garden.js	622	fn
+sym	catchBug	site/assets/garden.js	635	fn
+sym	cleanPile	site/assets/garden.js	636	fn
+sym	cleanAll	site/assets/garden.js	637	fn
+sym	removeBed	site/assets/garden.js	642	fn
+sym	placeBed	site/assets/garden.js	645	fn
+sym	sellBed	site/assets/garden.js	648	fn
+sym	panel	site/assets/garden.js	655	fn
+sym	shop	site/assets/garden.js	770	fn
+sym	PPGardenPlants	site/assets/garden.js	781	win
 sym	esc	site/assets/guides-admin.js	4	const
 sym	ERR	site/assets/guides-admin.js	5	const
 sym	api	site/assets/guides-admin.js	6	const
@@ -7753,6 +7805,7 @@ doc	Рынок, стая, «Мой кабинет» в пиксельном ст
 doc	Стены, пол, виды, шторы, легендарные вещи и дверь (часть Ж2, 29.12.2026)	docs/brew.md	147	h2
 doc	Мебель и украшения в новом стиле (часть Ж1, 29.12.2026)	docs/brew.md	154	h2
 doc	Всё внутри комнаты (02.01.2027)	docs/brew.md	161	h2
+doc	Огород в новом стиле (02.01.2027)	docs/brew.md	165	h2
 doc	Коллекционные карточки	docs/cards.md	1	h1
 doc	ТЗ (этап 2)	docs/cards.md	3	h2
 doc	Как устроено (этап 2 А)	docs/cards.md	47	h2
@@ -7849,12 +7902,12 @@ doc	Перед пушем	docs/index.md	43	h2
 doc	Карта кода	docs/map.md	1	h1
 doc	Сервер	docs/map.md	5	h2
 doc	Браузер (site/assets)	docs/map.md	65	h2
-doc	Сборка	docs/map.md	177	h2
-doc	Инструменты (tools)	docs/map.md	181	h2
-doc	Маршруты worker/index.js (175)	docs/map.md	384	h2
-doc	Маршруты worker/media.js (7)	docs/map.md	390	h2
-doc	RULE_DEFAULTS (worker/index.js) по группам	docs/map.md	396	h2
-doc	Общее	docs/map.md	419	h2
+doc	Сборка	docs/map.md	178	h2
+doc	Инструменты (tools)	docs/map.md	182	h2
+doc	Маршруты worker/index.js (175)	docs/map.md	385	h2
+doc	Маршруты worker/media.js (7)	docs/map.md	391	h2
+doc	RULE_DEFAULTS (worker/index.js) по группам	docs/map.md	397	h2
+doc	Общее	docs/map.md	420	h2
 doc	Norsk A1 latviski — курс норвежского на латышском (отдельный HTML)	docs/norsk-lv-a1.md	1	h1
 doc	На сайте (30.11, на проверке у Алины)	docs/norsk-lv-a1.md	5	h2
 doc	Где что	docs/norsk-lv-a1.md	11	h2

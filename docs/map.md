@@ -82,6 +82,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/brew-door.js` (14K) — Кабинет зельевара, часть Ж2 (docs/brew.md): дверь 🚪 — PPBrewUI.door(api, data).: PPBrewUI, bar, back, tab, comeBack
 - `site/assets/brew-frame.js` (20K) — Кабинет зельевара (docs/brew.md → «Всё внутри комнаты»): окно-в-комнате: PPBrewUI, SUFFIX, room, flock, visit
 - `site/assets/brew-games.js` (19K) — Кабинет зельевара, часть Г (docs/brew.md): доска игр — «игровой автомат» внутри комнаты: PPBrewUI, GAMES, BTN, ICO, tone
+- `site/assets/brew-garden.js` (63K) — Огород в пиксельном стиле кабинета зельевара (docs/brew.md «Огород в новом стиле»): небо, : PPGardenSkin, INK, ITEM_ORIG, CACHE, ball
 - `site/assets/brew-icons.js` (26K) — Кабинет зельевара (docs/brew.md): пиксельные иконки 16×16 всех ингредиентов (те же id и по: PPBrewIcons, INFO, SEASONS, draw, icon
 - `site/assets/brew-items.js` (49K) — Вещи комнат в новом стиле кабинета зельевара (docs/brew.md, часть Ж1): мебель (FURN) и укр: PPRoomSkinParts, PPBrewItems, INK, ART, PAD
 - `site/assets/brew-map-data.js` (21K) — сгенерировано tools/wobbleland/brew_map.py из данных Воббленда — не править руками (docs/b: PPBrewMapData
@@ -116,7 +117,7 @@ _`python3 tools/docs/build_map.py`: файл (размер) — что в нём
 - `site/assets/freebies.js` (14K) — freebies/ (docs/freebies.md): календари и заставки (+ скрытые списки «30-day story» — толь: MON
 - `site/assets/games-hub.js` (2K) — Хаб «Играть» (/games/, этап 14 В): вошедшим — готовность на карточках из GET /api/today («: set, dur
 - `site/assets/garden-items.js` (21K) — Вещи для огорода (этап 23, docs/bird.md «Огород»): вид подарка garden — в магазине, сумке,: PPGardenItems, ITEMS, LEG, ORDER, layout
-- `site/assets/garden.js` (83K) — Огород птички (этап 22, /garden/?nick=, docs/bird.md «Огород»): пиксельная сцена 240×150 (: PPGardenPlants, EDIT, CROP, POS, act
+- `site/assets/garden.js` (84K) — Огород птички (этап 22, /garden/?nick=, docs/bird.md «Огород»): пиксельная сцена 240×150 (: PPGardenSkin, PPGardenPlants, EDIT, GSK, CROP
 - `site/assets/guides-admin.js` (8K) — Кабинет → «📘 Книги» (admin.js открывает PPGuidesAdmin.mount(main)): добавить книгу (ссылка: PPGuidesAdmin, ERR, form, jpeg, mount
 - `site/assets/hatch.js` (9K) — Вылупление (этап 14, docs/site.md «Главная»): пиксельное яйцо, трещины и птичка из скорлуп: PPHatch, EGG, KEY, SPOTS, step
 - `site/assets/loupe.js` (4K) — Лупа на арте в начале страниц проектов (Алина 23.12.2026): .c27-post img (страницы магазин: big
